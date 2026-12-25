@@ -861,6 +861,44 @@ internal sealed class PdfCartonIccProfileData
             Span<float> clutResult = stackalloc float[OutputChannels];
             clutResult.Clear();
             var cornerCount = 1 << InputChannels;
+            if (InputChannels <= 4)
+            {
+                // The loop below, with each corner's weight and place made
+                // from those of the corner without its last upper channel:
+                // the same products and sums in the same order.
+                Span<float> weights = stackalloc float[16];
+                Span<int> offsets = stackalloc int[16];
+                var stride = OutputChannels;
+                var start = 0;
+                for (var channel = InputChannels - 1; channel >= 0; channel--)
+                {
+                    start += low[channel] * stride;
+                    offsets[1 << channel] = stride;
+                    stride *= gridPoints;
+                }
+                weights[0] = 1f;
+                offsets[0] = start;
+                for (var channel = 0; channel < InputChannels; channel++)
+                {
+                    var bit = 1 << channel;
+                    var step = offsets[bit];
+                    float upper = fractions[channel], lower = 1f - upper;
+                    for (var corner = 0; corner < bit; corner++)
+                    {
+                        weights[corner | bit] = weights[corner] * upper;
+                        weights[corner] *= lower;
+                        offsets[corner | bit] = offsets[corner] + step;
+                    }
+                }
+                for (var corner = 0; corner < cornerCount; corner++)
+                {
+                    var weight = weights[corner];
+                    var cell = clut.AsSpan(offsets[corner], OutputChannels);
+                    for (var channel = 0; channel < cell.Length; channel++)
+                        clutResult[channel] += cell[channel] * weight;
+                }
+                cornerCount = 0;
+            }
             for (var corner = 0; corner < cornerCount; corner++)
             {
                 var weight = 1f;

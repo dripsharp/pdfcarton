@@ -2031,6 +2031,84 @@ internal ref struct PdfCartonPixels
 
     // The caller validates the region and sample array before entering these bulk
     // paths. Other formats and alpha modes retain the per-pixel conversion above.
+    // The offset in a pixel's bytes of a band, red, green, blue, alpha or
+    // gray, of an image Get and Set store as is; -1 for other formats.
+    private int PlainBandOffset(int band) =>
+        info.ColorType == SKColorType.Gray8 ? 0
+        : info.ColorType != SKColorType.Bgra8888 || info.AlphaType == SKAlphaType.Premul ? -1
+        : band == 3 ? 3 : 2 - band;
+
+    // Reads one band as Get returns it; false for formats Get converts.
+    internal bool TryGetSamples(int x, int y, int width, int height, int band, int[] samples)
+    {
+        var bandOffset = PlainBandOffset(band);
+        if (bandOffset < 0 || band == 3 && info.AlphaType == SKAlphaType.Opaque) return false;
+        var step = info.BytesPerPixel;
+        var offset = 0;
+        for (var row = y; row < y + height; row++)
+        {
+            var line = bytes.Slice(row * rowBytes, info.Width * step);
+            for (int column = 0, index = x * step + bandOffset; column < width; column++, index += step)
+                samples[offset++] = line[index];
+        }
+        return true;
+    }
+
+    // Writes one band, leaving the others, as Set would; false for formats
+    // Set converts and for the alpha an opaque image does not have.
+    internal bool TrySetSamples(int x, int y, int width, int height, int band, int[] samples)
+    {
+        var bandOffset = PlainBandOffset(band);
+        if (bandOffset < 0 ||
+            info.ColorType != SKColorType.Gray8 && info.AlphaType != SKAlphaType.Unpremul)
+            return false;
+        var step = info.BytesPerPixel;
+        var offset = 0;
+        for (var row = y; row < y + height; row++)
+        {
+            var line = bytes.Slice(row * rowBytes, info.Width * step);
+            for (int column = 0, index = x * step + bandOffset; column < width; column++, index += step)
+                line[index] = unchecked((byte)samples[offset++]);
+        }
+        return true;
+    }
+
+    // The red, green and blue samples of an opaque image.
+    internal bool TryGetOpaquePixels(int x, int y, int width, int height, int[] pixels)
+    {
+        if (info.ColorType != SKColorType.Bgra8888 || info.AlphaType != SKAlphaType.Opaque) return false;
+        var offset = 0;
+        for (var row = y; row < y + height; row++)
+        {
+            var line = bytes.Slice(row * rowBytes + x * 4, width * 4);
+            for (var index = 0; index < line.Length; index += 4, offset += 3)
+            {
+                pixels[offset] = line[index + 2];
+                pixels[offset + 1] = line[index + 1];
+                pixels[offset + 2] = line[index];
+            }
+        }
+        return true;
+    }
+
+    internal bool TrySetOpaquePixels(int x, int y, int width, int height, int[] pixels)
+    {
+        if (info.ColorType != SKColorType.Bgra8888 || info.AlphaType != SKAlphaType.Opaque) return false;
+        var offset = 0;
+        for (var row = y; row < y + height; row++)
+        {
+            var line = bytes.Slice(row * rowBytes + x * 4, width * 4);
+            for (var index = 0; index < line.Length; index += 4, offset += 3)
+            {
+                line[index + 2] = unchecked((byte)pixels[offset]);
+                line[index + 1] = unchecked((byte)pixels[offset + 1]);
+                line[index] = unchecked((byte)pixels[offset + 2]);
+                line[index + 3] = byte.MaxValue;
+            }
+        }
+        return true;
+    }
+
     internal bool TryGetPixels(int x, int y, int width, int height, int[] pixels)
     {
         if (info.ColorType != SKColorType.Bgra8888 ||
@@ -2620,9 +2698,20 @@ public sealed class JavaRaster
         if (bitmap is not null && storage is null)
         {
             using var access = new PdfCartonPixels(bitmap);
+            if (access.TryGetSamples(x, y, width, height, band, samples)) return samples;
             for (var row = y; row < y + height; row++)
                 for (var column = x; column < x + width; column++)
                     samples[offset++] = Component(access.Get(column, row), band);
+            return samples;
+        }
+        if (InterleavedBytes is { } bytes)
+        {
+            for (var row = y; row < y + height; row++)
+            {
+                var index = StorageIndex(x, row, band);
+                for (var column = 0; column < width; column++, index += pixelStride)
+                    samples[offset++] = unchecked((byte)bytes[index]);
+            }
             return samples;
         }
         for (var row = y; row < y + height; row++)
@@ -2645,9 +2734,20 @@ public sealed class JavaRaster
         if (bitmap is not null && storage is null)
         {
             using var access = new PdfCartonPixels(bitmap);
+            if (access.TrySetSamples(x, y, width, height, band, samples)) return;
             for (var row = y; row < y + height; row++)
                 for (var column = x; column < x + width; column++)
                     access.Set(column, row, WithComponent(access.Get(column, row), band, samples[offset++]));
+            return;
+        }
+        if (InterleavedBytes is { } bytes)
+        {
+            for (var row = y; row < y + height; row++)
+            {
+                var index = StorageIndex(x, row, band);
+                for (var column = 0; column < width; column++, index += pixelStride)
+                    bytes[index] = unchecked((sbyte)samples[offset++]);
+            }
             return;
         }
         for (var row = y; row < y + height; row++)
@@ -2669,7 +2769,13 @@ public sealed class JavaRaster
         if (bitmap is not null && storage is null)
         {
             using var access = new PdfCartonPixels(bitmap);
-            if (NumberOfBands == 4 && access.TryGetPixels(x, y, width, height, pixels))
+            if (NumberOfBands switch
+                {
+                    4 => access.TryGetPixels(x, y, width, height, pixels),
+                    3 => access.TryGetOpaquePixels(x, y, width, height, pixels),
+                    1 => access.TryGetSamples(x, y, width, height, 0, pixels),
+                    _ => false
+                })
                 return pixels;
             for (var row = y; row < y + height; row++)
                 for (var column = x; column < x + width; column++)
@@ -2678,6 +2784,28 @@ public sealed class JavaRaster
                     for (var band = 0; band < NumberOfBands; band++)
                         pixels[offset++] = Component(color, band);
                 }
+            return pixels;
+        }
+        if (InterleavedBytes is { } bytes)
+        {
+            for (var row = y; row < y + height; row++)
+            {
+                var index = checked(row * scanlineStride + x * pixelStride);
+                if (numberOfBands == 3)
+                {
+                    int red = bandOffsets[0], green = bandOffsets[1], blue = bandOffsets[2];
+                    for (var column = 0; column < width; column++, index += pixelStride, offset += 3)
+                    {
+                        pixels[offset] = unchecked((byte)bytes[index + red]);
+                        pixels[offset + 1] = unchecked((byte)bytes[index + green]);
+                        pixels[offset + 2] = unchecked((byte)bytes[index + blue]);
+                    }
+                    continue;
+                }
+                for (var column = 0; column < width; column++, index += pixelStride)
+                    foreach (var bandOffset in bandOffsets)
+                        pixels[offset++] = unchecked((byte)bytes[index + bandOffset]);
+            }
             return pixels;
         }
         for (var row = y; row < y + height; row++)
@@ -2692,6 +2820,9 @@ public sealed class JavaRaster
         }
         return pixels;
     }
+
+    // The byte array of a raster holding one byte a sample, else null.
+    private sbyte[]? InterleavedBytes => packedPixelBits == 0 ? storage as sbyte[] : null;
 
     // Managed samples back this raster: an array-backed raster or a bitmap
     // view whose storage GetByteData/GetUShortData materialized.
@@ -2873,7 +3004,13 @@ public sealed class JavaRaster
         if (bitmap is not null && storage is null)
         {
             using var access = new PdfCartonPixels(bitmap);
-            if (NumberOfBands == 4 && access.TrySetPixels(x, y, width, height, pixels))
+            if (NumberOfBands switch
+                {
+                    4 => access.TrySetPixels(x, y, width, height, pixels),
+                    3 => access.TrySetOpaquePixels(x, y, width, height, pixels),
+                    1 => access.TrySetSamples(x, y, width, height, 0, pixels),
+                    _ => false
+                })
                 return;
             for (var row = y; row < y + height; row++)
                 for (var column = x; column < x + width; column++)
@@ -2881,6 +3018,28 @@ public sealed class JavaRaster
                     access.Set(column, row, PixelColor(pixels, offset));
                     offset += NumberOfBands;
                 }
+            return;
+        }
+        if (InterleavedBytes is { } bytes)
+        {
+            for (var row = y; row < y + height; row++)
+            {
+                var index = checked(row * scanlineStride + x * pixelStride);
+                if (numberOfBands == 3)
+                {
+                    int red = bandOffsets[0], green = bandOffsets[1], blue = bandOffsets[2];
+                    for (var column = 0; column < width; column++, index += pixelStride, offset += 3)
+                    {
+                        bytes[index + red] = unchecked((sbyte)pixels[offset]);
+                        bytes[index + green] = unchecked((sbyte)pixels[offset + 1]);
+                        bytes[index + blue] = unchecked((sbyte)pixels[offset + 2]);
+                    }
+                    continue;
+                }
+                for (var column = 0; column < width; column++, index += pixelStride)
+                    foreach (var bandOffset in bandOffsets)
+                        bytes[index + bandOffset] = unchecked((sbyte)pixels[offset++]);
+            }
             return;
         }
         for (var row = y; row < y + height; row++)
@@ -3462,6 +3621,11 @@ public sealed class JavaColorConvertOp
             destinationColorModel,
             destinationRaster);
         var output = direct ? new PdfCartonPixels(destination) : default;
+        // A public-override space is asked about every pixel, as in Java.
+        var known = direct && !throughCieXyz && sourceCount <= KnownColors.MaximumComponents &&
+            !sourceColorSpace.OverridesArrayConversions && !destinationColorSpace.OverridesArrayConversions
+                ? new KnownColors((long)width * height >= 1 << 20 ? 13 : 9)
+                : null;
         try
         {
             for (var y = 0; y < height; y++)
@@ -3476,6 +3640,16 @@ public sealed class JavaColorConvertOp
                 {
                     var sourceComponents =
                         new ReadOnlySpan<float>(sourceRow, x * sourceCount, sourceCount);
+                    var slot = 0;
+                    if (known is not null)
+                    {
+                        slot = known.Find(sourceComponents, out var color);
+                        if (slot < 0)
+                        {
+                            output.Set(x, y, color);
+                            continue;
+                        }
+                    }
                     ToXyz(sourceColorSpace, sourceComponents, xyz, colorimetric, throughCieXyz);
                     for (var index = start; index < stop; index++)
                     {
@@ -3496,18 +3670,17 @@ public sealed class JavaColorConvertOp
                     if (direct)
                     {
                         var first = PdfCartonFontCompat.ComponentByte(converted[0]);
-                        output.Set(
-                            x,
-                            y,
-                            destinationColorCount == 1
-                                ? new SKColor(first, first, first)
-                                : new SKColor(
-                                    first,
-                                    PdfCartonFontCompat.ComponentByte(converted[1]),
-                                    PdfCartonFontCompat.ComponentByte(converted[2]),
-                                    destinationHasAlpha
-                                        ? PdfCartonFontCompat.ComponentByte(alpha)
-                                        : byte.MaxValue));
+                        var color = destinationColorCount == 1
+                            ? new SKColor(first, first, first)
+                            : new SKColor(
+                                first,
+                                PdfCartonFontCompat.ComponentByte(converted[1]),
+                                PdfCartonFontCompat.ComponentByte(converted[2]),
+                                destinationHasAlpha
+                                    ? PdfCartonFontCompat.ComponentByte(alpha)
+                                    : byte.MaxValue);
+                        output.Set(x, y, color);
+                        known?.Keep(slot, sourceComponents, color);
                         continue;
                     }
                     converted.Slice(0, destinationColorCount)
@@ -3528,6 +3701,44 @@ public sealed class JavaColorConvertOp
         }
         PdfCartonFontCompat.SetImageData(destination, destinationRaster);
         return destination;
+    }
+
+    // The colours converted lately, by their source components: a page or a
+    // drawing repeats a few, and even a photo repeats many.
+    private sealed class KnownColors(int bits)
+    {
+        private readonly ulong[] first = new ulong[1 << bits];
+        private readonly ulong[] second = new ulong[1 << bits];
+        // The colour, above a bit that tells a kept one from an empty slot.
+        private readonly ulong[] colors = new ulong[1 << bits];
+
+        internal const int MaximumComponents = 4;
+
+        // -1 and the colour, or the slot to keep it in once converted.
+        internal int Find(ReadOnlySpan<float> components, out SKColor color)
+        {
+            Key(components, out var low, out var high);
+            var slot = (int)(((low * 0x9E3779B97F4A7C15) ^ (high * 0xC2B2AE3D27D4EB4F)) >> (64 - bits));
+            var kept = colors[slot];
+            color = new SKColor((uint)(kept >> 1));
+            return kept != 0 && first[slot] == low && second[slot] == high ? -1 : slot;
+        }
+
+        internal void Keep(int slot, ReadOnlySpan<float> components, SKColor color)
+        {
+            Key(components, out first[slot], out second[slot]);
+            colors[slot] = (ulong)(uint)color << 1 | 1;
+        }
+
+        private static void Key(ReadOnlySpan<float> components, out ulong low, out ulong high)
+        {
+            var bits = MemoryMarshal.Cast<float, uint>(components);
+            low = bits[0];
+            high = 0;
+            if (bits.Length > 1) low |= (ulong)bits[1] << 32;
+            if (bits.Length > 2) high = bits[2];
+            if (bits.Length > 3) high |= (ulong)bits[3] << 32;
+        }
     }
 
     // Every destination pixel is stored again, through the colour model as
@@ -4468,9 +4679,19 @@ public class JavaColorModel
             raster.GetPixels(0, y, width, 1, samples);
             var maxima = componentMaxima ??= ComponentMaxima();
             var clampSamples = raster.TransferType == PdfCartonFontCompat.DATA_BUFFER_TYPE_INT;
-            for (var index = 0; index < length; index++)
+            if (raster.TransferType == PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE &&
+                Array.TrueForAll(maxima, maximum => maximum == 255d))
             {
-                var value = samples[index] / maxima[index % count];
+                // A byte raster's samples are 0 to 255.
+                var normalized = NormalizedBytes;
+                for (var index = 0; index < length; index++)
+                    components[index] = normalized[samples[index] & 255];
+                return;
+            }
+            for (int index = 0, component = 0; index < length; index++)
+            {
+                var value = samples[index] / maxima[component];
+                if (++component == count) component = 0;
                 components[index] = clampSamples
                     ? (float)JavaCompat.Clamp(value, 0d, 1d)
                     : (float)value;
@@ -4494,6 +4715,15 @@ public class JavaColorModel
             pixel = raster.GetDataElements(x, y, 1, 1, pixel);
             GetNormalizedComponents(pixel, components, x * count);
         }
+    }
+
+    private static readonly float[] NormalizedBytes = MakeNormalizedBytes();
+
+    private static float[] MakeNormalizedBytes()
+    {
+        var values = new float[256];
+        for (var value = 0; value < values.Length; value++) values[value] = (float)(value / 255d);
+        return values;
     }
 
     // INT image types decode a data element as one packed int, so their
@@ -7629,10 +7859,7 @@ public class PdfCartonGraphics2D : IDisposable
         if (mask is null) return true;
         try
         {
-            var deviceBounds = new SKRect(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom);
-            RenderLayer(
-                (layer, _, drawingPaint) => PdfCartonAntialiasedFill.Draw(layer, mask, bounds, drawingPaint),
-                stroked: false, imagePaint: false, deviceBounds, deviceSpace: true);
+            if (!TryBlendMask(mask, bounds)) RenderMask(mask, bounds);
         }
         finally
         {
@@ -7640,6 +7867,31 @@ public class PdfCartonGraphics2D : IDisposable
         }
         return true;
     }
+
+    // Draws a colour through a Mask of bounds straight into an opaque image's
+    // pixels, storing what RenderMask stores there. False (nothing drawn)
+    // when the drawing needs more than that: a translucent colour, a custom
+    // composite, an image of another format or with a retained raster, or a
+    // clip that is not a rectangle. Skia blends a mask one pixel wide with
+    // another rounding, so those are left to it too.
+    private bool TryBlendMask(byte[] mask, SKRectI bounds)
+    {
+        if (paint is not JavaColor paintColor || composite is not JavaAlphaComposite { Alpha: 1f } ||
+            bitmap is not { ColorType: SKColorType.Bgra8888, AlphaType: SKAlphaType.Opaque } ||
+            bounds.Width < 2 || TracksNativeDrawing)
+            return false;
+        SKColor drawn = paintColor;
+        if (drawn.Alpha != byte.MaxValue || !RequireCanvas().IsClipRect) return false;
+        PdfCartonAntialiasedFill.Blend(
+            bitmap.GetPixelSpan(), bitmap.RowBytes, mask, bounds, (uint)drawn);
+        return true;
+    }
+
+    private void RenderMask(byte[] mask, SKRectI bounds) =>
+        RenderLayer(
+            (layer, _, drawingPaint) => PdfCartonAntialiasedFill.Draw(layer, mask, bounds, drawingPaint),
+            stroked: false, imagePaint: false,
+            new SKRect(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom), deviceSpace: true);
 
     // Fills shape, or the outline of the current BasicStroke along it, with
     // Java 2D's antialiased coverage; false (nothing drawn) for a perspective
@@ -7672,14 +7924,15 @@ public class PdfCartonGraphics2D : IDisposable
         if (mask is null) return true;
         try
         {
-            var deviceBounds = new SKRect(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom);
             if (paint is JavaColor)
-                RenderLayer(
-                    (layer, _, drawingPaint) => PdfCartonAntialiasedFill.Draw(layer, mask, bounds, drawingPaint),
-                    stroked: false, imagePaint: false, deviceBounds, deviceSpace: true);
+            {
+                if (!TryBlendMask(mask, bounds)) RenderMask(mask, bounds);
+            }
             else
+            {
                 RenderPaintLayer(outline ?? lease.Path, stroked: false, paintBounds: paintBounds,
                     coverage: (mask, bounds));
+            }
         }
         finally
         {
@@ -8766,6 +9019,8 @@ internal static class PdfCartonAntialiasedFill
     // A mask buffer free for the next Mask on this thread (a nested fill,
     // drawn while another mask is out, takes a new one).
     [ThreadStatic] private static byte[]? spareMask;
+    // The same for a page-sized one, for as long as the collector leaves it.
+    [ThreadStatic] private static WeakReference<byte[]?>? spareLargeMask;
 
     // A line of the outline; its subscanlines are those of FirstSample until
     // EndSample (indices from bounds' top, set by Mask).
@@ -8882,8 +9137,22 @@ internal static class PdfCartonAntialiasedFill
         Array.Clear(cover, 0, width + 1);
         Array.Clear(delta, 0, width + 1);
         var size = checked(width * height);
-        var mask = spareMask is { } spare && spare.Length >= size ? spare : new byte[size];
-        if (ReferenceEquals(mask, spareMask)) spareMask = null;
+        byte[] mask;
+        if (spareMask is { } spare && spare.Length >= size)
+        {
+            mask = spare;
+            spareMask = null;
+        }
+        else if (size > KeptScratchLength && spareLargeMask is { } reference &&
+            reference.TryGetTarget(out var large) && large is not null && large.Length >= size)
+        {
+            mask = large;
+            reference.SetTarget(null);
+        }
+        else
+        {
+            mask = new byte[size];
+        }
         Array.Clear(mask, 0, size);
         double minimum = left * 256.0, maximum = (left + width) * 256.0;
         var origin = left * 256;
@@ -9018,11 +9287,15 @@ internal static class PdfCartonAntialiasedFill
         int top, double minimum, double maximum, int origin)
     {
         var direction = edge.Winding > 0 ? 1L : 0L;
+        var sample = Math.Max(edge.FirstSample, firstSample);
         var end = Math.Min(edge.EndSample, endSample);
-        for (var sample = Math.Max(edge.FirstSample, firstSample); sample < end; sample++)
+        // SampleY of each: sums of sixteenths, which a double holds exactly.
+        var y = SampleY(top, sample);
+        double fromX = edge.X0, fromY = edge.Y0, slope = edge.Slope;
+        for (sample -= firstSample, end -= firstSample; sample < end; sample++, y += 1.0 / Subscanlines)
         {
-            var x = edge.X0 + (SampleY(top, sample) - edge.Y0) * edge.Slope;
-            sorted[starts[sample - firstSample]++] = ((long)(Quantize(x, minimum, maximum) - origin) << 1) | direction;
+            var x = fromX + (y - fromY) * slope;
+            sorted[starts[sample]++] = ((long)(Quantize(x, minimum, maximum) - origin) << 1) | direction;
         }
     }
 
@@ -9041,11 +9314,55 @@ internal static class PdfCartonAntialiasedFill
     }
 
     // Gives back a buffer Mask returned, for a later Mask on this thread to
-    // reuse; a page-sized one is left to the collector.
+    // reuse; the collector may take a page-sized one first.
     internal static void Return(byte[] mask)
     {
-        if (mask.Length <= KeptScratchLength && (spareMask is null || spareMask.Length < mask.Length))
+        if (mask.Length > KeptScratchLength)
+            (spareLargeMask ??= new WeakReference<byte[]?>(null)).SetTarget(mask);
+        else if (spareMask is null || spareMask.Length < mask.Length)
             spareMask = mask;
+    }
+
+    // Blends an opaque colour (0xAARRGGBB) through a Mask of bounds into the
+    // BGRA pixels of an opaque image, exactly as Skia's raster pipeline does
+    // on x64: a channel becomes round(colour * coverage / 255) +
+    // ((pixel * (255 - coverage) + 255) >> 8) (all 2^24 combinations agree).
+    // Two channels are computed at a time, each in 16 bits.
+    [MethodImpl((MethodImplOptions)512)]
+    internal static void Blend(Span<byte> pixels, int rowBytes, byte[] mask, SKRectI bounds, uint color)
+    {
+        const uint lanes = 0x00ff00ff;
+        var width = bounds.Width;
+        uint redBlue = color & lanes, green = (color >> 8) & 0xff;
+        // Bytes in memory are blue, green, red, alpha.
+        var stored = BitConverter.IsLittleEndian ? color : System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(color);
+        for (var row = 0; row < bounds.Height; row++)
+        {
+            var coverage = new ReadOnlySpan<byte>(mask, row * width, width);
+            var target = MemoryMarshal.Cast<byte, uint>(
+                pixels.Slice((bounds.Top + row) * rowBytes + bounds.Left * 4, width * 4));
+            for (var x = 0; x < coverage.Length && x < target.Length; x++)
+            {
+                uint alpha = coverage[x];
+                if (alpha == 0) continue;
+                if (alpha == 255)
+                {
+                    target[x] = stored;
+                    continue;
+                }
+                var pixel = BitConverter.IsLittleEndian
+                    ? target[x] : System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(target[x]);
+                var rest = 255 - alpha;
+                var overRedBlue = redBlue * alpha + 0x00800080;
+                overRedBlue = ((overRedBlue + ((overRedBlue >> 8) & lanes)) >> 8) & lanes;
+                var overGreen = green * alpha + 0x80;
+                overGreen = (overGreen + (overGreen >> 8)) >> 8;
+                var underRedBlue = (((pixel & lanes) * rest + lanes) >> 8) & lanes;
+                var underGreen = (((pixel >> 8) & 0xff) * rest + 0xff) >> 8;
+                var blended = 0xff000000 | (overRedBlue + underRedBlue) | ((overGreen + underGreen) << 8);
+                target[x] = BitConverter.IsLittleEndian ? blended : System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(blended);
+            }
+        }
     }
 
     // Draws a Mask of bounds' size placed at bounds' top-left corner on a
@@ -9276,24 +9593,38 @@ internal static class PdfCartonAntialiasedFill
             var third = 6 * (Math.Abs(x3 - 3 * x2 + 3 * x1 - x0) + Math.Abs(y3 - 3 * y2 + 3 * y1 - y0));
             var level = 2;
             var position = 0;
+            // The points at position, one step on and two steps on. Their
+            // parameters are multiples of 1 / unit, which a double holds
+            // exactly, so a point serves every step that meets it.
+            var here = Point(0);
+            var next = Point(unit >> level);
+            var after = Point(2 * (unit >> level));
             while (position < unit)
             {
-                var u = (double)position / unit;
-                while (level < 16 && (SecondDifference(u, 1.0 / (1 << level)) > 1 || ThirdDifference(level) > 8))
+                while (level < 16 && (ThirdDifference(level) > 8 || SecondDifference(here, next, after) > 1))
+                {
                     level++;
-                while (level > 0 && position % (unit >> (level - 1)) == 0 &&
-                       SecondDifference(u, 1.0 / (1 << (level - 1))) < 0.25 && ThirdDifference(level - 1) <= 8)
+                    after = next;
+                    next = Point(position + (unit >> level));
+                }
+                while (level > 0 && position % (unit >> (level - 1)) == 0 && ThirdDifference(level - 1) <= 8)
+                {
+                    var further = Point(position + 2 * (unit >> (level - 1)));
+                    if (!(SecondDifference(here, after, further) < 0.25)) break;
                     level--;
-                position = Math.Min(unit, position + (unit >> level));
-                if (position == unit)
+                    next = after;
+                    after = further;
+                }
+                position += unit >> level;
+                if (position >= unit)
                 {
                     Line(x3, y3);
+                    return;
                 }
-                else
-                {
-                    var (px, py) = Point((double)position / unit);
-                    Line(px, py);
-                }
+                Line(next.X, next.Y);
+                here = next;
+                next = after;
+                after = Point(position + 2 * (unit >> level));
             }
 
             double ThirdDifference(int stepLevel)
@@ -9302,18 +9633,14 @@ internal static class PdfCartonAntialiasedFill
                 return third * h * h * h;
             }
 
-            [MethodImpl((MethodImplOptions)512)]
-            double SecondDifference(double u, double h)
-            {
-                var (ax, ay) = Point(u);
-                var (bx, by) = Point(u + h);
-                var (cx, cy) = Point(u + 2 * h);
-                return Math.Abs(ax - 2 * bx + cx) + Math.Abs(ay - 2 * by + cy);
-            }
+            static double SecondDifference(
+                (double X, double Y) a, (double X, double Y) b, (double X, double Y) c) =>
+                Math.Abs(a.X - 2 * b.X + c.X) + Math.Abs(a.Y - 2 * b.Y + c.Y);
 
             [MethodImpl((MethodImplOptions)512)]
-            (double X, double Y) Point(double t)
+            (double X, double Y) Point(int numerator)
             {
+                var t = (double)numerator / unit;
                 var s = 1 - t;
                 double a = s * s * s, b = 3 * s * s * t, c = 3 * s * t * t, d = t * t * t;
                 return (a * x0 + b * x1 + c * x2 + d * x3, a * y0 + b * y1 + c * y2 + d * y3);

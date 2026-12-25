@@ -18,6 +18,7 @@ using System.IO.Compression;
 using System.IO.MemoryMappedFiles;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Resources;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
@@ -1346,12 +1347,19 @@ internal static partial class JavaCompat
     {
         var type = value.GetType();
         if (type.IsEnum) return Convert.ToInt32(value, CultureInfo.InvariantCulture);
+        if (EnumOrdinals.TryGetValue(value, out var known)) return known.Value;
         var field = EnumConstantField(value, out var constants);
         if (field is null)
             throw new ArgumentException("Value is not a declared enum constant", nameof(value));
-        return field.GetCustomAttribute<JavaEnumOrdinalAttribute>()?.Ordinal
-               ?? Array.IndexOf(constants, field);
+        var ordinal = field.GetCustomAttribute<JavaEnumOrdinalAttribute>()?.Ordinal
+                      ?? Array.IndexOf(constants, field);
+        EnumOrdinals.GetValue(value, _ => new StrongBox<int>(ordinal));
+        return ordinal;
     }
+
+    // Ordinals of the constants asked about so far (keyed by reference):
+    // finding one takes reflection, and char strings ask for every operator.
+    private static readonly ConditionalWeakTable<object, StrongBox<int>> EnumOrdinals = new();
 
     // A constant with a body is an instance of a nested subclass that declares
     // no constants, so the declaring enum is the nearest type in the value's
