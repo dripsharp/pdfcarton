@@ -70,6 +70,7 @@ public class GlyphTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
   }
 
   internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData getGlyph(int gid, int level) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (((gid < 0) || (gid >= this.numGlyphs))) {
       return default!;
     }

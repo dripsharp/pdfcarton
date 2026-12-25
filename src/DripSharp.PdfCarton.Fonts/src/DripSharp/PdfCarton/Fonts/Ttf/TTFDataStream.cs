@@ -100,7 +100,11 @@ internal abstract class TTFDataStream : global::System.IDisposable {
     long millisFor1904
       = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CalendarGetTimeInMillis(cal);
     millisFor1904 += unchecked((secondsSince1904 * 1000));
-    cal = global::System.DateTimeOffset.FromUnixTimeMilliseconds(millisFor1904);
+    // Broken fonts have dates outside what .NET can represent. Java accepts any.
+    cal
+      = global::System.DateTimeOffset.FromUnixTimeMilliseconds(global::System.Math.Min(global::System.Math.Max(millisFor1904,
+      global::System.DateTimeOffset.MinValue.ToUnixTimeMilliseconds()),
+      global::System.DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()));
     return cal;
   }
 

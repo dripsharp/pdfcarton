@@ -17,6 +17,7 @@ internal sealed class SampledImageReader {
     global::DripSharp.Runtime.JavaPaint paint) {
     int width = pdImage.GetWidth();
     int height = pdImage.GetHeight();
+    global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(width, height);
     global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage masked
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(width, height,
       global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB);
@@ -118,6 +119,7 @@ internal sealed class SampledImageReader {
       <= 0))) {
       throw new global::System.IO.IOException("image width and height must be positive");
     }
+    global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(pdImage.GetWidth(), pdImage.GetHeight());
     try {
       if ((((bitsPerComponent == 1) && (colorKey == default!)) && (numComponents == 1))) {
         return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.SampledImageReader.from1Bit(pdImage,
@@ -154,6 +156,7 @@ internal sealed class SampledImageReader {
     if (((width <= 0) || (height <= 0))) {
       throw new global::System.IO.IOException("image width and height must be positive");
     }
+    global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(pdImage.GetWidth(), pdImage.GetHeight());
     try {
       int dataBufferType = global::DripSharp.Runtime.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE;
       if ((bitsPerComponent > 8)) {
@@ -633,6 +636,6 @@ internal sealed class SampledImageReader {
   }
 
   static SampledImageReader() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(SampledImageReader));
   }
 }

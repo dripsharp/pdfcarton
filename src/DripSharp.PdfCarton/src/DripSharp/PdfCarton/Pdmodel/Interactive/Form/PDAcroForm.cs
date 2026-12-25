@@ -501,7 +501,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.Pdmodel.Common.COSO
   }
 
   static PDAcroForm() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDAcroForm));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

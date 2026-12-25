@@ -12,14 +12,17 @@ public class FDFField : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable
   private readonly global::DripSharp.PdfCarton.Cos.COSDictionary field = null!;
 
   public FDFField() {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     this.field = new global::DripSharp.PdfCarton.Cos.COSDictionary();
   }
 
   public FDFField(global::DripSharp.PdfCarton.Cos.COSDictionary f) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     this.field = f;
   }
 
   public FDFField(global::System.Xml.XmlElement fieldXML) : this() {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     this.SetPartialFieldName(fieldXML.GetAttribute("name"));
     global::System.Xml.XmlNodeList nodeList = fieldXML.ChildNodes;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFField> kids
@@ -51,6 +54,7 @@ public class FDFField : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable
   }
 
   public virtual void WriteXML(global::System.IO.TextWriter output) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     output.Write("<field name=\"");
     output.Write(this.GetPartialFieldName());
     output.Write("\">\n");

@@ -143,7 +143,7 @@ public sealed class Hex {
   }
 
   static Hex() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(Hex));
     HEX_BYTES = new sbyte[] { unchecked((sbyte)('0')), unchecked((sbyte)('1')),
       unchecked((sbyte)('2')), unchecked((sbyte)('3')), unchecked((sbyte)('4')),
       unchecked((sbyte)('5')), unchecked((sbyte)('6')), unchecked((sbyte)('7')),

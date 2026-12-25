@@ -33,6 +33,7 @@ public class Type2CharStringParser {
 
   private void parseSequence(sbyte[] bytes, sbyte[][] globalSubrIndex, sbyte[][] localSubrIndex,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes);
     while (input.HasRemaining()) {

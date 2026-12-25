@@ -627,6 +627,6 @@ public class BruteForceParser : global::DripSharp.PdfCarton.Pdfparser.COSParser 
     OBJ_MARKER = new char[] { 'o', 'b', 'j' };
     TRAILER_MARKER = new char[] { 't', 'r', 'a', 'i', 'l', 'e', 'r' };
     OBJ_STREAM = new char[] { '/', 'O', 'b', 'j', 'S', 't', 'm' };
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(BruteForceParser));
   }
 }

@@ -101,6 +101,7 @@ public sealed class PDFieldFactory {
 
   private static string findFieldType(global::DripSharp.PdfCarton.Cos.COSDictionary dic,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> seen) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (!(seen.Add(dic))) {
       return default!;
     }

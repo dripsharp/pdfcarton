@@ -125,6 +125,6 @@ public class XObjImageValidator
 
   static XObjImageValidator() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Xobject.AbstractXObjValidator).TypeHandle);
-    LOGGER = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOGGER = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(XObjImageValidator));
   }
 }

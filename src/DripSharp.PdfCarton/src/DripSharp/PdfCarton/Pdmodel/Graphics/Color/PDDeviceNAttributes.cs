@@ -112,6 +112,6 @@ public sealed class PDDeviceNAttributes {
   }
 
   static PDDeviceNAttributes() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDDeviceNAttributes));
   }
 }

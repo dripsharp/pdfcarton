@@ -432,5 +432,27 @@ namespace CoreJ2K.Color
         {
             return src.GetTileCompWidth(t, c) * src.GetCompSubsX(c);
         }
+
+        // The position of the tile's first column and row in the upsampled image.
+        public override int GetCompULX(int c) =>
+            Upsample(src.GetCompULX(c), src.ImgULX, _subsX[c]);
+
+        public override int GetCompULY(int c) =>
+            Upsample(src.GetCompULY(c), src.ImgULY, _subsY[c]);
+
+        private static int Upsample(int position, int imageStart, int factor) =>
+            position == (imageStart + factor - 1) / factor ? imageStart : position * factor;
+
+        /// <summary>
+        /// Upsamples the components of a codestream that has no colour specification.
+        /// Returns <paramref name="src"/> when no component is subsampled.
+        /// </summary>
+        internal static BlkImgDataSrc WithoutColorSpace(BlkImgDataSrc src)
+        {
+            for (var c = 0; c < src.NumComps; ++c)
+                if (src.GetCompSubsX(c) != 1 || src.GetCompSubsY(c) != 1)
+                    return new Resampler(src, null!);
+            return src;
+        }
     }
 }

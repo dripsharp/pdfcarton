@@ -49,6 +49,7 @@ public class PDFCloneUtility {
   }
 
   private global::DripSharp.PdfCarton.Cos.COSBase cloneCOSBaseForNewDocument(global::DripSharp.PdfCarton.Cos.COSBase @base) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((@base is global::DripSharp.PdfCarton.Cos.COSObject)) {
       return this.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSBase>(((global::DripSharp.PdfCarton.Cos.COSObject)(@base!)).GetObject());
     }
@@ -142,6 +143,7 @@ public class PDFCloneUtility {
 
   private void cloneMergeCOSBase(global::DripSharp.PdfCarton.Cos.COSBase source,
     global::DripSharp.PdfCarton.Cos.COSBase target) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Cos.COSBase sourceBase
       = ((source is global::DripSharp.PdfCarton.Cos.COSObject)
       ? ((global::DripSharp.PdfCarton.Cos.COSObject)(source!)).GetObject() : source);
@@ -197,6 +199,6 @@ public class PDFCloneUtility {
   }
 
   static PDFCloneUtility() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFCloneUtility));
   }
 }

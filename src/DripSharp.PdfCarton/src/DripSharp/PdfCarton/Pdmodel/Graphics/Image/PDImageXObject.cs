@@ -518,7 +518,8 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
     }
     global::DripSharp.PdfCarton.Pdmodel.Common.PDStream stream = this.GetStream();
     try { {
-        global::DripSharp.PdfCarton.Cos.COSInputStream @is = stream.CreateInputStream();
+        global::DripSharp.PdfCarton.Cos.COSInputStream @is
+          = stream.GetCOSObject().createImageInputStream(global::DripSharp.PdfCarton.Filter.DecodeOptions.Default);
         global::System.Exception __dripsharpPrimary_748_29_0 = null!;
         try {
           global::DripSharp.PdfCarton.Filter.DecodeResult decodeResult = @is.GetDecodeResult();
@@ -544,6 +545,8 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
 
   private static global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage scaleImage(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image,
     int width, int height, int type, bool interpolate) {
+    // An image and a mask that are each within the limit can need more than it together.
+    global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(width, height);
     int imgWidth = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image);
     int imgHeight = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image);
     bool largeScale = (unchecked((width * height)) > unchecked((unchecked((3000 * 3000)) * ((type
@@ -664,11 +667,11 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
   }
 
   public global::System.IO.Stream CreateInputStream() {
-    return this.GetStream().CreateInputStream();
+    return this.CreateInputStream(global::DripSharp.PdfCarton.Filter.DecodeOptions.Default);
   }
 
   public global::System.IO.Stream CreateInputStream(global::DripSharp.PdfCarton.Filter.DecodeOptions options) {
-    return this.GetStream().CreateInputStream(options);
+    return this.GetStream().GetCOSObject().createImageInputStream(options);
   }
 
   public global::System.IO.Stream CreateInputStream(global::System.Collections.Generic.IList<string> stopFilters) {
@@ -785,7 +788,7 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
 
   static PDImageXObject() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Graphics.PDXObject).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDImageXObject));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

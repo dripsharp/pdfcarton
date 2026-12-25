@@ -471,6 +471,6 @@ public class Type1CharString {
   }
 
   static Type1CharString() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(Type1CharString));
   }
 }

@@ -198,7 +198,7 @@ public sealed class GlyphList {
   }
 
   static GlyphList() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GlyphList));
     DEFAULT = global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.GlyphList.load("glyphlist.txt",
       4281);
     ZAPF_DINGBATS

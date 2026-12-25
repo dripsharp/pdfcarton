@@ -64,6 +64,7 @@ public class XmpSerializer {
     global::System.Xml.XmlElement parent,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> fields,
     string resourceNS, string prefix, bool wrapWithProperty) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     bool usePrefix = ((prefix != default!) && !((prefix.Length == 0)));
     foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField field in fields) {
       if ((field is global::DripSharp.PdfCarton.Xmp.Type.AbstractSimpleProperty)) {

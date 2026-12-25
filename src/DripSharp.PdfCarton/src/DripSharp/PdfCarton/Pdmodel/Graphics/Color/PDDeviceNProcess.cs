@@ -69,6 +69,6 @@ public class PDDeviceNProcess {
   }
 
   static PDDeviceNProcess() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDDeviceNProcess));
   }
 }

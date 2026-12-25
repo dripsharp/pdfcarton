@@ -28,6 +28,7 @@ public class COSIncrement
   }
 
   private bool Collect(global::DripSharp.PdfCarton.Cos.COSBase @base) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (this.Contains(@base)) {
       return false;
     }
@@ -47,6 +48,7 @@ public class COSIncrement
   }
 
   private bool Collect(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Cos.COSUpdateState updateState = dictionary.GetUpdateState();
     if (((!(this.IsExcluded(dictionary)) && !(this.Contains(dictionary)))
       && updateState.IsUpdated())) {
@@ -81,6 +83,7 @@ public class COSIncrement
   }
 
   private bool Collect(global::DripSharp.PdfCarton.Cos.COSArray array) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Cos.COSUpdateState updateState = array.GetUpdateState();
     bool childDemandsParentUpdate = updateState.IsUpdated();
     foreach (global::DripSharp.PdfCarton.Cos.COSBase entry in array) {
@@ -96,6 +99,7 @@ public class COSIncrement
   }
 
   private void Collect(global::DripSharp.PdfCarton.Cos.COSObject @object) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (this.Contains(@object)) {
       return;
     }

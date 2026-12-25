@@ -25,7 +25,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
 
   static LegacyPDFStreamEngine() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Contentstream.PDFStreamEngine).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance; {
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(LegacyPDFStreamEngine)); {
       string path = "/org/apache/pdfbox/resources/glyphlist/additional.txt";
       try { {
           global::System.IO.Stream input

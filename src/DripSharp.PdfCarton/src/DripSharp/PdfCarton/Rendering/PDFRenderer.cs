@@ -115,6 +115,7 @@ public class PDFRenderer {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Maximum size of image exceeded (w * h * scale ^ 2) = ",
         widthPt), " * "), heightPt), " * "), scale), " ^ 2 > "), int.MaxValue));
     }
+    global::DripSharp.PdfCarton.PdfCartonSettings.CheckPageSize(widthPx, heightPx);
     int rotationAngle = page.GetRotation();
     int bimType;
     if (((imageType != global::DripSharp.PdfCarton.Rendering.ImageType.Argb)

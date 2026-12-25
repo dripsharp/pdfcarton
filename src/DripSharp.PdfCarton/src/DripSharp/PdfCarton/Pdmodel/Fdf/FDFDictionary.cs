@@ -392,7 +392,7 @@ public class FDFDictionary : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjec
   }
 
   static FDFDictionary() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(FDFDictionary));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

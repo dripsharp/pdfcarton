@@ -48,6 +48,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
   }
 
   public virtual object ParseNextToken() {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (base.Source.IsClosed()) {
       return default!;
     }
@@ -337,7 +338,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
 
   static PDFStreamParser() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdfparser.BaseParser).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFStreamParser));
     NUMBER_PATTERN = global::DripSharp.Runtime.JavaCompat.CompileRegex("^\\d*(\\.\\d*)?$");
   }
 }

@@ -33,6 +33,7 @@ public class PDFunctionType3 : global::DripSharp.PdfCarton.Pdmodel.Common.Functi
   }
 
   public override float[] Eval(float[] input) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Pdmodel.Common.Function.PDFunction function = default!;
     float x = input[0];
     global::DripSharp.PdfCarton.Pdmodel.Common.PDRange domain = this.GetDomainForInput(0);

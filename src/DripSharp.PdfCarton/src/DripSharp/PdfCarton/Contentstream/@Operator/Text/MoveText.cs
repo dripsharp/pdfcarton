@@ -57,6 +57,6 @@ public class MoveText : global::DripSharp.PdfCarton.Contentstream.@Operator.Oper
 
   static MoveText() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorProcessor).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(MoveText));
   }
 }

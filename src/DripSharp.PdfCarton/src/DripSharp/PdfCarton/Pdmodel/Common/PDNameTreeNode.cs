@@ -133,6 +133,7 @@ public abstract class PDNameTreeNode<T>
   }
 
   public virtual T GetValue(string name) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IDictionary<string, T> names = this.GetNames();
     if ((names != default!)) {
       return global::DripSharp.Runtime.JavaCompat.MapGet(names, name);
@@ -260,7 +261,7 @@ public abstract class PDNameTreeNode<T>
   }
 
   static PDNameTreeNode() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDNameTreeNode<>));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

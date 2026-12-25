@@ -134,7 +134,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
       }
       global::System.Collections.Generic.IList<object> type2seq = this.getParser().Parse(bytes,
         base.GlobalSubrIndex, this.getLocalSubrIndex(gid),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
         "%04x", cid));
       type2 = new global::DripSharp.PdfCarton.Fonts.Cff.CIDKeyedType2CharString(this.reader,
         this.GetName(), cid, gid, type2seq, this.getDefaultWidthX(gid), this.getNominalWidthX(gid));

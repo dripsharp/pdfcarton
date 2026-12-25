@@ -293,6 +293,7 @@ internal static class PdfCartonJpegSamples
             var count = segment[5];
             if (width == 0 || height == 0 || count == 0 || segment.Length < 6 + count * 3)
                 return false;
+            global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(width, height);
             progressive = isProgressive;
             components = new Component[count];
             for (var index = 0; index < count; index++)

@@ -44,6 +44,7 @@ public abstract class PDField : global::DripSharp.PdfCarton.Pdmodel.Common.COSOb
   }
 
   protected internal virtual global::DripSharp.PdfCarton.Cos.COSBase GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName key) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (this.dictionary.ContainsKey(key)) {
       return this.dictionary.GetDictionaryObject(key);
     } else {
@@ -166,6 +167,7 @@ public abstract class PDField : global::DripSharp.PdfCarton.Pdmodel.Common.COSOb
 
   internal virtual global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField findKid(string[] name,
     int nameIndex) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField retval = default!;
     global::DripSharp.PdfCarton.Cos.COSArray kids
       = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
@@ -209,6 +211,7 @@ public abstract class PDField : global::DripSharp.PdfCarton.Pdmodel.Common.COSOb
   }
 
   public virtual string GetFullyQualifiedName() {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     string finalName = this.GetPartialName();
     string parentName = ((this.parent != default!) ? this.parent.GetFullyQualifiedName()
       : (string)(default!));

@@ -163,6 +163,6 @@ public abstract class PDTriangleBasedShadingType
 
   static PDTriangleBasedShadingType() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShading).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDTriangleBasedShadingType));
   }
 }

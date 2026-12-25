@@ -363,7 +363,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
   }
 
   static PDCIDFont() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDCIDFont));
   }
 
   public abstract global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetBoundingBox();

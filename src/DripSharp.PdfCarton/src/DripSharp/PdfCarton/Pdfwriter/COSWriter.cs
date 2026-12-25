@@ -683,6 +683,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   public virtual void VisitFromArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     int count = 0;
     this.GetStandardOutput().Write(global::DripSharp.PdfCarton.Pdfwriter.COSWriter.ArrayOpen);
     for (global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Cos.COSBase> i
@@ -742,6 +743,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   public virtual void VisitFromDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary obj) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     this.detectPossibleSignature(obj);
     this.GetStandardOutput().Write(global::DripSharp.PdfCarton.Pdfwriter.COSWriter.DictOpen);
     this.GetStandardOutput().WriteEOL();
@@ -1082,7 +1084,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   static COSWriter() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSWriter));
     DictOpen = global::DripSharp.Runtime.JavaCompat.StringGetBytes("<<",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     DictClose = global::DripSharp.Runtime.JavaCompat.StringGetBytes(">>",
@@ -1120,9 +1122,9 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     Endstream = global::DripSharp.Runtime.JavaCompat.StringGetBytes("endstream",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     formatXrefOffset = new global::DripSharp.Runtime.JavaDecimalFormat("0000000000",
-      global::DripSharp.Runtime.JavaCompat.DecimalFormatSymbols(global::System.Globalization.CultureInfo.GetCultureInfo("en-US")));
+      global::DripSharp.Runtime.JavaCompat.DecimalFormatSymbols(global::System.Globalization.CultureInfo.InvariantCulture));
     formatXrefGeneration = new global::DripSharp.Runtime.JavaDecimalFormat("00000",
-      global::DripSharp.Runtime.JavaCompat.DecimalFormatSymbols(global::System.Globalization.CultureInfo.GetCultureInfo("en-US")));
+      global::DripSharp.Runtime.JavaCompat.DecimalFormatSymbols(global::System.Globalization.CultureInfo.InvariantCulture));
   }
 
   public virtual void VisitFromObject(global::DripSharp.PdfCarton.Cos.COSObject obj) {

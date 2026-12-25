@@ -166,6 +166,6 @@ public sealed class PDPageContentStream
 
   static PDPageContentStream() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.PDAbstractContentStream).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDPageContentStream));
   }
 }

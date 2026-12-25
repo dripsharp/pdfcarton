@@ -84,6 +84,7 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.Pdmodel.Common.COSOb
   }
 
   public virtual object GetValue(int? index) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> numbers = this.GetNumbers();
     if ((numbers != default!)) {
@@ -250,7 +251,7 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.Pdmodel.Common.COSOb
   }
 
   static PDNumberTreeNode() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDNumberTreeNode));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

@@ -122,6 +122,17 @@ public abstract class Filter {
     global::DripSharp.PdfCarton.Cos.COSDictionary parameters,
     global::DripSharp.PdfCarton.Filter.DecodeOptions options,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filter.DecodeResult> results) {
+    return Decode(encoded, filterList, parameters, options, results, 0);
+  }
+
+  /// <summary>Decodes an image, whose samples may need imageBytes more than other data.</summary>
+  internal static global::DripSharp.PdfCarton.IO.RandomAccessRead Decode(global::System.IO.Stream encoded,
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filter.Filter> filterList,
+    global::DripSharp.PdfCarton.Cos.COSDictionary parameters,
+    global::DripSharp.PdfCarton.Filter.DecodeOptions options,
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filter.DecodeResult> results,
+    long imageBytes) {
+    long encodedLength = global::DripSharp.PdfCarton.Filter.DecodeLimit.EncodedLength(encoded);
     long length = parameters.GetLong(global::DripSharp.PdfCarton.Cos.COSName.Length,
       (long)(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb));
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(filterList)) {
@@ -163,7 +174,8 @@ public abstract class Filter {
       randomAccessWriteBuffer
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer((int)((int)length));
       output
-        = new global::DripSharp.PdfCarton.IO.RandomAccessOutputStream(randomAccessWriteBuffer!);
+        = global::DripSharp.PdfCarton.Filter.DecodeLimit.Limit(new global::DripSharp.PdfCarton.IO.RandomAccessOutputStream(randomAccessWriteBuffer!),
+        encodedLength, imageBytes);
       try {
         global::DripSharp.PdfCarton.Filter.DecodeResult result
           = global::DripSharp.Runtime.JavaCompat.ListGet(filterList, i).Decode(input, output!,
@@ -180,6 +192,6 @@ public abstract class Filter {
   }
 
   static Filter() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(Filter));
   }
 }

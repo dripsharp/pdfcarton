@@ -82,6 +82,13 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
       options);
   }
 
+  /// <summary>Decodes an image, whose samples may need more than MaxDecodedStreamBytes.</summary>
+  internal global::DripSharp.PdfCarton.Cos.COSInputStream createImageInputStream(global::DripSharp.PdfCarton.Filter.DecodeOptions options) {
+    return global::DripSharp.PdfCarton.Cos.COSInputStream.create(this.getFilterList(), this,
+      this.CreateRawInputStream(), options,
+      global::DripSharp.PdfCarton.Filter.DecodeLimit.ImageBytes(this));
+  }
+
   public virtual global::DripSharp.PdfCarton.IO.RandomAccessRead CreateView() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filter.Filter> filterList
       = this.getFilterList();
@@ -280,6 +287,6 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
 
   static COSStream() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.COSDictionary).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSStream));
   }
 }

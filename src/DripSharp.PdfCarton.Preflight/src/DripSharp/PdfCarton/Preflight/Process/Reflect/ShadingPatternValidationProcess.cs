@@ -65,6 +65,6 @@ public class ShadingPatternValidationProcess
 
   static ShadingPatternValidationProcess() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess).TypeHandle);
-    LOGGER = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOGGER = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(ShadingPatternValidationProcess));
   }
 }

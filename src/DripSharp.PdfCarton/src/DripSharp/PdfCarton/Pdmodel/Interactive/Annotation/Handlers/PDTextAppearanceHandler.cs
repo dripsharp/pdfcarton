@@ -16,7 +16,7 @@ public class PDTextAppearanceHandler
 
   static PDTextAppearanceHandler() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.Handlers.PDAbstractAppearanceHandler).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDTextAppearanceHandler));
     SUPPORTED_NAMES = new global::System.Collections.Generic.HashSet<string>(); {
       global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.Handlers.PDTextAppearanceHandler.SUPPORTED_NAMES.Add(global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAnnotationText.NameNote);
       global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.Handlers.PDTextAppearanceHandler.SUPPORTED_NAMES.Add(global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAnnotationText.NameInsert);

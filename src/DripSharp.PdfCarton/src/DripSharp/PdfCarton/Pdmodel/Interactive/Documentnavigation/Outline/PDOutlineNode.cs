@@ -146,6 +146,7 @@ public abstract class PDOutlineNode
   }
 
   internal virtual void updateParentOpenCount(int delta) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineNode parent
       = this.getParent();
     if ((parent != default!)) {
@@ -170,6 +171,6 @@ public abstract class PDOutlineNode
 
   static PDOutlineNode() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Common.PDDictionaryWrapper).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDOutlineNode));
   }
 }

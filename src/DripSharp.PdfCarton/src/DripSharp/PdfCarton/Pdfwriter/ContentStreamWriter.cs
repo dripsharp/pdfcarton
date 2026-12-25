@@ -43,6 +43,7 @@ public class ContentStreamWriter {
   }
 
   private void writeObject(object o) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((o is global::DripSharp.PdfCarton.Cos.COSBase)) {
       this.writeObject((global::DripSharp.PdfCarton.Cos.COSBase)(o!));
     } else {
@@ -56,6 +57,7 @@ public class ContentStreamWriter {
   }
 
   private void writeObject(global::DripSharp.PdfCarton.Contentstream.@Operator.Operator op) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (global::DripSharp.Runtime.JavaCompat.Equals(op.GetName(),
       global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.BeginInlineImage)) {
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
@@ -96,6 +98,7 @@ public class ContentStreamWriter {
   }
 
   private void writeObject(global::DripSharp.PdfCarton.Cos.COSBase o) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((o is global::DripSharp.PdfCarton.Cos.COSString)) {
       global::DripSharp.PdfCarton.Pdfwriter.COSWriter.WriteString((global::DripSharp.PdfCarton.Cos.COSString)(o!),
         this.output);

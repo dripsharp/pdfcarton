@@ -354,7 +354,7 @@ public sealed class PDFontFactory {
   }
 
   static PDFontFactory() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFontFactory));
     TTF_HEADER = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)), unchecked((sbyte)(0)),
       unchecked((sbyte)(0)) };
   }

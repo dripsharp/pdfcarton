@@ -36,6 +36,7 @@ public class Type1CharStringParser {
   private global::System.Collections.Generic.IList<object> parse(sbyte[] bytes,
     global::System.Collections.Generic.IList<sbyte[]> subrs,
     global::System.Collections.Generic.IList<object> sequence) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes);
     while (input.HasRemaining()) {
@@ -227,6 +228,6 @@ public class Type1CharStringParser {
   }
 
   static Type1CharStringParser() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(Type1CharStringParser));
   }
 }

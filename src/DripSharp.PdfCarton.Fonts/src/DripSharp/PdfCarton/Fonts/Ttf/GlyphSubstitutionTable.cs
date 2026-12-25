@@ -765,7 +765,7 @@ public class GlyphSubstitutionTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
 
   static GlyphSubstitutionTable() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GlyphSubstitutionTable));
     WORDPATTERN = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompileRegex("\\w{4}");
   }
 }

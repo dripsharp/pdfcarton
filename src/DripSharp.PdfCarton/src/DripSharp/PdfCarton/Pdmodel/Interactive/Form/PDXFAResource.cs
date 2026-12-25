@@ -35,11 +35,17 @@ public sealed class PDXFAResource : global::DripSharp.PdfCarton.Pdmodel.Common.C
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_94_42_0 = null!;
       try {
+        global::DripSharp.PdfCarton.Filter.CombinedDecodeLimit limit
+          = new global::DripSharp.PdfCarton.Filter.CombinedDecodeLimit();
         for (int i = 1; (i < cosArray.Size()); i += 2) {
           global::DripSharp.PdfCarton.Cos.COSBase cosObj = cosArray.GetObject(i);
           if ((cosObj is global::DripSharp.PdfCarton.Cos.COSStream)) {
-            global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(baos,
-              global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDXFAResource.getBytesFromStream((global::DripSharp.PdfCarton.Cos.COSStream)(cosObj.GetCOSObject()!)));
+            global::DripSharp.PdfCarton.Cos.COSStream packet
+              = (global::DripSharp.PdfCarton.Cos.COSStream)(cosObj.GetCOSObject()!);
+            sbyte[] bytes
+              = global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDXFAResource.getBytesFromStream(packet);
+            limit.Add(packet, bytes.Length);
+            global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(baos, bytes);
           }
         }
         return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos);

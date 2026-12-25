@@ -164,6 +164,6 @@ public class FDFDocument : global::System.IDisposable {
   }
 
   static FDFDocument() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(FDFDocument));
   }
 }

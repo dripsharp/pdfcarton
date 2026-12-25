@@ -29,7 +29,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     = new global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace>();
 
   private readonly global::DripSharp.Runtime.JavaDecimalFormat formatDecimal
-    = global::DripSharp.Runtime.JavaDecimalFormat.GetNumberInstance(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"));
+    = global::DripSharp.Runtime.JavaDecimalFormat.GetNumberInstance(global::System.Globalization.CultureInfo.InvariantCulture);
 
   private readonly sbyte[] formatBuffer = new sbyte[32];
 
@@ -917,6 +917,6 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   }
 
   static PDAbstractContentStream() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDAbstractContentStream));
   }
 }

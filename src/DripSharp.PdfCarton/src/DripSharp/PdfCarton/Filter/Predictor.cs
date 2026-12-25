@@ -228,6 +228,8 @@ public sealed class Predictor {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Calculated row length is negative: ",
           this.rowLength));
       }
+      // Two rows are allocated before there is any data.
+      (@out as global::DripSharp.PdfCarton.Filter.LimitedOutputStream)?.Check(this.rowLength);
       this.predictorPerRow = (predictor >= 10);
       this.currentRow = new sbyte[this.rowLength];
       this.lastRow = new sbyte[this.rowLength];

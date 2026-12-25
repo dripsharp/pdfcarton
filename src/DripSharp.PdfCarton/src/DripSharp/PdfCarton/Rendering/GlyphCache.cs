@@ -74,6 +74,6 @@ internal sealed class GlyphCache {
   }
 
   static GlyphCache() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GlyphCache));
   }
 }

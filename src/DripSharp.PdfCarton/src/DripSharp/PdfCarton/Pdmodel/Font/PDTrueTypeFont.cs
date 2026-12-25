@@ -23,7 +23,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
 
   static PDTrueTypeFont() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDTrueTypeFont));
     INVERTED_MACOS_ROMAN = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, int>(250);
     {
       global::DripSharp.Runtime.JavaCompat.ForEach(global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.MacOSRomanEncoding.Instance.GetCodeToNameMap(),

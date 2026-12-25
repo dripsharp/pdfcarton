@@ -155,7 +155,7 @@ internal class SoftMask : global::DripSharp.Runtime.JavaPaint {
   }
 
   static SoftMask() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(SoftMask));
     ARGB_COLOR_MODEL
       = global::DripSharp.Runtime.PdfCartonFontCompat.GetColorModel(global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(1,
       1, global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB));

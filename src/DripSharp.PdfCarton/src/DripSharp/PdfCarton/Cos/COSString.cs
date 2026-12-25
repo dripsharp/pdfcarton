@@ -173,7 +173,7 @@ public sealed class COSString : global::DripSharp.PdfCarton.Cos.COSBase {
 
   static COSString() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.COSBase).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSString));
     ForceParsing
       = global::DripSharp.Runtime.JavaCompat.GetBoolean("org.apache.pdfbox.forceParsing");
   }

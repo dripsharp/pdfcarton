@@ -553,7 +553,7 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.Pdmodel.Font.
   }
 
   static FontMapperImpl() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(FontMapperImpl));
     fontCache = new global::DripSharp.PdfCarton.Pdmodel.Font.FontCache();
   }
 }

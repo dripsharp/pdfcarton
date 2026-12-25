@@ -194,6 +194,6 @@ public sealed class BlendComposite : global::DripSharp.Runtime.JavaComposite {
   }
 
   static BlendComposite() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(BlendComposite));
   }
 }

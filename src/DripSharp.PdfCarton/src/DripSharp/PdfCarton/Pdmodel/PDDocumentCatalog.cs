@@ -374,7 +374,7 @@ public class PDDocumentCatalog : global::DripSharp.PdfCarton.Pdmodel.Common.COSO
   }
 
   static PDDocumentCatalog() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDDocumentCatalog));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

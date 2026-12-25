@@ -51,6 +51,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
   }
 
   private void removeResources(global::DripSharp.PdfCarton.Cos.COSDictionary resources) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((resources == default!)) {
       return;
     }
@@ -139,11 +140,16 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
     if (((contentStream != default!)
       && global::DripSharp.PdfCarton.Cos.COSName.FlateDecode.Equals(contentStream.GetFilters()))) {
       try {
+        global::System.IO.Stream encoded = contentStream.CreateRawInputStream();
+        long allowed
+          = global::DripSharp.PdfCarton.PdfCartonSettings.AllowedDecodedBytes(global::DripSharp.PdfCarton.Filter.DecodeLimit.EncodedLength(encoded));
         global::DripSharp.PdfCarton.Filter.FlateFilterDecoderStream decoderStream
-          = new global::DripSharp.PdfCarton.Filter.FlateFilterDecoderStream(contentStream.CreateRawInputStream());
-        return new global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream(decoderStream);
-      } catch (global::System.IO.IOException) {
+          = new global::DripSharp.PdfCarton.Filter.FlateFilterDecoderStream(encoded);
+        return new global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream(new global::DripSharp.PdfCarton.Filter.LimitedInputStream(decoderStream,
+          allowed, global::DripSharp.PdfCarton.Pdmodel.PDPage.LOG));
+      } catch (global::System.IO.IOException e) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Pdmodel.PDPage.LOG,
+          (global::System.Exception)e,
           global::DripSharp.Runtime.JavaCompat.StringValueOf("skipped malformed content stream"));
         return new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.PdfCarton.Pdmodel.PDPage.DELIMITER);
       }
@@ -157,8 +163,9 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
     if ((contentStream != default!)) {
       try {
         return contentStream.CreateView();
-      } catch (global::System.IO.IOException) {
+      } catch (global::System.IO.IOException e) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Pdmodel.PDPage.LOG,
+          (global::System.Exception)e,
           global::DripSharp.Runtime.JavaCompat.StringValueOf("skipped malformed content stream"));
         return new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.PdfCarton.Pdmodel.PDPage.DELIMITER);
       }
@@ -176,16 +183,31 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.IO.RandomAccessRead> inputStreams
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.IO.RandomAccessRead>(unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(streams)
         * 2)));
-      global::DripSharp.Runtime.JavaCompat.ForEach(streams, (stream) => {
+      global::DripSharp.PdfCarton.Filter.CombinedDecodeLimit limit
+        = new global::DripSharp.PdfCarton.Filter.CombinedDecodeLimit();
+      foreach (global::DripSharp.PdfCarton.Cos.COSStream stream in streams) {
           try {
-            global::DripSharp.Runtime.JavaCompat.Add(inputStreams, stream.CreateView());
+            global::DripSharp.PdfCarton.IO.RandomAccessRead view = stream.CreateView();
+            try {
+              limit.Add(stream, view.Length());
+            } catch (global::System.IO.IOException) {
+              view.Dispose();
+              throw;
+            }
+            global::DripSharp.Runtime.JavaCompat.Add(inputStreams, view);
             global::DripSharp.Runtime.JavaCompat.Add(inputStreams,
             new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.PdfCarton.Pdmodel.PDPage.DELIMITER));
-          } catch (global::System.IO.IOException) {
+          } catch (global::DripSharp.PdfCarton.LimitExceededException e) {
+            // The rest can be the same stream, thousands of times: do not decode it.
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Pdmodel.PDPage.LOG,
+              (global::System.Exception)e, "Page contents cut off");
+            break;
+          } catch (global::System.IO.IOException e) {
+            global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Pdmodel.PDPage.LOG,
+            (global::System.Exception)e,
             global::DripSharp.Runtime.JavaCompat.StringValueOf("malformed substream of content stream skipped"));
           }
-        });
+        }
       if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(inputStreams)) {
         return new global::DripSharp.PdfCarton.IO.SequenceRandomAccessRead(inputStreams);
       }
@@ -549,7 +571,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
   }
 
   static PDPage() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDPage));
     DELIMITER = new sbyte[] { unchecked((sbyte)('\n')) };
   }
 

@@ -465,7 +465,7 @@ public abstract class PDAnnotation : global::DripSharp.PdfCarton.Pdmodel.Common.
   public virtual void ConstructAppearances() {}
 
   static PDAnnotation() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDAnnotation));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

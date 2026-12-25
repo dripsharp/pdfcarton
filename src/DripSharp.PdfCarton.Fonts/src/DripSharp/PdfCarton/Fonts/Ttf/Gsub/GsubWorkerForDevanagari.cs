@@ -275,7 +275,7 @@ public class GsubWorkerForDevanagari : global::DripSharp.PdfCarton.Fonts.Ttf.Gsu
   }
 
   static GsubWorkerForDevanagari() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GsubWorkerForDevanagari));
     FEATURES_IN_ORDER = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<string>("locl",
       "nukt", "akhn", "rphf",
       global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDevanagari.RKRF_FEATURE, "blwf",

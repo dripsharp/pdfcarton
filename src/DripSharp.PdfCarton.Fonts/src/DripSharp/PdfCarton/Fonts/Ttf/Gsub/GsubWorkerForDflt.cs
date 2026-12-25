@@ -68,7 +68,7 @@ public class GsubWorkerForDflt : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.Gsub
   }
 
   static GsubWorkerForDflt() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GsubWorkerForDflt));
     FEATURES_IN_ORDER = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<string>("ccmp",
       "liga", "clig", "calt");
   }

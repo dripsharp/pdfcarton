@@ -832,7 +832,7 @@ internal sealed class FileSystemFontProvider
 
   static FileSystemFontProvider() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.FontProvider).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(FileSystemFontProvider));
     SKIP_CHECKSUMS = global::DripSharp.Runtime.JavaCompat.Equals("true",
       global::DripSharp.Runtime.JavaCompat.GetProperty("pdfbox.fontcache.skipchecksums"));
   }

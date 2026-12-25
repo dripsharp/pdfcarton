@@ -36,6 +36,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.Pdmodel.Common.COSObject
   }
 
   private void findLabels(global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode node) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode> kids
       = node.GetKids();
     if ((kids != default!)) {

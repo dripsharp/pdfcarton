@@ -117,6 +117,6 @@ public class PDFTemplateCreator {
   }
 
   static PDFTemplateCreator() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFTemplateCreator));
   }
 }

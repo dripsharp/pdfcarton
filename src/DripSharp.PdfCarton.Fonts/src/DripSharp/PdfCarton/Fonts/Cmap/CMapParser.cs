@@ -40,6 +40,7 @@ public class CMapParser {
   }
 
   public virtual global::DripSharp.PdfCarton.Fonts.Cmap.CMap Parse(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap result
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMap();
     object previousToken = default!;
@@ -397,6 +398,7 @@ public class CMapParser {
   }
 
   private object parseNextToken(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     int nextByte = randomAccessRead.Read();
     while (((((nextByte == 9) || (nextByte == 32)) || (nextByte == 13)) || (nextByte == 10))) {
       nextByte = randomAccessRead.Read();

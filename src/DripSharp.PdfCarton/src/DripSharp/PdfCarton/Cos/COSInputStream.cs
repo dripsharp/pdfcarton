@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Cos;
 public sealed class COSInputStream : global::DripSharp.Runtime.JavaFilterInputStream {
   internal static global::DripSharp.PdfCarton.Cos.COSInputStream create(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filter.Filter> filters,
     global::DripSharp.PdfCarton.Cos.COSDictionary parameters, global::System.IO.Stream @in,
-    global::DripSharp.PdfCarton.Filter.DecodeOptions options) {
+    global::DripSharp.PdfCarton.Filter.DecodeOptions options, long imageBytes = 0) {
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(filters)) {
       return new global::DripSharp.PdfCarton.Cos.COSInputStream(@in,
         (global::DripSharp.PdfCarton.Filter.DecodeResult)default!);
@@ -20,7 +20,7 @@ public sealed class COSInputStream : global::DripSharp.Runtime.JavaFilterInputSt
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Filter.DecodeResult>(global::DripSharp.Runtime.JavaCompat.CollectionCount(filters));
     global::DripSharp.PdfCarton.IO.RandomAccessRead decoded
       = global::DripSharp.PdfCarton.Filter.Filter.Decode(@in, filters, parameters, options,
-      results);
+      results, imageBytes);
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(results)) {
       return new global::DripSharp.PdfCarton.Cos.COSInputStream(@in,
         (global::DripSharp.PdfCarton.Filter.DecodeResult)default!);

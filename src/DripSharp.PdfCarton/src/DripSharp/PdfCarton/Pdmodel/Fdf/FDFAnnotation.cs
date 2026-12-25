@@ -608,6 +608,7 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.Pdmodel.Common
   }
 
   private string richContentsToString(global::System.Xml.XmlNode node, bool root) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     global::System.Xml.XmlNodeList nodelist = node.ChildNodes;
     for (int i__1003_18 = 0; (i__1003_18 < nodelist.Count); i__1003_18++) {
@@ -651,7 +652,7 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.Pdmodel.Common
   }
 
   static FDFAnnotation() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(FDFAnnotation));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

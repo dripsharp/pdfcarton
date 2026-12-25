@@ -43,7 +43,7 @@ public abstract class NativeFontDirFinder
   protected internal abstract string[] GetSearchableDirectories();
 
   static NativeFontDirFinder() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(NativeFontDirFinder));
   }
 
   public NativeFontDirFinder() {}

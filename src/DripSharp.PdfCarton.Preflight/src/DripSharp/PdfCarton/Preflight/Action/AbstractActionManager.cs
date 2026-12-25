@@ -50,10 +50,12 @@ public abstract class AbstractActionManager {
   }
 
   public virtual bool Valid() {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     return this.Valid(false);
   }
 
   public virtual bool Valid(bool additionalActionAuth) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((this.IsAdditionalAction() && !additionalActionAuth)) {
       this.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionForbiddenAdditionalAction,
         "Additional Action are forbidden"));

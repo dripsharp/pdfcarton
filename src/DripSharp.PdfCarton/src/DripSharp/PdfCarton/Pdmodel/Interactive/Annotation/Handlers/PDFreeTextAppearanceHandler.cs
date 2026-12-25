@@ -398,7 +398,7 @@ public class PDFreeTextAppearanceHandler
 
   static PDFreeTextAppearanceHandler() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.Handlers.PDAbstractAppearanceHandler).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFreeTextAppearanceHandler));
     COLOR_PATTERN
       = global::DripSharp.Runtime.JavaCompat.CompileRegex("color:\\s*+#([0-9a-fA-F]{6})");
   }

@@ -198,7 +198,7 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
   }
 
   static GsubWorkerForBengali() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GsubWorkerForBengali));
     FEATURES_IN_ORDER = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<string>("locl",
       "nukt", "akhn", "rphf", "blwf", "pstf", "half", "vatu", "cjct",
       global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.INIT_FEATURE, "pres", "abvs",

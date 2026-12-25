@@ -133,6 +133,6 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.Runtime.JavaFil
   }
 
   static FlateFilterDecoderStream() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(FlateFilterDecoderStream));
   }
 }

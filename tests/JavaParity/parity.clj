@@ -170,26 +170,35 @@
     (catch Exception error
       {:area area :rows 0 :problems [(ex-message error)]})))
 
-(let [names (set *command-line-args*)
-      unknown (remove (set (map :area areas)) names)
-      chosen (filter #(or (empty? names) (names (:area %))) areas)]
-  (when (seq unknown)
-    (println "Unknown area:" (str/join ", " unknown))
-    (println "Areas:" (str/join ", " (map :area areas)))
-    (System/exit 2))
+(defn prepare!
+  "Runs `fetches`, then builds. Exits if something fails."
+  [& fetches]
   (try
-    (fetch-pdfbox!)
-    (fetch-jars!)
+    (run! #(%) fetches)
     (build!)
     (catch Exception error
-      (println (ex-message error))
-      (System/exit 1)))
-  (let [results (doall (mapcat #(doall (pmap run-area %)) (partition-all 4 chosen)))]
-    (doseq [{:keys [area rows problems notes]} results]
-      (println (format "%-13s %4d rows  %s" area rows
-                       (if (seq problems) (str (count problems) " problem(s)") "ok")))
-      (run! println notes)
-      (run! #(println (str "- " %)) problems))
-    (println (reduce + (map :rows results)) "rows compared")
-    (shutdown-agents)
-    (System/exit (if (some (comp seq :problems) results) 1 0))))
+      (println (ex-message (or (ex-cause error) error)))
+      (System/exit 1))))
+
+(defn -main [& args]
+  (let [names (set args)
+        unknown (remove (set (map :area areas)) names)
+        chosen (filter #(or (empty? names) (names (:area %))) areas)]
+    (when (seq unknown)
+      (println "Unknown area:" (str/join ", " unknown))
+      (println "Areas:" (str/join ", " (map :area areas)))
+      (System/exit 2))
+    (prepare! fetch-pdfbox! fetch-jars!)
+    (let [results (doall (mapcat #(doall (pmap run-area %)) (partition-all 4 chosen)))]
+      (doseq [{:keys [area rows problems notes]} results]
+        (println (format "%-13s %4d rows  %s" area rows
+                         (if (seq problems) (str (count problems) " problem(s)") "ok")))
+        (run! println notes)
+        (run! #(println (str "- " %)) problems))
+      (println (reduce + (map :rows results)) "rows compared")
+      (shutdown-agents)
+      (System/exit (if (some (comp seq :problems) results) 1 0)))))
+
+;; corpus.clj loads this file for its functions.
+(when (= *file* (System/getProperty "babashka.file"))
+  (apply -main *command-line-args*))

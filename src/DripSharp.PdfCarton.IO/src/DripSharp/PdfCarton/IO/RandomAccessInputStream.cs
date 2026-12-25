@@ -73,6 +73,6 @@ public class RandomAccessInputStream : global::DripSharp.Runtime.JavaInputStream
   }
 
   static RandomAccessInputStream() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(RandomAccessInputStream));
   }
 }

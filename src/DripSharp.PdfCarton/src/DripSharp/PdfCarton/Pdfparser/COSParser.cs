@@ -965,6 +965,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
 
   private int checkPagesDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary pagesDict,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSObject> set) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Cos.COSArray kidsArray
       = pagesDict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
     int numberOfPages = 0;
@@ -1324,6 +1325,6 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.J)) };
     EofMarker = new char[] { '%', '%', 'E', 'O', 'F' };
     ObjMarker = new char[] { 'o', 'b', 'j' };
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSParser));
   }
 }

@@ -67,11 +67,6 @@ namespace CoreJ2K.j2k.image
         /// <summary>The number of fraction bits in the casted ints </summary>
         private int fp;
 
-        // Grow-only scratch buffers for type-conversion paths.
-        // Avoids a new float[]/int[] allocation per block on every INT↔FLOAT conversion.
-        private float[]? _scratchFloat;
-        private int[]? _scratchInt;
-
         /// <summary> Constructs a new ImgDataConverter object that operates on the specified
         /// source of image data.
         /// 
@@ -328,15 +323,12 @@ namespace CoreJ2K.j2k.image
                     int[] srcIArr;
 
                     // Get data array from resulting blk.
-                    // Prefer caller's existing buffer; fall back to grow-only scratch
-                    // to avoid per-block allocation.
+                    // Use the block's own buffer, or give it one of its own. Callers hold
+                    // the blocks of several components at once, so blocks must not share.
                     farr = (float[])blk.Data;
                     if (farr == null || farr.Length < w * h)
                     {
-                        int needF = w * h;
-                        if (_scratchFloat == null || _scratchFloat.Length < needF)
-                            _scratchFloat = new float[needF];
-                        farr = _scratchFloat;
+                        farr = new float[w * h];
                         blk.Data = farr;
                     }
 
@@ -384,15 +376,12 @@ namespace CoreJ2K.j2k.image
                     float[] srcFArr;
 
                     // Get data array from resulting blk.
-                    // Prefer caller's existing buffer; fall back to grow-only scratch
-                    // to avoid per-block allocation.
+                    // Use the block's own buffer, or give it one of its own. Callers hold
+                    // the blocks of several components at once, so blocks must not share.
                     iarr = (int[])blk.Data;
                     if (iarr == null || iarr.Length < w * h)
                     {
-                        int needI = w * h;
-                        if (_scratchInt == null || _scratchInt.Length < needI)
-                            _scratchInt = new int[needI];
-                        iarr = _scratchInt;
+                        iarr = new int[w * h];
                         blk.Data = iarr;
                     }
                     blk.scanw = srcBlk.w;
