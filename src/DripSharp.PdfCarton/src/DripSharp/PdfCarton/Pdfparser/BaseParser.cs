@@ -25,6 +25,23 @@ public abstract class BaseParser {
 
   private int recursionDepth = 0;
 
+  // Reused for one token after the other. Reading a number, name or string
+  // never reads another one before it is done.
+  private protected readonly global::System.Text.StringBuilder TokenBuffer
+    = new global::System.Text.StringBuilder();
+
+  private readonly global::DripSharp.Runtime.JavaByteArrayOutputStream byteBuffer
+    = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
+
+  private global::DripSharp.Runtime.JavaByteArrayOutputStream emptyByteBuffer() {
+    if ((this.byteBuffer.Capacity > 65536)) {
+      this.byteBuffer.SetLength(0);
+      this.byteBuffer.Capacity = 0;
+    }
+    this.byteBuffer.SetLength(0);
+    return this.byteBuffer;
+  }
+
   private readonly global::System.Collections.Generic.IDictionary<long,
     global::DripSharp.PdfCarton.Cos.COSObjectKey> keyCache
     = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<long,
@@ -366,8 +383,7 @@ public abstract class BaseParser {
           nextChar), "' at offset "), this.Source.GetPosition()));
       }
     }
-    global::DripSharp.Runtime.JavaByteArrayOutputStream @out
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
+    global::DripSharp.Runtime.JavaByteArrayOutputStream @out = this.emptyByteBuffer();
     int braces = 1;
     int c = this.Source.Read();
     while (((braces > 0) && (c != unchecked(-1)))) {
@@ -387,22 +403,22 @@ public abstract class BaseParser {
           if (((int)ch == (int)'\\')) {
             char next = unchecked((char)(unchecked((char)(this.Source.Read()))));
             switch (next) {
-              case var __case_581_26_0 when __case_581_26_0 == 'n':
+              case 'n':
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)('\n'));
                 break;
-              case var __case_584_26_0 when __case_584_26_0 == 'r':
+              case 'r':
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)('\r'));
                 break;
-              case var __case_587_26_0 when __case_587_26_0 == 't':
+              case 't':
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)('\t'));
                 break;
-              case var __case_590_26_0 when __case_590_26_0 == 'b':
+              case 'b':
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)('\b'));
                 break;
-              case var __case_593_26_0 when __case_593_26_0 == 'f':
+              case 'f':
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)('\f'));
                 break;
-              case var __case_596_26_0 when __case_596_26_0 == ')':
+              case ')':
                 braces = this.checkForEndOfString(braces);
                 if ((braces != 0)) {
                   global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)(next));
@@ -410,8 +426,8 @@ public abstract class BaseParser {
                   global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)('\\'));
                 }
                 break;
-              case var __case_608_26_0 when __case_608_26_0 == '(':
-              case var __case_609_26_0 when __case_609_26_0 == '\\':
+              case '(':
+              case '\\':
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, (int)(next));
                 break;
                 case var __case_612_26_0 when __case_612_26_0
@@ -424,14 +440,14 @@ public abstract class BaseParser {
                 }
                 nextc = c;
                 break;
-              case var __case_622_26_0 when __case_622_26_0 == '0':
-              case var __case_623_26_0 when __case_623_26_0 == '1':
-              case var __case_624_26_0 when __case_624_26_0 == '2':
-              case var __case_625_26_0 when __case_625_26_0 == '3':
-              case var __case_626_26_0 when __case_626_26_0 == '4':
-              case var __case_627_26_0 when __case_627_26_0 == '5':
-              case var __case_628_26_0 when __case_628_26_0 == '6':
-              case var __case_629_26_0 when __case_629_26_0 == '7':
+              case '0':
+              case '1':
+              case '2':
+              case '3':
+              case '4':
+              case '5':
+              case '6':
+              case '7':
                 global::System.Text.StringBuilder octal = new global::System.Text.StringBuilder();
                 octal.Append(next);
                 c = this.Source.Read();
@@ -591,17 +607,17 @@ public abstract class BaseParser {
         == global::DripSharp.PdfCarton.Pdfparser.BaseParser.AsciiCr:
       case var __case_857_14_0 when __case_857_14_0
         == global::DripSharp.PdfCarton.Pdfparser.BaseParser.AsciiLf:
-      case var __case_858_14_0 when __case_858_14_0 == 9:
-      case var __case_859_14_0 when __case_859_14_0 == '>':
-      case var __case_860_14_0 when __case_860_14_0 == '<':
-      case var __case_861_14_0 when __case_861_14_0 == '[':
-      case var __case_862_14_0 when __case_862_14_0 == '/':
-      case var __case_863_14_0 when __case_863_14_0 == ']':
-      case var __case_864_14_0 when __case_864_14_0 == ')':
-      case var __case_865_14_0 when __case_865_14_0 == '(':
-      case var __case_866_14_0 when __case_866_14_0 == 0:
-      case var __case_867_14_0 when __case_867_14_0 == '\f':
-      case var __case_868_14_0 when __case_868_14_0 == '%':
+      case 9:
+      case '>':
+      case '<':
+      case '[':
+      case '/':
+      case ']':
+      case ')':
+      case '(':
+      case 0:
+      case '\f':
+      case '%':
       case var __case_869_14_0 when __case_869_14_0 == unchecked(-1):
         return true;
       default:
@@ -611,8 +627,7 @@ public abstract class BaseParser {
 
   protected internal virtual global::DripSharp.PdfCarton.Cos.COSName ParseCOSName() {
     this.ReadExpectedChar('/');
-    global::DripSharp.Runtime.JavaByteArrayOutputStream buffer
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
+    global::DripSharp.Runtime.JavaByteArrayOutputStream buffer = this.emptyByteBuffer();
     int c = this.Source.Read();
     while (!(this.IsEndOfName(c))) {
       int ch = c;
@@ -678,7 +693,7 @@ public abstract class BaseParser {
       char c
         = unchecked((char)(unchecked((char)(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Peek()))));
       switch (c) {
-        case var __case_982_15_0 when __case_982_15_0 == '<':
+        case '<':
           this.Source.Read();
           c
             = unchecked((char)(unchecked((char)(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Peek()))));
@@ -686,22 +701,22 @@ public abstract class BaseParser {
           return (((int)c == (int)'<')
             ? (global::DripSharp.PdfCarton.Cos.COSBase)(this.ParseCOSDictionary(true))
             : (global::DripSharp.PdfCarton.Cos.COSBase)(this.ParseCOSString()));
-        case var __case_989_15_0 when __case_989_15_0 == '[':
+        case '[':
           return this.ParseCOSArray();
-        case var __case_992_15_0 when __case_992_15_0 == '(':
+        case '(':
           return this.ParseCOSString();
-        case var __case_994_15_0 when __case_994_15_0 == '/':
+        case '/':
           return this.ParseCOSName();
-        case var __case_997_15_0 when __case_997_15_0 == 'n':
+        case 'n':
           this.ReadExpectedString(global::DripSharp.PdfCarton.Pdfparser.BaseParser.NULL, false);
           return global::DripSharp.PdfCarton.Cos.COSNull.Null;
-        case var __case_1001_15_0 when __case_1001_15_0 == 't':
+        case 't':
           this.ReadExpectedString(global::DripSharp.PdfCarton.Pdfparser.BaseParser.TRUE, false);
           return global::DripSharp.PdfCarton.Cos.COSBoolean.True;
-        case var __case_1004_15_0 when __case_1004_15_0 == 'f':
+        case 'f':
           this.ReadExpectedString(global::DripSharp.PdfCarton.Pdfparser.BaseParser.FALSE, false);
           return global::DripSharp.PdfCarton.Cos.COSBoolean.False;
-        case var __case_1007_15_0 when __case_1007_15_0 == 'R':
+        case 'R':
           this.Source.Read();
           return new global::DripSharp.PdfCarton.Cos.COSObject((global::DripSharp.PdfCarton.Cos.COSBase)default!);
         case var __case_1010_21_0 when __case_1010_21_0 == unchecked((char)(unchecked(-1))):
@@ -743,7 +758,7 @@ public abstract class BaseParser {
   }
 
   private global::DripSharp.PdfCarton.Cos.COSNumber parseCOSNumber() {
-    global::System.Text.StringBuilder buf = new global::System.Text.StringBuilder();
+    global::System.Text.StringBuilder buf = this.TokenBuffer.Clear();
     int ic = this.Source.Read();
     char c = unchecked((char)(unchecked((char)(ic))));
     while ((((((global::DripSharp.Runtime.JavaCompat.IsDigit(c) || ((int)c == (int)'-')) || ((int)c
@@ -765,7 +780,7 @@ public abstract class BaseParser {
 
   protected internal virtual string ReadString() {
     this.SkipSpaces();
-    global::System.Text.StringBuilder buffer = new global::System.Text.StringBuilder();
+    global::System.Text.StringBuilder buffer = this.TokenBuffer.Clear();
     int c = this.Source.Read();
     while (!(this.IsEndOfName(c))) {
       buffer.Append(unchecked((char)(unchecked((char)(c)))));
@@ -866,20 +881,8 @@ public abstract class BaseParser {
   }
 
   protected internal static bool IsWhitespace(int c) {
-    switch (c) {
-      case var __case_1306_14_0 when __case_1306_14_0 == 0:
-      case var __case_1307_14_0 when __case_1307_14_0 == 9:
-      case var __case_1308_14_0 when __case_1308_14_0 == 12:
-        case var __case_1309_14_0 when __case_1309_14_0
-          == global::DripSharp.PdfCarton.Pdfparser.BaseParser.AsciiLf:
-        case var __case_1310_14_0 when __case_1310_14_0
-          == global::DripSharp.PdfCarton.Pdfparser.BaseParser.AsciiCr:
-        case var __case_1311_14_0 when __case_1311_14_0
-          == global::DripSharp.PdfCarton.Pdfparser.BaseParser.ASCII_SPACE:
-        return true;
-      default:
-        return false;
-    }
+    // Bits 0, 9 (tab), 10 (LF), 12 (FF), 13 (CR) and 32 (space).
+    return ((unchecked((uint)(c)) <= 32) && (((0x100003601UL >> c) & 1) != 0));
   }
 
   protected internal virtual bool IsSpace() {

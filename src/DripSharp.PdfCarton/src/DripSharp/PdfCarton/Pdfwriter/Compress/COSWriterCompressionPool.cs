@@ -102,13 +102,15 @@ public class COSWriterCompressionPool {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> cosBaseListNext
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSBase>();
     foreach (global::DripSharp.PdfCarton.Cos.COSBase cosBase in cosBaseList) {
-      global::DripSharp.Runtime.JavaCompat.AddAll(cosBaseListNext, this.addStructure(cosBase));
+      this.addStructure(cosBase, cosBaseListNext);
     }
     cosBaseList.Clear();
     return cosBaseListNext;
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> addStructure(global::DripSharp.PdfCarton.Cos.COSBase current) {
+  // Adds the elements of current still to be visited to next.
+  private void addStructure(global::DripSharp.PdfCarton.Cos.COSBase current,
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> next) {
     global::DripSharp.PdfCarton.Cos.COSBase @base = current;
     if ((!(current.IsDirect()) && ((current is global::DripSharp.PdfCarton.Cos.COSDictionary)
       || (current is global::DripSharp.PdfCarton.Cos.COSArray)))) {
@@ -121,25 +123,20 @@ public class COSWriterCompressionPool {
         }
       }
     }
-    if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
-      return this.getElements(global::DripSharp.Runtime.JavaCompat.ToListValues<global::DripSharp.PdfCarton.Cos.COSBase>(((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).ToList()));
-    } else {
-      if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-        return this.getElements(((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!)).GetValues());
+    if (@base is global::DripSharp.PdfCarton.Cos.COSArray array) {
+      for (int i = 0; i < array.Size(); i++) {
+        global::DripSharp.PdfCarton.Cos.COSBase element = array.Get(i);
+        if (this.filterElement(element)) {
+          next.Add(element);
+        }
+      }
+    } else if (@base is global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
+      foreach (global::DripSharp.PdfCarton.Cos.COSBase element in dictionary.GetValues()) {
+        if (this.filterElement(element)) {
+          next.Add(element);
+        }
       }
     }
-    return global::System.Array.Empty<global::DripSharp.PdfCarton.Cos.COSBase>();
-  }
-
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> getElements(global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Cos.COSBase> elements) {
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> relevantElements
-      = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSBase>();
-    foreach (global::DripSharp.PdfCarton.Cos.COSBase element in elements) {
-      if (this.filterElement(element)) {
-        global::DripSharp.Runtime.JavaCompat.Add(relevantElements, element);
-      }
-    }
-    return relevantElements;
   }
 
   private bool filterElement(global::DripSharp.PdfCarton.Cos.COSBase element) {
@@ -157,12 +154,12 @@ public class COSWriterCompressionPool {
       }
       return (@object != default!);
     } else {
-      if (((element is global::DripSharp.PdfCarton.Cos.COSArray)
-        || ((element is global::DripSharp.PdfCarton.Cos.COSDictionary)
-        && !global::DripSharp.Runtime.JavaCompat.CollectionContains(this.allDirectObjects,
-        element)))) {
+      if (element is global::DripSharp.PdfCarton.Cos.COSArray) {
         this.allDirectObjects.Add(element);
         return true;
+      }
+      if (element is global::DripSharp.PdfCarton.Cos.COSDictionary) {
+        return this.allDirectObjects.Add(element);
       }
     }
     return false;

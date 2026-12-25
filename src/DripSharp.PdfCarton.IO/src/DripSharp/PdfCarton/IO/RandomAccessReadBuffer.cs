@@ -290,6 +290,10 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
   }
 
   public virtual int Peek() {
+    if (((this.CurrentBuffer != default!) && (this.Pointer < this.Size)
+      && (this.CurrentBufferPointer < this.ChunkSize))) {
+      return (this.CurrentBuffer.get(this.CurrentBufferPointer) & 255);
+    }
     int result = this.Read();
     if ((result != unchecked(-1))) {
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).Rewind(1);
@@ -321,6 +325,14 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
   }
 
   public virtual void Rewind(int bytes) {
+    if (((this.CurrentBuffer != default!) && (bytes >= 0) && (bytes <= this.CurrentBufferPointer)
+      && (this.CurrentBufferPointer <= this.Pointer))) {
+      // Stays in the same chunk.
+      this.Pointer -= bytes;
+      this.CurrentBufferPointer -= bytes;
+      this.CurrentBuffer.position(this.CurrentBufferPointer);
+      return;
+    }
     this.Seek(unchecked((this.GetPosition() - bytes)));
   }
 

@@ -425,7 +425,7 @@ public abstract class PDFStreamEngine {
       }
       global::DripSharp.PdfCarton.Util.Matrix ctm = state.GetCurrentTransformationMatrix();
       global::DripSharp.PdfCarton.Util.Matrix textRenderingMatrix
-        = parameters.Multiply(textMatrix).Multiply(ctm);
+        = global::DripSharp.PdfCarton.Util.Matrix.Multiply(parameters, textMatrix, ctm);
       if (font.IsVertical()) {
         global::DripSharp.PdfCarton.Util.Vector v = font.GetPositionVector(code);
         textRenderingMatrix.Translate(v);

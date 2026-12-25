@@ -172,10 +172,10 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike {
   }
 
   public virtual float GetWidth(int code) {
-    float? width = global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.codeToWidthMap, code);
-    if ((width != default!)) {
-      return global::DripSharp.Runtime.JavaCompat.UnboxObject<float>(width);
+    if (this.codeToWidthMap.TryGetValue(code, out float knownWidth)) {
+      return knownWidth;
     }
+    float? width;
     if (((this.Dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Widths) != default!)
       || this.Dict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.MissingWidth))) {
       int firstChar = this.Dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.FirstChar,

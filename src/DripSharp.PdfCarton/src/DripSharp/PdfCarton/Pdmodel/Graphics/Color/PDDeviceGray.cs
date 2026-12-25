@@ -51,16 +51,16 @@ public sealed class PDDeviceGray
       global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB);
     global::DripSharp.Runtime.JavaRaster dstRaster
       = global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(image);
-    int[] gray = new int[1];
-    int[] rgb = new int[3];
+    int[] gray = new int[width];
+    int[] rgb = new int[checked(width * 3)];
     for (int y = 0; (y < height); y++) {
+      raster.GetPixels(0, y, width, 1, gray);
       for (int x = 0; (x < width); x++) {
-        raster.GetPixel(x, y, gray);
-        rgb[0] = gray[0];
-        rgb[1] = gray[0];
-        rgb[2] = gray[0];
-        dstRaster.SetPixel(x, y, rgb);
+        rgb[x * 3] = gray[x];
+        rgb[x * 3 + 1] = gray[x];
+        rgb[x * 3 + 2] = gray[x];
       }
+      dstRaster.SetPixels(0, y, width, 1, rgb);
     }
     return image;
   }

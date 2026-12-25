@@ -149,9 +149,8 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
 
   protected internal global::System.Collections.Generic.List<global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition>> CharactersByArticle;
 
-  private readonly global::System.Collections.Generic.IDictionary<string,
-    global::DripSharp.Runtime.JavaTreeMap<float,
-    global::System.Collections.Generic.SortedSet<float>>> characterListMapping;
+  private readonly global::System.Collections.Generic.Dictionary<string,
+    global::DripSharp.PdfCarton.Text.GlyphPositions> characterListMapping;
 
   protected internal global::DripSharp.PdfCarton.Pdmodel.PDDocument Document = null!;
 
@@ -191,9 +190,8 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     this.actualText = default!;
     this.CharactersByArticle
       = new global::System.Collections.Generic.List<global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition>>();
-    this.characterListMapping = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
-      global::DripSharp.Runtime.JavaTreeMap<float,
-      global::System.Collections.Generic.SortedSet<float>>>();
+    this.characterListMapping = new global::System.Collections.Generic.Dictionary<string,
+      global::DripSharp.PdfCarton.Text.GlyphPositions>();
     this.listOfPatterns = default!;
 
     this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Markedcontent.BeginMarkedContentSequenceWithProperties(this));
@@ -392,7 +390,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       }
       this.StartArticle();
       startOfArticle = true;
-      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem> line
+      global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem> line
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem>();
       global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Text.TextPosition> textIter
         = global::DripSharp.Runtime.JavaCompat.Iterator(textList);
@@ -425,7 +423,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
           positionWidth = position.GetWidth();
           positionHeight = position.GetHeight();
         }
-        int wordCharCount = position.GetIndividualWidths().Length;
+        int wordCharCount = position.IndividualWidthCount;
         float wordSpacing = position.GetWidthOfSpace();
         float deltaSpace;
         if (((global::DripSharp.Runtime.JavaCompat.CompareFloat(wordSpacing, (float)(0)) == 0)
@@ -479,8 +477,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
             || ((lastPosition!.GetTextPosition().GetUnicode() != default!)
             && !global::DripSharp.Runtime.JavaCompat.StringEndsWith(lastPosition!.GetTextPosition().GetUnicode(),
             this.wordSeparator))))) {
-            global::DripSharp.Runtime.JavaCompat.Add(line,
-              global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem.GetWordSeparator());
+            line.Add(default);
           }
           if ((global::System.Math.Abs((position.GetX()
             - lastPosition!.GetTextPosition().GetX())) > (wordSpacing + deltaSpace))) {
@@ -500,8 +497,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
           if ((startOfPage && (lastPosition! == default!))) {
             this.WriteParagraphStart();
           }
-          global::DripSharp.Runtime.JavaCompat.Add(line,
-            new global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem(position));
+          line.Add(new global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem(position));
         }
         maxHeightForLine = global::System.Math.Max(maxHeightForLine, positionHeight);
         minYTopForLine = global::System.Math.Min(minYTopForLine, (positionY - positionHeight));
@@ -637,31 +633,14 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       string textCharacter = text.GetUnicode();
       float textX = text.GetX();
       float textY = text.GetY();
-      global::DripSharp.Runtime.JavaTreeMap<float,
-        global::System.Collections.Generic.SortedSet<float>> sameTextCharacters
-        = global::DripSharp.Runtime.JavaCompat.ComputeIfAbsent(this.characterListMapping,
-        textCharacter, (k) => new global::DripSharp.Runtime.JavaTreeMap<float,
-        global::System.Collections.Generic.SortedSet<float>>());
-      bool suppressCharacter = false;
-      float tolerance = ((float)(((float)(text.GetWidth()) / textCharacter.Length)) / (float)3.0F);
-      global::System.Collections.Generic.IDictionary<float,
-        global::System.Collections.Generic.SortedSet<float>> xMatches
-        = global::DripSharp.Runtime.JavaCompat.SortedSubMap(sameTextCharacters, (textX - tolerance),
-        (textX + tolerance));
-      foreach (global::System.Collections.Generic.SortedSet<float> xMatch in xMatches.Values) {
-        global::System.Collections.Generic.ISet<float> yMatches
-          = global::DripSharp.Runtime.JavaCompat.SortedSubSet(xMatch, (textY - tolerance), (textY
-          + tolerance));
-        if (!global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(yMatches)) {
-          suppressCharacter = true;
-          break;
-        }
+      if (!this.characterListMapping.TryGetValue(textCharacter,
+        out global::DripSharp.PdfCarton.Text.GlyphPositions sameTextCharacters)) {
+        sameTextCharacters = new global::DripSharp.PdfCarton.Text.GlyphPositions();
+        this.characterListMapping.Add(textCharacter, sameTextCharacters);
       }
-      if (!suppressCharacter) {
-        global::System.Collections.Generic.SortedSet<float> ySet
-          = global::DripSharp.Runtime.JavaCompat.ComputeIfAbsent(sameTextCharacters, textX, (k)
-          => global::DripSharp.Runtime.JavaCompat.NewSortedSet<float>());
-        ySet.Add(textY);
+      float tolerance = ((float)(((float)(text.GetWidth()) / textCharacter.Length)) / (float)3.0F);
+      if (!sameTextCharacters.HasNear(textX, textY, tolerance)) {
+        sameTextCharacters.Add(textX, textY);
         showCharacter = true;
       }
     }
@@ -1104,7 +1083,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     }
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.PDFTextStripper.WordWithTextPositions> normalize(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem> line) {
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.PDFTextStripper.WordWithTextPositions> normalize(global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem> line) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.PDFTextStripper.WordWithTextPositions> normalized
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.PDFTextStripper.WordWithTextPositions>();
     global::System.Text.StringBuilder lineBuilder = new global::System.Text.StringBuilder();
@@ -1120,7 +1099,26 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     return normalized;
   }
 
+  /// <summary>
+  /// Whether the word has only characters that cannot start right-to-left text,
+  /// so that the bidirectional algorithm would leave it as it is. The ranges
+  /// leave out the right-to-left scripts, the characters that set a direction,
+  /// and surrogates.
+  /// </summary>
+  internal static bool IsLeftToRightOnly(string word) {
+    foreach (char c in word) {
+      if (((c >= 0x0590) && !(((c >= 0x0900) && (c <= 0x200D)) || ((c >= 0x2010) && (c <= 0x2029))
+        || ((c >= 0x202F) && (c <= 0x205F)) || ((c >= 0x2070) && (c <= 0xD7FF))))) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   private string handleDirection(string word) {
+    if (global::DripSharp.PdfCarton.Text.PDFTextStripper.IsLeftToRightOnly(word)) {
+      return word;
+    }
     global::DripSharp.Runtime.JavaBidi bidi = new global::DripSharp.Runtime.JavaBidi(word,
       global::DripSharp.Runtime.JavaBidi.DirectionDefaultLeftToRight);
     if ((!(bidi.IsMixed()) && (bidi.GetBaseLevel()
@@ -1250,7 +1248,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     if (item.IsWordSeparator()) {
       global::DripSharp.Runtime.JavaCompat.Add(normalized, this.createWord(lineBuilder.ToString(),
         new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.TextPosition>(wordPositions)));
-      lineBuilder = new global::System.Text.StringBuilder();
+      lineBuilder.Clear();
       wordPositions.Clear();
     } else {
       global::DripSharp.PdfCarton.Text.TextPosition text = item.GetTextPosition();
@@ -1260,18 +1258,9 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     return lineBuilder;
   }
 
-  internal sealed class LineItem {
-    public static readonly global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem WordSeparator;
-
-    public static global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem GetWordSeparator() {
-      return global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem.WordSeparator;
-    }
-
-    internal readonly global::DripSharp.PdfCarton.Text.TextPosition textPosition = null!;
-
-    internal LineItem() {
-      this.textPosition = default!;
-    }
+  // A glyph, or a word separator if it has no position.
+  internal readonly struct LineItem {
+    internal readonly global::DripSharp.PdfCarton.Text.TextPosition textPosition;
 
     internal LineItem(global::DripSharp.PdfCarton.Text.TextPosition textPosition) {
       this.textPosition = textPosition;
@@ -1283,10 +1272,6 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
 
     public bool IsWordSeparator() {
       return (this.textPosition == default!);
-    }
-
-    static LineItem() {
-      WordSeparator = new global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem();
     }
   }
 

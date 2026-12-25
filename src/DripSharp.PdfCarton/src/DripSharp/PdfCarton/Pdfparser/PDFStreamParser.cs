@@ -60,7 +60,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
     char c
       = unchecked((char)(unchecked((char)(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek()))));
     switch (c) {
-      case var __case_118_18_0 when __case_118_18_0 == '<':
+      case '<':
         base.Source.Read();
         c
           = unchecked((char)(unchecked((char)(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek()))));
@@ -78,7 +78,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
         } else {
           return this.ParseCOSString();
         }
-      case var __case_146_18_0 when __case_146_18_0 == '[':
+      case '[':
         try {
           return this.ParseCOSArray();
         } catch (global::System.IO.IOException) {
@@ -88,19 +88,19 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
           this.Dispose();
           return default!;
         }
-      case var __case_159_18_0 when __case_159_18_0 == '(':
+      case '(':
         return this.ParseCOSString();
-      case var __case_162_18_0 when __case_162_18_0 == '/':
+      case '/':
         return this.ParseCOSName();
-      case var __case_165_18_0 when __case_165_18_0 == 'n':
+      case 'n':
         string nullString = this.ReadString();
         if (global::DripSharp.Runtime.JavaCompat.Equals(nullString, "null")) {
           return global::DripSharp.PdfCarton.Cos.COSNull.Null;
         } else {
           return global::DripSharp.PdfCarton.Contentstream.@Operator.Operator.GetOperator(nullString);
         }
-      case var __case_176_18_0 when __case_176_18_0 == 't':
-      case var __case_177_18_0 when __case_177_18_0 == 'f':
+      case 't':
+      case 'f':
         string next = this.ReadString();
         if (global::DripSharp.Runtime.JavaCompat.Equals(next, "true")) {
           return global::DripSharp.PdfCarton.Cos.COSBoolean.True;
@@ -111,20 +111,20 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
             return global::DripSharp.PdfCarton.Contentstream.@Operator.Operator.GetOperator(next);
           }
         }
-      case var __case_191_18_0 when __case_191_18_0 == '0':
-      case var __case_192_18_0 when __case_192_18_0 == '1':
-      case var __case_193_18_0 when __case_193_18_0 == '2':
-      case var __case_194_18_0 when __case_194_18_0 == '3':
-      case var __case_195_18_0 when __case_195_18_0 == '4':
-      case var __case_196_18_0 when __case_196_18_0 == '5':
-      case var __case_197_18_0 when __case_197_18_0 == '6':
-      case var __case_198_18_0 when __case_198_18_0 == '7':
-      case var __case_199_18_0 when __case_199_18_0 == '8':
-      case var __case_200_18_0 when __case_200_18_0 == '9':
-      case var __case_201_18_0 when __case_201_18_0 == '-':
-      case var __case_202_18_0 when __case_202_18_0 == '+':
-      case var __case_203_18_0 when __case_203_18_0 == '.':
-        global::System.Text.StringBuilder buf = new global::System.Text.StringBuilder();
+      case '0':
+      case '1':
+      case '2':
+      case '3':
+      case '4':
+      case '5':
+      case '6':
+      case '7':
+      case '8':
+      case '9':
+      case '-':
+      case '+':
+      case '.':
+        global::System.Text.StringBuilder buf = base.TokenBuffer.Clear();
         buf.Append(c);
         base.Source.Read();
         if ((((int)c == (int)'-')
@@ -150,7 +150,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
           return global::DripSharp.PdfCarton.Cos.COSNull.Null;
         }
         return global::DripSharp.PdfCarton.Cos.COSNumber.Get(s);
-      case var __case_240_18_0 when __case_240_18_0 == 'B':
+      case 'B':
         string nextOperator = this.ReadString();
         global::DripSharp.PdfCarton.Contentstream.@Operator.Operator beginImageOP
           = global::DripSharp.PdfCarton.Contentstream.@Operator.Operator.GetOperator(nextOperator);
@@ -201,7 +201,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
           }
         }
         return beginImageOP;
-      case var __case_290_18_0 when __case_290_18_0 == 'I':
+      case 'I':
         string id
           = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.CodePointToString(unchecked((char)(unchecked((char)(base.Source.Read()))))),
           unchecked((char)(base.Source.Read())));
@@ -229,7 +229,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
           = global::DripSharp.PdfCarton.Contentstream.@Operator.Operator.GetOperator(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.BeginInlineImageData);
         beginImageDataOP.SetImageData(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(imageData__300_39));
         return beginImageDataOP;
-      case var __case_329_18_0 when __case_329_18_0 == ']':
+      case ']':
         base.Source.Read();
         return global::DripSharp.PdfCarton.Cos.COSNull.Null;
       default:
@@ -305,7 +305,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
 
   private string readOperator() {
     this.SkipSpaces();
-    global::System.Text.StringBuilder buffer = new global::System.Text.StringBuilder(4);
+    global::System.Text.StringBuilder buffer = base.TokenBuffer.Clear();
     int nextChar = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek();
     while (((((((((nextChar != unchecked(-1))
       && !(global::DripSharp.PdfCarton.Pdfparser.BaseParser.IsWhitespace(nextChar))) && (nextChar

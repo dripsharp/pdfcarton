@@ -60,6 +60,16 @@ A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge i
 
 With the default limits, a single page can still take 2 to 3 GB. If memory is short, set lower ones. They do not limit time, or the total for a file with many pages or images.
 
+## Many threads
+
+You can work on several documents at once, with one thread per document. If you do, turn on the server garbage collector in your application's project file:
+
+```xml
+<ServerGarbageCollection>true</ServerGarbageCollection>
+```
+
+Reading a PDF creates many small objects. The default collector cleans them up on one thread while the others wait. Extracting text on 8 threads of a 16-core laptop was about three times as fast with the server collector. ASP.NET Core applications already use it.
+
 ## Build and test
 
 From a clean checkout:
