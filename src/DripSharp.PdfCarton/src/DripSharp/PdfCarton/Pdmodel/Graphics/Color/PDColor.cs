@@ -138,6 +138,6 @@ public sealed class PDColor {
   }
 
   static PDColor() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDColor));
   }
 }

@@ -369,6 +369,6 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
 
   static PDType1CFont() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDType1CFont));
   }
 }

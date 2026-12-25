@@ -50,7 +50,7 @@ internal sealed class PNGConverter {
   private static readonly int[] CRC_TABLE;
 
   static PNGConverter() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PNGConverter));
     CRC_TABLE = new int[256]; {
       global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.makeCrcTable();
     }

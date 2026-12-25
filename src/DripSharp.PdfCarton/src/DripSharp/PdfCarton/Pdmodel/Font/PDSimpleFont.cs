@@ -294,6 +294,6 @@ public abstract class PDSimpleFont : global::DripSharp.PdfCarton.Pdmodel.Font.PD
 
   static PDSimpleFont() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.PDFont).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDSimpleFont));
   }
 }

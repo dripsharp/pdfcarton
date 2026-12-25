@@ -72,11 +72,7 @@ namespace CoreJ2K.j2k.util
 
         static FacilityManager()
         {
-#if NET8_0_OR_GREATER
             _defMsgLogger = new CoreJ2K.Util.DotnetMsgLogger();
-#else
-            _defMsgLogger = J2kSetup.GetSinglePlatformInstance<IMsgLogger>();
-#endif
         }
 
         #endregion

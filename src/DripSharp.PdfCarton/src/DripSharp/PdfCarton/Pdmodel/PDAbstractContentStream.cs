@@ -917,6 +917,6 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   }
 
   static PDAbstractContentStream() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDAbstractContentStream));
   }
 }

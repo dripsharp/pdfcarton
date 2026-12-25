@@ -150,6 +150,6 @@ public class DictionaryEncoding : global::DripSharp.PdfCarton.Pdmodel.Font.Encod
 
   static DictionaryEncoding() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.Encoding).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(DictionaryEncoding));
   }
 }

@@ -275,7 +275,7 @@ public class GsubWorkerForGujarati : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.
   }
 
   static GsubWorkerForGujarati() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GsubWorkerForGujarati));
     FEATURES_IN_ORDER = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<string>("locl",
       "nukt", "akhn", "rphf",
       global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujarati.RKRF_FEATURE, "blwf", "half",

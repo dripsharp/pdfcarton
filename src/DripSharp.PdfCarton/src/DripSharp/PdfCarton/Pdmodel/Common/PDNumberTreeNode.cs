@@ -250,7 +250,7 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.Pdmodel.Common.COSOb
   }
 
   static PDNumberTreeNode() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDNumberTreeNode));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

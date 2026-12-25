@@ -84,6 +84,6 @@ public class FDFAnnotationInk : global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFAnnot
 
   static FDFAnnotationInk() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFAnnotation).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(FDFAnnotationInk));
   }
 }

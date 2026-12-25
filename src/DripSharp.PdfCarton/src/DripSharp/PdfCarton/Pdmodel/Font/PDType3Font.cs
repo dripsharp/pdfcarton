@@ -272,6 +272,6 @@ public class PDType3Font : global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont
 
   static PDType3Font() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDType3Font));
   }
 }

@@ -15,7 +15,7 @@ public class PDDocument : global::System.IDisposable {
 
   static PDDocument() {
     RESERVE_BYTE_RANGE = new int[] { 0, 1000000000, 1000000000, 1000000000 };
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance; {
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDDocument)); {
       try {
         global::DripSharp.Runtime.JavaRaster raster
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBandedRaster(global::DripSharp.Runtime.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE,

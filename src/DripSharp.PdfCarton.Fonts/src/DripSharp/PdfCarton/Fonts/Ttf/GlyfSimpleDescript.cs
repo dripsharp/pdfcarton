@@ -142,6 +142,6 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
 
   static GlyfSimpleDescript() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDescript).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GlyfSimpleDescript));
   }
 }

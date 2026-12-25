@@ -1172,6 +1172,6 @@ public class PDFMergerUtility {
   }
 
   static PDFMergerUtility() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFMergerUtility));
   }
 }

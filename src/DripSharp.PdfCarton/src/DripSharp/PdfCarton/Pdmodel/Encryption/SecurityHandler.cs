@@ -518,7 +518,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
   }
 
   static SecurityHandler() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(SecurityHandler<>));
     AES_SALT = new sbyte[] { unchecked((sbyte)(115)), unchecked((sbyte)(65)),
       unchecked((sbyte)(108)), unchecked((sbyte)(84)) };
   }

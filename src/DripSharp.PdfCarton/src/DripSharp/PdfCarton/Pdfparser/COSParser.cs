@@ -1324,6 +1324,6 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.J)) };
     EofMarker = new char[] { '%', '%', 'E', 'O', 'F' };
     ObjMarker = new char[] { 'o', 'b', 'j' };
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSParser));
   }
 }

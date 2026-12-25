@@ -950,7 +950,7 @@ public sealed class TTFSubsetter {
   }
 
   static TTFSubsetter() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(TTFSubsetter));
     PAD_BUF = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(0)), unchecked((sbyte)(0)),
       unchecked((sbyte)(0)) };
     TIMEZONE_UTC = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.GetTimeZone("UTC");

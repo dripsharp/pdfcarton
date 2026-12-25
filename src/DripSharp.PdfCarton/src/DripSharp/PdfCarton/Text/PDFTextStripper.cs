@@ -19,7 +19,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Text.LegacyPDFStreamEngine).TypeHandle);
     defaultIndentThreshold = 2.0F;
     defaultDropThreshold = 2.5F;
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance; {
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFTextStripper)); {
       string strDrop = default!;
       string strIndent = default!;
       try {

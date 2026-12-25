@@ -112,7 +112,7 @@ public class StandardStructureTypes {
   public static readonly global::System.Collections.Generic.IList<string> Types;
 
   static StandardStructureTypes() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(StandardStructureTypes));
     Types = new global::System.Collections.Generic.List<string>(); {
       global::System.Reflection.FieldInfo[] fields
         = typeof(global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Taggedpdf.StandardStructureTypes).GetFields();

@@ -111,7 +111,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   static COSObject() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.COSBase).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSObject));
   }
 
   public virtual bool IsNeedToBeUpdated() {

@@ -1,59 +1,36 @@
-#nullable disable
-#pragma warning disable
-﻿// Copyright (c) 2007-2016 CSJ2K contributors.
-// Licensed under the BSD 3-Clause License.
+// SPDX-FileCopyrightText: 2026 Isak Sky
+// SPDX-License-Identifier: Apache-2.0
+#nullable enable
+using CoreJ2K.j2k.util;
+using DripSharp.Runtime;
+using Microsoft.Extensions.Logging;
 
-namespace CoreJ2K.Util
+namespace CoreJ2K.Util;
+
+/// <summary>Sends the decoder's messages to PdfCarton's logger.</summary>
+internal sealed class DotnetMsgLogger : IMsgLogger
 {
-    using j2k.util;
-    using System;
+    private static readonly ILogger Log = PdfCartonLogger.For(typeof(J2kImage));
 
-    internal class DotnetMsgLogger : StreamMsgLogger
+    public void printmsg(int sev, string msg) =>
+        Log.Log(
+            sev switch
+            {
+                MsgLogger_Fields.ERROR => LogLevel.Error,
+                MsgLogger_Fields.WARNING => LogLevel.Warning,
+                MsgLogger_Fields.INFO => LogLevel.Information,
+                _ => LogLevel.Debug
+            },
+            0,
+            msg,
+            null,
+            static (message, _) => message);
+
+    // The indents are for a console.
+    public void println(string str, int flind, int ind) =>
+        printmsg(MsgLogger_Fields.INFO, str);
+
+    public void flush()
     {
-        #region FIELDS
-
-        private static readonly IMsgLogger Instance = new DotnetMsgLogger();
-
-        #endregion
-
-        #region CONSTRUCTORS
-
-        public DotnetMsgLogger()
-            : base(Console.OpenStandardOutput(), Console.OpenStandardError(), 78)
-        {
-        }
-
-        #endregion
-
-        #region PROPERTIES
-
-        /// <summary>
-        /// Minimum severity level for messages to be printed.
-        /// Messages with a severity below this value are silently discarded,
-        /// eliminating all string-processing and I/O overhead for suppressed levels.
-        /// Defaults to <see cref="MsgLogger_Fields.WARNING"/> so routine INFO-level
-        /// validation chatter does not generate allocations during normal decoding.
-        /// Set to <see cref="MsgLogger_Fields.INFO"/> or <see cref="MsgLogger_Fields.LOG"/>
-        /// to restore verbose output.
-        /// </summary>
-        public static int MinSeverity { get; set; } = MsgLogger_Fields.WARNING;
-
-        #endregion
-
-        #region METHODS
-
-        public static void Register()
-        {
-            FacilityManager.DefaultMsgLogger = Instance;
-        }
-
-        /// <inheritdoc/>
-        public override void printmsg(int sev, string msg)
-        {
-            if (sev < MinSeverity) return;
-            base.printmsg(sev, msg);
-        }
-
-        #endregion
     }
 }

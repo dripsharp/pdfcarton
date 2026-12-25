@@ -140,6 +140,6 @@ public class FDFAnnotationPolyline : global::DripSharp.PdfCarton.Pdmodel.Fdf.FDF
 
   static FDFAnnotationPolyline() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFAnnotation).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(FDFAnnotationPolyline));
   }
 }

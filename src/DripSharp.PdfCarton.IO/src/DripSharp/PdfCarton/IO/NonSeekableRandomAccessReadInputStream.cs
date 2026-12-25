@@ -268,7 +268,7 @@ public class NonSeekableRandomAccessReadInputStream
   }
 
   static NonSeekableRandomAccessReadInputStream() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(NonSeekableRandomAccessReadInputStream));
   }
 
   public virtual int Peek() {

@@ -280,6 +280,6 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
 
   static COSStream() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.COSDictionary).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSStream));
   }
 }

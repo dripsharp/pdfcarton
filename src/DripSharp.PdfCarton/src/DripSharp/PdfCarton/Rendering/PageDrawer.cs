@@ -1738,7 +1738,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.Contentstream.PDFGraphicsS
 
   static PageDrawer() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Contentstream.PDFGraphicsStreamEngine).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PageDrawer));
     OS_NAME = global::DripSharp.Runtime.JavaCompat.GetProperty("os.name").ToLowerInvariant();
     IS_WINDOWS
       = global::DripSharp.Runtime.JavaCompat.StringStartsWith(global::DripSharp.PdfCarton.Rendering.PageDrawer.OS_NAME,

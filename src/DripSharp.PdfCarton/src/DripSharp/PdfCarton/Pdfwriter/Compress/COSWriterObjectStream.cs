@@ -308,6 +308,6 @@ public class COSWriterObjectStream {
   }
 
   static COSWriterObjectStream() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSWriterObjectStream));
   }
 }

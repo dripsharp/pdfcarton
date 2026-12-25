@@ -546,7 +546,7 @@ public sealed class TextPosition {
   }
 
   static TextPosition() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(TextPosition));
     DIACRITICS = global::DripSharp.PdfCarton.Text.TextPosition.createDiacritics();
   }
 }

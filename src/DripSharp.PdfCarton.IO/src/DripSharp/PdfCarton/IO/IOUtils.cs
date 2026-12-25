@@ -29,7 +29,7 @@ public sealed class IOUtils {
   private static readonly global::DripSharp.Runtime.JavaAtomicBoolean SHUTDOWN_HOOK_REGISTERED;
 
   static IOUtils() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(IOUtils));
     streamCache
       = new global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.__StreamCacheCreateFunctionFunctionalAdapter(()
       => new global::DripSharp.PdfCarton.IO.RandomAccessStreamCacheImpl());

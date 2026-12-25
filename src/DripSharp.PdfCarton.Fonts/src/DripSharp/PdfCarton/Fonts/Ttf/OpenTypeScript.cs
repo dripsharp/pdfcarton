@@ -21,7 +21,7 @@ public sealed class OpenTypeScript {
     string[]> UNICODE_SCRIPT_TO_OPENTYPE_TAG_MAP = null!;
 
   static OpenTypeScript() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance; {
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(OpenTypeScript)); {
       object[][] table = new object[][] { new object[] { "Adlam", new string[] { "adlm" } },
         new object[] { "Ahom", new string[] { "ahom" } }, new object[] { "Anatolian_Hieroglyphs",
           new string[] { "hluw" } }, new object[] { "Arabic", new string[] { "arab" } },

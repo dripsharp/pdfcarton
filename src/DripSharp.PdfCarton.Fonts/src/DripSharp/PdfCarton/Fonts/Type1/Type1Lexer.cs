@@ -362,6 +362,6 @@ internal class Type1Lexer {
   }
 
   static Type1Lexer() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(Type1Lexer));
   }
 }

@@ -86,7 +86,7 @@ internal sealed class ASCIIHexFilter : global::DripSharp.PdfCarton.Filter.Filter
 
   static ASCIIHexFilter() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Filter.Filter).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(ASCIIHexFilter));
     REVERSE_HEX = new int[] { unchecked(-1), unchecked(-1), unchecked(-1), unchecked(-1),
       unchecked(-1), unchecked(-1), unchecked(-1), unchecked(-1), unchecked(-1), unchecked(-1),
       unchecked(-1), unchecked(-1), unchecked(-1), unchecked(-1), unchecked(-1), unchecked(-1),

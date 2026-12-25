@@ -260,7 +260,7 @@ public class PDStream : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable
   }
 
   static PDStream() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDStream));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

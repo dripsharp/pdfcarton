@@ -601,6 +601,6 @@ internal sealed class PDCIDFontType2Embedder
 
   static PDCIDFontType2Embedder() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.TrueTypeEmbedder).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDCIDFontType2Embedder));
   }
 }

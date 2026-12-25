@@ -411,7 +411,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike {
   }
 
   static PDFont() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFont));
     DefaultFontMatrix = new global::DripSharp.PdfCarton.Util.Matrix(0.001F, (float)(0), (float)(0),
       0.001F, (float)(0), (float)(0));
   }

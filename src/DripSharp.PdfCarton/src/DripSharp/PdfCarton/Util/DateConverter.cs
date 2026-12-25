@@ -359,7 +359,7 @@ public sealed class DateConverter {
   }
 
   static DateConverter() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(DateConverter));
     MILLIS_PER_MINUTE = unchecked((global::DripSharp.PdfCarton.Util.DateConverter.SECONDS_PER_MINUTE
       * 1000));
     MILLIS_PER_HOUR = unchecked((global::DripSharp.PdfCarton.Util.DateConverter.MINUTES_PER_HOUR

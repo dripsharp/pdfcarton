@@ -178,6 +178,6 @@ internal class GlyphRenderer {
   }
 
   static GlyphRenderer() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GlyphRenderer));
   }
 }

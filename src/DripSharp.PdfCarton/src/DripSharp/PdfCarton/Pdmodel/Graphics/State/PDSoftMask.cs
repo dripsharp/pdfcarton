@@ -125,7 +125,7 @@ public sealed class PDSoftMask : global::DripSharp.PdfCarton.Pdmodel.Common.COSO
   }
 
   static PDSoftMask() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDSoftMask));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

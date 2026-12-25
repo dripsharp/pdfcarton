@@ -189,6 +189,6 @@ public class PfbParser {
   }
 
   static PfbParser() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PfbParser));
   }
 }

@@ -31,7 +31,7 @@ public abstract class BaseParser {
     global::DripSharp.PdfCarton.Cos.COSObjectKey>();
 
   static BaseParser() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(BaseParser));
     MAX_LENGTH_LONG = global::DripSharp.Runtime.JavaCompat.StringValueOf(long.MaxValue).Length;
     MAX_RECUSRION_MSG
       = global::DripSharp.Runtime.JavaCompat.Concat("Reached maximum recursion depth ",

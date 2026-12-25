@@ -238,7 +238,7 @@ public class LayerUtility {
   }
 
   static LayerUtility() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(LayerUtility));
     PAGE_TO_FORM_FILTER
       = new global::System.Collections.Generic.HashSet<string>(global::DripSharp.Runtime.JavaCompat.AsList<string>("Group",
       "LastModified", "Metadata"));

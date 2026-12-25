@@ -322,6 +322,6 @@ public class COSDocument : global::DripSharp.PdfCarton.Cos.COSBase, global::Syst
 
   static COSDocument() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.COSBase).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSDocument));
   }
 }

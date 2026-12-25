@@ -637,6 +637,6 @@ public abstract class PDFStreamEngine {
     global::DripSharp.PdfCarton.Cos.COSDictionary properties) {}
 
   static PDFStreamEngine() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFStreamEngine));
   }
 }

@@ -114,6 +114,6 @@ public class PDFParser : global::DripSharp.PdfCarton.Pdfparser.COSParser {
 
   static PDFParser() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdfparser.COSParser).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFParser));
   }
 }

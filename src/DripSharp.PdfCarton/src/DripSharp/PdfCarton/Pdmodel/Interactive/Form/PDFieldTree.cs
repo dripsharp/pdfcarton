@@ -79,7 +79,7 @@ public class PDFieldTree
   }
 
   static PDFieldTree() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFieldTree));
   }
 
   global::System.Collections.Generic.IEnumerator<global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField> global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField>.GetEnumerator() {return global::DripSharp.Runtime.JavaCompat.AsEnumerator(this.Iterator());

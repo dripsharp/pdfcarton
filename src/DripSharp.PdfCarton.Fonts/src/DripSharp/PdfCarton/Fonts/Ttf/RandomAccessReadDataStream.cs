@@ -111,6 +111,6 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
 
   static RandomAccessReadDataStream() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(RandomAccessReadDataStream));
   }
 }

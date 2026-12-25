@@ -457,6 +457,6 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
   }
 
   static TrueTypeFont() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(TrueTypeFont));
   }
 }

@@ -355,6 +355,6 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
 
   static PDCIDFontType2() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDCIDFontType2));
   }
 }

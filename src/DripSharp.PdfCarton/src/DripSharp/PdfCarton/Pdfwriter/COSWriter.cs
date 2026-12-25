@@ -1082,7 +1082,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   static COSWriter() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSWriter));
     DictOpen = global::DripSharp.Runtime.JavaCompat.StringGetBytes("<<",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     DictClose = global::DripSharp.Runtime.JavaCompat.StringGetBytes(">>",

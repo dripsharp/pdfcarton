@@ -114,7 +114,7 @@ internal sealed class JBIG2Filter : global::DripSharp.PdfCarton.Filter.Filter {
 
   static JBIG2Filter() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Filter.Filter).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(JBIG2Filter));
     levigoLogged = false;
   }
 }

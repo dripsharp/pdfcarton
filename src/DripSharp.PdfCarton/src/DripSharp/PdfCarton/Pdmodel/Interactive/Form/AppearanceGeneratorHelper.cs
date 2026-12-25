@@ -803,7 +803,7 @@ internal class AppearanceGeneratorHelper {
   }
 
   static AppearanceGeneratorHelper() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(AppearanceGeneratorHelper));
     BMC = global::DripSharp.PdfCarton.Contentstream.@Operator.Operator.GetOperator("BMC");
     EMC = global::DripSharp.PdfCarton.Contentstream.@Operator.Operator.GetOperator("EMC");
     PATTERN

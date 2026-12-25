@@ -651,7 +651,7 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.Pdmodel.Common
   }
 
   static FDFAnnotation() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(FDFAnnotation));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

@@ -648,6 +648,6 @@ public class Overlay : global::System.IDisposable {
   }
 
   static Overlay() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(Overlay));
   }
 }

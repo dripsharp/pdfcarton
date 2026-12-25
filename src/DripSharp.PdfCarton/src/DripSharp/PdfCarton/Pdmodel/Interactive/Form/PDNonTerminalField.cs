@@ -135,6 +135,6 @@ public class PDNonTerminalField : global::DripSharp.PdfCarton.Pdmodel.Interactiv
 
   static PDNonTerminalField() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDNonTerminalField));
   }
 }

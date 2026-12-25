@@ -954,7 +954,7 @@ public sealed class StandardSecurityHandler
 
   static StandardSecurityHandler() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Encryption.SecurityHandler<global::DripSharp.PdfCarton.Pdmodel.Encryption.StandardProtectionPolicy>).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(StandardSecurityHandler));
     ProtectionPolicyClass
       = typeof(global::DripSharp.PdfCarton.Pdmodel.Encryption.StandardProtectionPolicy);
     ENCRYPT_PADDING = new sbyte[] { unchecked((sbyte)(40)), unchecked((sbyte)(191)),

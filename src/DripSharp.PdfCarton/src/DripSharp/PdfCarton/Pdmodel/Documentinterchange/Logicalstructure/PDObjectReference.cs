@@ -80,7 +80,7 @@ public class PDObjectReference : global::DripSharp.PdfCarton.Pdmodel.Common.COSO
   }
 
   static PDObjectReference() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDObjectReference));
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()

@@ -251,6 +251,6 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filter.Filter {
 
   static DCTFilter() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Filter.Filter).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(DCTFilter));
   }
 }

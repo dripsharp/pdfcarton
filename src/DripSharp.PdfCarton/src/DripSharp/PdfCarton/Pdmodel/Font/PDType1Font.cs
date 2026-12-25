@@ -18,7 +18,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
 
   static PDType1Font() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont).TypeHandle);
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDType1Font));
     ALT_NAMES = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, string>(); {
       global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Pdmodel.Font.PDType1Font.ALT_NAMES,
         "ff", "f_f");

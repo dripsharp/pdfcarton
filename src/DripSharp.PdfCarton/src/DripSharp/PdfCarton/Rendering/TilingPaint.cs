@@ -20,7 +20,7 @@ internal class TilingPaint : global::DripSharp.Runtime.JavaPaint {
   private const string DEFAULTMAXEDGE = "3000";
 
   static TilingPaint() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance; {
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(TilingPaint)); {
       string s
         = global::DripSharp.Runtime.JavaCompat.GetProperty("pdfbox.rendering.tilingpaint.maxedge",
         global::DripSharp.PdfCarton.Rendering.TilingPaint.DEFAULTMAXEDGE);

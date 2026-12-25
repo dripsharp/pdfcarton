@@ -549,7 +549,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
   }
 
   static PDPage() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDPage));
     DELIMITER = new sbyte[] { unchecked((sbyte)('\n')) };
   }
 

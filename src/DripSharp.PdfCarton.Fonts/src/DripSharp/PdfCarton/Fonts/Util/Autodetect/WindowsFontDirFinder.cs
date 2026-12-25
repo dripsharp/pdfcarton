@@ -122,6 +122,6 @@ public class WindowsFontDirFinder
   }
 
   static WindowsFontDirFinder() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
+    LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(WindowsFontDirFinder));
   }
 }
