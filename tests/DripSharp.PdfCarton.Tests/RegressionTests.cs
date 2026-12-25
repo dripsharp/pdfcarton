@@ -63,7 +63,15 @@ public sealed class RegressionTests
             node = parent;
         }
 
-        Assert.Throws<InsufficientExecutionStackException>(() => new PDPageTree(node).Get(0));
+        // A stack of 16 MB, as on GitHub's Linux runners, can hold all the levels.
+        Exception? thrown = null;
+        var thread = new Thread(
+            () => thrown = Record.Exception(() => new PDPageTree(node).Get(0)),
+            maxStackSize: 1024 * 1024);
+        thread.Start();
+        thread.Join();
+
+        Assert.IsType<InsufficientExecutionStackException>(thrown);
     }
 
     [Fact]

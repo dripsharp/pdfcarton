@@ -7,7 +7,8 @@
 
 (def corpus (edn/read-string (slurp (str (fs/path here "corpus.edn")))))
 (def work (fs/path target "corpus-run"))
-(def seconds-per-pdf 60)
+;; pdfjs/issue16263.pdf takes Java 24 s on a fast PC, and over 60 s on GitHub's runners.
+(def seconds-per-pdf 240)
 ;; Share of clearly different pixels allowed on pages without an entry in :known.
 (def pixel-limit 0.006)
 (def workers (max 2 (min 8 (quot (.availableProcessors (Runtime/getRuntime)) 2))))
