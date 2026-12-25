@@ -1,6 +1,6 @@
-# Generated test suites
+# Test suites
 
-These test suites are generated from the authoritative `dripsharp/dripsharp` target contract. Do not apply durable manual fixes in a generated product repository.
+DripSharp generated these suites, mostly from PDFBox's own tests. They are now maintained here by hand.
 
 From a clean pdfcarton product-repository checkout:
 

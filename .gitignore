@@ -1,0 +1,8 @@
+bin/
+obj/
+TestResults/
+release-artifacts/
+.vs/
+*.user
+
+/tests/JavaParity/target/

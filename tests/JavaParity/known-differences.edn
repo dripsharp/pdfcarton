@@ -1,0 +1,7 @@
+;; Rows where PdfCarton differs from Java PDFBox and we accept it. Each needs a
+;; reason. The run fails if a listed row starts matching, so entries get removed.
+;; :os limits an entry to :windows, :linux or :macos.
+[{:area "Fonts"
+  :row ["discovery" "extension-filter-missing-duplicate-and-corrupt"]
+  :os :windows
+  :reason "Font discovery skips folders whose name starts with a dot on every OS. Java on Windows only skips folders with the hidden attribute."}]

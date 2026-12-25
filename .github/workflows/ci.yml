@@ -1,0 +1,54 @@
+# Quick check for every pull request and master push. It runs every test except
+# three bitmap-lifetime tests, which take about half of the full suite's time.
+# full.yml runs those too, on more platforms.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Quick (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build PdfCarton.slnx --configuration Release -warnaserror
+
+      - name: Test
+        run: >-
+          dotnet test PdfCarton.slnx --configuration Release --no-build
+          --logger trx --results-directory TestResults
+          --filter "FullyQualifiedName!~RenderingDisposesItsIntermediateBitmaps&FullyQualifiedName!~SoftMaskedFillsRetainOneMask&FullyQualifiedName!~FailedRendersDisposeTheirIntermediateBitmaps"
+
+      - name: Keep the results of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.os }}
+          path: TestResults
+          if-no-files-found: ignore
+
+  parity:
+    name: Java parity
+    uses: ./.github/workflows/parity.yml

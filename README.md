@@ -2,9 +2,18 @@
 
 [![DripSharp.PdfCarton on NuGet](https://img.shields.io/nuget/vpre/DripSharp.PdfCarton?logo=nuget&label=DripSharp.PdfCarton)](https://www.nuget.org/packages/DripSharp.PdfCarton)
 
-Apache PDFBox document, parsing, rendering, and manipulation APIs for .NET, mechanically translated by DripSharp. This package is an independent translation and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.
+Read, create, render, and edit PDFs in .NET, with the APIs of Apache PDFBox. PdfCarton is an independent project and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.
 
-This is a generated publication repository. Durable source, translation, runtime, and test changes belong in [`dripsharp/dripsharp`](https://github.com/dripsharp/dripsharp) and must be regenerated; do not apply durable manual fixes to generated C# or generated tests here.
+## History and plan
+
+PdfCarton began as a mechanical translation of Apache PDFBox 3.0.8 from Java to C#, made with [DripSharp](https://github.com/dripsharp/dripsharp). That gave it PDFBox's features and most of its test suite, but also code that still reads like translated Java.
+
+From here on it is developed by hand in this repository, and the code is no longer regenerated. The goal is to make it as correct and as fast as possible:
+
+- **Correct:** Java PDFBox stays the reference. The [Java parity tests](https://github.com/dripsharp/pdfcarton/blob/master/tests/JavaParity/README.md) run both libraries and compare the results, and any difference we accept is listed with a reason.
+- **Fast:** with those tests as a safety net, translated code can be replaced with faster, more natural .NET code.
+
+Fixes and improvements belong here, not in DripSharp.
 
 ## Projects
 
@@ -50,11 +59,11 @@ dotnet build tests/DripSharp.PdfCarton.Tests/DripSharp.PdfCarton.Tests.csproj --
 dotnet test tests/DripSharp.PdfCarton.Tests/DripSharp.PdfCarton.Tests.csproj --configuration Release --no-restore --no-build
 ```
 
-The shipped suites reference only this checkout. See [`tests/README.md`](tests/README.md) for its generated inventory and execution contract.
+See [`tests/README.md`](tests/README.md) for more about these suites. To compare PdfCarton with Java PDFBox, see [`tests/JavaParity`](tests/JavaParity/README.md).
 
 ## Upstream
 
-This generated family translates Apache PDFBox 3.0.8 at commit [`9286e47d89d6877005c9d2d0f2fd38793a62519a`](https://github.com/apache/pdfbox/tree/9286e47d89d6877005c9d2d0f2fd38793a62519a). Upstream identity and attribution are preserved; this independent .NET translation is not developed, endorsed, or supported by the upstream project.
+PdfCarton was translated from Apache PDFBox 3.0.8 at commit [`9286e47d89d6877005c9d2d0f2fd38793a62519a`](https://github.com/apache/pdfbox/tree/9286e47d89d6877005c9d2d0f2fd38793a62519a). Upstream identity and attribution are preserved; this independent .NET library is not developed, endorsed, or supported by the upstream project.
 
 ## License and notices
 
