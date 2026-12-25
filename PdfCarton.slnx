@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DripSharp.PdfCarton.IO/DripSharp.PdfCarton.IO.csproj" />
+    <Project Path="src/DripSharp.PdfCarton.Fonts/DripSharp.PdfCarton.Fonts.csproj" />
+    <Project Path="src/DripSharp.PdfCarton.Xmp/DripSharp.PdfCarton.Xmp.csproj" />
+    <Project Path="src/DripSharp.PdfCarton/DripSharp.PdfCarton.csproj" />
+    <Project Path="src/DripSharp.PdfCarton.Preflight/DripSharp.PdfCarton.Preflight.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DripSharp.PdfCarton.ReleaseSmoke/DripSharp.PdfCarton.ReleaseSmoke.csproj" />
+    <Project Path="tests/DripSharp.PdfCarton.Tests/DripSharp.PdfCarton.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,97 @@
+# Run before a release: every test on every supported platform, then the release
+# packages built and consumed as a user would. The weekly run catches breakage
+# from new SDKs, runner images and package advisories.
+#
+# Add the full-ci label to a pull request to run it there. It runs again on each
+# push until the label is removed.
+name: Full verification
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+# A new push replaces a pull request's running check. Adding some other label
+# gets a group of its own, so it cannot cancel that check.
+concurrency:
+  group: full-${{ github.event_name == 'pull_request' && (github.event.action != 'labeled' || github.event.label.name == 'full-ci') && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Full (${{ matrix.os }})
+    if: >-
+      github.event_name != 'pull_request' ||
+      (contains(github.event.pull_request.labels.*.name, 'full-ci') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'full-ci'))
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build PdfCarton.slnx --configuration Release -warnaserror
+
+      - name: Test
+        run: >-
+          dotnet test PdfCarton.slnx --configuration Release --no-build
+          --logger trx --results-directory TestResults
+
+      - name: Keep the test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: full-test-results-${{ matrix.os }}
+          path: TestResults
+          if-no-files-found: ignore
+
+  package:
+    name: Pack and consume the release packages
+    if: >-
+      github.event_name != 'pull_request' ||
+      (contains(github.event.pull_request.labels.*.name, 'full-ci') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'full-ci'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RepositoryCommit: ${{ github.sha }}
+      SourceRevisionId: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build PdfCarton.slnx --configuration Release -warnaserror
+
+      - name: Check the release scripts
+        run: |
+          eng/test-verify-release.sh
+          eng/test-release-packages.sh
+
+      - name: Pack, then restore and run a package-only consumer
+        run: eng/pack-release.sh release-artifacts
+
+  parity:
+    name: Java parity
+    if: >-
+      github.event_name != 'pull_request' ||
+      (contains(github.event.pull_request.labels.*.name, 'full-ci') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'full-ci'))
+    uses: ./.github/workflows/parity.yml

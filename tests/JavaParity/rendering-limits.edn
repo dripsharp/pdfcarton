@@ -1,0 +1,14 @@
+;; How far each page may be from Java's rendering, about 5% above what it was on
+;; 2026-12-25 (Windows and Linux gave the same numbers). Only lower these: when a
+;; change brings a page closer to Java, lower its limits to keep the gain.
+;;   :mean      average error per colour channel, 0-255
+;;   :outliers  share of pixels with a channel off by more than 48
+{"annotations"        {:mean 0.156 :outliers 0.0018}
+ "form-xobject"       {:mean 0.590 :outliers 0.0011}
+ "graphics2d"         {:mean 0.563 :outliers 0.0042}
+ "image"              {:mean 0.777 :outliers 0.0080}
+ "soft-mask"          {:mean 0.315 :outliers 0.0035}
+ "survey-1"           {:mean 0.746 :outliers 0.0100}
+ "survey-5"           {:mean 0.200 :outliers 0.0001}
+ "transparency-group" {:mean 0.001 :outliers 0.0001}
+ "type3"              {:mean 0.060 :outliers 0.0015}}

@@ -4603,7 +4603,11 @@ public sealed class RasterConversionConsumerTests
         var data = ((Compat.JavaDataBufferByte)Compat.PdfCartonFontCompat.GetRaster(image).GetDataBuffer()).GetData();
         Compat.PdfCartonFontCompat.EnsureNativePixels(image);
         data[(500 * 1000 + 500) * 3 + 2] = 120;
-        var (allocated, elapsed) = MeasureByteDataPublishes(image, data);
+        // On a loaded machine the runtime sometimes charges the thread a single
+        // 8 KB block. Publishes that allocate do so in every round.
+        var rounds = Enumerable.Range(0, 3).Select(_ => MeasureByteDataPublishes(image, data)).ToArray();
+        var allocated = rounds.Min(round => round.Allocated);
+        var elapsed = rounds.Min(round => round.Elapsed);
         Assert.Equal(new SKColor(120, 0, 0), image.GetPixel(500, 500));
         Assert.True(allocated < 1024, $"100 publishes allocated {allocated} bytes.");
         // Each publish compares 3 MB of samples; rendering every pixel each

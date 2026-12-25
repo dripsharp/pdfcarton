@@ -1,0 +1,17 @@
+<Solution>
+  <Project Path="probes/FontText/Parity.FontText.csproj" />
+  <Project Path="probes/Fonts/Parity.Fonts.csproj" />
+  <Project Path="probes/Graphics/Parity.Graphics.csproj" />
+  <Project Path="probes/IO/Parity.IO.csproj" />
+  <Project Path="probes/Image/Parity.Image.csproj" />
+  <Project Path="probes/Interaction/Parity.Interaction.csproj" />
+  <Project Path="probes/Interchange/Parity.Interchange.csproj" />
+  <Project Path="probes/Lifecycle/Parity.Lifecycle.csproj" />
+  <Project Path="probes/LowLevel/Parity.LowLevel.csproj" />
+  <Project Path="probes/Manipulation/Parity.Manipulation.csproj" />
+  <Project Path="probes/Preflight/Parity.Preflight.csproj" />
+  <Project Path="probes/Printing/Parity.Printing.csproj" />
+  <Project Path="probes/Rendering/Parity.Rendering.csproj" />
+  <Project Path="probes/Security/Parity.Security.csproj" />
+  <Project Path="probes/Xmp/Parity.Xmp.csproj" />
+</Solution>

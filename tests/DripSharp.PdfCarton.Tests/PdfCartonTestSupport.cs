@@ -599,6 +599,11 @@ internal static class Support
                 return new global::System.Uri(fixture).AbsoluteUri;
             }
         }
+        // Paths the tests join themselves use '\' on Windows.
+        if (path.StartsWith("src\\test\\resources\\", global::System.StringComparison.Ordinal))
+        {
+            path = path.Replace('\\', '/');
+        }
         const string sourceFixturePrefix = "src/test/resources/";
         if (path.StartsWith(sourceFixturePrefix, global::System.StringComparison.Ordinal))
         {
