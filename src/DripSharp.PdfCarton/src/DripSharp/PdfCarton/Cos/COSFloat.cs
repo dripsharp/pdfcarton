@@ -26,7 +26,53 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
     this.valueAsString = valueString;
   }
 
+  // Plain decimals with a few digits. Both numbers in the division are exact, so
+  // its result is the float closest to the text, as in a full parser.
+  private static bool tryParseShort(string text, out float value) {
+    value = 0;
+    int start = (((text.Length > 0) && ((text[0] == '-') || (text[0] == '+'))) ? 1 : 0);
+    int digits = 0;
+    int fraction = -1;
+    int number = 0;
+    for (int i = start; (i < text.Length); i++) {
+      char c = text[i];
+      if ((c == '.')) {
+        if ((fraction >= 0)) {
+          return false;
+        }
+        fraction = 0;
+        continue;
+      }
+      if (((c < '0') || (c > '9') || (++digits > 7))) {
+        return false;
+      }
+      number = ((number * 10) + (c - '0'));
+      if ((fraction >= 0)) {
+        fraction++;
+      }
+    }
+    if (((digits == 0) || (number > 16777216))) {
+      return false;
+    }
+    value = number;
+    if ((fraction > 0)) {
+      value /= global::DripSharp.PdfCarton.Cos.COSFloat.PowersOfTen[fraction];
+    }
+    if ((text[0] == '-')) {
+      value = -value;
+    }
+    return true;
+  }
+
+  private static readonly float[] PowersOfTen
+    = new float[] { 1F, 10F, 100F, 1000F, 10000F, 100000F, 1000000F, 10000000F };
+
   public COSFloat(string aFloat) {
+    if (global::DripSharp.PdfCarton.Cos.COSFloat.tryParseShort(aFloat, out float shortValue)) {
+      this.value = this.coerce(shortValue);
+      this.valueAsString = aFloat;
+      return;
+    }
     float parsedValue;
     string stringValue = default!;
     try {

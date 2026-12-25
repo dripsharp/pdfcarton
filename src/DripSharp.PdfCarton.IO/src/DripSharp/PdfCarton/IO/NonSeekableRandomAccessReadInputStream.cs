@@ -272,6 +272,10 @@ public class NonSeekableRandomAccessReadInputStream
   }
 
   public virtual int Peek() {
+    if ((!this.__field_isClosed && !this.__field_isEOF && (this.CurrentBufferPointer
+      < this.bufferBytes[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT]))) {
+      return (this.buffers[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT][this.CurrentBufferPointer] & 255);
+    }
     int result = this.Read();
     if ((result != unchecked(-1))) {
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).Rewind(1);

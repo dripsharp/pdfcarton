@@ -33,7 +33,13 @@ public sealed class TextPosition {
 
   private readonly float widthOfSpace = default;
 
-  private readonly int[] charCodes = null!;
+  // The arrays for one code and one width are only made when they are asked for:
+  // text extraction creates a position for every glyph and rarely needs them.
+  private int[] charCodes = null!;
+
+  private readonly int charCode = default;
+
+  private readonly float individualWidth = default;
 
   private readonly global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font = null!;
 
@@ -47,9 +53,21 @@ public sealed class TextPosition {
 
   private float direction = unchecked(-1);
 
+  private bool hasCharCodes;
+
   public TextPosition(int pageRotation, float pageWidth, float pageHeight,
     global::DripSharp.PdfCarton.Util.Matrix textMatrix, float endX, float endY, float maxHeight,
     float individualWidth, float spaceWidth, string unicode, int[] charCodes,
+    global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font, float fontSize, int fontSizeInPt)
+  : this(pageRotation, pageWidth, pageHeight, textMatrix, endX, endY, maxHeight, individualWidth,
+    spaceWidth, unicode, 0, font, fontSize, fontSizeInPt) {
+    this.charCodes = charCodes;
+    this.hasCharCodes = true;
+  }
+
+  internal TextPosition(int pageRotation, float pageWidth, float pageHeight,
+    global::DripSharp.PdfCarton.Util.Matrix textMatrix, float endX, float endY, float maxHeight,
+    float individualWidth, float spaceWidth, string unicode, int charCode,
     global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font, float fontSize, int fontSizeInPt) {
     this.textMatrix = textMatrix;
     this.endX = endX;
@@ -58,10 +76,10 @@ public sealed class TextPosition {
     this.maxHeight = maxHeight;
     this.pageHeight = pageHeight;
     this.pageWidth = pageWidth;
-    this.widths = new float[] { individualWidth };
+    this.individualWidth = individualWidth;
     this.widthOfSpace = spaceWidth;
     this.unicode = unicode;
-    this.charCodes = charCodes;
+    this.charCode = charCode;
     this.font = font;
     this.fontSize = fontSize;
     this.fontSizePt = fontSizeInPt;
@@ -121,6 +139,9 @@ public sealed class TextPosition {
   public string GetVisuallyOrderedUnicode() {
     string text = this.GetUnicode();
     int length = text.Length;
+    if ((length == 1)) {
+      return text;
+    }
     int nextIndex;
     for (int index = 0; (index < length); index = nextIndex) {
       int codePoint = global::DripSharp.Runtime.JavaCompat.CodePointAt(text, index);
@@ -137,6 +158,10 @@ public sealed class TextPosition {
   }
 
   public int[] GetCharacterCodes() {
+    if (!this.hasCharCodes) {
+      this.charCodes = new int[] { this.charCode };
+      this.hasCharCodes = true;
+    }
     return this.charCodes;
   }
 
@@ -285,8 +310,10 @@ public sealed class TextPosition {
   }
 
   public float[] GetIndividualWidths() {
-    return this.widths;
+    return this.widths ??= new float[] { this.individualWidth };
   }
+
+  internal int IndividualWidthCount => this.widths?.Length ?? 1;
 
   public bool Contains(global::DripSharp.PdfCarton.Text.TextPosition tp2) {
     double thisXstart = this.GetXDirAdj();
@@ -345,7 +372,8 @@ public sealed class TextPosition {
       return;
     }
     float diacXStart = diacritic.GetXDirAdj();
-    float diacXEnd = (diacXStart + diacritic.widths[0]);
+    float diacXEnd = (diacXStart + diacritic.GetIndividualWidths()[0]);
+    this.GetIndividualWidths(); // sets this.widths
     float currCharXStart = this.GetXDirAdj();
     int strLen = this.unicode.Length;
     bool wasAdded = false;
@@ -509,7 +537,7 @@ public sealed class TextPosition {
     if (!global::DripSharp.Runtime.JavaCompat.Equals(this.textMatrix, that.textMatrix)) {
       return false;
     }
-    if (!global::DripSharp.Runtime.JavaCompat.ArrayEquals(this.charCodes, that.charCodes)) {
+    if (!global::DripSharp.Runtime.JavaCompat.ArrayEquals(this.GetCharacterCodes(), that.GetCharacterCodes())) {
       return false;
     }
     return global::DripSharp.Runtime.JavaCompat.Equals(this.font, that.font);
@@ -535,7 +563,7 @@ public sealed class TextPosition {
     result = unchecked((unchecked((31 * result))
       + global::DripSharp.Runtime.JavaCompat.FloatToIntBits(this.widthOfSpace)));
     result = unchecked((unchecked((31 * result))
-      + global::DripSharp.Runtime.JavaCompat.ArrayHash(this.charCodes)));
+      + global::DripSharp.Runtime.JavaCompat.ArrayHash(this.GetCharacterCodes())));
     result = unchecked((unchecked((31 * result)) + ((this.font != default!)
       ? this.font.GetHashCode() : 0)));
     result = unchecked((unchecked((31 * result))

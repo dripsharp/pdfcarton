@@ -11,53 +11,61 @@ namespace DripSharp.PdfCarton.Util;
 public sealed class Matrix : global::DripSharp.Runtime.JavaCloneable {
   public const int Size = 9;
 
-  private float[] single = null!;
+  // The nine values in row order, as fields: text and graphics create a few
+  // matrices per glyph, and an array would double the number of objects.
+  private float m0;
+  private float m1;
+  private float m2;
+  private float m3;
+  private float m4;
+  private float m5;
+  private float m6;
+  private float m7;
+  private float m8;
 
   public Matrix() {
-    this.single = new float[] { 1, 0, 0, 0, 1, 0, 0, 0, 1 };
+    this.m0 = 1;
+    this.m4 = 1;
+    this.m8 = 1;
   }
 
-  private Matrix(float[] src) {
-    this.single = src;
-  }
+  // Leaves every value at 0, for the callers that set them all.
+  private Matrix(bool _) {}
 
   private Matrix(global::DripSharp.PdfCarton.Cos.COSArray array) {
-    this.single = new float[global::DripSharp.PdfCarton.Util.Matrix.Size];
-    this.single[0]
+    this.m0
       = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(0)!)).FloatValue();
-    this.single[1]
+    this.m1
       = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(1)!)).FloatValue();
-    this.single[3]
+    this.m3
       = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(2)!)).FloatValue();
-    this.single[4]
+    this.m4
       = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(3)!)).FloatValue();
-    this.single[6]
+    this.m6
       = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(4)!)).FloatValue();
-    this.single[7]
+    this.m7
       = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(5)!)).FloatValue();
-    this.single[8] = 1;
+    this.m8 = 1;
   }
 
   public Matrix(float a, float b, float c, float d, float e, float f) {
-    this.single = new float[global::DripSharp.PdfCarton.Util.Matrix.Size];
-    this.single[0] = a;
-    this.single[1] = b;
-    this.single[3] = c;
-    this.single[4] = d;
-    this.single[6] = e;
-    this.single[7] = f;
-    this.single[8] = 1;
+    this.m0 = a;
+    this.m1 = b;
+    this.m3 = c;
+    this.m4 = d;
+    this.m6 = e;
+    this.m7 = f;
+    this.m8 = 1;
   }
 
   public Matrix(global::SkiaSharp.SKMatrix at) {
-    this.single = new float[global::DripSharp.PdfCarton.Util.Matrix.Size];
-    this.single[0] = (float)(at.ScaleX);
-    this.single[1] = (float)(at.SkewY);
-    this.single[3] = (float)(at.SkewX);
-    this.single[4] = (float)(at.ScaleY);
-    this.single[6] = (float)(at.TransX);
-    this.single[7] = (float)(at.TransY);
-    this.single[8] = 1;
+    this.m0 = (float)(at.ScaleX);
+    this.m1 = (float)(at.SkewY);
+    this.m3 = (float)(at.SkewX);
+    this.m4 = (float)(at.ScaleY);
+    this.m6 = (float)(at.TransX);
+    this.m7 = (float)(at.TransY);
+    this.m8 = 1;
   }
 
   public static global::DripSharp.PdfCarton.Util.Matrix CreateMatrix(global::DripSharp.PdfCarton.Cos.COSBase @base) {
@@ -78,34 +86,56 @@ public sealed class Matrix : global::DripSharp.Runtime.JavaCloneable {
   }
 
   public global::SkiaSharp.SKMatrix CreateAffineTransform() {
-    return global::DripSharp.Runtime.PdfCartonFontCompat.AffineTransform(this.single[0],
-      this.single[1], this.single[3], this.single[4], this.single[6], this.single[7]);
+    return global::DripSharp.Runtime.PdfCartonFontCompat.AffineTransform(this.m0,
+      this.m1, this.m3, this.m4, this.m6, this.m7);
   }
 
   public float GetValue(int row, int column) {
-    return this.single[unchecked((unchecked((row * 3)) + column))];
+    switch (unchecked((row * 3) + column)) {
+      case 0: return this.m0;
+      case 1: return this.m1;
+      case 2: return this.m2;
+      case 3: return this.m3;
+      case 4: return this.m4;
+      case 5: return this.m5;
+      case 6: return this.m6;
+      case 7: return this.m7;
+      case 8: return this.m8;
+      default: throw new global::System.IndexOutOfRangeException();
+    }
   }
 
   public void SetValue(int row, int column, float value) {
-    this.single[unchecked((unchecked((row * 3)) + column))] = value;
+    switch (unchecked((row * 3) + column)) {
+      case 0: this.m0 = value; break;
+      case 1: this.m1 = value; break;
+      case 2: this.m2 = value; break;
+      case 3: this.m3 = value; break;
+      case 4: this.m4 = value; break;
+      case 5: this.m5 = value; break;
+      case 6: this.m6 = value; break;
+      case 7: this.m7 = value; break;
+      case 8: this.m8 = value; break;
+      default: throw new global::System.IndexOutOfRangeException();
+    }
   }
 
   public float[][] GetValues() {
     float[][] retval = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<float>(3, 3);
-    retval[0][0] = this.single[0];
-    retval[0][1] = this.single[1];
-    retval[0][2] = this.single[2];
-    retval[1][0] = this.single[3];
-    retval[1][1] = this.single[4];
-    retval[1][2] = this.single[5];
-    retval[2][0] = this.single[6];
-    retval[2][1] = this.single[7];
-    retval[2][2] = this.single[8];
+    retval[0][0] = this.m0;
+    retval[0][1] = this.m1;
+    retval[0][2] = this.m2;
+    retval[1][0] = this.m3;
+    retval[1][1] = this.m4;
+    retval[1][2] = this.m5;
+    retval[2][0] = this.m6;
+    retval[2][1] = this.m7;
+    retval[2][2] = this.m8;
     return retval;
   }
 
   public void Concatenate(global::DripSharp.PdfCarton.Util.Matrix matrix) {
-    this.single = this.checkFloatValues(this.multiplyArrays(matrix.single, this.single));
+    this.SetProduct(matrix, this);
   }
 
   public void Translate(global::DripSharp.PdfCarton.Util.Vector vector) {
@@ -113,20 +143,20 @@ public sealed class Matrix : global::DripSharp.Runtime.JavaCloneable {
   }
 
   public void Translate(float tx, float ty) {
-    this.single[6] += ((tx * this.single[0]) + (ty * this.single[3]));
-    this.single[7] += ((tx * this.single[1]) + (ty * this.single[4]));
-    this.single[8] += ((tx * this.single[2]) + (ty * this.single[5]));
-    this.checkFloatValues(this.single);
+    this.m6 += ((tx * this.m0) + (ty * this.m3));
+    this.m7 += ((tx * this.m1) + (ty * this.m4));
+    this.m8 += ((tx * this.m2) + (ty * this.m5));
+    this.checkFloatValues();
   }
 
   public void Scale(float sx, float sy) {
-    this.single[0] *= sx;
-    this.single[1] *= sx;
-    this.single[2] *= sx;
-    this.single[3] *= sy;
-    this.single[4] *= sy;
-    this.single[5] *= sy;
-    this.checkFloatValues(this.single);
+    this.m0 *= sx;
+    this.m1 *= sx;
+    this.m2 *= sx;
+    this.m3 *= sy;
+    this.m4 *= sy;
+    this.m5 *= sy;
+    this.checkFloatValues();
   }
 
   public void Rotate(double theta) {
@@ -135,69 +165,107 @@ public sealed class Matrix : global::DripSharp.Runtime.JavaCloneable {
   }
 
   public global::DripSharp.PdfCarton.Util.Matrix Multiply(global::DripSharp.PdfCarton.Util.Matrix other) {
-    return new global::DripSharp.PdfCarton.Util.Matrix(this.checkFloatValues(this.multiplyArrays(this.single,
-      other.single)));
+    global::DripSharp.PdfCarton.Util.Matrix product = new global::DripSharp.PdfCarton.Util.Matrix(false);
+    product.SetProduct(this, other);
+    return product;
   }
 
-  private float[] checkFloatValues(float[] values) {
-    if (((((((((!global::DripSharp.Runtime.JavaCompat.IsFinite(values[0])
-      || !global::DripSharp.Runtime.JavaCompat.IsFinite(values[1]))
-      || !global::DripSharp.Runtime.JavaCompat.IsFinite(values[2]))
-      || !global::DripSharp.Runtime.JavaCompat.IsFinite(values[3]))
-      || !global::DripSharp.Runtime.JavaCompat.IsFinite(values[4]))
-      || !global::DripSharp.Runtime.JavaCompat.IsFinite(values[5]))
-      || !global::DripSharp.Runtime.JavaCompat.IsFinite(values[6]))
-      || !global::DripSharp.Runtime.JavaCompat.IsFinite(values[7]))
-      || !global::DripSharp.Runtime.JavaCompat.IsFinite(values[8]))) {
+  /// <summary>
+  /// a × b × c, with the same rounding and checks as two calls of Multiply, but
+  /// without the matrix in between.
+  /// </summary>
+  internal static global::DripSharp.PdfCarton.Util.Matrix Multiply(global::DripSharp.PdfCarton.Util.Matrix a, global::DripSharp.PdfCarton.Util.Matrix b,
+    global::DripSharp.PdfCarton.Util.Matrix c) {
+    global::DripSharp.PdfCarton.Util.Matrix product = new global::DripSharp.PdfCarton.Util.Matrix(false);
+    product.SetProduct(a, b);
+    product.SetProduct(product, c);
+    return product;
+  }
+
+  private void checkFloatValues() {
+    if (!(global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m0)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m1)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m2)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m3)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m4)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m5)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m6)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m7)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(this.m8))) {
       throw new global::System.ArgumentException("Multiplying two matrices produces illegal values");
     }
-    return values;
   }
 
-  private float[] multiplyArrays(float[] a, float[] b) {
-    float[] c = new float[global::DripSharp.PdfCarton.Util.Matrix.Size];
-    c[0] = (((a[0] * b[0]) + (a[1] * b[3])) + (a[2] * b[6]));
-    c[1] = (((a[0] * b[1]) + (a[1] * b[4])) + (a[2] * b[7]));
-    c[2] = (((a[0] * b[2]) + (a[1] * b[5])) + (a[2] * b[8]));
-    c[3] = (((a[3] * b[0]) + (a[4] * b[3])) + (a[5] * b[6]));
-    c[4] = (((a[3] * b[1]) + (a[4] * b[4])) + (a[5] * b[7]));
-    c[5] = (((a[3] * b[2]) + (a[4] * b[5])) + (a[5] * b[8]));
-    c[6] = (((a[6] * b[0]) + (a[7] * b[3])) + (a[8] * b[6]));
-    c[7] = (((a[6] * b[1]) + (a[7] * b[4])) + (a[8] * b[7]));
-    c[8] = (((a[6] * b[2]) + (a[7] * b[5])) + (a[8] * b[8]));
-    return c;
+  private static bool isFinite(float value) {
+    return (global::System.Math.Abs(value) <= float.MaxValue);
+  }
+
+  // Sets this matrix to a × b, where either may be this matrix itself. It stays
+  // as it was if the product has a value that is not finite.
+  internal void SetProduct(global::DripSharp.PdfCarton.Util.Matrix a, global::DripSharp.PdfCarton.Util.Matrix b) {
+    float a0 = a.m0, a1 = a.m1, a2 = a.m2, a3 = a.m3, a4 = a.m4, a5 = a.m5, a6 = a.m6, a7 = a.m7, a8 = a.m8;
+    float b0 = b.m0, b1 = b.m1, b2 = b.m2, b3 = b.m3, b4 = b.m4, b5 = b.m5, b6 = b.m6, b7 = b.m7, b8 = b.m8;
+    float c0 = (((a0 * b0) + (a1 * b3)) + (a2 * b6));
+    float c1 = (((a0 * b1) + (a1 * b4)) + (a2 * b7));
+    float c2 = (((a0 * b2) + (a1 * b5)) + (a2 * b8));
+    float c3 = (((a3 * b0) + (a4 * b3)) + (a5 * b6));
+    float c4 = (((a3 * b1) + (a4 * b4)) + (a5 * b7));
+    float c5 = (((a3 * b2) + (a4 * b5)) + (a5 * b8));
+    float c6 = (((a6 * b0) + (a7 * b3)) + (a8 * b6));
+    float c7 = (((a6 * b1) + (a7 * b4)) + (a8 * b7));
+    float c8 = (((a6 * b2) + (a7 * b5)) + (a8 * b8));
+    if (!(global::DripSharp.PdfCarton.Util.Matrix.isFinite(c0)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c1)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c2)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c3)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c4)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c5)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c6)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c7)
+      && global::DripSharp.PdfCarton.Util.Matrix.isFinite(c8))) {
+      throw new global::System.ArgumentException("Multiplying two matrices produces illegal values");
+    }
+    this.m0 = c0;
+    this.m1 = c1;
+    this.m2 = c2;
+    this.m3 = c3;
+    this.m4 = c4;
+    this.m5 = c5;
+    this.m6 = c6;
+    this.m7 = c7;
+    this.m8 = c8;
   }
 
   public void Transform(global::DripSharp.Runtime.JavaPoint2D point) {
     float x = (float)(point.X);
     float y = (float)(point.Y);
-    float a = this.single[0];
-    float b = this.single[1];
-    float c = this.single[3];
-    float d = this.single[4];
-    float e = this.single[6];
-    float f = this.single[7];
+    float a = this.m0;
+    float b = this.m1;
+    float c = this.m3;
+    float d = this.m4;
+    float e = this.m6;
+    float f = this.m7;
     point.SetLocation((double)((((x * a) + (y * c)) + e)), (double)((((x * b) + (y * d)) + f)));
   }
 
   public global::DripSharp.Runtime.JavaPoint2D TransformPoint(float x, float y) {
-    float a = this.single[0];
-    float b = this.single[1];
-    float c = this.single[3];
-    float d = this.single[4];
-    float e = this.single[6];
-    float f = this.single[7];
+    float a = this.m0;
+    float b = this.m1;
+    float c = this.m3;
+    float d = this.m4;
+    float e = this.m6;
+    float f = this.m7;
     return new global::DripSharp.Runtime.JavaPoint2D((((x * a) + (y * c)) + e), (((x * b) + (y * d))
       + f));
   }
 
   public global::DripSharp.PdfCarton.Util.Vector Transform(global::DripSharp.PdfCarton.Util.Vector vector) {
-    float a = this.single[0];
-    float b = this.single[1];
-    float c = this.single[3];
-    float d = this.single[4];
-    float e = this.single[6];
-    float f = this.single[7];
+    float a = this.m0;
+    float b = this.m1;
+    float c = this.m3;
+    float d = this.m4;
+    float e = this.m6;
+    float f = this.m7;
     float x = vector.GetX();
     float y = vector.GetY();
     return new global::DripSharp.PdfCarton.Util.Vector((((x * a) + (y * c)) + e), (((x * b) + (y
@@ -228,68 +296,78 @@ public sealed class Matrix : global::DripSharp.Runtime.JavaCloneable {
   }
 
   public global::DripSharp.PdfCarton.Util.Matrix Clone() {
-    return new global::DripSharp.PdfCarton.Util.Matrix(global::DripSharp.Runtime.JavaCompat.Clone(this.single));
+    global::DripSharp.PdfCarton.Util.Matrix copy = new global::DripSharp.PdfCarton.Util.Matrix(false);
+    copy.m0 = this.m0;
+    copy.m1 = this.m1;
+    copy.m2 = this.m2;
+    copy.m3 = this.m3;
+    copy.m4 = this.m4;
+    copy.m5 = this.m5;
+    copy.m6 = this.m6;
+    copy.m7 = this.m7;
+    copy.m8 = this.m8;
+    return copy;
   }
 
   public float GetScalingFactorX() {
-    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.single[1], 0.0F) != 0)) {
-      return (float)(global::System.Math.Sqrt((global::System.Math.Pow((double)(this.single[0]),
-        (double)(2)) + global::System.Math.Pow((double)(this.single[1]), (double)(2)))));
+    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.m1, 0.0F) != 0)) {
+      return (float)(global::System.Math.Sqrt((global::System.Math.Pow((double)(this.m0),
+        (double)(2)) + global::System.Math.Pow((double)(this.m1), (double)(2)))));
     }
-    return this.single[0];
+    return this.m0;
   }
 
   public float GetScalingFactorY() {
-    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.single[3], 0.0F) != 0)) {
-      return (float)(global::System.Math.Sqrt((global::System.Math.Pow((double)(this.single[3]),
-        (double)(2)) + global::System.Math.Pow((double)(this.single[4]), (double)(2)))));
+    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.m3, 0.0F) != 0)) {
+      return (float)(global::System.Math.Sqrt((global::System.Math.Pow((double)(this.m3),
+        (double)(2)) + global::System.Math.Pow((double)(this.m4), (double)(2)))));
     }
-    return this.single[4];
+    return this.m4;
   }
 
   public float GetScaleX() {
-    return this.single[0];
+    return this.m0;
   }
 
   public float GetShearY() {
-    return this.single[1];
+    return this.m1;
   }
 
   public float GetShearX() {
-    return this.single[3];
+    return this.m3;
   }
 
   public float GetScaleY() {
-    return this.single[4];
+    return this.m4;
   }
 
   public float GetTranslateX() {
-    return this.single[6];
+    return this.m6;
   }
 
   public float GetTranslateY() {
-    return this.single[7];
+    return this.m7;
   }
 
   public global::DripSharp.PdfCarton.Cos.COSArray ToCOSArray() {
     global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
-    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.single[0]));
-    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.single[1]));
-    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.single[3]));
-    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.single[4]));
-    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.single[6]));
-    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.single[7]));
+    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.m0));
+    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.m1));
+    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.m3));
+    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.m4));
+    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.m6));
+    array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(this.m7));
     return array;
   }
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("[",
-      this.single[0]), ","), this.single[1]), ","), this.single[3]), ","), this.single[4]), ","),
-      this.single[6]), ","), this.single[7]), "]");
+      this.m0), ","), this.m1), ","), this.m3), ","), this.m4), ","),
+      this.m6), ","), this.m7), "]");
   }
 
   public override int GetHashCode() {
-    return global::DripSharp.Runtime.JavaCompat.ArrayHash(this.single);
+    return global::DripSharp.Runtime.JavaCompat.ArrayHash(this.toArray());
   }
 
   public override bool Equals(object obj) {
@@ -302,7 +380,13 @@ public sealed class Matrix : global::DripSharp.Runtime.JavaCloneable {
     if ((((object)(this)).GetType() != ((object)(obj)).GetType())) {
       return false;
     }
-    return global::DripSharp.Runtime.JavaCompat.ArrayEquals(this.single,
-      ((global::DripSharp.PdfCarton.Util.Matrix)(obj!)).single);
+    global::DripSharp.PdfCarton.Util.Matrix other = (global::DripSharp.PdfCarton.Util.Matrix)(obj!);
+    return this.m0.Equals(other.m0) && this.m1.Equals(other.m1) && this.m2.Equals(other.m2)
+      && this.m3.Equals(other.m3) && this.m4.Equals(other.m4) && this.m5.Equals(other.m5)
+      && this.m6.Equals(other.m6) && this.m7.Equals(other.m7) && this.m8.Equals(other.m8);
+  }
+
+  private float[] toArray() {
+    return new float[] { this.m0, this.m1, this.m2, this.m3, this.m4, this.m5, this.m6, this.m7, this.m8 };
   }
 }
