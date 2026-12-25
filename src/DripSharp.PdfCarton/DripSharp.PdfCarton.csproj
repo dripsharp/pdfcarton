@@ -77,7 +77,6 @@
     <None Include="src/Legal/NOTICE.txt" Pack="true" PackagePath="NOTICE.txt" />
     <None Include="src/Legal/COPYRIGHT-JJ2000-5.1.txt" Pack="true" PackagePath="THIRD-PARTY/COPYRIGHT-JJ2000-5.1.txt" />
     <None Include="src/Legal/THIRD-PARTY-COREJ2K-LICENSE.txt" Pack="true" PackagePath="THIRD-PARTY/COREJ2K-LICENSE.txt" />
-    <None Include="src/Legal/THIRD-PARTY-JBIG2-LICENSE.txt" Pack="true" PackagePath="THIRD-PARTY/JBIG2-LICENSE.txt" />
     <None Include="src/Legal/THIRD-PARTY-LIBJPEG-TURBO-LICENSE.md.txt" Pack="true" PackagePath="THIRD-PARTY/LIBJPEG-TURBO-LICENSE.md.txt" />
     <None Include="src/Legal/THIRD-PARTY-LIBJPEG-TURBO-NOTICE.txt" Pack="true" PackagePath="THIRD-PARTY/LIBJPEG-TURBO-NOTICE.txt" />
     <None Include="src/Legal/THIRD-PARTY-LIBJPEG-TURBO-README.ijg.txt" Pack="true" PackagePath="THIRD-PARTY/LIBJPEG-TURBO-README.ijg.txt" />
