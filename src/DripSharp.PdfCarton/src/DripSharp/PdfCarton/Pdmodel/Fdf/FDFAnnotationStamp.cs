@@ -256,6 +256,7 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFAnn
   }
 
   private global::DripSharp.PdfCarton.Cos.COSArray parseArrayElement(global::System.Xml.XmlElement arrayEl) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFAnnotationStamp.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Parse ",
       arrayEl.GetAttribute("KEY")), " Array")));
@@ -339,6 +340,7 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFAnn
   }
 
   private global::DripSharp.PdfCarton.Cos.COSDictionary parseDictElement(global::System.Xml.XmlElement dictEl) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFAnnotationStamp.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Parse ",
       dictEl.GetAttribute("KEY")), " Dictionary")));

@@ -27,6 +27,7 @@ public abstract class PDTerminalField
   }
 
   public override int GetFieldFlags() {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     int retval = 0;
     global::DripSharp.PdfCarton.Cos.COSInteger ff
       = (global::DripSharp.PdfCarton.Cos.COSInteger)(this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ff)!);
@@ -41,6 +42,7 @@ public abstract class PDTerminalField
   }
 
   public override string GetFieldType() {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     string fieldType
       = this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft);
     if (((fieldType == default!) && (this.GetParent() != default!))) {

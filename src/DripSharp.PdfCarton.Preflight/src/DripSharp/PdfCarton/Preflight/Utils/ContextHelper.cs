@@ -24,6 +24,7 @@ public sealed class ContextHelper {
 
   private static void callValidation(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     object element, string processName) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Preflight.PreflightPath validationPath
       = context.GetValidationPath();
     if (global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.hasRecursion(context, element,

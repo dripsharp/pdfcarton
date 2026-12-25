@@ -30,6 +30,7 @@ internal sealed class CCITTFaxFilter : global::DripSharp.PdfCarton.Filter.Filter
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid CCITT image dimensions: cols=",
         cols), ", rows="), rows));
     }
+    global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(cols, rows);
     long arraySizeLong
       = unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked(((long)cols + 7)),
       8) * rows));

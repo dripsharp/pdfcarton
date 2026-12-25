@@ -1224,8 +1224,8 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
           builder!.Append("\u0644\u0644\u0647");
         } else {
           string normalized
-            = global::DripSharp.Runtime.JavaCompat.StringTrim(global::DripSharp.Runtime.JavaCompat.Normalize(global::DripSharp.Runtime.JavaCompat.StringSubstring(word,
-            q, unchecked((q + 1))), global::System.Text.NormalizationForm.FormKC));
+            = global::DripSharp.Runtime.JavaCompat.StringTrim(global::DripSharp.PdfCarton.Text.CompatibilityCharacters.Normalize(global::DripSharp.Runtime.JavaCompat.StringSubstring(word,
+            q, unchecked((q + 1)))));
           if (((64285 <= (int)c) && (normalized.Length > 1))) {
             normalized
               = global::DripSharp.Runtime.JavaCompat.Reverse(new global::System.Text.StringBuilder(normalized)).ToString();

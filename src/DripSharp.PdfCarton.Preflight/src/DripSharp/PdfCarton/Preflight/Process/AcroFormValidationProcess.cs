@@ -62,6 +62,7 @@ public class AcroFormValidationProcess
 
   protected internal virtual bool ValidateField(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
     global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField field) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     bool res = true;
     global::DripSharp.PdfCarton.Pdmodel.Interactive.Action.PDFormFieldAdditionalActions aa
       = field.GetActions();

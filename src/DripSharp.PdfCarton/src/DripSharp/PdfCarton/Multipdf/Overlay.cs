@@ -299,6 +299,7 @@ public class Overlay : global::System.IDisposable {
   }
 
   private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSStream> createContentStreamList(global::DripSharp.PdfCarton.Cos.COSBase contents) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((contents == default!)) {
       return global::System.Array.Empty<global::DripSharp.PdfCarton.Cos.COSStream>();
     }

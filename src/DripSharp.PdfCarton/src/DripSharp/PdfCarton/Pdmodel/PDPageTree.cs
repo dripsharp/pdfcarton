@@ -61,6 +61,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
 
   public static global::DripSharp.PdfCarton.Cos.COSBase GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSDictionary node,
     global::DripSharp.PdfCarton.Cos.COSName key) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     return global::DripSharp.PdfCarton.Pdmodel.PDPageTree.GetInheritableAttribute(node, key,
       new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSDictionary>());
   }
@@ -68,6 +69,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
   private static global::DripSharp.PdfCarton.Cos.COSBase GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSDictionary node,
     global::DripSharp.PdfCarton.Cos.COSName key,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> visited) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(visited, node)) {
       return default!;
     }
@@ -142,6 +144,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
     }
 
     internal void enqueueKids(global::DripSharp.PdfCarton.Cos.COSDictionary node) {
+      global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
       if (this.__outer.IsPageTreeNode(node)) {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSDictionary> kids
           = this.__outer.GetKids(node);
@@ -194,6 +197,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
   }
 
   public virtual global::DripSharp.PdfCarton.Pdmodel.PDPage Get(int index) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.Get(unchecked((index + 1)), this.root,
       0);
     global::DripSharp.PdfCarton.Pdmodel.PDPageTree.SanitizeType(dict);
@@ -219,6 +223,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
 
   private global::DripSharp.PdfCarton.Cos.COSDictionary Get(int pageNum,
     global::DripSharp.PdfCarton.Cos.COSDictionary node, int encountered) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((pageNum < 1)) {
       throw new global::System.ArgumentOutOfRangeException(global::DripSharp.Runtime.JavaCompat.Concat("Index out of bounds: ",
         pageNum));
@@ -282,6 +287,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
 
   private bool FindPage(global::DripSharp.PdfCarton.Pdmodel.PDPageTree.SearchContext context,
     global::DripSharp.PdfCarton.Cos.COSDictionary node) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     foreach (global::DripSharp.PdfCarton.Cos.COSDictionary kid in this.GetKids(node)) {
       if (context.found) {
         break;

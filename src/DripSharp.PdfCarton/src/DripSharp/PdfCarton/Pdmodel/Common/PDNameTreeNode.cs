@@ -133,6 +133,7 @@ public abstract class PDNameTreeNode<T>
   }
 
   public virtual T GetValue(string name) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IDictionary<string, T> names = this.GetNames();
     if ((names != default!)) {
       return global::DripSharp.Runtime.JavaCompat.MapGet(names, name);

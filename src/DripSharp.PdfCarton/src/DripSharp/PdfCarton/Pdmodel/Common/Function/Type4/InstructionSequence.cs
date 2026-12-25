@@ -33,6 +33,7 @@ public class InstructionSequence {
   }
 
   public virtual void Execute(global::DripSharp.PdfCarton.Pdmodel.Common.Function.Type4.ExecutionContext context) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
     foreach (object o in this.instructions) {
       if ((o is string)) {

@@ -617,6 +617,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   private static string getDictionaryString(global::DripSharp.PdfCarton.Cos.COSBase @base,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> objs) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((@base == default!)) {
       return "null";
     }
@@ -683,10 +684,12 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   }
 
   public virtual void GetIndirectObjectKeys(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> indirectObjects) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     this.GetIndirectObjectKeys((global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Cos.COSObjectKey>)(indirectObjects!));
   }
 
   public virtual void GetIndirectObjectKeys(global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Cos.COSObjectKey> indirectObjects) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((indirectObjects == default!)) {
       return;
     }
@@ -733,6 +736,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   }
 
   protected internal virtual global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Cos.COSObjectKey> ResetObjectKeys(global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Cos.COSObjectKey> indirectObjects) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((indirectObjects == default!)) {
       return indirectObjects;
     }

@@ -125,6 +125,7 @@ public class COSWriterObjectStream {
 
   private void writeObject(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSBase @object, bool topLevel) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((@object == default!)) {
       return;
     }

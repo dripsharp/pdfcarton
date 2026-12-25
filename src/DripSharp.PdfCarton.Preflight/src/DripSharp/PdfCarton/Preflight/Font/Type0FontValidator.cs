@@ -116,6 +116,7 @@ public class Type0FontValidator
   }
 
   protected internal virtual void CheckCMapEncoding(global::DripSharp.PdfCarton.Cos.COSBase encoding) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (((encoding is global::DripSharp.PdfCarton.Cos.COSName)
       || (encoding is global::DripSharp.PdfCarton.Cos.COSString))) {
       string str = ((encoding is global::DripSharp.PdfCarton.Cos.COSName)

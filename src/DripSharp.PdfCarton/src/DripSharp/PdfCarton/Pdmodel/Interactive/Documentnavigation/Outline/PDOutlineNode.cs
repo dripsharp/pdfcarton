@@ -146,6 +146,7 @@ public abstract class PDOutlineNode
   }
 
   internal virtual void updateParentOpenCount(int delta) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineNode parent
       = this.getParent();
     if ((parent != default!)) {

@@ -58,6 +58,7 @@ public class PDFieldTree
     }
 
     internal void enqueueKids(global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField node) {
+      global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
       this.queue.Add(node);
       this.set.Add(node.GetCOSObject());
       if ((node is global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDNonTerminalField)) {

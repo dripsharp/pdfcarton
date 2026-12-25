@@ -295,6 +295,7 @@ internal sealed class Type1Parser {
   }
 
   private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> readValue() {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> value
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Fonts.Type1.Token>();
     global::DripSharp.PdfCarton.Fonts.Type1.Token token = this.lexer.NextToken();

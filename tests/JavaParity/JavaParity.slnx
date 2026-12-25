@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="probes/Corpus/Parity.Corpus.csproj" />
   <Project Path="probes/FontText/Parity.FontText.csproj" />
   <Project Path="probes/Fonts/Parity.Fonts.csproj" />
   <Project Path="probes/Graphics/Parity.Graphics.csproj" />

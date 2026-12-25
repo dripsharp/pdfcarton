@@ -48,6 +48,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
   }
 
   public virtual object ParseNextToken() {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (base.Source.IsClosed()) {
       return default!;
     }

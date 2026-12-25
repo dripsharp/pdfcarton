@@ -411,6 +411,7 @@ public abstract class PreflightStreamEngine
 
   private bool isDeviceIndependent(global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace cs,
     global::DripSharp.PdfCarton.Preflight.Content.PreflightStreamEngine.ColorSpaceType expectedIccType) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((cs is global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDICCBased)) {
       int type
         = ((global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDICCBased)(cs!)).GetColorSpaceType();

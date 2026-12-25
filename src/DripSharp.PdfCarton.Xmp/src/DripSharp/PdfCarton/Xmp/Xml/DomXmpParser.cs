@@ -326,6 +326,7 @@ public class DomXmpParser {
   private void createProperty(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp,
     global::System.Xml.XmlElement property, global::DripSharp.PdfCarton.Xmp.Type.PropertyType type,
     global::DripSharp.PdfCarton.Xmp.Type.ComplexPropertyContainer container) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     string prefix = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlNodePrefix(property);
     string name = property.LocalName;
     string @namespace
@@ -541,6 +542,7 @@ public class DomXmpParser {
   private global::DripSharp.PdfCarton.Xmp.Type.AbstractField parseLiElement(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp,
     global::System.Xml.XmlQualifiedName descriptor, global::System.Xml.XmlElement liElement,
     global::DripSharp.PdfCarton.Xmp.Type.Types type) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if (global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.IsParseTypeResource(liElement)) {
       try {
         this.nsFinder.Push(liElement);
@@ -875,6 +877,7 @@ public class DomXmpParser {
   }
 
   private void removeCommentsAndBlanks(global::System.Xml.XmlNode root) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IList<global::System.Xml.XmlNode> forDeletion
       = new global::System.Collections.Generic.List<global::System.Xml.XmlNode>();
     global::System.Xml.XmlNodeList nl = root.ChildNodes;

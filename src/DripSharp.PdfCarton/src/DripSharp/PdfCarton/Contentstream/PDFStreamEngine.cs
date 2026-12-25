@@ -274,6 +274,7 @@ public abstract class PDFStreamEngine {
   }
 
   private void processStreamOperators(global::DripSharp.PdfCarton.Contentstream.PDContentStream contentStream) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSBase>();
     global::DripSharp.PdfCarton.Pdfparser.PDFStreamParser parser
@@ -514,7 +515,10 @@ public abstract class PDFStreamEngine {
           (global::System.Exception)exception,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.ExceptionMessage(exception)));
       } else {
-        if (global::DripSharp.Runtime.JavaCompat.Equals(@operator.GetName(), "Do")) {
+        // Images fail in "Do" for many reasons. Going over one of our limits never ends the page.
+        if (global::DripSharp.Runtime.JavaCompat.Equals(@operator.GetName(), "Do")
+          || (exception is global::DripSharp.PdfCarton.LimitExceededException)
+          || (exception.InnerException is global::DripSharp.PdfCarton.LimitExceededException)) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Contentstream.PDFStreamEngine.LOG,
             (global::System.Exception)exception,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.ExceptionMessage(exception)));
@@ -531,7 +535,21 @@ public abstract class PDFStreamEngine {
     }
   }
 
+  // Far deeper than any real page. A small file can hold millions of q operators,
+  // and each would keep a copy of the graphics state.
+  private const int MaxSavedGraphicsStates = 100_000;
+
+  private bool savedGraphicsStatesLogged;
+
   public virtual void SaveGraphicsState() {
+    if ((this.graphicsStack.Count >= MaxSavedGraphicsStates)) {
+      if (!(this.savedGraphicsStatesLogged)) {
+        this.savedGraphicsStatesLogged = true;
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(LOG,
+          "Graphics state is nested too deeply; further q operators are ignored");
+      }
+      return;
+    }
     global::DripSharp.Runtime.JavaCompat.DequePush(this.graphicsStack,
       global::DripSharp.Runtime.JavaCompat.DequePeek(this.graphicsStack).Clone());
   }

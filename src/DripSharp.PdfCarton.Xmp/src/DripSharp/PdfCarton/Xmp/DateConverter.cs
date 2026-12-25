@@ -150,12 +150,12 @@ public sealed class DateConverter {
     } else {
       if ((((int)pm == (int)'+') && (hh <= 12))) {
         global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.TimeZoneSetId(tz,
-          global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+          global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
           "GMT+%02d:%02d", hh, mm));
       } else {
         if ((((int)pm == (int)'-') && (hh <= 14))) {
           global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.TimeZoneSetId(tz,
-            global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+            global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
             "GMT-%02d:%02d", hh, mm));
         } else {
           global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.TimeZoneSetId(tz, "unknown");
@@ -170,27 +170,27 @@ public sealed class DateConverter {
 
   public static string ToISO8601(global::System.DateTimeOffset? cal, bool printMillis) {
     global::System.Text.StringBuilder retval = new global::System.Text.StringBuilder();
-    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
       "%04d", global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CalendarGet(cal, 1)));
     retval.Append('-');
-    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
       "%02d", unchecked((global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CalendarGet(cal, 2)
       + 1))));
     retval.Append('-');
-    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
       "%02d", global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CalendarGet(cal, 5)));
     retval.Append('T');
-    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
       "%02d", global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CalendarGet(cal, 11)));
     retval.Append(':');
-    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
       "%02d", global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CalendarGet(cal, 12)));
     retval.Append(':');
-    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+    retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
       "%02d", global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CalendarGet(cal, 13)));
     if (printMillis) {
       retval.Append('.');
-      retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+      retval.Append(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
         "%03d", global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CalendarGet(cal, 14)));
     }
     int timeZone = unchecked((global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CalendarGet(cal,

@@ -1387,6 +1387,8 @@ public sealed class JavaImageReader : IDisposable
                 "This image reader exposes a single image.");
         if (PdfCartonImageCodecs.Supports(formatName))
             return PdfCartonImageCodecs.Decode(formatName, RequireInput().Bytes);
+        if (ReadHeaderSize() is { } size)
+            global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(size.Width, size.Height);
         using var stream = new MemoryStream(
             RequireInput().Bytes,
             writable: false);
@@ -6310,15 +6312,46 @@ public class PdfCartonGraphics2D : IDisposable
                 var restore = layer.Save();
                 BiasNearestSampling(layer);
                 layer.Concat(imageTransform);
-                layer.DrawImage(
-                    view,
-                    0,
-                    0,
-                    samplingOptions,
-                    imagePaint);
+                if (!DrawWithWholePixelEdges(layer, view, imagePaint))
+                    layer.DrawImage(
+                        view,
+                        0,
+                        0,
+                        samplingOptions,
+                        imagePaint);
                 layer.RestoreToCount(restore);
             },
             imageTransform.MapRect(new SKRect(0, 0, image.Width, image.Height)));
+        return true;
+    }
+
+    // An upright image covers the pixels whose centres it holds, as in Java 2D,
+    // which never antialiases image edges. Pages cut into strips would otherwise
+    // show a line at each seam. It is drawn as a rectangle filled with the image,
+    // because Skia moves the contents of an image drawn without antialiasing to
+    // whole pixels too. Returns false, without drawing, for images already on
+    // whole pixels, tilted ones, and ones thinner than a pixel, which could miss
+    // every centre and vanish.
+    private bool DrawWithWholePixelEdges(SKCanvas layer, SKImage image, SKPaint imagePaint)
+    {
+        var matrix = layer.TotalMatrix;
+        var skewed = Math.Abs(matrix.SkewX * image.Height) + Math.Abs(matrix.SkewY * image.Width);
+        var scaled = Math.Abs(matrix.ScaleX * image.Width) + Math.Abs(matrix.ScaleY * image.Height);
+        var device = matrix.MapRect(new SKRect(0, 0, image.Width, image.Height));
+        if (Math.Min(skewed, scaled) > 0.01f || !(device.Width >= 1f) || !(device.Height >= 1f))
+            return false;
+        var pixels = new SKRect(
+            (float)Math.Ceiling(device.Left - 0.5f), (float)Math.Ceiling(device.Top - 0.5f),
+            (float)Math.Ceiling(device.Right - 0.5f), (float)Math.Ceiling(device.Bottom - 0.5f));
+        if (Math.Abs(pixels.Left - device.Left) + Math.Abs(pixels.Top - device.Top) +
+            Math.Abs(pixels.Right - device.Right) + Math.Abs(pixels.Bottom - device.Bottom) < 0.01f)
+            return false;
+        using var shader = image.ToShader(
+            SKShaderTileMode.Clamp, SKShaderTileMode.Clamp, samplingOptions, matrix);
+        imagePaint.Shader = shader;
+        layer.ResetMatrix();
+        layer.DrawRect(pixels, imagePaint);
+        imagePaint.Shader = null;
         return true;
     }
 
@@ -10309,6 +10342,8 @@ internal static class PdfCartonFontCompat
 
     // One source row averaged horizontally; colour channels of a
     // translucent row are weighted by alpha, which is the fourth channel.
+    // Only the first and last source pixels of a span can be partly covered,
+    // so the ones between are summed as integers.
     private static void FilterRow(
         ReadOnlySpan<byte> row,
         (int Index, double Weight)[][] columns,
@@ -10318,20 +10353,44 @@ internal static class PdfCartonFontCompat
     {
         for (var x = 0; x < columns.Length; x++)
         {
+            var span = columns[x];
             double c0 = 0, c1 = 0, c2 = 0, c3 = 0;
-            foreach (var (column, weight) in columns[x])
+            AddPartlyCovered(row, span[0]);
+            if (span.Length > 1) AddPartlyCovered(row, span[span.Length - 1]);
+            if (span.Length > 2)
             {
-                var at = column * channels;
+                var covered = row.Slice(
+                    span[1].Index * channels, (span.Length - 2) * channels);
+                long s0 = 0, s1 = 0, s2 = 0, s3 = 0;
                 if (channels == 1)
                 {
-                    c0 += row[at] * weight;
-                    continue;
+                    foreach (var value in covered)
+                        s0 += value;
                 }
-                var alphaWeight = opaque ? weight : row[at + 3] * weight;
-                c0 += row[at] * alphaWeight;
-                c1 += row[at + 1] * alphaWeight;
-                c2 += row[at + 2] * alphaWeight;
-                c3 += opaque ? 0 : alphaWeight;
+                else if (opaque)
+                {
+                    foreach (var pixel in MemoryMarshal.Cast<byte, uint>(covered))
+                    {
+                        s0 += pixel & 0xff;
+                        s1 += (pixel >> 8) & 0xff;
+                        s2 += (pixel >> 16) & 0xff;
+                    }
+                }
+                else
+                {
+                    foreach (var pixel in MemoryMarshal.Cast<byte, uint>(covered))
+                    {
+                        var alpha = pixel >> 24;
+                        s0 += (pixel & 0xff) * alpha;
+                        s1 += ((pixel >> 8) & 0xff) * alpha;
+                        s2 += ((pixel >> 16) & 0xff) * alpha;
+                        s3 += alpha;
+                    }
+                }
+                c0 += s0;
+                c1 += s1;
+                c2 += s2;
+                c3 += s3;
             }
             var to = x * channels;
             filtered[to] = c0;
@@ -10339,6 +10398,21 @@ internal static class PdfCartonFontCompat
             filtered[to + 1] = c1;
             filtered[to + 2] = c2;
             filtered[to + 3] = c3;
+
+            void AddPartlyCovered(ReadOnlySpan<byte> source, (int Index, double Weight) pixel)
+            {
+                var at = pixel.Index * channels;
+                if (channels == 1)
+                {
+                    c0 += source[at] * pixel.Weight;
+                    return;
+                }
+                var weight = opaque ? pixel.Weight : source[at + 3] * pixel.Weight;
+                c0 += source[at] * weight;
+                c1 += source[at + 1] * weight;
+                c2 += source[at + 2] * weight;
+                c3 += opaque ? 0 : weight;
+            }
         }
     }
 

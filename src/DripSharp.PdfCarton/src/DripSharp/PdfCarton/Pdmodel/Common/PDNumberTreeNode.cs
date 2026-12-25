@@ -84,6 +84,7 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.Pdmodel.Common.COSOb
   }
 
   public virtual object GetValue(int? index) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> numbers = this.GetNumbers();
     if ((numbers != default!)) {

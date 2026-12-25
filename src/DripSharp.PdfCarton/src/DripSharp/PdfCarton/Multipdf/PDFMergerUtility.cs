@@ -838,6 +838,7 @@ public class PDFMergerUtility {
 
   internal static global::System.Collections.Generic.IDictionary<string,
     global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement> getIDTreeAsMap(global::DripSharp.PdfCarton.Pdmodel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement> idTree) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((idTree == default!)) {
       return new global::DripSharp.Runtime.JavaLinkedHashMap<string,
         global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure.PDStructureElement>();
@@ -867,6 +868,7 @@ public class PDFMergerUtility {
 
   internal static global::System.Collections.Generic.IDictionary<int,
     global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> getNumberTreeAsMap(global::DripSharp.PdfCarton.Pdmodel.Common.PDNumberTreeNode tree) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((tree == default!)) {
       return new global::DripSharp.Runtime.JavaLinkedHashMap<int,
         global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable>();
@@ -1047,6 +1049,7 @@ public class PDFMergerUtility {
     global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> numberTreeAsMap,
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
     global::DripSharp.PdfCarton.Cos.COSDictionary> objMapping) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     foreach (global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable obj in numberTreeAsMap.Values) {
       if ((obj == default!)) {
         continue;
@@ -1068,6 +1071,7 @@ public class PDFMergerUtility {
     global::DripSharp.PdfCarton.Cos.COSDictionary parentTreeEntry,
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
     global::DripSharp.PdfCarton.Cos.COSDictionary> objMapping) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Cos.COSDictionary pageDict
       = parentTreeEntry.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Pg);
     if (global::DripSharp.Runtime.JavaCompat.MapContainsKey(objMapping, pageDict)) {
@@ -1119,6 +1123,7 @@ public class PDFMergerUtility {
     global::DripSharp.PdfCarton.Cos.COSArray parentTreeEntry,
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
     global::DripSharp.PdfCarton.Cos.COSDictionary> objMapping) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     for (int i = 0; (i < parentTreeEntry.Size()); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase subEntry = parentTreeEntry.GetObject(i);
       if ((subEntry is global::DripSharp.PdfCarton.Cos.COSArray)) {

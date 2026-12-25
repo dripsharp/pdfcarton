@@ -1,0 +1,34 @@
+;; Where the PDFs for corpus.clj come from. Each source is pinned to a commit, so
+;; every run sees the same files. To update one, change its commit.
+{:sources
+ [{:id "pdfjs"
+   :url "https://github.com/mozilla/pdf.js.git"
+   :commit "901028623eabe97a7bd611627200d4a3659de4aa"
+   :folder "test/pdfs"}
+  {:id "qpdf"
+   :url "https://github.com/qpdf/qpdf.git"
+   :commit "5ff75f866cd8a23149c78d445920f35d957603f4"
+   :folder "qpdf/qtest/qpdf"}]
+
+ ;; Pages that must look exactly like Java's drawing of another PDF. The ids
+ ;; starting with the first name all hold the same picture, each coded with a
+ ;; different JBIG2 feature. Java draws 23 of them wrongly.
+ :same-picture {"pdfjs/bitmap-" "pdfjs/bitmap-mmr.pdf"}
+
+ ;; PDFs we do not run at all, and why.
+ :skip
+ {"pdfjs/bomb_giant.pdf" "Java runs out of memory on it, depending on its heap size."}
+
+ ;; Accepted differences from Java, by PDF and then by operation, and why.
+ ;; For :pixels, give the largest accepted share of clearly different pixels.
+ :known
+ {"pdfjs/bug_jpx.pdf"
+  {:pixels {:limit 0.018 :reason "Java leaves out this black JPEG 2000 image."}}
+  "pdfjs/issue4436r.pdf"
+  {:pixels {:limit 0.019 :reason "Java leaves out this image, which is thinner than a pixel."}}
+  "pdfjs/jpx_numcomps.pdf"
+  {:pixels {:limit 0.25 :reason "Java misreads images with two or five JPEG 2000 components."}}
+  "pdfjs/jpx_subsampling.pdf"
+  {:pixels {:limit 0.79 :reason "Java cannot draw subsampled JPEG 2000 components."}}
+  "pdfjs/perf_paths_clips.pdf"
+  {:pixels {:limit 0.065 :reason "Rectangles under a curved clip can start or end a pixel apart."}}}}

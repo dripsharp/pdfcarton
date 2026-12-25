@@ -155,6 +155,10 @@ namespace CoreJ2K
                 }
 
             var nCompCod = hd.NumComps;
+            global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(hd.ImgWidth, hd.ImgHeight);
+            // PdfCarton uses at most 15 colours and alpha; a header can name 16384 components.
+            if (nCompCod > 16)
+                throw new IOException($"JPEG 2000 image has unsupported component count {nCompCod}.");
             var nTiles = hi.sizValue.NumTiles;
             var decSpec = hd.DecoderSpecs;
 
@@ -278,8 +282,9 @@ namespace CoreJ2K
             }
             else
             {
-                // Skip colorspace mapping
-                color = postCt;
+                // Skip colorspace mapping, but bring subsampled components to
+                // the image's size: the copy below reads one sample per pixel.
+                color = Resampler.WithoutColorSpace(postCt);
             }
 
             // This is the last image in the decoding chain and should be
@@ -457,6 +462,10 @@ namespace CoreJ2K
             }
 
             var nCompCod = hd.NumComps;
+            global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(hd.ImgWidth, hd.ImgHeight);
+            // PdfCarton uses at most 15 colours and alpha; a header can name 16384 components.
+            if (nCompCod > 16)
+                throw new IOException($"JPEG 2000 image has unsupported component count {nCompCod}.");
             var nTiles = hi.sizValue.NumTiles;
             var decSpec = hd.DecoderSpecs;
 
@@ -580,8 +589,9 @@ namespace CoreJ2K
             }
             else
             {
-                // Skip colorspace mapping
-                color = postCt;
+                // Skip colorspace mapping, but bring subsampled components to
+                // the image's size: the copy below reads one sample per pixel.
+                color = Resampler.WithoutColorSpace(postCt);
             }
 
             // This is the last image in the decoding chain and should be

@@ -422,8 +422,7 @@ public sealed class TextPosition {
       return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Text.TextPosition.DIACRITICS,
         codePoint);
     } else {
-      return global::DripSharp.Runtime.JavaCompat.StringTrim(global::DripSharp.Runtime.JavaCompat.Normalize(str,
-        global::System.Text.NormalizationForm.FormKC));
+      return global::DripSharp.Runtime.JavaCompat.StringTrim(global::DripSharp.PdfCarton.Text.CompatibilityCharacters.Normalize(str));
     }
   }
 

@@ -294,7 +294,7 @@ namespace CoreJ2K.Color
         private void initialize()
         {
 
-			pl = csMap.pl;
+			pl = csMap?.pl!;
 			ncomps = src.NumComps;
 
 			shiftValueArray = new int[ncomps];

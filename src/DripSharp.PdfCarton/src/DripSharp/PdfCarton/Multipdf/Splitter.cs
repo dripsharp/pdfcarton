@@ -279,6 +279,7 @@ public class Splitter {
     internal virtual global::DripSharp.PdfCarton.Cos.COSBase createClone(global::DripSharp.PdfCarton.Cos.COSBase src,
       global::DripSharp.PdfCarton.Cos.COSBase dstParent,
       global::DripSharp.PdfCarton.Cos.COSDictionary currentPageDict) {
+      global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
       if ((src is global::DripSharp.PdfCarton.Cos.COSArray)) {
         return this.createArrayClone(src, dstParent, currentPageDict);
       } else {
@@ -462,6 +463,7 @@ public class Splitter {
     global::System.Collections.Generic.IDictionary<int,
     global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> dstNumberTreeAsMap,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> visited) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((res == default!)) {
       return;
     }

@@ -36,7 +36,7 @@ public sealed class DateConverter {
     string offset
       = global::DripSharp.PdfCarton.Util.DateConverter.formatTZoffset((long)(unchecked((global::DripSharp.Runtime.JavaCompat.CalendarGet(cal,
       15) + global::DripSharp.Runtime.JavaCompat.CalendarGet(cal, 16)))), "'");
-    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("D:",
       "%1$4tY%1$2tm%1$2td"), "%1$2tH%1$2tM%1$2tS"), "%2$s"), "'"), cal, offset);
   }
@@ -45,7 +45,7 @@ public sealed class DateConverter {
     string offset
       = global::DripSharp.PdfCarton.Util.DateConverter.formatTZoffset((long)(unchecked((global::DripSharp.Runtime.JavaCompat.CalendarGet(cal,
       15) + global::DripSharp.Runtime.JavaCompat.CalendarGet(cal, 16)))), ":");
-    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("%1$4tY",
       "-%1$2tm"), "-%1$2td"), "T"), "%1$2tH:%1$2tM:%1$2tS"), "%2$s"), cal, offset);
   }
@@ -76,7 +76,7 @@ public sealed class DateConverter {
   internal static string formatTZoffset(long millis, string sep) {
     global::DripSharp.Runtime.JavaSimpleDateFormat sdf
       = new global::DripSharp.Runtime.JavaSimpleDateFormat("Z",
-      global::System.Globalization.CultureInfo.GetCultureInfo("en"));
+      global::System.Globalization.CultureInfo.InvariantCulture);
     sdf.SetTimeZone(global::DripSharp.Runtime.JavaCompat.NewSimpleTimeZone(global::DripSharp.PdfCarton.Util.DateConverter.restrainTZoffset(millis),
       "unknown"));
     string tz = sdf.Format((global::System.DateTimeOffset?)global::System.DateTimeOffset.Now);
@@ -210,12 +210,12 @@ public sealed class DateConverter {
     } else {
       if ((((int)pm == (int)'+') && (hh <= 12))) {
         global::DripSharp.Runtime.JavaCompat.TimeZoneSetId(tz,
-          global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+          global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
           "GMT+%02d:%02d", hh, mm));
       } else {
         if ((((int)pm == (int)'-') && (hh <= 14))) {
           global::DripSharp.Runtime.JavaCompat.TimeZoneSetId(tz,
-            global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
+            global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
             "GMT-%02d:%02d", hh, mm));
         } else {
           global::DripSharp.Runtime.JavaCompat.TimeZoneSetId(tz, "unknown");
@@ -271,7 +271,7 @@ public sealed class DateConverter {
         = new global::DripSharp.Runtime.JavaParsePosition(initialWhere.GetIndex());
       global::DripSharp.Runtime.JavaSimpleDateFormat sdf
         = new global::DripSharp.Runtime.JavaSimpleDateFormat(fmt,
-        global::System.Globalization.CultureInfo.GetCultureInfo("en"));
+        global::System.Globalization.CultureInfo.InvariantCulture);
       global::System.DateTimeOffset? retCal
         = global::DripSharp.PdfCarton.Util.DateConverter.newGreg();
       sdf.SetCalendar(retCal);

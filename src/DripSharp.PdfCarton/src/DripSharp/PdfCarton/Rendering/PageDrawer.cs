@@ -775,6 +775,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.Contentstream.PDFGraphicsS
           = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Math.Ceiling((double)(bounds.Width)))));
         int h
           = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Math.Ceiling((double)(bounds.Height)))));
+        global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(w, h);
         global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage renderedPaint
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(w, h,
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB);
@@ -1184,6 +1185,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.Contentstream.PDFGraphicsS
   }
 
   private bool hasTransparency(global::DripSharp.PdfCarton.Pdmodel.Graphics.Form.PDFormXObject form) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((form == default!)) {
       return false;
     }
@@ -1516,6 +1518,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.Contentstream.PDFGraphicsS
 
   private bool hasBlendMode(global::DripSharp.PdfCarton.Pdmodel.Graphics.Form.PDTransparencyGroup group,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> groupsDone) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Cos.COSStream groupCOSStream = group.GetCOSObject();
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(groupsDone, groupCOSStream)) {
       return false;
@@ -1643,6 +1646,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.Contentstream.PDFGraphicsS
   }
 
   private bool isHiddenVisibilityExpression(global::DripSharp.PdfCarton.Cos.COSArray veArray) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((veArray.Size() == 0)) {
       return false;
     }

@@ -39,6 +39,27 @@ dotnet add package DripSharp.PdfCarton --version 3.0.8-alpha.8
 ```
 
 
+## Settings
+
+`PdfCartonSettings` holds settings for the whole process:
+
+```csharp
+// Why an image or a font in a damaged file was skipped, and so on. By default nothing is logged.
+PdfCartonSettings.LoggerFactory = loggerFactory; // Microsoft.Extensions.Logging
+
+// Limits for files from people you do not trust. These are the defaults; null means no limit.
+PdfCartonSettings.MaxImagePixels = 180_000_000;        // width x height of an image in a PDF
+PdfCartonSettings.MaxPagePixels = 180_000_000;         // width x height of a rendered page
+PdfCartonSettings.MaxDecodedStreamBytes = 100_000_000; // a compressed stream, once decoded
+```
+
+A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge image or page or with data that decompresses to thousands of times its size. Java PDFBox mostly allows this; PdfCarton does not:
+
+- Rendering leaves out images and page contents that are over a limit, logs a warning and draws the rest. Reading one directly, or rendering a page that is too large, throws an `IOException` that names the setting.
+- A stream may always decode to 20 times its compressed size, so large attachments still open. An image may also decode to what its width and height need.
+
+With the default limits, a single page can still take 2 to 3 GB. If memory is short, set lower ones. They do not limit time, or the total for a file with many pages or images.
+
 ## Build and test
 
 From a clean checkout:

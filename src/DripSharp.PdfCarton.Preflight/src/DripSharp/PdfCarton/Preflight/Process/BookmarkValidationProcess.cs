@@ -62,6 +62,7 @@ public class BookmarkValidationProcess
     global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem inputItem,
     global::DripSharp.PdfCarton.Cos.COSObject firstObj,
     global::DripSharp.PdfCarton.Cos.COSObject lastObj) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem currentItem
       = inputItem;
     global::DripSharp.PdfCarton.Cos.COSObject currentObj = firstObj;

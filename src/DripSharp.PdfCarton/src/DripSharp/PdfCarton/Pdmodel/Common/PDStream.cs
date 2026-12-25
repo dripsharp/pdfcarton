@@ -120,7 +120,17 @@ public class PDStream : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable
       return global::DripSharp.Runtime.JavaCompat.ListOf<global::DripSharp.PdfCarton.Cos.COSName>((global::DripSharp.PdfCarton.Cos.COSName)(filters!));
     } else {
       if ((filters is global::DripSharp.PdfCarton.Cos.COSArray)) {
-        return global::DripSharp.Runtime.JavaCompat.CastList<global::DripSharp.PdfCarton.Cos.COSName>(((global::DripSharp.PdfCarton.Cos.COSArray)(filters!)).ToList());
+        // The names may be indirect objects, which GetObject resolves.
+        global::DripSharp.PdfCarton.Cos.COSArray array
+          = (global::DripSharp.PdfCarton.Cos.COSArray)(filters!);
+        global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSName> names
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSName>(array.Size());
+        for (int i = 0; (i < array.Size()); i++) {
+          if ((array.GetObject(i) is global::DripSharp.PdfCarton.Cos.COSName name)) {
+            names.Add(name);
+          }
+        }
+        return names;
       }
     }
     return global::System.Array.Empty<global::DripSharp.PdfCarton.Cos.COSName>();

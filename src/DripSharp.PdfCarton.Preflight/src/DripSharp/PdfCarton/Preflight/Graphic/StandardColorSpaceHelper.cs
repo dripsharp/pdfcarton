@@ -34,6 +34,7 @@ public class StandardColorSpaceHelper
   }
 
   protected internal void ProcessAllColorSpace(global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace colorSpace) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces cs
       = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.valueOf(colorSpace.GetName());
     switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(cs)) {

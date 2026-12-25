@@ -13,18 +13,21 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.Pdmodel.Common.
     = new global::DripSharp.Runtime.JavaColorConvertOp();
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace Create(global::DripSharp.PdfCarton.Cos.COSBase colorSpace) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     return global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace.Create(colorSpace,
       (global::DripSharp.PdfCarton.Pdmodel.PDResources)default!);
   }
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace Create(global::DripSharp.PdfCarton.Cos.COSBase colorSpace,
     global::DripSharp.PdfCarton.Pdmodel.PDResources resources) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     return global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace.Create(colorSpace,
       resources, false);
   }
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace Create(global::DripSharp.PdfCarton.Cos.COSBase colorSpace,
     global::DripSharp.PdfCarton.Pdmodel.PDResources resources, bool wasDefault) {
+    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((colorSpace is global::DripSharp.PdfCarton.Cos.COSObject)) {
       return global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace.createFromCOSObject((global::DripSharp.PdfCarton.Cos.COSObject)(colorSpace!),
         resources);
