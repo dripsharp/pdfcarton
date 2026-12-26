@@ -6,7 +6,7 @@ namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class TestCMap {
   internal virtual void testLookup() {
-    sbyte[] bs = new sbyte[] { unchecked((sbyte)(200)) };
+    byte[] bs = new byte[] { unchecked((byte)0xC8) };
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMap();
     cMap.addCharMapping(bs, global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "a"));

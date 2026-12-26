@@ -13,9 +13,9 @@ internal sealed class ASCII85OutputStream : global::DripSharp.Runtime.JavaFilter
 
   private int count = default;
 
-  private sbyte[] indata = null!;
+  private byte[] indata = null!;
 
-  private sbyte[] outdata = null!;
+  private byte[] outdata = null!;
 
   private int maxline = default;
 
@@ -33,8 +33,8 @@ internal sealed class ASCII85OutputStream : global::DripSharp.Runtime.JavaFilter
     this.lineBreak = unchecked((36 * 2));
     this.maxline = unchecked((36 * 2));
     this.count = 0;
-    this.indata = new sbyte[4];
-    this.outdata = new sbyte[5];
+    this.indata = new byte[4];
+    this.outdata = new byte[5];
     this.flushed = true;
     this.terminator = '~';
   }
@@ -64,39 +64,39 @@ internal sealed class ASCII85OutputStream : global::DripSharp.Runtime.JavaFilter
 
   private void transformASCII85() {
     long word
-      = ((((((this.indata[0] << unchecked((int)(8))) | (this.indata[1] & 255)) << unchecked((int)(16))) | ((this.indata[2] & 255) << unchecked((int)(8)))) | (this.indata[3] & 255)) & 4294967295L);
+      = ((((((((sbyte)this.indata[0]) << unchecked((int)(8))) | (this.indata[1] & 255)) << unchecked((int)(16))) | ((this.indata[2] & 255) << unchecked((int)(8)))) | (this.indata[3] & 255)) & 4294967295L);
     if ((word == 0)) {
       this.outdata[0]
-        = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.Z))));
-      this.outdata[1] = unchecked((sbyte)(0));
+        = unchecked((byte)(unchecked((byte)(global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.Z))));
+      this.outdata[1] = unchecked((byte)(0));
       return;
     }
     long x;
     x = global::DripSharp.Runtime.JavaCompat.IntegralDivide(word,
       unchecked((unchecked((unchecked((85L * 85L)) * 85L)) * 85L)));
-    this.outdata[0] = unchecked((sbyte)(unchecked((sbyte)(unchecked((x
+    this.outdata[0] = unchecked((byte)(unchecked((byte)(unchecked((x
       + global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.OFFSET))))));
     word -= unchecked((unchecked((unchecked((unchecked((x * 85L)) * 85L)) * 85L)) * 85L));
     x = global::DripSharp.Runtime.JavaCompat.IntegralDivide(word, unchecked((unchecked((85L * 85L))
       * 85L)));
-    this.outdata[1] = unchecked((sbyte)(unchecked((sbyte)(unchecked((x
+    this.outdata[1] = unchecked((byte)(unchecked((byte)(unchecked((x
       + global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.OFFSET))))));
     word -= unchecked((unchecked((unchecked((x * 85L)) * 85L)) * 85L));
     x = global::DripSharp.Runtime.JavaCompat.IntegralDivide(word, unchecked((85L * 85L)));
-    this.outdata[2] = unchecked((sbyte)(unchecked((sbyte)(unchecked((x
+    this.outdata[2] = unchecked((byte)(unchecked((byte)(unchecked((x
       + global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.OFFSET))))));
     word -= unchecked((unchecked((x * 85L)) * 85L));
     x = global::DripSharp.Runtime.JavaCompat.IntegralDivide(word, 85L);
-    this.outdata[3] = unchecked((sbyte)(unchecked((sbyte)(unchecked((x
+    this.outdata[3] = unchecked((byte)(unchecked((byte)(unchecked((x
       + global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.OFFSET))))));
     this.outdata[4]
-      = unchecked((sbyte)(unchecked((sbyte)(unchecked((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(word,
+      = unchecked((byte)(unchecked((byte)(unchecked((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(word,
       85L) + global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.OFFSET))))));
   }
 
   public override void Write(int b) {
     this.flushed = false;
-    this.indata[this.count++] = unchecked((sbyte)(unchecked((sbyte)(b))));
+    this.indata[this.count++] = unchecked((byte)(unchecked((byte)(b))));
     if ((this.count < 4)) {
       return;
     }
@@ -121,14 +121,14 @@ internal sealed class ASCII85OutputStream : global::DripSharp.Runtime.JavaFilter
     }
     if ((this.count > 0)) {
       for (int i__193_22 = this.count; (i__193_22 < 4); i__193_22++) {
-        this.indata[i__193_22] = unchecked((sbyte)(0));
+        this.indata[i__193_22] = unchecked((byte)(0));
       }
       this.transformASCII85();
       if (((int)(this.outdata[0])
         == (int)(global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.Z))) {
         for (int i__200_26 = 0; (i__200_26 < 5); i__200_26++) {
           this.outdata[i__200_26]
-            = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.OFFSET))));
+            = unchecked((byte)(unchecked((byte)(global::DripSharp.PdfCarton.Filter.ASCII85OutputStream.OFFSET))));
         }
       }
       for (int i__205_22 = 0; (i__205_22 < unchecked((this.count + 1))); i__205_22++) {

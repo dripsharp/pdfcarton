@@ -9,9 +9,9 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public sealed class COSBoolean : global::DripSharp.PdfCarton.Cos.COSBase {
-  private static readonly sbyte[] TRUE_BYTES;
+  private static readonly byte[] TRUE_BYTES;
 
-  private static readonly sbyte[] FALSE_BYTES;
+  private static readonly byte[] FALSE_BYTES;
 
   public static readonly global::DripSharp.PdfCarton.Cos.COSBoolean True;
 
@@ -68,10 +68,10 @@ public sealed class COSBoolean : global::DripSharp.PdfCarton.Cos.COSBase {
 
   static COSBoolean() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.COSBase).TypeHandle);
-    TRUE_BYTES = new sbyte[] { unchecked((sbyte)(116)), unchecked((sbyte)(114)),
-      unchecked((sbyte)(117)), unchecked((sbyte)(101)) };
-    FALSE_BYTES = new sbyte[] { unchecked((sbyte)(102)), unchecked((sbyte)(97)),
-      unchecked((sbyte)(108)), unchecked((sbyte)(115)), unchecked((sbyte)(101)) };
+    TRUE_BYTES = new byte[] { unchecked((byte)(116)), unchecked((byte)(114)),
+      unchecked((byte)(117)), unchecked((byte)(101)) };
+    FALSE_BYTES = new byte[] { unchecked((byte)(102)), unchecked((byte)(97)),
+      unchecked((byte)(108)), unchecked((byte)(115)), unchecked((byte)(101)) };
     True = new global::DripSharp.PdfCarton.Cos.COSBoolean(true);
     False = new global::DripSharp.PdfCarton.Cos.COSBoolean(false);
   }

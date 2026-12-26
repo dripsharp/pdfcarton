@@ -23,10 +23,10 @@ public abstract class TestCOSBase {
       null);
   }
 
-  protected internal virtual void TestByteArrays(sbyte[] byteArr1, sbyte[] byteArr2) {
+  protected internal virtual void TestByteArrays(byte[] byteArr1, byte[] byteArr2) {
     global::DripSharp.Testing.JavaAssertions.Equal(byteArr1.Length, byteArr1.Length, null);
     for (int i = 0; (i < byteArr1.Length); i++) {
-      global::DripSharp.Testing.JavaAssertions.Equal(byteArr1[i], byteArr2[i], null);
+      global::DripSharp.Testing.JavaAssertions.Equal(((sbyte)byteArr1[i]), ((sbyte)byteArr2[i]), null);
     }
   }
 

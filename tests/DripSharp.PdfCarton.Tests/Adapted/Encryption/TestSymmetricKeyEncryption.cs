@@ -53,7 +53,7 @@ public class TestSymmetricKeyEncryption {
       "PasswordSample-256bit.pdf")), fullAP, restrAP);
   }
 
-  private void checkSeveralPerms(sbyte[] inputFileAsByteArray1,
+  private void checkSeveralPerms(byte[] inputFileAsByteArray1,
     global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission fullAP,
     global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission restrAP) {
     global::DripSharp.PdfCarton.Pdmodel.Encryption.InvalidPasswordException ex;
@@ -71,7 +71,7 @@ public class TestSymmetricKeyEncryption {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
   }
 
-  private void checkPerms(sbyte[] inputFileAsByteArray, string password,
+  private void checkPerms(byte[] inputFileAsByteArray, string password,
     global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission expectedPermissions) { {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(inputFileAsByteArray,
@@ -114,7 +114,7 @@ public class TestSymmetricKeyEncryption {
 
   internal virtual void testProtection() {
     string filename = "Acroform-PDFBOX-2333.pdf";
-    sbyte[] inputFileAsByteArray
+    byte[] inputFileAsByteArray
       = this.getFileResourceAsByteArray(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       filename));
     int sizePriorToEncryption = inputFileAsByteArray.Length;
@@ -150,7 +150,7 @@ public class TestSymmetricKeyEncryption {
 
   internal virtual void testPDFBox4308() {
     string filename = "PDFBOX-4308.pdf";
-    sbyte[] inputFileAsByteArray
+    byte[] inputFileAsByteArray
       = global::DripSharp.Runtime.JavaCompat.ReadAllBytes(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.PathOf(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat("target/pdfs/", filename)))));
@@ -255,7 +255,7 @@ public class TestSymmetricKeyEncryption {
 
   internal virtual void testProtectionInnerAttachment() {
     string testFileName = "preEnc_20141025_105451.pdf";
-    sbyte[] inputFileWithEmbeddedFileAsByteArray
+    byte[] inputFileWithEmbeddedFileAsByteArray
       = this.getFileResourceAsByteArray(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       testFileName));
     int sizeOfFileWithEmbeddedFile = inputFileWithEmbeddedFileAsByteArray.Length;
@@ -377,7 +377,7 @@ public class TestSymmetricKeyEncryption {
   }
 
   private void testSymmEncrForKeySize(string filename, int keyLength, bool preferAES,
-    int sizePriorToEncr, sbyte[] inputFileAsByteArray, string userpassword, string ownerpassword,
+    int sizePriorToEncr, byte[] inputFileAsByteArray, string userpassword, string ownerpassword,
     global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission permission) {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = global::DripSharp.PdfCarton.Loader.LoadPDF(inputFileAsByteArray);
@@ -387,8 +387,8 @@ public class TestSymmetricKeyEncryption {
       = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(document);
     global::System.Collections.Generic.IList<global::DripSharp.Runtime.PdfCartonImage> srcImgTab
       = new global::System.Collections.Generic.List<global::DripSharp.Runtime.PdfCartonImage>();
-    global::System.Collections.Generic.IList<sbyte[]> srcContentStreamTab
-      = new global::System.Collections.Generic.List<sbyte[]>();
+    global::System.Collections.Generic.IList<byte[]> srcContentStreamTab
+      = new global::System.Collections.Generic.List<byte[]>();
     for (int i__370_18 = 0; (i__370_18 < numSrcPages); ++i__370_18) {
       global::DripSharp.Runtime.JavaCompat.Add(srcImgTab, pdfRenderer.RenderImage(i__370_18)); {
         global::System.IO.Stream unfilteredStream__373_30
@@ -425,7 +425,7 @@ public class TestSymmetricKeyEncryption {
               = encryptedDoc.GetPage(i__384_22).GetContents();
             global::System.Exception __dripsharpPrimary_391_34_0 = null!;
             try {
-              sbyte[] bytes
+              byte[] bytes
                 = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(unfilteredStream__391_34);
               global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ListGet(srcContentStreamTab,
                 i__384_22), bytes, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -504,7 +504,7 @@ public class TestSymmetricKeyEncryption {
             = new global::DripSharp.PdfCarton.Pdmodel.Encryption.StandardSecurityHandler();
           int keyLengthInBytes = ((encryption.GetVersion() == 1) ? 5
             : global::DripSharp.Runtime.JavaCompat.IntegralDivide(encryption.GetLength(), 8));
-          sbyte[] computedUserPassword
+          byte[] computedUserPassword
             = standardSecurityHandler.GetUserPassword(global::DripSharp.Runtime.JavaCompat.StringGetBytes(ownerpassword,
             global::DripSharp.Runtime.JavaStandardCharsets.ISO88591), encryption.GetOwnerKey(),
             revision, keyLengthInBytes);
@@ -590,7 +590,7 @@ public class TestSymmetricKeyEncryption {
   }
 
   private void testSymmEncrForKeySizeInner(int keyLength, bool preferAES, int sizePriorToEncr,
-    sbyte[] inputFileWithEmbeddedFileAsByteArray,
+    byte[] inputFileWithEmbeddedFileAsByteArray,
     global::DripSharp.Runtime.JavaFile embeddedFilePriorToEncryption, string userpassword,
     string ownerpassword) {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
@@ -634,7 +634,7 @@ public class TestSymmetricKeyEncryption {
     }
   }
 
-  private sbyte[] getFileResourceAsByteArray(string testFileName) { {
+  private byte[] getFileResourceAsByteArray(string testFileName) { {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", testFileName));
@@ -650,7 +650,7 @@ public class TestSymmetricKeyEncryption {
     }
   }
 
-  private sbyte[] getFileAsByteArray(global::DripSharp.Runtime.JavaFile f) {
+  private byte[] getFileAsByteArray(global::DripSharp.Runtime.JavaFile f) {
     return global::DripSharp.Runtime.JavaCompat.ReadAllBytes(global::DripSharp.Runtime.JavaCompat.FileToPath(f));
   }
 

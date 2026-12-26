@@ -74,11 +74,11 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     return this.Tables;
   }
 
-  public virtual sbyte[] GetTableBytes(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table) {
+  public virtual byte[] GetTableBytes(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table) {
     lock (this.lockReadtable) {
       long currentPosition = this.data.GetCurrentPosition();
       this.data.Seek(table.GetOffset());
-      sbyte[] bytes = this.data.Read((int)((int)(table.GetLength())));
+      byte[] bytes = this.data.Read((int)((int)(table.GetLength())));
       this.data.Seek(currentPosition);
       return bytes;
     }
@@ -93,12 +93,12 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     return table;
   }
 
-  public virtual sbyte[] GetTableNBytes(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table,
+  public virtual byte[] GetTableNBytes(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table,
     int limit) {
     lock (this.lockReadtable) {
       long currentPosition = this.data.GetCurrentPosition();
       this.data.Seek(table.GetOffset());
-      sbyte[] bytes = this.data.Read(global::System.Math.Min(limit,
+      byte[] bytes = this.data.Read(global::System.Math.Min(limit,
         (int)((int)(table.GetLength()))));
       this.data.Seek(currentPosition);
       return bytes;

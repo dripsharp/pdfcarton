@@ -42,7 +42,7 @@ public class GlyphTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     if ((this.numGlyphs < global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable.MAX_CACHE_SIZE)) {
       this.glyphs = new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData[this.numGlyphs];
     }
-    sbyte[] dataBytes = data.Read((int)((int)(this.GetLength()))); {
+    byte[] dataBytes = data.Read((int)((int)(this.GetLength()))); {
       global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer read
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(dataBytes);
       global::System.Exception __dripsharpPrimary_83_37_0 = null!;

@@ -19,7 +19,7 @@ public sealed class PDXFAResource : global::DripSharp.PdfCarton.Pdmodel.Common.C
     return this.xfa;
   }
 
-  public sbyte[] GetBytes() {
+  public byte[] GetBytes() {
     if ((this.GetCOSObject() is global::DripSharp.PdfCarton.Cos.COSArray)) {
       return global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDXFAResource.getBytesFromPacket((global::DripSharp.PdfCarton.Cos.COSArray)(this.GetCOSObject()!));
     } else {
@@ -27,10 +27,10 @@ public sealed class PDXFAResource : global::DripSharp.PdfCarton.Pdmodel.Common.C
         return global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDXFAResource.getBytesFromStream((global::DripSharp.PdfCarton.Cos.COSStream)(this.GetCOSObject()!));
       }
     }
-    return new sbyte[0];
+    return new byte[0];
   }
 
-  private static sbyte[] getBytesFromPacket(global::DripSharp.PdfCarton.Cos.COSArray cosArray) { {
+  private static byte[] getBytesFromPacket(global::DripSharp.PdfCarton.Cos.COSArray cosArray) { {
       global::DripSharp.Runtime.JavaByteArrayOutputStream baos
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_94_42_0 = null!;
@@ -42,13 +42,13 @@ public sealed class PDXFAResource : global::DripSharp.PdfCarton.Pdmodel.Common.C
           if ((cosObj is global::DripSharp.PdfCarton.Cos.COSStream)) {
             global::DripSharp.PdfCarton.Cos.COSStream packet
               = (global::DripSharp.PdfCarton.Cos.COSStream)(cosObj.GetCOSObject()!);
-            sbyte[] bytes
+            byte[] bytes
               = global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDXFAResource.getBytesFromStream(packet);
             limit.Add(packet, bytes.Length);
             global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(baos, bytes);
           }
         }
-        return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos);
+        return baos.ToArray();
       } catch (global::System.Exception __dripsharpCaught_94_42_0) {
         __dripsharpPrimary_94_42_0 = __dripsharpCaught_94_42_0;
         throw;
@@ -58,7 +58,7 @@ public sealed class PDXFAResource : global::DripSharp.PdfCarton.Pdmodel.Common.C
     }
   }
 
-  private static sbyte[] getBytesFromStream(global::DripSharp.PdfCarton.Cos.COSStream stream) { {
+  private static byte[] getBytesFromStream(global::DripSharp.PdfCarton.Cos.COSStream stream) { {
       global::System.IO.Stream @is = stream.CreateInputStream();
       global::System.Exception __dripsharpPrimary_113_32_0 = null!;
       try {

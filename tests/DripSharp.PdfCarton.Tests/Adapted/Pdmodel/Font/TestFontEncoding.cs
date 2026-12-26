@@ -59,7 +59,7 @@ public class TestFontEncoding {
     doc.Save(baos);
     doc.Dispose();
     doc
-      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
     global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
       = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
     string text = stripper.GetText(doc);

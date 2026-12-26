@@ -129,7 +129,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
     return (this.curPage.get(this.offsetWithinPage++) & 255);
   }
 
-  public virtual int Read(sbyte[] b, int off, int len) {
+  public virtual int Read(byte[] b, int off, int len) {
     this.checkClosed();
     if ((this.fileOffset >= this.fileLength)) {
       return unchecked(-1);
@@ -219,15 +219,15 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
     return result;
   }
 
-  public virtual int Read(sbyte[] b) {
+  public virtual int Read(byte[] b) {
     return this.Read(b, 0, b.Length);
   }
 
-  public virtual void ReadFully(sbyte[] b) {
+  public virtual void ReadFully(byte[] b) {
     ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).ReadFully(b, 0, b.Length);
   }
 
-  public virtual void ReadFully(sbyte[] b, int offset, int length) {
+  public virtual void ReadFully(byte[] b, int offset, int length) {
     if ((unchecked((this.Length() - this.GetPosition())) < length)) {
       throw new global::System.IO.EndOfStreamException("Premature end of buffer reached");
     }

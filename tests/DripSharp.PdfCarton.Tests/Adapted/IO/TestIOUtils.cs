@@ -6,20 +6,20 @@ namespace DripSharp.PdfCarton.IO;
 
 public class TestIOUtils {
   internal virtual void testPopulateBuffer() {
-    sbyte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Hello World!",
+    byte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Hello World!",
       global::System.Text.Encoding.UTF8);
-    sbyte[] buffer = new sbyte[data.Length];
+    byte[] buffer = new byte[data.Length];
     long count
       = global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(data),
       buffer);
     global::DripSharp.Testing.JavaAssertions.Equal((long)(12), count, null);
-    buffer = new sbyte[unchecked((data.Length - 2))];
+    buffer = new byte[unchecked((data.Length - 2))];
     global::System.IO.Stream @in = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(data);
     count = global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(@in, buffer);
     global::DripSharp.Testing.JavaAssertions.Equal((long)(10), count, null);
-    sbyte[] leftOver = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@in);
+    byte[] leftOver = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@in);
     global::DripSharp.Testing.JavaAssertions.Equal(2, leftOver.Length, null);
-    buffer = new sbyte[unchecked((data.Length + 2))];
+    buffer = new byte[unchecked((data.Length + 2))];
     @in = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(data);
     count = global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(@in, buffer);
     global::DripSharp.Testing.JavaAssertions.Equal((long)(12), count, null);
@@ -28,17 +28,17 @@ public class TestIOUtils {
   }
 
   internal virtual void testPopulateBufferEmpty() {
-    sbyte[] buffer = new sbyte[10];
+    byte[] buffer = new byte[10];
     global::System.IO.Stream @in
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[0]);
+      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[0]);
     long count = global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(@in, buffer);
     global::DripSharp.Testing.JavaAssertions.Equal((long)(0), count, null);
   }
 
   internal virtual void testToByteArray() {
-    sbyte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Test Data",
+    byte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Test Data",
       global::System.Text.Encoding.UTF8);
-    sbyte[] result
+    byte[] result
       = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(data));
     global::DripSharp.Testing.JavaAssertions.Equal(data.Length, result.Length, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.NewString(data,
@@ -47,25 +47,25 @@ public class TestIOUtils {
   }
 
   internal virtual void testToByteArrayEmpty() {
-    sbyte[] result
-      = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[0]));
+    byte[] result
+      = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[0]));
     global::DripSharp.Testing.JavaAssertions.Equal(0, result.Length, null);
   }
 
   internal virtual void testToByteArrayLarge() {
-    sbyte[] data = new sbyte[10000];
+    byte[] data = new byte[10000];
     for (int i = 0; (i < data.Length); i++) {
       data[i]
-        = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.Runtime.JavaCompat.IntegralRemainder(i,
+        = unchecked((byte)(unchecked((byte)(global::DripSharp.Runtime.JavaCompat.IntegralRemainder(i,
         256)))));
     }
-    sbyte[] result
+    byte[] result
       = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(data));
     global::DripSharp.Testing.JavaAssertions.Equal(data.Length, result.Length, null);
   }
 
   internal virtual void testCopy() {
-    sbyte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Copy Test Content",
+    byte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Copy Test Content",
       global::System.Text.Encoding.UTF8);
     global::System.IO.Stream input = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(data);
     global::DripSharp.Runtime.JavaByteArrayOutputStream output
@@ -79,7 +79,7 @@ public class TestIOUtils {
 
   internal virtual void testCopyEmpty() {
     global::System.IO.Stream input
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[0]);
+      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[0]);
     global::DripSharp.Runtime.JavaByteArrayOutputStream output
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     long copied = global::DripSharp.PdfCarton.IO.IOUtils.Copy(input, output);
@@ -88,10 +88,10 @@ public class TestIOUtils {
   }
 
   internal virtual void testCopyLarge() {
-    sbyte[] data = new sbyte[50000];
+    byte[] data = new byte[50000];
     for (int i = 0; (i < data.Length); i++) {
       data[i]
-        = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.Runtime.JavaCompat.IntegralRemainder(i,
+        = unchecked((byte)(unchecked((byte)(global::DripSharp.Runtime.JavaCompat.IntegralRemainder(i,
         256)))));
     }
     global::System.IO.Stream input = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(data);
@@ -110,7 +110,7 @@ public class TestIOUtils {
 
   internal virtual void testCloseQuietly() {
     global::System.IO.MemoryStream stream
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[10]);
+      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[10]);
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly(stream), null);
   }
@@ -130,7 +130,7 @@ public class TestIOUtils {
     global::Microsoft.Extensions.Logging.ILogger logger
       = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
     global::System.IO.MemoryStream stream
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[10]);
+      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[10]);
     global::System.IO.IOException result
       = global::DripSharp.PdfCarton.IO.IOUtils.CloseAndLogException(stream, logger,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "testResource"),
@@ -417,10 +417,10 @@ public class TestIOUtils {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "writable"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io", ".dat"));
     try {
-      sbyte[] testData = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Test content",
+      byte[] testData = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Test content",
         global::System.Text.Encoding.UTF8);
       global::DripSharp.PdfCarton.Tests.Support.WriteAllBytes(tempFile, testData);
-      sbyte[] readData = global::DripSharp.Runtime.JavaCompat.ReadAllBytes(tempFile);
+      byte[] readData = global::DripSharp.Runtime.JavaCompat.ReadAllBytes(tempFile);
       global::DripSharp.Testing.JavaAssertions.Equal(testData.Length, readData.Length, null);
       global::DripSharp.Testing.JavaAssertions.Equal("Test content",
         global::DripSharp.Runtime.JavaCompat.NewString(readData, global::System.Text.Encoding.UTF8),

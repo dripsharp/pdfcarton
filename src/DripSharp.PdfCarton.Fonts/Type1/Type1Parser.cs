@@ -17,8 +17,8 @@ internal sealed class Type1Parser {
 
   private global::DripSharp.PdfCarton.Fonts.Type1.Type1Font font = null!;
 
-  public global::DripSharp.PdfCarton.Fonts.Type1.Type1Font Parse(sbyte[] segment1,
-    sbyte[] segment2) {
+  public global::DripSharp.PdfCarton.Fonts.Type1.Type1Font Parse(byte[] segment1,
+    byte[] segment2) {
     this.font = new global::DripSharp.PdfCarton.Fonts.Type1.Type1Font(segment1, segment2);
     try {
       this.parseASCII(segment1);
@@ -31,7 +31,7 @@ internal sealed class Type1Parser {
     return this.font;
   }
 
-  private void parseASCII(sbyte[] bytes) {
+  private void parseASCII(byte[] bytes) {
     if ((bytes.Length == 0)) {
       throw new global::System.IO.IOException("ASCII segment of type 1 font is empty");
     }
@@ -406,8 +406,8 @@ internal sealed class Type1Parser {
     this.readMaybe(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "executeonly");
   }
 
-  private void parseBinary(sbyte[] bytes) {
-    sbyte[] decrypted;
+  private void parseBinary(byte[] bytes) {
+    byte[] decrypted;
     if (this.isBinary(bytes)) {
       decrypted = this.decrypt(bytes, global::DripSharp.PdfCarton.Fonts.Type1.Type1Parser.EEXEC_KEY,
         4);
@@ -692,35 +692,35 @@ internal sealed class Type1Parser {
     return default!;
   }
 
-  private sbyte[] decrypt(sbyte[] cipherBytes, int r, int n) {
+  private byte[] decrypt(byte[] cipherBytes, int r, int n) {
     if ((n == unchecked(-1))) {
       return cipherBytes;
     }
     if (((cipherBytes.Length == 0) || (n > cipherBytes.Length))) {
-      return new sbyte[] {  };
+      return new byte[] {  };
     }
     int c1 = 52845;
     int c2 = 22719;
-    sbyte[] plainBytes = new sbyte[unchecked((cipherBytes.Length - n))];
+    byte[] plainBytes = new byte[unchecked((cipherBytes.Length - n))];
     for (int i = 0; (i < cipherBytes.Length); i++) {
       int cipher = (cipherBytes[i] & 255);
       int plain = (cipher ^ (r >> unchecked((int)(8))));
       if ((i >= n)) {
-        plainBytes[unchecked((i - n))] = unchecked((sbyte)(unchecked((sbyte)(plain))));
+        plainBytes[unchecked((i - n))] = unchecked((byte)(unchecked((byte)(plain))));
       }
       r = (unchecked((unchecked((unchecked((cipher + r)) * c1)) + c2)) & 65535);
     }
     return plainBytes;
   }
 
-  private bool isBinary(sbyte[] bytes) {
+  private bool isBinary(byte[] bytes) {
     if ((bytes.Length < 4)) {
       return true;
     }
     for (int i = 0; (i < 4); ++i) {
-      sbyte by = bytes[i];
+      byte by = bytes[i];
       if (((((((int)by != 10) && ((int)by != 13)) && ((int)by != 32)) && ((int)by != (int)'\t'))
-        && (global::DripSharp.Runtime.JavaCompat.CharacterDigit(unchecked((char)(unchecked((char)(by)))),
+        && (global::DripSharp.Runtime.JavaCompat.CharacterDigit(unchecked((char)(unchecked((char)((sbyte)(by))))),
         16) == unchecked(-1)))) {
         return true;
       }
@@ -728,27 +728,27 @@ internal sealed class Type1Parser {
     return false;
   }
 
-  private sbyte[] hexToBinary(sbyte[] bytes) {
+  private byte[] hexToBinary(byte[] bytes) {
     int len = 0;
-    foreach (sbyte by__982_19 in bytes) {
-      if ((global::DripSharp.Runtime.JavaCompat.CharacterDigit(unchecked((char)(unchecked((char)(by__982_19)))),
+    foreach (byte by__982_19 in bytes) {
+      if ((global::DripSharp.Runtime.JavaCompat.CharacterDigit(unchecked((char)(unchecked((char)((sbyte)(by__982_19))))),
         16) != unchecked(-1))) {
         ++len;
       }
     }
-    sbyte[] res = new sbyte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(len,
+    byte[] res = new byte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(len,
       2)];
     int r = 0;
     int prev = unchecked(-1);
-    foreach (sbyte by__992_19 in bytes) {
+    foreach (byte by__992_19 in bytes) {
       int digit
-        = global::DripSharp.Runtime.JavaCompat.CharacterDigit(unchecked((char)(unchecked((char)(by__992_19)))),
+        = global::DripSharp.Runtime.JavaCompat.CharacterDigit(unchecked((char)(unchecked((char)((sbyte)(by__992_19))))),
         16);
       if ((digit != unchecked(-1))) {
         if ((prev == unchecked(-1))) {
           prev = digit;
         } else {
-          res[r++] = unchecked((sbyte)(unchecked((sbyte)(unchecked((unchecked((prev * 16))
+          res[r++] = unchecked((byte)(unchecked((byte)(unchecked((unchecked((prev * 16))
             + digit))))));
           prev = unchecked(-1);
         }

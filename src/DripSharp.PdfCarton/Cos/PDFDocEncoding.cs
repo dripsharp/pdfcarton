@@ -88,9 +88,9 @@ internal sealed class PDFDocEncoding {
       unicode, code);
   }
 
-  public static string ToString(sbyte[] bytes) {
+  public static string ToString(byte[] bytes) {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(bytes.Length);
-    foreach (sbyte b in bytes) {
+    foreach (byte b in bytes) {
       if (((b & 255) >= global::DripSharp.PdfCarton.Cos.PDFDocEncoding.CODE_TO_UNI.Length)) {
         sb.Append('?');
       } else {
@@ -100,7 +100,7 @@ internal sealed class PDFDocEncoding {
     return sb.ToString();
   }
 
-  public static sbyte[] GetBytes(string text) {
+  public static byte[] GetBytes(string text) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream @out
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(text.Length);
     foreach (char c in text.ToCharArray()) {
@@ -108,7 +108,7 @@ internal sealed class PDFDocEncoding {
         (int)(global::DripSharp.Runtime.JavaCompat.MapGetOrDefault(global::DripSharp.PdfCarton.Cos.PDFDocEncoding.UNI_TO_CODE,
         c, 0)));
     }
-    return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out);
+    return @out.ToArray();
   }
 
   public static bool ContainsChar(char character) {

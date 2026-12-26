@@ -19,7 +19,7 @@ internal class RC4Cipher {
     this.salt = new int[256];
   }
 
-  public virtual void SetKey(sbyte[] key) {
+  public virtual void SetKey(byte[] key) {
     this.b = 0;
     this.c = 0;
     if (((key.Length < 1) || (key.Length > 32))) {
@@ -40,8 +40,8 @@ internal class RC4Cipher {
     }
   }
 
-  private static int fixByte(sbyte aByte) {
-    return (((int)aByte < 0) ? unchecked((256 + aByte)) : aByte);
+  private static int fixByte(byte aByte) {
+    return (((int)((sbyte)aByte) < 0) ? unchecked((256 + ((sbyte)aByte))) : ((sbyte)aByte));
   }
 
   private static void swap(int[] data, int firstIndex, int secondIndex) {
@@ -50,7 +50,7 @@ internal class RC4Cipher {
     data[secondIndex] = tmp;
   }
 
-  private int encrypt(sbyte aByte) {
+  private int encrypt(byte aByte) {
     this.b = global::DripSharp.Runtime.JavaCompat.IntegralRemainder(unchecked((this.b + 1)), 256);
     this.c = global::DripSharp.Runtime.JavaCompat.IntegralRemainder(unchecked((this.salt[this.b]
       + this.c)), 256);
@@ -58,19 +58,19 @@ internal class RC4Cipher {
     int saltIndex
       = global::DripSharp.Runtime.JavaCompat.IntegralRemainder(unchecked((this.salt[this.b]
       + this.salt[this.c])), 256);
-    return (aByte ^ unchecked((sbyte)(this.salt[saltIndex])));
+    return (((sbyte)aByte) ^ ((sbyte)(unchecked((byte)(this.salt[saltIndex])))));
   }
 
-  public virtual void Write(sbyte aByte, global::System.IO.Stream output) {
+  public virtual void Write(byte aByte, global::System.IO.Stream output) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, this.encrypt(aByte));
   }
 
-  public virtual void Write(sbyte[] data, global::System.IO.Stream output) {
-    this.write(data, 0, data.Length, output, new sbyte[data.Length]);
+  public virtual void Write(byte[] data, global::System.IO.Stream output) {
+    this.write(data, 0, data.Length, output, new byte[data.Length]);
   }
 
   public virtual void Write(global::System.IO.Stream data, global::System.IO.Stream output) {
-    sbyte[] buffer = new sbyte[1024];
+    byte[] buffer = new byte[1024];
     int amountRead;
     while (((amountRead = global::DripSharp.Runtime.JavaCompat.InputStreamRead(data, buffer))
       != unchecked(-1))) {
@@ -78,14 +78,14 @@ internal class RC4Cipher {
     }
   }
 
-  public virtual void Write(sbyte[] data, int offset, int len, global::System.IO.Stream output) {
-    this.write(data, offset, len, output, new sbyte[len]);
+  public virtual void Write(byte[] data, int offset, int len, global::System.IO.Stream output) {
+    this.write(data, offset, len, output, new byte[len]);
   }
 
-  private void write(sbyte[] data, int offset, int len, global::System.IO.Stream output,
-    sbyte[] buffer) {
+  private void write(byte[] data, int offset, int len, global::System.IO.Stream output,
+    byte[] buffer) {
     for (int i = 0, j = offset; (i < len); ++i, ++j) {
-      buffer[i] = unchecked((sbyte)(unchecked((sbyte)(this.encrypt(data[j])))));
+      buffer[i] = unchecked((byte)(unchecked((byte)(this.encrypt(data[j])))));
     }
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, buffer, 0, len);
   }

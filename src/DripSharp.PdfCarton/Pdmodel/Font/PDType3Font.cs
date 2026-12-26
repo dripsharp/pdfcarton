@@ -149,7 +149,7 @@ public class PDType3Font : global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont
     return 0;
   }
 
-  protected internal override sbyte[] Encode(int unicode) {
+  protected internal override byte[] Encode(int unicode) {
     throw new global::System.NotSupportedException("Not implemented: Type3");
   }
 

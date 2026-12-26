@@ -51,7 +51,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
 
   private readonly global::SkiaSharp.SKMatrix fontMatrixTransform = default;
 
-  private readonly global::System.Collections.Generic.IDictionary<int, sbyte[]> codeToBytesMap;
+  private readonly global::System.Collections.Generic.IDictionary<int, byte[]> codeToBytesMap;
 
   private global::DripSharp.PdfCarton.Util.Matrix fontMatrix = null!;
 
@@ -59,7 +59,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
 
   public PDType1Font(global::DripSharp.PdfCarton.Pdmodel.Font.Standard14Fonts.FontName baseFont)
   : base(baseFont) {
-    this.codeToBytesMap = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, sbyte[]>();
+    this.codeToBytesMap = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, byte[]>();
 
     base.Dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.Cos.COSName.Type1);
@@ -111,7 +111,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
   public PDType1Font(global::DripSharp.PdfCarton.Pdmodel.PDDocument doc,
     global::System.IO.Stream pfbIn,
     global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.Encoding encoding) {
-    this.codeToBytesMap = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, sbyte[]>();
+    this.codeToBytesMap = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, byte[]>();
 
     global::DripSharp.PdfCarton.Pdmodel.Font.PDType1FontEmbedder embedder
       = new global::DripSharp.PdfCarton.Pdmodel.Font.PDType1FontEmbedder(doc, base.Dict, pfbIn,
@@ -127,7 +127,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
 
   public PDType1Font(global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary)
   : base(fontDictionary) {
-    this.codeToBytesMap = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, sbyte[]>();
+    this.codeToBytesMap = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, byte[]>();
 
     global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fd = this.GetFontDescriptor();
     global::DripSharp.PdfCarton.Fonts.Type1.Type1Font t1 = default!;
@@ -144,7 +144,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
           global::DripSharp.PdfCarton.Cos.COSStream stream = fontFile.GetCOSObject();
           int length1 = stream.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length1);
           int length2 = stream.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length2);
-          sbyte[] bytes = fontFile.ToByteArray();
+          byte[] bytes = fontFile.ToByteArray();
           if ((bytes.Length == 0)) {
             throw new global::System.IO.IOException("Font data unavailable");
           }
@@ -158,9 +158,9 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
               throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid length data, actual length: ",
                 bytes.Length), ", /Length1: "), length1), ", /Length2: "), length2));
             }
-            sbyte[] segment1 = global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(bytes, 0,
+            byte[] segment1 = global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(bytes, 0,
               length1);
-            sbyte[] segment2 = global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(bytes,
+            byte[] segment2 = global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(bytes,
               length1, unchecked((length1 + length2)));
             if (((length1 > 0) && (length2 > 0))) {
               t1 = global::DripSharp.PdfCarton.Fonts.Type1.Type1Font.CreateWithSegments(segment1,
@@ -204,7 +204,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
       (double)(1000), (double)(1000));
   }
 
-  private int repairLength1(sbyte[] bytes, int length1) {
+  private int repairLength1(byte[] bytes, int length1) {
     int offset = global::System.Math.Max(0, unchecked((length1 - 4)));
     if (((offset <= 0) || (offset > unchecked((bytes.Length - 4))))) {
       offset = unchecked((bytes.Length - 4));
@@ -226,7 +226,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
     return length1;
   }
 
-  private static int findBinaryOffsetAfterExec(sbyte[] bytes, int startOffset) {
+  private static int findBinaryOffsetAfterExec(byte[] bytes, int startOffset) {
     int offset = startOffset;
     while ((offset > 0)) {
       if ((((((int)(bytes[unchecked((offset + 0))]) == (int)'e') && ((int)(bytes[unchecked((offset
@@ -245,7 +245,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
     return offset;
   }
 
-  private int repairLength2(sbyte[] bytes, int length1, int length2) {
+  private int repairLength2(byte[] bytes, int length1, int length2) {
     if (((length2 < 0) || (length2 > unchecked((bytes.Length - length1))))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Pdmodel.Font.PDType1Font.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Ignored invalid Length2 ",
@@ -269,8 +269,8 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
     }
   }
 
-  protected internal override sbyte[] Encode(int unicode) {
-    sbyte[] bytes = global::DripSharp.Runtime.JavaCompat.MapGet(this.codeToBytesMap, unicode);
+  protected internal override byte[] Encode(int unicode) {
+    byte[] bytes = global::DripSharp.Runtime.JavaCompat.MapGet(this.codeToBytesMap, unicode);
     if ((bytes != default!)) {
       return bytes;
     }
@@ -307,7 +307,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
         unicode, name, this.GetName(), this.genericFont.GetName(),
         base.Encoding.GetEncodingName()));
     }
-    bytes = new sbyte[] { unchecked((sbyte)(unchecked((sbyte)(code)))) };
+    bytes = new byte[] { unchecked((byte)(unchecked((byte)(code)))) };
     global::DripSharp.Runtime.JavaCompat.MapPut(this.codeToBytesMap, unicode, bytes);
     return bytes;
   }

@@ -147,9 +147,9 @@ public class PDDocument : global::System.IDisposable {
     this.signatureAdded = true;
     int preferredSignatureSize = options.GetPreferredSignatureSize();
     if ((preferredSignatureSize > 0)) {
-      sigObject.SetContents(new sbyte[preferredSignatureSize]);
+      sigObject.SetContents(new byte[preferredSignatureSize]);
     } else {
-      sigObject.SetContents(new sbyte[global::DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature.SignatureOptions.DefaultSignatureSize]);
+      sigObject.SetContents(new byte[global::DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature.SignatureOptions.DefaultSignatureSize]);
     }
     sigObject.SetByteRange(global::DripSharp.PdfCarton.Pdmodel.PDDocument.RESERVE_BYTE_RANGE);
     this.signInterface = signatureInterface;

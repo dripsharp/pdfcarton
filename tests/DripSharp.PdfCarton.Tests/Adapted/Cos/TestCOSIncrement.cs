@@ -11,7 +11,7 @@ public class TestCOSIncrement {
   }
 
   internal virtual void testIncrementallyCreateDocument() {
-    sbyte[] documentData = new sbyte[0]; {
+    byte[] documentData = new byte[0]; {
       global::DripSharp.Runtime.JavaByteArrayOutputStream documentOutput__77_35
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_77_35_0 = null!;
@@ -26,7 +26,7 @@ public class TestCOSIncrement {
           document__78_24.AddPage(new global::DripSharp.PdfCarton.Pdmodel.PDPage(new global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle((float)(100),
             (float)(100))));
           document__78_24.Save(documentOutput__77_35);
-          documentData = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(documentOutput__77_35);
+          documentData = documentOutput__77_35.ToArray();
         } catch (global::System.Exception __dripsharpCaught_78_24_0) {
           __dripsharpPrimary_78_24_0 = __dripsharpCaught_78_24_0;
           throw;
@@ -58,7 +58,7 @@ public class TestCOSIncrement {
           document__90_24.AddPage(new global::DripSharp.PdfCarton.Pdmodel.PDPage(new global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle((float)(100),
             (float)(100))));
           document__90_24.SaveIncremental(documentOutput__89_35);
-          documentData = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(documentOutput__89_35);
+          documentData = documentOutput__89_35.ToArray();
         } catch (global::System.Exception __dripsharpCaught_90_24_0) {
           __dripsharpPrimary_90_24_0 = __dripsharpCaught_90_24_0;
           throw;
@@ -87,7 +87,7 @@ public class TestCOSIncrement {
             "Document should have contained 3 pages."));
           document__103_24.RemovePage(document__103_24.GetPage(1));
           document__103_24.SaveIncremental(documentOutput__102_35);
-          documentData = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(documentOutput__102_35);
+          documentData = documentOutput__102_35.ToArray();
         } catch (global::System.Exception __dripsharpCaught_103_24_0) {
           __dripsharpPrimary_103_24_0 = __dripsharpCaught_103_24_0;
           throw;
@@ -161,7 +161,7 @@ public class TestCOSIncrement {
             }
           }
           document__115_24.SaveIncremental(documentOutput__114_35);
-          documentData = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(documentOutput__114_35);
+          documentData = documentOutput__114_35.ToArray();
         } catch (global::System.Exception __dripsharpCaught_115_24_0) {
           __dripsharpPrimary_115_24_0 = __dripsharpCaught_115_24_0;
           throw;
@@ -224,7 +224,7 @@ public class TestCOSIncrement {
             }
           }
           document__139_24.SaveIncremental(documentOutput__138_35);
-          documentData = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(documentOutput__138_35);
+          documentData = documentOutput__138_35.ToArray();
         } catch (global::System.Exception __dripsharpCaught_139_24_0) {
           __dripsharpPrimary_139_24_0 = __dripsharpCaught_139_24_0;
           throw;
@@ -284,7 +284,7 @@ public class TestCOSIncrement {
           global::DripSharp.Runtime.JavaCompat.Add(document__165_24.GetPage(1).GetAnnotations(),
             textAnnotation);
           document__165_24.SaveIncremental(documentOutput__164_35);
-          documentData = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(documentOutput__164_35);
+          documentData = documentOutput__164_35.ToArray();
         } catch (global::System.Exception __dripsharpCaught_165_24_0) {
           __dripsharpPrimary_165_24_0 = __dripsharpCaught_165_24_0;
           throw;
@@ -313,7 +313,7 @@ public class TestCOSIncrement {
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "Page 2 should have contained an annotation."));
           document__193_24.SaveIncremental(documentOutput__192_35);
-          documentData = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(documentOutput__192_35);
+          documentData = documentOutput__192_35.ToArray();
         } catch (global::System.Exception __dripsharpCaught_193_24_0) {
           __dripsharpPrimary_193_24_0 = __dripsharpCaught_193_24_0;
           throw;
@@ -392,7 +392,7 @@ public class TestCOSIncrement {
     }
   }
 
-  private global::DripSharp.PdfCarton.Pdmodel.PDDocument loadDocument(sbyte[] documentData) {
+  private global::DripSharp.PdfCarton.Pdmodel.PDDocument loadDocument(byte[] documentData) {
     return global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => global::DripSharp.PdfCarton.Loader.LoadPDF(documentData),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Loading the document failed."));
@@ -418,7 +418,7 @@ public class TestCOSIncrement {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument document__274_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_274_25_0 = null!;
       try {
         global::System.IO.Stream os

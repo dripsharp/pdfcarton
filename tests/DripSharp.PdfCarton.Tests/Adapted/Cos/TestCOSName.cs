@@ -30,7 +30,7 @@ public class TestCOSName {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument document__55_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_55_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Cos.COSDictionary catalogDict
@@ -72,7 +72,7 @@ public class TestCOSName {
             } catch (global::System.IO.IOException) {}
           });
         string writtenKeys
-          = global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos),
+          = global::DripSharp.Runtime.JavaCompat.NewString(baos.ToArray(),
           global::DripSharp.PdfCarton.Tests.Support.EncodingByName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "UTF-8")));
         global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.StringContains(writtenKeys,
@@ -107,7 +107,7 @@ public class TestCOSName {
             } catch (global::System.IO.IOException) {}
           });
         string writtenKeys
-          = global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos),
+          = global::DripSharp.Runtime.JavaCompat.NewString(baos.ToArray(),
           global::DripSharp.PdfCarton.Tests.Support.EncodingByName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "UTF-8")));
         global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.StringContains(writtenKeys,

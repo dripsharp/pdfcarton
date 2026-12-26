@@ -113,7 +113,7 @@ public class TestEmbeddedFiles {
     }
   }
 
-  private bool byteArrayContainsLC(string target, sbyte[] bytes, string encoding) {
+  private bool byteArrayContainsLC(string target, byte[] bytes, string encoding) {
     string s = global::DripSharp.Runtime.JavaCompat.NewString(bytes,
       global::DripSharp.PdfCarton.Tests.Support.EncodingByName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       encoding)));

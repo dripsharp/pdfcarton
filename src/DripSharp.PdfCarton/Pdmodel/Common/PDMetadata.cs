@@ -28,7 +28,7 @@ public class PDMetadata : global::DripSharp.PdfCarton.Pdmodel.Common.PDStream {
     return this.CreateInputStream();
   }
 
-  public virtual void ImportXMPMetadata(sbyte[] xmp) { {
+  public virtual void ImportXMPMetadata(byte[] xmp) { {
       global::System.IO.Stream os = this.CreateOutputStream();
       global::System.Exception __dripsharpPrimary_99_27_0 = null!;
       try {

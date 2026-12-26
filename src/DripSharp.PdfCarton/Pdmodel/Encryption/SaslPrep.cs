@@ -48,7 +48,7 @@ internal class SaslPrep {
           global::DripSharp.Runtime.JavaCompat.CharacterName(codepoint)), "' at position "),
           i__102_13));
       }
-      sbyte directionality
+      byte directionality
         = global::DripSharp.Runtime.PdfCartonFontCompat.CharacterDirectionality(codepoint);
       bool isRandALcat = (((int)directionality == (int)1) || ((int)directionality == (int)2));
       containsRandALCat |= isRandALcat;

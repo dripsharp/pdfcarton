@@ -100,20 +100,20 @@ internal sealed class JavaMessageDigest
         return new JavaMessageDigest(name);
     }
 
-    internal void Update(sbyte value)
+    internal void Update(byte value)
     {
         var chunk = scratch ??= new byte[MinimumScratchSize];
         chunk[0] = unchecked((byte)value);
         digest.AppendData(chunk, 0, 1);
     }
 
-    internal void Update(sbyte[] value)
+    internal void Update(byte[] value)
     {
         ArgumentNullException.ThrowIfNull(value);
         Update(value, 0, value.Length);
     }
 
-    internal void Update(sbyte[] value, int offset, int length)
+    internal void Update(byte[] value, int offset, int length)
     {
         ArgumentNullException.ThrowIfNull(value);
         JavaCompat.RequireByteRange(value.Length, offset, length);
@@ -134,21 +134,21 @@ internal sealed class JavaMessageDigest
         }
     }
 
-    internal sbyte[] Digest() => JavaCompat.ToSignedBytes(digest.GetHashAndReset());
+    internal byte[] Digest() => digest.GetHashAndReset();
 
-    internal sbyte[] Digest(sbyte[] value)
+    internal byte[] Digest(byte[] value)
     {
         Update(value);
         return Digest();
     }
 
-    internal static bool IsEqual(sbyte[] left, sbyte[] right) =>
+    internal static bool IsEqual(byte[] left, byte[] right) =>
         JavaCompat.FixedTimeEquals(left, right);
 }
 
 public interface JavaSecretKey
 {
-    sbyte[] GetEncoded();
+    byte[] GetEncoded();
 }
 
 public sealed class JavaSecurityProvider
@@ -157,22 +157,22 @@ public sealed class JavaSecurityProvider
 
 public sealed class JavaAlgorithmParameters
 {
-    private readonly sbyte[] encoded;
+    private readonly byte[] encoded;
 
-    internal JavaAlgorithmParameters(sbyte[] encoded, sbyte[] iv)
+    internal JavaAlgorithmParameters(byte[] encoded, byte[] iv)
     {
-        this.encoded = (sbyte[])encoded.Clone();
-        Iv = (sbyte[])iv.Clone();
+        this.encoded = (byte[])encoded.Clone();
+        Iv = (byte[])iv.Clone();
     }
 
-    internal sbyte[] Iv { get; }
+    internal byte[] Iv { get; }
 
-    public sbyte[] GetEncoded(string format)
+    public byte[] GetEncoded(string format)
     {
         if (!string.Equals(format, "ASN.1", StringComparison.OrdinalIgnoreCase))
             throw new CryptographicException(
                 $"Unsupported algorithm-parameter encoding `{format}`.");
-        return (sbyte[])encoded.Clone();
+        return (byte[])encoded.Clone();
     }
 }
 
@@ -212,8 +212,8 @@ public sealed class JavaAlgorithmParameterGenerator
         encoded[6] = 0x08;
         Array.Copy(iv, 0, encoded, 7, iv.Length);
         return new JavaAlgorithmParameters(
-            JavaCompat.ToSignedBytes(encoded),
-            JavaCompat.ToSignedBytes(iv));
+            JavaCompat.CopyBytes(encoded),
+            JavaCompat.CopyBytes(iv));
     }
 }
 
@@ -255,7 +255,7 @@ public sealed class JavaKeyGenerator
         var key = new byte[keySize / 8];
         JavaCompat.FillRandom(key);
         return new JavaSecretKeySpec(
-            JavaCompat.ToSignedBytes(key),
+            JavaCompat.CopyBytes(key),
             string.Equals(algorithm, "1.2.840.113549.3.2", StringComparison.Ordinal)
                 ? "RC2"
                 : algorithm);
@@ -275,30 +275,30 @@ public sealed class JavaKeyGenerator
 
 public sealed class JavaSecretKeySpec : JavaSecretKey
 {
-    private readonly sbyte[] encoded;
+    private readonly byte[] encoded;
 
-    public JavaSecretKeySpec(sbyte[] encoded, string algorithm)
+    public JavaSecretKeySpec(byte[] encoded, string algorithm)
     {
         ArgumentNullException.ThrowIfNull(encoded);
         ArgumentException.ThrowIfNullOrEmpty(algorithm);
-        this.encoded = (sbyte[])encoded.Clone();
+        this.encoded = (byte[])encoded.Clone();
         Algorithm = algorithm;
     }
 
     internal string Algorithm { get; }
 
-    public sbyte[] GetEncoded() => (sbyte[])encoded.Clone();
+    public byte[] GetEncoded() => (byte[])encoded.Clone();
 }
 
 public sealed class JavaIvParameterSpec
 {
-    public JavaIvParameterSpec(sbyte[] iv)
+    public JavaIvParameterSpec(byte[] iv)
     {
         ArgumentNullException.ThrowIfNull(iv);
-        Iv = (sbyte[])iv.Clone();
+        Iv = (byte[])iv.Clone();
     }
 
-    internal sbyte[] Iv { get; }
+    internal byte[] Iv { get; }
 }
 
 public sealed class JavaCipher : IDisposable
@@ -414,7 +414,7 @@ public sealed class JavaCipher : IDisposable
                 $"Unsupported cipher transformation `{transformation}`.");
 
         SymmetricAlgorithm symmetric = rc2 ? RC2.Create() : Aes.Create();
-        symmetric.Key = JavaCompat.ToUnsignedBytes(keySpec.GetEncoded());
+        symmetric.Key = JavaCompat.CopyBytes(keySpec.GetEncoded());
         symmetric.Mode = (rc2 ? "CBC" : parts[1].ToUpperInvariant()) switch
         {
             "CBC" => CipherMode.CBC,
@@ -433,7 +433,7 @@ public sealed class JavaCipher : IDisposable
         {
             if (parameters is null)
                 throw new CryptographicException("CBC mode requires an initialization vector.");
-            symmetric.IV = JavaCompat.ToUnsignedBytes(parameters.Iv);
+            symmetric.IV = JavaCompat.CopyBytes(parameters.Iv);
         }
 
         algorithm = symmetric;
@@ -447,7 +447,7 @@ public sealed class JavaCipher : IDisposable
         };
     }
 
-    public sbyte[]? Update(sbyte[] input, int offset, int length)
+    public byte[]? Update(byte[] input, int offset, int length)
     {
         ArgumentNullException.ThrowIfNull(input);
         var current = RequireTransform();
@@ -485,10 +485,10 @@ public sealed class JavaCipher : IDisposable
         pendingLength = remaining;
         return written == 0
             ? null
-            : JavaCompat.ToSignedBytes(destination, 0, written);
+            : JavaCompat.CopyBytes(destination, 0, written);
     }
 
-    private void AppendPending(sbyte[] input, int offset, int length)
+    private void AppendPending(byte[] input, int offset, int length)
     {
         var required = checked(pendingLength + length);
         if (pending.Length < required)
@@ -507,9 +507,9 @@ public sealed class JavaCipher : IDisposable
         if (pending.Length > RetainedBufferSize) pending = Array.Empty<byte>();
     }
 
-    public sbyte[] DoFinal() => DoFinal(Array.Empty<sbyte>());
+    public byte[] DoFinal() => DoFinal(Array.Empty<byte>());
 
-    public sbyte[] DoFinal(sbyte[] input)
+    public byte[] DoFinal(byte[] input)
     {
         ArgumentNullException.ThrowIfNull(input);
         if (rsa is not null)
@@ -517,15 +517,15 @@ public sealed class JavaCipher : IDisposable
             var asymmetricResult = asymmetricMode switch
             {
                 ENCRYPT_MODE => rsa.Encrypt(
-                    JavaCompat.ToUnsignedBytes(input), RSAEncryptionPadding.Pkcs1),
+                    JavaCompat.CopyBytes(input), RSAEncryptionPadding.Pkcs1),
                 DECRYPT_MODE => rsa.Decrypt(
-                    JavaCompat.ToUnsignedBytes(input), RSAEncryptionPadding.Pkcs1),
+                    JavaCompat.CopyBytes(input), RSAEncryptionPadding.Pkcs1),
                 _ => throw new CryptographicException(
                     $"Unsupported cipher mode constant `{asymmetricMode}`.")
             };
             rsa = null;
             asymmetricMode = 0;
-            return JavaCompat.ToSignedBytes(asymmetricResult);
+            return JavaCompat.CopyBytes(asymmetricResult);
         }
         AppendPending(input, 0, input.Length);
         var finalInput = pending;
@@ -535,7 +535,7 @@ public sealed class JavaCipher : IDisposable
             finalInput, 0, finalLength);
         ClearPending();
         DisposeTransform();
-        return JavaCompat.ToSignedBytes(finalResult);
+        return JavaCompat.CopyBytes(finalResult);
     }
 
     internal CryptoStream CreateInputStream(Stream input)
@@ -917,7 +917,7 @@ internal static partial class JavaCompat
         generator.GetBytes(values);
     }
 
-    internal static bool FixedTimeEquals(sbyte[] left, sbyte[] right)
+    internal static bool FixedTimeEquals(byte[] left, byte[] right)
     {
         if (left.Length != right.Length) return false;
         var difference = 0;

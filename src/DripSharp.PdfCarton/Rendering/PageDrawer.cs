@@ -1778,9 +1778,9 @@ public class PageDrawer : global::DripSharp.PdfCarton.Contentstream.PDFGraphicsS
 
   private global::DripSharp.Runtime.JavaLookupTable getInvLookupTable() {
     if ((this.invTable == default!)) {
-      sbyte[] inv = new sbyte[256];
+      byte[] inv = new byte[256];
       for (int i = 0; (i < inv.Length); i++) {
-        inv[i] = unchecked((sbyte)(unchecked((sbyte)(unchecked((255 - i))))));
+        inv[i] = unchecked((byte)(unchecked((byte)(unchecked((255 - i))))));
       }
       this.invTable = new global::DripSharp.Runtime.JavaLookupTable(0, inv);
     }

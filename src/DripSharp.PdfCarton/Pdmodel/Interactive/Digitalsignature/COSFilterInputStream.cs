@@ -21,7 +21,7 @@ public class COSFilterInputStream : global::DripSharp.Runtime.JavaFilterInputStr
     this.calculateRanges(byteRange);
   }
 
-  public COSFilterInputStream(sbyte[] @in, int[] byteRange)
+  public COSFilterInputStream(byte[] @in, int[] byteRange)
   : this(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(@in), byteRange) {
 
   }
@@ -35,21 +35,21 @@ public class COSFilterInputStream : global::DripSharp.Runtime.JavaFilterInputStr
     return result;
   }
 
-  public override int Read(sbyte[] b) {
-    return this.Read(b, 0, b.Length);
+  public override int ReadBytes(byte[] b) {
+    return this.ReadBytes(b, 0, b.Length);
   }
 
-  public override int Read(sbyte[] b, int off, int len) {
+  public override int ReadBytes(byte[] b, int off, int len) {
     if ((((this.range == unchecked(-1)) || (this.getRemaining() <= 0)) && !(this.nextRange()))) {
       return unchecked(-1);
     }
-    int bytesRead = base.Read(b, off, (int)((int)(global::System.Math.Min((long)(len),
+    int bytesRead = base.ReadBytes(b, off, (int)((int)(global::System.Math.Min((long)(len),
       this.getRemaining()))));
     this.position += bytesRead;
     return bytesRead;
   }
 
-  public virtual sbyte[] ToByteArray() {
+  public virtual byte[] ToByteArray() {
     return global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(this);
   }
 

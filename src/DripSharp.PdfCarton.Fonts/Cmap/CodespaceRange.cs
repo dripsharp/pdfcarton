@@ -15,11 +15,11 @@ public class CodespaceRange {
 
   private readonly int codeLength = default;
 
-  public CodespaceRange(sbyte[] startBytes, sbyte[] endBytes) {
-    sbyte[] correctedStartBytes = startBytes;
+  public CodespaceRange(byte[] startBytes, byte[] endBytes) {
+    byte[] correctedStartBytes = startBytes;
     if ((((startBytes.Length != endBytes.Length) && (startBytes.Length == 1))
       && ((int)(startBytes[0]) == 0))) {
-      correctedStartBytes = new sbyte[endBytes.Length];
+      correctedStartBytes = new byte[endBytes.Length];
     } else {
       if ((startBytes.Length != endBytes.Length)) {
         throw new global::System.ArgumentException("The start and the end values must not have different lengths.");
@@ -38,11 +38,11 @@ public class CodespaceRange {
     return this.codeLength;
   }
 
-  public virtual bool Matches(sbyte[] code) {
+  public virtual bool Matches(byte[] code) {
     return this.IsFullMatch(code, code.Length);
   }
 
-  public virtual bool IsFullMatch(sbyte[] code, int codeLen) {
+  public virtual bool IsFullMatch(byte[] code, int codeLen) {
     if ((this.codeLength != codeLen)) {
       return false;
     }

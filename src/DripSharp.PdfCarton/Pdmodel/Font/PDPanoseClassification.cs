@@ -11,53 +11,53 @@ namespace DripSharp.PdfCarton.Pdmodel.Font;
 public class PDPanoseClassification {
   public const int Length = 10;
 
-  private readonly sbyte[] bytes = null!;
+  private readonly byte[] bytes = null!;
 
-  public PDPanoseClassification(sbyte[] bytes) {
+  public PDPanoseClassification(byte[] bytes) {
     this.bytes = bytes;
   }
 
   public virtual int GetFamilyKind() {
-    return this.bytes[0];
+    return ((sbyte)this.bytes[0]);
   }
 
   public virtual int GetSerifStyle() {
-    return this.bytes[1];
+    return ((sbyte)this.bytes[1]);
   }
 
   public virtual int GetWeight() {
-    return this.bytes[2];
+    return ((sbyte)this.bytes[2]);
   }
 
   public virtual int GetProportion() {
-    return this.bytes[3];
+    return ((sbyte)this.bytes[3]);
   }
 
   public virtual int GetContrast() {
-    return this.bytes[4];
+    return ((sbyte)this.bytes[4]);
   }
 
   public virtual int GetStrokeVariation() {
-    return this.bytes[5];
+    return ((sbyte)this.bytes[5]);
   }
 
   public virtual int GetArmStyle() {
-    return this.bytes[6];
+    return ((sbyte)this.bytes[6]);
   }
 
   public virtual int GetLetterform() {
-    return this.bytes[7];
+    return ((sbyte)this.bytes[7]);
   }
 
   public virtual int GetMidline() {
-    return this.bytes[8];
+    return ((sbyte)this.bytes[8]);
   }
 
   public virtual int GetXHeight() {
-    return this.bytes[9];
+    return ((sbyte)this.bytes[9]);
   }
 
-  public virtual sbyte[] GetBytes() {
+  public virtual byte[] GetBytes() {
     return this.bytes;
   }
 

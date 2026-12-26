@@ -502,9 +502,9 @@ public class DeserializationTest {
       = global::DripSharp.Runtime.JavaCompat.ReplaceOrdinal(global::DripSharp.Runtime.JavaCompat.MemoryStreamToString(this.baos,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       (global::DripSharp.Runtime.JavaStandardCharsets.UTF8).WebName)), "\r\n", "\n");
-    sbyte[] ba = global::DripSharp.Runtime.JavaCompat.StringGetBytes(replaced,
+    byte[] ba = global::DripSharp.Runtime.JavaCompat.StringGetBytes(replaced,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8);
-    sbyte[] digest
+    byte[] digest
       = global::DripSharp.Runtime.JavaMessageDigest.GetInstance(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "SHA-256")).Digest(ba);
     string result = global::DripSharp.Runtime.JavaCompat.NewBigInteger(1, digest).ToString();
@@ -512,7 +512,7 @@ public class DeserializationTest {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.Runtime.JavaCompat.Concat("output:\n", replaced)));
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp
-      = this.xdb.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(this.baos));
+      = this.xdb.Parse(this.baos.ToArray());
     global::DripSharp.Testing.JavaAssertions.Equal(expectedSchemaCount,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(xmp.GetAllSchemas()), null);
   }

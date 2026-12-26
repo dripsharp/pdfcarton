@@ -76,7 +76,7 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.Pdfparser.BasePar
   }
 
   public virtual void Parse(global::DripSharp.PdfCarton.Pdfparser.XrefTrailerResolver resolver) {
-    sbyte[] currLine = new sbyte[unchecked((unchecked((this.w[0] + this.w[1])) + this.w[2]))];
+    byte[] currLine = new byte[unchecked((unchecked((this.w[0] + this.w[1])) + this.w[2]))];
     while ((!(this.IsEOF()) && this.objectNumbers.HasNext())) {
       this.readNextValue(currLine);
       long objID
@@ -99,7 +99,7 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.Pdfparser.BasePar
     this.Dispose();
   }
 
-  private void readNextValue(sbyte[] value) {
+  private void readNextValue(byte[] value) {
     int remainingBytes = value.Length;
     int amountRead;
     while (((amountRead = base.Source.Read(value, unchecked((value.Length - remainingBytes)),
@@ -108,7 +108,7 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.Pdfparser.BasePar
     }
   }
 
-  private long parseValue(sbyte[] data, int start, int length) {
+  private long parseValue(byte[] data, int start, int length) {
     long value = 0;
     for (int i = 0; (i < length); i++) {
       value += (((long)(data[unchecked((i

@@ -101,78 +101,78 @@ public class PDEncryption : global::DripSharp.PdfCarton.Pdmodel.Common.COSObject
       global::DripSharp.PdfCarton.Pdmodel.Encryption.PDEncryption.DefaultVersion);
   }
 
-  public virtual void SetOwnerKey(sbyte[] o) {
+  public virtual void SetOwnerKey(byte[] o) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.O,
       new global::DripSharp.PdfCarton.Cos.COSString(o));
   }
 
-  public virtual sbyte[] GetOwnerKey() {
-    sbyte[] o = default!;
+  public virtual byte[] GetOwnerKey() {
+    byte[] o = default!;
     global::DripSharp.PdfCarton.Cos.COSString owner
       = (global::DripSharp.PdfCarton.Cos.COSString)(this.dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.O)!);
     if ((owner != default!)) {
       o = owner.GetBytes();
       int r = this.GetRevision();
       if ((r <= 4)) {
-        o = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(o!, 32);
+        o = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(o!, 32);
       } else {
         if (((r == 5) || (r == 6))) {
-          o = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(o!, 48);
+          o = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(o!, 48);
         }
       }
     }
     return o!;
   }
 
-  public virtual void SetUserKey(sbyte[] u) {
+  public virtual void SetUserKey(byte[] u) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.U,
       new global::DripSharp.PdfCarton.Cos.COSString(u));
   }
 
-  public virtual sbyte[] GetUserKey() {
-    sbyte[] u = default!;
+  public virtual byte[] GetUserKey() {
+    byte[] u = default!;
     global::DripSharp.PdfCarton.Cos.COSString user
       = (global::DripSharp.PdfCarton.Cos.COSString)(this.dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.U)!);
     if ((user != default!)) {
       u = user.GetBytes();
       int r = this.GetRevision();
       if ((r <= 4)) {
-        u = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(u!, 32);
+        u = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(u!, 32);
       } else {
         if (((r == 5) || (r == 6))) {
-          u = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(u!, 48);
+          u = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(u!, 48);
         }
       }
     }
     return u!;
   }
 
-  public virtual void SetOwnerEncryptionKey(sbyte[] oe) {
+  public virtual void SetOwnerEncryptionKey(byte[] oe) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Oe,
       new global::DripSharp.PdfCarton.Cos.COSString(oe));
   }
 
-  public virtual sbyte[] GetOwnerEncryptionKey() {
-    sbyte[] oe = default!;
+  public virtual byte[] GetOwnerEncryptionKey() {
+    byte[] oe = default!;
     global::DripSharp.PdfCarton.Cos.COSString ownerEncryptionKey
       = (global::DripSharp.PdfCarton.Cos.COSString)(this.dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Oe)!);
     if ((ownerEncryptionKey != default!)) {
-      oe = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(ownerEncryptionKey.GetBytes(), 32);
+      oe = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(ownerEncryptionKey.GetBytes(), 32);
     }
     return oe!;
   }
 
-  public virtual void SetUserEncryptionKey(sbyte[] ue) {
+  public virtual void SetUserEncryptionKey(byte[] ue) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ue,
       new global::DripSharp.PdfCarton.Cos.COSString(ue));
   }
 
-  public virtual sbyte[] GetUserEncryptionKey() {
-    sbyte[] ue = default!;
+  public virtual byte[] GetUserEncryptionKey() {
+    byte[] ue = default!;
     global::DripSharp.PdfCarton.Cos.COSString userEncryptionKey
       = (global::DripSharp.PdfCarton.Cos.COSString)(this.dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ue)!);
     if ((userEncryptionKey != default!)) {
-      ue = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(userEncryptionKey.GetBytes(), 32);
+      ue = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(userEncryptionKey.GetBytes(), 32);
     }
     return ue!;
   }
@@ -190,9 +190,9 @@ public class PDEncryption : global::DripSharp.PdfCarton.Pdmodel.Common.COSObject
       true);
   }
 
-  public virtual void SetRecipients(sbyte[][] recipients) {
+  public virtual void SetRecipients(byte[][] recipients) {
     global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
-    foreach (sbyte[] recipient in recipients) {
+    foreach (byte[] recipient in recipients) {
       global::DripSharp.PdfCarton.Cos.COSString recip
         = new global::DripSharp.PdfCarton.Cos.COSString(recipient);
       array.Add(recip);
@@ -278,13 +278,13 @@ public class PDEncryption : global::DripSharp.PdfCarton.Pdmodel.Common.COSObject
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.StrF, stringFilterName);
   }
 
-  public virtual void SetPerms(sbyte[] perms) {
+  public virtual void SetPerms(byte[] perms) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Perms,
       new global::DripSharp.PdfCarton.Cos.COSString(perms));
   }
 
-  public virtual sbyte[] GetPerms() {
-    sbyte[] perms = default!;
+  public virtual byte[] GetPerms() {
+    byte[] perms = default!;
     global::DripSharp.PdfCarton.Cos.COSString permsCosString
       = (global::DripSharp.PdfCarton.Cos.COSString)(this.dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Perms)!);
     if ((permsCosString != default!)) {

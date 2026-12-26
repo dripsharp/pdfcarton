@@ -20,7 +20,7 @@ public sealed class JPEGFactory {
   }
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject CreateFromByteArray(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    sbyte[] byteArray) {
+    byte[] byteArray) {
     global::System.IO.MemoryStream byteStream
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(byteArray);
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.JPEGFactory.Dimensions meta
@@ -181,7 +181,7 @@ public sealed class JPEGFactory {
     global::DripSharp.Runtime.PdfCartonImage image, float quality, int dpi) {
     global::DripSharp.Runtime.PdfCartonImage awtColorImage
       = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.JPEGFactory.getColorImage(image);
-    sbyte[] encoded
+    byte[] encoded
       = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.JPEGFactory.encodeImageToJPEGStream(awtColorImage,
       quality, dpi);
     global::System.IO.MemoryStream encodedByteStream
@@ -219,7 +219,7 @@ public sealed class JPEGFactory {
     throw new global::System.IO.IOException("No ImageWriter found for JPEG format");
   }
 
-  private static sbyte[] encodeImageToJPEGStream(global::DripSharp.Runtime.PdfCartonImage image,
+  private static byte[] encodeImageToJPEGStream(global::DripSharp.Runtime.PdfCartonImage image,
     float quality, int dpi) {
     global::DripSharp.Runtime.JavaImageWriter imageWriter
       = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.JPEGFactory.getJPEGImageWriter();
@@ -253,7 +253,7 @@ public sealed class JPEGFactory {
           imageWriter.Write(data, new global::DripSharp.Runtime.JavaIioImage(image,
             (global::System.Collections.Generic.IList<global::DripSharp.Runtime.PdfCartonImage>)default!,
             (global::DripSharp.Runtime.JavaImageMetadata)default!), jpegParam);
-          return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos);
+          return baos.ToArray();
         } catch (global::System.Exception __dripsharpCaught_357_32_0) {
           __dripsharpPrimary_357_32_0 = __dripsharpCaught_357_32_0;
           throw;

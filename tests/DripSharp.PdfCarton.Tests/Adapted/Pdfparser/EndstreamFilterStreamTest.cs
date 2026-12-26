@@ -8,89 +8,89 @@ public class EndstreamFilterStreamTest {
   internal virtual void testEndstreamFilterStream() {
     global::DripSharp.PdfCarton.Pdfparser.EndstreamFilterStream feos
       = new global::DripSharp.PdfCarton.Pdfparser.EndstreamFilterStream();
-    sbyte[] tab1 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)) };
-    sbyte[] tab2 = new sbyte[] { unchecked((sbyte)(5)), unchecked((sbyte)(6)),
-      unchecked((sbyte)(7)), unchecked((sbyte)('\r')), unchecked((sbyte)('\n')) };
-    sbyte[] tab3 = new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)('\r')), unchecked((sbyte)('\n')) };
+    byte[] tab1 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)) };
+    byte[] tab2 = new byte[] { unchecked((byte)(5)), unchecked((byte)(6)),
+      unchecked((byte)(7)), unchecked((byte)('\r')), unchecked((byte)('\n')) };
+    byte[] tab3 = new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)('\r')), unchecked((byte)('\n')) };
     feos.Filter(tab1, 0, tab1.Length);
     feos.Filter(tab2, 0, tab2.Length);
     feos.Filter(tab3, 0, tab3.Length);
-    sbyte[] expectedResult1 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)), unchecked((sbyte)(6)),
-      unchecked((sbyte)(7)), unchecked((sbyte)('\r')), unchecked((sbyte)('\n')),
-      unchecked((sbyte)(8)), unchecked((sbyte)(9)) };
+    byte[] expectedResult1 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)), unchecked((byte)(6)),
+      unchecked((byte)(7)), unchecked((byte)('\r')), unchecked((byte)('\n')),
+      unchecked((byte)(8)), unchecked((byte)(9)) };
     global::DripSharp.Testing.JavaAssertions.Equal((long)(expectedResult1.Length),
       feos.CalculateLength(), null);
     feos = new global::DripSharp.PdfCarton.Pdfparser.EndstreamFilterStream();
-    sbyte[] tab4 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)) };
-    sbyte[] tab5 = new sbyte[] { unchecked((sbyte)(5)), unchecked((sbyte)(6)),
-      unchecked((sbyte)(7)), unchecked((sbyte)('\r')) };
-    sbyte[] tab6 = new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)('\n')) };
+    byte[] tab4 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)) };
+    byte[] tab5 = new byte[] { unchecked((byte)(5)), unchecked((byte)(6)),
+      unchecked((byte)(7)), unchecked((byte)('\r')) };
+    byte[] tab6 = new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)('\n')) };
     feos.Filter(tab4, 0, tab4.Length);
     feos.Filter(tab5, 0, tab5.Length);
     feos.Filter(tab6, 0, tab6.Length);
-    sbyte[] expectedResult2 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)), unchecked((sbyte)(6)),
-      unchecked((sbyte)(7)), unchecked((sbyte)('\r')), unchecked((sbyte)(8)),
-      unchecked((sbyte)(9)) };
+    byte[] expectedResult2 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)), unchecked((byte)(6)),
+      unchecked((byte)(7)), unchecked((byte)('\r')), unchecked((byte)(8)),
+      unchecked((byte)(9)) };
     global::DripSharp.Testing.JavaAssertions.Equal((long)(expectedResult2.Length),
       feos.CalculateLength(), null);
     feos = new global::DripSharp.PdfCarton.Pdfparser.EndstreamFilterStream();
-    sbyte[] tab7 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)('\r')) };
-    sbyte[] tab8 = new sbyte[] { unchecked((sbyte)('\n')), unchecked((sbyte)(5)),
-      unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)('\n')) };
-    sbyte[] tab9 = new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)('\r')) };
+    byte[] tab7 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')) };
+    byte[] tab8 = new byte[] { unchecked((byte)('\n')), unchecked((byte)(5)),
+      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)('\n')) };
+    byte[] tab9 = new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)('\r')) };
     feos.Filter(tab7, 0, tab7.Length);
     feos.Filter(tab8, 0, tab8.Length);
     feos.Filter(tab9, 0, tab9.Length);
-    sbyte[] expectedResult3 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)('\r')),
-      unchecked((sbyte)('\n')), unchecked((sbyte)(5)), unchecked((sbyte)(6)), unchecked((sbyte)(7)),
-      unchecked((sbyte)('\n')), unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)('\r')) };
+    byte[] expectedResult3 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')),
+      unchecked((byte)('\n')), unchecked((byte)(5)), unchecked((byte)(6)), unchecked((byte)(7)),
+      unchecked((byte)('\n')), unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)('\r')) };
     global::DripSharp.Testing.JavaAssertions.Equal((long)(expectedResult3.Length),
       feos.CalculateLength(), null);
     feos = new global::DripSharp.PdfCarton.Pdfparser.EndstreamFilterStream();
-    sbyte[] tab10 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)('\r')) };
-    sbyte[] tab11 = new sbyte[] { unchecked((sbyte)('\n')), unchecked((sbyte)(5)),
-      unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)('\r')) };
-    sbyte[] tab12 = new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)('\r')) };
-    sbyte[] tab13 = new sbyte[] { unchecked((sbyte)('\n')) };
+    byte[] tab10 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')) };
+    byte[] tab11 = new byte[] { unchecked((byte)('\n')), unchecked((byte)(5)),
+      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)('\r')) };
+    byte[] tab12 = new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)('\r')) };
+    byte[] tab13 = new byte[] { unchecked((byte)('\n')) };
     feos.Filter(tab10, 0, tab10.Length);
     feos.Filter(tab11, 0, tab11.Length);
     feos.Filter(tab12, 0, tab12.Length);
     feos.Filter(tab13, 0, tab13.Length);
-    sbyte[] expectedResult4 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)('\r')),
-      unchecked((sbyte)('\n')), unchecked((sbyte)(5)), unchecked((sbyte)(6)), unchecked((sbyte)(7)),
-      unchecked((sbyte)('\r')), unchecked((sbyte)(8)), unchecked((sbyte)(9)) };
+    byte[] expectedResult4 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')),
+      unchecked((byte)('\n')), unchecked((byte)(5)), unchecked((byte)(6)), unchecked((byte)(7)),
+      unchecked((byte)('\r')), unchecked((byte)(8)), unchecked((byte)(9)) };
     global::DripSharp.Testing.JavaAssertions.Equal((long)(expectedResult4.Length),
       feos.CalculateLength(), null);
     feos = new global::DripSharp.PdfCarton.Pdfparser.EndstreamFilterStream();
-    sbyte[] tab14 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)('\r')) };
-    sbyte[] tab15 = new sbyte[] { unchecked((sbyte)('\n')), unchecked((sbyte)(5)),
-      unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)('\r')) };
-    sbyte[] tab16 = new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)('\n')) };
-    sbyte[] tab17 = new sbyte[] { unchecked((sbyte)('\r')) };
+    byte[] tab14 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')) };
+    byte[] tab15 = new byte[] { unchecked((byte)('\n')), unchecked((byte)(5)),
+      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)('\r')) };
+    byte[] tab16 = new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)('\n')) };
+    byte[] tab17 = new byte[] { unchecked((byte)('\r')) };
     feos.Filter(tab14, 0, tab14.Length);
     feos.Filter(tab15, 0, tab15.Length);
     feos.Filter(tab16, 0, tab16.Length);
     feos.Filter(tab17, 0, tab17.Length);
-    sbyte[] expectedResult5 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)('\r')),
-      unchecked((sbyte)('\n')), unchecked((sbyte)(5)), unchecked((sbyte)(6)), unchecked((sbyte)(7)),
-      unchecked((sbyte)('\r')), unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)('\n')), unchecked((sbyte)('\r')) };
+    byte[] expectedResult5 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')),
+      unchecked((byte)('\n')), unchecked((byte)(5)), unchecked((byte)(6)), unchecked((byte)(7)),
+      unchecked((byte)('\r')), unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)('\n')), unchecked((byte)('\r')) };
     global::DripSharp.Testing.JavaAssertions.Equal((long)(expectedResult5.Length),
       feos.CalculateLength(), null);
   }

@@ -70,13 +70,13 @@ public class COSWriterTest {
   }
 
   internal virtual void testPDFBox5945() {
-    sbyte[] input = global::DripSharp.PdfCarton.Pdfwriter.COSWriterTest.create();
+    byte[] input = global::DripSharp.PdfCarton.Pdfwriter.COSWriterTest.create();
     global::DripSharp.PdfCarton.Pdfwriter.COSWriterTest.checkTrailerSize(input);
-    sbyte[] output = global::DripSharp.PdfCarton.Pdfwriter.COSWriterTest.edit(input);
+    byte[] output = global::DripSharp.PdfCarton.Pdfwriter.COSWriterTest.edit(input);
     global::DripSharp.PdfCarton.Pdfwriter.COSWriterTest.checkTrailerSize(output);
   }
 
-  private static void checkTrailerSize(sbyte[] docData) { {
+  private static void checkTrailerSize(byte[] docData) { {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument pdDocument
         = global::DripSharp.PdfCarton.Loader.LoadPDF(docData);
       global::System.Exception __dripsharpPrimary_108_25_0 = null!;
@@ -98,7 +98,7 @@ public class COSWriterTest {
     }
   }
 
-  private static sbyte[] create() { {
+  private static byte[] create() { {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument pdDocument
         = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
       global::System.Exception __dripsharpPrimary_120_25_0 = null!;
@@ -137,7 +137,7 @@ public class COSWriterTest {
           = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
         pdDocument.Save(@out,
           global::DripSharp.PdfCarton.Pdfwriter.Compress.CompressParameters.NoCompression);
-        return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out);
+        return @out.ToArray();
       } catch (global::System.Exception __dripsharpCaught_120_25_0) {
         __dripsharpPrimary_120_25_0 = __dripsharpCaught_120_25_0;
         throw;
@@ -147,7 +147,7 @@ public class COSWriterTest {
     }
   }
 
-  private static sbyte[] edit(sbyte[] input) { {
+  private static byte[] edit(byte[] input) { {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument pdDocument
         = global::DripSharp.PdfCarton.Loader.LoadPDF(input);
       global::System.Exception __dripsharpPrimary_148_25_0 = null!;
@@ -160,7 +160,7 @@ public class COSWriterTest {
         global::DripSharp.Runtime.JavaByteArrayOutputStream @out
           = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
         pdDocument.SaveIncremental(@out);
-        return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out);
+        return @out.ToArray();
       } catch (global::System.Exception __dripsharpCaught_148_25_0) {
         __dripsharpPrimary_148_25_0 = __dripsharpCaught_148_25_0;
         throw;
@@ -177,8 +177,8 @@ public class COSWriterTest {
     global::System.Uri roboURL
       = global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "https://issues.apache.org/jira/secure/attachment/13066016/roboto-14.pdf"));
-    sbyte[] emptyPDF = default!;
-    sbyte[] roboPDF = default!; {
+    byte[] emptyPDF = default!;
+    byte[] roboPDF = default!; {
       global::System.IO.Stream isEmpty
         = global::DripSharp.Runtime.JavaCompat.OpenUrlStream(emptyURL);
       global::System.Exception __dripsharpPrimary_175_26_0 = null!;
@@ -231,7 +231,7 @@ public class COSWriterTest {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument targetDoc__189_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baosCompressed));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baosCompressed.ToArray());
       global::System.Exception __dripsharpPrimary_189_25_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.NotNull(targetDoc__189_25.GetDocumentCatalog().GetStructureTreeRoot(),
@@ -282,7 +282,7 @@ public class COSWriterTest {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument targetDoc__206_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baosUncompressed));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baosUncompressed.ToArray());
       global::System.Exception __dripsharpPrimary_206_25_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.NotNull(targetDoc__206_25.GetDocumentCatalog().GetStructureTreeRoot(),

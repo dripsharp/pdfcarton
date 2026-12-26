@@ -80,7 +80,7 @@ public sealed class AttackFileTests
 
     private static SKColor Render(byte[] pdf)
     {
-        using var document = Loader.LoadPDF((sbyte[])(Array)pdf);
+        using var document = Loader.LoadPDF(pdf);
         using var page = new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
         return page.GetPixel(50, 50);
     }

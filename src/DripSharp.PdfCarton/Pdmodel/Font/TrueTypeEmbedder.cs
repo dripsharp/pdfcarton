@@ -46,7 +46,7 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.Pdmodel.F
     }
     if (!embedSubset) {
       global::System.IO.Stream @is = ttf.GetOriginalData();
-      sbyte[] b = new sbyte[4];
+      byte[] b = new byte[4];
       global::DripSharp.Runtime.JavaCompat.InputStreamMark(@is, b.Length);
       if (((global::DripSharp.Runtime.JavaCompat.InputStreamRead(@is, b) == b.Length)
         && global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaCompat.NewString(b,
@@ -245,7 +245,7 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.Pdmodel.F
     global::DripSharp.Runtime.JavaByteArrayOutputStream @out
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     subsetter.WriteToStream(@out);
-    this.BuildSubset(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out)),
+    this.BuildSubset(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(@out.ToArray()),
       tag, gidToCid);
     this.Ttf.Dispose();
   }

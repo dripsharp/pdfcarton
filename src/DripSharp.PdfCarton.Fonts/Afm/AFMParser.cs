@@ -405,15 +405,15 @@ public class AFMParser {
     string hexString
       = global::DripSharp.Runtime.JavaCompat.StringSubstring(hexToString, 1,
       unchecked((hexToString.Length - 1)));
-    sbyte[] data
-      = new sbyte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(hexString.Length,
+    byte[] data
+      = new byte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(hexString.Length,
       2)];
     for (int i = 0; (i < hexString.Length); i += 2) {
       string hex
         = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.CodePointToString(hexString[i]),
         hexString[unchecked((i + 1))]);
       data[global::DripSharp.Runtime.JavaCompat.IntegralDivide(i, 2)]
-        = unchecked((sbyte)(unchecked((sbyte)(this.parseInt(hex,
+        = unchecked((byte)(unchecked((byte)(this.parseInt(hex,
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.BITS_IN_HEX)))));
     }
     return global::DripSharp.Runtime.JavaCompat.NewString(data,

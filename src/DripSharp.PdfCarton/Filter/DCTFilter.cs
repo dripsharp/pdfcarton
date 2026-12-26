@@ -159,11 +159,11 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filter.Filter {
         }
         int len = iis.ReadUnsignedShort();
         if ((len >= unchecked((global::DripSharp.PdfCarton.Filter.DCTFilter.POS_TRANSFORM + 1)))) {
-          sbyte[] app14 = new sbyte[global::System.Math.Max(len,
+          byte[] app14 = new byte[global::System.Math.Max(len,
             unchecked((global::DripSharp.PdfCarton.Filter.DCTFilter.POS_TRANSFORM + 1)))];
           if ((iis.Read(app14)
             >= unchecked((global::DripSharp.PdfCarton.Filter.DCTFilter.POS_TRANSFORM + 1)))) {
-            return app14[global::DripSharp.PdfCarton.Filter.DCTFilter.POS_TRANSFORM];
+            return ((sbyte)app14[global::DripSharp.PdfCarton.Filter.DCTFilter.POS_TRANSFORM]);
           }
         }
       } else {

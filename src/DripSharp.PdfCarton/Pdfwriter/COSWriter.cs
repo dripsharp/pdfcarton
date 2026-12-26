@@ -11,43 +11,43 @@ namespace DripSharp.PdfCarton.Pdfwriter;
 public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  public static readonly sbyte[] DictOpen;
+  public static readonly byte[] DictOpen;
 
-  public static readonly sbyte[] DictClose;
+  public static readonly byte[] DictClose;
 
-  public static readonly sbyte[] Space;
+  public static readonly byte[] Space;
 
-  public static readonly sbyte[] Comment;
+  public static readonly byte[] Comment;
 
-  public static readonly sbyte[] Version;
+  public static readonly byte[] Version;
 
-  public static readonly sbyte[] Garbage;
+  public static readonly byte[] Garbage;
 
-  public static readonly sbyte[] Eof;
+  public static readonly byte[] Eof;
 
-  public static readonly sbyte[] Reference;
+  public static readonly byte[] Reference;
 
-  public static readonly sbyte[] Xref;
+  public static readonly byte[] Xref;
 
-  public static readonly sbyte[] XrefFree;
+  public static readonly byte[] XrefFree;
 
-  public static readonly sbyte[] XrefUsed;
+  public static readonly byte[] XrefUsed;
 
-  public static readonly sbyte[] Trailer;
+  public static readonly byte[] Trailer;
 
-  public static readonly sbyte[] Startxref;
+  public static readonly byte[] Startxref;
 
-  public static readonly sbyte[] Obj;
+  public static readonly byte[] Obj;
 
-  public static readonly sbyte[] Endobj;
+  public static readonly byte[] Endobj;
 
-  public static readonly sbyte[] ArrayOpen;
+  public static readonly byte[] ArrayOpen;
 
-  public static readonly sbyte[] ArrayClose;
+  public static readonly byte[] ArrayClose;
 
-  public static readonly sbyte[] Stream;
+  public static readonly byte[] Stream;
 
-  public static readonly sbyte[] Endstream;
+  public static readonly byte[] Endstream;
 
   private static readonly global::DripSharp.Runtime.JavaDecimalFormat formatXrefOffset;
 
@@ -114,7 +114,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   private global::DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature.SignatureInterface signatureInterface
     = null!;
 
-  private sbyte[] incrementPart = null!;
+  private byte[] incrementPart = null!;
 
   private global::DripSharp.PdfCarton.Cos.COSArray byteRangeArray = null!;
 
@@ -525,7 +525,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       try {
         global::DripSharp.PdfCarton.IO.IOUtils.Copy(input, this.incrementalOutput);
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.incrementalOutput,
-          global::DripSharp.Runtime.JavaCompat.ToSignedBytes(((global::DripSharp.Runtime.JavaByteArrayOutputStream)(this.output!))));
+          ((global::DripSharp.Runtime.JavaByteArrayOutputStream)(this.output!)).ToArray());
       } catch (global::System.Exception __dripsharpCaught_866_38_0) {
         __dripsharpPrimary_866_38_0 = __dripsharpCaught_866_38_0;
         throw;
@@ -557,21 +557,21 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     global::DripSharp.Runtime.JavaByteArrayOutputStream byteOut
       = (global::DripSharp.Runtime.JavaByteArrayOutputStream)(this.output!);
     byteOut.Flush();
-    this.incrementPart = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(byteOut);
-    sbyte[] byteRangeBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(byteRange,
+    this.incrementPart = byteOut.ToArray();
+    byte[] byteRangeBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(byteRange,
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
     for (int i = 0; (i < this.byteRangeLength); i++) {
       if ((i >= byteRangeBytes.Length)) {
         this.incrementPart[(int)(unchecked((unchecked((this.byteRangeOffset + i)) - inLength)))]
-          = unchecked((sbyte)(32));
+          = unchecked((byte)(32));
       } else {
         this.incrementPart[(int)(unchecked((unchecked((this.byteRangeOffset + i)) - inLength)))]
-          = unchecked((sbyte)(byteRangeBytes[i]));
+          = unchecked((byte)(byteRangeBytes[i]));
       }
     }
     if ((this.signatureInterface != default!)) {
       global::System.IO.Stream dataToSign = this.GetDataToSign();
-      sbyte[] signatureBytes = this.signatureInterface.Sign(dataToSign);
+      byte[] signatureBytes = this.signatureInterface.Sign(dataToSign);
       this.WriteExternalSignature(signatureBytes);
     }
   }
@@ -590,11 +590,11 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       range));
   }
 
-  public virtual void WriteExternalSignature(sbyte[] cmsSignature) {
+  public virtual void WriteExternalSignature(byte[] cmsSignature) {
     if (((this.incrementPart == default!) || (this.incrementalInput == default!))) {
       throw new global::System.InvalidOperationException("PDF not prepared for setting signature");
     }
-    sbyte[] signatureBytes = global::DripSharp.PdfCarton.Util.Hex.GetBytes(cmsSignature);
+    byte[] signatureBytes = global::DripSharp.PdfCarton.Util.Hex.GetBytes(cmsSignature);
     if ((signatureBytes.Length > unchecked((this.signatureLength - 2)))) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Can't write signature, not enough space; ",
         "adjust it with SignatureOptions.setPreferredSignatureSize"));
@@ -1055,15 +1055,15 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       @string.GetForceHexForm(), output);
   }
 
-  public static void WriteString(sbyte[] bytes, global::System.IO.Stream output) {
+  public static void WriteString(byte[] bytes, global::System.IO.Stream output) {
     global::DripSharp.PdfCarton.Pdfwriter.COSWriter.writeString(bytes, false, output);
   }
 
-  private static void writeString(sbyte[] bytes, bool forceHex, global::System.IO.Stream output) {
+  private static void writeString(byte[] bytes, bool forceHex, global::System.IO.Stream output) {
     bool isASCII = true;
     if (!forceHex) {
-      foreach (sbyte b__1661_23 in bytes) {
-        if (((int)b__1661_23 < 0)) {
+      foreach (byte b__1661_23 in bytes) {
+        if (((int)((sbyte)b__1661_23) < 0)) {
           isASCII = false;
           break;
         }
@@ -1075,11 +1075,11 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     }
     if ((isASCII && !forceHex)) {
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, (int)('('));
-      foreach (sbyte b__1682_23 in bytes) {
+      foreach (byte b__1682_23 in bytes) {
         switch (b__1682_23) {
-          case var __case_1686_26_0 when __case_1686_26_0 == unchecked((sbyte)('(')):
-          case var __case_1687_26_0 when __case_1687_26_0 == unchecked((sbyte)(')')):
-          case var __case_1688_26_0 when __case_1688_26_0 == unchecked((sbyte)('\\')):
+          case var __case_1686_26_0 when __case_1686_26_0 == unchecked((byte)('(')):
+          case var __case_1687_26_0 when __case_1687_26_0 == unchecked((byte)(')')):
+          case var __case_1688_26_0 when __case_1688_26_0 == unchecked((byte)('\\')):
             global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, (int)('\\'));
             global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, (int)(b__1682_23));
             break;
@@ -1102,12 +1102,12 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     DictClose = global::DripSharp.Runtime.JavaCompat.StringGetBytes(">>",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    Space = new sbyte[] { unchecked((sbyte)(' ')) };
-    Comment = new sbyte[] { unchecked((sbyte)('%')) };
+    Space = new byte[] { unchecked((byte)(' ')) };
+    Comment = new byte[] { unchecked((byte)('%')) };
     Version = global::DripSharp.Runtime.JavaCompat.StringGetBytes("PDF-1.4",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    Garbage = new sbyte[] { unchecked((sbyte)(246)), unchecked((sbyte)(228)),
-      unchecked((sbyte)(252)), unchecked((sbyte)(223)) };
+    Garbage = new byte[] { unchecked((byte)0xF6), unchecked((byte)0xE4),
+      unchecked((byte)0xFC), unchecked((byte)0xDF) };
     Eof = global::DripSharp.Runtime.JavaCompat.StringGetBytes("%%EOF",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     Reference = global::DripSharp.Runtime.JavaCompat.StringGetBytes("R",

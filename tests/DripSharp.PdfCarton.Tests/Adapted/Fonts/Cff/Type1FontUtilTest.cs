@@ -18,10 +18,10 @@ public class Type1FontUtilTest {
   }
 
   private void tryHexEncoding(long seed) {
-    sbyte[] bytes
+    byte[] bytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.createRandomByteArray(128, seed);
     string encodedBytes = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.HexEncode(bytes);
-    sbyte[] decodedBytes
+    byte[] decodedBytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.HexDecode(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       encodedBytes));
     global::DripSharp.Testing.JavaAssertions.Equal(bytes, decodedBytes,
@@ -38,11 +38,11 @@ public class Type1FontUtilTest {
   }
 
   private void tryEexecEncryption(long seed) {
-    sbyte[] bytes
+    byte[] bytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.createRandomByteArray(128, seed);
-    sbyte[] encryptedBytes
+    byte[] encryptedBytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.EexecEncrypt(bytes);
-    sbyte[] decryptedBytes
+    byte[] decryptedBytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.EexecDecrypt(encryptedBytes);
     global::DripSharp.Testing.JavaAssertions.Equal(bytes, decryptedBytes,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -58,23 +58,23 @@ public class Type1FontUtilTest {
   }
 
   private void tryCharstringEncryption(long seed) {
-    sbyte[] bytes
+    byte[] bytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.createRandomByteArray(128, seed);
-    sbyte[] encryptedBytes
+    byte[] encryptedBytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.CharstringEncrypt(bytes, 4);
-    sbyte[] decryptedBytes
+    byte[] decryptedBytes
       = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.CharstringDecrypt(encryptedBytes, 4);
     global::DripSharp.Testing.JavaAssertions.Equal(bytes, decryptedBytes,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("Seed: ", seed)));
   }
 
-  private static sbyte[] createRandomByteArray(int arrayLength, long seed) {
-    sbyte[] bytes = new sbyte[arrayLength];
+  private static byte[] createRandomByteArray(int arrayLength, long seed) {
+    byte[] bytes = new byte[arrayLength];
     global::DripSharp.PdfCarton.Tests.JavaRandom ramdom
       = new global::DripSharp.PdfCarton.Tests.JavaRandom(seed);
     for (int i = 0; (i < arrayLength); i++) {
-      bytes[i] = unchecked((sbyte)(unchecked((sbyte)(ramdom.NextInt(256)))));
+      bytes[i] = unchecked((byte)(unchecked((byte)(ramdom.NextInt(256)))));
     }
     return bytes;
   }

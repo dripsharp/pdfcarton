@@ -112,15 +112,15 @@ public abstract class BaseParser {
 
   private static readonly char[] NULL;
 
-  protected internal const sbyte AsciiLf = unchecked((sbyte)(10));
+  protected internal const byte AsciiLf = unchecked((byte)(10));
 
-  protected internal const sbyte AsciiCr = unchecked((sbyte)(13));
+  protected internal const byte AsciiCr = unchecked((byte)(13));
 
-  private const sbyte ASCII_ZERO = unchecked((sbyte)(48));
+  private const byte ASCII_ZERO = unchecked((byte)(48));
 
-  private const sbyte ASCII_NINE = unchecked((sbyte)(57));
+  private const byte ASCII_NINE = unchecked((byte)(57));
 
-  private const sbyte ASCII_SPACE = unchecked((sbyte)(32));
+  private const byte ASCII_SPACE = unchecked((byte)(32));
 
   protected internal readonly global::DripSharp.PdfCarton.IO.RandomAccessRead Source = null!;
 
@@ -345,13 +345,13 @@ public abstract class BaseParser {
     return true;
   }
 
-  private sbyte[] threeBytes;
+  private byte[] threeBytes;
 
   private int checkForEndOfString(int bracesParameter) {
     if ((bracesParameter == 0)) {
       return 0;
     }
-    sbyte[] nextThreeBytes = (this.threeBytes ??= new sbyte[3]);
+    byte[] nextThreeBytes = (this.threeBytes ??= new byte[3]);
     int amountRead
       = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Read(nextThreeBytes);
     if ((amountRead > 0)) {
@@ -493,7 +493,7 @@ public abstract class BaseParser {
     if ((c != unchecked(-1))) {
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.Source)).Rewind(1);
     }
-    return global::DripSharp.PdfCarton.Cos.COSString.Owning(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out));
+    return global::DripSharp.PdfCarton.Cos.COSString.Owning(@out.ToArray());
   }
 
   private global::DripSharp.PdfCarton.Cos.COSString parseCOSHexString() {
@@ -674,7 +674,7 @@ public abstract class BaseParser {
 
   private string decodeBuffer(global::DripSharp.Runtime.JavaByteArrayOutputStream buffer) {
     try {
-      return this.utf8Decoder.Decode(global::DripSharp.Runtime.JavaByteBuffer.wrap(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(buffer)));
+      return this.utf8Decoder.Decode(global::DripSharp.Runtime.JavaByteBuffer.wrap(buffer.ToArray()));
     } catch (global::System.Text.DecoderFallbackException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Pdfparser.BaseParser.LOG,
         (global::System.Exception)e,

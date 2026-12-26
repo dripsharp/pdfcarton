@@ -1927,7 +1927,7 @@ public class PDFMergerUtilityTest {
               = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
             dstDoc.Save(baos);
             global::DripSharp.PdfCarton.Pdmodel.PDDocument reloadedDoc
-              = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+              = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
             global::DripSharp.Testing.JavaAssertions.NotNull(reloadedDoc.GetDocumentCatalog().GetMetadata(),
               null);
             reloadedDoc.Dispose();

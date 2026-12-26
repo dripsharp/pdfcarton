@@ -28,10 +28,10 @@ public class NonSeekableRandomAccessReadInputStream
 
   private const int NEXT = 2;
 
-  private readonly sbyte[][] buffers
-    = new sbyte[][] { new sbyte[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.BUFFER_SIZE],
-    new sbyte[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.BUFFER_SIZE],
-    new sbyte[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.BUFFER_SIZE] };
+  private readonly byte[][] buffers
+    = new byte[][] { new byte[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.BUFFER_SIZE],
+    new byte[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.BUFFER_SIZE],
+    new byte[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.BUFFER_SIZE] };
 
   private readonly int[] bufferBytes = new int[] { unchecked(-1), unchecked(-1), unchecked(-1) };
 
@@ -54,7 +54,7 @@ public class NonSeekableRandomAccessReadInputStream
   }
 
   public virtual void Skip(int length) {
-    sbyte[] skipBuffer = new sbyte[global::System.Math.Min(length,
+    byte[] skipBuffer = new byte[global::System.Math.Min(length,
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.BUFFER_SIZE)];
     int remaining = length;
     while ((remaining > 0)) {
@@ -87,7 +87,7 @@ public class NonSeekableRandomAccessReadInputStream
     return (this.buffers[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT][this.CurrentBufferPointer++] & 255);
   }
 
-  public virtual int Read(sbyte[] b, int offset, int length) {
+  public virtual int Read(byte[] b, int offset, int length) {
     this.CheckClosed();
     if ((b == default!)) {
       throw new global::System.NullReferenceException("buffer is null");
@@ -125,7 +125,7 @@ public class NonSeekableRandomAccessReadInputStream
     return ((numberOfBytesRead > 0) ? numberOfBytesRead : unchecked(-1));
   }
 
-  public virtual void ReadFully(sbyte[] b, int offset, int length) {
+  public virtual void ReadFully(byte[] b, int offset, int length) {
     this.CheckClosed();
     int bytesReadTotal = 0;
     while ((bytesReadTotal < length)) {
@@ -139,7 +139,7 @@ public class NonSeekableRandomAccessReadInputStream
   }
 
   private void switchBuffers(int firstBuffer, int secondBuffer) {
-    sbyte[] tmpBuffer = this.buffers[firstBuffer];
+    byte[] tmpBuffer = this.buffers[firstBuffer];
     this.buffers[firstBuffer] = this.buffers[secondBuffer];
     this.buffers[secondBuffer] = tmpBuffer;
     int tmpBufferBytes = this.bufferBytes[firstBuffer];
@@ -283,11 +283,11 @@ public class NonSeekableRandomAccessReadInputStream
     return result;
   }
 
-  public virtual int Read(sbyte[] b) {
+  public virtual int Read(byte[] b) {
     return this.Read(b, 0, b.Length);
   }
 
-  public virtual void ReadFully(sbyte[] b) {
+  public virtual void ReadFully(byte[] b) {
     ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).ReadFully(b, 0, b.Length);
   }
 }

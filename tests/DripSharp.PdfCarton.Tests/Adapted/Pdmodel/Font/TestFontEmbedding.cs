@@ -63,7 +63,7 @@ public class TestFontEmbedding {
               __dripsharpPrimary_122_38_0);
           }
         }
-        sbyte[] encode = vfont.Encode(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        byte[] encode = vfont.Encode(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           text));
         int cid = unchecked((((encode[0] & 255) << unchecked((int)(8))) + (encode[1] & 255)));
         global::DripSharp.Testing.JavaAssertions.Equal(7392, cid, null);
@@ -137,7 +137,7 @@ public class TestFontEmbedding {
               __dripsharpPrimary_171_38_0);
           }
         }
-        sbyte[] encode = vfont.Encode(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        byte[] encode = vfont.Encode(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           text));
         int cid = unchecked((((encode[0] & 255) << unchecked((int)(8))) + (encode[1] & 255)));
         global::DripSharp.Testing.JavaAssertions.Equal(12607, cid, null);
@@ -355,11 +355,11 @@ public class TestFontEmbedding {
               "/org/apache/pdfbox/ttf/NotoSansDevanagari-Regular.ttf"));
             global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font font
               = global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font.Load(doc, @is);
-            sbyte[] encoded
+            byte[] encoded
               = font.Encode(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               "A\u200C"));
-            int val1 = unchecked(((encoded[0] << unchecked((int)(8))) + (encoded[1] & 255)));
-            int val2 = unchecked(((encoded[2] << unchecked((int)(8))) + (encoded[3] & 255)));
+            int val1 = unchecked(((((sbyte)encoded[0]) << unchecked((int)(8))) + (encoded[1] & 255)));
+            int val2 = unchecked(((((sbyte)encoded[2]) << unchecked((int)(8))) + (encoded[3] & 255)));
             global::DripSharp.Testing.JavaAssertions.Equal(960, val1, null);
             global::DripSharp.Testing.JavaAssertions.Equal(132, val2, null);
             string s = global::DripSharp.Runtime.JavaCompat.NewString(codepoints, 0,
@@ -798,7 +798,7 @@ public class TestFontEmbedding {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument document__632_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_632_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Pdmodel.PDPage page__634_20 = document__632_25.GetPage(0);
@@ -836,7 +836,7 @@ public class TestFontEmbedding {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument document__648_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_648_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
@@ -993,7 +993,7 @@ public class TestFontEmbedding {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument doc__798_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_798_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
@@ -1157,7 +1157,7 @@ public class TestFontEmbedding {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument document__888_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_888_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
@@ -1175,7 +1175,7 @@ public class TestFontEmbedding {
           = global::DripSharp.Runtime.JavaCompat.Iterator(fontNames).Next()!;
         global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font font__902_25
           = (global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font)(resources.GetFont(fontName)!);
-        sbyte[] encoded = font__902_25.Encode((int)('\u200C'));
+        byte[] encoded = font__902_25.Encode((int)('\u200C'));
         int code = (((encoded[0] & 255) << unchecked((int)(8))) | (encoded[1] & 255));
         global::DripSharp.Testing.JavaAssertions.Equal((float)(0), font__902_25.GetWidth(code),
           null);

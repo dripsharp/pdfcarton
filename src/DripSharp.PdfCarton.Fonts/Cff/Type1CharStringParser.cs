@@ -32,15 +32,15 @@ public class Type1CharStringParser {
     this.fontName = fontName;
   }
 
-  public virtual global::System.Collections.Generic.IList<object> Parse(sbyte[] bytes,
-    global::System.Collections.Generic.IList<sbyte[]> subrs, string glyphName) {
+  public virtual global::System.Collections.Generic.IList<object> Parse(byte[] bytes,
+    global::System.Collections.Generic.IList<byte[]> subrs, string glyphName) {
     this.currentGlyph = glyphName;
     this.steps = 0;
     return this.parse(bytes, subrs, new global::System.Collections.Generic.List<object>());
   }
 
-  private global::System.Collections.Generic.IList<object> parse(sbyte[] bytes,
-    global::System.Collections.Generic.IList<sbyte[]> subrs,
+  private global::System.Collections.Generic.IList<object> parse(byte[] bytes,
+    global::System.Collections.Generic.IList<byte[]> subrs,
     global::System.Collections.Generic.IList<object> sequence) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input
@@ -76,7 +76,7 @@ public class Type1CharStringParser {
     return sequence;
   }
 
-  private void processCallSubr(global::System.Collections.Generic.IList<sbyte[]> subrs,
+  private void processCallSubr(global::System.Collections.Generic.IList<byte[]> subrs,
     global::System.Collections.Generic.IList<object> sequence) {
     object obj = global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
       unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
@@ -91,7 +91,7 @@ public class Type1CharStringParser {
     int operand = (int)obj;
     if (((operand >= 0)
       && (operand < global::DripSharp.Runtime.JavaCompat.CollectionCount(subrs)))) {
-      sbyte[] subrBytes = global::DripSharp.Runtime.JavaCompat.ListGet(subrs,
+      byte[] subrBytes = global::DripSharp.Runtime.JavaCompat.ListGet(subrs,
         operand);
       this.parse(subrBytes, subrs, sequence);
       object lastItem = global::DripSharp.Runtime.JavaCompat.ListGet(sequence,

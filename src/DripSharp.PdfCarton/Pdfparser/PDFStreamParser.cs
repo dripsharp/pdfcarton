@@ -15,7 +15,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
 
   private const int MAX_BIN_CHAR_TEST_LENGTH = 10;
 
-  private readonly sbyte[] binCharTestArr;
+  private readonly byte[] binCharTestArr;
 
   private int inlineImageDepth;
 
@@ -25,16 +25,16 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
   : base(((global::DripSharp.PdfCarton.Contentstream.PDContentStream)(pdContentstream)).GetContentsForStreamParsing()) {
     this.RecentFloats = global::System.Array.Empty<global::DripSharp.PdfCarton.Cos.COSFloat>();
     this.binCharTestArr
-      = new sbyte[global::DripSharp.PdfCarton.Pdfparser.PDFStreamParser.MAX_BIN_CHAR_TEST_LENGTH];
+      = new byte[global::DripSharp.PdfCarton.Pdfparser.PDFStreamParser.MAX_BIN_CHAR_TEST_LENGTH];
     this.inlineImageDepth = 0;
     this.inlineOffset = 0;
   }
 
-  public PDFStreamParser(sbyte[] bytes)
+  public PDFStreamParser(byte[] bytes)
   : base(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bytes)) {
     this.RecentFloats = global::System.Array.Empty<global::DripSharp.PdfCarton.Cos.COSFloat>();
     this.binCharTestArr
-      = new sbyte[global::DripSharp.PdfCarton.Pdfparser.PDFStreamParser.MAX_BIN_CHAR_TEST_LENGTH];
+      = new byte[global::DripSharp.PdfCarton.Pdfparser.PDFStreamParser.MAX_BIN_CHAR_TEST_LENGTH];
     this.inlineImageDepth = 0;
     this.inlineOffset = 0;
   }
@@ -228,7 +228,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
         }
         global::DripSharp.PdfCarton.Contentstream.@Operator.Operator beginImageDataOP
           = global::DripSharp.PdfCarton.Contentstream.@Operator.Operator.GetOperator(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.BeginInlineImageData);
-        beginImageDataOP.SetImageData(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(imageData__300_39));
+        beginImageDataOP.SetImageData(imageData__300_39.ToArray());
         return beginImageDataOP;
       case ']':
         base.Source.Read();
@@ -259,8 +259,8 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.Pdfparser.BaseParser 
     string s = "";
     if ((readBytes > 0)) {
       for (int bIdx = 0; (bIdx < readBytes); bIdx++) {
-        sbyte b = this.binCharTestArr[bIdx];
-        if (((((int)b != 0) && ((int)b < 9)) || ((((int)b > 10) && ((int)b < 32)) && ((int)b
+        byte b = this.binCharTestArr[bIdx];
+        if (((((int)b != 0) && ((int)((sbyte)b) < 9)) || ((((int)((sbyte)b) > 10) && ((int)((sbyte)b) < 32)) && ((int)b
           != 13)))) {
           noBinData = false;
           break;

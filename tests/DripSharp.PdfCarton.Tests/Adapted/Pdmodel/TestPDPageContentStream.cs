@@ -264,7 +264,7 @@ public class TestPDPageContentStream {
           = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject(doc);
         global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImage img2
           = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImage(new global::DripSharp.PdfCarton.Cos.COSDictionary(),
-          new sbyte[0], new global::DripSharp.PdfCarton.Pdmodel.PDResources());
+          new byte[0], new global::DripSharp.PdfCarton.Pdmodel.PDResources());
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.InvalidOperationException>(()
           => contentStream.DrawImage(img1, 0.0F, 0.0F, 1.0F, 1.0F), null);
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.InvalidOperationException>(()

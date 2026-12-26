@@ -11,18 +11,18 @@ namespace DripSharp.PdfCarton.Pdmodel.Font;
 public class PDPanose {
   public const int Length = 12;
 
-  private readonly sbyte[] bytes = null!;
+  private readonly byte[] bytes = null!;
 
-  public PDPanose(sbyte[] bytes) {
+  public PDPanose(byte[] bytes) {
     this.bytes = bytes;
   }
 
   public virtual int GetFamilyClass() {
-    return ((this.bytes[0] << unchecked((int)(8))) | (this.bytes[1] & 255));
+    return ((((sbyte)this.bytes[0]) << unchecked((int)(8))) | (this.bytes[1] & 255));
   }
 
   public virtual global::DripSharp.PdfCarton.Pdmodel.Font.PDPanoseClassification GetPanose() {
-    sbyte[] panose = global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.bytes, 2, 12);
+    byte[] panose = global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.bytes, 2, 12);
     return new global::DripSharp.PdfCarton.Pdmodel.Font.PDPanoseClassification(panose);
   }
 }

@@ -51,7 +51,7 @@ public class PDSignatureFieldTest {
     global::DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature.PDSignature signature
       = new global::DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature.PDSignature();
     signature.SetByteRange(new int[] { 0, 10, 30, 10 });
-    sbyte[] by
+    byte[] by
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("AAAAAAAAAA<313233343536373839>BBBBBBBBBB",
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
     global::DripSharp.Testing.JavaAssertions.Equal("123456789",

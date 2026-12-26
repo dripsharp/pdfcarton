@@ -215,7 +215,7 @@ public class PDFCloneUtilityTest {
           = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
         doc1.Save(baos); {
           global::DripSharp.PdfCarton.Pdmodel.PDDocument doc2
-            = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+            = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
           global::System.Exception __dripsharpPrimary_156_29_0 = null!;
           try {
             global::DripSharp.PdfCarton.Multipdf.PDFMergerUtility merger

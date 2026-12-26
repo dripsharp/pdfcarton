@@ -32,7 +32,7 @@ public class PDFAIdentificationOthersTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer().Serialize(metadata, bos, true);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp
-      = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser().Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(bos));
+      = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser().Parse(bos.ToArray());
     pdfaid = rxmp.GetPDFAIdentificationSchema();
     global::DripSharp.Testing.JavaAssertions.Equal(versionId, pdfaid.GetPart(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.GetAmendment(), null);

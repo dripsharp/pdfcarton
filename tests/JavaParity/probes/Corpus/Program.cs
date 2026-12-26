@@ -106,7 +106,7 @@ internal static class Program
             {
                 var saved = new MemoryStream();
                 document.Save(saved);
-                using var again = Loader.LoadPDF((sbyte[])(Array)saved.ToArray());
+                using var again = Loader.LoadPDF(saved.ToArray());
                 return again.GetNumberOfPages() + " pages";
             });
         }

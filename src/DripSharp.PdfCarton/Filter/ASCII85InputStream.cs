@@ -15,9 +15,9 @@ internal sealed class ASCII85InputStream : global::DripSharp.Runtime.JavaFilterI
 
   private bool eof = default;
 
-  private sbyte[] ascii = null!;
+  private byte[] ascii = null!;
 
-  private sbyte[] b = null!;
+  private byte[] b = null!;
 
   private const char TERMINATOR = '~';
 
@@ -37,8 +37,8 @@ internal sealed class ASCII85InputStream : global::DripSharp.Runtime.JavaFilterI
     this.index = 0;
     this.n = 0;
     this.eof = false;
-    this.ascii = new sbyte[5];
-    this.b = new sbyte[4];
+    this.ascii = new byte[5];
+    this.b = new byte[4];
   }
 
   public override int Read() {
@@ -48,15 +48,15 @@ internal sealed class ASCII85InputStream : global::DripSharp.Runtime.JavaFilterI
       }
       this.index = 0;
       int k;
-      sbyte z;
+      byte z;
       do {
         int zz__82_21
-          = unchecked((sbyte)(global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in)));
+          = ((sbyte)(unchecked((byte)(global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in)))));
         if ((zz__82_21 == unchecked(-1))) {
           this.eof = true;
           return unchecked(-1);
         }
-        z = unchecked((sbyte)(unchecked((sbyte)(zz__82_21))));
+        z = unchecked((byte)(unchecked((byte)(zz__82_21))));
       } while (((((int)z == (int)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.NEWLINE))
         || ((int)z == (int)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.RETURN)))
         || ((int)z == (int)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.SPACE))));
@@ -67,29 +67,29 @@ internal sealed class ASCII85InputStream : global::DripSharp.Runtime.JavaFilterI
         return unchecked(-1);
       } else {
         if (((int)z == (int)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.Z))) {
-          this.b[0] = unchecked((sbyte)((this.b[1] = unchecked((sbyte)((this.b[2]
-            = unchecked((sbyte)((this.b[3] = unchecked((sbyte)(0)))))))))));
+          this.b[0] = unchecked((byte)((this.b[1] = unchecked((byte)((this.b[2]
+            = unchecked((byte)((this.b[3] = unchecked((byte)(0)))))))))));
           this.n = 4;
         } else {
-          this.ascii[0] = unchecked((sbyte)(z));
+          this.ascii[0] = unchecked((byte)(z));
           for (k = 1; (k < 5); ++k) {
             do {
               int zz__110_29
-                = unchecked((sbyte)(global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in)));
+                = ((sbyte)(unchecked((byte)(global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in)))));
               if ((zz__110_29 == unchecked(-1))) {
                 this.eof = true;
                 return unchecked(-1);
               }
-              z = unchecked((sbyte)(unchecked((sbyte)(zz__110_29))));
+              z = unchecked((byte)(unchecked((byte)(zz__110_29))));
             } while (((((int)z
               == (int)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.NEWLINE)) || ((int)z
               == (int)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.RETURN))) || ((int)z
               == (int)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.SPACE))));
-            this.ascii[k] = unchecked((sbyte)(z));
+            this.ascii[k] = unchecked((byte)(z));
             if (((int)z
               == (int)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.TERMINATOR))) {
               this.ascii[k]
-                = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.PADDING_U))));
+                = unchecked((byte)(unchecked((byte)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.PADDING_U))));
               break;
             }
           }
@@ -103,25 +103,25 @@ internal sealed class ASCII85InputStream : global::DripSharp.Runtime.JavaFilterI
           if ((k < 5)) {
             for (++k; (k < 5); ++k) {
               this.ascii[k]
-                = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.PADDING_U))));
+                = unchecked((byte)(unchecked((byte)(global::DripSharp.PdfCarton.Filter.ASCII85InputStream.PADDING_U))));
             }
             this.eof = true;
           }
           long t = 0;
           for (k = 0; (k < 5); ++k) {
-            z = unchecked((sbyte)(unchecked((sbyte)(unchecked((this.ascii[k]
+            z = unchecked((byte)(unchecked((byte)(unchecked((((sbyte)this.ascii[k])
               - global::DripSharp.PdfCarton.Filter.ASCII85InputStream.OFFSET))))));
-            if ((((int)z < 0) || ((int)z > 93))) {
+            if ((((int)((sbyte)z) < 0) || ((int)((sbyte)z) > 93))) {
               this.n = 0;
               this.eof = true;
               this.ascii = default!;
               this.b = default!;
               throw new global::System.IO.IOException("Invalid data in Ascii85 stream");
             }
-            t = unchecked((unchecked((t * 85L)) + z));
+            t = unchecked((unchecked((t * 85L)) + ((sbyte)z)));
           }
           for (k = 3; (k >= 0); --k) {
-            this.b[k] = unchecked((sbyte)(unchecked((sbyte)((t & 255L)))));
+            this.b[k] = unchecked((byte)(unchecked((byte)((t & 255L)))));
             t >>>= unchecked((int)(8));
           }
         }
@@ -130,19 +130,19 @@ internal sealed class ASCII85InputStream : global::DripSharp.Runtime.JavaFilterI
     return (this.b[this.index++] & 255);
   }
 
-  public override int Read(sbyte[] data, int offset, int len) {
+  public override int ReadBytes(byte[] data, int offset, int len) {
     if ((this.eof && (this.index >= this.n))) {
       return unchecked(-1);
     }
     for (int i = 0; (i < len); i++) {
       if ((this.index < this.n)) {
-        data[unchecked((i + offset))] = unchecked((sbyte)(this.b[this.index++]));
+        data[unchecked((i + offset))] = unchecked((byte)(this.b[this.index++]));
       } else {
         int t = this.Read();
         if ((t == unchecked(-1))) {
           return i;
         }
-        data[unchecked((i + offset))] = unchecked((sbyte)(unchecked((sbyte)(t))));
+        data[unchecked((i + offset))] = unchecked((byte)(unchecked((byte)(t))));
       }
     }
     return len;

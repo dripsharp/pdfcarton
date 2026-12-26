@@ -36,7 +36,7 @@ public class AccessPermission {
       = global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission.DEFAULT_PERMISSIONS;
   }
 
-  public AccessPermission(sbyte[] b) {
+  public AccessPermission(byte[] b) {
     this.bytes = 0;
     this.bytes |= (b[0] & 255);
     this.bytes <<= unchecked((int)(8));

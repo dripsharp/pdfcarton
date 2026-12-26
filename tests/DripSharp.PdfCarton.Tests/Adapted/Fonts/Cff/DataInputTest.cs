@@ -6,21 +6,21 @@ namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class DataInputTest {
   internal virtual void testReadBytes() {
-    sbyte[] data = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(unchecked(-1))),
-      unchecked((sbyte)(2)), unchecked((sbyte)(unchecked(-3))), unchecked((sbyte)(4)),
-      unchecked((sbyte)(unchecked(-5))), unchecked((sbyte)(6)), unchecked((sbyte)(unchecked(-7))),
-      unchecked((sbyte)(8)), unchecked((sbyte)(unchecked(-9))) };
+    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
+      unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
+      unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
+      unchecked((byte)(8)), unchecked((byte)0xF7) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => dataInput.ReadBytes(20), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(0)) },
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(0)) },
       dataInput.ReadBytes(1), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(unchecked(-1))),
-        unchecked((sbyte)(2)), unchecked((sbyte)(unchecked(-3))) }, dataInput.ReadBytes(3), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)0xFF),
+        unchecked((byte)(2)), unchecked((byte)0xFD) }, dataInput.ReadBytes(3), null);
     dataInput.SetPosition(6);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(6)),
-        unchecked((sbyte)(unchecked(-7))), unchecked((sbyte)(8)) }, dataInput.ReadBytes(3), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(6)),
+        unchecked((byte)0xF9), unchecked((byte)(8)) }, dataInput.ReadBytes(3), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => dataInput.ReadBytes(unchecked(-1)), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
@@ -28,31 +28,31 @@ public class DataInputTest {
   }
 
   internal virtual void testReadByte() {
-    sbyte[] data = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(unchecked(-1))),
-      unchecked((sbyte)(2)), unchecked((sbyte)(unchecked(-3))), unchecked((sbyte)(4)),
-      unchecked((sbyte)(unchecked(-5))), unchecked((sbyte)(6)), unchecked((sbyte)(unchecked(-7))),
-      unchecked((sbyte)(8)), unchecked((sbyte)(unchecked(-9))) };
+    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
+      unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
+      unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
+      unchecked((byte)(8)), unchecked((byte)0xF7) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, (int)(dataInput.ReadByte()), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), (int)(dataInput.ReadByte()),
+    global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(dataInput.ReadByte())), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), (int)((sbyte)(dataInput.ReadByte())),
       null);
     dataInput.SetPosition(6);
-    global::DripSharp.Testing.JavaAssertions.Equal(6, (int)(dataInput.ReadByte()), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-7), (int)(dataInput.ReadByte()),
+    global::DripSharp.Testing.JavaAssertions.Equal(6, (int)((sbyte)(dataInput.ReadByte())), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-7), (int)((sbyte)(dataInput.ReadByte())),
       null);
     dataInput.SetPosition(unchecked((dataInput.Length() - 1)));
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-9), (int)(dataInput.ReadByte()),
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-9), (int)((sbyte)(dataInput.ReadByte())),
       null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => { dataInput.ReadByte(); }, null);
   }
 
   internal virtual void testReadUnsignedByte() {
-    sbyte[] data = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(unchecked(-1))),
-      unchecked((sbyte)(2)), unchecked((sbyte)(unchecked(-3))), unchecked((sbyte)(4)),
-      unchecked((sbyte)(unchecked(-5))), unchecked((sbyte)(6)), unchecked((sbyte)(unchecked(-7))),
-      unchecked((sbyte)(8)), unchecked((sbyte)(unchecked(-9))) };
+    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
+      unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
+      unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
+      unchecked((byte)(8)), unchecked((byte)0xF7) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data);
     global::DripSharp.Testing.JavaAssertions.Equal(0, dataInput.ReadUnsignedByte(), null);
@@ -67,10 +67,10 @@ public class DataInputTest {
   }
 
   internal virtual void testBasics() {
-    sbyte[] data = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(unchecked(-1))),
-      unchecked((sbyte)(2)), unchecked((sbyte)(unchecked(-3))), unchecked((sbyte)(4)),
-      unchecked((sbyte)(unchecked(-5))), unchecked((sbyte)(6)), unchecked((sbyte)(unchecked(-7))),
-      unchecked((sbyte)(8)), unchecked((sbyte)(unchecked(-9))) };
+    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
+      unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
+      unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
+      unchecked((byte)(8)), unchecked((byte)0xF7) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data);
     global::DripSharp.Testing.JavaAssertions.Equal(10, dataInput.Length(), null);
@@ -83,10 +83,10 @@ public class DataInputTest {
   }
 
   internal virtual void testPeek() {
-    sbyte[] data = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(unchecked(-1))),
-      unchecked((sbyte)(2)), unchecked((sbyte)(unchecked(-3))), unchecked((sbyte)(4)),
-      unchecked((sbyte)(unchecked(-5))), unchecked((sbyte)(6)), unchecked((sbyte)(unchecked(-7))),
-      unchecked((sbyte)(8)), unchecked((sbyte)(unchecked(-9))) };
+    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
+      unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
+      unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
+      unchecked((byte)(8)), unchecked((byte)0xF7) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data);
     global::DripSharp.Testing.JavaAssertions.Equal(0, dataInput.PeekUnsignedByte(0), null);
@@ -99,9 +99,9 @@ public class DataInputTest {
   }
 
   internal virtual void testReadShort() {
-    sbyte[] data = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(15)),
-      unchecked((sbyte)(170)), unchecked((sbyte)(0)), unchecked((sbyte)(254)),
-      unchecked((sbyte)(255)) };
+    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
+      unchecked((byte)0xAA), unchecked((byte)(0)), unchecked((byte)0xFE),
+      unchecked((byte)0xFF) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((short)(15)),
@@ -115,9 +115,9 @@ public class DataInputTest {
   }
 
   internal virtual void testReadUnsignedShort() {
-    sbyte[] data = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(15)),
-      unchecked((sbyte)(170)), unchecked((sbyte)(0)), unchecked((sbyte)(254)),
-      unchecked((sbyte)(255)) };
+    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
+      unchecked((byte)0xAA), unchecked((byte)(0)), unchecked((byte)0xFE),
+      unchecked((byte)0xFF) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data);
     global::DripSharp.Testing.JavaAssertions.Equal(15,
@@ -128,7 +128,7 @@ public class DataInputTest {
       ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadUnsignedShort(), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => { dataInput.ReadUnsignedShort(); }, null);
-    sbyte[] data2 = new sbyte[] { unchecked((sbyte)(0)) };
+    byte[] data2 = new byte[] { unchecked((byte)(0)) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput2
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data2);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
@@ -136,9 +136,9 @@ public class DataInputTest {
   }
 
   internal virtual void testReadInt() {
-    sbyte[] data = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(15)),
-      unchecked((sbyte)(170)), unchecked((sbyte)(0)), unchecked((sbyte)(254)),
-      unchecked((sbyte)(255)), unchecked((sbyte)(48)), unchecked((sbyte)(80)) };
+    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
+      unchecked((byte)0xAA), unchecked((byte)(0)), unchecked((byte)0xFE),
+      unchecked((byte)0xFF), unchecked((byte)(48)), unchecked((byte)(80)) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data);
     global::DripSharp.Testing.JavaAssertions.Equal(1026560,
@@ -147,8 +147,8 @@ public class DataInputTest {
       ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadInt(), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => { dataInput.ReadInt(); }, null);
-    sbyte[] data2 = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(15)),
-      unchecked((sbyte)(170)) };
+    byte[] data2 = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
+      unchecked((byte)0xAA) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput2
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data2);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()

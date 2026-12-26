@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Fonts.Ttf;
 public interface GlyphDescription {
   public int GetEndPtOfContours(int i);
 
-  public sbyte GetFlags(int i);
+  public byte GetFlags(int i);
 
   public short GetXCoordinate(int i);
 

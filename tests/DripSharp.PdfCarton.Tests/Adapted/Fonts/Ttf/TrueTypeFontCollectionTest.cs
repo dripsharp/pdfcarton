@@ -6,10 +6,10 @@ namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class TrueTypeFontCollectionTest {
   internal virtual void testNumberOfFonts() {
-    sbyte[] payload = new sbyte[] { unchecked((sbyte)(116)), unchecked((sbyte)(116)),
-      unchecked((sbyte)(99)), unchecked((sbyte)(102)), unchecked((sbyte)(0)), unchecked((sbyte)(0)),
-      unchecked((sbyte)(0)), unchecked((sbyte)(0)), unchecked((sbyte)(127)),
-      unchecked((sbyte)(255)), unchecked((sbyte)(255)), unchecked((sbyte)(255)) };
+    byte[] payload = new byte[] { unchecked((byte)(116)), unchecked((byte)(116)),
+      unchecked((byte)(99)), unchecked((byte)(102)), unchecked((byte)(0)), unchecked((byte)(0)),
+      unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)(127)),
+      unchecked((byte)0xFF), unchecked((byte)0xFF), unchecked((byte)0xFF) };
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => new global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(payload)),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",

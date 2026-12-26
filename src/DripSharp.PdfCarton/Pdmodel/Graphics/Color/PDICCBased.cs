@@ -166,8 +166,8 @@ public sealed class PDICCBased
   }
 
   private bool is_sRGB(global::DripSharp.Runtime.JavaIccProfile profile) {
-    sbyte[] bytes
-      = global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(profile.GetData(global::DripSharp.Runtime.JavaIccProfile.icSigHead),
+    byte[] bytes
+      = global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(profile.GetData(global::DripSharp.Runtime.JavaIccProfile.icSigHead),
       global::DripSharp.Runtime.JavaIccProfile.icHdrModel,
       unchecked((global::DripSharp.Runtime.JavaIccProfile.icHdrModel + 7)));
     string deviceModel
@@ -178,7 +178,7 @@ public sealed class PDICCBased
 
   private static global::DripSharp.Runtime.JavaIccProfile ensureDisplayProfile(global::DripSharp.Runtime.JavaIccProfile profile) {
     if ((profile.GetProfileClass() != global::DripSharp.Runtime.JavaIccProfile.CLASS_DISPLAY)) {
-      sbyte[] profileData = profile.GetData();
+      byte[] profileData = profile.GetData();
       if (((int)(profileData[global::DripSharp.Runtime.JavaIccProfile.icHdrRenderingIntent])
         == global::DripSharp.Runtime.JavaIccProfile.icPerceptual)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDICCBased.LOG,
@@ -191,13 +191,13 @@ public sealed class PDICCBased
     return profile;
   }
 
-  private static void intToBigEndian(int value, sbyte[] array, int index) {
-    array[index] = unchecked((sbyte)(unchecked((sbyte)((value >> unchecked((int)(24)))))));
+  private static void intToBigEndian(int value, byte[] array, int index) {
+    array[index] = unchecked((byte)(unchecked((byte)((value >> unchecked((int)(24)))))));
     array[unchecked((index + 1))]
-      = unchecked((sbyte)(unchecked((sbyte)((value >> unchecked((int)(16)))))));
+      = unchecked((byte)(unchecked((byte)((value >> unchecked((int)(16)))))));
     array[unchecked((index + 2))]
-      = unchecked((sbyte)(unchecked((sbyte)((value >> unchecked((int)(8)))))));
-    array[unchecked((index + 3))] = unchecked((sbyte)(unchecked((sbyte)(value))));
+      = unchecked((byte)(unchecked((byte)((value >> unchecked((int)(8)))))));
+    array[unchecked((index + 3))] = unchecked((byte)(unchecked((byte)(value))));
   }
 
   public override float[] ToRGB(float[] value) {

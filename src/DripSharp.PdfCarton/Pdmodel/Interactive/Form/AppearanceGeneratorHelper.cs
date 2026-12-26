@@ -287,7 +287,7 @@ internal class AppearanceGeneratorHelper {
               contents.CloseAndStroke();
             }
           }
-          this.writeToStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(output),
+          this.writeToStream(output.ToArray(),
             appearanceStream);
         } catch (global::System.Exception __dripsharpCaught_371_40_0) {
           __dripsharpPrimary_371_40_0 = __dripsharpCaught_371_40_0;
@@ -334,7 +334,7 @@ internal class AppearanceGeneratorHelper {
           writer.WriteTokens(global::DripSharp.Runtime.JavaCompat.CastObjects(global::DripSharp.Runtime.JavaCompat.SubList(tokens,
             emcIndex, global::DripSharp.Runtime.JavaCompat.CollectionCount(tokens))));
         }
-        this.writeToStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(output),
+        this.writeToStream(output.ToArray(),
           appearanceStream);
       } catch (global::System.Exception __dripsharpCaught_445_36_0) {
         __dripsharpPrimary_445_36_0 = __dripsharpCaught_445_36_0;
@@ -657,7 +657,7 @@ internal class AppearanceGeneratorHelper {
     }
   }
 
-  private void writeToStream(sbyte[] data,
+  private void writeToStream(byte[] data,
     global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAppearanceStream appearanceStream) { {
       global::System.IO.Stream @out = appearanceStream.GetCOSObject().CreateOutputStream();
       global::System.Exception __dripsharpPrimary_877_27_0 = null!;

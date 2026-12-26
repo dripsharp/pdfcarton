@@ -13,11 +13,11 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.Pdmodel.Graphics
 
   private readonly global::DripSharp.PdfCarton.Pdmodel.PDResources resources = null!;
 
-  private readonly sbyte[] rawData = null!;
+  private readonly byte[] rawData = null!;
 
-  private readonly sbyte[] decodedData = null!;
+  private readonly byte[] decodedData = null!;
 
-  public PDInlineImage(global::DripSharp.PdfCarton.Cos.COSDictionary parameters, sbyte[] data,
+  public PDInlineImage(global::DripSharp.PdfCarton.Cos.COSDictionary parameters, byte[] data,
     global::DripSharp.PdfCarton.Pdmodel.PDResources resources) {
     this.parameters = parameters;
     this.resources = resources;
@@ -33,7 +33,7 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.Pdmodel.Graphics
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream(data.Length);
       global::System.IO.Stream limited;
       long imageBytes = global::DripSharp.PdfCarton.Filter.DecodeLimit.ImageBytes(parameters);
-      sbyte[] ba = default!;
+      byte[] ba = default!;
       for (int i = 0; (i < global::DripSharp.Runtime.JavaCompat.CollectionCount(filters)); i++) {
         global::DripSharp.Runtime.JavaCompat.ResetMemoryStream(@out);
         global::DripSharp.PdfCarton.Filter.Filter filter
@@ -41,7 +41,7 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.Pdmodel.Graphics
           i));
         limited = global::DripSharp.PdfCarton.Filter.DecodeLimit.Limit(@out, data.Length, imageBytes);
         decodeResult = filter.Decode(@in, limited, parameters, i);
-        ba = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out);
+        ba = @out.ToArray();
         @in = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(ba!);
       }
       this.decodedData = ba!;
@@ -229,7 +229,7 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.Pdmodel.Graphics
       filter.Decode(@in, global::DripSharp.PdfCarton.Filter.DecodeLimit.Limit(@out, this.rawData.Length,
         global::DripSharp.PdfCarton.Filter.DecodeLimit.ImageBytes(this.parameters)), this.parameters, i);
       @in
-        = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out));
+        = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(@out.ToArray());
     }
     return @in;
   }
@@ -238,7 +238,7 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.Pdmodel.Graphics
     return (this.decodedData.Length == 0);
   }
 
-  public sbyte[] GetData() {
+  public byte[] GetData() {
     return this.decodedData;
   }
 

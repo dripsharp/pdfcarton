@@ -1093,8 +1093,7 @@ internal static partial class JavaCompat
         BitConverter.Int64BitsToDouble(
             (BitConverter.DoubleToInt64Bits(value) & 0x00000000ffffffffL) |
             ((long)highWord << 32));
-    internal static int ToUnsignedInt(byte value) => value;
-    internal static long ToUnsignedLong(sbyte value) => unchecked((byte)value);
+    internal static long ToUnsignedLong(byte value) => unchecked((byte)value);
     internal static bool IsUpperCase(int value) => Rune.IsUpper(new Rune(value));
     internal static bool IsUpperCase(char value) => char.IsUpper(value);
     internal static bool IsTitleCase(int value) => CharacterType(value) == 3;
@@ -1141,14 +1140,12 @@ internal static partial class JavaCompat
         var exponent = (int)((unchecked((ulong)BitConverter.DoubleToInt64Bits(value)) >> 52) & 0x7ff);
         return exponent == 0 ? -1023 : exponent == 0x7ff ? 1024 : exponent - 1023;
     }
-    internal static BigInteger NewBigInteger(int signum, sbyte[] magnitude) =>
-        BigIntegerFromUnsignedBigEndian(magnitude.Select(value => unchecked((byte)value)).ToArray()) * Math.Sign(signum);
     internal static BigInteger NewBigInteger(int signum, byte[] magnitude) =>
         BigIntegerFromUnsignedBigEndian(magnitude) * Math.Sign(signum);
     internal static BigInteger BigIntegerParse(string value) =>
         BigInteger.Parse(value, NumberStyles.Integer, CultureInfo.InvariantCulture);
-    internal static sbyte[] BigIntegerToByteArray(BigInteger value) =>
-        ToSignedBytes(Enumerable.Reverse(value.ToByteArray()).ToArray());
+    internal static byte[] BigIntegerToByteArray(BigInteger value) =>
+        Enumerable.Reverse(value.ToByteArray()).ToArray();
     internal static BigInteger BigIntegerMod(BigInteger value, BigInteger modulus)
     {
         if (modulus.Sign <= 0)

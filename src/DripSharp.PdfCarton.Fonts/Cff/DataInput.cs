@@ -15,7 +15,7 @@ public interface DataInput {
 
   public void SetPosition(int position);
 
-  public sbyte ReadByte();
+  public byte ReadByte();
 
   public int ReadUnsignedByte();
 
@@ -27,7 +27,7 @@ public interface DataInput {
 
   public int ReadInt();
 
-  public sbyte[] ReadBytes(int length);
+  public byte[] ReadBytes(int length);
 
   public int Length();
 

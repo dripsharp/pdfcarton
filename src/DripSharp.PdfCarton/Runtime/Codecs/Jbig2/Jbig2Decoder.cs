@@ -378,8 +378,8 @@ internal sealed class Jbig2Decoder
             ? MmrDecoder.Decode(reader, (int)count * width, height)
             : RegionDecoder.Decode(new ArithmeticDecoder(reader),
                 new byte[RegionDecoder.ContextCount(template)], template,
-                template == 0 ? [unchecked((sbyte)-width), 0, -3, -1, 2, -2, -2, -2]
-                    : [unchecked((sbyte)-width), 0],
+                template == 0 ? [unchecked((byte)-width), 0, 0xFD, 0xFF, 2, 0xFE, 0xFE, 0xFE]
+                    : [unchecked((byte)-width), 0],
                 (int)count * width, height);
         return Enumerable.Range(0, (int)count)
             .Select(i => all.Extract(i * width, 0, width, height)).ToList();
@@ -426,8 +426,8 @@ internal sealed class Jbig2Decoder
         // Annex C: pattern numbers as one image per bit, highest first, Gray coded.
         var arithmetic = mmr ? null : new ArithmeticDecoder(reader);
         var contexts = mmr ? [] : new byte[RegionDecoder.ContextCount(template)];
-        sbyte[] pixels = template == 0 ? [3, -1, -3, -1, 2, -2, -2, -2]
-            : [(sbyte)(template == 1 ? 3 : 2), -1];
+        byte[] pixels = template == 0 ? [3, 0xFF, 0xFD, 0xFF, 2, 0xFE, 0xFE, 0xFE]
+            : [(byte)(template == 1 ? 3 : 2), 0xFF];
         var planes = new Jbig2Bitmap[TextRegionDecoder.BitsFor(patterns.Count)];
         for (var i = 0; i < planes.Length; i++)
         {

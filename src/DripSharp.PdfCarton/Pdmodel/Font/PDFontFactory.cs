@@ -19,7 +19,7 @@ public sealed class PDFontFactory {
 
   private const string FONT_TRUE_TYPE = "true";
 
-  private static readonly sbyte[] TTF_HEADER;
+  private static readonly byte[] TTF_HEADER;
 
   private PDFontFactory() {}
 
@@ -185,7 +185,7 @@ public sealed class PDFontFactory {
 
   private static global::DripSharp.PdfCarton.Pdmodel.Font.PDFontFactory.FontType getFontTypeFromFont(global::DripSharp.PdfCarton.Cos.COSDictionary fontDescriptor,
     global::DripSharp.PdfCarton.Cos.COSName fontType) {
-    sbyte[] fontHeader
+    byte[] fontHeader
       = global::DripSharp.PdfCarton.Pdmodel.Font.PDFontFactory.getFontHeader(fontDescriptor);
     if ((fontHeader == default!)) {
       return default!;
@@ -229,7 +229,7 @@ public sealed class PDFontFactory {
     return default!;
   }
 
-  private static bool isTrueTypeFile(sbyte[] header) {
+  private static bool isTrueTypeFile(byte[] header) {
     return (global::DripSharp.Runtime.JavaCompat.ArrayEquals(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontFactory.TTF_HEADER,
       header)
       || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontFactory.FONT_TRUE_TYPE,
@@ -237,28 +237,28 @@ public sealed class PDFontFactory {
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII)));
   }
 
-  private static bool isTrueTypeCollectionFile(sbyte[] header) {
+  private static bool isTrueTypeCollectionFile(byte[] header) {
     return global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontFactory.FONT_TTF_COLLECTION,
       global::DripSharp.Runtime.JavaCompat.NewString(header,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII));
   }
 
-  private static bool isOpenTypeFile(sbyte[] header) {
+  private static bool isOpenTypeFile(byte[] header) {
     return global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontFactory.FONT_OPEN_TYPE,
       global::DripSharp.Runtime.JavaCompat.NewString(header,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII));
   }
 
-  private static bool isType1File(sbyte[] header) {
+  private static bool isType1File(byte[] header) {
     return (((int)(header[0]) == 37) && ((int)(header[1]) == 33));
   }
 
-  private static bool isPfbFile(sbyte[] header) {
-    return (((int)(header[0]) == 128) && (((int)(header[1]) == 1) || ((int)(header[1]) == 2)));
+  private static bool isPfbFile(byte[] header) {
+    return (((int)((sbyte)(header[0])) == 128) && (((int)(header[1]) == 1) || ((int)(header[1]) == 2)));
   }
 
-  private static bool isCFFFile(sbyte[] header) {
-    return ((((int)(header[0]) >= 1) && ((int)(header[3]) >= 1)) && ((int)(header[3]) <= 4));
+  private static bool isCFFFile(byte[] header) {
+    return ((((int)((sbyte)(header[0])) >= 1) && ((int)((sbyte)(header[3])) >= 1)) && ((int)((sbyte)(header[3])) <= 4));
   }
 
   private static global::DripSharp.PdfCarton.Cos.COSDictionary getFontDescriptor(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
@@ -287,7 +287,7 @@ public sealed class PDFontFactory {
     return default!;
   }
 
-  private static sbyte[] getFontHeader(global::DripSharp.PdfCarton.Cos.COSDictionary fontDescriptor) {
+  private static byte[] getFontHeader(global::DripSharp.PdfCarton.Cos.COSDictionary fontDescriptor) {
     if ((fontDescriptor == default!)) {
       return default!;
     }
@@ -299,14 +299,14 @@ public sealed class PDFontFactory {
     if ((fontFile == default!)) {
       fontFile = fontDescriptor.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.FontFile3);
     }
-    sbyte[] header = default!;
+    byte[] header = default!;
     if ((fontFile != default!)) {
       try { {
           global::DripSharp.PdfCarton.IO.RandomAccessRead fontView = fontFile.CreateView();
           global::System.Exception __dripsharpPrimary_342_35_0 = null!;
           try {
             int headerLength = 4;
-            header = new sbyte[headerLength];
+            header = new byte[headerLength];
             int remainingBytes = headerLength;
             int amountRead;
             while (((amountRead = fontView.Read(header!, unchecked((headerLength - remainingBytes)),
@@ -355,7 +355,7 @@ public sealed class PDFontFactory {
 
   static PDFontFactory() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDFontFactory));
-    TTF_HEADER = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)), unchecked((sbyte)(0)),
-      unchecked((sbyte)(0)) };
+    TTF_HEADER = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)), unchecked((byte)(0)),
+      unchecked((byte)(0)) };
   }
 }

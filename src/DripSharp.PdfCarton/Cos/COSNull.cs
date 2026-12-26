@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public sealed class COSNull : global::DripSharp.PdfCarton.Cos.COSBase {
-  public static readonly sbyte[] NullBytes;
+  public static readonly byte[] NullBytes;
 
   public static readonly global::DripSharp.PdfCarton.Cos.COSNull Null;
 
@@ -30,8 +30,8 @@ public sealed class COSNull : global::DripSharp.PdfCarton.Cos.COSBase {
 
   static COSNull() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.COSBase).TypeHandle);
-    NullBytes = new sbyte[] { unchecked((sbyte)(110)), unchecked((sbyte)(117)),
-      unchecked((sbyte)(108)), unchecked((sbyte)(108)) };
+    NullBytes = new byte[] { unchecked((byte)(110)), unchecked((byte)(117)),
+      unchecked((byte)(108)), unchecked((byte)(108)) };
     Null = new global::DripSharp.PdfCarton.Cos.COSNull();
   }
 }

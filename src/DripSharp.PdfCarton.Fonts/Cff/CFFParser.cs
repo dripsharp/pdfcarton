@@ -24,30 +24,30 @@ public class CFFParser {
   private string debugFontName = null!;
 
   public interface ByteSource {
-    public sbyte[] GetBytes();
+    public byte[] GetBytes();
   }
 
   public sealed class __ByteSourceFunctionalAdapter
   : global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ByteSource {
-    private readonly global::System.Func<sbyte[]> implementation;
+    private readonly global::System.Func<byte[]> implementation;
 
-    public __ByteSourceFunctionalAdapter(global::System.Func<sbyte[]> implementation) {
+    public __ByteSourceFunctionalAdapter(global::System.Func<byte[]> implementation) {
       this.implementation = implementation;
     }
 
-    public sbyte[] GetBytes() {
+    public byte[] GetBytes() {
       return this.implementation();
     }
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> Parse(sbyte[] bytes,
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> Parse(byte[] bytes,
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ByteSource source) {
     this.source = source;
     return this.parse(new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes));
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> Parse(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
-    sbyte[] bytes = new sbyte[(int)(randomAccessRead.Length())];
+    byte[] bytes = new byte[(int)(randomAccessRead.Length())];
     randomAccessRead.Seek((long)(0));
     int remainingBytes = bytes.Length;
     int amountRead;
@@ -71,7 +71,7 @@ public class CFFParser {
       outHeaders.SetError("Name index missing in CFF font");
       return;
     }
-    sbyte[][] topDictIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
+    byte[][] topDictIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
     if ((topDictIndex.Length == 0)) {
       outHeaders.SetError("Top DICT INDEX missing in CFF font");
       return;
@@ -122,12 +122,12 @@ public class CFFParser {
     if ((nameIndex.Length == 0)) {
       throw new global::System.IO.IOException("Name index missing in CFF font");
     }
-    sbyte[][] topDictIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
+    byte[][] topDictIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
     if ((topDictIndex.Length == 0)) {
       throw new global::System.IO.IOException("Top DICT INDEX missing in CFF font");
     }
     this.stringIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readStringIndexData(input);
-    sbyte[][] globalSubrIndex
+    byte[][] globalSubrIndex
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> fonts
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont>(nameIndex.Length);
@@ -153,7 +153,7 @@ public class CFFParser {
       long length = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readLong(input);
       if (global::DripSharp.Runtime.JavaCompat.Equals("CFF ", tagName)) {
         input.SetPosition((int)((int)offset));
-        sbyte[] bytes2 = input.ReadBytes((int)((int)length));
+        byte[] bytes2 = input.ReadBytes((int)((int)length));
         return new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes2);
       }
     }
@@ -161,7 +161,7 @@ public class CFFParser {
   }
 
   private static string readTagName(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
-    sbyte[] b = input.ReadBytes(4);
+    byte[] b = input.ReadBytes(4);
     return global::DripSharp.Runtime.JavaCompat.NewString(b,
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
   }
@@ -206,13 +206,13 @@ public class CFFParser {
     return offsets;
   }
 
-  private static sbyte[][] readIndexData(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
+  private static byte[][] readIndexData(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     int[] offsets = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexDataOffsets(input);
     if ((offsets.Length == 0)) {
-      return new sbyte[0][];
+      return new byte[0][];
     }
     int count = unchecked((offsets.Length - 1));
-    sbyte[][] indexDataValues = new sbyte[count][];
+    byte[][] indexDataValues = new byte[count][];
     for (int i = 0; (i < count); i++) {
       int length = unchecked((offsets[unchecked((i + 1))] - offsets[i]));
       indexDataValues[i] = input.ReadBytes(length);
@@ -428,7 +428,7 @@ public class CFFParser {
   }
 
   private global::DripSharp.PdfCarton.Fonts.Cff.CFFFont parseFont(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,
-    string name, sbyte[] topDictIndex) {
+    string name, byte[] topDictIndex) {
     global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray topDictInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(topDictIndex);
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData topDict
@@ -480,7 +480,7 @@ public class CFFParser {
     int charStringsOffset
       = global::DripSharp.Runtime.JavaCompat.NumberIntValue(charStringsEntry.GetNumber(0));
     input.SetPosition(charStringsOffset);
-    sbyte[][] charStringsIndex
+    byte[][] charStringsIndex
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry charsetEntry
       = topDict.GetEntry("charset");
@@ -623,7 +623,7 @@ public class CFFParser {
     int fontDictOffset
       = global::DripSharp.Runtime.JavaCompat.NumberIntValue(fdArrayEntry.GetNumber(0));
     input.SetPosition(fontDictOffset);
-    sbyte[][] fdIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
+    byte[][] fdIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
     if ((fdIndex.Length == 0)) {
       throw new global::System.IO.IOException("Font dict index is missing for a CIDKeyed Font");
     }
@@ -636,7 +636,7 @@ public class CFFParser {
       = new global::System.Collections.Generic.List<global::System.Collections.Generic.IDictionary<string,
       object>>();
     bool privateDictPopulated = false;
-    foreach (sbyte[] bytes in fdIndex) {
+    foreach (byte[] bytes in fdIndex) {
       global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray fontDictInput
         = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes);
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData fontDict
@@ -1480,13 +1480,13 @@ public class CFFParser {
   }
 
   internal class CFFBytesource : global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ByteSource {
-    internal readonly sbyte[] bytes = null!;
+    internal readonly byte[] bytes = null!;
 
-    internal CFFBytesource(sbyte[] bytes) {
+    internal CFFBytesource(byte[] bytes) {
       this.bytes = bytes;
     }
 
-    public virtual sbyte[] GetBytes() {
+    public virtual byte[] GetBytes() {
       return this.bytes;
     }
   }

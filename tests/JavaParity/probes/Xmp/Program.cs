@@ -818,9 +818,9 @@ internal static class Program
             SHA256.HashData(Encoding.UTF8.GetBytes(normalized)));
     }
 
-    private static sbyte[] SignedBytes(byte[] bytes)
+    private static byte[] SignedBytes(byte[] bytes)
     {
-        sbyte[] result = new sbyte[bytes.Length];
+        byte[] result = new byte[bytes.Length];
         Buffer.BlockCopy(bytes, 0, result, 0, bytes.Length);
         return result;
     }

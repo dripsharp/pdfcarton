@@ -106,7 +106,7 @@ public class PDFTemplateCreator {
         global::DripSharp.PdfCarton.Pdfwriter.COSWriter writer
           = new global::DripSharp.PdfCarton.Pdfwriter.COSWriter(baos);
         writer.Write(visualSignature);
-        return global::DripSharp.Runtime.JavaCompat.NewMemoryStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        return global::DripSharp.Runtime.JavaCompat.NewMemoryStream(baos.ToArray());
       } catch (global::System.Exception __dripsharpCaught_159_36_0) {
         __dripsharpPrimary_159_36_0 = __dripsharpCaught_159_36_0;
         throw;

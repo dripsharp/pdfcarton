@@ -19,7 +19,7 @@ public class FDFFieldTest {
 
   internal virtual void testTextAsCOSStreamValue() {
     string testString = "Test value";
-    sbyte[] testBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(testString,
+    byte[] testBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(testString,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.Cos.COSStream stream = this.createStream(testBytes,
       (global::DripSharp.PdfCarton.Cos.COSBase)default!);
@@ -55,7 +55,7 @@ public class FDFFieldTest {
     global::DripSharp.Testing.JavaAssertions.Equal(testList, field.GetValue(), null);
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSStream createStream(sbyte[] testString,
+  private global::DripSharp.PdfCarton.Cos.COSStream createStream(byte[] testString,
     global::DripSharp.PdfCarton.Cos.COSBase filters) {
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream(); {

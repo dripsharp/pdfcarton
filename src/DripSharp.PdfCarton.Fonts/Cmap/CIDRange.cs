@@ -28,7 +28,7 @@ internal class CIDRange {
     return this.codeLength;
   }
 
-  public virtual int Map(sbyte[] bytes) {
+  public virtual int Map(byte[] bytes) {
     if ((bytes.Length == this.codeLength)) {
       int ch = global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(bytes);
       if (((this.from <= ch) && (ch <= this.to))) {

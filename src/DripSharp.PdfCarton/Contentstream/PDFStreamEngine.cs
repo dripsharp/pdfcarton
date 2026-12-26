@@ -353,7 +353,7 @@ public abstract class PDFStreamEngine {
 
   public virtual void EndText() {}
 
-  public virtual void ShowTextString(sbyte[] @string) {
+  public virtual void ShowTextString(byte[] @string) {
     this.ShowText(@string);
   }
 
@@ -382,7 +382,7 @@ public abstract class PDFStreamEngine {
         this.ApplyTextAdjustment(tx, ty);
       } else {
         if ((obj is global::DripSharp.PdfCarton.Cos.COSString)) {
-          sbyte[] @string = ((global::DripSharp.PdfCarton.Cos.COSString)(obj!)).SharedBytes;
+          byte[] @string = ((global::DripSharp.PdfCarton.Cos.COSString)(obj!)).SharedBytes;
           this.ShowText(@string);
         } else {
           if ((obj is global::DripSharp.PdfCarton.Cos.COSArray)) {
@@ -403,7 +403,7 @@ public abstract class PDFStreamEngine {
     this.GetGraphicsState().GetTextMatrix().Translate(tx, ty);
   }
 
-  protected internal virtual void ShowText(sbyte[] @string) {
+  protected internal virtual void ShowText(byte[] @string) {
     global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDGraphicsState state
       = this.GetGraphicsState();
     global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDTextState textState = state.GetTextState();

@@ -11,9 +11,9 @@ namespace DripSharp.PdfCarton.IO;
 public interface RandomAccessRead : global::System.IDisposable {
   public int Read();
 
-  public int Read(sbyte[] b);
+  public int Read(byte[] b);
 
-  public int Read(sbyte[] b, int offset, int length);
+  public int Read(byte[] b, int offset, int length);
 
   public long GetPosition();
 
@@ -36,7 +36,7 @@ public interface RandomAccessRead : global::System.IDisposable {
   public global::DripSharp.PdfCarton.IO.RandomAccessReadView CreateView(long startPosition,
     long streamLength);
 
-  public void ReadFully(sbyte[] b);
+  public void ReadFully(byte[] b);
 
-  public void ReadFully(sbyte[] b, int offset, int length);
+  public void ReadFully(byte[] b, int offset, int length);
 }

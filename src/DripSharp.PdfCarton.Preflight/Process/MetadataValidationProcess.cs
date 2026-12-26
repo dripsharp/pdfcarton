@@ -143,7 +143,7 @@ public class MetadataValidationProcess
 
   private void checkThumbnail(global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType tb,
     global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    sbyte[] binImage;
+    byte[] binImage;
     try {
       binImage = global::DripSharp.PdfCarton.Util.Hex.DecodeBase64(tb.GetImage());
     } catch (global::System.ArgumentException) {
@@ -187,13 +187,13 @@ public class MetadataValidationProcess
     }
   }
 
-  private bool hasJpegMagicNumber(sbyte[] binImage) {
+  private bool hasJpegMagicNumber(byte[] binImage) {
     if ((binImage.Length < 4)) {
       return false;
     }
-    return (((((int)(binImage[0]) == 255) && ((int)(binImage[1]) == 216))
-      && ((int)(binImage[unchecked((binImage.Length - 2))]) == 255))
-      && ((int)(binImage[unchecked((binImage.Length - 1))]) == 217));
+    return (((((int)((sbyte)(binImage[0])) == 255) && ((int)((sbyte)(binImage[1])) == 216))
+      && ((int)((sbyte)(binImage[unchecked((binImage.Length - 2))])) == 255))
+      && ((int)((sbyte)(binImage[unchecked((binImage.Length - 1))])) == 217));
   }
 
   private global::System.IO.Stream getXpacket(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,

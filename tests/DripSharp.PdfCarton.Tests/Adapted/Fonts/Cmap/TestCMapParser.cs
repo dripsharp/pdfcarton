@@ -13,48 +13,48 @@ public class TestCMapParser {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(inDir,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "CMapTest"))));
-    sbyte[] bytes1 = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)) };
+    byte[] bytes1 = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)) };
     global::DripSharp.Testing.JavaAssertions.Equal("A", cMap.ToUnicode(bytes1),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "bytes 00 01 from bfrange <0001> <0005> <0041>"));
-    sbyte[] bytes2 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(0)) };
+    byte[] bytes2 = new byte[] { unchecked((byte)(1)), unchecked((byte)(0)) };
     string str2 = "0";
     global::DripSharp.Testing.JavaAssertions.Equal(str2, cMap.ToUnicode(bytes2),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "bytes 01 00 from bfrange <0100> <0109> <0030>"));
-    sbyte[] bytes3 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(32)) };
+    byte[] bytes3 = new byte[] { unchecked((byte)(1)), unchecked((byte)(32)) };
     global::DripSharp.Testing.JavaAssertions.Equal("P", cMap.ToUnicode(bytes3),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "bytes 01 00 from bfrange <0100> <0109> <0030>"));
-    sbyte[] bytes4 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(33)) };
+    byte[] bytes4 = new byte[] { unchecked((byte)(1)), unchecked((byte)(33)) };
     global::DripSharp.Testing.JavaAssertions.Equal("R", cMap.ToUnicode(bytes4),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "bytes 01 00 from bfrange <0100> <0109> <0030>"));
-    sbyte[] bytes5 = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(10)) };
+    byte[] bytes5 = new byte[] { unchecked((byte)(0)), unchecked((byte)(10)) };
     string str5 = "*";
     global::DripSharp.Testing.JavaAssertions.Equal(str5, cMap.ToUnicode(bytes5),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "bytes 00 0A from bfchar <000A> <002A>"));
-    sbyte[] bytes6 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(10)) };
+    byte[] bytes6 = new byte[] { unchecked((byte)(1)), unchecked((byte)(10)) };
     string str6 = "+";
     global::DripSharp.Testing.JavaAssertions.Equal(str6, cMap.ToUnicode(bytes6),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "bytes 01 0A from bfchar <010A> <002B>"));
-    sbyte[] cid1 = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(65)) };
+    byte[] cid1 = new byte[] { unchecked((byte)(0)), unchecked((byte)(65)) };
     global::DripSharp.Testing.JavaAssertions.Equal(65, cMap.ToCID(cid1),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "CID 65 from cidrange <0000> <00ff> 0 "));
-    sbyte[] cid2 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(24)) };
+    byte[] cid2 = new byte[] { unchecked((byte)(1)), unchecked((byte)(24)) };
     int strCID2 = 280;
     global::DripSharp.Testing.JavaAssertions.Equal(strCID2, cMap.ToCID(cid2),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "CID 280 from cidrange <0100> <01ff> 256"));
-    sbyte[] cid3 = new sbyte[] { unchecked((sbyte)(2)), unchecked((sbyte)(8)) };
+    byte[] cid3 = new byte[] { unchecked((byte)(2)), unchecked((byte)(8)) };
     int strCID3 = 520;
     global::DripSharp.Testing.JavaAssertions.Equal(strCID3, cMap.ToCID(cid3),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "CID 520 from cidchar <0208> 520"));
-    sbyte[] cid4 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(44)) };
+    byte[] cid4 = new byte[] { unchecked((byte)(1)), unchecked((byte)(44)) };
     int strCID4 = 300;
     global::DripSharp.Testing.JavaAssertions.Equal(strCID4, cMap.ToCID(cid4),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -66,13 +66,13 @@ public class TestCMapParser {
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().ParsePredefined(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Identity-H"));
     global::DripSharp.Testing.JavaAssertions.Equal(65,
-      cMap.ToCID(new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(65)) }),
+      cMap.ToCID(new byte[] { unchecked((byte)(0)), unchecked((byte)(65)) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Indentity-H CID 65"));
     global::DripSharp.Testing.JavaAssertions.Equal(12345,
-      cMap.ToCID(new sbyte[] { unchecked((sbyte)(48)), unchecked((sbyte)(57)) }),
+      cMap.ToCID(new byte[] { unchecked((byte)(48)), unchecked((byte)(57)) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Indentity-H CID 12345"));
     global::DripSharp.Testing.JavaAssertions.Equal(65535,
-      cMap.ToCID(new sbyte[] { unchecked((sbyte)(255)), unchecked((sbyte)(255)) }),
+      cMap.ToCID(new byte[] { unchecked((byte)0xFF), unchecked((byte)0xFF) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Indentity-H CID 0xFFFF"));
   }
 
@@ -90,21 +90,21 @@ public class TestCMapParser {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "UniJIS-UTF16-H CID 0x00b1 -> 694"));
     global::DripSharp.Testing.JavaAssertions.Equal(694,
-      cMap.ToCID(new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(177)) }),
+      cMap.ToCID(new byte[] { unchecked((byte)(0)), unchecked((byte)0xB1) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "UniJIS-UTF16-H CID 0x00b1 -> 694"));
     global::DripSharp.Testing.JavaAssertions.Equal(20168,
-      cMap.ToCID(new sbyte[] { unchecked((sbyte)(216)), unchecked((sbyte)(80)),
-        unchecked((sbyte)(220)), unchecked((sbyte)(75)) }),
+      cMap.ToCID(new byte[] { unchecked((byte)0xD8), unchecked((byte)(80)),
+        unchecked((byte)0xDC), unchecked((byte)(75)) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "UniJIS-UTF16-H CID 0xd850dc4b -> 20168"));
     global::DripSharp.Testing.JavaAssertions.Equal(19223,
-      cMap.ToCID(new sbyte[] { unchecked((sbyte)(84)), unchecked((sbyte)(52)) }),
+      cMap.ToCID(new byte[] { unchecked((byte)(84)), unchecked((byte)(52)) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "UniJIS-UTF16-H CID 0x5434 -> 19223"));
     global::DripSharp.Testing.JavaAssertions.Equal(10006,
-      cMap.ToCID(new sbyte[] { unchecked((sbyte)(216)), unchecked((sbyte)(60)),
-        unchecked((sbyte)(221)), unchecked((sbyte)(18)) }),
+      cMap.ToCID(new byte[] { unchecked((byte)0xD8), unchecked((byte)(60)),
+        unchecked((byte)0xDD), unchecked((byte)(18)) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "UniJIS-UTF16-H CID 0xd83cdd12 -> 10006"));
   }
@@ -114,7 +114,7 @@ public class TestCMapParser {
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().ParsePredefined(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "UniJIS-UCS2-H"));
     global::DripSharp.Testing.JavaAssertions.Equal(34,
-      cMap.ToCID(new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(65)) }),
+      cMap.ToCID(new byte[] { unchecked((byte)(0)), unchecked((byte)(65)) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "UniJIS-UCS2-H CID 65 -> 34"));
   }
 
@@ -123,7 +123,7 @@ public class TestCMapParser {
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().ParsePredefined(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Adobe-GB1-UCS2"));
     global::DripSharp.Testing.JavaAssertions.Equal("0",
-      cMap.ToUnicode(new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(17)) }),
+      cMap.ToUnicode(new byte[] { unchecked((byte)(0)), unchecked((byte)(17)) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Adobe-GB1-UCS2 CID 0x11 -> \"0\""));
   }
@@ -146,11 +146,11 @@ public class TestCMapParser {
     global::DripSharp.Testing.JavaAssertions.NotNull(cMap,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Failed to parse malformed CMap file"));
-    sbyte[] bytes1 = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)) };
+    byte[] bytes1 = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)) };
     global::DripSharp.Testing.JavaAssertions.Equal("A", cMap.ToUnicode(bytes1),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "bytes 00 01 from bfrange <0001> <0009> <0041>"));
-    sbyte[] bytes2 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(0)) };
+    byte[] bytes2 = new byte[] { unchecked((byte)(1)), unchecked((byte)(0)) };
     global::DripSharp.Testing.JavaAssertions.Null(cMap.ToUnicode(bytes2), null);
   }
 
@@ -163,25 +163,25 @@ public class TestCMapParser {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Failed to parse malformed CMap file"));
     global::DripSharp.Testing.JavaAssertions.Equal("0",
-      cMap.ToUnicode(new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)) }),
+      cMap.ToUnicode(new byte[] { unchecked((byte)(0)), unchecked((byte)(1)) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "bytes 00 01 from bfrange <0001> <0009> <0030>"));
     global::DripSharp.Testing.JavaAssertions.Equal("A",
-      cMap.ToUnicode(new sbyte[] { unchecked((sbyte)(2)), unchecked((sbyte)(50)) }),
+      cMap.ToUnicode(new byte[] { unchecked((byte)(2)), unchecked((byte)(50)) }),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "bytes 02 32 from bfrange <0232> <0432> <0041>"));
-    global::DripSharp.Testing.JavaAssertions.NotNull(cMap.ToUnicode(new sbyte[] { unchecked((sbyte)(2)),
-        unchecked((sbyte)(240)) }), null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(cMap.ToUnicode(new sbyte[] { unchecked((sbyte)(2)),
-        unchecked((sbyte)(241)) }), null);
+    global::DripSharp.Testing.JavaAssertions.NotNull(cMap.ToUnicode(new byte[] { unchecked((byte)(2)),
+        unchecked((byte)0xF0) }), null);
+    global::DripSharp.Testing.JavaAssertions.NotNull(cMap.ToUnicode(new byte[] { unchecked((byte)(2)),
+        unchecked((byte)0xF1) }), null);
     cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/cmap"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "CMapMalformedbfrange2"))));
-    global::DripSharp.Testing.JavaAssertions.NotNull(cMap.ToUnicode(new sbyte[] { unchecked((sbyte)(2)),
-        unchecked((sbyte)(240)) }), null);
-    global::DripSharp.Testing.JavaAssertions.Null(cMap.ToUnicode(new sbyte[] { unchecked((sbyte)(2)),
-        unchecked((sbyte)(241)) }), null);
+    global::DripSharp.Testing.JavaAssertions.NotNull(cMap.ToUnicode(new byte[] { unchecked((byte)(2)),
+        unchecked((byte)0xF0) }), null);
+    global::DripSharp.Testing.JavaAssertions.Null(cMap.ToUnicode(new byte[] { unchecked((byte)(2)),
+        unchecked((byte)0xF1) }), null);
   }
 
   internal virtual void testPredefinedMap() {
@@ -212,30 +212,30 @@ public class TestCMapParser {
       "Identitybfrange"))));
     global::DripSharp.Testing.JavaAssertions.Equal("Adobe-Identity-UCS", cMap.GetName(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "wrong CMap name"));
-    sbyte[] bytes = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(65)) };
+    byte[] bytes = new byte[] { unchecked((byte)(0)), unchecked((byte)(65)) };
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.NewString(bytes,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE), cMap.ToUnicode(bytes),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Indentity 0x0048"));
-    bytes = new sbyte[] { unchecked((sbyte)(48)), unchecked((sbyte)(57)) };
+    bytes = new byte[] { unchecked((byte)(48)), unchecked((byte)(57)) };
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.NewString(bytes,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE), cMap.ToUnicode(bytes),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Indentity 0x3039"));
-    bytes = new sbyte[] { unchecked((sbyte)(48)), unchecked((sbyte)(255)) };
+    bytes = new byte[] { unchecked((byte)(48)), unchecked((byte)0xFF) };
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.NewString(bytes,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE), cMap.ToUnicode(bytes),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Indentity 0x30FF"));
-    bytes = new sbyte[] { unchecked((sbyte)(49)), unchecked((sbyte)(0)) };
+    bytes = new byte[] { unchecked((byte)(49)), unchecked((byte)(0)) };
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.NewString(bytes,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE), cMap.ToUnicode(bytes),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Indentity 0x3100"));
-    bytes = new sbyte[] { unchecked((sbyte)(255)), unchecked((sbyte)(255)) };
+    bytes = new byte[] { unchecked((byte)0xFF), unchecked((byte)0xFF) };
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.NewString(bytes,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE), cMap.ToUnicode(bytes),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Indentity 0xFFFF"));
   }
 
   internal virtual void testBadIncrement() {
-    sbyte[] cmapData
+    byte[] cmapData
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("1 beginbfrange\n<> <> <2223>\nendbfrange",
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "US-ASCII"));
     global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser parser

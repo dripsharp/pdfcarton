@@ -441,7 +441,7 @@ public class PDImageXObjectTest {
           global::System.IO.Stream is2 = global::DripSharp.Runtime.JavaCompat.OpenFileInput(file);
           global::System.Exception __dripsharpPrimary_300_25_0 = null!;
           try {
-            sbyte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(is2);
+            byte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(is2);
             global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject image
               = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject.CreateFromByteArray(doc,
               byteArray, (string)default!);
@@ -485,7 +485,7 @@ public class PDImageXObjectTest {
         global::System.IO.Stream @is = global::DripSharp.Runtime.JavaCompat.OpenFileInput(file);
         global::System.Exception __dripsharpPrimary_318_25_0 = null!;
         try {
-          sbyte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
+          byte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject image
             = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject.CreateFromByteArray(doc,
             byteArray, (string)default!);
@@ -528,7 +528,7 @@ public class PDImageXObjectTest {
           global::System.IO.Stream is2 = global::DripSharp.Runtime.JavaCompat.OpenFileInput(file);
           global::System.Exception __dripsharpPrimary_336_25_0 = null!;
           try {
-            sbyte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(is1);
+            byte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(is1);
             global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject image
               = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject.CreateFromByteArray(doc,
               byteArray, (string)default!);
@@ -570,7 +570,7 @@ public class PDImageXObjectTest {
         global::System.IO.Stream @is = global::DripSharp.Runtime.JavaCompat.OpenFileInput(file);
         global::System.Exception __dripsharpPrimary_353_25_0 = null!;
         try {
-          sbyte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
+          byte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.CustomFactory customFactory
             = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.__CustomFactoryFunctionalAdapter(this.alphaFlattenedJPEGFactory);
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject image
@@ -624,7 +624,7 @@ public class PDImageXObjectTest {
   }
 
   private global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject alphaFlattenedJPEGFactory(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    sbyte[] byteArray) {
+    byte[] byteArray) {
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(byteArray);
     global::DripSharp.Runtime.PdfCartonImage bim

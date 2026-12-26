@@ -117,83 +117,83 @@ public class CFFParserTest {
   }
 
   internal virtual void testCharStringBytess() {
-    global::System.Collections.Generic.IList<sbyte[]> charStringBytes
+    global::System.Collections.Generic.IList<byte[]> charStringBytes
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetCharStringBytes();
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(charStringBytes),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(824,
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetNumCharStrings(),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(unchecked(-4))),
-        unchecked((sbyte)(15)), unchecked((sbyte)(14)) },
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)0xFC),
+        unchecked((byte)(15)), unchecked((byte)(14)) },
       global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 1),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Other char strings byte values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(72)),
-        unchecked((sbyte)(29)), unchecked((sbyte)(unchecked(-13))), unchecked((sbyte)(29)),
-        unchecked((sbyte)(unchecked(-9))), unchecked((sbyte)(unchecked(-74))),
-        unchecked((sbyte)(unchecked(-9))), unchecked((sbyte)(43)), unchecked((sbyte)(3)),
-        unchecked((sbyte)(33)), unchecked((sbyte)(29)), unchecked((sbyte)(14)) },
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(72)),
+        unchecked((byte)(29)), unchecked((byte)0xF3), unchecked((byte)(29)),
+        unchecked((byte)0xF7), unchecked((byte)0xB6),
+        unchecked((byte)0xF7), unchecked((byte)(43)), unchecked((byte)(3)),
+        unchecked((byte)(33)), unchecked((byte)(29)), unchecked((byte)(14)) },
       global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 16),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Other char strings byte values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(unchecked(-41))),
-        unchecked((sbyte)(88)), unchecked((sbyte)(29)), unchecked((sbyte)(unchecked(-47))),
-        unchecked((sbyte)(unchecked(-9))), unchecked((sbyte)(12)), unchecked((sbyte)(1)),
-        unchecked((sbyte)(unchecked(-123))), unchecked((sbyte)(10)), unchecked((sbyte)(3)),
-        unchecked((sbyte)(35)), unchecked((sbyte)(29)), unchecked((sbyte)(unchecked(-9))),
-        unchecked((sbyte)(unchecked(-50))), unchecked((sbyte)(unchecked(-9))), unchecked((sbyte)(62)),
-        unchecked((sbyte)(unchecked(-9))), unchecked((sbyte)(3)), unchecked((sbyte)(10)),
-        unchecked((sbyte)(85)), unchecked((sbyte)(unchecked(-56))), unchecked((sbyte)(61)),
-        unchecked((sbyte)(10)) }, global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 195),
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)0xD7),
+        unchecked((byte)(88)), unchecked((byte)(29)), unchecked((byte)0xD1),
+        unchecked((byte)0xF7), unchecked((byte)(12)), unchecked((byte)(1)),
+        unchecked((byte)0x85), unchecked((byte)(10)), unchecked((byte)(3)),
+        unchecked((byte)(35)), unchecked((byte)(29)), unchecked((byte)0xF7),
+        unchecked((byte)0xCE), unchecked((byte)0xF7), unchecked((byte)(62)),
+        unchecked((byte)0xF7), unchecked((byte)(3)), unchecked((byte)(10)),
+        unchecked((byte)(85)), unchecked((byte)0xC8), unchecked((byte)(61)),
+        unchecked((byte)(10)) }, global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 195),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Other char strings byte values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(unchecked(-5))),
-        unchecked((sbyte)(unchecked(-69))), unchecked((sbyte)(unchecked(-61))),
-        unchecked((sbyte)(unchecked(-8))), unchecked((sbyte)(28)), unchecked((sbyte)(1)),
-        unchecked((sbyte)(unchecked(-9))), unchecked((sbyte)(57)), unchecked((sbyte)(unchecked(-39))),
-        unchecked((sbyte)(unchecked(-65))), unchecked((sbyte)(29)), unchecked((sbyte)(14)) },
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)0xFB),
+        unchecked((byte)0xBB), unchecked((byte)0xC3),
+        unchecked((byte)0xF8), unchecked((byte)(28)), unchecked((byte)(1)),
+        unchecked((byte)0xF7), unchecked((byte)(57)), unchecked((byte)0xD9),
+        unchecked((byte)0xBF), unchecked((byte)(29)), unchecked((byte)(14)) },
       global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 525),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Other char strings byte values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(107)),
-        unchecked((sbyte)(unchecked(-48))), unchecked((sbyte)(10)), unchecked((sbyte)(unchecked(-9))),
-        unchecked((sbyte)(20)), unchecked((sbyte)(unchecked(-9))), unchecked((sbyte)(123)),
-        unchecked((sbyte)(3)), unchecked((sbyte)(unchecked(-9))), unchecked((sbyte)(unchecked(-112))),
-        unchecked((sbyte)(unchecked(-8))), unchecked((sbyte)(unchecked(-46))), unchecked((sbyte)(21)),
-        unchecked((sbyte)(unchecked(-10))), unchecked((sbyte)(115)), unchecked((sbyte)(10)) },
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(107)),
+        unchecked((byte)0xD0), unchecked((byte)(10)), unchecked((byte)0xF7),
+        unchecked((byte)(20)), unchecked((byte)0xF7), unchecked((byte)(123)),
+        unchecked((byte)(3)), unchecked((byte)0xF7), unchecked((byte)0x90),
+        unchecked((byte)0xF8), unchecked((byte)0xD2), unchecked((byte)(21)),
+        unchecked((byte)0xF6), unchecked((byte)(115)), unchecked((byte)(10)) },
       global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 738),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Other char strings byte values than expected"));
   }
 
   internal virtual void testGlobalSubrIndex() {
-    global::System.Collections.Generic.IList<sbyte[]> globalSubrIndex
+    global::System.Collections.Generic.IList<byte[]> globalSubrIndex
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetGlobalSubrIndex();
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(globalSubrIndex),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(278,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(globalSubrIndex), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(21)),
-        unchecked((sbyte)(unchecked(-70))), unchecked((sbyte)(unchecked(-83))),
-        unchecked((sbyte)(unchecked(-85))), unchecked((sbyte)(unchecked(-72))),
-        unchecked((sbyte)(unchecked(-72))), unchecked((sbyte)(105)),
-        unchecked((sbyte)(unchecked(-85))), unchecked((sbyte)(92)), unchecked((sbyte)(91)),
-        unchecked((sbyte)(105)), unchecked((sbyte)(107)), unchecked((sbyte)(10)),
-        unchecked((sbyte)(unchecked(-83))), unchecked((sbyte)(unchecked(-9))), unchecked((sbyte)(62)),
-        unchecked((sbyte)(10)) }, global::DripSharp.Runtime.JavaCompat.ListGet(globalSubrIndex, 12),
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(21)),
+        unchecked((byte)0xBA), unchecked((byte)0xAD),
+        unchecked((byte)0xAB), unchecked((byte)0xB8),
+        unchecked((byte)0xB8), unchecked((byte)(105)),
+        unchecked((byte)0xAB), unchecked((byte)(92)), unchecked((byte)(91)),
+        unchecked((byte)(105)), unchecked((byte)(107)), unchecked((byte)(10)),
+        unchecked((byte)0xAD), unchecked((byte)0xF7), unchecked((byte)(62)),
+        unchecked((byte)(10)) }, global::DripSharp.Runtime.JavaCompat.ListGet(globalSubrIndex, 12),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Other global subr index values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(58)),
-        unchecked((sbyte)(122)), unchecked((sbyte)(29)), unchecked((sbyte)(unchecked(-5))),
-        unchecked((sbyte)(48)), unchecked((sbyte)(6)), unchecked((sbyte)(11)) },
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(58)),
+        unchecked((byte)(122)), unchecked((byte)(29)), unchecked((byte)0xFB),
+        unchecked((byte)(48)), unchecked((byte)(6)), unchecked((byte)(11)) },
       global::DripSharp.Runtime.JavaCompat.ListGet(globalSubrIndex, 120),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Other global subr index values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(68)),
-        unchecked((sbyte)(80)), unchecked((sbyte)(29)), unchecked((sbyte)(unchecked(-45))),
-        unchecked((sbyte)(unchecked(-9))), unchecked((sbyte)(16)), unchecked((sbyte)(unchecked(-8))),
-        unchecked((sbyte)(unchecked(-92))), unchecked((sbyte)(119)), unchecked((sbyte)(11)) },
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(68)),
+        unchecked((byte)(80)), unchecked((byte)(29)), unchecked((byte)0xD3),
+        unchecked((byte)0xF7), unchecked((byte)(16)), unchecked((byte)0xF8),
+        unchecked((byte)0xA4), unchecked((byte)(119)), unchecked((byte)(11)) },
       global::DripSharp.Runtime.JavaCompat.ListGet(globalSubrIndex, 253),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Other global subr index values than expected"));

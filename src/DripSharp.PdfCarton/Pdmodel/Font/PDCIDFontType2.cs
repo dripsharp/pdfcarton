@@ -231,7 +231,7 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
     return width;
   }
 
-  public override sbyte[] Encode(int unicode) {
+  public override byte[] Encode(int unicode) {
     int cid = unchecked(-1);
     if (this.__field_isEmbedded) {
       if (global::DripSharp.Runtime.JavaCompat.StringStartsWith(base.Parent.GetCMap().GetName(),
@@ -247,7 +247,7 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
       if ((cid == unchecked(-1))) {
         global::DripSharp.PdfCarton.Fonts.Cmap.CMap toUnicodeCMap = base.Parent.GetToUnicodeCMap();
         if ((toUnicodeCMap != default!)) {
-          sbyte[] codes
+          byte[] codes
             = toUnicodeCMap.GetCodesFromUnicode(global::DripSharp.Runtime.JavaCompat.CodePointToString(unchecked((char)(unchecked((char)(unicode))))));
           if ((codes != default!)) {
             return codes;
@@ -265,9 +265,9 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
     return this.EncodeGlyphId(cid);
   }
 
-  public override sbyte[] EncodeGlyphId(int glyphId) {
-    return new sbyte[] { unchecked((sbyte)(unchecked((sbyte)(((glyphId >> unchecked((int)(8))) & 255))))),
-      unchecked((sbyte)(unchecked((sbyte)((glyphId & 255))))) };
+  public override byte[] EncodeGlyphId(int glyphId) {
+    return new byte[] { unchecked((byte)(unchecked((byte)(((glyphId >> unchecked((int)(8))) & 255))))),
+      unchecked((byte)(unchecked((byte)((glyphId & 255))))) };
   }
 
   public override bool IsEmbedded() {
@@ -336,7 +336,7 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
   private global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser getParser(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     bool isEmbedded) {
     long startPos = randomAccessRead.GetPosition();
-    sbyte[] tagBytes = new sbyte[4];
+    byte[] tagBytes = new byte[4];
     int remainingBytes = tagBytes.Length;
     int amountRead;
     while (((amountRead = randomAccessRead.Read(tagBytes, unchecked((tagBytes.Length

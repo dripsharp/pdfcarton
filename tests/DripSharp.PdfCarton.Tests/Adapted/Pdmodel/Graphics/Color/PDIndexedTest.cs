@@ -15,7 +15,7 @@ public class PDIndexedTest {
     string outputString
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("/Indexed /DeviceRGB 5 <",
       stringLookupData), ">");
-    sbyte[] lookupData
+    byte[] lookupData
       = global::DripSharp.PdfCarton.Cos.COSString.ParseHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       stringLookupData)).GetBytes();
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDIndexed pdIndexed
@@ -68,17 +68,17 @@ public class PDIndexedTest {
   internal virtual void testFactoryParameterChecks() {
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace baseColorspace
       = global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceRGB.Instance;
-    sbyte[] lookupDataEmpty = new sbyte[5];
+    byte[] lookupDataEmpty = new byte[5];
     int hival = 5;
     string stringLookupData
       = global::DripSharp.Runtime.JavaCompat.ReplaceOrdinal("AA1166 112233 000000 FEDC01 4561FE DC34DA",
       " ", "");
-    sbyte[] lookupData
+    byte[] lookupData
       = global::DripSharp.PdfCarton.Cos.COSString.ParseHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       stringLookupData)).GetBytes();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDIndexed.Create(baseColorspace, 0,
-      (sbyte[])default!), null);
+      (byte[])default!), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDIndexed.Create((global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace)default!,
       0, lookupDataEmpty), null);
@@ -91,7 +91,7 @@ public class PDIndexedTest {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDIndexed.Create(baseColorspace, hival,
       lookupDataEmpty), null);
-    sbyte[] lookupDataOK = lookupData;
+    byte[] lookupDataOK = lookupData;
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDIndexed.Create(baseColorspace, hival,
       lookupDataOK), null);

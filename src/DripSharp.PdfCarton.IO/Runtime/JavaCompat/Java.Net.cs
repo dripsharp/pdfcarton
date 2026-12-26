@@ -399,12 +399,10 @@ internal static partial class JavaCompat
         }
         return builder.ToString();
     }
-    internal static string NewString(sbyte[] value, Encoding encoding) =>
-        DecodeJavaBytes(AsUnsignedBytes(value ?? throw new ArgumentNullException(nameof(value))), encoding);
-    internal static string NewString(sbyte[] value, int offset, int count, Encoding encoding) =>
-        DecodeJavaBytes(ToUnsignedBytes(value, offset, count), encoding);
     internal static string NewString(byte[] value, Encoding encoding) =>
-        DecodeJavaBytes(value, encoding);
+        DecodeJavaBytes(value ?? throw new ArgumentNullException(nameof(value)), encoding);
+    internal static string NewString(byte[] value, int offset, int count, Encoding encoding) =>
+        DecodeJavaBytes(CopyBytes(value, offset, count), encoding);
     internal static string NewString(object value) => StringValueOf(value);
 
     private static string DecodeJavaBytes(byte[] value, Encoding encoding)
@@ -766,8 +764,8 @@ internal static partial class JavaCompat
         return result.ToString();
     }
     internal static System.Net.IPAddress GetByName(string name) => System.Net.Dns.GetHostAddresses(name)[0];
-    internal static sbyte[] GetAddressBytes(System.Net.IPAddress address) =>
-        ToSignedBytes(address.GetAddressBytes());
+    internal static byte[] GetAddressBytes(System.Net.IPAddress address) =>
+        address.GetAddressBytes();
     internal static bool GetBoolean(string name) => bool.TryParse(GetProperty(name), out var value) && value;
     internal static global::System.Net.IPEndPoint NewIpEndPoint(string host, int port) =>
         new(global::System.Net.Dns.GetHostAddresses(host)[0], port);

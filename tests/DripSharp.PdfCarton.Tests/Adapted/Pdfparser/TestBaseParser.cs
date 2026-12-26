@@ -6,9 +6,9 @@ namespace DripSharp.PdfCarton.Pdfparser;
 
 public class TestBaseParser {
   internal virtual void testCheckForEndOfString() {
-    sbyte[] inputBytes = new sbyte[] { unchecked((sbyte)(40)), unchecked((sbyte)(84)),
-      unchecked((sbyte)(101)), unchecked((sbyte)(115)), unchecked((sbyte)(116)),
-      unchecked((sbyte)(41)) };
+    byte[] inputBytes = new byte[] { unchecked((byte)(40)), unchecked((byte)(84)),
+      unchecked((byte)(101)), unchecked((byte)(115)), unchecked((byte)(116)),
+      unchecked((byte)(41)) };
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     global::DripSharp.PdfCarton.Pdfparser.BaseParser baseParser
@@ -16,50 +16,50 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.Cos.COSString cosString = baseParser.ParseCOSString();
     global::DripSharp.Testing.JavaAssertions.Equal("Test", cosString.GetString(), null);
     string output = "(Test";
-    inputBytes = new sbyte[] { unchecked((sbyte)('(')), unchecked((sbyte)('(')),
-      unchecked((sbyte)('T')), unchecked((sbyte)('e')), unchecked((sbyte)('s')),
-      unchecked((sbyte)('t')), unchecked((sbyte)(')')), unchecked((sbyte)(10)),
-      unchecked((sbyte)('/')), unchecked((sbyte)(' ')) };
+    inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
+      unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
+      unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(10)),
+      unchecked((byte)('/')), unchecked((byte)(' ')) };
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.Pdfparser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
     global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
-    inputBytes = new sbyte[] { unchecked((sbyte)('(')), unchecked((sbyte)('(')),
-      unchecked((sbyte)('T')), unchecked((sbyte)('e')), unchecked((sbyte)('s')),
-      unchecked((sbyte)('t')), unchecked((sbyte)(')')), unchecked((sbyte)(13)),
-      unchecked((sbyte)('/')), unchecked((sbyte)(' ')) };
+    inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
+      unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
+      unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(13)),
+      unchecked((byte)('/')), unchecked((byte)(' ')) };
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.Pdfparser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
     global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
-    inputBytes = new sbyte[] { unchecked((sbyte)('(')), unchecked((sbyte)('(')),
-      unchecked((sbyte)('T')), unchecked((sbyte)('e')), unchecked((sbyte)('s')),
-      unchecked((sbyte)('t')), unchecked((sbyte)(')')), unchecked((sbyte)(13)),
-      unchecked((sbyte)(10)), unchecked((sbyte)('/')) };
+    inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
+      unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
+      unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(13)),
+      unchecked((byte)(10)), unchecked((byte)('/')) };
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.Pdfparser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
     global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
-    inputBytes = new sbyte[] { unchecked((sbyte)('(')), unchecked((sbyte)('(')),
-      unchecked((sbyte)('T')), unchecked((sbyte)('e')), unchecked((sbyte)('s')),
-      unchecked((sbyte)('t')), unchecked((sbyte)(')')), unchecked((sbyte)(10)),
-      unchecked((sbyte)('>')), unchecked((sbyte)(' ')) };
+    inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
+      unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
+      unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(10)),
+      unchecked((byte)('>')), unchecked((byte)(' ')) };
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.Pdfparser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
     global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
-    inputBytes = new sbyte[] { unchecked((sbyte)('(')), unchecked((sbyte)('(')),
-      unchecked((sbyte)('T')), unchecked((sbyte)('e')), unchecked((sbyte)('s')),
-      unchecked((sbyte)('t')), unchecked((sbyte)(')')), unchecked((sbyte)(13)),
-      unchecked((sbyte)('>')), unchecked((sbyte)(' ')) };
+    inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
+      unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
+      unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(13)),
+      unchecked((byte)('>')), unchecked((byte)(' ')) };
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.Pdfparser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
     global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
-    inputBytes = new sbyte[] { unchecked((sbyte)('(')), unchecked((sbyte)('(')),
-      unchecked((sbyte)('T')), unchecked((sbyte)('e')), unchecked((sbyte)('s')),
-      unchecked((sbyte)('t')), unchecked((sbyte)(')')), unchecked((sbyte)(13)),
-      unchecked((sbyte)(10)), unchecked((sbyte)('>')) };
+    inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
+      unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
+      unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(13)),
+      unchecked((byte)(10)), unchecked((byte)('>')) };
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.Pdfparser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
@@ -88,7 +88,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_Name1() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name1 ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name1 ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -99,7 +99,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_ASomewhatLongerName() {
-    sbyte[] inputBytes
+    byte[] inputBytes
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/ASomewhatLongerName ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -111,7 +111,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_WithSpecialCharacters() {
-    sbyte[] inputBytes
+    byte[] inputBytes
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/A;Name_With-Various***Characters? ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -124,7 +124,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_Numeric() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/1.2 ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/1.2 ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -135,7 +135,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_DollarSigns() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/$$ ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/$$ ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -146,7 +146,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_AtPattern() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/@pattern ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/@pattern ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -157,7 +157,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_DotNotdef() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/#2Enotdef ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/#2Enotdef ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -168,7 +168,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_HexEncodedSpace() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/lime#20Green ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/lime#20Green ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -179,7 +179,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_HexEncodedParentheses() {
-    sbyte[] inputBytes
+    byte[] inputBytes
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/paired#28#29parentheses ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -191,7 +191,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_HexEncodedNumberSign() {
-    sbyte[] inputBytes
+    byte[] inputBytes
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/The_Key_of_F#23_Minor ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -203,7 +203,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_HexEncodedLetter() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/A#42 ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/A#42 ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -214,7 +214,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testTable4Example_EmptyName() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/ ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/ ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -225,11 +225,11 @@ public class TestBaseParser {
   }
 
   internal virtual void testNullCharacterTermination() {
-    sbyte[] inputBytes = new sbyte[] { unchecked((sbyte)('/')), unchecked((sbyte)('N')),
-      unchecked((sbyte)('a')), unchecked((sbyte)('m')), unchecked((sbyte)('e')),
-      unchecked((sbyte)(0)), unchecked((sbyte)('E')), unchecked((sbyte)('x')),
-      unchecked((sbyte)('t')), unchecked((sbyte)('r')), unchecked((sbyte)('a')),
-      unchecked((sbyte)(' ')) };
+    byte[] inputBytes = new byte[] { unchecked((byte)('/')), unchecked((byte)('N')),
+      unchecked((byte)('a')), unchecked((byte)('m')), unchecked((byte)('e')),
+      unchecked((byte)(0)), unchecked((byte)('E')), unchecked((byte)('x')),
+      unchecked((byte)('t')), unchecked((byte)('r')), unchecked((byte)('a')),
+      unchecked((byte)(' ')) };
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     global::DripSharp.PdfCarton.Pdfparser.COSParser cosParser
@@ -239,7 +239,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testInvalidHexSequence() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name#GG ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name#GG ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -250,7 +250,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testHexEscapeLowercase() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name#2fTest ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name#2fTest ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -261,7 +261,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testHexEscapeUppercase() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name#2FTest ",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name#2FTest ",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -272,7 +272,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testNameTerminationByDelimiters() {
-    sbyte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name1>",
+    byte[] inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name1>",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
@@ -325,7 +325,7 @@ public class TestBaseParser {
   }
 
   internal virtual void testASCIIRegularCharacters() {
-    sbyte[] inputBytes
+    byte[] inputBytes
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/!\"$'*+-._:;=@~^`|\\",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer buffer
@@ -338,20 +338,20 @@ public class TestBaseParser {
 
   internal virtual void testUTF8InNames() {
     string nameStr = "Test\u4E2D\u56FD";
-    sbyte[] nameBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(nameStr,
+    byte[] nameBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(nameStr,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8);
     global::DripSharp.PdfCarton.Cos.COSName name
       = global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(nameBytes);
-    sbyte[] retrievedBytes = name.GetBytes();
+    byte[] retrievedBytes = name.GetBytes();
     string retrievedStr = global::DripSharp.Runtime.JavaCompat.NewString(retrievedBytes,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8);
     global::DripSharp.Testing.JavaAssertions.Equal(nameStr, retrievedStr, null);
   }
 
   internal virtual void testNameCanonicaliation() {
-    sbyte[] bytes1 = global::DripSharp.Runtime.JavaCompat.StringGetBytes("TestName",
+    byte[] bytes1 = global::DripSharp.Runtime.JavaCompat.StringGetBytes("TestName",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    sbyte[] bytes2 = global::DripSharp.Runtime.JavaCompat.StringGetBytes("TestName",
+    byte[] bytes2 = global::DripSharp.Runtime.JavaCompat.StringGetBytes("TestName",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.Cos.COSName name1
       = global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(bytes1);

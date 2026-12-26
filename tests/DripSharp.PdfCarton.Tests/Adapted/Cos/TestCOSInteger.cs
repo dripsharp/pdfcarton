@@ -80,7 +80,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
           cosInt.Accept(visitor);
           this.TestByteArrays(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(index),
           global::DripSharp.Runtime.JavaStandardCharsets.ISO88591),
-          global::DripSharp.Runtime.JavaCompat.ToSignedBytes(outStream));
+          outStream.ToArray());
           global::DripSharp.Runtime.JavaCompat.ResetMemoryStream(outStream);
         }, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat("Failed to write ", index)));
@@ -98,7 +98,7 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
           cosInt.WritePDF(outStream);
           this.TestByteArrays(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(index),
           global::DripSharp.Runtime.JavaStandardCharsets.ISO88591),
-          global::DripSharp.Runtime.JavaCompat.ToSignedBytes(outStream));
+          outStream.ToArray());
           global::DripSharp.Runtime.JavaCompat.ResetMemoryStream(outStream);
         }, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat("Failed to write ", index)));

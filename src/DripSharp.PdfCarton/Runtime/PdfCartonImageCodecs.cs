@@ -100,9 +100,9 @@ internal static class PdfCartonImageCodecs
         var colorModel = PdfCartonFontCompat.IndexColorModel(
             1,
             2,
-            [0, -1],
-            [0, -1],
-            [0, -1]);
+            [0, 0xFF],
+            [0, 0xFF],
+            [0, 0xFF]);
         var raster = JavaRaster.Packed(
             page.Width,
             page.Height,
@@ -114,7 +114,7 @@ internal static class PdfCartonImageCodecs
 
     // The page as palette indexes (0 = black, 1 = white) with zero row padding, in
     // the page's own array.
-    private static sbyte[] WhiteAsOne(Jbig2Bitmap page)
+    private static byte[] WhiteAsOne(Jbig2Bitmap page)
     {
         var data = page.Data;
         for (var i = 0; i < data.Length; i++)
@@ -122,7 +122,7 @@ internal static class PdfCartonImageCodecs
         if ((page.Width & 7) != 0)
             for (var last = page.Stride - 1; last < data.Length; last += page.Stride)
                 data[last] &= (byte)(0xff << (8 - (page.Width & 7)));
-        return (sbyte[])(Array)data;
+        return data;
     }
 
     private static PdfCartonImage DecodeJpx(byte[] encoded)
@@ -285,9 +285,9 @@ internal sealed class JpxIndexPalette
         if (indexBits is 1 or 2 or 4)
         {
             var levels = 1 << indexBits;
-            var ramp = new sbyte[levels];
+            var ramp = new byte[levels];
             for (var level = 0; level < levels; level++)
-                ramp[level] = unchecked((sbyte)(level * 255 / (levels - 1)));
+                ramp[level] = unchecked((byte)(level * 255 / (levels - 1)));
             return new JavaColorModel(indexBits, levels, ramp, ramp, ramp);
         }
         var bits = indexBits <= 8 ? 8 : indexBits <= 16 ? 16 : indexBits;
@@ -298,7 +298,7 @@ internal sealed class JpxIndexPalette
             [bits]);
     }
 
-    private sbyte[] Channel(int channel)
+    private byte[] Channel(int channel)
     {
         var column = mappedColumns is null ? channel
             : channel < mappedColumns.Length ? mappedColumns[channel]
@@ -306,9 +306,9 @@ internal sealed class JpxIndexPalette
         if ((uint)column >= (uint)columnCount)
             throw new IOException(
                 $"JPEG 2000 palette has no column for colour channel {channel}.");
-        var values = new sbyte[entries.Length];
+        var values = new byte[entries.Length];
         for (var entry = 0; entry < values.Length; entry++)
-            values[entry] = unchecked((sbyte)entries[entry][column]);
+            values[entry] = unchecked((byte)entries[entry][column]);
         return values;
     }
 }

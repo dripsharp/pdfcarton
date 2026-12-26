@@ -31,7 +31,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   private readonly global::DripSharp.Runtime.JavaDecimalFormat formatDecimal
     = global::DripSharp.Runtime.JavaDecimalFormat.GetNumberInstance(global::System.Globalization.CultureInfo.InvariantCulture);
 
-  private readonly sbyte[] formatBuffer = new sbyte[32];
+  private readonly byte[] formatBuffer = new byte[32];
 
   private readonly global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font,
     global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker> gsubWorkers
@@ -148,7 +148,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     }
     global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font
       = global::DripSharp.Runtime.JavaCompat.DequePeek(this.FontStack);
-    sbyte[] encodedText = default!;
+    byte[] encodedText = default!;
     if ((font is global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorker
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.gsubWorkers, font);
@@ -787,7 +787,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.OutputStream, (int)('\n'));
   }
 
-  protected internal virtual void WriteBytes(sbyte[] data) {
+  protected internal virtual void WriteBytes(byte[] data) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.OutputStream, data);
   }
 
@@ -858,7 +858,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     this.WriteOperator(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.SetTextRise);
   }
 
-  private sbyte[] encodeForGsub(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorker,
+  private byte[] encodeForGsub(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorker,
     global::System.Collections.Generic.ISet<int> glyphIds,
     global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font font, string text) {
     string[] words = global::DripSharp.PdfCarton.Util.StringUtil.TokenizeOnSpace(text);
@@ -875,7 +875,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
           font, word));
       }
     }
-    return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out);
+    return @out.ToArray();
   }
 
   private global::System.Collections.Generic.IList<int> applyGSUBRules(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorker,

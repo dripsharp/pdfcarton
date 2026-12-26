@@ -34,11 +34,11 @@ public class DataInputRandomAccessRead : global::DripSharp.PdfCarton.Fonts.Cff.D
     this.randomAccessRead.Seek((long)(position));
   }
 
-  public virtual sbyte ReadByte() {
+  public virtual byte ReadByte() {
     if (!(this.HasRemaining())) {
       throw new global::System.IO.IOException("End of buffer reached!");
     }
-    return unchecked((sbyte)(unchecked((sbyte)(this.randomAccessRead.Read()))));
+    return unchecked((byte)(unchecked((byte)(this.randomAccessRead.Read()))));
   }
 
   public virtual int ReadUnsignedByte() {
@@ -66,11 +66,11 @@ public class DataInputRandomAccessRead : global::DripSharp.PdfCarton.Fonts.Cff.D
     return peekValue;
   }
 
-  public virtual sbyte[] ReadBytes(int length) {
+  public virtual byte[] ReadBytes(int length) {
     if ((length < 0)) {
       throw new global::System.IO.IOException("length is negative");
     }
-    sbyte[] bytes = new sbyte[length];
+    byte[] bytes = new byte[length];
     ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.randomAccessRead)).ReadFully(bytes);
     return bytes;
   }

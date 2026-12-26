@@ -70,7 +70,7 @@ public enum JavaByteOrder
 
 public sealed class JavaByteBuffer : IDisposable
 {
-    private readonly sbyte[]? bytes;
+    private readonly byte[]? bytes;
     private readonly MemoryMappedFile? mappedFile;
     private readonly MemoryMappedViewAccessor? mappedView;
     private readonly bool ownsMapping;
@@ -85,7 +85,7 @@ public sealed class JavaByteBuffer : IDisposable
     private bool disposed;
 
     private JavaByteBuffer(
-        sbyte[] bytes,
+        byte[] bytes,
         bool direct = false,
         int storageOffset = 0,
         int? viewCapacity = null,
@@ -116,7 +116,7 @@ public sealed class JavaByteBuffer : IDisposable
         upperBound = bufferCapacity;
     }
 
-    internal static JavaByteBuffer Direct(sbyte[] bytes) => new(bytes, direct: true);
+    internal static JavaByteBuffer Direct(byte[] bytes) => new(bytes, direct: true);
     internal static JavaByteBuffer Direct(
         MemoryMappedFile mappedFile,
         MemoryMappedViewAccessor mappedView,
@@ -124,10 +124,10 @@ public sealed class JavaByteBuffer : IDisposable
     public static JavaByteBuffer allocate(int capacity) =>
         capacity < 0
             ? throw new ArgumentOutOfRangeException(nameof(capacity))
-            : new JavaByteBuffer(new sbyte[capacity]);
-    public static JavaByteBuffer wrap(sbyte[] bytes) =>
+            : new JavaByteBuffer(new byte[capacity]);
+    public static JavaByteBuffer wrap(byte[] bytes) =>
         new(bytes ?? throw new ArgumentNullException(nameof(bytes)));
-    public sbyte[] array()
+    public byte[] array()
     {
         ThrowIfDisposed();
         if (direct || readOnly || bytes is null)
@@ -178,13 +178,13 @@ public sealed class JavaByteBuffer : IDisposable
         result.markedCursor = markedCursor;
         return result;
     }
-    public sbyte get()
+    public byte get()
     {
         ThrowIfDisposed();
         if (cursor >= upperBound) throw new EndOfStreamException();
         return ReadByte(cursor++);
     }
-    public sbyte get(int index)
+    public byte get(int index)
     {
         ThrowIfDisposed();
         if ((uint)index >= (uint)upperBound) throw new ArgumentOutOfRangeException(nameof(index));
@@ -200,7 +200,7 @@ public sealed class JavaByteBuffer : IDisposable
     public short getShort(int index) => unchecked((short)ReadAbsolute(index, 2));
     public long getLong() => unchecked((long)ReadRelative(8));
     public long getLong(int index) => unchecked((long)ReadAbsolute(index, 8));
-    public JavaByteBuffer get(sbyte[] destination, int offset, int length)
+    public JavaByteBuffer get(byte[] destination, int offset, int length)
     {
         ThrowIfDisposed();
         ArgumentNullException.ThrowIfNull(destination);
@@ -221,7 +221,7 @@ public sealed class JavaByteBuffer : IDisposable
         cursor += length;
         return this;
     }
-    public JavaByteBuffer get(sbyte[] destination) =>
+    public JavaByteBuffer get(byte[] destination) =>
         get(destination, 0, destination.Length);
     public JavaByteBuffer mark()
     {
@@ -297,7 +297,7 @@ public sealed class JavaByteBuffer : IDisposable
         byteOrder = value;
         return this;
     }
-    public JavaByteBuffer put(sbyte value)
+    public JavaByteBuffer put(byte value)
     {
         ThrowIfDisposed();
         ThrowIfReadOnly();
@@ -305,7 +305,7 @@ public sealed class JavaByteBuffer : IDisposable
         WriteByte(cursor++, value);
         return this;
     }
-    public JavaByteBuffer put(int index, sbyte value)
+    public JavaByteBuffer put(int index, byte value)
     {
         ThrowIfDisposed();
         ThrowIfReadOnly();
@@ -313,8 +313,8 @@ public sealed class JavaByteBuffer : IDisposable
         WriteByte(index, value);
         return this;
     }
-    public JavaByteBuffer put(sbyte[] source) => put(source, 0, source.Length);
-    public JavaByteBuffer put(sbyte[] source, int offset, int length)
+    public JavaByteBuffer put(byte[] source) => put(source, 0, source.Length);
+    public JavaByteBuffer put(byte[] source, int offset, int length)
     {
         ThrowIfDisposed();
         ArgumentNullException.ThrowIfNull(source);
@@ -336,7 +336,7 @@ public sealed class JavaByteBuffer : IDisposable
         if (readOnly) throw new ArgumentException("Read-only buffer");
         var count = upperBound - cursor;
         if (count == 0) return 0;
-        var read = stream.Read(JavaCompat.AsUnsignedBytes(bytes!), storageOffset + cursor, count);
+        var read = stream.Read(bytes!, storageOffset + cursor, count);
         if (read == 0) return -1;
         cursor += read;
         return read;
@@ -386,10 +386,10 @@ public sealed class JavaByteBuffer : IDisposable
             return upperBound - cursor;
         }
     }
-    internal sbyte[] ReadRemaining(int count)
+    internal byte[] ReadRemaining(int count)
     {
         count = Math.Min(count, Remaining);
-        var result = new sbyte[count];
+        var result = new byte[count];
         get(result, 0, count);
         return result;
     }
@@ -413,7 +413,7 @@ public sealed class JavaByteBuffer : IDisposable
         ThrowIfDisposed();
         var result = 1;
         for (var index = upperBound - 1; index >= cursor; index--)
-            result = unchecked(31 * result + ReadByte(index));
+            result = unchecked(31 * result + ((sbyte)ReadByte(index)));
         return result;
     }
     public void Dispose()
@@ -471,7 +471,7 @@ public sealed class JavaByteBuffer : IDisposable
             var shift = byteOrder == JavaByteOrder.BigEndian
                 ? 8 * (width - 1 - offset)
                 : 8 * offset;
-            WriteByte(index + offset, unchecked((sbyte)(value >> shift)));
+            WriteByte(index + offset, unchecked((byte)(value >> shift)));
         }
     }
     private void CheckAbsolute(int index, int width)
@@ -479,11 +479,11 @@ public sealed class JavaByteBuffer : IDisposable
         if (index < 0 || width > upperBound - index)
             throw new ArgumentOutOfRangeException(nameof(index));
     }
-    private sbyte ReadByte(int index) =>
+    private byte ReadByte(int index) =>
         mappedView is null
             ? bytes![storageOffset + index]
-            : unchecked((sbyte)mappedView.ReadByte(storageOffset + index));
-    private void WriteByte(int index, sbyte value)
+            : unchecked((byte)mappedView.ReadByte(storageOffset + index));
+    private void WriteByte(int index, byte value)
     {
         if (mappedView is null) bytes![storageOffset + index] = value;
         else mappedView.Write(storageOffset + index, unchecked((byte)value));
@@ -530,7 +530,7 @@ public sealed class JavaCharsetDecoder
         ArgumentNullException.ThrowIfNull(buffer);
         var start = buffer.position();
         using var view = buffer.duplicate();
-        var bytes = JavaCompat.ToUnsignedBytes(view.ReadRemaining(view.Remaining));
+        var bytes = view.ReadRemaining(view.Remaining);
         try
         {
             var result = Decode(bytes);
@@ -637,7 +637,7 @@ internal sealed class JavaFileChannel : IDisposable
         if (offset < 0 || size < 0 || size > int.MaxValue ||
             offset > stream.Length || size > stream.Length - offset)
             throw new ArgumentOutOfRangeException();
-        if (size == 0) return JavaByteBuffer.Direct(Array.Empty<sbyte>());
+        if (size == 0) return JavaByteBuffer.Direct(Array.Empty<byte>());
         var mappedFile = MemoryMappedFile.CreateFromFile(
             stream, null, 0, MemoryMappedFileAccess.Read,
             HandleInheritability.None, leaveOpen: true);
@@ -1087,7 +1087,7 @@ internal static partial class JavaCompat
     internal static string PathName(string path, int index) =>
         path.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
             .Where(segment => !string.IsNullOrEmpty(segment)).ElementAt(index);
-    internal static sbyte[] ReadAllBytes(string path)
+    internal static byte[] ReadAllBytes(string path)
     {
         using var stream = OpenFileRead(path);
         return ReadAllBytes(stream);
@@ -1104,17 +1104,17 @@ internal static partial class JavaCompat
             throw new FileNotFoundException(error.Message, path, error);
         }
     }
-    internal static sbyte[] ReadAllBytes(Stream stream)
+    internal static byte[] ReadAllBytes(Stream stream)
     {
         using var buffer = new MemoryStream();
         stream.CopyTo(buffer);
-        return ToSignedBytes(buffer);
+        return buffer.ToArray();
     }
     internal static int InputStreamAvailable(Stream stream) =>
         stream.CanSeek
             ? checked((int)Math.Min(int.MaxValue, Math.Max(0, stream.Length - stream.Position)))
             : 0;
-    internal static sbyte[] ReadNBytes(Stream stream, int count)
+    internal static byte[] ReadNBytes(Stream stream, int count)
     {
         var bytes = new byte[count];
         var offset = 0;
@@ -1124,7 +1124,7 @@ internal static partial class JavaCompat
             if (read == 0) break;
             offset += read;
         }
-        return ToSignedBytes(bytes, 0, offset);
+        return CopyBytes(bytes, 0, offset);
     }
     private sealed class JavaByteArrayInputStream : MemoryStream
     {
@@ -1155,8 +1155,8 @@ internal static partial class JavaCompat
         }
     }
     // Like java.io.ByteArrayInputStream, these read the caller's array, not a copy.
-    internal static MemoryStream NewMemoryStream(sbyte[] bytes) =>
-        new JavaByteArrayInputStream(AsUnsignedBytes(bytes));
+    internal static MemoryStream NewMemoryStream(byte[] bytes) =>
+        new JavaByteArrayInputStream(bytes);
     internal static StringBuilder StringBuilderAppendInvariant(
         StringBuilder builder,
         object value)
@@ -1164,68 +1164,21 @@ internal static partial class JavaCompat
         ArgumentNullException.ThrowIfNull(builder);
         return builder.Append(StringValueOf(value));
     }
-    internal static MemoryStream NewMemoryStream(sbyte[] bytes, int offset, int length)
+    internal static MemoryStream NewMemoryStream(byte[] bytes, int offset, int length)
     {
         ArgumentNullException.ThrowIfNull(bytes);
         if (offset < 0 || length < 0 || offset > bytes.Length - length)
             throw new IndexOutOfRangeException();
-        return new JavaByteArrayInputStream(AsUnsignedBytes(bytes), offset, length);
-    }
-    internal static sbyte[] ToSignedBytes(MemoryStream stream)
-    {
-        ArgumentNullException.ThrowIfNull(stream);
-        // One copy straight out of the stream's buffer. An exposable stream
-        // (ByteArrayOutputStream, default MemoryStreams) hands it over directly;
-        // a non-exposable open stream passes it to WriteTo in one Write call.
-        // Neither moves the position.
-        if (stream.TryGetBuffer(out var contents))
-            return ToSignedBytes(contents.Array!, contents.Offset, contents.Count);
-        if (!stream.CanRead)
-            return ToSignedBytes(stream.ToArray()); // closed: only ToArray still works
-        var sink = new SignedByteSink(checked((int)stream.Length));
-        stream.WriteTo(sink);
-        var result = sink.Result;
-        if (result.Length != sink.Length) Array.Resize(ref result, checked((int)sink.Length));
-        return result;
-    }
-    private sealed class SignedByteSink : Stream
-    {
-        private int length;
-        internal SignedByteSink(int capacity) => Result = new sbyte[capacity];
-        internal sbyte[] Result { get; private set; }
-        public override bool CanRead => false;
-        public override bool CanSeek => false;
-        public override bool CanWrite => true;
-        public override long Length => length;
-        public override long Position
-        {
-            get => length;
-            set => throw new NotSupportedException();
-        }
-        public override void Write(byte[] buffer, int offset, int count)
-        {
-            if (Result.Length - length < count)
-            {
-                var grown = new sbyte[checked(length + count)];
-                Buffer.BlockCopy(Result, 0, grown, 0, length);
-                Result = grown;
-            }
-            Buffer.BlockCopy(buffer, offset, Result, length, count);
-            length += count;
-        }
-        public override void Flush() { }
-        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
-        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
-        public override void SetLength(long value) => throw new NotSupportedException();
+        return new JavaByteArrayInputStream(bytes, offset, length);
     }
     internal static string WriteString(string path, object value, params object?[] _)
     {
         File.WriteAllText(path, StringValueOf(value));
         return path;
     }
-    internal static string WriteAllBytes(string path, sbyte[] bytes, params object?[] _)
+    internal static string WriteAllBytes(string path, byte[] bytes, params object?[] _)
     {
-        File.WriteAllBytes(path, ToUnsignedBytes(bytes));
+        File.WriteAllBytes(path, CopyBytes(bytes));
         return path;
     }
     internal static string Move(string source, string destination, params object?[] _)

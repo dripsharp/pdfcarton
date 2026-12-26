@@ -671,28 +671,28 @@ internal static partial class JavaCompat
     // Java compound assignment includes the narrowing conversion back to the
     // left-hand type. A ref helper also preserves Java's single evaluation of
     // array indexes and other assignable expressions.
-    internal static sbyte AddAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)(target + value));
-    internal static sbyte SubtractAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)(target - value));
-    internal static sbyte MultiplyAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)(target * value));
-    internal static sbyte DivideAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)(target / value));
-    internal static sbyte RemainderAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)(target % value));
-    internal static sbyte AndAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)(target & value));
-    internal static sbyte OrAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)((byte)target | value));
-    internal static sbyte XorAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)(target ^ value));
-    internal static sbyte ShiftLeftAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)(target << (value & 0x1f)));
-    internal static sbyte ShiftRightAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)(target >> (value & 0x1f)));
-    internal static sbyte UnsignedShiftRightAssign(ref sbyte target, int value) =>
-        target = unchecked((sbyte)((uint)target >> (value & 0x1f)));
+    internal static byte AddAssign(ref byte target, int value) =>
+        target = unchecked((byte)(((sbyte)target) + value));
+    internal static byte SubtractAssign(ref byte target, int value) =>
+        target = unchecked((byte)(((sbyte)target) - value));
+    internal static byte MultiplyAssign(ref byte target, int value) =>
+        target = unchecked((byte)(((sbyte)target) * value));
+    internal static byte DivideAssign(ref byte target, int value) =>
+        target = unchecked((byte)(((sbyte)target) / value));
+    internal static byte RemainderAssign(ref byte target, int value) =>
+        target = unchecked((byte)(((sbyte)target) % value));
+    internal static byte AndAssign(ref byte target, int value) =>
+        target = unchecked((byte)(((sbyte)target) & value));
+    internal static byte OrAssign(ref byte target, int value) =>
+        target = unchecked((byte)((byte)target | value));
+    internal static byte XorAssign(ref byte target, int value) =>
+        target = unchecked((byte)(((sbyte)target) ^ value));
+    internal static byte ShiftLeftAssign(ref byte target, int value) =>
+        target = unchecked((byte)(((sbyte)target) << (value & 0x1f)));
+    internal static byte ShiftRightAssign(ref byte target, int value) =>
+        target = unchecked((byte)(((sbyte)target) >> (value & 0x1f)));
+    internal static byte UnsignedShiftRightAssign(ref byte target, int value) =>
+        target = unchecked((byte)((uint)((sbyte)target) >> (value & 0x1f)));
 
     internal static int AddAssign(ref int target, long value) =>
         target = unchecked((int)(target + value));
@@ -972,20 +972,20 @@ internal static partial class JavaCompat
     // initialization order across its partial files.
     private static class AsciiCharacterTypes
     {
-        internal static readonly sbyte[] Values = Table();
+        internal static readonly byte[] Values = Table();
 
-        private static sbyte[] Table()
+        private static byte[] Table()
         {
-            var types = new sbyte[0x80];
+            var types = new byte[0x80];
             for (var index = 0; index < types.Length; index++)
-                types[index] = (sbyte)CharacterType(CharUnicodeInfo.GetUnicodeCategory((char)index));
+                types[index] = (byte)CharacterType(CharUnicodeInfo.GetUnicodeCategory((char)index));
             return types;
         }
     }
 
     internal static int CharacterType(int codePoint)
     {
-        if ((uint)codePoint < 0x80) return AsciiCharacterTypes.Values[codePoint];
+        if ((uint)codePoint < 0x80) return ((sbyte)AsciiCharacterTypes.Values[codePoint]);
         return TryGetUnicodeCategory(codePoint, out var category) ? CharacterType(category) : 0;
     }
 
@@ -1127,13 +1127,13 @@ internal static partial class JavaCompat
         return builder;
     }
     internal static IEnumerable<string> StringLines(string value) => value.Replace("\r\n", "\n").Split('\n');
-    internal static sbyte[] StringGetBytes(string value, Encoding encoding)
+    internal static byte[] StringGetBytes(string value, Encoding encoding)
     {
         if (ReferenceEquals(encoding, JavaStandardCharsets.UTF16))
             return Utf16WithByteOrderMark(value);
         if (encoding.CodePage == Encoding.UTF8.CodePage)
             encoding = JavaUtf8Encoder;
-        return ToSignedBytes(encoding.GetBytes(value));
+        return encoding.GetBytes(value);
     }
     // String.getBytes(UTF_8) replaces unpaired surrogates with '?'. The
     // replacement fallback is immutable, so one shared encoder is thread-safe.
@@ -1144,28 +1144,28 @@ internal static partial class JavaCompat
         encoding.EncoderFallback = new EncoderReplacementFallback("?");
         return encoding;
     }
-    private static sbyte[] Utf16WithByteOrderMark(string value)
+    private static byte[] Utf16WithByteOrderMark(string value)
     {
         var payload = Encoding.BigEndianUnicode.GetBytes(value);
-        var result = new sbyte[payload.Length + 2];
-        result[0] = unchecked((sbyte)0xfe);
-        result[1] = unchecked((sbyte)0xff);
+        var result = new byte[payload.Length + 2];
+        result[0] = unchecked((byte)0xFE);
+        result[1] = unchecked((byte)0xFF);
         Buffer.BlockCopy(payload, 0, result, 2, payload.Length);
         return result;
     }
-    internal static sbyte[] StringGetBytes(string value, string encoding)
+    internal static byte[] StringGetBytes(string value, string encoding)
     {
         if (encoding.Equals("UTF-16", StringComparison.OrdinalIgnoreCase))
             return Utf16WithByteOrderMark(value);
         if (encoding.Equals("UTF-16BE", StringComparison.OrdinalIgnoreCase))
-            return ToSignedBytes(Encoding.BigEndianUnicode.GetBytes(value));
+            return Encoding.BigEndianUnicode.GetBytes(value);
         if (encoding.Equals("UTF-16LE", StringComparison.OrdinalIgnoreCase))
-            return ToSignedBytes(Encoding.Unicode.GetBytes(value));
+            return Encoding.Unicode.GetBytes(value);
         if (encoding.Equals("ISO-8859-1", StringComparison.OrdinalIgnoreCase))
         {
-            var bytes = new List<sbyte>();
+            var bytes = new List<byte>();
             foreach (var rune in value.EnumerateRunes())
-                bytes.Add(unchecked((sbyte)(rune.Value <= 0xff ? rune.Value : '?')));
+                bytes.Add(unchecked((byte)(rune.Value <= 0xff ? rune.Value : '?')));
             return bytes.ToArray();
         }
         return StringGetBytes(value, Encoding.GetEncoding(encoding));
@@ -1445,11 +1445,11 @@ internal static partial class JavaCompat
         ParseSignedRadix(value, radix, long.MinValue, long.MaxValue);
     internal static long ParseLong(string value, int beginIndex, int endIndex, int radix) =>
         ParseLong(value.Substring(beginIndex, endIndex - beginIndex), radix);
-    internal static sbyte ParseByte(string value, int radix)
+    internal static byte ParseByte(string value, int radix)
     {
         try
         {
-            return checked((sbyte)ParseSignedRadix(value, radix, sbyte.MinValue, sbyte.MaxValue));
+            return unchecked((byte)checked((sbyte)ParseSignedRadix(value, radix, sbyte.MinValue, sbyte.MaxValue)));
         }
         catch (OverflowException error)
         {
@@ -1746,7 +1746,7 @@ internal static partial class JavaCompat
         Array.Reverse(characters);
         return new string(characters);
     }
-    internal static int ToUnsignedInt(sbyte value) => unchecked((byte)value);
+    internal static int ToUnsignedInt(byte value) => value;
 
     internal static int CharacterCharCount(int codePoint) => codePoint >= 0x10000 ? 2 : 1;
 
@@ -2068,7 +2068,7 @@ internal static partial class JavaCompat
                 : throw new InvalidCastException(
                     $"Cannot unbox {value.GetType()} as {typeof(V)}.");
     internal static bool Unbox(bool value) => value;
-    internal static sbyte Unbox(sbyte value) => value;
+    internal static byte Unbox(byte value) => value;
     internal static short Unbox(short value) => value;
     internal static int Unbox(int value) => value;
     internal static long Unbox(long value) => value;

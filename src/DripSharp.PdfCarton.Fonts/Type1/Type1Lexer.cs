@@ -62,7 +62,7 @@ internal class Type1Lexer {
     }
   }
 
-  internal Type1Lexer(sbyte[] bytes) {
+  internal Type1Lexer(byte[] bytes) {
     this.buffer = global::DripSharp.Runtime.JavaByteBuffer.wrap(bytes);
     this.aheadToken = this.readToken((global::DripSharp.PdfCarton.Fonts.Type1.Token)default!);
   }
@@ -83,7 +83,7 @@ internal class Type1Lexer {
 
   private char getChar() {
     try {
-      return unchecked((char)(unchecked((char)(this.buffer.get()))));
+      return unchecked((char)(unchecked((char)((sbyte)(this.buffer.get())))));
     } catch (global::System.IO.EndOfStreamException) {
       throw new global::System.IO.IOException("Premature end of buffer reached");
     }
@@ -397,7 +397,7 @@ internal class Type1Lexer {
     }
     try {
       this.buffer.get();
-      sbyte[] data = new sbyte[length];
+      byte[] data = new byte[length];
       this.buffer.get(data);
       return new global::DripSharp.PdfCarton.Fonts.Type1.Token(data,
         global::DripSharp.PdfCarton.Fonts.Type1.Token.CHARSTRING);

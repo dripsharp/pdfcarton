@@ -25,13 +25,13 @@ public class PDInlineImageTest {
       ++rowbytes;
     }
     int datalen = unchecked((rowbytes * height));
-    sbyte[] data = new sbyte[datalen];
+    byte[] data = new byte[datalen];
     for (int i = 0; (i < datalen); ++i) {
       data[i]
-        = unchecked((sbyte)(((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(global::DripSharp.Runtime.JavaCompat.IntegralDivide(i,
+        = unchecked((byte)(((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(global::DripSharp.Runtime.JavaCompat.IntegralDivide(i,
         4), 2) == 0)
-        ? unchecked((sbyte)(global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        "10101010"), 2))) : 0)));
+        ? ((sbyte)(unchecked((byte)(global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        "10101010"), 2))))) : 0)));
     }
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImage inlineImage1
       = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImage(dict, data,
@@ -199,36 +199,36 @@ public class PDInlineImageTest {
   }
 
   internal virtual void testShortCCITT1() {
-    sbyte[] ba = new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(16)),
-      unchecked((sbyte)(32)), unchecked((sbyte)(64)), unchecked((sbyte)(129)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(4)), unchecked((sbyte)(8)), unchecked((sbyte)(16)),
-      unchecked((sbyte)(0)), unchecked((sbyte)(64)), unchecked((sbyte)(4)), unchecked((sbyte)(0)),
-      unchecked((sbyte)(64)), unchecked((sbyte)(4)), unchecked((sbyte)(0)), unchecked((sbyte)(64)),
-      unchecked((sbyte)(4)) };
+    byte[] ba = new byte[] { unchecked((byte)(8)), unchecked((byte)(16)),
+      unchecked((byte)(32)), unchecked((byte)(64)), unchecked((byte)0x81),
+      unchecked((byte)(2)), unchecked((byte)(4)), unchecked((byte)(8)), unchecked((byte)(16)),
+      unchecked((byte)(0)), unchecked((byte)(64)), unchecked((byte)(4)), unchecked((byte)(0)),
+      unchecked((byte)(64)), unchecked((byte)(4)), unchecked((byte)(0)), unchecked((byte)(64)),
+      unchecked((byte)(4)) };
     this.doInlineCcittImage(23, 10, ba);
   }
 
   internal virtual void testShortCCITT2() {
-    sbyte[] ba = new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(16)),
-      unchecked((sbyte)(32)), unchecked((sbyte)(64)), unchecked((sbyte)(129)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(0)), unchecked((sbyte)(8)), unchecked((sbyte)(0)),
-      unchecked((sbyte)(128)), unchecked((sbyte)(8)), unchecked((sbyte)(8)),
-      unchecked((sbyte)(128)), unchecked((sbyte)(8)), unchecked((sbyte)(0)),
-      unchecked((sbyte)(128)) };
+    byte[] ba = new byte[] { unchecked((byte)(8)), unchecked((byte)(16)),
+      unchecked((byte)(32)), unchecked((byte)(64)), unchecked((byte)0x81),
+      unchecked((byte)(2)), unchecked((byte)(0)), unchecked((byte)(8)), unchecked((byte)(0)),
+      unchecked((byte)0x80), unchecked((byte)(8)), unchecked((byte)(8)),
+      unchecked((byte)0x80), unchecked((byte)(8)), unchecked((byte)(0)),
+      unchecked((byte)0x80) };
     this.doInlineCcittImage(23, 7, ba);
   }
 
   internal virtual void testShortCCITT3() {
-    sbyte[] ba = new sbyte[] { unchecked((sbyte)(103)), unchecked((sbyte)(44)),
-      unchecked((sbyte)(103)), unchecked((sbyte)(44)), unchecked((sbyte)(103)),
-      unchecked((sbyte)(44)), unchecked((sbyte)(103)), unchecked((sbyte)(44)),
-      unchecked((sbyte)(0)), unchecked((sbyte)(16)), unchecked((sbyte)(1)), unchecked((sbyte)(0)),
-      unchecked((sbyte)(16)), unchecked((sbyte)(1)), unchecked((sbyte)(0)), unchecked((sbyte)(16)),
-      unchecked((sbyte)(1)), unchecked((sbyte)(10)) };
+    byte[] ba = new byte[] { unchecked((byte)(103)), unchecked((byte)(44)),
+      unchecked((byte)(103)), unchecked((byte)(44)), unchecked((byte)(103)),
+      unchecked((byte)(44)), unchecked((byte)(103)), unchecked((byte)(44)),
+      unchecked((byte)(0)), unchecked((byte)(16)), unchecked((byte)(1)), unchecked((byte)(0)),
+      unchecked((byte)(16)), unchecked((byte)(1)), unchecked((byte)(0)), unchecked((byte)(16)),
+      unchecked((byte)(1)), unchecked((byte)(10)) };
     this.doInlineCcittImage(683, 4, ba);
   }
 
-  private void doInlineCcittImage(int width, int height, sbyte[] ba) {
+  private void doInlineCcittImage(int width, int height, byte[] ba) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.W, width);
@@ -272,9 +272,9 @@ public class PDInlineImageTest {
       = (global::DripSharp.Runtime.JavaDataBufferByte)(global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(bim).GetDataBuffer()!);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked((global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim)
       * global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(bim))), dbb.Size, null);
-    sbyte[] data = dbb.GetData();
+    byte[] data = dbb.GetData();
     for (int i = 0; (i < data.Length); ++i) {
-      global::DripSharp.Testing.JavaAssertions.Equal(0, (int)(data[i]), null);
+      global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(data[i])), null);
     }
   }
 
@@ -286,7 +286,7 @@ public class PDInlineImageTest {
     dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.H, 1);
     dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Bpc, 1);
     dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.D, 123);
-    sbyte[] data = new sbyte[] { unchecked((sbyte)(0)) };
+    byte[] data = new byte[] { unchecked((byte)(0)) };
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImage inlineImage
       = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImage(dict, data,
       (global::DripSharp.PdfCarton.Pdmodel.PDResources)default!);

@@ -49,15 +49,15 @@ public sealed class IOUtils {
 
   private IOUtils() {}
 
-  public static sbyte[] ToByteArray(global::System.IO.Stream @in) {
+  public static byte[] ToByteArray(global::System.IO.Stream @in) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baout
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     global::DripSharp.PdfCarton.IO.IOUtils.Copy(@in, baout);
-    return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baout);
+    return baout.ToArray();
   }
 
   public static long Copy(global::System.IO.Stream input, global::System.IO.Stream output) {
-    sbyte[] buffer = (spareCopyBuffer ?? new sbyte[4096]);
+    byte[] buffer = (spareCopyBuffer ?? new byte[4096]);
     // Reading or writing can copy another stream.
     spareCopyBuffer = null;
     long count = 0;
@@ -71,9 +71,9 @@ public sealed class IOUtils {
     return count;
   }
 
-  [global::System.ThreadStatic] private static sbyte[] spareCopyBuffer;
+  [global::System.ThreadStatic] private static byte[] spareCopyBuffer;
 
-  public static long PopulateBuffer(global::System.IO.Stream @in, sbyte[] buffer) {
+  public static long PopulateBuffer(global::System.IO.Stream @in, byte[] buffer) {
     int remaining = buffer.Length;
     while ((remaining > 0)) {
       int bufferWritePos = unchecked((buffer.Length - remaining));

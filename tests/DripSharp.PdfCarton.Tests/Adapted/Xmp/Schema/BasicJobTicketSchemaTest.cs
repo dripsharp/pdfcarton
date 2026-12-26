@@ -25,7 +25,7 @@ public class BasicJobTicketSchemaTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     serializer.Serialize(metadata, bos, true);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp
-      = builder.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(bos));
+      = builder.Parse(bos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema jt
       = rxmp.GetBasicJobTicketSchema();
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.JobType> jobs
@@ -60,7 +60,7 @@ public class BasicJobTicketSchemaTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     serializer.Serialize(metadata, bos, true);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp
-      = builder.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(bos));
+      = builder.Parse(bos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema jt
       = rxmp.GetBasicJobTicketSchema();
     global::DripSharp.Testing.JavaAssertions.NotNull(jt, null);
@@ -90,7 +90,7 @@ public class BasicJobTicketSchemaTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     serializer.Serialize(metadata, bos, true);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp
-      = builder.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(bos));
+      = builder.Parse(bos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema jt
       = rxmp.GetBasicJobTicketSchema();
     global::DripSharp.Testing.JavaAssertions.Equal(1,

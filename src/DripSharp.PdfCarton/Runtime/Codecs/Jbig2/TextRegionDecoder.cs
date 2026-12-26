@@ -57,7 +57,7 @@ internal sealed class TextRegionDecoder(Jbig2Reader reader, ArithmeticDecoder? a
     internal int Instances;
     internal bool Refines;
     internal int RefinementTemplate;
-    internal sbyte[] RefinementPixels = [];
+    internal byte[] RefinementPixels = [];
     internal byte[] RefinementContexts = [];
     internal int LogStripSize;
     internal int Corner = TopLeft;

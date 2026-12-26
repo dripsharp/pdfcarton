@@ -9,11 +9,11 @@
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class DataInputByteArray : global::DripSharp.PdfCarton.Fonts.Cff.DataInput {
-  private readonly sbyte[] inputBuffer = null!;
+  private readonly byte[] inputBuffer = null!;
 
   private int bufferPosition = 0;
 
-  public DataInputByteArray(sbyte[] buffer) {
+  public DataInputByteArray(byte[] buffer) {
     this.inputBuffer = buffer;
   }
 
@@ -36,7 +36,7 @@ public class DataInputByteArray : global::DripSharp.PdfCarton.Fonts.Cff.DataInpu
     this.bufferPosition = position;
   }
 
-  public virtual sbyte ReadByte() {
+  public virtual byte ReadByte() {
     if (!(this.HasRemaining())) {
       throw new global::System.IO.IOException("End off buffer reached");
     }
@@ -61,14 +61,14 @@ public class DataInputByteArray : global::DripSharp.PdfCarton.Fonts.Cff.DataInpu
     return (this.inputBuffer[unchecked((this.bufferPosition + offset))] & 255);
   }
 
-  public virtual sbyte[] ReadBytes(int length) {
+  public virtual byte[] ReadBytes(int length) {
     if ((length < 0)) {
       throw new global::System.IO.IOException("length is negative");
     }
     if ((unchecked((this.inputBuffer.Length - this.bufferPosition)) < length)) {
       throw new global::System.IO.IOException("Premature end of buffer reached");
     }
-    sbyte[] bytes = new sbyte[length];
+    byte[] bytes = new byte[length];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.inputBuffer,
       this.bufferPosition, bytes, 0, length);
     this.bufferPosition += length;

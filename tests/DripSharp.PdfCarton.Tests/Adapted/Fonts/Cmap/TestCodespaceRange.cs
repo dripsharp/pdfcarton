@@ -6,73 +6,73 @@ namespace DripSharp.PdfCarton.Fonts.Cmap;
 
 public class TestCodespaceRange {
   internal virtual void testCodeLength() {
-    sbyte[] startBytes1 = new sbyte[] { unchecked((sbyte)(0)) };
-    sbyte[] endBytes1 = new sbyte[] { unchecked((sbyte)(32)) };
+    byte[] startBytes1 = new byte[] { unchecked((byte)(0)) };
+    byte[] endBytes1 = new byte[] { unchecked((byte)(32)) };
     global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange range1
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startBytes1, endBytes1);
     global::DripSharp.Testing.JavaAssertions.Equal(1, range1.GetCodeLength(), null);
-    sbyte[] startBytes2 = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(0)) };
-    sbyte[] endBytes2 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(32)) };
+    byte[] startBytes2 = new byte[] { unchecked((byte)(0)), unchecked((byte)(0)) };
+    byte[] endBytes2 = new byte[] { unchecked((byte)(1)), unchecked((byte)(32)) };
     global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange range2
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startBytes2, endBytes2);
     global::DripSharp.Testing.JavaAssertions.Equal(2, range2.GetCodeLength(), null);
   }
 
   internal virtual void testConstructor() {
-    sbyte[] startBytes1 = new sbyte[] { unchecked((sbyte)(0)) };
-    sbyte[] endBytes2 = new sbyte[] { unchecked((sbyte)(unchecked(-1))),
-      unchecked((sbyte)(unchecked(-1))) };
+    byte[] startBytes1 = new byte[] { unchecked((byte)(0)) };
+    byte[] endBytes2 = new byte[] { unchecked((byte)0xFF),
+      unchecked((byte)0xFF) };
     new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startBytes1, endBytes2);
-    sbyte[] startBytes3 = new sbyte[] { unchecked((sbyte)(1)) };
-    sbyte[] endBytes4 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(32)) };
+    byte[] startBytes3 = new byte[] { unchecked((byte)(1)) };
+    byte[] endBytes4 = new byte[] { unchecked((byte)(1)), unchecked((byte)(32)) };
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startBytes3, endBytes4), null);
   }
 
   internal virtual void testMatches() {
-    sbyte[] startBytes1 = new sbyte[] { unchecked((sbyte)(0)) };
-    sbyte[] endBytes1 = new sbyte[] { unchecked((sbyte)(160)) };
+    byte[] startBytes1 = new byte[] { unchecked((byte)(0)) };
+    byte[] endBytes1 = new byte[] { unchecked((byte)0xA0) };
     global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange range1
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startBytes1, endBytes1);
-    global::DripSharp.Testing.JavaAssertions.True(range1.Matches(new sbyte[] { unchecked((sbyte)(0)) }),
+    global::DripSharp.Testing.JavaAssertions.True(range1.Matches(new byte[] { unchecked((byte)(0)) }),
       null);
-    global::DripSharp.Testing.JavaAssertions.True(range1.Matches(new sbyte[] { unchecked((sbyte)(160)) }),
+    global::DripSharp.Testing.JavaAssertions.True(range1.Matches(new byte[] { unchecked((byte)0xA0) }),
       null);
-    global::DripSharp.Testing.JavaAssertions.True(range1.Matches(new sbyte[] { unchecked((sbyte)(16)) }),
+    global::DripSharp.Testing.JavaAssertions.True(range1.Matches(new byte[] { unchecked((byte)(16)) }),
       null);
-    global::DripSharp.Testing.JavaAssertions.False(range1.Matches(new sbyte[] { unchecked((sbyte)(161)) }),
+    global::DripSharp.Testing.JavaAssertions.False(range1.Matches(new byte[] { unchecked((byte)0xA1) }),
       null);
-    global::DripSharp.Testing.JavaAssertions.False(range1.Matches(new sbyte[] { unchecked((sbyte)(208)) }),
+    global::DripSharp.Testing.JavaAssertions.False(range1.Matches(new byte[] { unchecked((byte)0xD0) }),
       null);
-    global::DripSharp.Testing.JavaAssertions.False(range1.Matches(new sbyte[] { unchecked((sbyte)(0)),
-        unchecked((sbyte)(16)) }), null);
-    sbyte[] startBytes2 = new sbyte[] { unchecked((sbyte)(129)), unchecked((sbyte)(64)) };
-    sbyte[] endBytes2 = new sbyte[] { unchecked((sbyte)(159)), unchecked((sbyte)(252)) };
+    global::DripSharp.Testing.JavaAssertions.False(range1.Matches(new byte[] { unchecked((byte)(0)),
+        unchecked((byte)(16)) }), null);
+    byte[] startBytes2 = new byte[] { unchecked((byte)0x81), unchecked((byte)(64)) };
+    byte[] endBytes2 = new byte[] { unchecked((byte)0x9F), unchecked((byte)0xFC) };
     global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange range2
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startBytes2, endBytes2);
-    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new sbyte[] { unchecked((sbyte)(129)),
-        unchecked((sbyte)(64)) }), null);
-    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new sbyte[] { unchecked((sbyte)(129)),
-        unchecked((sbyte)(252)) }), null);
-    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new sbyte[] { unchecked((sbyte)(129)),
-        unchecked((sbyte)(64)) }), null);
-    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new sbyte[] { unchecked((sbyte)(159)),
-        unchecked((sbyte)(64)) }), null);
-    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new sbyte[] { unchecked((sbyte)(129)),
-        unchecked((sbyte)(101)) }), null);
-    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new sbyte[] { unchecked((sbyte)(144)),
-        unchecked((sbyte)(64)) }), null);
-    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new sbyte[] { unchecked((sbyte)(129)),
-        unchecked((sbyte)(253)) }), null);
-    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new sbyte[] { unchecked((sbyte)(160)),
-        unchecked((sbyte)(64)) }), null);
-    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new sbyte[] { unchecked((sbyte)(129)),
-        unchecked((sbyte)(32)) }), null);
-    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new sbyte[] { unchecked((sbyte)(16)),
-        unchecked((sbyte)(64)) }), null);
-    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new sbyte[] { unchecked((sbyte)(130)),
-        unchecked((sbyte)(32)) }), null);
-    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new sbyte[] { unchecked((sbyte)(0)) }),
+    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new byte[] { unchecked((byte)0x81),
+        unchecked((byte)(64)) }), null);
+    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new byte[] { unchecked((byte)0x81),
+        unchecked((byte)0xFC) }), null);
+    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new byte[] { unchecked((byte)0x81),
+        unchecked((byte)(64)) }), null);
+    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new byte[] { unchecked((byte)0x9F),
+        unchecked((byte)(64)) }), null);
+    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new byte[] { unchecked((byte)0x81),
+        unchecked((byte)(101)) }), null);
+    global::DripSharp.Testing.JavaAssertions.True(range2.Matches(new byte[] { unchecked((byte)0x90),
+        unchecked((byte)(64)) }), null);
+    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new byte[] { unchecked((byte)0x81),
+        unchecked((byte)0xFD) }), null);
+    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new byte[] { unchecked((byte)0xA0),
+        unchecked((byte)(64)) }), null);
+    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new byte[] { unchecked((byte)0x81),
+        unchecked((byte)(32)) }), null);
+    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new byte[] { unchecked((byte)(16)),
+        unchecked((byte)(64)) }), null);
+    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new byte[] { unchecked((byte)0x82),
+        unchecked((byte)(32)) }), null);
+    global::DripSharp.Testing.JavaAssertions.False(range2.Matches(new byte[] { unchecked((byte)(0)) }),
       null);
   }
 

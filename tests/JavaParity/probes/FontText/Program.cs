@@ -553,9 +553,9 @@ internal static class Program
         }
     }
 
-    private static sbyte[] EncodeGlyphs(PDType0Font font, IList<int> glyphs)
+    private static byte[] EncodeGlyphs(PDType0Font font, IList<int> glyphs)
     {
-        var result = new List<sbyte>();
+        var result = new List<byte>();
         foreach (var glyph in glyphs)
             result.AddRange(font.EncodeGlyphId(glyph));
         return result.ToArray();
@@ -601,10 +601,10 @@ internal static class Program
         return false;
     }
 
-    private static byte[] PdfStringBytes(sbyte[] value)
+    private static byte[] PdfStringBytes(byte[] value)
     {
         if (value.Any(item =>
-                item < 0 || item == (sbyte)'\r' || item == (sbyte)'\n'))
+                ((sbyte)item) < 0 || item == (byte)'\r' || item == (byte)'\n'))
             return System.Text.Encoding.ASCII.GetBytes(
                 "<" + Hex(value).ToUpperInvariant() + ">");
 
@@ -629,11 +629,6 @@ internal static class Program
 
     private static string Integers(IEnumerable<int> values) =>
         string.Join(",", values);
-
-    private static string Hex(IEnumerable<sbyte> value) =>
-        string.Concat(value.Select(
-            item => unchecked((byte)item).ToString(
-                "x2", CultureInfo.InvariantCulture)));
 
     private static string Hex(IEnumerable<byte> value) =>
         string.Concat(value.Select(

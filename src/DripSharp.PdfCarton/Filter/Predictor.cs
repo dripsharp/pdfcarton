@@ -12,7 +12,7 @@ public sealed class Predictor {
   private Predictor() {}
 
   internal static void decodePredictorRow(int predictor, int colors, int bitsPerComponent,
-    int columns, sbyte[] actline, sbyte[] lastline) {
+    int columns, byte[] actline, byte[] lastline) {
     if ((predictor == 1)) {
       return;
     }
@@ -26,7 +26,7 @@ public sealed class Predictor {
           for (int p__66_30 = bytesPerPixel; (p__66_30 < rowlength); p__66_30++) {
             int sub__68_29 = (actline[p__66_30] & 255);
             int left__69_29 = (actline[unchecked((p__66_30 - bytesPerPixel))] & 255);
-            actline[p__66_30] = unchecked((sbyte)(unchecked((sbyte)(unchecked((sub__68_29
+            actline[p__66_30] = unchecked((byte)(unchecked((byte)(unchecked((sub__68_29
               + left__69_29))))));
           }
           break;
@@ -39,10 +39,10 @@ public sealed class Predictor {
             int left__79_29 = unchecked((((actline[unchecked((p__76_30
               - bytesPerPixel))] & 255) << unchecked((int)(8)))
               + (actline[unchecked((unchecked((p__76_30 - bytesPerPixel)) + 1))] & 255)));
-            actline[p__76_30] = unchecked((sbyte)(unchecked((sbyte)(((unchecked((sub__78_29
+            actline[p__76_30] = unchecked((byte)(unchecked((byte)(((unchecked((sub__78_29
               + left__79_29)) >> unchecked((int)(8))) & 255)))));
             actline[unchecked((p__76_30 + 1))]
-              = unchecked((sbyte)(unchecked((sbyte)((unchecked((sub__78_29
+              = unchecked((byte)(unchecked((byte)((unchecked((sub__78_29
               + left__79_29)) & 255)))));
           }
           break;
@@ -50,7 +50,7 @@ public sealed class Predictor {
         if (((bitsPerComponent == 1) && (colors == 1))) {
           for (int p__92_30 = 0; (p__92_30 < rowlength); p__92_30++) {
             for (int bit = 7; (bit >= 0); --bit) {
-              int sub__96_33 = ((actline[p__92_30] >> unchecked((int)(bit))) & 1);
+              int sub__96_33 = ((((sbyte)actline[p__92_30]) >> unchecked((int)(bit))) & 1);
               if (((p__92_30 == 0) && (bit == 7))) {
                 continue;
               }
@@ -58,16 +58,16 @@ public sealed class Predictor {
               if ((bit == 7)) {
                 left__101_33 = (actline[unchecked((p__92_30 - 1))] & 1);
               } else {
-                left__101_33 = ((actline[p__92_30] >> unchecked((int)(unchecked((bit + 1))))) & 1);
+                left__101_33 = ((((sbyte)actline[p__92_30]) >> unchecked((int)(unchecked((bit + 1))))) & 1);
               }
               if (((unchecked((sub__96_33 + left__101_33)) & 1) == 0)) {
                 global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref actline[p__92_30],
                   __dripsharpValue_115_33_0
-                  => unchecked((sbyte)((__dripsharpValue_115_33_0 & ~((1 << unchecked((int)(bit))))))));
+                  => unchecked((byte)((((sbyte)__dripsharpValue_115_33_0) & ~((1 << unchecked((int)(bit))))))));
               } else {
                 global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref actline[p__92_30],
                   __dripsharpValue_120_33_0
-                  => unchecked((sbyte)((unchecked((byte)(__dripsharpValue_120_33_0)) | (1 << unchecked((int)(bit)))))));
+                  => unchecked((byte)((unchecked((byte)(__dripsharpValue_120_33_0)) | (1 << unchecked((int)(bit)))))));
               }
             }
           }
@@ -87,13 +87,13 @@ public sealed class Predictor {
             - global::DripSharp.Runtime.JavaCompat.IntegralRemainder(unchecked((unchecked((p__128_26
             - colors)) * bitsPerComponent)), 8))) - bitsPerComponent));
           int sub__135_25
-            = global::DripSharp.PdfCarton.Filter.Predictor.getBitSeq((int)(actline[bytePosSub]),
+            = global::DripSharp.PdfCarton.Filter.Predictor.getBitSeq((int)((sbyte)(actline[bytePosSub])),
             bitPosSub, bitsPerComponent);
           int left__136_25
-            = global::DripSharp.PdfCarton.Filter.Predictor.getBitSeq((int)(actline[bytePosLeft]),
+            = global::DripSharp.PdfCarton.Filter.Predictor.getBitSeq((int)((sbyte)(actline[bytePosLeft])),
             bitPosLeft, bitsPerComponent);
           actline[bytePosSub]
-            = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.PdfCarton.Filter.Predictor.calcSetBitSeq((int)(actline[bytePosSub]),
+            = unchecked((byte)(unchecked((byte)(global::DripSharp.PdfCarton.Filter.Predictor.calcSetBitSeq((int)((sbyte)(actline[bytePosSub])),
             bitPosSub, bitsPerComponent, unchecked((sub__135_25 + left__136_25)))))));
         }
         break;
@@ -101,9 +101,9 @@ public sealed class Predictor {
         break;
       case var __case_144_18_0 when __case_144_18_0 == 11:
         for (int p__146_26 = bytesPerPixel; (p__146_26 < rowlength); p__146_26++) {
-          int sub__148_25 = actline[p__146_26];
-          int left__149_25 = actline[unchecked((p__146_26 - bytesPerPixel))];
-          actline[p__146_26] = unchecked((sbyte)(unchecked((sbyte)(unchecked((sub__148_25
+          int sub__148_25 = ((sbyte)actline[p__146_26]);
+          int left__149_25 = ((sbyte)actline[unchecked((p__146_26 - bytesPerPixel))]);
+          actline[p__146_26] = unchecked((byte)(unchecked((byte)(unchecked((sub__148_25
             + left__149_25))))));
         }
         break;
@@ -111,7 +111,7 @@ public sealed class Predictor {
         for (int p__155_26 = 0; (p__155_26 < rowlength); p__155_26++) {
           int up__157_25 = (actline[p__155_26] & 255);
           int prior = (lastline[p__155_26] & 255);
-          actline[p__155_26] = unchecked((sbyte)(unchecked((sbyte)((unchecked((up__157_25
+          actline[p__155_26] = unchecked((byte)(unchecked((byte)((unchecked((up__157_25
             + prior)) & 255)))));
         }
         break;
@@ -121,7 +121,7 @@ public sealed class Predictor {
           int left__167_25 = ((unchecked((p__164_26 - bytesPerPixel)) >= 0)
             ? (actline[unchecked((p__164_26 - bytesPerPixel))] & 255) : 0);
           int up__168_25 = (lastline[p__164_26] & 255);
-          actline[p__164_26] = unchecked((sbyte)(unchecked((sbyte)((unchecked((avg
+          actline[p__164_26] = unchecked((byte)(unchecked((byte)((unchecked((avg
             + global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((left__167_25
             + up__168_25)), 2))) & 255)))));
         }
@@ -139,14 +139,14 @@ public sealed class Predictor {
           int absb = global::System.Math.Abs(unchecked((value - b)));
           int absc = global::System.Math.Abs(unchecked((value - c)));
           if (((absa <= absb) && (absa <= absc))) {
-            actline[p__174_26] = unchecked((sbyte)(unchecked((sbyte)((unchecked((paeth
+            actline[p__174_26] = unchecked((byte)(unchecked((byte)((unchecked((paeth
               + a)) & 255)))));
           } else {
             if ((absb <= absc)) {
-              actline[p__174_26] = unchecked((sbyte)(unchecked((sbyte)((unchecked((paeth
+              actline[p__174_26] = unchecked((byte)(unchecked((byte)((unchecked((paeth
                 + b)) & 255)))));
             } else {
-              actline[p__174_26] = unchecked((sbyte)(unchecked((sbyte)((unchecked((paeth
+              actline[p__174_26] = unchecked((byte)(unchecked((byte)((unchecked((paeth
                 + c)) & 255)))));
             }
           }
@@ -205,9 +205,9 @@ public sealed class Predictor {
 
     internal readonly bool predictorPerRow = default;
 
-    internal sbyte[] currentRow = null!;
+    internal byte[] currentRow = null!;
 
-    internal sbyte[] lastRow = null!;
+    internal byte[] lastRow = null!;
 
     internal int currentRowData;
 
@@ -231,20 +231,20 @@ public sealed class Predictor {
       // Two rows are allocated before there is any data.
       (@out as global::DripSharp.PdfCarton.Filter.LimitedOutputStream)?.Check(this.rowLength);
       this.predictorPerRow = (predictor >= 10);
-      this.currentRow = new sbyte[this.rowLength];
-      this.lastRow = new sbyte[this.rowLength];
+      this.currentRow = new byte[this.rowLength];
+      this.lastRow = new byte[this.rowLength];
     }
 
-    public override void Write(sbyte[] bytes) {
+    public override void Write(byte[] bytes) {
       this.Write(bytes, 0, bytes.Length);
     }
 
-    public override void Write(sbyte[] bytes, int off, int len) {
+    public override void Write(byte[] bytes, int off, int len) {
       int currentOffset = off;
       int maxOffset = unchecked((currentOffset + len));
       while ((currentOffset < maxOffset)) {
         if (((this.predictorPerRow && (this.currentRowData == 0)) && !(this.predictorRead))) {
-          this.predictor = unchecked((bytes[currentOffset] + 10));
+          this.predictor = unchecked((((sbyte)bytes[currentOffset]) + 10));
           currentOffset++;
           this.predictorRead = true;
         } else {
@@ -269,7 +269,7 @@ public sealed class Predictor {
     }
 
     internal void flipRows() {
-      sbyte[] temp = this.lastRow;
+      byte[] temp = this.lastRow;
       this.lastRow = this.currentRow;
       this.currentRow = temp;
       this.currentRowData = 0;
@@ -279,7 +279,7 @@ public sealed class Predictor {
     public override void Flush() {
       if ((this.currentRowData > 0)) {
         global::DripSharp.Runtime.JavaCompat.Fill(this.currentRow, this.currentRowData,
-          this.rowLength, unchecked((sbyte)(0)));
+          this.rowLength, unchecked((byte)(0)));
         this.decodeAndWriteRow();
       }
       base.Flush();

@@ -15,7 +15,7 @@ internal sealed class RunLengthDecodeFilter : global::DripSharp.PdfCarton.Filter
     global::System.IO.Stream decoded, global::DripSharp.PdfCarton.Cos.COSDictionary parameters,
     int index) {
     int dupAmount;
-    sbyte[] buffer = new sbyte[128];
+    byte[] buffer = new byte[128];
     while ((((dupAmount = global::DripSharp.Runtime.JavaCompat.InputStreamRead(encoded))
       != unchecked(-1)) && (dupAmount
       != global::DripSharp.PdfCarton.Filter.RunLengthDecodeFilter.RUN_LENGTH_EOD))) {
@@ -51,7 +51,7 @@ internal sealed class RunLengthDecodeFilter : global::DripSharp.PdfCarton.Filter
     int byt;
     int count = 0;
     bool equality = false;
-    sbyte[] buf = new sbyte[128];
+    byte[] buf = new byte[128];
     while (((byt = global::DripSharp.Runtime.JavaCompat.InputStreamRead(input)) != unchecked(-1))) {
       if ((lastVal == unchecked(-1))) {
         lastVal = byt;
@@ -73,8 +73,8 @@ internal sealed class RunLengthDecodeFilter : global::DripSharp.PdfCarton.Filter
             if ((byt == lastVal)) {
               equality = true;
             } else {
-              buf[0] = unchecked((sbyte)(unchecked((sbyte)(lastVal))));
-              buf[1] = unchecked((sbyte)(unchecked((sbyte)(byt))));
+              buf[0] = unchecked((byte)(unchecked((byte)(lastVal))));
+              buf[1] = unchecked((byte)(unchecked((byte)(byt))));
               lastVal = byt;
             }
             count = 2;
@@ -98,7 +98,7 @@ internal sealed class RunLengthDecodeFilter : global::DripSharp.PdfCarton.Filter
                 equality = false;
                 count = 1;
               } else {
-                buf[count] = unchecked((sbyte)(unchecked((sbyte)(byt))));
+                buf[count] = unchecked((byte)(unchecked((byte)(byt))));
                 ++count;
               }
               lastVal = byt;

@@ -46,18 +46,18 @@ public sealed class CCITTFactory {
       }
     }
     return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.CCITTFactory.prepareImageXObject(document,
-      global::DripSharp.Runtime.JavaCompat.ToSignedBytes(bos), width, height,
+      bos.ToArray(), width, height,
       global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceGray.Instance);
   }
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject CreateFromByteArray(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    sbyte[] byteArray) {
+    byte[] byteArray) {
     return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.CCITTFactory.CreateFromByteArray(document,
       byteArray, 0);
   }
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject CreateFromByteArray(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    sbyte[] byteArray, int number) { {
+    byte[] byteArray, int number) { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead raf
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(byteArray);
       global::System.Exception __dripsharpPrimary_131_31_0 = null!;
@@ -74,7 +74,7 @@ public sealed class CCITTFactory {
   }
 
   private static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject prepareImageXObject(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    sbyte[] byteArray, int width, int height,
+    byte[] byteArray, int width, int height,
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace initColorSpace) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
@@ -86,7 +86,7 @@ public sealed class CCITTFactory {
     dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Rows, height);
     filter.Encode(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(byteArray), baos, dict, 0);
     global::System.IO.MemoryStream encodedByteStream
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(baos.ToArray());
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject image
       = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject(document,
       encodedByteStream, global::DripSharp.PdfCarton.Cos.COSName.CcittfaxDecode, width, height, 1,
@@ -150,7 +150,7 @@ public sealed class CCITTFactory {
       return default!;
     }
     global::System.IO.MemoryStream encodedByteStream
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(bos));
+      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(bos.ToArray());
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject pdImage
       = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject(document,
       encodedByteStream, global::DripSharp.PdfCarton.Cos.COSName.CcittfaxDecode,
@@ -329,14 +329,14 @@ public sealed class CCITTFactory {
       }
       @params.SetInt(global::DripSharp.PdfCarton.Cos.COSName.K, k);
       reader.Seek((long)(dataoffset));
-      sbyte[] buf = new sbyte[8192];
+      byte[] buf = new byte[8192];
       int amountRead;
       while (((amountRead = reader.Read(buf, 0, global::System.Math.Min(8192, datalength))) > 0)) {
         datalength -= amountRead;
         if ((fillorder == 2)) {
           for (int x = 0; (x < amountRead); x++) {
             buf[x]
-              = unchecked((sbyte)(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.CCITTFactory.fliptable[(buf[x] & 255)]));
+              = unchecked((byte)(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.CCITTFactory.fliptable[(buf[x] & 255)]));
           }
         }
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(os, buf, 0, amountRead);
@@ -361,94 +361,94 @@ public sealed class CCITTFactory {
     return ((((raf.Read() << unchecked((int)(24))) | (raf.Read() << unchecked((int)(16)))) | (raf.Read() << unchecked((int)(8)))) | raf.Read());
   }
 
-  private static readonly sbyte[] fliptable;
+  private static readonly byte[] fliptable;
 
   static CCITTFactory() {
-    fliptable = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(128)),
-      unchecked((sbyte)(64)), unchecked((sbyte)(192)), unchecked((sbyte)(32)),
-      unchecked((sbyte)(160)), unchecked((sbyte)(96)), unchecked((sbyte)(224)),
-      unchecked((sbyte)(16)), unchecked((sbyte)(144)), unchecked((sbyte)(80)),
-      unchecked((sbyte)(208)), unchecked((sbyte)(48)), unchecked((sbyte)(176)),
-      unchecked((sbyte)(112)), unchecked((sbyte)(240)), unchecked((sbyte)(8)),
-      unchecked((sbyte)(136)), unchecked((sbyte)(72)), unchecked((sbyte)(200)),
-      unchecked((sbyte)(40)), unchecked((sbyte)(168)), unchecked((sbyte)(104)),
-      unchecked((sbyte)(232)), unchecked((sbyte)(24)), unchecked((sbyte)(152)),
-      unchecked((sbyte)(88)), unchecked((sbyte)(216)), unchecked((sbyte)(56)),
-      unchecked((sbyte)(184)), unchecked((sbyte)(120)), unchecked((sbyte)(248)),
-      unchecked((sbyte)(4)), unchecked((sbyte)(132)), unchecked((sbyte)(68)),
-      unchecked((sbyte)(196)), unchecked((sbyte)(36)), unchecked((sbyte)(164)),
-      unchecked((sbyte)(100)), unchecked((sbyte)(228)), unchecked((sbyte)(20)),
-      unchecked((sbyte)(148)), unchecked((sbyte)(84)), unchecked((sbyte)(212)),
-      unchecked((sbyte)(52)), unchecked((sbyte)(180)), unchecked((sbyte)(116)),
-      unchecked((sbyte)(244)), unchecked((sbyte)(12)), unchecked((sbyte)(140)),
-      unchecked((sbyte)(76)), unchecked((sbyte)(204)), unchecked((sbyte)(44)),
-      unchecked((sbyte)(172)), unchecked((sbyte)(108)), unchecked((sbyte)(236)),
-      unchecked((sbyte)(28)), unchecked((sbyte)(156)), unchecked((sbyte)(92)),
-      unchecked((sbyte)(220)), unchecked((sbyte)(60)), unchecked((sbyte)(188)),
-      unchecked((sbyte)(124)), unchecked((sbyte)(252)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(130)), unchecked((sbyte)(66)), unchecked((sbyte)(194)),
-      unchecked((sbyte)(34)), unchecked((sbyte)(162)), unchecked((sbyte)(98)),
-      unchecked((sbyte)(226)), unchecked((sbyte)(18)), unchecked((sbyte)(146)),
-      unchecked((sbyte)(82)), unchecked((sbyte)(210)), unchecked((sbyte)(50)),
-      unchecked((sbyte)(178)), unchecked((sbyte)(114)), unchecked((sbyte)(242)),
-      unchecked((sbyte)(10)), unchecked((sbyte)(138)), unchecked((sbyte)(74)),
-      unchecked((sbyte)(202)), unchecked((sbyte)(42)), unchecked((sbyte)(170)),
-      unchecked((sbyte)(106)), unchecked((sbyte)(234)), unchecked((sbyte)(26)),
-      unchecked((sbyte)(154)), unchecked((sbyte)(90)), unchecked((sbyte)(218)),
-      unchecked((sbyte)(58)), unchecked((sbyte)(186)), unchecked((sbyte)(122)),
-      unchecked((sbyte)(250)), unchecked((sbyte)(6)), unchecked((sbyte)(134)),
-      unchecked((sbyte)(70)), unchecked((sbyte)(198)), unchecked((sbyte)(38)),
-      unchecked((sbyte)(166)), unchecked((sbyte)(102)), unchecked((sbyte)(230)),
-      unchecked((sbyte)(22)), unchecked((sbyte)(150)), unchecked((sbyte)(86)),
-      unchecked((sbyte)(214)), unchecked((sbyte)(54)), unchecked((sbyte)(182)),
-      unchecked((sbyte)(118)), unchecked((sbyte)(246)), unchecked((sbyte)(14)),
-      unchecked((sbyte)(142)), unchecked((sbyte)(78)), unchecked((sbyte)(206)),
-      unchecked((sbyte)(46)), unchecked((sbyte)(174)), unchecked((sbyte)(110)),
-      unchecked((sbyte)(238)), unchecked((sbyte)(30)), unchecked((sbyte)(158)),
-      unchecked((sbyte)(94)), unchecked((sbyte)(222)), unchecked((sbyte)(62)),
-      unchecked((sbyte)(190)), unchecked((sbyte)(126)), unchecked((sbyte)(254)),
-      unchecked((sbyte)(1)), unchecked((sbyte)(129)), unchecked((sbyte)(65)),
-      unchecked((sbyte)(193)), unchecked((sbyte)(33)), unchecked((sbyte)(161)),
-      unchecked((sbyte)(97)), unchecked((sbyte)(225)), unchecked((sbyte)(17)),
-      unchecked((sbyte)(145)), unchecked((sbyte)(81)), unchecked((sbyte)(209)),
-      unchecked((sbyte)(49)), unchecked((sbyte)(177)), unchecked((sbyte)(113)),
-      unchecked((sbyte)(241)), unchecked((sbyte)(9)), unchecked((sbyte)(137)),
-      unchecked((sbyte)(73)), unchecked((sbyte)(201)), unchecked((sbyte)(41)),
-      unchecked((sbyte)(169)), unchecked((sbyte)(105)), unchecked((sbyte)(233)),
-      unchecked((sbyte)(25)), unchecked((sbyte)(153)), unchecked((sbyte)(89)),
-      unchecked((sbyte)(217)), unchecked((sbyte)(57)), unchecked((sbyte)(185)),
-      unchecked((sbyte)(121)), unchecked((sbyte)(249)), unchecked((sbyte)(5)),
-      unchecked((sbyte)(133)), unchecked((sbyte)(69)), unchecked((sbyte)(197)),
-      unchecked((sbyte)(37)), unchecked((sbyte)(165)), unchecked((sbyte)(101)),
-      unchecked((sbyte)(229)), unchecked((sbyte)(21)), unchecked((sbyte)(149)),
-      unchecked((sbyte)(85)), unchecked((sbyte)(213)), unchecked((sbyte)(53)),
-      unchecked((sbyte)(181)), unchecked((sbyte)(117)), unchecked((sbyte)(245)),
-      unchecked((sbyte)(13)), unchecked((sbyte)(141)), unchecked((sbyte)(77)),
-      unchecked((sbyte)(205)), unchecked((sbyte)(45)), unchecked((sbyte)(173)),
-      unchecked((sbyte)(109)), unchecked((sbyte)(237)), unchecked((sbyte)(29)),
-      unchecked((sbyte)(157)), unchecked((sbyte)(93)), unchecked((sbyte)(221)),
-      unchecked((sbyte)(61)), unchecked((sbyte)(189)), unchecked((sbyte)(125)),
-      unchecked((sbyte)(253)), unchecked((sbyte)(3)), unchecked((sbyte)(131)),
-      unchecked((sbyte)(67)), unchecked((sbyte)(195)), unchecked((sbyte)(35)),
-      unchecked((sbyte)(163)), unchecked((sbyte)(99)), unchecked((sbyte)(227)),
-      unchecked((sbyte)(19)), unchecked((sbyte)(147)), unchecked((sbyte)(83)),
-      unchecked((sbyte)(211)), unchecked((sbyte)(51)), unchecked((sbyte)(179)),
-      unchecked((sbyte)(115)), unchecked((sbyte)(243)), unchecked((sbyte)(11)),
-      unchecked((sbyte)(139)), unchecked((sbyte)(75)), unchecked((sbyte)(203)),
-      unchecked((sbyte)(43)), unchecked((sbyte)(171)), unchecked((sbyte)(107)),
-      unchecked((sbyte)(235)), unchecked((sbyte)(27)), unchecked((sbyte)(155)),
-      unchecked((sbyte)(91)), unchecked((sbyte)(219)), unchecked((sbyte)(59)),
-      unchecked((sbyte)(187)), unchecked((sbyte)(123)), unchecked((sbyte)(251)),
-      unchecked((sbyte)(7)), unchecked((sbyte)(135)), unchecked((sbyte)(71)),
-      unchecked((sbyte)(199)), unchecked((sbyte)(39)), unchecked((sbyte)(167)),
-      unchecked((sbyte)(103)), unchecked((sbyte)(231)), unchecked((sbyte)(23)),
-      unchecked((sbyte)(151)), unchecked((sbyte)(87)), unchecked((sbyte)(215)),
-      unchecked((sbyte)(55)), unchecked((sbyte)(183)), unchecked((sbyte)(119)),
-      unchecked((sbyte)(247)), unchecked((sbyte)(15)), unchecked((sbyte)(143)),
-      unchecked((sbyte)(79)), unchecked((sbyte)(207)), unchecked((sbyte)(47)),
-      unchecked((sbyte)(175)), unchecked((sbyte)(111)), unchecked((sbyte)(239)),
-      unchecked((sbyte)(31)), unchecked((sbyte)(159)), unchecked((sbyte)(95)),
-      unchecked((sbyte)(223)), unchecked((sbyte)(63)), unchecked((sbyte)(191)),
-      unchecked((sbyte)(127)), unchecked((sbyte)(255)) };
+    fliptable = new byte[] { unchecked((byte)(0)), unchecked((byte)0x80),
+      unchecked((byte)(64)), unchecked((byte)0xC0), unchecked((byte)(32)),
+      unchecked((byte)0xA0), unchecked((byte)(96)), unchecked((byte)0xE0),
+      unchecked((byte)(16)), unchecked((byte)0x90), unchecked((byte)(80)),
+      unchecked((byte)0xD0), unchecked((byte)(48)), unchecked((byte)0xB0),
+      unchecked((byte)(112)), unchecked((byte)0xF0), unchecked((byte)(8)),
+      unchecked((byte)0x88), unchecked((byte)(72)), unchecked((byte)0xC8),
+      unchecked((byte)(40)), unchecked((byte)0xA8), unchecked((byte)(104)),
+      unchecked((byte)0xE8), unchecked((byte)(24)), unchecked((byte)0x98),
+      unchecked((byte)(88)), unchecked((byte)0xD8), unchecked((byte)(56)),
+      unchecked((byte)0xB8), unchecked((byte)(120)), unchecked((byte)0xF8),
+      unchecked((byte)(4)), unchecked((byte)0x84), unchecked((byte)(68)),
+      unchecked((byte)0xC4), unchecked((byte)(36)), unchecked((byte)0xA4),
+      unchecked((byte)(100)), unchecked((byte)0xE4), unchecked((byte)(20)),
+      unchecked((byte)0x94), unchecked((byte)(84)), unchecked((byte)0xD4),
+      unchecked((byte)(52)), unchecked((byte)0xB4), unchecked((byte)(116)),
+      unchecked((byte)0xF4), unchecked((byte)(12)), unchecked((byte)0x8C),
+      unchecked((byte)(76)), unchecked((byte)0xCC), unchecked((byte)(44)),
+      unchecked((byte)0xAC), unchecked((byte)(108)), unchecked((byte)0xEC),
+      unchecked((byte)(28)), unchecked((byte)0x9C), unchecked((byte)(92)),
+      unchecked((byte)0xDC), unchecked((byte)(60)), unchecked((byte)0xBC),
+      unchecked((byte)(124)), unchecked((byte)0xFC), unchecked((byte)(2)),
+      unchecked((byte)0x82), unchecked((byte)(66)), unchecked((byte)0xC2),
+      unchecked((byte)(34)), unchecked((byte)0xA2), unchecked((byte)(98)),
+      unchecked((byte)0xE2), unchecked((byte)(18)), unchecked((byte)0x92),
+      unchecked((byte)(82)), unchecked((byte)0xD2), unchecked((byte)(50)),
+      unchecked((byte)0xB2), unchecked((byte)(114)), unchecked((byte)0xF2),
+      unchecked((byte)(10)), unchecked((byte)0x8A), unchecked((byte)(74)),
+      unchecked((byte)0xCA), unchecked((byte)(42)), unchecked((byte)0xAA),
+      unchecked((byte)(106)), unchecked((byte)0xEA), unchecked((byte)(26)),
+      unchecked((byte)0x9A), unchecked((byte)(90)), unchecked((byte)0xDA),
+      unchecked((byte)(58)), unchecked((byte)0xBA), unchecked((byte)(122)),
+      unchecked((byte)0xFA), unchecked((byte)(6)), unchecked((byte)0x86),
+      unchecked((byte)(70)), unchecked((byte)0xC6), unchecked((byte)(38)),
+      unchecked((byte)0xA6), unchecked((byte)(102)), unchecked((byte)0xE6),
+      unchecked((byte)(22)), unchecked((byte)0x96), unchecked((byte)(86)),
+      unchecked((byte)0xD6), unchecked((byte)(54)), unchecked((byte)0xB6),
+      unchecked((byte)(118)), unchecked((byte)0xF6), unchecked((byte)(14)),
+      unchecked((byte)0x8E), unchecked((byte)(78)), unchecked((byte)0xCE),
+      unchecked((byte)(46)), unchecked((byte)0xAE), unchecked((byte)(110)),
+      unchecked((byte)0xEE), unchecked((byte)(30)), unchecked((byte)0x9E),
+      unchecked((byte)(94)), unchecked((byte)0xDE), unchecked((byte)(62)),
+      unchecked((byte)0xBE), unchecked((byte)(126)), unchecked((byte)0xFE),
+      unchecked((byte)(1)), unchecked((byte)0x81), unchecked((byte)(65)),
+      unchecked((byte)0xC1), unchecked((byte)(33)), unchecked((byte)0xA1),
+      unchecked((byte)(97)), unchecked((byte)0xE1), unchecked((byte)(17)),
+      unchecked((byte)0x91), unchecked((byte)(81)), unchecked((byte)0xD1),
+      unchecked((byte)(49)), unchecked((byte)0xB1), unchecked((byte)(113)),
+      unchecked((byte)0xF1), unchecked((byte)(9)), unchecked((byte)0x89),
+      unchecked((byte)(73)), unchecked((byte)0xC9), unchecked((byte)(41)),
+      unchecked((byte)0xA9), unchecked((byte)(105)), unchecked((byte)0xE9),
+      unchecked((byte)(25)), unchecked((byte)0x99), unchecked((byte)(89)),
+      unchecked((byte)0xD9), unchecked((byte)(57)), unchecked((byte)0xB9),
+      unchecked((byte)(121)), unchecked((byte)0xF9), unchecked((byte)(5)),
+      unchecked((byte)0x85), unchecked((byte)(69)), unchecked((byte)0xC5),
+      unchecked((byte)(37)), unchecked((byte)0xA5), unchecked((byte)(101)),
+      unchecked((byte)0xE5), unchecked((byte)(21)), unchecked((byte)0x95),
+      unchecked((byte)(85)), unchecked((byte)0xD5), unchecked((byte)(53)),
+      unchecked((byte)0xB5), unchecked((byte)(117)), unchecked((byte)0xF5),
+      unchecked((byte)(13)), unchecked((byte)0x8D), unchecked((byte)(77)),
+      unchecked((byte)0xCD), unchecked((byte)(45)), unchecked((byte)0xAD),
+      unchecked((byte)(109)), unchecked((byte)0xED), unchecked((byte)(29)),
+      unchecked((byte)0x9D), unchecked((byte)(93)), unchecked((byte)0xDD),
+      unchecked((byte)(61)), unchecked((byte)0xBD), unchecked((byte)(125)),
+      unchecked((byte)0xFD), unchecked((byte)(3)), unchecked((byte)0x83),
+      unchecked((byte)(67)), unchecked((byte)0xC3), unchecked((byte)(35)),
+      unchecked((byte)0xA3), unchecked((byte)(99)), unchecked((byte)0xE3),
+      unchecked((byte)(19)), unchecked((byte)0x93), unchecked((byte)(83)),
+      unchecked((byte)0xD3), unchecked((byte)(51)), unchecked((byte)0xB3),
+      unchecked((byte)(115)), unchecked((byte)0xF3), unchecked((byte)(11)),
+      unchecked((byte)0x8B), unchecked((byte)(75)), unchecked((byte)0xCB),
+      unchecked((byte)(43)), unchecked((byte)0xAB), unchecked((byte)(107)),
+      unchecked((byte)0xEB), unchecked((byte)(27)), unchecked((byte)0x9B),
+      unchecked((byte)(91)), unchecked((byte)0xDB), unchecked((byte)(59)),
+      unchecked((byte)0xBB), unchecked((byte)(123)), unchecked((byte)0xFB),
+      unchecked((byte)(7)), unchecked((byte)0x87), unchecked((byte)(71)),
+      unchecked((byte)0xC7), unchecked((byte)(39)), unchecked((byte)0xA7),
+      unchecked((byte)(103)), unchecked((byte)0xE7), unchecked((byte)(23)),
+      unchecked((byte)0x97), unchecked((byte)(87)), unchecked((byte)0xD7),
+      unchecked((byte)(55)), unchecked((byte)0xB7), unchecked((byte)(119)),
+      unchecked((byte)0xF7), unchecked((byte)(15)), unchecked((byte)0x8F),
+      unchecked((byte)(79)), unchecked((byte)0xCF), unchecked((byte)(47)),
+      unchecked((byte)0xAF), unchecked((byte)(111)), unchecked((byte)0xEF),
+      unchecked((byte)(31)), unchecked((byte)0x9F), unchecked((byte)(95)),
+      unchecked((byte)0xDF), unchecked((byte)(63)), unchecked((byte)0xBF),
+      unchecked((byte)(127)), unchecked((byte)0xFF) };
   }
 }

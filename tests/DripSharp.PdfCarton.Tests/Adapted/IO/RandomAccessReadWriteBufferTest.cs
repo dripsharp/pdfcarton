@@ -10,8 +10,8 @@ public class RandomAccessReadWriteBufferTest {
   internal virtual void testClose() {
     global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
-    randomAccessReadWrite.Write(new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-        unchecked((sbyte)(3)), unchecked((sbyte)(4)) });
+    randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+        unchecked((byte)(3)), unchecked((byte)(4)) });
     global::DripSharp.Testing.JavaAssertions.False(randomAccessReadWrite.IsClosed(), null);
     randomAccessReadWrite.Dispose();
     global::DripSharp.Testing.JavaAssertions.True(randomAccessReadWrite.IsClosed(), null);
@@ -22,10 +22,10 @@ public class RandomAccessReadWriteBufferTest {
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer(4);
       global::System.Exception __dripsharpPrimary_49_27_0 = null!;
       try {
-        randomAccessReadWrite.Write(new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-            unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-            unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)(8)),
-            unchecked((sbyte)(9)), unchecked((sbyte)(10)) });
+        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+            unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+            unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)),
+            unchecked((byte)(9)), unchecked((byte)(10)) });
         global::DripSharp.Testing.JavaAssertions.Equal((long)(10), randomAccessReadWrite.Length(),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(10),
@@ -75,13 +75,13 @@ public class RandomAccessReadWriteBufferTest {
       try {
         global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessReadWrite.Length(),
           null);
-        randomAccessReadWrite.Write(new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-            unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-            unchecked((sbyte)(6)), unchecked((sbyte)(7)) });
+        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+            unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+            unchecked((byte)(6)), unchecked((byte)(7)) });
         global::DripSharp.Testing.JavaAssertions.Equal((long)(7), randomAccessReadWrite.Length(),
           null);
-        randomAccessReadWrite.Write(new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-            unchecked((sbyte)(10)), unchecked((sbyte)(11)) });
+        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
+            unchecked((byte)(10)), unchecked((byte)(11)) });
         global::DripSharp.Testing.JavaAssertions.Equal((long)(11), randomAccessReadWrite.Length(),
           null);
       } catch (global::System.Exception __dripsharpCaught_77_27_0) {
@@ -101,13 +101,13 @@ public class RandomAccessReadWriteBufferTest {
       try {
         global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessReadWrite.Length(),
           null);
-        randomAccessReadWrite.Write(new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-            unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-            unchecked((sbyte)(6)), unchecked((sbyte)(7)) });
+        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+            unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+            unchecked((byte)(6)), unchecked((byte)(7)) });
         global::DripSharp.Testing.JavaAssertions.Equal((long)(7), randomAccessReadWrite.Length(),
           null);
-        randomAccessReadWrite.Write(new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-            unchecked((sbyte)(10)), unchecked((sbyte)(11)) });
+        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
+            unchecked((byte)(10)), unchecked((byte)(11)) });
         global::DripSharp.Testing.JavaAssertions.Equal((long)(11), randomAccessReadWrite.Length(),
           null);
       } catch (global::System.Exception __dripsharpCaught_90_27_0) {
@@ -125,23 +125,23 @@ public class RandomAccessReadWriteBufferTest {
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_103_27_0 = null!;
       try {
-        randomAccessReadWrite.Write(new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-            unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-            unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)(8)),
-            unchecked((sbyte)(9)), unchecked((sbyte)(10)), unchecked((sbyte)(11)) });
+        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+            unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+            unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)),
+            unchecked((byte)(9)), unchecked((byte)(10)), unchecked((byte)(11)) });
         global::DripSharp.Testing.JavaAssertions.Equal((long)(11), randomAccessReadWrite.Length(),
           null);
         randomAccessReadWrite.Seek((long)(0));
         global::DripSharp.Testing.JavaAssertions.Equal((long)(11), randomAccessReadWrite.Length(),
           null);
-        sbyte[] bytesRead = new sbyte[11];
+        byte[] bytesRead = new byte[11];
         global::DripSharp.Testing.JavaAssertions.Equal(11,
           ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessReadWrite)).Read(bytesRead),
           null);
-        global::DripSharp.Testing.JavaAssertions.Equal(1, (int)(bytesRead[0]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(7, (int)(bytesRead[6]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(8, (int)(bytesRead[7]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(11, (int)(bytesRead[10]), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, (int)((sbyte)(bytesRead[0])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(7, (int)((sbyte)(bytesRead[6])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(8, (int)((sbyte)(bytesRead[7])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(11, (int)((sbyte)(bytesRead[10])), null);
       } catch (global::System.Exception __dripsharpCaught_103_27_0) {
         __dripsharpPrimary_103_27_0 = __dripsharpCaught_103_27_0;
         throw;
@@ -157,8 +157,8 @@ public class RandomAccessReadWriteBufferTest {
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_127_27_0 = null!;
       try {
-        sbyte[] bytes
-          = new sbyte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
+        byte[] bytes
+          = new byte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
         for (int i = 0;
           (i < global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBufferTest.NUM_ITERATIONS);
           i++) {
@@ -190,8 +190,8 @@ public class RandomAccessReadWriteBufferTest {
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_149_27_0 = null!;
       try {
-        sbyte[] bytes
-          = new sbyte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
+        byte[] bytes
+          = new byte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
         randomAccessReadWrite.Write(bytes);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb),
           randomAccessReadWrite.Length(), null);
@@ -210,8 +210,8 @@ public class RandomAccessReadWriteBufferTest {
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_160_27_0 = null!;
       try {
-        sbyte[] bytes
-          = new sbyte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
+        byte[] bytes
+          = new byte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
         randomAccessReadWrite.Write(bytes);
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
           => randomAccessReadWrite.Seek((long)(unchecked(-1))), null);
@@ -230,8 +230,8 @@ public class RandomAccessReadWriteBufferTest {
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_171_27_0 = null!;
       try {
-        sbyte[] bytes
-          = new sbyte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
+        byte[] bytes
+          = new byte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
         randomAccessReadWrite.Write(bytes);
         randomAccessReadWrite.Seek((long)(0));
         global::DripSharp.Testing.JavaAssertions.False(randomAccessReadWrite.IsEOF(), null);
@@ -252,8 +252,8 @@ public class RandomAccessReadWriteBufferTest {
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
       global::System.Exception __dripsharpPrimary_185_27_0 = null!;
       try {
-        sbyte[] bytes
-          = new sbyte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
+        byte[] bytes
+          = new byte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
         randomAccessReadWrite.Write(bytes);
         randomAccessReadWrite.Dispose();
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()

@@ -46,7 +46,7 @@ public class RandomAccessInputStream : global::DripSharp.Runtime.JavaInputStream
     return b;
   }
 
-  public override int Read(sbyte[] b, int off, int len) {
+  public override int ReadBytes(byte[] b, int off, int len) {
     this.restorePosition();
     if (this.input.IsEOF()) {
       return unchecked(-1);

@@ -15,16 +15,16 @@ public class CMapStrings {
 
   private static readonly global::System.Collections.Generic.IList<int> indexValues;
 
-  private static readonly global::System.Collections.Generic.IList<sbyte[]> oneByteValues;
+  private static readonly global::System.Collections.Generic.IList<byte[]> oneByteValues;
 
-  private static readonly global::System.Collections.Generic.IList<sbyte[]> twoByteValues;
+  private static readonly global::System.Collections.Generic.IList<byte[]> twoByteValues;
 
   static CMapStrings() {
     twoByteMappings = new global::System.Collections.Generic.List<string>(unchecked((256 * 256)));
     oneByteMappings = new global::System.Collections.Generic.List<string>(256);
     indexValues = new global::System.Collections.Generic.List<int>(unchecked((256 * 256)));
-    oneByteValues = new global::System.Collections.Generic.List<sbyte[]>(256);
-    twoByteValues = new global::System.Collections.Generic.List<sbyte[]>(unchecked((256 * 256))); {
+    oneByteValues = new global::System.Collections.Generic.List<byte[]>(256);
+    twoByteValues = new global::System.Collections.Generic.List<byte[]>(unchecked((256 * 256))); {
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.fillMappings();
     }
   }
@@ -34,8 +34,8 @@ public class CMapStrings {
   private static void fillMappings() {
     for (int i__49_18 = 0; (i__49_18 < 256); i__49_18++) {
       for (int j = 0; (j < 256); j++) {
-        sbyte[] bytes__53_24 = new sbyte[] { unchecked((sbyte)(unchecked((sbyte)(i__49_18)))),
-          unchecked((sbyte)(unchecked((sbyte)(j)))) };
+        byte[] bytes__53_24 = new byte[] { unchecked((byte)(unchecked((byte)(i__49_18)))),
+          unchecked((byte)(unchecked((byte)(j)))) };
         global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteMappings,
           global::DripSharp.Runtime.JavaCompat.NewString(bytes__53_24,
           global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE));
@@ -46,7 +46,7 @@ public class CMapStrings {
       }
     }
     for (int i__59_18 = 0; (i__59_18 < 256); i__59_18++) {
-      sbyte[] bytes__61_20 = new sbyte[] { unchecked((sbyte)(unchecked((sbyte)(i__59_18)))) };
+      byte[] bytes__61_20 = new byte[] { unchecked((byte)(unchecked((byte)(i__59_18)))) };
       global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteMappings,
         global::DripSharp.Runtime.JavaCompat.NewString(bytes__61_20,
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
@@ -55,7 +55,7 @@ public class CMapStrings {
     }
   }
 
-  public static string GetMapping(sbyte[] bytes) {
+  public static string GetMapping(byte[] bytes) {
     if ((bytes.Length > 2)) {
       return default!;
     }
@@ -66,7 +66,7 @@ public class CMapStrings {
       global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(bytes)));
   }
 
-  public static int? GetIndexValue(sbyte[] bytes) {
+  public static int? GetIndexValue(byte[] bytes) {
     if ((bytes.Length > 2)) {
       return default!;
     }
@@ -75,22 +75,22 @@ public class CMapStrings {
   }
 
   // The bytes of a code; those of one or two bytes are shared.
-  internal static sbyte[] ToBytes(int code, int length) {
+  internal static byte[] ToBytes(int code, int length) {
     if ((length == 1)) {
       return global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteValues[code];
     }
     if ((length == 2)) {
       return global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteValues[code];
     }
-    sbyte[] bytes = new sbyte[length];
+    byte[] bytes = new byte[length];
     for (int i = unchecked((length - 1)); (i >= 0); i--) {
-      bytes[i] = unchecked((sbyte)code);
+      bytes[i] = unchecked((byte)code);
       code >>= 8;
     }
     return bytes;
   }
 
-  public static sbyte[] GetByteValue(sbyte[] bytes) {
+  public static byte[] GetByteValue(byte[] bytes) {
     if ((bytes.Length > 2)) {
       return default!;
     }

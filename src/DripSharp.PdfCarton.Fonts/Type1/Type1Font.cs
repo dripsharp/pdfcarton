@@ -19,7 +19,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     return parser.Parse(pfb.GetSegment1(), pfb.GetSegment2());
   }
 
-  public static global::DripSharp.PdfCarton.Fonts.Type1.Type1Font CreateWithPFB(sbyte[] pfbBytes) {
+  public static global::DripSharp.PdfCarton.Fonts.Type1.Type1Font CreateWithPFB(byte[] pfbBytes) {
     global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser pfb
       = new global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser(pfbBytes);
     global::DripSharp.PdfCarton.Fonts.Type1.Type1Parser parser
@@ -27,8 +27,8 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     return parser.Parse(pfb.GetSegment1(), pfb.GetSegment2());
   }
 
-  public static global::DripSharp.PdfCarton.Fonts.Type1.Type1Font CreateWithSegments(sbyte[] segment1,
-    sbyte[] segment2) {
+  public static global::DripSharp.PdfCarton.Fonts.Type1.Type1Font CreateWithSegments(byte[] segment1,
+    byte[] segment2) {
     global::DripSharp.PdfCarton.Fonts.Type1.Type1Parser parser
       = new global::DripSharp.PdfCarton.Fonts.Type1.Type1Parser();
     return parser.Parse(segment1, segment2);
@@ -106,11 +106,11 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
 
   internal int languageGroup = default;
 
-  internal readonly global::System.Collections.Generic.IList<sbyte[]> subrs
-    = new global::System.Collections.Generic.List<sbyte[]>();
+  internal readonly global::System.Collections.Generic.IList<byte[]> subrs
+    = new global::System.Collections.Generic.List<byte[]>();
 
-  internal readonly global::System.Collections.Generic.IDictionary<string, sbyte[]> charstrings
-    = new global::DripSharp.Runtime.JavaLinkedHashMap<string, sbyte[]>();
+  internal readonly global::System.Collections.Generic.IDictionary<string, byte[]> charstrings
+    = new global::DripSharp.Runtime.JavaLinkedHashMap<string, byte[]>();
 
   private readonly global::System.Collections.Generic.IDictionary<string,
     global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString> charStringCache
@@ -119,22 +119,22 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
 
   private global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser charStringParser = default!;
 
-  private readonly sbyte[] segment1 = null!;
+  private readonly byte[] segment1 = null!;
 
-  private readonly sbyte[] segment2 = null!;
+  private readonly byte[] segment2 = null!;
 
-  internal Type1Font(sbyte[] segment1, sbyte[] segment2) {
+  internal Type1Font(byte[] segment1, byte[] segment2) {
     this.segment1 = segment1;
     this.segment2 = segment2;
   }
 
-  public global::System.Collections.Generic.IList<sbyte[]> GetSubrsArray() {
+  public global::System.Collections.Generic.IList<byte[]> GetSubrsArray() {
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.subrs);
   }
 
-  public global::System.Collections.Generic.IDictionary<string, sbyte[]> GetCharStringsDict() {
+  public global::System.Collections.Generic.IDictionary<string, byte[]> GetCharStringsDict() {
     return global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<string,
-      sbyte[]>(this.charstrings));
+      byte[]>(this.charstrings));
   }
 
   public string GetName() {
@@ -158,7 +158,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString type1
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.charStringCache, name);
     if ((type1 == default!)) {
-      sbyte[] bytes = global::DripSharp.Runtime.JavaCompat.MapGet(this.charstrings,
+      byte[] bytes = global::DripSharp.Runtime.JavaCompat.MapGet(this.charstrings,
         name);
       if ((bytes == default!)) {
         bytes = global::DripSharp.Runtime.JavaCompat.MapGet(this.charstrings,
@@ -313,11 +313,11 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     return this.languageGroup;
   }
 
-  public sbyte[] GetASCIISegment() {
+  public byte[] GetASCIISegment() {
     return this.segment1;
   }
 
-  public sbyte[] GetBinarySegment() {
+  public byte[] GetBinarySegment() {
     return this.segment2;
   }
 

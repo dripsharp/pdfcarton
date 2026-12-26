@@ -30,12 +30,12 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filter.Filter {
 
   private static void doLZWDecode(global::System.IO.Stream encoded,
     global::System.IO.Stream decoded, bool earlyChange) {
-    global::System.Collections.Generic.IList<sbyte[]> codeTable
+    global::System.Collections.Generic.IList<byte[]> codeTable
       = global::DripSharp.PdfCarton.Filter.LZWFilter.createCodeTable();
     int chunk = 9;
     global::DripSharp.Runtime.JavaImageInputStream @in
       = new global::DripSharp.Runtime.JavaImageInputStream(encoded);
-    sbyte[] prev = default!;
+    byte[] prev = default!;
     long nextCommand;
     try {
       while (((nextCommand = @in.ReadBits(chunk))
@@ -46,22 +46,22 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filter.Filter {
           prev = default!;
           continue;
         }
-        sbyte[] curr;
+        byte[] curr;
         if ((nextCommand < global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable))) {
           curr = global::DripSharp.Runtime.JavaCompat.ListGet(codeTable, (int)((int)nextCommand));
           global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded, curr);
           if ((prev! != default!)) {
-            sbyte[] entry = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(prev!,
+            byte[] entry = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(prev!,
               unchecked((prev!.Length + 1)));
-            entry[prev!.Length] = unchecked((sbyte)(curr[0]));
+            entry[prev!.Length] = unchecked((byte)(curr[0]));
             global::DripSharp.Runtime.JavaCompat.Add(codeTable, entry);
           }
         } else {
           if (((nextCommand == global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable))
             && (prev! != default!))) {
-            curr = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(prev!, unchecked((prev!.Length
+            curr = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(prev!, unchecked((prev!.Length
               + 1)));
-            curr[prev!.Length] = unchecked((sbyte)(prev![0]));
+            curr[prev!.Length] = unchecked((byte)(prev![0]));
             global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded, curr);
             global::DripSharp.Runtime.JavaCompat.Add(codeTable, curr);
           } else {
@@ -84,10 +84,10 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filter.Filter {
 
   public override void Encode(global::System.IO.Stream rawData, global::System.IO.Stream encoded,
     global::DripSharp.PdfCarton.Cos.COSDictionary parameters) {
-    global::System.Collections.Generic.IList<sbyte[]> codeTable
+    global::System.Collections.Generic.IList<byte[]> codeTable
       = global::DripSharp.PdfCarton.Filter.LZWFilter.createCodeTable();
     int chunk = 9;
-    sbyte[] inputPattern = default!; {
+    byte[] inputPattern = default!; {
       global::DripSharp.Runtime.JavaImageOutputStream @out
         = new global::DripSharp.Runtime.JavaImageOutputStream(encoded);
       global::System.Exception __dripsharpPrimary_145_43_0 = null!;
@@ -97,14 +97,14 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filter.Filter {
         int r;
         while (((r = global::DripSharp.Runtime.JavaCompat.InputStreamRead(rawData))
           != unchecked(-1))) {
-          sbyte by = unchecked((sbyte)(unchecked((sbyte)(r))));
+          byte by = unchecked((byte)(unchecked((byte)(r))));
           if ((inputPattern! == default!)) {
-            inputPattern = new sbyte[] { by };
+            inputPattern = new byte[] { by };
             foundCode = (by & 255);
           } else {
-            inputPattern = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(inputPattern!,
+            inputPattern = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(inputPattern!,
               unchecked((inputPattern!.Length + 1)));
-            inputPattern![unchecked((inputPattern!.Length - 1))] = unchecked((sbyte)(by));
+            inputPattern![unchecked((inputPattern!.Length - 1))] = unchecked((byte)(by));
             int newFoundCode
               = global::DripSharp.PdfCarton.Filter.LZWFilter.findPatternCode(codeTable,
               inputPattern!);
@@ -118,7 +118,7 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filter.Filter {
                 @out.WriteBits(global::DripSharp.PdfCarton.Filter.LZWFilter.ClearTable, chunk);
                 codeTable = global::DripSharp.PdfCarton.Filter.LZWFilter.createCodeTable();
               }
-              inputPattern = new sbyte[] { by };
+              inputPattern = new byte[] { by };
               foundCode = (by & 255);
             } else {
               foundCode = newFoundCode;
@@ -146,10 +146,10 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filter.Filter {
     }
   }
 
-  private static int findPatternCode(global::System.Collections.Generic.IList<sbyte[]> codeTable,
-    sbyte[] pattern) {
+  private static int findPatternCode(global::System.Collections.Generic.IList<byte[]> codeTable,
+    byte[] pattern) {
     if ((pattern.Length == 1)) {
-      return pattern[0];
+      return ((sbyte)pattern[0]);
     }
     for (int i = 257; (i < global::DripSharp.Runtime.JavaCompat.CollectionCount(codeTable)); i++) {
       if (global::DripSharp.Runtime.JavaCompat.ArrayEquals(global::DripSharp.Runtime.JavaCompat.ListGet(codeTable,
@@ -160,22 +160,22 @@ public class LZWFilter : global::DripSharp.PdfCarton.Filter.Filter {
     return unchecked(-1);
   }
 
-  private static global::System.Collections.Generic.IList<sbyte[]> createCodeTable() {
-    global::System.Collections.Generic.IList<sbyte[]> codeTable
-      = new global::System.Collections.Generic.List<sbyte[]>(4096);
+  private static global::System.Collections.Generic.IList<byte[]> createCodeTable() {
+    global::System.Collections.Generic.IList<byte[]> codeTable
+      = new global::System.Collections.Generic.List<byte[]>(4096);
     global::DripSharp.Runtime.JavaCompat.AddAll(codeTable,
       global::DripSharp.PdfCarton.Filter.LZWFilter.INITIAL_CODE_TABLE);
     return codeTable;
   }
 
-  private static readonly global::System.Collections.Generic.IList<sbyte[]> INITIAL_CODE_TABLE;
+  private static readonly global::System.Collections.Generic.IList<byte[]> INITIAL_CODE_TABLE;
 
-  private static global::System.Collections.Generic.IList<sbyte[]> createInitialCodeTable() {
-    global::System.Collections.Generic.IList<sbyte[]> codeTable
-      = new global::System.Collections.Generic.List<sbyte[]>(258);
+  private static global::System.Collections.Generic.IList<byte[]> createInitialCodeTable() {
+    global::System.Collections.Generic.IList<byte[]> codeTable
+      = new global::System.Collections.Generic.List<byte[]>(258);
     for (int i = 0; (i < 256); ++i) {
       global::DripSharp.Runtime.JavaCompat.Add(codeTable,
-        new sbyte[] { unchecked((sbyte)(unchecked((sbyte)((i & 255))))) });
+        new byte[] { unchecked((byte)(unchecked((byte)((i & 255))))) });
     }
     global::DripSharp.Runtime.JavaCompat.Add(codeTable, default!);
     global::DripSharp.Runtime.JavaCompat.Add(codeTable, default!);

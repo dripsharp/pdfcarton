@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Contentstream.@Operator;
 public sealed class Operator {
   private readonly string theOperator = null!;
 
-  private sbyte[] imageData = null!;
+  private byte[] imageData = null!;
 
   private global::DripSharp.PdfCarton.Cos.COSDictionary imageParameters = null!;
 
@@ -94,11 +94,11 @@ public sealed class Operator {
       this.theOperator), "}");
   }
 
-  public sbyte[] GetImageData() {
+  public byte[] GetImageData() {
     return this.imageData;
   }
 
-  public void SetImageData(sbyte[] imageDataArray) {
+  public void SetImageData(byte[] imageDataArray) {
     this.imageData = imageDataArray;
   }
 

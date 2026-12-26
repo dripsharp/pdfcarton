@@ -385,7 +385,7 @@ public sealed class PDFontDescriptor : global::DripSharp.PdfCarton.Pdmodel.Commo
     if ((style != default!)) {
       global::DripSharp.PdfCarton.Cos.COSString panose
         = (global::DripSharp.PdfCarton.Cos.COSString)(style.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Panose)!);
-      sbyte[] bytes = panose.GetBytes();
+      byte[] bytes = panose.GetBytes();
       if ((bytes.Length >= global::DripSharp.PdfCarton.Pdmodel.Font.PDPanose.Length)) {
         return new global::DripSharp.PdfCarton.Pdmodel.Font.PDPanose(bytes);
       }

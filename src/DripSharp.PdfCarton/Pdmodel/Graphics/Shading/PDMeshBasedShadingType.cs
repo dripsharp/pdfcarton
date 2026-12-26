@@ -64,9 +64,9 @@ public abstract class PDMeshBasedShadingType
               = new global::DripSharp.Runtime.JavaPoint2D[4];
             float[][] implicitCornerColor
               = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<float>(2, colRange.Length);
-            sbyte flag = unchecked((sbyte)(0));
+            byte flag = unchecked((byte)(0));
             try {
-              flag = unchecked((sbyte)(unchecked((sbyte)((mciis.ReadBits(bitsPerFlag) & 3)))));
+              flag = unchecked((byte)(unchecked((byte)((mciis.ReadBits(bitsPerFlag) & 3)))));
             } catch (global::System.IO.EndOfStreamException ex) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDMeshBasedShadingType.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf(ex));
@@ -84,26 +84,26 @@ public abstract class PDMeshBasedShadingType
                   break;
                 }
                 global::DripSharp.Runtime.JavaCompat.Add(list, current);
-                flag = unchecked((sbyte)(unchecked((sbyte)((mciis.ReadBits(bitsPerFlag) & 3)))));
+                flag = unchecked((byte)(unchecked((byte)((mciis.ReadBits(bitsPerFlag) & 3)))));
                 switch (flag) {
-                  case var __case_128_30_0 when __case_128_30_0 == unchecked((sbyte)(0)):
+                  case var __case_128_30_0 when __case_128_30_0 == unchecked((byte)(0)):
                     break;
-                  case var __case_130_30_0 when __case_130_30_0 == unchecked((sbyte)(1)):
+                  case var __case_130_30_0 when __case_130_30_0 == unchecked((byte)(1)):
                     implicitEdge = current.GetFlag1Edge();
                     implicitCornerColor = current.GetFlag1Color();
                     break;
-                  case var __case_134_30_0 when __case_134_30_0 == unchecked((sbyte)(2)):
+                  case var __case_134_30_0 when __case_134_30_0 == unchecked((byte)(2)):
                     implicitEdge = current.GetFlag2Edge();
                     implicitCornerColor = current.GetFlag2Color();
                     break;
-                  case var __case_138_30_0 when __case_138_30_0 == unchecked((sbyte)(3)):
+                  case var __case_138_30_0 when __case_138_30_0 == unchecked((byte)(3)):
                     implicitEdge = current.GetFlag3Edge();
                     implicitCornerColor = current.GetFlag3Color();
                     break;
                   default:
                     global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDMeshBasedShadingType.LOG,
                       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("bad flag: ",
-                      flag)));
+                      ((sbyte)flag))));
                     break;
                 }
               } catch (global::System.IO.EndOfStreamException) {

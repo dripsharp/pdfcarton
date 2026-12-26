@@ -39,12 +39,12 @@ internal sealed class SampledImageReader {
         if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(width, 8) > 0)) {
           rowLen++;
         }
-        sbyte[] buff = new sbyte[rowLen];
+        byte[] buff = new byte[rowLen];
         for (int y = 0; (y < height); y++) {
           int x = 0;
           int readLen = (int)(global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(iis, buff));
           for (int r = 0; ((r < rowLen) && (r < readLen)); r++) {
-            int byteValue = buff[r];
+            int byteValue = ((sbyte)buff[r]);
             int mask = 128;
             int shift = 7;
             for (int i = 0; (i < 8); i++) {
@@ -208,8 +208,8 @@ internal sealed class SampledImageReader {
             bool isShort = (raster.GetDataBuffer().DataType
               == global::DripSharp.Runtime.PdfCartonFontCompat.DATA_BUFFER_TYPE_USHORT);
             global::DripSharp.Runtime.JavaCompat.Assert(() => (!isIndexed || !isShort));
-            sbyte[] srcColorValuesBytes = (isShort ? (sbyte[])(default!)
-              : new sbyte[numComponents]);
+            byte[] srcColorValuesBytes = (isShort ? (byte[])(default!)
+              : new byte[numComponents]);
             short[] srcColorValuesShort = (isShort ? new short[numComponents]
               : (short[])(default!));
             for (int y = 0; (y < scanHeight); y++) {
@@ -222,7 +222,7 @@ internal sealed class SampledImageReader {
                   float output = (dMin + (value * ((float)((dMax - dMin)) / (float)sampleMax)));
                   if (isIndexed) {
                     srcColorValuesBytes[c]
-                      = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.Runtime.JavaCompat.MathRoundFloat(output)))));
+                      = unchecked((byte)(unchecked((byte)(global::DripSharp.Runtime.JavaCompat.MathRoundFloat(output)))));
                   } else {
                     if (isShort) {
                       int outputShort
@@ -235,7 +235,7 @@ internal sealed class SampledImageReader {
                         = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((((float)((output
                         - global::System.Math.Min(dMin, dMax)))
                         / (float)(global::System.Math.Abs((dMax - dMin)))) * 255.0F));
-                      srcColorValuesBytes[c] = unchecked((sbyte)(unchecked((sbyte)(outputByte))));
+                      srcColorValuesBytes[c] = unchecked((byte)(unchecked((byte)(outputByte))));
                     }
                   }
                 }
@@ -307,7 +307,7 @@ internal sealed class SampledImageReader {
             = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBandedRaster(global::DripSharp.Runtime.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE,
             width, height, 1, new global::DripSharp.Runtime.JavaPoint(0, 0));
         }
-        sbyte[] output
+        byte[] output
           = ((global::DripSharp.Runtime.JavaDataBufferByte)(raster.GetDataBuffer()!)).GetData();
         int idx = 0;
         bool nosubsampling = (currentSubsampling == 1);
@@ -315,7 +315,7 @@ internal sealed class SampledImageReader {
           + 7)), 8);
         int invert = ((decode[0] < decode[1]) ? 0 : unchecked(-1));
         int endX = unchecked((startx + scanWidth));
-        sbyte[] buff = new sbyte[stride];
+        byte[] buff = new byte[stride];
         for (int y = 0; (y < unchecked((starty + scanHeight))); y++) {
           int read = (int)(global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(iis, buff));
           if (((y >= starty) && (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(y,
@@ -323,13 +323,13 @@ internal sealed class SampledImageReader {
             int x = startx;
             for (int r = global::DripSharp.Runtime.JavaCompat.IntegralDivide(x, 8); ((r < stride)
               && (r < read)); r++) {
-              int value = ((buff[r] ^ invert) << unchecked((int)(unchecked((24 + (x & 7))))));
+              int value = ((((sbyte)buff[r]) ^ invert) << unchecked((int)(unchecked((24 + (x & 7))))));
               for (int count = global::System.Math.Min(unchecked((8 - (x & 7))), unchecked((endX
                 - x))); (count > 0); x++, count--) {
                 if ((nosubsampling || (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(x,
                   currentSubsampling) == 0))) {
                   if ((value < 0)) {
-                    output[idx] = unchecked((sbyte)(255));
+                    output[idx] = unchecked((byte)0xFF);
                   }
                   idx++;
                 }
@@ -386,7 +386,7 @@ internal sealed class SampledImageReader {
           scanHeight = clipped.Height;
         }
         int numComponents = pdImage.GetColorSpace().GetNumberOfComponents();
-        sbyte[] bank
+        byte[] bank
           = ((global::DripSharp.Runtime.JavaDataBufferByte)(raster.GetDataBuffer()!)).GetData();
         if ((((((startx == 0) && (starty == 0)) && (scanWidth == width)) && (scanHeight == height))
           && (currentSubsampling == 1))) {
@@ -402,7 +402,7 @@ internal sealed class SampledImageReader {
           }
           return pdImage.GetColorSpace().ToRGBImage(raster);
         }
-        sbyte[] tempBytes = new sbyte[unchecked((numComponents * inputWidth))];
+        byte[] tempBytes = new byte[unchecked((numComponents * inputWidth))];
         int i = 0;
         for (int y = 0; (y < unchecked((starty + scanHeight))); ++y) {
           long inputResult__522_22 = global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(input,
@@ -424,7 +424,7 @@ internal sealed class SampledImageReader {
           } else {
             for (int x = startx; (x < unchecked((startx + scanWidth))); x += currentSubsampling) {
               for (int c = 0; (c < numComponents); c++) {
-                bank[i] = unchecked((sbyte)(tempBytes[unchecked((unchecked((x * numComponents))
+                bank[i] = unchecked((byte)(tempBytes[unchecked((unchecked((x * numComponents))
                   + c))]));
                 ++i;
               }
@@ -506,8 +506,8 @@ internal sealed class SampledImageReader {
             } else {
               padding = 0;
             }
-            sbyte[] srcColorValues = new sbyte[numComponents];
-            sbyte[] alpha = new sbyte[1];
+            byte[] srcColorValues = new byte[numComponents];
+            byte[] alpha = new byte[1];
             for (int y = 0; (y < unchecked((starty + scanHeight))); y++) {
               global::DripSharp.PdfCarton.PageBudget.Check();
               for (int x = 0; (x < unchecked((startx + scanWidth))); x++) {
@@ -523,13 +523,13 @@ internal sealed class SampledImageReader {
                   float output = (dMin + (value * ((float)((dMax - dMin)) / (float)sampleMax)));
                   if (isIndexed) {
                     srcColorValues[c]
-                      = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.Runtime.JavaCompat.MathRoundFloat(output)))));
+                      = unchecked((byte)(unchecked((byte)(global::DripSharp.Runtime.JavaCompat.MathRoundFloat(output)))));
                   } else {
                     int outputByte
                       = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((((float)((output
                       - global::System.Math.Min(dMin, dMax)))
                       / (float)(global::System.Math.Abs((dMax - dMin)))) * 255.0F));
-                    srcColorValues[c] = unchecked((sbyte)(unchecked((sbyte)(outputByte))));
+                    srcColorValues[c] = unchecked((byte)(unchecked((byte)(outputByte))));
                   }
                 }
                 if (((((x >= startx) && (y >= starty))
@@ -541,7 +541,7 @@ internal sealed class SampledImageReader {
                     global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((y - starty)),
                     currentSubsampling), srcColorValues);
                   if ((colorKeyMask! != default!)) {
-                    alpha[0] = unchecked((sbyte)(unchecked((sbyte)((isMasked ? 255 : 0)))));
+                    alpha[0] = unchecked((byte)(unchecked((byte)((isMasked ? 255 : 0)))));
                     global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(colorKeyMask!).SetDataElements(global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((x
                       - startx)), currentSubsampling),
                       global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((y - starty)),

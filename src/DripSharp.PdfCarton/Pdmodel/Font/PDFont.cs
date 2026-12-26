@@ -232,24 +232,24 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike {
 
   protected internal abstract float GetStandard14Width(int code);
 
-  public sbyte[] Encode(string text) {
+  public byte[] Encode(string text) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream @out
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(global::System.Math.Max(32,
       text.Length));
     int offset = 0;
     while ((offset < text.Length)) {
       int codePoint = global::DripSharp.Runtime.JavaCompat.CodePointAt(text, offset);
-      sbyte[] bytes = this.Encode(codePoint);
+      byte[] bytes = this.Encode(codePoint);
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, bytes);
       offset += global::DripSharp.Runtime.JavaCompat.CharacterCharCount(codePoint);
     }
-    return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out);
+    return @out.ToArray();
   }
 
-  protected internal abstract sbyte[] Encode(int unicode);
+  protected internal abstract byte[] Encode(int unicode);
 
   public virtual float GetStringWidth(string text) {
-    sbyte[] bytes = this.Encode(text);
+    byte[] bytes = this.Encode(text);
     global::System.IO.MemoryStream @in
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(bytes);
     float width = 0;

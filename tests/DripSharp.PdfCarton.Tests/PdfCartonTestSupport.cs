@@ -78,7 +78,7 @@ internal static class Support
     internal static global::System.IO.StreamWriter NewFileWriter(
         global::DripSharp.Runtime.JavaFile file) => new(file.OpenPath(), false);
 
-    internal static void WriteAllBytes(string path, sbyte[] values)
+    internal static void WriteAllBytes(string path, byte[] values)
     {
         byte[] bytes = new byte[values.Length];
         global::System.Buffer.BlockCopy(values, 0, bytes, 0, values.Length);
@@ -1032,7 +1032,7 @@ public sealed class JavaRandom
         return (int)(Seed >>> (48 - bits));
     }
 
-    internal void NextBytes(sbyte[] destination)
+    internal void NextBytes(byte[] destination)
     {
         global::System.ArgumentNullException.ThrowIfNull(destination);
         for (int index = 0; index < destination.Length;)
@@ -1042,7 +1042,7 @@ public sealed class JavaRandom
                      destination.Length - index, sizeof(int));
                  remaining-- > 0; value >>= 8)
             {
-                destination[index++] = unchecked((sbyte)value);
+                destination[index++] = unchecked((byte)value);
             }
         }
     }

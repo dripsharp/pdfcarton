@@ -59,7 +59,7 @@ public class RandomAccessReadBufferedFileTest {
     global::DripSharp.Testing.JavaAssertions.True(randomAccessSource.IsEOF(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), randomAccessSource.Read(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
-      randomAccessSource.Read(new sbyte[1], 0, 1), null);
+      randomAccessSource.Read(new byte[1], 0, 1), null);
     randomAccessSource.Dispose();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => { randomAccessSource.Read(); }, global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
@@ -74,17 +74,17 @@ public class RandomAccessReadBufferedFileTest {
       try {
         global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.GetPosition(),
           null);
-        sbyte[] buffer = new sbyte[4];
+        byte[] buffer = new byte[4];
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Read(buffer);
-        global::DripSharp.Testing.JavaAssertions.Equal((int)('0'), (int)(buffer[0]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((int)('3'), (int)(buffer[3]), null);
+        global::DripSharp.Testing.JavaAssertions.Equal((int)('0'), (int)((sbyte)(buffer[0])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal((int)('3'), (int)((sbyte)(buffer[3])), null);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(4), randomAccessSource.GetPosition(),
           null);
         randomAccessSource.Read(buffer, 1, 2);
-        global::DripSharp.Testing.JavaAssertions.Equal((int)('0'), (int)(buffer[0]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((int)('4'), (int)(buffer[1]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((int)('5'), (int)(buffer[2]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((int)('3'), (int)(buffer[3]), null);
+        global::DripSharp.Testing.JavaAssertions.Equal((int)('0'), (int)((sbyte)(buffer[0])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal((int)('4'), (int)((sbyte)(buffer[1])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal((int)('5'), (int)((sbyte)(buffer[2])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal((int)('3'), (int)((sbyte)(buffer[3])), null);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(6), randomAccessSource.GetPosition(),
           null);
       } catch (global::System.Exception __dripsharpCaught_98_31_0) {
@@ -150,7 +150,7 @@ public class RandomAccessReadBufferedFileTest {
           null);
         randomAccessSource.Read();
         randomAccessSource.Read();
-        sbyte[] readBytes = new sbyte[6];
+        byte[] readBytes = new byte[6];
         global::DripSharp.Testing.JavaAssertions.Equal(readBytes.Length,
           ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Read(readBytes),
           null);
@@ -189,7 +189,7 @@ public class RandomAccessReadBufferedFileTest {
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
           ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Peek(), null);
-        sbyte[] readBytes = new sbyte[6];
+        byte[] readBytes = new byte[6];
         global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
           ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Read(readBytes),
           null);
@@ -251,7 +251,7 @@ public class RandomAccessReadBufferedFileTest {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
       global::System.Exception __dripsharpPrimary_204_31_0 = null!;
       try {
-        sbyte[] b = new sbyte[10];
+        byte[] b = new byte[10];
         randomAccessSource.Seek((long)(1));
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).ReadFully(b);
         string s = global::DripSharp.Runtime.JavaCompat.NewString(b,
@@ -273,13 +273,13 @@ public class RandomAccessReadBufferedFileTest {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
       global::System.Exception __dripsharpPrimary_218_31_0 = null!;
       try {
-        sbyte[] b = new sbyte[10];
+        byte[] b = new byte[10];
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).ReadFully(b, 2, 8);
         string s = global::DripSharp.Runtime.JavaCompat.NewString(b, 2, 8,
           global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
         global::DripSharp.Testing.JavaAssertions.Equal("01234567", s, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, (int)(b[0]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, (int)(b[1]), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(b[0])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(b[1])), null);
       } catch (global::System.Exception __dripsharpCaught_218_31_0) {
         __dripsharpPrimary_218_31_0 = __dripsharpCaught_218_31_0;
         throw;
@@ -296,7 +296,7 @@ public class RandomAccessReadBufferedFileTest {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
       global::System.Exception __dripsharpPrimary_233_31_0 = null!;
       try {
-        sbyte[] b = new sbyte[10];
+        byte[] b = new byte[10];
         randomAccessSource.Seek(unchecked((randomAccessSource.Length() - b.Length)));
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).ReadFully(b);
         string s = global::DripSharp.Runtime.JavaCompat.NewString(b,
@@ -318,7 +318,7 @@ public class RandomAccessReadBufferedFileTest {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
       global::System.Exception __dripsharpPrimary_247_31_0 = null!;
       try {
-        sbyte[] b = new sbyte[10];
+        byte[] b = new byte[10];
         randomAccessSource.Seek(unchecked((unchecked((randomAccessSource.Length() - b.Length))
           + 1)));
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.EndOfStreamException>(()
@@ -343,9 +343,9 @@ public class RandomAccessReadBufferedFileTest {
       global::System.Exception __dripsharpPrimary_260_31_0 = null!;
       try {
         int length = (int)(randomAccessSource.Length());
-        sbyte[] b = new sbyte[length];
+        byte[] b = new byte[length];
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).ReadFully(b);
-        sbyte[] allBytes = global::DripSharp.Runtime.JavaCompat.ReadAllBytes(path);
+        byte[] allBytes = global::DripSharp.Runtime.JavaCompat.ReadAllBytes(path);
         global::DripSharp.Testing.JavaAssertions.Equal(allBytes, b, null);
       } catch (global::System.Exception __dripsharpCaught_260_31_0) {
         __dripsharpPrimary_260_31_0 = __dripsharpCaught_260_31_0;
@@ -367,7 +367,7 @@ public class RandomAccessReadBufferedFileTest {
       global::System.Exception __dripsharpPrimary_275_31_0 = null!;
       try {
         int length = (int)(randomAccessSource__275_31.Length());
-        sbyte[] b__278_20 = new sbyte[length];
+        byte[] b__278_20 = new byte[length];
         bufferLen
           = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource__275_31)).Read(b__278_20);
         global::DripSharp.Testing.JavaAssertions.True((unchecked((bufferLen * 2)) < length), null);
@@ -379,7 +379,7 @@ public class RandomAccessReadBufferedFileTest {
           __dripsharpPrimary_275_31_0);
       }
     }
-    sbyte[] expectedBytes; {
+    byte[] expectedBytes; {
       global::System.IO.Stream @is = global::DripSharp.Runtime.JavaCompat.OpenFileInput(file);
       global::System.Exception __dripsharpPrimary_285_26_0 = null!;
       try {
@@ -387,7 +387,7 @@ public class RandomAccessReadBufferedFileTest {
           (long)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(bufferLen, 2)));
         global::DripSharp.Testing.JavaAssertions.Equal(skipped,
           (long)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(bufferLen, 2)), null);
-        expectedBytes = new sbyte[unchecked((bufferLen * 2))];
+        expectedBytes = new byte[unchecked((bufferLen * 2))];
         int actualRead = global::DripSharp.Runtime.JavaCompat.InputStreamRead(@is, expectedBytes, 1,
           unchecked((expectedBytes.Length - 1)));
         global::DripSharp.Testing.JavaAssertions.Equal(unchecked((expectedBytes.Length - 1)),
@@ -405,7 +405,7 @@ public class RandomAccessReadBufferedFileTest {
       try {
         randomAccessSource__293_31.Seek((long)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(bufferLen,
           2)));
-        sbyte[] b__296_20 = new sbyte[unchecked((bufferLen * 2))];
+        byte[] b__296_20 = new byte[unchecked((bufferLen * 2))];
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource__293_31)).ReadFully(b__296_20,
           1, unchecked((b__296_20.Length - 1)));
         global::DripSharp.Testing.JavaAssertions.Equal(expectedBytes, b__296_20, null);
@@ -427,7 +427,7 @@ public class RandomAccessReadBufferedFileTest {
       try {
         global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.GetPosition(),
           null);
-        sbyte[] b = new sbyte[0];
+        byte[] b = new byte[0];
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).ReadFully(b);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.GetPosition(),
           null);

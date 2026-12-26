@@ -28,7 +28,7 @@ global::DripSharp.PdfCarton.IO.RandomAccess {
     if ((unchecked((base.ChunkSize - base.CurrentBufferPointer)) <= 0)) {
       this.ExpandBuffer();
     }
-    base.CurrentBuffer.put(unchecked((sbyte)(unchecked((sbyte)(b)))));
+    base.CurrentBuffer.put(unchecked((byte)(unchecked((byte)(b)))));
     base.CurrentBufferPointer++;
     base.Pointer++;
     if ((base.Pointer > base.Size)) {
@@ -36,11 +36,11 @@ global::DripSharp.PdfCarton.IO.RandomAccess {
     }
   }
 
-  public virtual void Write(sbyte[] b) {
+  public virtual void Write(byte[] b) {
     this.Write(b, 0, b.Length);
   }
 
-  public virtual void Write(sbyte[] b, int off, int len) {
+  public virtual void Write(byte[] b, int off, int len) {
     this.CheckClosed();
     int remain = len;
     int bOff = off;

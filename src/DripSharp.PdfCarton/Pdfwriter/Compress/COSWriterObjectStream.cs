@@ -70,7 +70,7 @@ public class COSWriterObjectStream {
         }
       }
     }
-    sbyte[] offsetsMapBuffer;
+    byte[] offsetsMapBuffer;
     long nextObjectOffset = 0; {
       global::DripSharp.Runtime.JavaByteArrayOutputStream partialOutput__131_36
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
@@ -94,7 +94,7 @@ public class COSWriterObjectStream {
             i__133_22).Length);
         }
         offsetsMapBuffer
-          = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(partialOutput__131_36);
+          = partialOutput__131_36.ToArray();
       } catch (global::System.Exception __dripsharpCaught_131_36_0) {
         __dripsharpPrimary_131_36_0 = __dripsharpCaught_131_36_0;
         throw;
@@ -297,8 +297,8 @@ public class COSWriterObjectStream {
 
   internal class DirectAccessByteArrayOutputStream
   : global::DripSharp.Runtime.JavaByteArrayOutputStream {
-    public virtual sbyte[] GetRawData() {
-      return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(this);
+    public virtual byte[] GetRawData() {
+      return this.ToArray();
     }
 
     private readonly global::DripSharp.PdfCarton.Pdfwriter.Compress.COSWriterObjectStream __outer;

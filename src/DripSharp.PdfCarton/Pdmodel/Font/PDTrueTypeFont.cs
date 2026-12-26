@@ -260,7 +260,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
     return 0;
   }
 
-  protected internal override sbyte[] Encode(int unicode) {
+  protected internal override byte[] Encode(int unicode) {
     if ((base.Encoding != default!)) {
       if (!(base.Encoding.Contains(this.GetGlyphList().CodePointToName(unicode)))) {
         throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.JavaStringFormat("U+%04X is not available in font %s encoding: %s",
@@ -280,7 +280,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
       int code__420_17
         = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(inverted,
         name__406_20));
-      return new sbyte[] { unchecked((sbyte)(unchecked((sbyte)(code__420_17)))) };
+      return new byte[] { unchecked((byte)(unchecked((byte)(code__420_17)))) };
     } else {
       string name__426_20 = this.GetGlyphList().CodePointToName(unicode);
       if (!(this.ttf.HasGlyph(name__426_20))) {
@@ -294,7 +294,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
         throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.JavaStringFormat("U+%04X is not available in font %s encoding",
           unicode, this.GetName()));
       }
-      return new sbyte[] { unchecked((sbyte)(unchecked((sbyte)((int)code__435_21)))) };
+      return new byte[] { unchecked((byte)(unchecked((byte)((int)code__435_21)))) };
     }
   }
 
@@ -523,7 +523,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
   private global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser getParser(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     bool isEmbedded) {
     long startPos = randomAccessRead.GetPosition();
-    sbyte[] tagBytes = new sbyte[4];
+    byte[] tagBytes = new byte[4];
     int remainingBytes = tagBytes.Length;
     int amountRead;
     while (((amountRead = randomAccessRead.Read(tagBytes, unchecked((tagBytes.Length

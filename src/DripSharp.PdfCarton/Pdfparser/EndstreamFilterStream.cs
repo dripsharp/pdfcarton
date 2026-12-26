@@ -19,11 +19,11 @@ internal class EndstreamFilterStream {
 
   private long length = 0;
 
-  public virtual void Filter(sbyte[] b, int off, int len) {
+  public virtual void Filter(byte[] b, int off, int len) {
     if (((this.pos == 0) && (len > 10))) {
       this.mustFilter = false;
       for (int i = 0; (i < 10); ++i) {
-        if ((((int)(b[i]) < 9) || ((((int)(b[i]) > 10) && ((int)(b[i]) < 32)) && ((int)(b[i])
+        if ((((int)((sbyte)(b[i])) < 9) || ((((int)((sbyte)(b[i])) > 10) && ((int)((sbyte)(b[i])) < 32)) && ((int)(b[i])
           != 13)))) {
           this.mustFilter = true;
           break;

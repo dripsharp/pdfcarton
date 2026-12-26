@@ -456,7 +456,7 @@ public class CCITTFactoryTest {
   }
 
   internal virtual void testFillOrder2() {
-    sbyte[] ba; {
+    byte[] ba; {
       global::System.IO.Stream @is
         = global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         "https://issues.apache.org/jira/secure/attachment/12558110/Wing.tif")));

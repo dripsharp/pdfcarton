@@ -85,7 +85,7 @@ internal sealed class JavaX509CertificateHolder
 {
     private readonly X509Certificate2 certificate;
 
-    public JavaX509CertificateHolder(sbyte[] encoded)
+    public JavaX509CertificateHolder(byte[] encoded)
     {
         ArgumentNullException.ThrowIfNull(encoded);
         certificate = new X509Certificate2(
@@ -179,20 +179,20 @@ internal static class PdfCartonCrypto
         }
     }
 
-    public static sbyte[] GetEncoded(X509Certificate2 certificate)
+    public static byte[] GetEncoded(X509Certificate2 certificate)
     {
         ArgumentNullException.ThrowIfNull(certificate);
-        return JavaCompat.ToSignedBytes(certificate.RawData);
+        return JavaCompat.CopyBytes(certificate.RawData);
     }
 
-    public static sbyte[] GetTbsCertificate(X509Certificate2 certificate)
+    public static byte[] GetTbsCertificate(X509Certificate2 certificate)
     {
         ArgumentNullException.ThrowIfNull(certificate);
         var certificateReader = new AsnReader(
             certificate.RawData, AsnEncodingRules.DER);
         var sequence = certificateReader.ReadSequence();
         var tbsCertificate = sequence.ReadEncodedValue().ToArray();
-        return JavaCompat.ToSignedBytes(tbsCertificate);
+        return JavaCompat.CopyBytes(tbsCertificate);
     }
 
     public static AsymmetricAlgorithm GetPublicKey(X509Certificate2 certificate)
@@ -295,10 +295,10 @@ internal sealed class JavaAsn1InputStream : IDisposable
 {
     private readonly byte[] encoded;
 
-    public JavaAsn1InputStream(sbyte[] encoded)
+    public JavaAsn1InputStream(byte[] encoded)
     {
         ArgumentNullException.ThrowIfNull(encoded);
-        this.encoded = JavaCompat.ToUnsignedBytes(encoded);
+        this.encoded = JavaCompat.CopyBytes(encoded);
     }
 
     public JavaAsn1Primitive ReadObject() => new(encoded);
@@ -322,10 +322,10 @@ internal sealed class JavaAsn1ObjectIdentifier : JavaAsn1Primitive
 
 internal sealed class JavaDerOctetString : JavaAsn1Primitive
 {
-    public JavaDerOctetString(sbyte[] contents)
+    public JavaDerOctetString(byte[] contents)
     {
         ArgumentNullException.ThrowIfNull(contents);
-        Contents = JavaCompat.ToUnsignedBytes(contents);
+        Contents = JavaCompat.CopyBytes(contents);
     }
 
     internal byte[] Contents { get; }
@@ -712,7 +712,7 @@ internal sealed class JavaRecipientInformation
 
     public JavaRecipientId GetRid() => recipientId;
 
-    public sbyte[] GetContent(JavaJceKeyTransEnvelopedRecipient recipient)
+    public byte[] GetContent(JavaJceKeyTransEnvelopedRecipient recipient)
     {
         if (recipient.PrivateKey is not RSA rsa)
             throw new CryptographicException(
@@ -732,7 +732,7 @@ internal sealed class JavaRecipientInformation
         algorithm.Mode = CipherMode.CBC;
         algorithm.Padding = PaddingMode.PKCS7;
         using var decryptor = algorithm.CreateDecryptor();
-        return JavaCompat.ToSignedBytes(
+        return JavaCompat.CopyBytes(
             decryptor.TransformFinalBlock(
                 encryptedContent, 0, encryptedContent.Length));
     }
@@ -756,10 +756,10 @@ internal sealed class JavaCmsEnvelopedData
 {
     private readonly JavaRecipientInformationStore recipientInfos;
 
-    public JavaCmsEnvelopedData(sbyte[] encoded)
+    public JavaCmsEnvelopedData(byte[] encoded)
     {
         ArgumentNullException.ThrowIfNull(encoded);
-        var unsigned = JavaCompat.ToUnsignedBytes(encoded);
+        var unsigned = JavaCompat.CopyBytes(encoded);
         var cms = new EnvelopedCms();
         cms.Decode(unsigned);
         if (cms.RecipientInfos.Count == 0)
@@ -924,7 +924,7 @@ public sealed class JavaImageInputStream : IDisposable
         return result;
     }
 
-    public int Read(sbyte[] destination)
+    public int Read(byte[] destination)
     {
         ArgumentNullException.ThrowIfNull(destination);
         AlignToByte();
@@ -932,7 +932,7 @@ public sealed class JavaImageInputStream : IDisposable
         if (available <= 0) return -1;
         for (var index = 0; index < available; index++)
         {
-            destination[index] = unchecked((sbyte)data[bitPosition / 8 + index]);
+            destination[index] = unchecked((byte)data[bitPosition / 8 + index]);
         }
         bitPosition += available * 8L;
         return available;
@@ -1771,7 +1771,7 @@ public sealed class JavaDataBufferByte : JavaDataBuffer
     {
     }
 
-    public sbyte[] GetData() => Raster.GetByteData();
+    public byte[] GetData() => Raster.GetByteData();
 }
 
 public sealed class JavaDataBufferUShort : JavaDataBuffer
@@ -1893,7 +1893,7 @@ internal ref struct PdfCartonPixels
     // interleaved byte samples of a width x height raster: band b of pixel
     // (x, y) lands at (y * width + x) * bands + bandOffsets[b]. Bands are gray,
     // or red, green, blue and alpha. False for formats Get converts.
-    internal bool TryCopyComponents(int width, int height, Span<sbyte> samples, int[] bandOffsets)
+    internal bool TryCopyComponents(int width, int height, Span<byte> samples, int[] bandOffsets)
     {
         var bands = bandOffsets.Length;
         if (width != info.Width || height != info.Height ||
@@ -1907,7 +1907,7 @@ internal ref struct PdfCartonPixels
                 var input = bytes.Slice(y * rowBytes, width);
                 var output = samples.Slice(y * width);
                 for (var x = 0; x < width; x++)
-                    output[x + bandOffsets[0]] = unchecked((sbyte)input[x]);
+                    output[x + bandOffsets[0]] = unchecked((byte)input[x]);
             }
             return true;
         }
@@ -1926,11 +1926,11 @@ internal ref struct PdfCartonPixels
             var output = samples.Slice(y * width * bands, width * bands);
             for (int x = 0, source = 0, target = 0; x < width; x++, source += 4, target += bands)
             {
-                output[target + red] = unchecked((sbyte)input[source + redIndex]);
-                output[target + green] = unchecked((sbyte)input[source + 1]);
-                output[target + blue] = unchecked((sbyte)input[source + blueIndex]);
+                output[target + red] = unchecked((byte)input[source + redIndex]);
+                output[target + green] = unchecked((byte)input[source + 1]);
+                output[target + blue] = unchecked((byte)input[source + blueIndex]);
                 if (alpha >= 0)
-                    output[target + alpha] = opaque ? (sbyte)-1 : unchecked((sbyte)input[source + 3]);
+                    output[target + alpha] = opaque ? (byte)0xFF : unchecked((byte)input[source + 3]);
             }
         }
         return true;
@@ -2262,7 +2262,7 @@ internal sealed class PdfCartonBitmapView
 
     private readonly PdfCartonImage bitmap;
     private readonly int[]? ints;
-    private readonly sbyte[]? bytes;
+    private readonly byte[]? bytes;
     private readonly int width;
     private readonly int height;
     private readonly int rowBytes;
@@ -2275,7 +2275,7 @@ internal sealed class PdfCartonBitmapView
         this.bitmap = bitmap;
         var pixels = bitmap.Storage;
         ints = pixels as int[];
-        bytes = pixels as sbyte[];
+        bytes = pixels as byte[];
         width = bitmap.Width;
         height = bitmap.Height;
         bytesPerPixel = bitmap.BytesPerPixel;
@@ -2319,7 +2319,7 @@ internal sealed class PdfCartonBitmapView
         if (colorType == SKColorType.Gray8 && bytes is not null &&
             color.Red == color.Green && color.Red == color.Blue)
         {
-            bytes[offset] = unchecked((sbyte)color.Red);
+            bytes[offset] = unchecked((byte)color.Red);
         }
         else if (colorType is SKColorType.Bgra8888 or SKColorType.Rgba8888 && ints is not null)
         {
@@ -2451,7 +2451,7 @@ public sealed class JavaRaster
         var length = checked(width * height * bands);
         storage = dataType switch
         {
-            PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE => new sbyte[length],
+            PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE => new byte[length],
             PdfCartonFontCompat.DATA_BUFFER_TYPE_USHORT => new short[length],
             _ => new int[length]
         };
@@ -2461,7 +2461,7 @@ public sealed class JavaRaster
         int width,
         int height,
         int packedPixelBits,
-        sbyte[] packedData)
+        byte[] packedData)
     {
         if (packedPixelBits is not 1 and not 2 and not 4)
             throw new ArgumentOutOfRangeException(nameof(packedPixelBits));
@@ -2483,10 +2483,10 @@ public sealed class JavaRaster
             width,
             height,
             pixelBits,
-            new sbyte[checked((width * pixelBits + 7) / 8 * height)]);
+            new byte[checked((width * pixelBits + 7) / 8 * height)]);
 
     // Wraps rows of (width * pixelBits + 7) / 8 bytes without copying them.
-    internal static JavaRaster Packed(int width, int height, int pixelBits, sbyte[] data) =>
+    internal static JavaRaster Packed(int width, int height, int pixelBits, byte[] data) =>
         new(width, height, pixelBits, data);
 
     // Java's SinglePixelPackedSampleModel, as DirectColorModel's compatible
@@ -2532,7 +2532,7 @@ public sealed class JavaRaster
     {
         ArgumentNullException.ThrowIfNull(bitmap);
         var scanlineStride = checked((bitmap.Width + 7) / 8);
-        var data = new sbyte[checked(scanlineStride * bitmap.Height)];
+        var data = new byte[checked(scanlineStride * bitmap.Height)];
         using var access = new PdfCartonPixels(bitmap);
         for (var y = 0; y < bitmap.Height; y++)
         {
@@ -2541,7 +2541,7 @@ public sealed class JavaRaster
                 if (access.Get(x, y).Red < 128) continue;
                 var index = y * scanlineStride + x / 8;
                 data[index] = unchecked(
-                    (sbyte)(unchecked((byte)data[index]) | 1 << (7 - x % 8)));
+                    (byte)(unchecked((byte)data[index]) | 1 << (7 - x % 8)));
             }
         }
         return new JavaRaster(bitmap.Width, bitmap.Height, 1, data);
@@ -2619,7 +2619,7 @@ public sealed class JavaRaster
                 Width,
                 Height,
                 packedPixelBits,
-                (sbyte[])storage!.Clone());
+                (byte[])storage!.Clone());
         }
         if (bitMasks is not null)
             return new JavaRaster(Width, Height, bitMasks, (int[])storage!.Clone());
@@ -2629,7 +2629,7 @@ public sealed class JavaRaster
             Height,
             NumberOfBands,
             bandOffsets);
-        if (bitmap is not null && storage is null && copy.storage is sbyte[] samples)
+        if (bitmap is not null && storage is null && copy.storage is byte[] samples)
         {
             using var access = new PdfCartonPixels(bitmap);
             if (access.TryCopyComponents(Width, Height, samples, bandOffsets))
@@ -2744,7 +2744,7 @@ public sealed class JavaRaster
             {
                 var index = StorageIndex(x, row, band);
                 for (var column = 0; column < width; column++, index += pixelStride)
-                    bytes[index] = unchecked((sbyte)samples[offset++]);
+                    bytes[index] = unchecked((byte)samples[offset++]);
             }
             return;
         }
@@ -2831,7 +2831,7 @@ public sealed class JavaRaster
     }
 
     // The byte array of a raster holding one byte a sample, else null.
-    private sbyte[]? InterleavedBytes => packedPixelBits == 0 ? storage as sbyte[] : null;
+    private byte[]? InterleavedBytes => packedPixelBits == 0 ? storage as byte[] : null;
 
     // Managed samples back this raster: an array-backed raster or a bitmap
     // view whose storage GetByteData/GetUShortData materialized.
@@ -2846,7 +2846,7 @@ public sealed class JavaRaster
         var rowStart = y * scanlineStride;
         if (packedPixelBits != 0)
         {
-            var packed = (sbyte[])storage!;
+            var packed = (byte[])storage!;
             var mask = (1 << packedPixelBits) - 1;
             for (var x = 0; x < width; x++)
             {
@@ -2870,7 +2870,7 @@ public sealed class JavaRaster
         }
         switch (storage)
         {
-            case sbyte[] bytes:
+            case byte[] bytes:
                 for (var x = 0; x < width; x++, rowStart += pixelStride)
                     for (var band = 0; band < numberOfBands; band++)
                         samples[offset++] = unchecked((byte)bytes[rowStart + bandOffsets[band]]);
@@ -2972,7 +2972,7 @@ public sealed class JavaRaster
             return values;
         }
 
-        var bytes = output as sbyte[] ?? new sbyte[length];
+        var bytes = output as byte[] ?? new byte[length];
         if (bytes.Length < length) throw new IndexOutOfRangeException();
         var byteOffset = 0;
         if (view is not null && storage is null)
@@ -2983,7 +2983,7 @@ public sealed class JavaRaster
                 {
                     var color = view.Get(column, row);
                     for (var band = 0; band < NumberOfBands; band++)
-                        bytes[byteOffset++] = unchecked((sbyte)Component(color, band));
+                        bytes[byteOffset++] = unchecked((byte)Component(color, band));
                 }
             }
             return bytes;
@@ -2994,7 +2994,7 @@ public sealed class JavaRaster
             {
                 for (var band = 0; band < NumberOfBands; band++)
                 {
-                    bytes[byteOffset++] = unchecked((sbyte)GetComponent(column, row, band));
+                    bytes[byteOffset++] = unchecked((byte)GetComponent(column, row, band));
                 }
             }
         }
@@ -3039,15 +3039,15 @@ public sealed class JavaRaster
                     int red = bandOffsets[0], green = bandOffsets[1], blue = bandOffsets[2];
                     for (var column = 0; column < width; column++, index += pixelStride, offset += 3)
                     {
-                        bytes[index + red] = unchecked((sbyte)pixels[offset]);
-                        bytes[index + green] = unchecked((sbyte)pixels[offset + 1]);
-                        bytes[index + blue] = unchecked((sbyte)pixels[offset + 2]);
+                        bytes[index + red] = unchecked((byte)pixels[offset]);
+                        bytes[index + green] = unchecked((byte)pixels[offset + 1]);
+                        bytes[index + blue] = unchecked((byte)pixels[offset + 2]);
                     }
                     continue;
                 }
                 for (var column = 0; column < width; column++, index += pixelStride)
                     foreach (var bandOffset in bandOffsets)
-                        bytes[index + bandOffset] = unchecked((sbyte)pixels[offset++]);
+                        bytes[index + bandOffset] = unchecked((byte)pixels[offset++]);
             }
             return;
         }
@@ -3108,7 +3108,7 @@ public sealed class JavaRaster
         {
             var length = values switch
             {
-                sbyte[] bytes => bytes.Length,
+                byte[] bytes => bytes.Length,
                 short[] words => words.Length,
                 int[] integers => integers.Length,
                 _ => 0
@@ -3117,7 +3117,7 @@ public sealed class JavaRaster
                 throw new ArgumentException("Raster data elements do not match its transfer type.");
             byte Value(int band) => values switch
             {
-                sbyte[] bytes => unchecked((byte)bytes[band]),
+                byte[] bytes => unchecked((byte)bytes[band]),
                 short[] words => unchecked((byte)words[band]),
                 int[] integers => unchecked((byte)integers[band]),
                 _ => throw new ArgumentException("Unsupported raster data elements.")
@@ -3140,7 +3140,7 @@ public sealed class JavaRaster
 
         switch (values)
         {
-            case sbyte[] bytes when bytes.Length >= NumberOfBands:
+            case byte[] bytes when bytes.Length >= NumberOfBands:
                 for (var band = 0; band < NumberOfBands; band++)
                     SetComponent(x, y, band, unchecked((byte)bytes[band]));
                 return;
@@ -3232,7 +3232,7 @@ public sealed class JavaRaster
     internal int GetStorageElement(int index)
     {
         if ((uint)index >= (uint)StorageSize) throw new IndexOutOfRangeException();
-        if (storage is sbyte[] bytes) return unchecked((byte)bytes[index]);
+        if (storage is byte[] bytes) return unchecked((byte)bytes[index]);
         if (storage is short[] words) return unchecked((ushort)words[index]);
         if (storage is int[] integers) return integers[index];
         var color = view!.Get(index % width, index / width);
@@ -3280,7 +3280,7 @@ public sealed class JavaRaster
             var index = y * scanlineStride + bitOffset / 8;
             var shift = 8 - packedPixelBits - bitOffset % 8;
             var mask = (1 << packedPixelBits) - 1;
-            return unchecked((byte)((sbyte[])storage!)[index]) >> shift & mask;
+            return unchecked((byte)((byte[])storage!)[index]) >> shift & mask;
         }
         if (bitMasks is not null)
         {
@@ -3298,7 +3298,7 @@ public sealed class JavaRaster
         if ((uint)band >= (uint)NumberOfBands) throw new IndexOutOfRangeException();
         if (packedPixelBits != 0)
         {
-            var bytes = (sbyte[])storage!;
+            var bytes = (byte[])storage!;
             var bitOffset = x * packedPixelBits;
             var index = y * scanlineStride + bitOffset / 8;
             var shift = 8 - packedPixelBits - bitOffset % 8;
@@ -3306,7 +3306,7 @@ public sealed class JavaRaster
             var mask = componentMask << shift;
             var current = unchecked((byte)bytes[index]);
             bytes[index] = unchecked(
-                (sbyte)(current & ~mask | (value & componentMask) << shift));
+                (byte)(current & ~mask | (value & componentMask) << shift));
             return;
         }
         if (bitMasks is not null)
@@ -3332,8 +3332,8 @@ public sealed class JavaRaster
     {
         switch (storage)
         {
-            case sbyte[] bytes:
-                bytes[index] = unchecked((sbyte)value);
+            case byte[] bytes:
+                bytes[index] = unchecked((byte)value);
                 break;
             case short[] words:
                 words[index] = unchecked((short)value);
@@ -3365,17 +3365,17 @@ public sealed class JavaRaster
     // view's samples move into a managed array once; for an image's retained
     // raster that array becomes the image's storage, as in Java
     // (PdfCartonFontCompat.ExposeSamples).
-    internal sbyte[] GetByteData()
+    internal byte[] GetByteData()
     {
         if (TransferType == PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE &&
-            ExposedPixelArray() is sbyte[] pixels)
+            ExposedPixelArray() is byte[] pixels)
             return pixels;
         if (storage is null)
         {
             MaterializeStorage(PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE);
-            if (storage is sbyte[] samples) PdfCartonFontCompat.ExposeSamples(bitmap!, this, samples);
+            if (storage is byte[] samples) PdfCartonFontCompat.ExposeSamples(bitmap!, this, samples);
         }
-        return storage as sbyte[]
+        return storage as byte[]
             ?? throw new InvalidOperationException("Raster is not byte-backed.");
     }
 
@@ -3424,10 +3424,10 @@ public sealed class JavaRaster
         if (bitmap is null || TransferType != dataType)
             throw new InvalidOperationException("Raster storage type does not match.");
         storage = dataType == PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE
-            ? new sbyte[checked(Width * Height * NumberOfBands)]
+            ? new byte[checked(Width * Height * NumberOfBands)]
             : new short[checked(Width * Height * NumberOfBands)];
         using var access = new PdfCartonPixels(bitmap);
-        if (storage is sbyte[] samples &&
+        if (storage is byte[] samples &&
             access.TryCopyComponents(Width, Height, samples, bandOffsets))
             return;
         for (var y = 0; y < Height; y++)
@@ -3940,16 +3940,16 @@ public sealed class JavaColorConvertOp
 
 public sealed class JavaLookupTable
 {
-    private readonly sbyte[] values;
+    private readonly byte[] values;
 
-    public JavaLookupTable(int offset, sbyte[] values)
+    public JavaLookupTable(int offset, byte[] values)
     {
         if (offset < 0) throw new ArgumentOutOfRangeException(nameof(offset));
         ArgumentNullException.ThrowIfNull(values);
         if (values.Length == 0)
             throw new ArgumentException("Lookup table cannot be empty.", nameof(values));
         Offset = offset;
-        this.values = (sbyte[])values.Clone();
+        this.values = (byte[])values.Clone();
     }
 
     private int Offset { get; }
@@ -4294,14 +4294,14 @@ public sealed class JavaIccProfile
 
     private readonly PdfCartonIccProfileData profile;
 
-    internal JavaIccProfile(sbyte[] data)
+    internal JavaIccProfile(byte[] data)
     {
         profile = new PdfCartonIccProfileData(data);
     }
 
-    public sbyte[] GetData() => profile.GetData();
+    public byte[] GetData() => profile.GetData();
 
-    public sbyte[] GetData(int tag) =>
+    public byte[] GetData(int tag) =>
         tag == icSigHead ? profile.GetHeader() : profile.GetTag(tag);
 
     public int GetProfileClass() => profile.DeviceClassSignature switch
@@ -4670,9 +4670,9 @@ public class JavaColorModel
     internal JavaColorModel(
         int pixelBits,
         int mapSize,
-        sbyte[] red,
-        sbyte[] green,
-        sbyte[] blue)
+        byte[] red,
+        byte[] green,
+        byte[] blue)
         : this(pixelBits, mapSize, red, green, blue, null)
     {
     }
@@ -4684,10 +4684,10 @@ public class JavaColorModel
     internal JavaColorModel(
         int pixelBits,
         int mapSize,
-        sbyte[] red,
-        sbyte[] green,
-        sbyte[] blue,
-        sbyte[]? alpha)
+        byte[] red,
+        byte[] green,
+        byte[] blue,
+        byte[]? alpha)
     {
         if (pixelBits is <= 0 or > 16)
             throw new ArgumentOutOfRangeException(nameof(pixelBits));
@@ -5057,7 +5057,7 @@ public class JavaColorModel
         {
             var paletteIndex = pixel switch
             {
-                sbyte[] bytes when bytes.Length > 0 => unchecked((byte)bytes[0]),
+                byte[] bytes when bytes.Length > 0 => unchecked((byte)bytes[0]),
                 short[] words when words.Length > 0 => unchecked((ushort)words[0]),
                 int[] values when values.Length > 0 => values[0],
                 _ => throw new ArgumentException(
@@ -5127,7 +5127,7 @@ public class JavaColorModel
                 : Math.Pow(2d, explicitComponentBits[component]) - 1d;
             components[offset + component] = pixel switch
             {
-                sbyte[] bytes when component < bytes.Length =>
+                byte[] bytes when component < bytes.Length =>
                     (float)(unchecked((byte)bytes[component]) / maximum),
                 short[] words when component < words.Length =>
                     (float)(unchecked((ushort)words[component]) / maximum),
@@ -5176,9 +5176,9 @@ public class JavaColorModel
                 wide[0] = unchecked((short)closestIndex);
                 return wide;
             }
-            var indexed = pixel as sbyte[] ?? new sbyte[1];
+            var indexed = pixel as byte[] ?? new byte[1];
             if (indexed.Length == 0) throw new IndexOutOfRangeException();
-            indexed[0] = unchecked((sbyte)closestIndex);
+            indexed[0] = unchecked((byte)closestIndex);
             return indexed;
         }
 
@@ -5258,7 +5258,7 @@ public class JavaColorModel
             return values;
         }
 
-        var bytes = pixel as sbyte[] ?? new sbyte[NumberOfComponents];
+        var bytes = pixel as byte[] ?? new byte[NumberOfComponents];
         if (bytes.Length < NumberOfComponents) throw new IndexOutOfRangeException();
         for (var component = 0; component < NumberOfComponents; component++)
         {
@@ -5267,7 +5267,7 @@ public class JavaColorModel
                 : explicitComponentBits is null
                 ? 255f
                 : (float)(Math.Pow(2d, explicitComponentBits[component]) - 1d);
-            bytes[component] = unchecked((sbyte)(int)JavaCompat.Round(
+            bytes[component] = unchecked((byte)(int)JavaCompat.Round(
                 JavaCompat.Clamp(components[offset + component], 0f, 1f) * maximum));
         }
         return bytes;
@@ -5366,7 +5366,7 @@ public class JavaColorModel
         var words = transferType == PdfCartonFontCompat.DATA_BUFFER_TYPE_USHORT
             ? new short[bands]
             : null;
-        var bytes = new sbyte[bands];
+        var bytes = new byte[bands];
         object Element(int sample)
         {
             if (words is not null)
@@ -5374,7 +5374,7 @@ public class JavaColorModel
                 words.AsSpan().Fill(unchecked((short)sample));
                 return words;
             }
-            bytes.AsSpan().Fill(unchecked((sbyte)sample));
+            bytes.AsSpan().Fill(unchecked((byte)sample));
             return bytes;
         }
 
@@ -9753,8 +9753,8 @@ internal static class PdfCartonFontCompat
         // Set by ExposeSamples: Raster's exposed sample array, and a copy of
         // the samples the native pixels show (MarkRendered keeps it current).
         // Used under a lock on this instance.
-        internal sbyte[]? ExposedSamples;
-        internal sbyte[]? RenderedSamples;
+        internal byte[]? ExposedSamples;
+        internal byte[]? RenderedSamples;
         // Without ColorModel or Transparency (a decoded image, whose decoder
         // colour model is unknown), the transparency classified from the
         // pixels on first use; 0 until then. Written under a lock on this
@@ -10868,7 +10868,7 @@ internal static class PdfCartonFontCompat
                 var input = pixels.Slice(y * rowBytes, bitmap.Width * 4);
                 var output = alpha.AsSpan(y * bitmap.Width, bitmap.Width);
                 for (var x = 0; x < output.Length; x++)
-                    output[x] = unchecked((sbyte)(opaque ? byte.MaxValue : input[x * 4 + 3]));
+                    output[x] = unchecked((byte)(opaque ? byte.MaxValue : input[x * 4 + 3]));
             }
             GC.KeepAlive(bitmap);
             return raster;
@@ -11197,7 +11197,7 @@ internal static class PdfCartonFontCompat
     // now on it is, as a CreateImage raster is (DetachedRaster): native
     // drawing is copied into it, and every Publish renders the samples
     // written through the array since the last one (RenderChangedSamples).
-    internal static void ExposeSamples(PdfCartonImage bitmap, JavaRaster raster, sbyte[] samples)
+    internal static void ExposeSamples(PdfCartonImage bitmap, JavaRaster raster, byte[] samples)
     {
         if (!ImageMetadataByBitmap.TryGetValue(bitmap, out var metadata) ||
             !ReferenceEquals(metadata.Raster, raster) || metadata.ColorModel is null)
@@ -11205,7 +11205,7 @@ internal static class PdfCartonFontCompat
         lock (metadata)
         {
             metadata.ExposedSamples = samples;
-            metadata.RenderedSamples = (sbyte[])samples.Clone();
+            metadata.RenderedSamples = (byte[])samples.Clone();
             metadata.DetachedRaster = true;
         }
         PdfCartonBitmapView.SetRefresh(bitmap, () => RenderChangedSamples(bitmap, raster));
@@ -11499,7 +11499,7 @@ internal static class PdfCartonFontCompat
     {
         private const int ElementLength = JavaColorSpace.MaximumComponents + 1;
 
-        [ThreadStatic] private static sbyte[]? bytes;
+        [ThreadStatic] private static byte[]? bytes;
         [ThreadStatic] private static short[]? words;
         [ThreadStatic] private static int[]? ints;
         [ThreadStatic] internal static float[]? Components;
@@ -11512,7 +11512,7 @@ internal static class PdfCartonFontCompat
             {
                 DATA_BUFFER_TYPE_USHORT => words ??= new short[ElementLength],
                 DATA_BUFFER_TYPE_INT => ints ??= new int[ElementLength],
-                _ => bytes ??= new sbyte[ElementLength]
+                _ => bytes ??= new byte[ElementLength]
             };
     }
 
@@ -11783,7 +11783,7 @@ internal static class PdfCartonFontCompat
             System.IO.Compression.CompressionMode.Decompress);
         using var profile = new MemoryStream();
         gzip.CopyTo(profile);
-        return new JavaIccProfile(ToSignedBytes(profile.ToArray()));
+        return new JavaIccProfile(profile.ToArray());
     }
 
     // As Java's ColorSpace.getInstance, each standard space is one shared
@@ -11857,9 +11857,9 @@ internal static class PdfCartonFontCompat
     internal static JavaColorModel IndexColorModel(
         int pixelBits,
         int mapSize,
-        sbyte[] red,
-        sbyte[] green,
-        sbyte[] blue) =>
+        byte[] red,
+        byte[] green,
+        byte[] blue) =>
         new(pixelBits, mapSize, red, green, blue);
 
     internal static JavaIccProfile GetIccProfile(Stream stream)
@@ -11867,10 +11867,10 @@ internal static class PdfCartonFontCompat
         ArgumentNullException.ThrowIfNull(stream);
         using var buffer = new MemoryStream();
         stream.CopyTo(buffer);
-        return GetIccProfile(ToSignedBytes(buffer.ToArray()));
+        return GetIccProfile(buffer.ToArray());
     }
 
-    internal static JavaIccProfile GetIccProfile(sbyte[] data)
+    internal static JavaIccProfile GetIccProfile(byte[] data)
     {
         ArgumentNullException.ThrowIfNull(data);
         try
@@ -11881,13 +11881,6 @@ internal static class PdfCartonFontCompat
         {
             throw new ArgumentException("Invalid ICC Profile Data", exception);
         }
-    }
-
-    private static sbyte[] ToSignedBytes(byte[] bytes)
-    {
-        var result = new sbyte[bytes.Length];
-        for (var index = 0; index < bytes.Length; index++) result[index] = unchecked((sbyte)bytes[index]);
-        return result;
     }
 
     // The type of a decoded bitmap, whose colour model (and so transparency)
@@ -12145,7 +12138,7 @@ internal static class PdfCartonFontCompat
         return components;
     }
 
-    internal static sbyte CharacterDirectionality(int codePoint)
+    internal static byte CharacterDirectionality(int codePoint)
     {
         var bidiClass = BidiUnicodeData.GetBiDiClass(checked((uint)codePoint));
         return bidiClass switch
@@ -12153,7 +12146,7 @@ internal static class PdfCartonFontCompat
             BidiClass.LeftToRight => 0,
             BidiClass.RightToLeft => 1,
             BidiClass.ArabicLetter => 2,
-            _ => -1
+            _ => 0xFF
         };
     }
 

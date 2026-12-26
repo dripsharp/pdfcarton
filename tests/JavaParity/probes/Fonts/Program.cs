@@ -274,7 +274,7 @@ internal static class Program
             new CMapParser().Parse(
                 new RandomAccessReadBuffer(
                     System.Text.Encoding.ASCII.GetBytes(directZeroSource)
-                        .Select(value => unchecked((sbyte)value))
+                        .Select(value => unchecked((byte)value))
                         .ToArray()));
         Observe(
             "cmap",
@@ -953,8 +953,8 @@ internal static class Program
                 "FontBox inaccessible-directory adapter did not match File.listFiles().");
     }
 
-    private static sbyte[] ToSigned(IEnumerable<byte> values) =>
-        values.Select(value => unchecked((sbyte)value)).ToArray();
+    private static byte[] ToSigned(IEnumerable<byte> values) =>
+        values.Select(value => unchecked((byte)value)).ToArray();
 
     private static List<int> GlyphIds(CmapLookup cmap, string text) =>
         text.Select(character => cmap.GetGlyphId(character)).ToList();
@@ -1081,10 +1081,10 @@ internal static class Program
                     writable: false))));
     }
 
-    private static sbyte[] Bytes(params int[] values) =>
-        values.Select(value => unchecked((sbyte)value)).ToArray();
+    private static byte[] Bytes(params int[] values) =>
+        values.Select(value => unchecked((byte)value)).ToArray();
 
-    private static string Unsigned(IEnumerable<sbyte> values) =>
+    private static string Unsigned(IEnumerable<byte> values) =>
         string.Join(",", values.Select(value => unchecked((byte)value)));
 
     private static string NumberList(System.Collections.IEnumerable values) =>

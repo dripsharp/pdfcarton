@@ -13,7 +13,7 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
 
   private int[] endPtsOfContours = null!;
 
-  private sbyte[] flags = null!;
+  private byte[] flags = null!;
 
   private short[] xCoordinates = null!;
 
@@ -38,7 +38,7 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
       return;
     }
     this.pointCount = unchecked((lastEndPt + 1));
-    this.flags = new sbyte[this.pointCount];
+    this.flags = new byte[this.pointCount];
     this.xCoordinates = new short[this.pointCount];
     this.yCoordinates = new short[this.pointCount];
     int instructionCount = bais.ReadUnsignedShort();
@@ -51,7 +51,7 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
     return this.endPtsOfContours[i];
   }
 
-  public override sbyte GetFlags(int i) {
+  public override byte GetFlags(int i) {
     return this.flags[i];
   }
 
@@ -125,7 +125,7 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
 
   private void readFlags(int flagCount, global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream bais) {
     for (int index = 0; (index < flagCount); index++) {
-      this.flags[index] = unchecked((sbyte)(unchecked((sbyte)(bais.ReadUnsignedByte()))));
+      this.flags[index] = unchecked((byte)(unchecked((byte)(bais.ReadUnsignedByte()))));
       if (((this.flags[index] & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDescript.Repeat) != 0)) {
         int repeats = bais.ReadUnsignedByte();
         for (int i = 1; (i <= repeats); i++) {
@@ -133,7 +133,7 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
             throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("repeat count (",
               repeats), ") higher than remaining space"));
           }
-          this.flags[unchecked((index + i))] = unchecked((sbyte)(this.flags[index]));
+          this.flags[unchecked((index + i))] = unchecked((byte)(this.flags[index]));
         }
         index += repeats;
       }

@@ -11,9 +11,9 @@ namespace DripSharp.PdfCarton.Pdfwriter;
 public class ContentStreamWriter {
   private readonly global::System.IO.Stream output = null!;
 
-  public static readonly sbyte[] Space;
+  public static readonly byte[] Space;
 
-  public static readonly sbyte[] Eol;
+  public static readonly byte[] Eol;
 
   public ContentStreamWriter(global::System.IO.Stream @out) {
     this.output = @out;
@@ -175,7 +175,7 @@ public class ContentStreamWriter {
   }
 
   static ContentStreamWriter() {
-    Space = new sbyte[] { unchecked((sbyte)(32)) };
-    Eol = new sbyte[] { unchecked((sbyte)(10)) };
+    Space = new byte[] { unchecked((byte)(32)) };
+    Eol = new byte[] { unchecked((byte)(10)) };
   }
 }

@@ -714,7 +714,7 @@ public sealed class PdfCartonImage
 
     // An image of info's size and pixel format (its colour space is not
     // kept), all zero (transparent black), allocated on first access. Gray
-    // images keep one sbyte per pixel, others whole ints, which for a
+    // images keep one byte per pixel, others whole ints, which for a
     // little-endian straight BGRA image are Java's packed 0xAARRGGBB pixels.
     public PdfCartonImage(SKImageInfo info) : this(info, tracked: true)
     {
@@ -782,7 +782,7 @@ public sealed class PdfCartonImage
             var current = Volatile.Read(ref pixels);
             if (current is not null) return current;
             Array created = ColorType == SKColorType.Gray8 && RowBytes == Width
-                ? new sbyte[ByteCount]
+                ? new byte[ByteCount]
                 : new int[(ByteCount + sizeof(int) - 1) / sizeof(int)];
             return Interlocked.CompareExchange(ref pixels, created, null) ?? created;
         }
@@ -794,14 +794,14 @@ public sealed class PdfCartonImage
     internal Span<byte> GetPixelSpan() => Storage switch
     {
         int[] ints => MemoryMarshal.AsBytes(ints.AsSpan()).Slice(0, (int)ByteCount),
-        sbyte[] bytes => MemoryMarshal.AsBytes(bytes.AsSpan()),
+        byte[] bytes => bytes,
         _ => throw new InvalidOperationException("Unknown pixel storage.")
     };
 
-    // The int array of an int-backed image, the sbyte array of a
+    // The int array of an int-backed image, the byte array of a
     // byte-backed one, else null.
     internal int[]? IntPixels => IntBacked ? Storage as int[] : null;
-    internal sbyte[]? BytePixels => ByteBacked ? Storage as sbyte[] : null;
+    internal byte[]? BytePixels => ByteBacked ? Storage as byte[] : null;
 
     // Defers render (run under a lock on gate) to the first access of the
     // pixels, so an image only read through its raster never holds any.

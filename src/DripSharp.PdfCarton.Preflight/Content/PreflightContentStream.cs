@@ -165,7 +165,7 @@ public class PreflightContentStream
     }
   }
 
-  public virtual void ValidateText(sbyte[] @string) {
+  public virtual void ValidateText(byte[] @string) {
     global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDTextState textState
       = this.GetGraphicsState().GetTextState();
     global::DripSharp.PdfCarton.Pdmodel.Graphics.State.RenderingMode renderingMode

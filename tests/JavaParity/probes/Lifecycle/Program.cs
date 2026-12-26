@@ -537,7 +537,7 @@ internal static class Program
         using (var fileDocument = Loader.LoadPDF(new FileInfo(sharedPath)))
         using (var memoryDocument = Loader.LoadPDF(ToSigned(bytes)))
         using (var boundary = new RandomAccessReadBuffer(
-                   new sbyte[] { 0, 127, -128, -1 }))
+                   new byte[] { 0, 127, 0x80, 0xFF }))
         {
             Observe(
                 "document-input",
@@ -772,9 +772,9 @@ internal static class Program
             Encoding.ASCII.GetString(bytes)
                 .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
-    private static sbyte[] ToSigned(byte[] bytes)
+    private static byte[] ToSigned(byte[] bytes)
     {
-        var signed = new sbyte[bytes.Length];
+        var signed = new byte[bytes.Length];
         Buffer.BlockCopy(bytes, 0, signed, 0, bytes.Length);
         return signed;
     }

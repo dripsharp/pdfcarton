@@ -39,7 +39,7 @@ public class NumberFormatUtil {
 
   private NumberFormatUtil() {}
 
-  public static int FormatFloatFast(float value, int maxFractionDigits, sbyte[] asciiBuffer) {
+  public static int FormatFloatFast(float value, int maxFractionDigits, byte[] asciiBuffer) {
     if (((((float.IsNaN(value) || float.IsInfinity(value)) || (value > long.MaxValue)) || (value
       <= long.MinValue))
       || (maxFractionDigits > global::DripSharp.PdfCarton.Util.NumberFormatUtil.MAX_FRACTION_DIGITS))) {
@@ -49,7 +49,7 @@ public class NumberFormatUtil {
     long integerPart
       = unchecked((long)(global::DripSharp.Runtime.JavaCompat.NumberLongValue(value)));
     if ((value < 0)) {
-      asciiBuffer[offset++] = unchecked((sbyte)('-'));
+      asciiBuffer[offset++] = unchecked((byte)('-'));
       integerPart = unchecked(-integerPart);
     }
     long fractionPart
@@ -67,7 +67,7 @@ public class NumberFormatUtil {
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.getExponent(integerPart), false,
       asciiBuffer, offset);
     if (((fractionPart > 0) && (maxFractionDigits > 0))) {
-      asciiBuffer[offset++] = unchecked((sbyte)('.'));
+      asciiBuffer[offset++] = unchecked((byte)('.'));
       offset = global::DripSharp.PdfCarton.Util.NumberFormatUtil.formatPositiveNumber(fractionPart,
         unchecked((maxFractionDigits - 1)), true, asciiBuffer, offset);
     }
@@ -75,7 +75,7 @@ public class NumberFormatUtil {
   }
 
   private static int formatPositiveNumber(long number, int exp, bool omitTrailingZeros,
-    sbyte[] asciiBuffer, int startOffset) {
+    byte[] asciiBuffer, int startOffset) {
     int offset = startOffset;
     long remaining = number;
     while ((remaining > int.MaxValue)) {
@@ -84,7 +84,7 @@ public class NumberFormatUtil {
       remaining -= unchecked((digit__137_18
         * global::DripSharp.PdfCarton.Util.NumberFormatUtil.POWER_OF_TENS[exp]));
       asciiBuffer[offset++]
-        = unchecked((sbyte)(unchecked((sbyte)(unchecked(('0' + digit__137_18))))));
+        = unchecked((byte)(unchecked((byte)(unchecked(('0' + digit__137_18))))));
       exp--;
     }
     int remainingInt = (int)remaining;
@@ -94,7 +94,7 @@ public class NumberFormatUtil {
       remainingInt -= unchecked((digit__148_17
         * global::DripSharp.PdfCarton.Util.NumberFormatUtil.POWER_OF_TENS_INT[exp]));
       asciiBuffer[offset++]
-        = unchecked((sbyte)(unchecked((sbyte)(unchecked(('0' + digit__148_17))))));
+        = unchecked((byte)(unchecked((byte)(unchecked(('0' + digit__148_17))))));
       exp--;
     }
     return offset;

@@ -19,7 +19,7 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
 
   private long currentPageOffset = default;
 
-  private sbyte[] currentPage = null!;
+  private byte[] currentPage = null!;
 
   private int positionInPage = default;
 
@@ -62,7 +62,7 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
     this.currentPagePositionInPageIndexes = this.pageCount;
     this.currentPageOffset = unchecked(((long)(this.pageCount) * this.pageSize));
     this.pageCount++;
-    this.currentPage = new sbyte[this.pageSize];
+    this.currentPage = new byte[this.pageSize];
     this.positionInPage = 0;
   }
 
@@ -97,18 +97,18 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   public virtual void Write(int b) {
     this.checkClosed();
     this.ensureAvailableBytesInPage(true);
-    this.currentPage[this.positionInPage++] = unchecked((sbyte)(unchecked((sbyte)(b))));
+    this.currentPage[this.positionInPage++] = unchecked((byte)(unchecked((byte)(b))));
     this.currentPageContentChanged = true;
     if ((unchecked((this.currentPageOffset + this.positionInPage)) > this.size)) {
       this.size = unchecked((this.currentPageOffset + this.positionInPage));
     }
   }
 
-  public virtual void Write(sbyte[] b) {
+  public virtual void Write(byte[] b) {
     this.Write(b, 0, b.Length);
   }
 
-  public virtual void Write(sbyte[] b, int off, int len) {
+  public virtual void Write(byte[] b, int off, int len) {
     this.checkClosed();
     int remain = len;
     int bOff = off;
@@ -199,7 +199,7 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
     return (this.currentPage[this.positionInPage++] & 255);
   }
 
-  public virtual int Read(sbyte[] b, int off, int len) {
+  public virtual int Read(byte[] b, int off, int len) {
     this.checkClosed();
     if ((unchecked((this.currentPageOffset + this.positionInPage)) >= this.size)) {
       return unchecked(-1);
@@ -263,15 +263,15 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
     return result;
   }
 
-  public virtual int Read(sbyte[] b) {
+  public virtual int Read(byte[] b) {
     return this.Read(b, 0, b.Length);
   }
 
-  public virtual void ReadFully(sbyte[] b) {
+  public virtual void ReadFully(byte[] b) {
     ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).ReadFully(b, 0, b.Length);
   }
 
-  public virtual void ReadFully(sbyte[] b, int offset, int length) {
+  public virtual void ReadFully(byte[] b, int offset, int length) {
     if ((unchecked((this.Length() - this.GetPosition())) < length)) {
       throw new global::System.IO.EndOfStreamException("Premature end of buffer reached");
     }

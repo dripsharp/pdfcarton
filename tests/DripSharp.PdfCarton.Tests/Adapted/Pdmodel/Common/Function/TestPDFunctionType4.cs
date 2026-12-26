@@ -23,7 +23,7 @@ public class TestPDFunctionType4 {
       global::System.IO.Stream @out = stream.CreateOutputStream();
       global::System.Exception __dripsharpPrimary_46_27_0 = null!;
       try {
-        sbyte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes(function,
+        byte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes(function,
           global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, data, 0, data.Length);
       } catch (global::System.Exception __dripsharpCaught_46_27_0) {

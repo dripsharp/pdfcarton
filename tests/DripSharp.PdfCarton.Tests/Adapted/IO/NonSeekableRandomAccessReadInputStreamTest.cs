@@ -6,10 +6,10 @@ namespace DripSharp.PdfCarton.IO;
 
 public class NonSeekableRandomAccessReadInputStreamTest {
   internal virtual void testPositionSkip() {
-    sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-      unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)(10)) };
+    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)(10)) };
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream randomAccessSource
@@ -33,10 +33,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testPositionRead() {
-    sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-      unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)(10)) };
+    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)(10)) };
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues);
     global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream randomAccessSource
@@ -54,10 +54,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testSeekEOF() {
-    sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-      unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)(10)) };
+    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)(10)) };
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream randomAccessSource
@@ -79,10 +79,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testPositionReadBytes() {
-    sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-      unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)(10)) };
+    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)(10)) };
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream randomAccessSource
@@ -91,17 +91,17 @@ public class NonSeekableRandomAccessReadInputStreamTest {
       try {
         global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.GetPosition(),
           null);
-        sbyte[] buffer = new sbyte[4];
+        byte[] buffer = new byte[4];
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Read(buffer);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, (int)(buffer[0]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(3, (int)(buffer[3]), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(buffer[0])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(3, (int)((sbyte)(buffer[3])), null);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(4), randomAccessSource.GetPosition(),
           null);
         randomAccessSource.Read(buffer, 1, 2);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, (int)(buffer[0]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(4, (int)(buffer[1]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(5, (int)(buffer[2]), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(3, (int)(buffer[3]), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(buffer[0])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(4, (int)((sbyte)(buffer[1])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(5, (int)((sbyte)(buffer[2])), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(3, (int)((sbyte)(buffer[3])), null);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(6), randomAccessSource.GetPosition(),
           null);
       } catch (global::System.Exception __dripsharpCaught_96_53_0) {
@@ -115,10 +115,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testPositionPeek() {
-    sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-      unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)(10)) };
+    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)(10)) };
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream randomAccessSource
@@ -145,10 +145,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testPositionUnreadBytes() {
-    sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-      unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)(10)) };
+    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)(10)) };
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream randomAccessSource
@@ -159,7 +159,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
           null);
         randomAccessSource.Read();
         randomAccessSource.Read();
-        sbyte[] readBytes = new sbyte[6];
+        byte[] readBytes = new byte[6];
         global::DripSharp.Testing.JavaAssertions.Equal(readBytes.Length,
           ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Read(readBytes),
           null);
@@ -207,10 +207,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testView() {
-    sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)),
-      unchecked((sbyte)(6)), unchecked((sbyte)(7)), unchecked((sbyte)(8)), unchecked((sbyte)(9)),
-      unchecked((sbyte)(10)) };
+    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
+      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
+      unchecked((byte)(10)) };
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream randomAccessSource
@@ -232,7 +232,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testBufferSwitch() {
-    sbyte[] original = this.createRandomData();
+    byte[] original = this.createRandomData();
     global::System.IO.MemoryStream byteArrayInputStream
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(original); {
       global::DripSharp.PdfCarton.IO.RandomAccessRead rar
@@ -278,10 +278,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testRewindAcrossBuffers() {
-    sbyte[] ba = new sbyte[unchecked((4096 + 5))];
+    byte[] ba = new byte[unchecked((4096 + 5))];
     int rewSize = 7;
-    sbyte testVal = unchecked((sbyte)(123));
-    ba[unchecked((ba.Length - rewSize))] = unchecked((sbyte)(testVal));
+    byte testVal = unchecked((byte)(123));
+    ba[unchecked((ba.Length - rewSize))] = unchecked((byte)(testVal));
     global::System.IO.MemoryStream bais = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(ba);
     {
       global::DripSharp.PdfCarton.IO.RandomAccessRead rar
@@ -289,17 +289,17 @@ public class NonSeekableRandomAccessReadInputStreamTest {
       global::System.Exception __dripsharpPrimary_233_31_0 = null!;
       try {
         int len
-          = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(new sbyte[unchecked((ba.Length
+          = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(new byte[unchecked((ba.Length
           - rewSize))]);
         global::DripSharp.Testing.JavaAssertions.Equal(unchecked((ba.Length - rewSize)), len, null);
-        len = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(new sbyte[rewSize]);
+        len = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(new byte[rewSize]);
         global::DripSharp.Testing.JavaAssertions.Equal(rewSize, len, null);
         int by = rar.Read();
         global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), by, null);
         global::DripSharp.Testing.JavaAssertions.True(rar.IsEOF(), null);
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Rewind(len);
         by = rar.Read();
-        global::DripSharp.Testing.JavaAssertions.Equal((int)(testVal), by, null);
+        global::DripSharp.Testing.JavaAssertions.Equal((int)((sbyte)(testVal)), by, null);
       } catch (global::System.Exception __dripsharpCaught_233_31_0) {
         __dripsharpPrimary_233_31_0 = __dripsharpCaught_233_31_0;
         throw;
@@ -310,11 +310,11 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testRewindAcrossBuffers2() {
-    sbyte[] ba = new sbyte[unchecked((4096 * 2))];
-    ba[4095] = unchecked((sbyte)(1));
-    ba[4096] = unchecked((sbyte)(2));
-    ba[4097] = unchecked((sbyte)(3));
-    ba[unchecked((unchecked((4096 * 2)) - 1))] = unchecked((sbyte)(4));
+    byte[] ba = new byte[unchecked((4096 * 2))];
+    ba[4095] = unchecked((byte)(1));
+    ba[4096] = unchecked((byte)(2));
+    ba[4097] = unchecked((byte)(3));
+    ba[unchecked((unchecked((4096 * 2)) - 1))] = unchecked((byte)(4));
     global::System.IO.MemoryStream bais = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(ba);
     {
       global::DripSharp.PdfCarton.IO.RandomAccessRead rar
@@ -324,7 +324,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         global::DripSharp.Testing.JavaAssertions.Equal((long)(unchecked((4096 * 2))), rar.Length(),
           null);
         int len
-          = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(new sbyte[unchecked((4096
+          = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(new byte[unchecked((4096
           + 1))]);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(unchecked((4096 * 2))), rar.Length(),
           null);
@@ -335,13 +335,13 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         global::DripSharp.Testing.JavaAssertions.Equal(3, rar.Read(), null);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(unchecked((4096 * 2))), rar.Length(),
           null);
-        sbyte[] buf = new sbyte[4096];
+        byte[] buf = new byte[4096];
         len = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(buf);
         global::DripSharp.Testing.JavaAssertions.Equal(unchecked((4096 - 2)), len, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(4, (int)(buf[unchecked((len - 1))]), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(4, (int)((sbyte)(buf[unchecked((len - 1))])), null);
         global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), rar.Read(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
-          ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(new sbyte[1]), null);
+          ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(new byte[1]), null);
       } catch (global::System.Exception __dripsharpCaught_257_31_0) {
         __dripsharpPrimary_257_31_0 = __dripsharpCaught_257_31_0;
         throw;
@@ -352,8 +352,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testAccessClosed() {
-    sbyte[] ba = new sbyte[1];
-    ba[0] = unchecked((sbyte)(1));
+    byte[] ba = new byte[1];
+    ba[0] = unchecked((byte)(1));
     global::System.IO.MemoryStream bais = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(ba);
     global::DripSharp.PdfCarton.IO.RandomAccessRead rar
       = new global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream(bais);
@@ -367,8 +367,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
 
   internal virtual void testClosedStreamMethods() {
     global::System.IO.MemoryStream bais
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[] { unchecked((sbyte)(1)),
-        unchecked((sbyte)(2)), unchecked((sbyte)(3)) });
+      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[] { unchecked((byte)(1)),
+        unchecked((byte)(2)), unchecked((byte)(3)) });
     global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream rar
       = new global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream(bais);
     rar.Dispose();
@@ -376,10 +376,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
       => { rar.Read(); }, global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
       "read() on closed stream should throw IOException"));
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => rar.Read(new sbyte[1], 0, 1), global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
+      => rar.Read(new byte[1], 0, 1), global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
       "read(byte[], int, int) on closed stream should throw IOException"));
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => rar.ReadFully(new sbyte[1], 0, 1), global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
+      => rar.ReadFully(new byte[1], 0, 1), global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
       "readFully() on closed stream should throw IOException"));
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => { rar.GetPosition(); }, global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
@@ -396,8 +396,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testReadBytesParameterValidation() {
-    sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(3)), unchecked((sbyte)(4)) };
+    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)) };
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream rar
@@ -405,10 +405,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
       global::System.Exception __dripsharpPrimary_327_53_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.NullReferenceException>(()
-          => rar.Read((sbyte[])default!, 0, 1),
+          => rar.Read((byte[])default!, 0, 1),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
           "null buffer should throw NullPointerException"));
-        sbyte[] buf = new sbyte[4];
+        byte[] buf = new byte[4];
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentOutOfRangeException>(()
           => rar.Read(buf, unchecked(-1), 2),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
@@ -432,9 +432,9 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testReadFully() {
-    sbyte[] inputValues = new sbyte[10];
+    byte[] inputValues = new byte[10];
     for (int i__361_18 = 0; (i__361_18 < inputValues.Length); i__361_18++) {
-      inputValues[i__361_18] = unchecked((sbyte)(unchecked((sbyte)(i__361_18))));
+      inputValues[i__361_18] = unchecked((byte)(unchecked((byte)(i__361_18))));
     }
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
@@ -442,10 +442,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         = new global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream(bais);
       global::System.Exception __dripsharpPrimary_366_53_0 = null!;
       try {
-        sbyte[] buf = new sbyte[10];
+        byte[] buf = new byte[10];
         rar.ReadFully(buf, 0, 10);
         for (int i__371_22 = 0; (i__371_22 < 10); i__371_22++) {
-          global::DripSharp.Testing.JavaAssertions.Equal(i__371_22, (int)(buf[i__371_22]), null);
+          global::DripSharp.Testing.JavaAssertions.Equal(i__371_22, (int)((sbyte)(buf[i__371_22])), null);
         }
         global::DripSharp.Testing.JavaAssertions.Equal((long)(10), rar.GetPosition(), null);
       } catch (global::System.Exception __dripsharpCaught_366_53_0) {
@@ -458,8 +458,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testReadFullyEOF() {
-    sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(2)) };
+    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+      unchecked((byte)(2)) };
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream rar
@@ -467,7 +467,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
       global::System.Exception __dripsharpPrimary_388_53_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.EndOfStreamException>(()
-          => rar.ReadFully(new sbyte[10], 0, 10),
+          => rar.ReadFully(new byte[10], 0, 10),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
           "readFully() should throw EOFException when stream ends before length bytes"));
       } catch (global::System.Exception __dripsharpCaught_388_53_0) {
@@ -480,8 +480,8 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testSkipPastEOF() {
-    sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(2)), unchecked((sbyte)(3)), unchecked((sbyte)(4)) };
+    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)) };
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream rar
@@ -501,7 +501,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testAvailable() {
-    sbyte[] inputValues = new sbyte[10];
+    byte[] inputValues = new byte[10];
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream rar
@@ -523,7 +523,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
   }
 
   internal virtual void testLengthAfterFullConsumption() {
-    sbyte[] inputValues = new sbyte[100];
+    byte[] inputValues = new byte[100];
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
       global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream rar
@@ -542,12 +542,12 @@ public class NonSeekableRandomAccessReadInputStreamTest {
     }
   }
 
-  private sbyte[] createRandomData() {
+  private byte[] createRandomData() {
     long seed = new global::DripSharp.PdfCarton.Tests.JavaRandom().NextLong();
     global::DripSharp.PdfCarton.Tests.JavaRandom random
       = new global::DripSharp.PdfCarton.Tests.JavaRandom(seed);
     int numBytes = unchecked((10000 + random.NextInt(20000)));
-    sbyte[] original = new sbyte[numBytes];
+    byte[] original = new byte[numBytes];
     int upto = 0;
     while ((upto < numBytes)) {
       int left = unchecked((numBytes - upto));
@@ -555,14 +555,14 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         int end__472_27 = unchecked((upto + global::System.Math.Min(left, unchecked((10
           + random.NextInt(100))))));
         while ((upto < end__472_27)) {
-          original[upto++] = unchecked((sbyte)(unchecked((sbyte)(random.NextInt()))));
+          original[upto++] = unchecked((byte)(unchecked((byte)(random.NextInt()))));
         }
       } else {
         int end__481_27 = unchecked((upto + global::System.Math.Min(left, unchecked((2
           + random.NextInt(10))))));
-        sbyte value = unchecked((sbyte)(unchecked((sbyte)(random.NextInt(4)))));
+        byte value = unchecked((byte)(unchecked((byte)(random.NextInt(4)))));
         while ((upto < end__481_27)) {
-          original[upto++] = unchecked((sbyte)(value));
+          original[upto++] = unchecked((byte)(value));
         }
       }
     }
@@ -576,7 +576,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
       global::System.IO.Stream os = global::DripSharp.Runtime.JavaCompat.NewOutputStream(path);
       global::System.Exception __dripsharpPrimary_502_27_0 = null!;
       try {
-        global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(os, new sbyte[4096]);
+        global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(os, new byte[4096]);
       } catch (global::System.Exception __dripsharpCaught_502_27_0) {
         __dripsharpPrimary_502_27_0 = __dripsharpCaught_502_27_0;
         throw;
@@ -603,10 +603,10 @@ public class NonSeekableRandomAccessReadInputStreamTest {
 
   internal virtual void testPDFBOX5161() { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead rar
-        = new global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[4099]));
+        = new global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[4099]));
       global::System.Exception __dripsharpPrimary_523_31_0 = null!;
       try {
-        sbyte[] buf = new sbyte[4096];
+        byte[] buf = new byte[4096];
         int bytesRead = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(buf);
         global::DripSharp.Testing.JavaAssertions.Equal(4096, bytesRead, null);
         bytesRead = rar.Read(buf, 0, 3);

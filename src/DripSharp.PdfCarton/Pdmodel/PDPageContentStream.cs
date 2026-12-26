@@ -148,7 +148,7 @@ public sealed class PDPageContentStream
     this.Write(commands);
   }
 
-  public void AppendRawCommands(sbyte[] commands) {
+  public void AppendRawCommands(byte[] commands) {
     this.WriteBytes(commands);
   }
 

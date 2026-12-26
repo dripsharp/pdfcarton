@@ -9,17 +9,17 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public abstract class GlyfDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription {
-  public const sbyte OnCurve = unchecked((sbyte)(1));
+  public const byte OnCurve = unchecked((byte)(1));
 
-  public const sbyte XShortVector = unchecked((sbyte)(2));
+  public const byte XShortVector = unchecked((byte)(2));
 
-  public const sbyte YShortVector = unchecked((sbyte)(4));
+  public const byte YShortVector = unchecked((byte)(4));
 
-  public const sbyte Repeat = unchecked((sbyte)(8));
+  public const byte Repeat = unchecked((byte)(8));
 
-  public const sbyte XDual = unchecked((sbyte)(16));
+  public const byte XDual = unchecked((byte)(16));
 
-  public const sbyte YDual = unchecked((sbyte)(32));
+  public const byte YDual = unchecked((byte)(32));
 
   private int[] instructions = null!;
 
@@ -46,7 +46,7 @@ public abstract class GlyfDescript : global::DripSharp.PdfCarton.Fonts.Ttf.Glyph
 
   public abstract int GetEndPtOfContours(int i);
 
-  public abstract sbyte GetFlags(int i);
+  public abstract byte GetFlags(int i);
 
   public abstract int GetPointCount();
 

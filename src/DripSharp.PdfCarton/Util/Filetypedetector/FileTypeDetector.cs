@@ -16,26 +16,26 @@ public sealed class FileTypeDetector {
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root
         = new global::DripSharp.PdfCarton.Util.Filetypedetector.ByteTrie<global::DripSharp.PdfCarton.Util.Filetypedetector.FileType>();
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.SetDefaultValue(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Unknown);
-      sbyte[] iiBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("II",
+      byte[] iiBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("II",
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
-      sbyte[] mmBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("MM",
+      byte[] mmBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("MM",
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Jpeg,
-        new sbyte[] { unchecked((sbyte)(255)), unchecked((sbyte)(216)) });
+        new byte[] { unchecked((byte)0xFF), unchecked((byte)0xD8) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Tiff,
-        iiBytes, new sbyte[] { unchecked((sbyte)(42)), unchecked((sbyte)(0)) });
+        iiBytes, new byte[] { unchecked((byte)(42)), unchecked((byte)(0)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Tiff,
-        mmBytes, new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(42)) });
+        mmBytes, new byte[] { unchecked((byte)(0)), unchecked((byte)(42)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Psd,
         global::DripSharp.Runtime.JavaCompat.StringGetBytes("8BPS",
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Png,
-        new sbyte[] { unchecked((sbyte)(137)), unchecked((sbyte)(80)), unchecked((sbyte)(78)),
-          unchecked((sbyte)(71)), unchecked((sbyte)(13)), unchecked((sbyte)(10)),
-          unchecked((sbyte)(26)), unchecked((sbyte)(10)), unchecked((sbyte)(0)),
-          unchecked((sbyte)(0)), unchecked((sbyte)(0)), unchecked((sbyte)(13)),
-          unchecked((sbyte)(73)), unchecked((sbyte)(72)), unchecked((sbyte)(68)),
-          unchecked((sbyte)(82)) });
+        new byte[] { unchecked((byte)0x89), unchecked((byte)(80)), unchecked((byte)(78)),
+          unchecked((byte)(71)), unchecked((byte)(13)), unchecked((byte)(10)),
+          unchecked((byte)(26)), unchecked((byte)(10)), unchecked((byte)(0)),
+          unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)(13)),
+          unchecked((byte)(73)), unchecked((byte)(72)), unchecked((byte)(68)),
+          unchecked((byte)(82)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Bmp,
         global::DripSharp.Runtime.JavaCompat.StringGetBytes("BM",
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
@@ -46,44 +46,44 @@ public sealed class FileTypeDetector {
         global::DripSharp.Runtime.JavaCompat.StringGetBytes("GIF89a",
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Ico,
-        new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-          unchecked((sbyte)(0)) });
+        new byte[] { unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)(1)),
+          unchecked((byte)(0)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Pcx,
-        new sbyte[] { unchecked((sbyte)(10)), unchecked((sbyte)(0)), unchecked((sbyte)(1)) });
+        new byte[] { unchecked((byte)(10)), unchecked((byte)(0)), unchecked((byte)(1)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Pcx,
-        new sbyte[] { unchecked((sbyte)(10)), unchecked((sbyte)(2)), unchecked((sbyte)(1)) });
+        new byte[] { unchecked((byte)(10)), unchecked((byte)(2)), unchecked((byte)(1)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Pcx,
-        new sbyte[] { unchecked((sbyte)(10)), unchecked((sbyte)(3)), unchecked((sbyte)(1)) });
+        new byte[] { unchecked((byte)(10)), unchecked((byte)(3)), unchecked((byte)(1)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Pcx,
-        new sbyte[] { unchecked((sbyte)(10)), unchecked((sbyte)(5)), unchecked((sbyte)(1)) });
+        new byte[] { unchecked((byte)(10)), unchecked((byte)(5)), unchecked((byte)(1)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Riff,
         global::DripSharp.Runtime.JavaCompat.StringGetBytes("RIFF",
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Crw,
-        iiBytes, new sbyte[] { unchecked((sbyte)(26)), unchecked((sbyte)(0)), unchecked((sbyte)(0)),
-          unchecked((sbyte)(0)) }, global::DripSharp.Runtime.JavaCompat.StringGetBytes("HEAPCCDR",
+        iiBytes, new byte[] { unchecked((byte)(26)), unchecked((byte)(0)), unchecked((byte)(0)),
+          unchecked((byte)(0)) }, global::DripSharp.Runtime.JavaCompat.StringGetBytes("HEAPCCDR",
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Cr2,
-        iiBytes, new sbyte[] { unchecked((sbyte)(42)), unchecked((sbyte)(0)),
-          unchecked((sbyte)(16)), unchecked((sbyte)(0)), unchecked((sbyte)(0)), unchecked((sbyte)(0)),
-          unchecked((sbyte)(67)), unchecked((sbyte)(82)) });
+        iiBytes, new byte[] { unchecked((byte)(42)), unchecked((byte)(0)),
+          unchecked((byte)(16)), unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)(0)),
+          unchecked((byte)(67)), unchecked((byte)(82)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Nef,
-        mmBytes, new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(42)), unchecked((sbyte)(0)),
-          unchecked((sbyte)(0)), unchecked((sbyte)(0)), unchecked((sbyte)(128)),
-          unchecked((sbyte)(0)) });
+        mmBytes, new byte[] { unchecked((byte)(0)), unchecked((byte)(42)), unchecked((byte)(0)),
+          unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)0x80),
+          unchecked((byte)(0)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Orf,
         global::DripSharp.Runtime.JavaCompat.StringGetBytes("IIRO",
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591),
-        new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(0)) });
+        new byte[] { unchecked((byte)(8)), unchecked((byte)(0)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Orf,
         global::DripSharp.Runtime.JavaCompat.StringGetBytes("IIRS",
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591),
-        new sbyte[] { unchecked((sbyte)(8)), unchecked((sbyte)(0)) });
+        new byte[] { unchecked((byte)(8)), unchecked((byte)(0)) });
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Raf,
         global::DripSharp.Runtime.JavaCompat.StringGetBytes("FUJIFILMCCD-RAW",
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
       global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.AddPath(global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Rw2,
-        iiBytes, new sbyte[] { unchecked((sbyte)(85)), unchecked((sbyte)(0)) });
+        iiBytes, new byte[] { unchecked((byte)(85)), unchecked((byte)(0)) });
     }
   }
 
@@ -96,7 +96,7 @@ public sealed class FileTypeDetector {
     int maxByteCount
       = global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.GetMaxDepth();
     global::DripSharp.Runtime.JavaCompat.InputStreamMark(inputStream, maxByteCount);
-    sbyte[] bytes = new sbyte[maxByteCount];
+    byte[] bytes = new byte[maxByteCount];
     int bytesRead = global::DripSharp.Runtime.JavaCompat.InputStreamRead(inputStream, bytes);
     if ((bytesRead == unchecked(-1))) {
       throw new global::System.IO.IOException("Stream ended before file's magic number could be determined.");
@@ -105,7 +105,7 @@ public sealed class FileTypeDetector {
     return global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.Find(bytes);
   }
 
-  public static global::DripSharp.PdfCarton.Util.Filetypedetector.FileType DetectFileType(sbyte[] fileBytes) {
+  public static global::DripSharp.PdfCarton.Util.Filetypedetector.FileType DetectFileType(byte[] fileBytes) {
     return global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.root.Find(fileBytes);
   }
 }

@@ -11,40 +11,40 @@ namespace DripSharp.PdfCarton.Util;
 public sealed class Hex {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  private static readonly sbyte[] HEX_BYTES;
+  private static readonly byte[] HEX_BYTES;
 
   private static readonly char[] HEX_CHARS;
 
   private Hex() {}
 
-  public static string GetString(sbyte b) {
+  public static string GetString(byte b) {
     char[] chars
       = new char[] { global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(b)],
       global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(b)] };
     return new string(chars);
   }
 
-  public static string GetString(sbyte[] bytes) {
+  public static string GetString(byte[] bytes) {
     global::System.Text.StringBuilder @string
       = new global::System.Text.StringBuilder(unchecked((bytes.Length * 2)));
-    foreach (sbyte b in bytes) {
+    foreach (byte b in bytes) {
       @string.Append(global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(b)]).Append(global::DripSharp.PdfCarton.Util.Hex.HEX_CHARS[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(b)]);
     }
     return @string.ToString();
   }
 
-  public static sbyte[] GetBytes(sbyte b) {
-    return new sbyte[] { global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(b)],
+  public static byte[] GetBytes(byte b) {
+    return new byte[] { global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(b)],
       global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(b)] };
   }
 
-  public static sbyte[] GetBytes(sbyte[] bytes) {
-    sbyte[] asciiBytes = new sbyte[unchecked((bytes.Length * 2))];
+  public static byte[] GetBytes(byte[] bytes) {
+    byte[] asciiBytes = new byte[unchecked((bytes.Length * 2))];
     for (int i = 0; (i < bytes.Length); i++) {
       asciiBytes[unchecked((i * 2))]
-        = unchecked((sbyte)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(bytes[i])]));
+        = unchecked((byte)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(bytes[i])]));
       asciiBytes[unchecked((unchecked((i * 2)) + 1))]
-        = unchecked((sbyte)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(bytes[i])]));
+        = unchecked((byte)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(bytes[i])]));
     }
     return asciiBytes;
   }
@@ -73,33 +73,33 @@ public sealed class Hex {
     return hex;
   }
 
-  public static void WriteHexByte(sbyte b, global::System.IO.Stream output) {
+  public static void WriteHexByte(byte b, global::System.IO.Stream output) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       (int)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getHighNibble(b)]));
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       (int)(global::DripSharp.PdfCarton.Util.Hex.HEX_BYTES[global::DripSharp.PdfCarton.Util.Hex.getLowNibble(b)]));
   }
 
-  public static void WriteHexBytes(sbyte[] bytes, global::System.IO.Stream output) {
-    foreach (sbyte b in bytes) {
+  public static void WriteHexBytes(byte[] bytes, global::System.IO.Stream output) {
+    foreach (byte b in bytes) {
       global::DripSharp.PdfCarton.Util.Hex.WriteHexByte(b, output);
     }
   }
 
-  private static int getHighNibble(sbyte b) {
+  private static int getHighNibble(byte b) {
     return ((b & 240) >> unchecked((int)(4)));
   }
 
-  private static int getLowNibble(sbyte b) {
+  private static int getLowNibble(byte b) {
     return (b & 15);
   }
 
-  public static sbyte[] DecodeBase64(string base64Value) {
+  public static byte[] DecodeBase64(string base64Value) {
     return global::DripSharp.Runtime.JavaBase64.GetDecoder().Decode(global::DripSharp.Runtime.JavaCompat.RegexMatcher(global::DripSharp.PdfCarton.Util.StringUtil.PatternSpace,
       base64Value).ReplaceAll(""));
   }
 
-  public static sbyte[] DecodeHex(string s) {
+  public static byte[] DecodeHex(string s) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((s.Length
       + 1)), 2));
@@ -124,7 +124,7 @@ public sealed class Hex {
         i += 2;
       }
     }
-    return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos);
+    return baos.ToArray();
   }
 
   public static int GetHexValue(char c) {
@@ -144,12 +144,12 @@ public sealed class Hex {
 
   static Hex() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(Hex));
-    HEX_BYTES = new sbyte[] { unchecked((sbyte)('0')), unchecked((sbyte)('1')),
-      unchecked((sbyte)('2')), unchecked((sbyte)('3')), unchecked((sbyte)('4')),
-      unchecked((sbyte)('5')), unchecked((sbyte)('6')), unchecked((sbyte)('7')),
-      unchecked((sbyte)('8')), unchecked((sbyte)('9')), unchecked((sbyte)('A')),
-      unchecked((sbyte)('B')), unchecked((sbyte)('C')), unchecked((sbyte)('D')),
-      unchecked((sbyte)('E')), unchecked((sbyte)('F')) };
+    HEX_BYTES = new byte[] { unchecked((byte)('0')), unchecked((byte)('1')),
+      unchecked((byte)('2')), unchecked((byte)('3')), unchecked((byte)('4')),
+      unchecked((byte)('5')), unchecked((byte)('6')), unchecked((byte)('7')),
+      unchecked((byte)('8')), unchecked((byte)('9')), unchecked((byte)('A')),
+      unchecked((byte)('B')), unchecked((byte)('C')), unchecked((byte)('D')),
+      unchecked((byte)('E')), unchecked((byte)('F')) };
     HEX_CHARS = new char[] { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D',
       'E', 'F' };
   }

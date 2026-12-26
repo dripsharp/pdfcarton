@@ -9,11 +9,11 @@
 namespace DripSharp.PdfCarton.Pdfwriter;
 
 public class COSStandardOutputStream : global::DripSharp.Runtime.JavaFilterOutputStream {
-  public static readonly sbyte[] Crlf;
+  public static readonly byte[] Crlf;
 
-  public static readonly sbyte[] Lf;
+  public static readonly byte[] Lf;
 
-  public static readonly sbyte[] Eol;
+  public static readonly byte[] Eol;
 
   private long position;
 
@@ -43,7 +43,7 @@ public class COSStandardOutputStream : global::DripSharp.Runtime.JavaFilterOutpu
     this.onNewLine = newOnNewLine;
   }
 
-  public override void Write(sbyte[] b, int off, int len) {
+  public override void Write(byte[] b, int off, int len) {
     this.SetOnNewLine(false);
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, b, off, len);
     this.position += len;
@@ -71,8 +71,8 @@ public class COSStandardOutputStream : global::DripSharp.Runtime.JavaFilterOutpu
   }
 
   static COSStandardOutputStream() {
-    Crlf = new sbyte[] { unchecked((sbyte)('\r')), unchecked((sbyte)('\n')) };
-    Lf = new sbyte[] { unchecked((sbyte)('\n')) };
-    Eol = new sbyte[] { unchecked((sbyte)('\n')) };
+    Crlf = new byte[] { unchecked((byte)('\r')), unchecked((byte)('\n')) };
+    Lf = new byte[] { unchecked((byte)('\n')) };
+    Eol = new byte[] { unchecked((byte)('\n')) };
   }
 }

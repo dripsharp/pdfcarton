@@ -115,8 +115,8 @@ internal abstract class TTFDataStream : global::System.IDisposable {
 
   public abstract void Seek(long pos);
 
-  public virtual sbyte[] Read(int numberOfBytes) {
-    sbyte[] data = new sbyte[numberOfBytes];
+  public virtual byte[] Read(int numberOfBytes) {
+    byte[] data = new byte[numberOfBytes];
     int amountRead = 0;
     int totalAmountRead = 0;
     while (((totalAmountRead < numberOfBytes) && ((amountRead = this.Read(data, totalAmountRead,
@@ -130,7 +130,7 @@ internal abstract class TTFDataStream : global::System.IDisposable {
     }
   }
 
-  public abstract int Read(sbyte[] b, int off, int len);
+  public abstract int Read(byte[] b, int off, int len);
 
   public virtual global::DripSharp.PdfCarton.IO.RandomAccessRead CreateSubView(long length) {
     return default!;

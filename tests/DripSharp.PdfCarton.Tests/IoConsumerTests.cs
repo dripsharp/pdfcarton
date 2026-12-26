@@ -10,7 +10,7 @@ public sealed class IoConsumerTests
     public void RandomAccessBufferPreservesUnsignedReadsSeekingAndViews()
     {
         using var input =
-            new RandomAccessReadBuffer(new sbyte[] { 1, -2, 3, 4 });
+            new RandomAccessReadBuffer(new byte[] { 1, 0xFE, 3, 4 });
         Assert.Equal(1, input.Read());
         Assert.Equal(254, input.Read());
         input.Seek(1);
@@ -53,7 +53,7 @@ public sealed class IoConsumerTests
                 ("RandomAccessInputStream to FileStream", () =>
                 {
                     using var input = new RandomAccessInputStream(
-                        new RandomAccessReadBuffer((sbyte[])(Array)payload));
+                        new RandomAccessReadBuffer(payload));
                     using var output = new FileStream(path + ".out", FileMode.Create, FileAccess.Write);
                     return IOUtils.Copy(input, output);
                 }),
@@ -61,7 +61,7 @@ public sealed class IoConsumerTests
                 {
                     sink.SetLength(0);
                     using var input = new RandomAccessInputStream(
-                        new RandomAccessReadBuffer((sbyte[])(Array)payload));
+                        new RandomAccessReadBuffer(payload));
                     input.CopyTo(sink);
                     return sink.Length;
                 }),
@@ -99,65 +99,55 @@ public sealed class IoConsumerTests
         new TrickleInput(payload).CopyTo(copied);
         Assert.Equal(payload, copied.ToArray());
 
-        var sliced = new sbyte[8];
-        Assert.Equal(3, new TrickleInput(payload).Read(sliced, 2, 6));
-        Assert.Equal(new sbyte[] { 0, 0, (sbyte)payload[0], (sbyte)payload[1], (sbyte)payload[2], 0, 0, 0 }, sliced);
+        var sliced = new byte[8];
+        Assert.Equal(3, new TrickleInput(payload).ReadBytes(sliced, 2, 6));
+        Assert.Equal(new byte[] { 0, 0, (byte)payload[0], (byte)payload[1], (byte)payload[2], 0, 0, 0 }, sliced);
     }
 
-    // Native .NET streams other than FileStream/MemoryStream are read through
-    // pooled 64 KiB chunks. Seekable streams keep filling while whole chunks
-    // arrive; a later failure is a short read; others return one chunk.
+    // A read from a .NET stream is one read of the same size into the caller's
+    // array, with end of stream reported as -1.
     [Fact]
-    public void NativeStreamBoundaryPreservesChunkedReadsAndFailures()
+    public void ReadBytesPassesTheRequestToTheUnderlyingStream()
     {
         const int offset = 7;
         const int request = 200_000;
         var payload = Payload(request);
 
-        (int Result, sbyte[] Destination, ScriptedStream Stream) Read(
+        (int Result, byte[] Destination, ScriptedStream Stream) Read(
             int available, bool seekable, int failingRead = 0)
         {
             var stream = new ScriptedStream(payload.AsSpan(0, available).ToArray(), seekable, failingRead);
-            var destination = new sbyte[offset + request + 3];
-            Array.Fill(destination, (sbyte)0x55);
-            var result = new Filter(stream).Read(destination, offset, request);
+            var destination = new byte[offset + request + 3];
+            Array.Fill(destination, (byte)0x55);
+            var result = new Filter(stream).ReadBytes(destination, offset, request);
             return (result, destination, stream);
         }
 
-        void AssertFilled(sbyte[] destination, int count)
+        void AssertFilled(byte[] destination, int count)
         {
-            var expected = new sbyte[destination.Length];
-            Array.Fill(expected, (sbyte)0x55);
-            Array.Copy((sbyte[])(Array)payload, 0, expected, offset, count);
+            var expected = new byte[destination.Length];
+            Array.Fill(expected, (byte)0x55);
+            Array.Copy(payload, 0, expected, offset, count);
             Assert.Equal(expected, destination);
         }
 
-        var whole = Read(request, seekable: true);
-        Assert.Equal(request, whole.Result);
-        Assert.Equal(4, whole.Stream.Reads);
-        AssertFilled(whole.Destination, request);
+        foreach (var seekable in new[] { true, false })
+        {
+            foreach (var available in new[] { request, 100_000 })
+            {
+                var read = Read(available, seekable);
+                Assert.Equal(available, read.Result);
+                Assert.Equal(1, read.Stream.Reads);
+                AssertFilled(read.Destination, available);
+            }
 
-        var shortFile = Read(100_000, seekable: true);
-        Assert.Equal(100_000, shortFile.Result);
-        Assert.Equal(2, shortFile.Stream.Reads);
-        AssertFilled(shortFile.Destination, 100_000);
+            var empty = Read(0, seekable);
+            Assert.Equal(-1, empty.Result);
+            AssertFilled(empty.Destination, 0);
+        }
 
-        var laterFailure = Read(request, seekable: true, failingRead: 2);
-        Assert.Equal(65536, laterFailure.Result);
-        Assert.Equal(2, laterFailure.Stream.Reads);
-        AssertFilled(laterFailure.Destination, 65536);
-
-        var firstFailure = Assert.Throws<IOException>(() => Read(request, seekable: true, failingRead: 1));
-        Assert.Same(ScriptedStream.Failure, firstFailure);
-
-        var pipe = Read(request, seekable: false);
-        Assert.Equal(65536, pipe.Result);
-        Assert.Equal(1, pipe.Stream.Reads);
-        AssertFilled(pipe.Destination, 65536);
-
-        var empty = Read(0, seekable: true);
-        Assert.Equal(-1, empty.Result);
-        AssertFilled(empty.Destination, 0);
+        var failure = Assert.Throws<IOException>(() => Read(request, seekable: true, failingRead: 1));
+        Assert.Same(ScriptedStream.Failure, failure);
     }
 
     private static byte[] Payload(int size)
@@ -202,8 +192,8 @@ public sealed class IoConsumerTests
     {
         internal long Count;
         public void Write(int b) => Count++;
-        public void Write(sbyte[] b) => Count += b.Length;
-        public void Write(sbyte[] b, int offset, int length) => Count += length;
+        public void Write(byte[] b) => Count += b.Length;
+        public void Write(byte[] b, int offset, int length) => Count += length;
         public void Clear() => Count = 0;
         public void Dispose() { }
     }
@@ -211,12 +201,12 @@ public sealed class IoConsumerTests
     private sealed class RecordingOutput : Compat.JavaOutputStream
     {
         internal readonly MemoryStream Bytes = new();
-        internal readonly HashSet<sbyte[]> Arrays = new(ReferenceEqualityComparer.Instance);
+        internal readonly HashSet<byte[]> Arrays = new(ReferenceEqualityComparer.Instance);
         public override void Write(int value) => Bytes.WriteByte(unchecked((byte)value));
-        public override void Write(sbyte[] buffer, int offset, int count)
+        public override void Write(byte[] buffer, int offset, int count)
         {
             Arrays.Add(buffer);
-            Bytes.Write((byte[])(Array)buffer, offset, count);
+            Bytes.Write(buffer, offset, count);
         }
     }
 
@@ -224,10 +214,10 @@ public sealed class IoConsumerTests
     // Array.Copy into the caller's array.
     private sealed class TrickleInput(byte[] bytes) : Compat.JavaInputStream
     {
-        private readonly sbyte[] source = (sbyte[])(Array)bytes.Clone();
+        private readonly byte[] source = (byte[])bytes.Clone();
         private int position;
         public override int Read() => position < source.Length ? (byte)source[position++] : -1;
-        public override int Read(sbyte[] buffer, int offset, int count)
+        public override int ReadBytes(byte[] buffer, int offset, int count)
         {
             if (position >= source.Length) return -1;
             var length = Math.Min(Math.Min(3, count), source.Length - position);

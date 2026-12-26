@@ -188,7 +188,7 @@ public class PDAcroFormTest {
 
   internal virtual void testDontAddMissingInformationOnDocumentLoad() {
     try {
-      sbyte[] pdfBytes = this.createAcroFormWithMissingResourceInformation(); {
+      byte[] pdfBytes = this.createAcroFormWithMissingResourceInformation(); {
         global::DripSharp.PdfCarton.Pdmodel.PDDocument pdfDocument
           = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfBytes);
         global::System.Exception __dripsharpPrimary_204_29_0 = null!;
@@ -219,7 +219,7 @@ public class PDAcroFormTest {
 
   internal virtual void testAddMissingInformationOnAcroFormAccess() {
     try {
-      sbyte[] pdfBytes = this.createAcroFormWithMissingResourceInformation(); {
+      byte[] pdfBytes = this.createAcroFormWithMissingResourceInformation(); {
         global::DripSharp.PdfCarton.Pdmodel.PDDocument pdfDocument
           = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfBytes);
         global::System.Exception __dripsharpPrimary_235_29_0 = null!;
@@ -344,7 +344,7 @@ public class PDAcroFormTest {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument doc__336_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_336_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDAcroForm acroForm2__338_24
@@ -488,7 +488,7 @@ public class PDAcroFormTest {
     this.document.Dispose();
   }
 
-  private sbyte[] createAcroFormWithMissingResourceInformation() { {
+  private byte[] createAcroFormWithMissingResourceInformation() { {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument tmpDocument
         = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
       global::System.Exception __dripsharpPrimary_448_25_0 = null!;
@@ -517,7 +517,7 @@ public class PDAcroFormTest {
           widget.SetPage(page);
           global::DripSharp.Runtime.JavaCompat.Add(page.GetAnnotations(), widget);
           tmpDocument.Save(baos);
-          return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos);
+          return baos.ToArray();
         } catch (global::System.Exception __dripsharpCaught_449_39_0) {
           __dripsharpPrimary_449_39_0 = __dripsharpCaught_449_39_0;
           throw;

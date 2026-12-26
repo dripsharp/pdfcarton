@@ -1192,7 +1192,7 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
 
   public static readonly global::DripSharp.PdfCarton.Cos.COSName ZaDb;
 
-  private readonly sbyte[] nameBytes = null!;
+  private readonly byte[] nameBytes = null!;
 
   private readonly int hash;
 
@@ -1212,16 +1212,16 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
     // As JavaCompat.ArrayHash of the signed bytes.
     int hash = 1;
     foreach (byte b in bytes) {
-      hash = unchecked(((31 * hash) + (sbyte)b));
+      hash = unchecked(((31 * hash) + ((sbyte)(byte)b)));
     }
     ref global::DripSharp.PdfCarton.Cos.COSName slot
       = ref recentNames[(int)(unchecked(((uint)hash * 2654435769u)) >> 22)];
     global::DripSharp.PdfCarton.Cos.COSName recent = slot;
-    global::System.ReadOnlySpan<sbyte> signedBytes
-      = global::System.Runtime.InteropServices.MemoryMarshal.Cast<byte, sbyte>(bytes);
+    global::System.ReadOnlySpan<byte> signedBytes
+      = global::System.Runtime.InteropServices.MemoryMarshal.Cast<byte, byte>(bytes);
     if ((((recent != default!) && (recent.hash == hash))
       && global::System.MemoryExtensions.SequenceEqual(signedBytes,
-      new global::System.ReadOnlySpan<sbyte>(recent.nameBytes)))) {
+      new global::System.ReadOnlySpan<byte>(recent.nameBytes)))) {
       return recent;
     }
     global::DripSharp.PdfCarton.Cos.COSName name
@@ -1233,7 +1233,7 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
     return name;
   }
 
-  public static global::DripSharp.PdfCarton.Cos.COSName GetPDFName(sbyte[] bytes) {
+  public static global::DripSharp.PdfCarton.Cos.COSName GetPDFName(byte[] bytes) {
     global::DripSharp.PdfCarton.Cos.COSName name = default!;
     if ((bytes != default!)) {
       global::DripSharp.Runtime.JavaByteBuffer lookupKey
@@ -1253,8 +1253,8 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
     return name!;
   }
 
-  private COSName(sbyte[] bytes, bool staticValue) {
-    sbyte[] storedBytes = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(bytes, bytes.Length);
+  private COSName(byte[] bytes, bool staticValue) {
+    byte[] storedBytes = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(bytes, bytes.Length);
     global::DripSharp.Runtime.JavaByteBuffer storedKey
       = global::DripSharp.Runtime.JavaByteBuffer.wrap(storedBytes);
     this.nameBytes = storedBytes;
@@ -1268,7 +1268,7 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
     }
   }
 
-  private COSName(sbyte[] storedBytes) : this(storedBytes, false) {
+  private COSName(byte[] storedBytes) : this(storedBytes, false) {
 
   }
 
@@ -1277,8 +1277,8 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
 
   }
 
-  public sbyte[] GetBytes() {
-    return global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(this.nameBytes,
+  public byte[] GetBytes() {
+    return global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(this.nameBytes,
       this.nameBytes.Length);
   }
 
@@ -1343,8 +1343,8 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
 
   public void WritePDF(global::System.IO.Stream output) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, (int)('/'));
-    sbyte[] bytes = this.GetBytes();
-    foreach (sbyte b in bytes) {
+    byte[] bytes = this.GetBytes();
+    foreach (byte b in bytes) {
       int current = (b & 255);
       if (((((((((((((current >= (int)'A') && (current <= (int)'Z')) || ((current >= (int)'a')
         && (current <= (int)'z'))) || ((current >= (int)'0') && (current <= (int)'9'))) || (current

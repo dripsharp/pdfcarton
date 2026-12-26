@@ -23,7 +23,7 @@ public sealed class FontHeaders {
 
   private string fontSubFamily = null!;
 
-  private sbyte[] nonOtfGcid142 = null!;
+  private byte[] nonOtfGcid142 = null!;
 
   private bool isOTFAndPostScript = default;
 
@@ -61,7 +61,7 @@ public sealed class FontHeaders {
     return this.isOTFAndPostScript;
   }
 
-  public sbyte[] GetNonOtfTableGCID142() {
+  public byte[] GetNonOtfTableGCID142() {
     return this.nonOtfGcid142;
   }
 
@@ -98,7 +98,7 @@ public sealed class FontHeaders {
     this.fontSubFamily = fontSubFamily;
   }
 
-  internal void setNonOtfGcid142(sbyte[] nonOtfGcid142) {
+  internal void setNonOtfGcid142(byte[] nonOtfGcid142) {
     this.nonOtfGcid142 = nonOtfGcid142;
   }
 

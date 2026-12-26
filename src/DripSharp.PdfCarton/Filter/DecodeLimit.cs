@@ -104,7 +104,7 @@ internal sealed class LimitedOutputStream(Stream output, long allowed) : JavaOut
         JavaCompat.OutputStreamWrite(output, value);
     }
 
-    public override void Write(sbyte[] buffer, int offset, int count)
+    public override void Write(byte[] buffer, int offset, int count)
     {
         Check(count);
         written += count;
@@ -133,7 +133,7 @@ internal sealed class LimitedInputStream(Stream input, long allowed, ILogger log
         return value;
     }
 
-    public override int Read(sbyte[] buffer, int offset, int count)
+    public override int ReadBytes(byte[] buffer, int offset, int count)
     {
         if (count == 0)
             return 0;

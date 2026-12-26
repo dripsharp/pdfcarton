@@ -23,15 +23,15 @@ public class Type2CharStringParser {
     this.fontName = fontName;
   }
 
-  public virtual global::System.Collections.Generic.IList<object> Parse(sbyte[] bytes,
-    sbyte[][] globalSubrIndex, sbyte[][] localSubrIndex, string glyphName) {
+  public virtual global::System.Collections.Generic.IList<object> Parse(byte[] bytes,
+    byte[][] globalSubrIndex, byte[][] localSubrIndex, string glyphName) {
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData
       = new global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData(this);
     this.parseSequence(bytes, globalSubrIndex, localSubrIndex, glyphData);
     return glyphData.sequence;
   }
 
-  private void parseSequence(sbyte[] bytes, sbyte[][] globalSubrIndex, sbyte[][] localSubrIndex,
+  private void parseSequence(byte[] bytes, byte[][] globalSubrIndex, byte[][] localSubrIndex,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input
@@ -77,32 +77,32 @@ public class Type2CharStringParser {
     }
   }
 
-  private sbyte[] getSubrBytes(sbyte[][] subrIndex,
+  private byte[] getSubrBytes(byte[][] subrIndex,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     int subrNumber
       = this.calculateSubrNumber((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)global::DripSharp.Runtime.JavaCompat.ListRemove(glyphData.sequence,
       unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(glyphData.sequence)
       - 1))))), subrIndex.Length);
-    return ((subrNumber < subrIndex.Length) ? subrIndex[subrNumber] : (sbyte[])(default!));
+    return ((subrNumber < subrIndex.Length) ? subrIndex[subrNumber] : (byte[])(default!));
   }
 
-  private void processCallSubr(sbyte[][] globalSubrIndex, sbyte[][] localSubrIndex,
+  private void processCallSubr(byte[][] globalSubrIndex, byte[][] localSubrIndex,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     if (((localSubrIndex != default!) && (localSubrIndex.Length > 0))) {
-      sbyte[] subrBytes = this.getSubrBytes(localSubrIndex, glyphData);
+      byte[] subrBytes = this.getSubrBytes(localSubrIndex, glyphData);
       this.processSubr(globalSubrIndex, localSubrIndex, subrBytes, glyphData);
     }
   }
 
-  private void processCallGSubr(sbyte[][] globalSubrIndex, sbyte[][] localSubrIndex,
+  private void processCallGSubr(byte[][] globalSubrIndex, byte[][] localSubrIndex,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     if (((globalSubrIndex != default!) && (globalSubrIndex.Length > 0))) {
-      sbyte[] subrBytes = this.getSubrBytes(globalSubrIndex, glyphData);
+      byte[] subrBytes = this.getSubrBytes(globalSubrIndex, glyphData);
       this.processSubr(globalSubrIndex, localSubrIndex, subrBytes, glyphData);
     }
   }
 
-  private void processSubr(sbyte[][] globalSubrIndex, sbyte[][] localSubrIndex, sbyte[] subrBytes,
+  private void processSubr(byte[][] globalSubrIndex, byte[][] localSubrIndex, byte[] subrBytes,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     this.parseSequence(subrBytes, globalSubrIndex, localSubrIndex, glyphData);
     object lastItem

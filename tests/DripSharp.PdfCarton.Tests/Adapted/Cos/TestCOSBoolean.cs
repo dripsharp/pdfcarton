@@ -70,12 +70,12 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     this.cosBooleanTrue.Accept(visitor);
     this.TestByteArrays(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.cosBooleanTrue),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591),
-      global::DripSharp.Runtime.JavaCompat.ToSignedBytes(outStream));
+      outStream.ToArray());
     global::DripSharp.Runtime.JavaCompat.ResetMemoryStream(outStream);
     this.cosBooleanFalse.Accept(visitor);
     this.TestByteArrays(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.cosBooleanFalse),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591),
-      global::DripSharp.Runtime.JavaCompat.ToSignedBytes(outStream));
+      outStream.ToArray());
   }
 
   [Xunit.Fact]

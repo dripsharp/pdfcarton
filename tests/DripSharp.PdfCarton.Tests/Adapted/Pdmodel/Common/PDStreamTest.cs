@@ -11,8 +11,8 @@ public class PDStreamTest {
       global::System.Exception __dripsharpPrimary_43_25_0 = null!;
       try {
         global::System.IO.Stream @is
-          = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[] { unchecked((sbyte)(12)),
-            unchecked((sbyte)(34)), unchecked((sbyte)(56)), unchecked((sbyte)(78)) });
+          = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[] { unchecked((byte)(12)),
+            unchecked((byte)(34)), unchecked((byte)(56)), unchecked((byte)(78)) });
         global::DripSharp.PdfCarton.Pdmodel.Common.PDStream pdStream
           = new global::DripSharp.PdfCarton.Pdmodel.Common.PDStream(doc, @is,
           (global::DripSharp.PdfCarton.Cos.COSArray)default!);
@@ -50,8 +50,8 @@ public class PDStreamTest {
       global::System.Exception __dripsharpPrimary_67_25_0 = null!;
       try {
         global::System.IO.Stream @is
-          = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[] { unchecked((sbyte)(12)),
-            unchecked((sbyte)(34)), unchecked((sbyte)(56)), unchecked((sbyte)(78)) });
+          = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[] { unchecked((byte)(12)),
+            unchecked((byte)(34)), unchecked((byte)(56)), unchecked((byte)(78)) });
         global::DripSharp.PdfCarton.Pdmodel.Common.PDStream pdStream
           = new global::DripSharp.PdfCarton.Pdmodel.Common.PDStream(doc, @is,
           new global::DripSharp.PdfCarton.Cos.COSArray());
@@ -89,8 +89,8 @@ public class PDStreamTest {
       global::System.Exception __dripsharpPrimary_91_25_0 = null!;
       try {
         global::System.IO.Stream @is
-          = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[] { unchecked((sbyte)(12)),
-            unchecked((sbyte)(34)), unchecked((sbyte)(56)), unchecked((sbyte)(78)) });
+          = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[] { unchecked((byte)(12)),
+            unchecked((byte)(34)), unchecked((byte)(56)), unchecked((byte)(78)) });
         global::DripSharp.PdfCarton.Pdmodel.Common.PDStream pdStream
           = new global::DripSharp.PdfCarton.Pdmodel.Common.PDStream(doc, @is,
           new global::DripSharp.PdfCarton.Cos.COSArray());

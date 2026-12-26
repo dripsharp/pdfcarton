@@ -18,9 +18,9 @@ public abstract class CFFFont : global::DripSharp.PdfCarton.Fonts.FontBoxFont {
   protected internal readonly global::System.Collections.Generic.IDictionary<string, object> TopDict
     = new global::DripSharp.Runtime.JavaLinkedHashMap<string, object>();
 
-  protected internal sbyte[][] CharStrings = null!;
+  protected internal byte[][] CharStrings = null!;
 
-  protected internal sbyte[][] GlobalSubrIndex = null!;
+  protected internal byte[][] GlobalSubrIndex = null!;
 
   public virtual string GetName() {
     return this.fontName;
@@ -64,15 +64,15 @@ public abstract class CFFFont : global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     this.charset = charset;
   }
 
-  public global::System.Collections.Generic.IList<sbyte[]> GetCharStringBytes() {
-    return global::DripSharp.Runtime.JavaCompat.AsList<sbyte[]>(this.CharStrings);
+  public global::System.Collections.Generic.IList<byte[]> GetCharStringBytes() {
+    return global::DripSharp.Runtime.JavaCompat.AsList<byte[]>(this.CharStrings);
   }
 
   internal void setData(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ByteSource source) {
     this.source = source;
   }
 
-  public virtual sbyte[] GetData() {
+  public virtual byte[] GetData() {
     return this.source.GetBytes();
   }
 
@@ -80,12 +80,12 @@ public abstract class CFFFont : global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     return this.CharStrings.Length;
   }
 
-  internal virtual void setGlobalSubrIndex(sbyte[][] globalSubrIndexValue) {
+  internal virtual void setGlobalSubrIndex(byte[][] globalSubrIndexValue) {
     this.GlobalSubrIndex = globalSubrIndexValue;
   }
 
-  public virtual global::System.Collections.Generic.IList<sbyte[]> GetGlobalSubrIndex() {
-    return global::DripSharp.Runtime.JavaCompat.AsList<sbyte[]>(this.GlobalSubrIndex);
+  public virtual global::System.Collections.Generic.IList<byte[]> GetGlobalSubrIndex() {
+    return global::DripSharp.Runtime.JavaCompat.AsList<byte[]>(this.GlobalSubrIndex);
   }
 
   public virtual global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString GetType2CharString(int cidOrGid) {

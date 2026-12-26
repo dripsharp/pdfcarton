@@ -126,16 +126,16 @@ public class PDSignature : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjecta
     return ary;
   }
 
-  public virtual sbyte[] GetContents() {
+  public virtual byte[] GetContents() {
     global::DripSharp.PdfCarton.Cos.COSBase @base
       = this.dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
       return ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).GetBytes();
     }
-    return new sbyte[0];
+    return new byte[0];
   }
 
-  public virtual sbyte[] GetContents(global::System.IO.Stream pdfFile) {
+  public virtual byte[] GetContents(global::System.IO.Stream pdfFile) {
     int[] byteRange = this.GetByteRange();
     int begin = unchecked((unchecked((byteRange[0] + byteRange[1])) + 1));
     int len = unchecked((byteRange[2] - begin));
@@ -143,7 +143,7 @@ public class PDSignature : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjecta
       new int[] { begin, len }));
   }
 
-  public virtual sbyte[] GetContents(sbyte[] pdfFile) {
+  public virtual byte[] GetContents(byte[] pdfFile) {
     int[] byteRange = this.GetByteRange();
     int begin = unchecked((unchecked((byteRange[0] + byteRange[1])) + 1));
     int len = unchecked((unchecked((byteRange[2] - begin)) - 1));
@@ -151,10 +151,10 @@ public class PDSignature : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjecta
       begin, len));
   }
 
-  private sbyte[] getConvertedContents(global::System.IO.Stream @is) {
+  private byte[] getConvertedContents(global::System.IO.Stream @is) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(1024);
-    sbyte[] buffer = new sbyte[1024];
+    byte[] buffer = new byte[1024];
     int readLen;
     while (((readLen = global::DripSharp.Runtime.JavaCompat.InputStreamRead(@is, buffer))
       != unchecked(-1))) {
@@ -175,13 +175,13 @@ public class PDSignature : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjecta
       global::DripSharp.Runtime.JavaCompat.CharsetName(global::DripSharp.Runtime.JavaStandardCharsets.ISO88591))).GetBytes();
   }
 
-  public virtual void SetContents(sbyte[] bytes) {
+  public virtual void SetContents(byte[] bytes) {
     global::DripSharp.PdfCarton.Cos.COSString @string
       = new global::DripSharp.PdfCarton.Cos.COSString(bytes, true);
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Contents, @string);
   }
 
-  public virtual sbyte[] GetSignedContent(global::System.IO.Stream pdfFile) { {
+  public virtual byte[] GetSignedContent(global::System.IO.Stream pdfFile) { {
       global::DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature.COSFilterInputStream fis
         = new global::DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature.COSFilterInputStream(pdfFile,
         this.GetByteRange());
@@ -197,7 +197,7 @@ public class PDSignature : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjecta
     }
   }
 
-  public virtual sbyte[] GetSignedContent(sbyte[] pdfFile) { {
+  public virtual byte[] GetSignedContent(byte[] pdfFile) { {
       global::DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature.COSFilterInputStream fis
         = new global::DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature.COSFilterInputStream(pdfFile,
         this.GetByteRange());

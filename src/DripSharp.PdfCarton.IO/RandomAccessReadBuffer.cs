@@ -46,7 +46,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
     global::DripSharp.Runtime.JavaCompat.Add(this.bufferList, this.CurrentBuffer);
   }
 
-  public RandomAccessReadBuffer(sbyte[] input)
+  public RandomAccessReadBuffer(byte[] input)
   : this(global::DripSharp.Runtime.JavaByteBuffer.wrap(input)) {
 
   }
@@ -64,7 +64,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
     int bytesRead = 0;
     int remainingBytes = this.ChunkSize;
     int offset = 0;
-    sbyte[] eofCheck = new sbyte[1];
+    byte[] eofCheck = new byte[1];
     while (((remainingBytes > 0) && ((bytesRead
       = global::DripSharp.Runtime.JavaCompat.InputStreamRead(input, this.CurrentBuffer.array(),
       offset, remainingBytes)) > unchecked(-1)))) {
@@ -161,7 +161,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
     return (this.CurrentBuffer.get(this.CurrentBufferPointer++) & 255);
   }
 
-  public virtual int Read(sbyte[] b, int offset, int length) {
+  public virtual int Read(byte[] b, int offset, int length) {
     this.CheckClosed();
     int bytesRead = this.readRemainingBytes(b, offset, length);
     if ((bytesRead == unchecked(-1))) {
@@ -182,7 +182,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
     return bytesRead;
   }
 
-  private int readRemainingBytes(sbyte[] b, int offset, int length) {
+  private int readRemainingBytes(byte[] b, int offset, int length) {
     if ((this.Pointer >= this.Size)) {
       return unchecked(-1);
     }
@@ -307,15 +307,15 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
     return result;
   }
 
-  public virtual int Read(sbyte[] b) {
+  public virtual int Read(byte[] b) {
     return this.Read(b, 0, b.Length);
   }
 
-  public virtual void ReadFully(sbyte[] b) {
+  public virtual void ReadFully(byte[] b) {
     ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).ReadFully(b, 0, b.Length);
   }
 
-  public virtual void ReadFully(sbyte[] b, int offset, int length) {
+  public virtual void ReadFully(byte[] b, int offset, int length) {
     if ((unchecked((this.Length() - this.GetPosition())) < length)) {
       throw new global::System.IO.EndOfStreamException("Premature end of buffer reached");
     }

@@ -310,16 +310,16 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
 
   public abstract int CodeToGID(int code);
 
-  public abstract sbyte[] EncodeGlyphId(int glyphId);
+  public abstract byte[] EncodeGlyphId(int glyphId);
 
-  public abstract sbyte[] Encode(int unicode);
+  public abstract byte[] Encode(int unicode);
 
   internal int[] readCIDToGIDMap() {
     int[] cid2gid = default!;
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = this.Dict.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.CidToGidMap);
     if ((stream != default!)) {
-      sbyte[] mapAsBytes; {
+      byte[] mapAsBytes; {
         global::System.IO.Stream @is = stream.CreateInputStream();
         global::System.Exception __dripsharpPrimary_428_30_0 = null!;
         try {

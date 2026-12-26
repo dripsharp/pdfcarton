@@ -88,7 +88,7 @@ public sealed class SettingsTests : IDisposable
     }
 
     /// <summary>A file that lists the same page over and over.</summary>
-    private static sbyte[] PagesOfOne(int count, int claimed)
+    private static byte[] PagesOfOne(int count, int claimed)
     {
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(9, 9));
@@ -99,7 +99,7 @@ public sealed class SettingsTests : IDisposable
         pages.SetInt(COSName.Count, claimed);
         using var saved = new MemoryStream();
         document.Save(saved);
-        return (sbyte[])(Array)saved.ToArray();
+        return saved.ToArray();
     }
 
     // HostileFileTests covers what these two do.
@@ -381,7 +381,7 @@ public sealed class SettingsTests : IDisposable
         using var stream = Compressed(new byte[100_000]);
         using var raw = new MemoryStream();
         stream.CreateRawInputStream().CopyTo(raw);
-        var data = (sbyte[])(Array)raw.ToArray();
+        var data = raw.ToArray();
 
         Assert.Equal(100_000, new PDInlineImage(parameters, data, null!).GetData().Length);
         PdfCartonSettings.MaxDecodedStreamBytes = 1_000;

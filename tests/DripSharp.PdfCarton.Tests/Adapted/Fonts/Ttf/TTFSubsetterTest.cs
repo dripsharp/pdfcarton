@@ -15,7 +15,7 @@ public class TTFSubsetterTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     ttfSubsetter.WriteToStream(baos); {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont subset
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos)));
+        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_60_27_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal(1, subset.GetNumberOfGlyphs(), null);
@@ -54,7 +54,7 @@ public class TTFSubsetterTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     ttfSubsetter.WriteToStream(baos); {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont subset
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos)));
+        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_95_27_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal(1, subset.GetNumberOfGlyphs(), null);
@@ -82,7 +82,7 @@ public class TTFSubsetterTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     ttfSubsetter.WriteToStream(baos); {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont subset
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos)));
+        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_118_27_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal(2, subset.GetNumberOfGlyphs(), null);
@@ -159,7 +159,7 @@ public class TTFSubsetterTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     ttfSubsetter.WriteToStream(baos); {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont subset
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos)));
+        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_186_27_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal(6, subset.GetNumberOfGlyphs(), null);
@@ -194,7 +194,7 @@ public class TTFSubsetterTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     ttfSubsetter.WriteToStream(baos); {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont subset
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos)));
+        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_218_27_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal(4, subset.GetNumberOfGlyphs(), null);
@@ -244,7 +244,7 @@ public class TTFSubsetterTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     ttfSubsetter.WriteToStream(baos); {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont subset
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos)));
+        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_253_27_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal(5, subset.GetNumberOfGlyphs(), null);
@@ -325,7 +325,7 @@ public class TTFSubsetterTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     ttfSubsetter.WriteToStream(baos); {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont subset__318_27
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos)));
+        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_318_27_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal(4, subset__318_27.GetNumberOfGlyphs(), null);
@@ -382,7 +382,7 @@ public class TTFSubsetterTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     ttfSubsetter.WriteToStream(baos2); {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont subset__347_27
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos2)));
+        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos2.ToArray()));
       global::System.Exception __dripsharpPrimary_347_27_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal(4, subset__347_27.GetNumberOfGlyphs(), null);

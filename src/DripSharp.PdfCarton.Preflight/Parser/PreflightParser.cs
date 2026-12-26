@@ -108,7 +108,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.Pdfparser.PDFParser {
       string secondLine = this.ReadLine();
       if ((secondLine != default!)) {
         bool secondLineFails = false;
-        sbyte[] secondLineAsBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(secondLine,
+        byte[] secondLineAsBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(secondLine,
           global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser.ENCODING);
         if (((secondLineAsBytes.Length == 0) || ((int)(secondLineAsBytes[0]) != (int)'%'))) {
           secondLineFails = true;
@@ -534,7 +534,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.Pdfparser.PDFParser {
     return referencedObject;
   }
 
-  protected internal override int LastIndexOf(char[] pattern, sbyte[] buf, int endOff) {
+  protected internal override int LastIndexOf(char[] pattern, byte[] buf, int endOff) {
     int offset = base.LastIndexOf(pattern, buf, endOff);
     if (((offset > 0) && global::DripSharp.Runtime.JavaCompat.ArrayEquals(pattern,
       global::DripSharp.PdfCarton.Pdfparser.COSParser.EofMarker))) {

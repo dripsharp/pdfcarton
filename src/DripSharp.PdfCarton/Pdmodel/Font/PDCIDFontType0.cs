@@ -289,11 +289,11 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
     }
   }
 
-  public override sbyte[] Encode(int unicode) {
+  public override byte[] Encode(int unicode) {
     throw new global::System.NotSupportedException();
   }
 
-  public override sbyte[] EncodeGlyphId(int glyphId) {
+  public override byte[] EncodeGlyphId(int glyphId) {
     throw new global::System.NotSupportedException();
   }
 

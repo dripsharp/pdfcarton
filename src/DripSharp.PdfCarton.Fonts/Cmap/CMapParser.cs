@@ -13,7 +13,7 @@ public class CMapParser {
 
   private const string MARK_END_OF_ARRAY = "]";
 
-  private readonly sbyte[] tokenParserByteBuffer = new sbyte[512];
+  private readonly byte[] tokenParserByteBuffer = new byte[512];
 
   private bool strictMode = false;
 
@@ -201,11 +201,11 @@ public class CMapParser {
           "endcodespacerange", "codespacerange");
         break;
       }
-      if (!((nextToken is sbyte[]))) {
+      if (!((nextToken is byte[]))) {
         throw new global::System.IO.IOException("start range missing");
       }
-      sbyte[] startRange = (sbyte[])(nextToken!);
-      sbyte[] endRange = this.parseByteArray(randomAccessRead);
+      byte[] startRange = (byte[])(nextToken!);
+      byte[] endRange = this.parseByteArray(randomAccessRead);
       try {
         result.addCodespaceRange(new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startRange,
           endRange));
@@ -226,13 +226,13 @@ public class CMapParser {
           "endbfchar", "bfchar");
         break;
       }
-      if (!((nextToken is sbyte[]))) {
+      if (!((nextToken is byte[]))) {
         throw new global::System.IO.IOException("input code missing");
       }
-      sbyte[] inputCode = (sbyte[])(nextToken!);
+      byte[] inputCode = (byte[])(nextToken!);
       nextToken = this.parseNextToken(randomAccessRead);
-      if ((nextToken is sbyte[])) {
-        sbyte[] bytes = (sbyte[])(nextToken!);
+      if ((nextToken is byte[])) {
+        byte[] bytes = (byte[])(nextToken!);
         string value
           = global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.createStringFromBytes(bytes);
         result.addCharMapping(inputCode, value);
@@ -258,11 +258,11 @@ public class CMapParser {
           "endcidrange", "cidrange");
         break;
       }
-      if (!((nextToken is sbyte[]))) {
+      if (!((nextToken is byte[]))) {
         throw new global::System.IO.IOException("start code missing");
       }
-      sbyte[] startCode = (sbyte[])(nextToken!);
-      sbyte[] endCode = this.parseByteArray(randomAccessRead);
+      byte[] startCode = (byte[])(nextToken!);
+      byte[] endCode = this.parseByteArray(randomAccessRead);
       int mappedCode
         = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(this.parseInteger(randomAccessRead));
       if ((startCode.Length == endCode.Length)) {
@@ -288,10 +288,10 @@ public class CMapParser {
           "endcidchar", "cidchar");
         break;
       }
-      if (!((nextToken is sbyte[]))) {
+      if (!((nextToken is byte[]))) {
         throw new global::System.IO.IOException("input code missing");
       }
-      sbyte[] inputCode = (sbyte[])(nextToken!);
+      byte[] inputCode = (byte[])(nextToken!);
       int mappedCID
         = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(this.parseInteger(randomAccessRead));
       result.addCIDMapping(inputCode, mappedCID);
@@ -309,20 +309,20 @@ public class CMapParser {
           "endbfrange", "bfrange");
         break;
       }
-      if (!((nextToken is sbyte[]))) {
+      if (!((nextToken is byte[]))) {
         throw new global::System.IO.IOException("start code missing");
       }
-      sbyte[] startCode = (sbyte[])(nextToken!);
+      byte[] startCode = (byte[])(nextToken!);
       nextToken = this.parseNextToken(randomAccessRead);
       if ((nextToken is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)) {
         this.checkExpectedOperator((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.Operator)(nextToken!),
           "endbfrange", "bfrange");
         break;
       }
-      if (!((nextToken is sbyte[]))) {
+      if (!((nextToken is byte[]))) {
         throw new global::System.IO.IOException("end code missing");
       }
-      sbyte[] endCode = (sbyte[])(nextToken!);
+      byte[] endCode = (byte[])(nextToken!);
       int start = global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(startCode);
       int end = global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(endCode);
       if ((end < start)) {
@@ -330,24 +330,24 @@ public class CMapParser {
       }
       nextToken = this.parseNextToken(randomAccessRead);
       if ((nextToken is global::System.Collections.Generic.IList<object>)) {
-        global::System.Collections.Generic.IList<sbyte[]> array
-          = global::DripSharp.Runtime.JavaCompat.CastList<sbyte[]>(nextToken);
+        global::System.Collections.Generic.IList<byte[]> array
+          = global::DripSharp.Runtime.JavaCompat.CastList<byte[]>(nextToken);
         if ((!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(array)
           && (global::DripSharp.Runtime.JavaCompat.CollectionCount(array)
           >= unchecked((end - start))))) {
           this.addMappingFrombfrange(result, startCode, array);
         }
       } else {
-        if ((nextToken is sbyte[])) {
-          sbyte[] tokenBytes = (sbyte[])(nextToken!);
+        if ((nextToken is byte[])) {
+          byte[] tokenBytes = (byte[])(nextToken!);
           if ((tokenBytes.Length > 0)) {
             if ((((((tokenBytes.Length == 2) && (start == 0)) && (end == 65535))
               && ((int)(tokenBytes[0]) == 0)) && ((int)(tokenBytes[1]) == 0))) {
               for (int i = 0; (i < 256); i++) {
-                startCode[0] = unchecked((sbyte)(unchecked((sbyte)(i))));
-                startCode[1] = unchecked((sbyte)(0));
-                tokenBytes[0] = unchecked((sbyte)(unchecked((sbyte)(i))));
-                tokenBytes[1] = unchecked((sbyte)(0));
+                startCode[0] = unchecked((byte)(unchecked((byte)(i))));
+                startCode[1] = unchecked((byte)(0));
+                tokenBytes[0] = unchecked((byte)(unchecked((byte)(i))));
+                tokenBytes[1] = unchecked((byte)(0));
                 this.addMappingFrombfrange(result, startCode, 256, tokenBytes);
               }
             } else {
@@ -361,8 +361,8 @@ public class CMapParser {
   }
 
   private void addMappingFrombfrange(global::DripSharp.PdfCarton.Fonts.Cmap.CMap cmap,
-    sbyte[] startCode, global::System.Collections.Generic.IList<sbyte[]> tokenBytesList) {
-    foreach (sbyte[] tokenBytes in tokenBytesList) {
+    byte[] startCode, global::System.Collections.Generic.IList<byte[]> tokenBytesList) {
+    foreach (byte[] tokenBytes in tokenBytesList) {
       string value
         = global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.createStringFromBytes(tokenBytes);
       cmap.addCharMapping(startCode, value);
@@ -377,7 +377,7 @@ public class CMapParser {
   private int rangeMappings;
 
   private void addMappingFrombfrange(global::DripSharp.PdfCarton.Fonts.Cmap.CMap cmap,
-    sbyte[] startCode, int values, sbyte[] tokenBytes) {
+    byte[] startCode, int values, byte[] tokenBytes) {
     for (int i = 0; (i < values); i++) {
       if ((++this.rangeMappings > maxRangeMappings)) {
         throw new global::System.IO.IOException("Too many mappings in bfrange");
@@ -461,13 +461,13 @@ public class CMapParser {
     throw new global::System.IO.IOException("invalid type for next token");
   }
 
-  private sbyte[] parseByteArray(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+  private byte[] parseByteArray(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
     object nextToken = this.parseNextToken(randomAccessRead);
     if ((nextToken == default!)) {
       throw new global::System.IO.IOException("expected byte[] value is missing");
     }
-    if ((nextToken is sbyte[])) {
-      return (sbyte[])(nextToken!);
+    if ((nextToken is byte[])) {
+      return (byte[])(nextToken!);
     }
     throw new global::System.IO.IOException("invalid type for next token");
   }
@@ -611,16 +611,16 @@ public class CMapParser {
             throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("cmap token ist larger than buffer size ",
               this.tokenParserByteBuffer.Length));
           }
-          this.tokenParserByteBuffer[bufferIndex] = unchecked((sbyte)(0));
+          this.tokenParserByteBuffer[bufferIndex] = unchecked((byte)(0));
           multiplyer = 1;
         } else {
           multiplyer = 16;
         }
         global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref this.tokenParserByteBuffer[bufferIndex],
-          __dripsharpValue_743_17_0 => unchecked((sbyte)((__dripsharpValue_743_17_0 + intValue))));
+          __dripsharpValue_743_17_0 => unchecked((byte)((__dripsharpValue_743_17_0 + intValue))));
         theNextByte = randomAccessRead.Read();
       }
-      sbyte[] finalResult = new sbyte[unchecked((bufferIndex + 1))];
+      byte[] finalResult = new byte[unchecked((bufferIndex + 1))];
       global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.tokenParserByteBuffer, 0,
         finalResult, 0, unchecked((bufferIndex + 1)));
       return finalResult;
@@ -666,7 +666,7 @@ public class CMapParser {
     }
   }
 
-  private static bool increment(sbyte[] data, int position, bool useStrictMode) {
+  private static bool increment(byte[] data, int position, bool useStrictMode) {
     if ((position < 0)) {
       return false;
     }
@@ -674,16 +674,16 @@ public class CMapParser {
       if (useStrictMode) {
         return false;
       }
-      data[position] = unchecked((sbyte)(0));
+      data[position] = unchecked((byte)(0));
       global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.increment(data, unchecked((position - 1)),
         useStrictMode);
     } else {
-      data[position] = unchecked((sbyte)(unchecked((sbyte)(unchecked((data[position] + 1))))));
+      data[position] = unchecked((byte)(unchecked((byte)(unchecked((data[position] + 1))))));
     }
     return true;
   }
 
-  private static string createStringFromBytes(sbyte[] bytes) {
+  private static string createStringFromBytes(byte[] bytes) {
     if ((bytes.Length <= 2)) {
       return global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.GetMapping(bytes);
     }

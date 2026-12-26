@@ -14,12 +14,12 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
 
   private const short DEFAULT_KEY_LENGTH = unchecked((short)(40));
 
-  private static readonly sbyte[] AES_SALT;
+  private static readonly byte[] AES_SALT;
 
   private short keyLength
     = global::DripSharp.PdfCarton.Pdmodel.Encryption.SecurityHandler<global::DripSharp.PdfCarton.Pdmodel.Encryption.ProtectionPolicy>.DEFAULT_KEY_LENGTH;
 
-  private sbyte[] encryptionKey = null!;
+  private byte[] encryptionKey = null!;
 
   private readonly global::DripSharp.PdfCarton.Pdmodel.Encryption.RC4Cipher rc4
     = new global::DripSharp.PdfCarton.Pdmodel.Encryption.RC4Cipher();
@@ -82,7 +82,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     if ((this.useAES && (this.encryptionKey.Length == 32))) {
       this.encryptDataAES256(data, output, decrypt);
     } else {
-      sbyte[] finalKey = this.calcFinalKey(objectNumber, genNumber);
+      byte[] finalKey = this.calcFinalKey(objectNumber, genNumber);
       if (this.useAES) {
         this.encryptDataAESother(finalKey, data, output, decrypt);
       } else {
@@ -92,58 +92,58 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     output.Flush();
   }
 
-  private sbyte[] calcFinalKey(long objectNumber, long genNumber) {
-    sbyte[] newKey = new sbyte[unchecked((this.encryptionKey.Length + 5))];
+  private byte[] calcFinalKey(long objectNumber, long genNumber) {
+    byte[] newKey = new byte[unchecked((this.encryptionKey.Length + 5))];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.encryptionKey, 0, newKey, 0,
       this.encryptionKey.Length);
     newKey[unchecked((newKey.Length - 5))]
-      = unchecked((sbyte)(unchecked((sbyte)((objectNumber & 255)))));
+      = unchecked((byte)(unchecked((byte)((objectNumber & 255)))));
     newKey[unchecked((newKey.Length - 4))]
-      = unchecked((sbyte)(unchecked((sbyte)(((objectNumber >> unchecked((int)(8))) & 255)))));
+      = unchecked((byte)(unchecked((byte)(((objectNumber >> unchecked((int)(8))) & 255)))));
     newKey[unchecked((newKey.Length - 3))]
-      = unchecked((sbyte)(unchecked((sbyte)(((objectNumber >> unchecked((int)(16))) & 255)))));
+      = unchecked((byte)(unchecked((byte)(((objectNumber >> unchecked((int)(16))) & 255)))));
     newKey[unchecked((newKey.Length - 2))]
-      = unchecked((sbyte)(unchecked((sbyte)((genNumber & 255)))));
+      = unchecked((byte)(unchecked((byte)((genNumber & 255)))));
     newKey[unchecked((newKey.Length - 1))]
-      = unchecked((sbyte)(unchecked((sbyte)(((genNumber >> unchecked((int)(8))) & 255)))));
+      = unchecked((byte)(unchecked((byte)(((genNumber >> unchecked((int)(8))) & 255)))));
     global::DripSharp.Runtime.JavaMessageDigest md
       = global::DripSharp.PdfCarton.Pdmodel.Encryption.MessageDigests.getMD5();
     md.Update(newKey);
     if (this.useAES) {
       md.Update(global::DripSharp.PdfCarton.Pdmodel.Encryption.SecurityHandler<global::DripSharp.PdfCarton.Pdmodel.Encryption.ProtectionPolicy>.AES_SALT);
     }
-    sbyte[] digestedKey = md.Digest();
+    byte[] digestedKey = md.Digest();
     int length = global::System.Math.Min(newKey.Length, 16);
-    sbyte[] finalKey = new sbyte[length];
+    byte[] finalKey = new byte[length];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(digestedKey, 0, finalKey, 0, length);
     return finalKey;
   }
 
-  protected internal virtual void EncryptDataRC4(sbyte[] finalKey, global::System.IO.Stream input,
+  protected internal virtual void EncryptDataRC4(byte[] finalKey, global::System.IO.Stream input,
     global::System.IO.Stream output) {
     this.rc4.SetKey(finalKey);
     this.rc4.Write(input, output);
   }
 
-  protected internal virtual void EncryptDataRC4(sbyte[] finalKey, sbyte[] input,
+  protected internal virtual void EncryptDataRC4(byte[] finalKey, byte[] input,
     global::System.IO.Stream output) {
     this.rc4.SetKey(finalKey);
     this.rc4.Write(input, output);
   }
 
-  private void encryptDataAESother(sbyte[] finalKey, global::System.IO.Stream data,
+  private void encryptDataAESother(byte[] finalKey, global::System.IO.Stream data,
     global::System.IO.Stream output, bool decrypt) {
-    sbyte[] iv = new sbyte[16];
+    byte[] iv = new byte[16];
     if (!(this.prepareAESInitializationVector(decrypt, iv, data, output))) {
       return;
     }
     try {
       global::DripSharp.Runtime.JavaCipher decryptCipher = this.createCipher(finalKey, iv, decrypt);
-      sbyte[] buffer = new sbyte[256];
+      byte[] buffer = new byte[256];
       int n;
       while (((n = global::DripSharp.Runtime.JavaCompat.InputStreamRead(data, buffer))
         != unchecked(-1))) {
-        sbyte[] dst = decryptCipher.Update(buffer, 0, n);
+        byte[] dst = decryptCipher.Update(buffer, 0, n);
         if ((dst != default!)) {
           global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, dst);
         }
@@ -156,7 +156,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
 
   private void encryptDataAES256(global::System.IO.Stream data, global::System.IO.Stream output,
     bool decrypt) {
-    sbyte[] iv = new sbyte[16];
+    byte[] iv = new byte[16];
     if (!(this.prepareAESInitializationVector(decrypt, iv, data, output))) {
       return;
     }
@@ -189,7 +189,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     }
   }
 
-  private global::DripSharp.Runtime.JavaCipher createCipher(sbyte[] key, sbyte[] iv, bool decrypt) {
+  private global::DripSharp.Runtime.JavaCipher createCipher(byte[] key, byte[] iv, bool decrypt) {
     global::DripSharp.Runtime.JavaCipher cipher
       = global::DripSharp.Runtime.JavaCipher.GetInstance("AES/CBC/PKCS5Padding");
     object keySpec = new global::DripSharp.Runtime.JavaSecretKeySpec(key, "AES");
@@ -200,7 +200,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     return cipher;
   }
 
-  private bool prepareAESInitializationVector(bool decrypt, sbyte[] iv,
+  private bool prepareAESInitializationVector(bool decrypt, byte[] iv,
     global::System.IO.Stream data, global::System.IO.Stream output) {
     if (decrypt) {
       int ivSize = (int)(global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(data, iv));
@@ -285,11 +285,11 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
       return;
     }
     if (global::DripSharp.PdfCarton.Cos.COSName.Metadata.Equals(type)) {
-      sbyte[] buf; {
+      byte[] buf; {
         global::System.IO.Stream @is = stream.CreateRawInputStream();
         global::System.Exception __dripsharpPrimary_549_30_0 = null!;
         try {
-          buf = new sbyte[10];
+          buf = new byte[10];
           long isResult = global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(@is, buf);
           if ((global::DripSharp.Runtime.JavaCompat.CompareLong(isResult, (long)(buf.Length))
             != 0)) {
@@ -350,7 +350,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     if (!(stream.HasData())) {
       return;
     }
-    sbyte[] rawData; {
+    byte[] rawData; {
       global::System.IO.Stream @is = stream.CreateRawInputStream();
       global::System.Exception __dripsharpPrimary_601_26_0 = null!;
       try {
@@ -428,7 +428,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     try {
       this.encryptData(objNum, genNum, data, outputStream, true);
-      @string.SetValue(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(outputStream));
+      @string.SetValue(outputStream.ToArray());
       return @string;
     } catch (global::System.IO.IOException ex) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Pdmodel.Encryption.SecurityHandler<global::DripSharp.PdfCarton.Pdmodel.Encryption.ProtectionPolicy>.LOG,
@@ -447,7 +447,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     global::DripSharp.Runtime.JavaByteArrayOutputStream buffer
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     this.encryptData(objNum, (long)(genNum), data, buffer, false);
-    @string.SetValue(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(buffer));
+    @string.SetValue(buffer.ToArray());
   }
 
   private global::DripSharp.PdfCarton.Cos.COSBase decryptArray(global::DripSharp.PdfCarton.Cos.COSArray array,
@@ -494,11 +494,11 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     this.protectionPolicy = protectionPolicy;
   }
 
-  public virtual sbyte[] GetEncryptionKey() {
+  public virtual byte[] GetEncryptionKey() {
     return this.encryptionKey;
   }
 
-  public virtual void SetEncryptionKey(sbyte[] encryptionKey) {
+  public virtual void SetEncryptionKey(byte[] encryptionKey) {
     this.encryptionKey = encryptionKey;
   }
 
@@ -519,8 +519,8 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
 
   static SecurityHandler() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(SecurityHandler<>));
-    AES_SALT = new sbyte[] { unchecked((sbyte)(115)), unchecked((sbyte)(65)),
-      unchecked((sbyte)(108)), unchecked((sbyte)(84)) };
+    AES_SALT = new byte[] { unchecked((byte)(115)), unchecked((byte)(65)),
+      unchecked((byte)(108)), unchecked((byte)(84)) };
   }
 
   void ISecurityHandler.SetDecryptMetadata(bool decryptMetadata)
@@ -532,10 +532,10 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
   void ISecurityHandler.SetStreamFilterName(global::DripSharp.PdfCarton.Cos.COSName streamFilterName)
     => this.SetStreamFilterName(streamFilterName);
 
-  void ISecurityHandler.EncryptDataRC4(sbyte[] finalKey, global::System.IO.Stream input,
+  void ISecurityHandler.EncryptDataRC4(byte[] finalKey, global::System.IO.Stream input,
     global::System.IO.Stream output) => this.EncryptDataRC4(finalKey, input, output);
 
-  void ISecurityHandler.EncryptDataRC4(sbyte[] finalKey, sbyte[] input,
+  void ISecurityHandler.EncryptDataRC4(byte[] finalKey, byte[] input,
     global::System.IO.Stream output) => this.EncryptDataRC4(finalKey, input, output);
 
   global::DripSharp.PdfCarton.Pdmodel.Encryption.ProtectionPolicy ISecurityHandler.GetProtectionPolicy()
@@ -557,9 +557,9 @@ public interface ISecurityHandler {
   void PrepareForDecryption(global::DripSharp.PdfCarton.Pdmodel.Encryption.PDEncryption encryption,
     global::DripSharp.PdfCarton.Cos.COSArray documentIDArray,
     global::DripSharp.PdfCarton.Pdmodel.Encryption.DecryptionMaterial decryptionMaterial);
-  void EncryptDataRC4(sbyte[] finalKey, global::System.IO.Stream input,
+  void EncryptDataRC4(byte[] finalKey, global::System.IO.Stream input,
     global::System.IO.Stream output);
-  void EncryptDataRC4(sbyte[] finalKey, sbyte[] input, global::System.IO.Stream output);
+  void EncryptDataRC4(byte[] finalKey, byte[] input, global::System.IO.Stream output);
   global::DripSharp.PdfCarton.Cos.COSBase Decrypt(global::DripSharp.PdfCarton.Cos.COSBase obj,
     long objNum, long genNum);
   void DecryptStream(global::DripSharp.PdfCarton.Cos.COSStream stream, long objNum, long genNum);
@@ -574,7 +574,7 @@ public interface ISecurityHandler {
   bool HasProtectionPolicy();
   global::DripSharp.PdfCarton.Pdmodel.Encryption.ProtectionPolicy GetProtectionPolicy();
   void SetProtectionPolicy(global::DripSharp.PdfCarton.Pdmodel.Encryption.ProtectionPolicy protectionPolicy);
-  sbyte[] GetEncryptionKey();
-  void SetEncryptionKey(sbyte[] encryptionKey);
+  byte[] GetEncryptionKey();
+  void SetEncryptionKey(byte[] encryptionKey);
   int ComputeVersionNumber();
 }

@@ -154,14 +154,14 @@ public class PDFXRefStream {
   }
 
   private void writeNumber(global::System.IO.Stream os, long number, int bytes) {
-    sbyte[] buffer = new sbyte[bytes];
+    byte[] buffer = new byte[bytes];
     for (int i__224_19 = 0; (i__224_19 < bytes); i__224_19++) {
-      buffer[i__224_19] = unchecked((sbyte)(unchecked((sbyte)((number & 255)))));
+      buffer[i__224_19] = unchecked((byte)(unchecked((byte)((number & 255)))));
       number >>= unchecked((int)(8));
     }
     for (int i__230_19 = 0; (i__230_19 < bytes); i__230_19++) {
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(os,
-        (int)(buffer[unchecked((unchecked((bytes - i__230_19)) - 1))]));
+        (int)((sbyte)(buffer[unchecked((unchecked((bytes - i__230_19)) - 1))])));
     }
   }
 

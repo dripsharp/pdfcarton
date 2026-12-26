@@ -660,19 +660,19 @@ internal sealed class JavaRandomAccessFile : IDisposable
         ThrowIfDisposed();
         return stream.ReadByte();
     }
-    internal int read(sbyte[] destination) =>
+    internal int read(byte[] destination) =>
         read(destination, 0, destination.Length);
-    internal int read(sbyte[] destination, int offset, int length)
+    internal int read(byte[] destination, int offset, int length)
     {
         ArgumentNullException.ThrowIfNull(destination);
         if (offset < 0 || length < 0 || offset > destination.Length - length)
             throw new IndexOutOfRangeException();
         if (length == 0) return 0;
         ThrowIfDisposed();
-        var count = stream.Read(JavaCompat.AsUnsignedBytes(destination), offset, length);
+        var count = stream.Read(destination, offset, length);
         return count == 0 ? -1 : count;
     }
-    internal void readFully(sbyte[] destination)
+    internal void readFully(byte[] destination)
     {
         ArgumentNullException.ThrowIfNull(destination);
         if (destination.Length == 0) return;
@@ -707,13 +707,13 @@ internal sealed class JavaRandomAccessFile : IDisposable
         stream.Position += skipped;
         return skipped;
     }
-    internal void write(sbyte[] source)
+    internal void write(byte[] source)
     {
         ThrowIfDisposed();
         ArgumentNullException.ThrowIfNull(source);
         try
         {
-            stream.Write(JavaCompat.AsUnsignedBytes(source), 0, source.Length);
+            stream.Write(source, 0, source.Length);
             stream.Flush();
         }
         catch (NotSupportedException error) { throw new IOException(error.Message, error); }
@@ -737,9 +737,9 @@ public abstract class JavaInputStream : Stream, IDisposable
 
     public abstract int Read();
 
-    public virtual int Read(sbyte[] buffer) => Read(buffer, 0, buffer.Length);
+    public virtual int ReadBytes(byte[] buffer) => ReadBytes(buffer, 0, buffer.Length);
 
-    public virtual int Read(sbyte[] buffer, int offset, int count)
+    public virtual int ReadBytes(byte[] buffer, int offset, int count)
     {
         ArgumentNullException.ThrowIfNull(buffer);
         if (offset < 0 || count < 0 || offset > buffer.Length - count)
@@ -747,7 +747,7 @@ public abstract class JavaInputStream : Stream, IDisposable
         if (count == 0) return 0;
         var first = Read();
         if (first < 0) return -1;
-        buffer[offset] = unchecked((sbyte)first);
+        buffer[offset] = unchecked((byte)first);
         var copied = 1;
         while (copied < count)
         {
@@ -757,7 +757,7 @@ public abstract class JavaInputStream : Stream, IDisposable
             try { next = Read(); }
             catch (IOException) { break; }
             if (next < 0) break;
-            buffer[offset + copied++] = unchecked((sbyte)next);
+            buffer[offset + copied++] = unchecked((byte)next);
         }
         return copied;
     }
@@ -787,21 +787,7 @@ public abstract class JavaInputStream : Stream, IDisposable
     public override int Read(byte[] buffer, int offset, int count)
     {
         JavaCompat.CheckStreamRange(buffer, offset, count);
-        if (count == 0) return Math.Max(0, Read(Array.Empty<sbyte>(), 0, 0));
-        // Java overrides may System.arraycopy into the array, which needs a
-        // real sbyte[]; one pooled chunk bounds the copy by what is delivered.
-        var length = Math.Min(count, JavaCompat.StreamBoundaryChunk);
-        var signed = ArrayPool<sbyte>.Shared.Rent(length);
-        try
-        {
-            var readCount = Read(signed, 0, length);
-            if (readCount > 0) Buffer.BlockCopy(signed, 0, buffer, offset, readCount);
-            return Math.Max(0, readCount);
-        }
-        finally
-        {
-            ArrayPool<sbyte>.Shared.Return(signed);
-        }
+        return Math.Max(0, ReadBytes(buffer, offset, count));
     }
 
     public override int ReadByte() => Read();
@@ -856,7 +842,7 @@ public class JavaFilterInputStream : JavaInputStream
 
     public override int Read() => @in.ReadByte();
 
-    public override int Read(sbyte[] buffer, int offset, int count) =>
+    public override int ReadBytes(byte[] buffer, int offset, int count) =>
         JavaCompat.InputStreamRead(@in, buffer, offset, count);
 
     public override int Available() =>
@@ -887,15 +873,7 @@ public abstract class JavaOutputStream : Stream, IDisposable
 
     public abstract void Write(int value);
 
-    public virtual void Write(sbyte[] buffer) => Write(buffer, 0, buffer.Length);
-
-    public virtual void Write(sbyte[] buffer, int offset, int count)
-    {
-        ArgumentNullException.ThrowIfNull(buffer);
-        if (offset < 0 || count < 0 || offset > buffer.Length - count)
-            throw new IndexOutOfRangeException();
-        for (var index = 0; index < count; index++) Write(buffer[offset + index]);
-    }
+    public virtual void Write(byte[] buffer) => Write(buffer, 0, buffer.Length);
 
     public override bool CanRead => false;
     public override bool CanSeek => false;
@@ -910,28 +888,7 @@ public abstract class JavaOutputStream : Stream, IDisposable
     public override void Write(byte[] buffer, int offset, int count)
     {
         JavaCompat.CheckStreamRange(buffer, offset, count);
-        if (count == 0)
-        {
-            Write(Array.Empty<sbyte>(), 0, 0);
-            return;
-        }
-        // Java overrides receive a real sbyte[] (see Read); a pooled chunk
-        // keeps the copy bounded however much the .NET caller writes.
-        var signed = ArrayPool<sbyte>.Shared.Rent(Math.Min(count, JavaCompat.StreamBoundaryChunk));
-        try
-        {
-            for (var written = 0; written < count;)
-            {
-                var length = Math.Min(count - written, JavaCompat.StreamBoundaryChunk);
-                Buffer.BlockCopy(buffer, offset + written, signed, 0, length);
-                Write(signed, 0, length);
-                written += length;
-            }
-        }
-        finally
-        {
-            ArrayPool<sbyte>.Shared.Return(signed);
-        }
+        for (var index = 0; index < count; index++) Write(buffer[offset + index]);
     }
 
     public override void WriteByte(byte value) => Write(value);
@@ -1072,7 +1029,7 @@ internal sealed class JavaPushbackInputStream : Stream
         pushback[--position] = unchecked((byte)value);
     }
 
-    internal void Unread(sbyte[] values, int offset, int length)
+    internal void Unread(byte[] values, int offset, int length)
     {
         ArgumentNullException.ThrowIfNull(values);
         if (offset < 0 || length < 0 || offset > values.Length - length)
@@ -1187,7 +1144,7 @@ public class JavaFilterOutputStream : JavaOutputStream
     public JavaFilterOutputStream(Stream output) => @out = output;
     public override bool CanWrite => @out.CanWrite;
     public override void Write(int value) => @out.WriteByte(unchecked((byte)value));
-    public override void Write(sbyte[] buffer, int offset, int count) =>
+    public override void Write(byte[] buffer, int offset, int count) =>
         base.Write(buffer, offset, count);
     public override void Flush() => @out.Flush();
 
@@ -1290,7 +1247,7 @@ internal sealed class JavaDataInputStream : IDisposable
     internal JavaDataInputStream(Stream input) =>
         this.input = input ?? throw new ArgumentNullException(nameof(input));
 
-    internal sbyte readByte() => unchecked((sbyte)readUnsignedByte());
+    internal byte readByte() => unchecked((byte)readUnsignedByte());
 
     internal int readUnsignedByte()
     {
@@ -1319,10 +1276,10 @@ internal sealed class JavaDataInputStream : IDisposable
         ((long)readUnsignedByte() << 8) |
         (long)readUnsignedByte());
 
-    internal void readFully(sbyte[] destination) =>
+    internal void readFully(byte[] destination) =>
         readFully(destination, 0, destination.Length);
 
-    internal void readFully(sbyte[] destination, int offset, int length)
+    internal void readFully(byte[] destination, int offset, int length)
     {
         ArgumentNullException.ThrowIfNull(destination);
         if (offset < 0 || length < 0 || offset > destination.Length - length)
@@ -1351,17 +1308,14 @@ internal sealed class JavaDataOutputStream : Stream
     internal JavaDataOutputStream(Stream output) =>
         this.output = output ?? throw new ArgumentNullException(nameof(output));
 
-    internal void write(sbyte[] values) =>
+    internal void write(byte[] values) =>
         JavaCompat.OutputStreamWrite(output, values);
 
-    internal void write(sbyte[] values, int offset, int count) =>
+    internal void write(byte[] values, int offset, int count) =>
         JavaCompat.OutputStreamWrite(output, values, offset, count);
 
-    internal void Write(sbyte[] values) =>
+    internal void Write(byte[] values) =>
         JavaCompat.OutputStreamWrite(output, values);
-
-    internal void Write(sbyte[] values, int offset, int count) =>
-        JavaCompat.OutputStreamWrite(output, values, offset, count);
 
     internal void writeByte(int value) => output.WriteByte(unchecked((byte)value));
 
@@ -1657,25 +1611,6 @@ internal static partial class JavaCompat
     internal static IOException NewIOException(Exception cause) => new(cause.Message, cause);
     internal static IOException NewIOException(string? message, Exception? cause) => new(message, cause);
     internal static FileNotFoundException NewFileNotFoundException() => new JavaFileNotFoundException();
-    // Largest temporary chunk used when bytes cross between Java's sbyte[]
-    // and .NET's byte[]; below the large-object-heap threshold.
-    internal const int StreamBoundaryChunk = 64 * 1024;
-
-    // Reinterprets a Java byte array for a .NET byte[] API. Pass it only to
-    // code that copies with Buffer.BlockCopy or spans (the exact BCL FileStream
-    // and MemoryStream): Array.Copy between it and a real byte[] or sbyte[]
-    // throws ArrayTypeMismatchException.
-    internal static byte[] AsUnsignedBytes(sbyte[] values) =>
-        System.Runtime.CompilerServices.Unsafe.As<byte[]>(values);
-
-    private static bool AcceptsReinterpretedBytes(Stream stream)
-    {
-        var type = stream.GetType();
-        return type == typeof(FileStream) || type == typeof(MemoryStream) ||
-               type == typeof(JavaByteArrayInputStream) ||
-               type == typeof(JavaByteArrayOutputStream);
-    }
-
     internal static void CheckStreamRange(byte[] buffer, int offset, int count)
     {
         ArgumentNullException.ThrowIfNull(buffer);
@@ -1685,14 +1620,13 @@ internal static partial class JavaCompat
             throw new ArgumentException("Offset and count exceed the buffer length.");
     }
 
-    internal static void OutputStreamWrite(Stream stream, sbyte[] values)
+    internal static void OutputStreamWrite(Stream stream, byte[] values)
     {
         if (stream is JavaOutputStream java) java.Write(values);
         else OutputStreamWrite(stream, values, 0, values.Length);
     }
-    internal static void OutputStreamWrite(Stream stream, sbyte[] values, int offset, int count)
+    internal static void OutputStreamWrite(Stream stream, byte[] values, int offset, int count)
     {
-        // Java overrides receive the caller's array, as java.io dispatch does.
         if (stream is JavaOutputStream java)
         {
             java.Write(values, offset, count);
@@ -1701,35 +1635,15 @@ internal static partial class JavaCompat
         ArgumentNullException.ThrowIfNull(values);
         if (offset < 0 || count < 0 || offset > values.Length - count)
             throw new IndexOutOfRangeException();
-        if (AcceptsReinterpretedBytes(stream))
-        {
-            stream.Write(AsUnsignedBytes(values), offset, count);
-            return;
-        }
-        var buffer = ArrayPool<byte>.Shared.Rent(Math.Min(count, StreamBoundaryChunk));
-        try
-        {
-            var written = 0;
-            do
-            {
-                var length = Math.Min(count - written, StreamBoundaryChunk);
-                Buffer.BlockCopy(values, offset + written, buffer, 0, length);
-                stream.Write(buffer, 0, length);
-                written += length;
-            } while (written < count);
-        }
-        finally
-        {
-            ArrayPool<byte>.Shared.Return(buffer);
-        }
+        stream.Write(values, offset, count);
     }
     internal static void OutputStreamWrite(Stream stream, int value) =>
         stream.WriteByte(unchecked((byte)value));
-    internal static void OutputStreamWrite(JavaDataOutputStream stream, sbyte[] values) =>
+    internal static void OutputStreamWrite(JavaDataOutputStream stream, byte[] values) =>
         stream.write(values);
     internal static void OutputStreamWrite(
         JavaDataOutputStream stream,
-        sbyte[] values,
+        byte[] values,
         int offset,
         int count) =>
         stream.write(values, offset, count);
@@ -1771,15 +1685,12 @@ internal static partial class JavaCompat
         return total;
     }
     internal static int InputStreamRead(Stream stream) => stream.ReadByte();
-    internal static int InputStreamRead(Stream stream, sbyte[] values) =>
-        stream is JavaInputStream java ? java.Read(values) : InputStreamRead(stream, values, 0, values.Length);
-    internal static int InputStreamRead(Stream stream, sbyte[] values, int offset, int count)
+    internal static int InputStreamRead(Stream stream, byte[] values) =>
+        stream is JavaInputStream java ? java.ReadBytes(values) : InputStreamRead(stream, values, 0, values.Length);
+    internal static int InputStreamRead(Stream stream, byte[] values, int offset, int count)
     {
         ArgumentNullException.ThrowIfNull(stream);
-        // Preserve virtual Java overloads and caller-buffer mutations, including
-        // mutations performed before an override throws. Native Streams still
-        // cross the unsigned-byte boundary below.
-        if (stream is JavaInputStream java) return java.Read(values, offset, count);
+        if (stream is JavaInputStream java) return java.ReadBytes(values, offset, count);
         ArgumentNullException.ThrowIfNull(values);
         if (offset < 0 || count < 0 || offset > values.Length - count)
             throw new IndexOutOfRangeException();
@@ -1788,37 +1699,10 @@ internal static partial class JavaCompat
                    byteArrayAtBoundary.Position >= byteArrayAtBoundary.Length
                 ? -1
                 : 0;
-        if (AcceptsReinterpretedBytes(stream))
-        {
-            var direct = stream is JavaByteArrayInputStream byteArray
-                ? byteArray.ReadJava(AsUnsignedBytes(values), offset, count)
-                : stream.Read(AsUnsignedBytes(values), offset, count);
-            return direct == 0 ? -1 : direct;
-        }
-        var buffer = ArrayPool<byte>.Shared.Rent(Math.Min(count, StreamBoundaryChunk));
-        try
-        {
-            var total = 0;
-            while (true)
-            {
-                var length = Math.Min(count - total, StreamBoundaryChunk);
-                int read;
-                // After the first chunk a failure is a short read, as in
-                // Java's InputStream.read: the bytes delivered are kept.
-                try { read = stream.Read(buffer, 0, length); }
-                catch (IOException) when (total > 0) { return total; }
-                if (read <= 0) return total > 0 ? total : -1;
-                Buffer.BlockCopy(buffer, 0, values, offset + total, read);
-                total += read;
-                // Keep filling only seekable (file or memory) streams, whose
-                // reads do not block; a pipe or socket returns what it has.
-                if (total == count || read < length || !stream.CanSeek) return total;
-            }
-        }
-        finally
-        {
-            ArrayPool<byte>.Shared.Return(buffer);
-        }
+        var read = stream is JavaByteArrayInputStream byteArray
+            ? byteArray.ReadJava(values, offset, count)
+            : stream.Read(values, offset, count);
+        return read <= 0 ? -1 : read;
     }
     internal static void MemoryStreamWriteTo(MemoryStream source, Stream destination)
     {

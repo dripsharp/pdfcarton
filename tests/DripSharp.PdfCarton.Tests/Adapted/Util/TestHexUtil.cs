@@ -28,11 +28,11 @@ public class TestHexUtil {
   }
 
   internal virtual void testMisc() {
-    sbyte[] byteSrcArray = new sbyte[256];
+    byte[] byteSrcArray = new byte[256];
     for (int i = 0; (i < 256); ++i) {
-      byteSrcArray[i] = unchecked((sbyte)(unchecked((sbyte)(i))));
-      sbyte[] bytes
-        = global::DripSharp.PdfCarton.Util.Hex.GetBytes(unchecked((sbyte)(unchecked((sbyte)(i)))));
+      byteSrcArray[i] = unchecked((byte)(unchecked((byte)(i))));
+      byte[] bytes
+        = global::DripSharp.PdfCarton.Util.Hex.GetBytes(unchecked((byte)(unchecked((byte)(i)))));
       global::DripSharp.Testing.JavaAssertions.Equal(2, bytes.Length, null);
       string s2
         = global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
@@ -40,14 +40,14 @@ public class TestHexUtil {
       global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s2,
         global::DripSharp.Runtime.JavaStandardCharsets.USASCII), bytes, null);
       s2
-        = global::DripSharp.PdfCarton.Util.Hex.GetString(unchecked((sbyte)(unchecked((sbyte)(i)))));
+        = global::DripSharp.PdfCarton.Util.Hex.GetString(unchecked((byte)(unchecked((byte)(i)))));
       global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s2,
         global::DripSharp.Runtime.JavaStandardCharsets.USASCII), bytes, null);
-      global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)(unchecked((sbyte)(i)))) },
+      global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(unchecked((byte)(i)))) },
         global::DripSharp.PdfCarton.Util.Hex.DecodeHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         s2)), null);
     }
-    sbyte[] byteDstArray = global::DripSharp.PdfCarton.Util.Hex.GetBytes(byteSrcArray);
+    byte[] byteDstArray = global::DripSharp.PdfCarton.Util.Hex.GetBytes(byteSrcArray);
     global::DripSharp.Testing.JavaAssertions.Equal(byteDstArray.Length,
       unchecked((byteSrcArray.Length * 2)), null);
     string dstString = global::DripSharp.PdfCarton.Util.Hex.GetString(byteSrcArray);

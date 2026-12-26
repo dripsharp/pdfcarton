@@ -294,7 +294,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
     return this.descendantFont.GetHeight(code);
   }
 
-  protected internal override sbyte[] Encode(int unicode) {
+  protected internal override byte[] Encode(int unicode) {
     return this.descendantFont.Encode(unicode);
   }
 
@@ -441,7 +441,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
     return this.gsubData;
   }
 
-  public virtual sbyte[] EncodeGlyphId(int glyphId) {
+  public virtual byte[] EncodeGlyphId(int glyphId) {
     return this.descendantFont.EncodeGlyphId(glyphId);
   }
 

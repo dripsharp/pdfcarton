@@ -16,7 +16,7 @@ public class PDFunctionType4 : global::DripSharp.PdfCarton.Pdmodel.Common.Functi
 
   public PDFunctionType4(global::DripSharp.PdfCarton.Cos.COSBase functionStream)
   : base(functionStream) {
-    sbyte[] bytes = this.GetPDStream().ToByteArray();
+    byte[] bytes = this.GetPDStream().ToByteArray();
     string @string = global::DripSharp.Runtime.JavaCompat.NewString(bytes,
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
     this.instructions

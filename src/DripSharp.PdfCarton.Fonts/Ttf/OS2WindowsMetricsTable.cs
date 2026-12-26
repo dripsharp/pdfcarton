@@ -111,7 +111,7 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
 
   private int familyClass = default;
 
-  private sbyte[] panose;
+  private byte[] panose;
 
   private long unicodeRange1 = default;
 
@@ -154,7 +154,7 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
   private int usMaxContext = default;
 
   internal OS2WindowsMetricsTable() : base() {
-    this.panose = new sbyte[10];
+    this.panose = new byte[10];
     this.achVendId = "XXXX";
     this.codePageRange1 = 0;
     this.codePageRange2 = 0;
@@ -232,11 +232,11 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
     this.lastCharIndex = lastCharIndexValue;
   }
 
-  public virtual sbyte[] GetPanose() {
+  public virtual byte[] GetPanose() {
     return this.panose;
   }
 
-  public virtual void SetPanose(sbyte[] panoseValue) {
+  public virtual void SetPanose(byte[] panoseValue) {
     this.panose = panoseValue;
   }
 

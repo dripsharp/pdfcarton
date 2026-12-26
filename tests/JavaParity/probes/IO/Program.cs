@@ -67,7 +67,7 @@ internal static class Program
 
         memory.Seek(0);
         var view = memory.CreateView(1, 3);
-        var selected = new sbyte[3];
+        var selected = new byte[3];
         ((RandomAccessRead)view).ReadFully(selected);
         Observe(
             "views",
@@ -83,7 +83,7 @@ internal static class Program
         Observe(
             "failure",
             "premature-eof",
-            FailureKind(() => memory.ReadFully(new sbyte[2])));
+            FailureKind(() => memory.ReadFully(new byte[2])));
         buffer.Dispose();
         buffer.Dispose();
         Observe(
@@ -94,13 +94,13 @@ internal static class Program
         var readWrite = new RandomAccessReadWriteBuffer(3);
         readWrite.Write(Bytes(1, 2, 3, 4, 5, 6, 7));
         readWrite.Seek(2);
-        var middle = new sbyte[4];
+        var middle = new byte[4];
         var count = readWrite.Read(middle, 0, middle.Length);
         Observe("buffer", "chunked-write-read", Join(readWrite.Length(), count, Unsigned(middle)));
         readWrite.Clear();
         readWrite.Write(Bytes(200, 201, 202));
         readWrite.Seek(0);
-        var rewritten = new sbyte[3];
+        var rewritten = new byte[3];
         ((RandomAccessRead)readWrite).ReadFully(rewritten);
         Observe("buffer", "clear-and-rewrite", Join(readWrite.Length(), Unsigned(rewritten)));
         readWrite.Dispose();
@@ -113,10 +113,10 @@ internal static class Program
             .ToArray();
         var source = new TrackingMemoryStream(sourceBytes);
         var input = new NonSeekableRandomAccessReadInputStream(source);
-        var first = new sbyte[4200];
+        var first = new byte[4200];
         var firstCount = input.Read(first, 0, first.Length);
         input.Rewind(200);
-        var replay = new sbyte[200];
+        var replay = new byte[200];
         input.ReadFully(replay, 0, replay.Length);
         input.Skip(1000);
         Observe(
@@ -142,7 +142,7 @@ internal static class Program
                 new RandomAccessReadBuffer(Bytes(1, 2)),
                 new RandomAccessReadBuffer(Bytes(3, 4, 5))
             });
-        var combined = new sbyte[5];
+        var combined = new byte[5];
         var count = sequence.Read(combined, 0, combined.Length);
         sequence.Seek(1);
         Observe("buffer", "sequence-read", Join(count, Unsigned(combined), sequence.Read()));
@@ -160,11 +160,11 @@ internal static class Program
         {
             var buffered = new RandomAccessReadBufferedFile(file);
             buffered.Seek(4094);
-            var boundary = new sbyte[6];
+            var boundary = new byte[6];
             var first = buffered.Read(boundary, 0, boundary.Length);
             var second = buffered.Read(boundary, first, boundary.Length - first);
             var view = buffered.CreateView(5000, 4);
-            var viewBytes = new sbyte[4];
+            var viewBytes = new byte[4];
             ((RandomAccessRead)view).ReadFully(viewBytes);
             view.Dispose();
             buffered.Seek(0);
@@ -187,10 +187,10 @@ internal static class Program
 
             var mapped = new RandomAccessReadMemoryMappedFile(new JavaPath(file));
             mapped.Seek(4095);
-            var mappedBytes = new sbyte[4];
+            var mappedBytes = new byte[4];
             var mappedCount = mapped.Read(mappedBytes, 0, mappedBytes.Length);
             var mappedView = mapped.CreateView(7000, 3);
-            var mappedViewBytes = new sbyte[3];
+            var mappedViewBytes = new byte[3];
             ((RandomAccessRead)mappedView).ReadFully(mappedViewBytes);
             mappedView.Dispose();
             mapped.Seek(9000);
@@ -237,7 +237,7 @@ internal static class Program
         Observe(
             "memory-limits",
             "main-memory-overflow",
-            FailureKind(() => limitedBuffer.Write(new sbyte[4097])));
+            FailureKind(() => limitedBuffer.Write(new byte[4097])));
         limited.Dispose();
         limited.Dispose();
         Observe(
@@ -253,13 +253,13 @@ internal static class Program
                     .SetTempDir(new FileInfo(directory.FullName)));
             var buffer = scratch.CreateBuffer();
             var expected = Enumerable.Range(0, 5000)
-                .Select(index => unchecked((sbyte)(index % 256)))
+                .Select(index => unchecked((byte)(index % 256)))
                 .ToArray();
             var expectedSum = expected.Sum(value => (long)unchecked((byte)value));
             buffer.Write(expected);
             var existedDuringWrite = Directory.EnumerateFiles(directory.FullName).Any();
             buffer.Seek(0);
-            var actual = new sbyte[expected.Length];
+            var actual = new byte[expected.Length];
             buffer.ReadFully(actual);
             var actualSum = actual.Sum(value => (long)unchecked((byte)value));
             buffer.Clear();
@@ -328,10 +328,10 @@ internal static class Program
         Console.WriteLine($"DripSharp.PdfCarton.IO host smoke passed: {expectedOs}/{expectedArchitecture}.");
     }
 
-    private static sbyte[] Bytes(params int[] values) =>
-        values.Select(value => unchecked((sbyte)value)).ToArray();
+    private static byte[] Bytes(params int[] values) =>
+        values.Select(value => unchecked((byte)value)).ToArray();
 
-    private static string Unsigned(IEnumerable<sbyte> bytes) =>
+    private static string Unsigned(IEnumerable<byte> bytes) =>
         string.Join(",", bytes.Select(value => unchecked((byte)value)));
 
     private static string Join(params object[] values) =>

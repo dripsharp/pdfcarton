@@ -63,7 +63,7 @@ public sealed class PdfConsumerTests
             Assert.True(length > size);
             Assert.True(allocated < 6 << 20, $"Load and save allocated {allocated} bytes for {length}.");
             using var reloaded = Loader.LoadPDF(new RandomAccessReadBuffer(
-                (sbyte[])(Array)saved.ToArray()));
+                saved.ToArray()));
             using var input = reloaded.GetDocumentCatalog().GetCOSObject()
                 .GetCOSStream(COSName.GetPDFName("Payload")).CreateInputStream();
             var roundTrip = new MemoryStream();
@@ -1945,7 +1945,7 @@ internal static class IccRenderFixtures
         return colors;
     }
 
-    internal static sbyte[] Signed(byte[] bytes) => (sbyte[])(Array)bytes;
+    internal static byte[] Signed(byte[] bytes) => bytes;
 }
 
 // Raster rendering and color-model pixel access: rendered rasters must store
@@ -1969,9 +1969,9 @@ public sealed class RasterConversionConsumerTests
         Compat.JavaColorModel Indexed(int bits, int size) => new(
             bits,
             size,
-            Enumerable.Range(0, size).Select(i => (sbyte)(i * 37)).ToArray(),
-            Enumerable.Range(0, size).Select(i => (sbyte)(i * 91 + 5)).ToArray(),
-            Enumerable.Range(0, size).Select(i => (sbyte)(250 - i * 13)).ToArray());
+            Enumerable.Range(0, size).Select(i => (byte)(i * 37)).ToArray(),
+            Enumerable.Range(0, size).Select(i => (byte)(i * 91 + 5)).ToArray(),
+            Enumerable.Range(0, size).Select(i => (byte)(250 - i * 13)).ToArray());
         Compat.JavaColorModel Component(Compat.JavaColorSpace space, bool alpha, int type) =>
             new(space, alpha, type);
         var cases = new (string Name, Compat.JavaColorModel Model, bool Premultiplied, int Size, int Max)[]
@@ -2111,12 +2111,12 @@ public sealed class RasterConversionConsumerTests
             (new(Compat.PdfCartonFontCompat.TYPE_INT_ARGB), new[] { unchecked((int)0x80402010) }, [128, 64, 32, 16]),
             (new(Compat.PdfCartonFontCompat.TYPE_INT_RGB), new[] { 0x402010 }, [255, 64, 32, 16]),
             // TYPE_BYTE_GRAY's colour model is Java's linear CS_GRAY.
-            (new(Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY), new sbyte[] { 77 }, [255, 149, 149, 149]),
-            (new(srgb, true, Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE), new sbyte[] { 10, 20, 30, 40 },
+            (new(Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY), new byte[] { 77 }, [255, 149, 149, 149]),
+            (new(srgb, true, Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE), new byte[] { 10, 20, 30, 40 },
                 [40, 10, 20, 30]),
-            (new(8, 3, [1, 2, 3], [4, 5, 6], [7, 8, 9]), new sbyte[] { 2 }, [255, 3, 6, 9]),
+            (new(8, 3, [1, 2, 3], [4, 5, 6], [7, 8, 9]), new byte[] { 2 }, [255, 3, 6, 9]),
             (new(new Compat.JavaColorSpace(Compat.JavaColorSpace.TYPE_CMYK), false,
-                Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE), new sbyte[] { 0, 0, 0, 0 }, [255, 255, 255, 255]),
+                Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE), new byte[] { 0, 0, 0, 0 }, [255, 255, 255, 255]),
         };
         foreach (var (model, pixel, argb) in cases)
         {
@@ -3831,7 +3831,7 @@ public sealed class RasterConversionConsumerTests
                             raster.SetPixel(x, y, floats);
                             break;
                         case 2:
-                            raster.SetDataElements(x, y, pixel.Select(value => unchecked((sbyte)value)).ToArray());
+                            raster.SetDataElements(x, y, pixel.Select(value => unchecked((byte)value)).ToArray());
                             break;
                         default:
                             // A DataBuffer element is the gray sample or a packed ARGB pixel.
@@ -3859,7 +3859,7 @@ public sealed class RasterConversionConsumerTests
                         buffer.GetElement(y * Width + x));
                     var elements = raster.GetDataElements(x, y, null);
                     Assert.Equal(raster.GetDataElements(x, y, 1, 1, null), elements);
-                    if (elements is sbyte[] bytes)
+                    if (elements is byte[] bytes)
                         Assert.Equal(samples, bytes.Select(value => value & 0xff));
                     else if (type != Compat.PdfCartonFontCompat.TYPE_INT_BGR)
                         Assert.Equal(
@@ -4020,7 +4020,7 @@ public sealed class RasterConversionConsumerTests
             Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_GRAY),
             Compat.PdfCartonFontCompat.GetColorModel(gray).ColorSpace);
         var indexed = new Compat.JavaColorModel(
-            1, 2, new sbyte[] { 0, -1 }, new sbyte[] { 0, -1 }, new sbyte[] { 0, -1 });
+            1, 2, new byte[] { 0, 0xFF }, new byte[] { 0, 0xFF }, new byte[] { 0, 0xFF });
         Assert.Same(srgb, indexed.ColorSpace);
     }
 
@@ -4238,7 +4238,7 @@ public sealed class RasterConversionConsumerTests
         Assert.Equal(Width * Height, data.Length);
 
         // Writes into the array are what Skia reads, with no draw in between.
-        data[5 * Width + 7] = unchecked((sbyte)200);
+        data[5 * Width + 7] = unchecked((byte)0xC8);
         Assert.Equal(new SKColor(200, 200, 200), image.GetPixel(7, 5));
         Assert.Equal(new[] { 200 }, raster.GetPixel(7, 5, (int[]?)null));
 
@@ -4248,9 +4248,9 @@ public sealed class RasterConversionConsumerTests
             graphics.SetColor(SKColors.White);
             graphics.FillRect(1, 0, 1, 1);
         }
-        Assert.Equal(-1, data[1]);
+        Assert.Equal(-1, ((sbyte)data[1]));
         raster.SetPixel(2, 1, [77]);
-        Assert.Equal(77, data[Width + 2]);
+        Assert.Equal(77, ((sbyte)data[Width + 2]));
 
         // Array writes made after a draw reach the next draw.
         var target = Compat.PdfCartonFontCompat.CreateBitmap(
@@ -4267,7 +4267,7 @@ public sealed class RasterConversionConsumerTests
         var shared = Compat.PdfCartonFontCompat.CreateInterleavedRaster(
             raster.GetDataBuffer(), Width, Height, Width, 1, [0], new Compat.JavaPoint(0, 0));
         shared.SetPixel(4, 3, [99]);
-        Assert.Equal(99, data[3 * Width + 4]);
+        Assert.Equal(99, ((sbyte)data[3 * Width + 4]));
         Assert.Equal(new SKColor(99, 99, 99), image.GetPixel(4, 3));
         Assert.Equal(new[] { 99 }, raster.GetPixel(4, 3, (int[]?)null));
     }
@@ -4372,12 +4372,12 @@ public sealed class RasterConversionConsumerTests
                 var index = (y * Width + x) * bands;
                 if (!bgr)
                 {
-                    data[index] = unchecked((sbyte)red);
+                    data[index] = unchecked((byte)red);
                     return;
                 }
-                data[index] = unchecked((sbyte)blue);
-                data[index + 1] = unchecked((sbyte)green);
-                data[index + 2] = unchecked((sbyte)red);
+                data[index] = unchecked((byte)blue);
+                data[index + 1] = unchecked((byte)green);
+                data[index + 2] = unchecked((byte)red);
             }
             SKColor Shown(byte red, byte green, byte blue) =>
                 bgr ? new SKColor(red, green, blue) : new SKColor(red, red, red);
@@ -4461,7 +4461,7 @@ public sealed class RasterConversionConsumerTests
     public void FourByteAbgrDataBufferHoldsAlphaBlueGreenRed()
     {
         var type = Compat.PdfCartonFontCompat.TYPE_4BYTE_ABGR;
-        static byte[] Bytes(sbyte[] data, int index) =>
+        static byte[] Bytes(byte[] data, int index) =>
             data.Skip(index).Take(4).Select(value => unchecked((byte)value)).ToArray();
 
         // A copy of the image's data (DeepCopy of a live view) has the layout too.
@@ -4490,10 +4490,10 @@ public sealed class RasterConversionConsumerTests
         void Write(int x, int y, byte alpha, byte red, byte green, byte blue)
         {
             var index = (y * Width + x) * 4;
-            data[index] = unchecked((sbyte)alpha);
-            data[index + 1] = unchecked((sbyte)blue);
-            data[index + 2] = unchecked((sbyte)green);
-            data[index + 3] = unchecked((sbyte)red);
+            data[index] = unchecked((byte)alpha);
+            data[index + 1] = unchecked((byte)blue);
+            data[index + 2] = unchecked((byte)green);
+            data[index + 3] = unchecked((byte)red);
         }
         SKColor Drawn(int x, int y)
         {
@@ -4544,7 +4544,7 @@ public sealed class RasterConversionConsumerTests
             {
                 if (bgr)
                 {
-                    data[index] = unchecked((sbyte)160);
+                    data[index] = unchecked((byte)0xA0);
                     data[index + 1] = 120;
                     data[index + 2] = 80;
                 }
@@ -4618,7 +4618,7 @@ public sealed class RasterConversionConsumerTests
     [System.Runtime.CompilerServices.MethodImpl(
         System.Runtime.CompilerServices.MethodImplOptions.NoInlining |
         System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
-    private static (long Allocated, TimeSpan Elapsed) MeasureByteDataPublishes(PdfCartonImage image, sbyte[] data)
+    private static (long Allocated, TimeSpan Elapsed) MeasureByteDataPublishes(PdfCartonImage image, byte[] data)
     {
         Compat.PdfCartonFontCompat.EnsureNativePixels(image);
         var allocated = GC.GetAllocatedBytesForCurrentThread();
@@ -4820,7 +4820,7 @@ public sealed class RasterConversionConsumerTests
             pdf = output.ToArray();
         }
 
-        using var loaded = Loader.LoadPDF((sbyte[])(Array)pdf);
+        using var loaded = Loader.LoadPDF(pdf);
         var resources = loaded.GetPage(0).GetResources();
         var reloaded = (PDImageXObject)resources.GetXObject(resources.GetXObjectNames().Single());
         Assert.Equal(COSName.DctDecode, reloaded.GetCOSObject().GetFilters());
@@ -4884,7 +4884,7 @@ public sealed class RasterConversionConsumerTests
             (70, 30, 0xff667a47), // half-transparent Multiply content
             (56, 44, 0xff667a47),
         };
-        using var document = Loader.LoadPDF((sbyte[])(Array)BlendGroupFixture());
+        using var document = Loader.LoadPDF(BlendGroupFixture());
         foreach (var type in new[] { ImageType.Rgb, ImageType.Argb })
         {
             var image = new PDFRenderer(document).RenderImage(0, 1, type);
@@ -5017,9 +5017,9 @@ public sealed class RasterConversionConsumerTests
             }
             var indexed = new Compat.JavaColorModel(
                 4, 16,
-                Enumerable.Range(0, 16).Select(i => (sbyte)(i * 37)).ToArray(),
-                Enumerable.Range(0, 16).Select(i => (sbyte)(i * 91 + 5)).ToArray(),
-                Enumerable.Range(0, 16).Select(i => (sbyte)(250 - i * 13)).ToArray());
+                Enumerable.Range(0, 16).Select(i => (byte)(i * 37)).ToArray(),
+                Enumerable.Range(0, 16).Select(i => (byte)(i * 91 + 5)).ToArray(),
+                Enumerable.Range(0, 16).Select(i => (byte)(250 - i * 13)).ToArray());
             images.Add(("indexed 4-bit", Compat.PdfCartonFontCompat.CreateImage(
                 indexed, Fill(indexed.CreateCompatibleWritableRaster(Width, Height), 15, 4), false, null)));
             var grayAlpha = GrayAlphaImage(Width, Height);
@@ -5262,7 +5262,7 @@ public sealed class RasterConversionConsumerTests
                     (56, 44, blend ? linear ? 153 : 128 : 64, blend ? linear ? 140 : 115 : 64),
                 };
                 var name = $"{groupSpace} group{(blend ? "" : ", blend mode unused")}";
-                using var document = Loader.LoadPDF((sbyte[])(Array)FormBlendGroupFixture(groupSpace, blend));
+                using var document = Loader.LoadPDF(FormBlendGroupFixture(groupSpace, blend));
                 var reference = new PDFRenderer(document).RenderImage(0, 10, ImageType.Rgb);
                 foreach (var (type, typeName) in new[] { (ImageType.Rgb, "RGB"), (ImageType.Gray, "GRAY"), (ImageType.Bgr, "BGR") })
                 {
@@ -5325,7 +5325,7 @@ public sealed class RasterConversionConsumerTests
                 (25, 25, blue, 0),
                 (75, 25, translucent, 2),
             };
-            using var document = Loader.LoadPDF((sbyte[])(Array)IsolatedGroupFixture(groupSpace));
+            using var document = Loader.LoadPDF(IsolatedGroupFixture(groupSpace));
             foreach (var type in new[] { ImageType.Rgb, ImageType.Argb, ImageType.Bgr })
             {
                 var image = new PDFRenderer(document).RenderImage(0, 1, type);
@@ -5436,7 +5436,7 @@ public sealed class RasterConversionConsumerTests
             [6] = FixtureStream("/Type /XObject /Subtype /Form /BBox [0 0 100 100] " +
                 "/Resources << /ExtGState << /MUL 5 0 R >> >>", "/MUL gs 0.5 g 10 10 40 40 re f"),
         });
-        using var document = Loader.LoadPDF((sbyte[])(Array)fixture);
+        using var document = Loader.LoadPDF(fixture);
         var image = new PDFRenderer(document).RenderImage(0, 1, ImageType.Gray);
         var raster = Compat.PdfCartonFontCompat.GetRaster(image);
         Assert.Equal(255, raster.GetPixel(5, 5, (int[]?)null)[0]);
@@ -6103,9 +6103,9 @@ public sealed class FlateConsumerTests
             PDStream file = font.GetDescendantFont().GetFontDescriptor().GetFontFile2();
             Assert.Equal(COSName.FlateDecode, file.GetFilters()[0]);
             long before = GC.GetAllocatedBytesForCurrentThread();
-            sbyte[] decoded = file.ToByteArray();
+            byte[] decoded = file.ToByteArray();
             long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
-            Assert.Equal(original, (byte[])(Array)decoded);
+            Assert.Equal(original, decoded);
             Assert.True(allocated < 16L * original.Length,
                 $"Decoding a {original.Length}-byte font allocated {allocated} bytes.");
             fonts++;
@@ -6113,7 +6113,7 @@ public sealed class FlateConsumerTests
         Assert.Equal(2, fonts);
     }
 
-    private static sbyte[] Signed(byte[] bytes) => (sbyte[])(Array)bytes;
+    private static byte[] Signed(byte[] bytes) => bytes;
 
     private static Stream OpenLiberationSans() =>
         typeof(PDDocument).Assembly.GetManifestResourceStream(
@@ -6188,24 +6188,24 @@ public sealed class FlateConsumerTests
     private static byte[] DecodeFlate(byte[] encoded, int feed, int read)
     {
         using var decoder = new FlateFilterDecoderStream(new TricklingInputStream(encoded, feed));
-        var buffer = new sbyte[read];
+        var buffer = new byte[read];
         using var decoded = new MemoryStream();
         int count;
-        while ((count = decoder.Read(buffer, 0, buffer.Length)) > 0)
-            decoded.Write((byte[])(Array)buffer, 0, count);
+        while ((count = decoder.ReadBytes(buffer, 0, buffer.Length)) > 0)
+            decoded.Write(buffer, 0, count);
         return decoded.ToArray();
     }
 
     private static long AllocatedWhileDecoding(byte[] encoded)
     {
         var source = new TricklingInputStream(encoded, int.MaxValue);
-        var buffer = new sbyte[4096];
+        var buffer = new byte[4096];
         long total = 0;
         long before = GC.GetAllocatedBytesForCurrentThread();
         using (var decoder = new FlateFilterDecoderStream(source))
         {
             int count;
-            while ((count = decoder.Read(buffer, 0, buffer.Length)) > 0)
+            while ((count = decoder.ReadBytes(buffer, 0, buffer.Length)) > 0)
                 total += count;
         }
         long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
@@ -6217,8 +6217,8 @@ public sealed class FlateConsumerTests
     private sealed class TricklingInputStream(byte[] bytes, int feed)
         : RandomAccessInputStream(new RandomAccessReadBuffer(Signed(bytes)))
     {
-        public override int Read(sbyte[] b, int off, int len) =>
-            base.Read(b, off, Math.Min(len, feed));
+        public override int ReadBytes(byte[] b, int off, int len) =>
+            base.ReadBytes(b, off, Math.Min(len, feed));
     }
 }
 
@@ -6511,7 +6511,7 @@ public sealed class JavaArrayHashAndLinkedMapConsumerTests
     [Fact]
     public void ArrayHashMatchesJavaArraysHashCodeForEveryElementType()
     {
-        var bytes = new sbyte[] { 0, 1, -1, 127, -128, 64 };
+        var bytes = new byte[] { 0, 1, 0xFF, 127, 0x80, 64 };
         var shorts = new short[] { 0, 1, -1, short.MaxValue, short.MinValue };
         var chars = new[] { 'a', '\0', '￿', 'é' };
         var ints = new[] { 0, 1, -1, int.MaxValue, int.MinValue };
@@ -6538,8 +6538,8 @@ public sealed class JavaArrayHashAndLinkedMapConsumerTests
         Assert.Equal(-863435136, Compat.JavaCompat.ArrayHash(doubles));
         Assert.Equal(1252360, Compat.JavaCompat.ArrayHash(booleans));
         Assert.Equal(1962336497, Compat.JavaCompat.ArrayHash(objects));
-        Assert.Equal(1, Compat.JavaCompat.ArrayHash(new sbyte[0]));
-        Assert.Equal(0, Compat.JavaCompat.ArrayHash((sbyte[]?)null));
+        Assert.Equal(1, Compat.JavaCompat.ArrayHash(new byte[0]));
+        Assert.Equal(0, Compat.JavaCompat.ArrayHash((byte[]?)null));
         Assert.Equal(0, Compat.JavaCompat.ArrayHash((object?[]?)null));
 
         // The untyped entry point dispatches to the same Java hashes.
@@ -6558,7 +6558,7 @@ public sealed class JavaArrayHashAndLinkedMapConsumerTests
     [Fact]
     public void PrimitiveArrayHashingAndCOSNameHashingAllocateNothing()
     {
-        var bytes = new sbyte[] { 1, -2, 3, -4 };
+        var bytes = new byte[] { 1, 0xFE, 3, 0xFC };
         var floats = new[] { 1f, -0f, float.NaN };
         var doubles = new[] { 1d, -0d, double.NaN };
         AssertNoAllocation(() => Compat.JavaCompat.ArrayHash(bytes) != 0);
@@ -6567,7 +6567,7 @@ public sealed class JavaArrayHashAndLinkedMapConsumerTests
 
         COSName type = COSName.Type;
         Assert.Equal(3545819, type.GetHashCode());
-        Assert.Equal(7722, COSName.GetPDFName(new sbyte[] { -23, -1, 65 }).GetHashCode());
+        Assert.Equal(7722, COSName.GetPDFName(new byte[] { 0xE9, 0xFF, 65 }).GetHashCode());
         AssertNoAllocation(() => type.GetHashCode() == 3545819);
     }
 
@@ -6669,7 +6669,7 @@ public sealed class JavaArrayHashAndLinkedMapConsumerTests
     public void GetPageFindsEveryPageOfAFlatTreeStoredInObjectStreams()
     {
         const int pages = 300;
-        sbyte[] pdf;
+        byte[] pdf;
         using (var document = new PDDocument())
         {
             for (int index = 0; index < pages; index++)
@@ -6680,7 +6680,7 @@ public sealed class JavaArrayHashAndLinkedMapConsumerTests
             }
             using var output = new MemoryStream();
             document.Save(output);
-            pdf = (sbyte[])(Array)output.ToArray();
+            pdf = output.ToArray();
         }
 
         using var loaded = Loader.LoadPDF(pdf);
@@ -7197,7 +7197,7 @@ public sealed class JavaSortedRangeConsumerTests
 // lock with the main thread.
 public sealed class JavaByteArrayInputStreamMarkConsumerTests
 {
-    private static readonly sbyte[] Bytes = { 10, 20, 30, 40, 50 };
+    private static readonly byte[] Bytes = { 10, 20, 30, 40, 50 };
 
     [Fact]
     public void ResetWithoutMarkReturnsToTheInitialPosition()
@@ -7276,7 +7276,7 @@ public sealed class JavaByteArrayInputStreamMarkConsumerTests
 // Expected values were taken from java.util.zip.CRC32 on the JVM.
 public sealed class JavaCrc32ConsumerTests
 {
-    private static long Crc(sbyte[] values, params int[] splits)
+    private static long Crc(byte[] values, params int[] splits)
     {
         var crc = new Compat.JavaCrc32();
         var offset = 0;
@@ -7289,14 +7289,14 @@ public sealed class JavaCrc32ConsumerTests
         return crc.GetValue();
     }
 
-    private static sbyte[] Latin1(string text) =>
-        Array.ConvertAll(System.Text.Encoding.Latin1.GetBytes(text), value => unchecked((sbyte)value));
+    private static byte[] Latin1(string text) =>
+        Array.ConvertAll(System.Text.Encoding.Latin1.GetBytes(text), value => unchecked((byte)value));
 
-    private static sbyte[] Pattern(int length)
+    private static byte[] Pattern(int length)
     {
-        var values = new sbyte[length];
+        var values = new byte[length];
         for (var index = 0; index < length; index++)
-            values[index] = unchecked((sbyte)((index * 31) ^ (index >>> 11)));
+            values[index] = unchecked((byte)((index * 31) ^ (index >>> 11)));
         return values;
     }
 
@@ -7318,8 +7318,8 @@ public sealed class JavaCrc32ConsumerTests
         var values = Pattern(4 * 1024 * 1024);
         Assert.Equal(0x80e3b3c4L, Crc(values));
         Assert.Equal(0x80e3b3c4L, Crc(values, 3, 4096, values.Length - 5));
-        var ones = new sbyte[1000];
-        Array.Fill(ones, (sbyte)-1);
+        var ones = new byte[1000];
+        Array.Fill(ones, (byte)0xFF);
         Assert.Equal(0xe0533230L, Crc(ones));
     }
 
@@ -7662,14 +7662,14 @@ public sealed class BitSetConsumerTests
     {
         using var scratch = new ScratchFile(MemoryUsageSetting.SetupMainMemoryOnly());
         var held = new List<DripSharp.PdfCarton.IO.RandomAccess>();
-        var page = new sbyte[4096];
+        var page = new byte[4096];
         var watch = System.Diagnostics.Stopwatch.StartNew();
         try
         {
             for (var index = 0; index < 25_600; index++)
             {
                 var buffer = scratch.CreateBuffer();
-                page[0] = unchecked((sbyte)index);
+                page[0] = unchecked((byte)index);
                 buffer.Write(page);
                 if (index % 16 == 0) held.Add(buffer);
                 else buffer.Dispose();
@@ -7704,7 +7704,7 @@ public sealed class BitSetConsumerTests
         Assert.Equal(resaved, Resave(expected, MemoryUsageSetting.SetupMainMemoryOnly().StreamCache));
 
         using var reloaded = Loader.LoadPDF(
-            (sbyte[])(Array)resaved, "", null!, null!,
+            resaved, "", null!, null!,
             MemoryUsageSetting.SetupMixed(1024 * 1024).StreamCache);
         var payloads = (COSArray)reloaded.GetDocumentCatalog().GetCOSObject()
             .GetDictionaryObject(COSName.GetPDFName("Payloads"));
@@ -7745,7 +7745,7 @@ public sealed class BitSetConsumerTests
     private static byte[] Resave(
         byte[] pdf, RandomAccessStreamCache.StreamCacheCreateFunction streamCache)
     {
-        using var document = Loader.LoadPDF((sbyte[])(Array)pdf, "", null!, null!, streamCache);
+        using var document = Loader.LoadPDF(pdf, "", null!, null!, streamCache);
         using var saved = new MemoryStream();
         document.Save(saved);
         return saved.ToArray();
@@ -7909,9 +7909,9 @@ public sealed class NumberParsingConsumerTests
     private static long AllocatedWhileParsing(string line, float second)
     {
         byte[] content = System.Text.Encoding.ASCII.GetBytes(string.Concat(Enumerable.Repeat(line, Tokens)));
-        Assert.Equal(7 * Tokens, new PDFStreamParser((sbyte[])(Array)content).Parse().Count);
+        Assert.Equal(7 * Tokens, new PDFStreamParser(content).Parse().Count);
         long before = GC.GetAllocatedBytesForCurrentThread();
-        IList<object> tokens = new PDFStreamParser((sbyte[])(Array)content).Parse();
+        IList<object> tokens = new PDFStreamParser(content).Parse();
         long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
         Assert.Equal(7 * Tokens, tokens.Count);
         Assert.Equal(second, Assert.IsType<COSFloat>(tokens[1]).FloatValue());
@@ -10877,7 +10877,7 @@ public sealed class RenderingBitmapLifetimeTests
         }
     }
 
-    private static sbyte[] Signed(byte[] bytes) => (sbyte[])(Array)bytes;
+    private static byte[] Signed(byte[] bytes) => bytes;
 
     // Six pages: one fill under a luminosity soft mask; 200 such fills; an
     // alpha soft mask, a non-isolated group with a blend mode (drawn plain
@@ -11216,7 +11216,7 @@ public sealed class FourComponentJpegTests
         return reader;
     }
 
-    private static sbyte[] Signed(byte[] bytes) => (sbyte[])(Array)bytes;
+    private static byte[] Signed(byte[] bytes) => bytes;
 }
 
 #pragma warning disable CS0618 // SKPath mutation is SkiaSharp m150's Java GeneralPath bridge.
@@ -11766,7 +11766,7 @@ public sealed class PathIteratorTests
     [InlineData("/G1 gs ")]
     public void ClipsKeepWholePixelsAsInJavaPdfBox(string state)
     {
-        using var document = Loader.LoadPDF((sbyte[])(Array)RasterConversionConsumerTests.SequentialPdf(
+        using var document = Loader.LoadPDF(RasterConversionConsumerTests.SequentialPdf(
         [
             "<< /Type /Catalog /Pages 2 0 R >>",
             "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
@@ -11870,7 +11870,7 @@ public sealed class PathIteratorTests
             Assert.Equal(expected, Linear(quadrantRotated));
         }
 
-        using var document = Loader.LoadPDF((sbyte[])(Array)RasterConversionConsumerTests.SequentialPdf(
+        using var document = Loader.LoadPDF(RasterConversionConsumerTests.SequentialPdf(
         [
             "<< /Type /Catalog /Pages 2 0 R >>",
             "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
@@ -12337,7 +12337,7 @@ public sealed class PathIteratorTests
     // A square page whose content may fill with /P1, a solid red tiling
     // pattern unless another pattern object is given.
     private static PDDocument PatternPage(int size, string content, string? pattern = null) =>
-        Loader.LoadPDF((sbyte[])(Array)RasterConversionConsumerTests.SequentialPdf(
+        Loader.LoadPDF(RasterConversionConsumerTests.SequentialPdf(
         [
             "<< /Type /Catalog /Pages 2 0 R >>",
             "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
@@ -12468,7 +12468,7 @@ public sealed class PatternFillPathLifetimeTests
     [InlineData(true)]
     public void PatternFillsLeaveABoundedNumberOfPathsToTheCollector(bool shadingBox)
     {
-        using var document = Loader.LoadPDF((sbyte[])(Array)PatternFillsPdf(shadingBox));
+        using var document = Loader.LoadPDF(PatternFillsPdf(shadingBox));
         var renderer = new PDFRenderer(document);
         var warm = renderer.RenderImage(0, 1, ImageType.Rgb);
         {

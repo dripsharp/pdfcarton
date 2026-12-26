@@ -139,7 +139,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
       this.__outer = __outer;
     }
 
-    public override void Write(sbyte[] b, int off, int len) {
+    public override void Write(byte[] b, int off, int len) {
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, b, off, len);
     }
 
@@ -175,7 +175,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
       this.__outer = __outer;
     }
 
-    public override void Write(sbyte[] b, int off, int len) {
+    public override void Write(byte[] b, int off, int len) {
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, b, off, len);
     }
 
@@ -237,7 +237,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
         global::System.IO.Stream input = this.CreateInputStream();
         global::System.Exception __dripsharpPrimary_365_26_0 = null!;
         try {
-          sbyte[] array = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(input);
+          byte[] array = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(input);
           global::DripSharp.PdfCarton.Cos.COSString @string
             = new global::DripSharp.PdfCarton.Cos.COSString(array);
           return @string.GetString();

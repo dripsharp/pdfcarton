@@ -226,7 +226,7 @@ public sealed class FastPathTests
     [InlineData("", null, 0)]
     public void WholeNumbersEndWhereTheirDigitsDo(string text, long? expected, int end)
     {
-        using var source = new RandomAccessReadBuffer((sbyte[])(Array)Encoding.ASCII.GetBytes(text));
+        using var source = new RandomAccessReadBuffer(Encoding.ASCII.GetBytes(text));
         var parser = new COSParser(source);
         if (expected is { } value)
         {
@@ -356,7 +356,7 @@ public sealed class FastPathTests
                     code &= (1 << 8 * length) - 1;
                     var bytes = Enumerable.Range(1, length).Select(n => (byte)(code >> 8 * (length - n))).ToArray();
                     var text = ((char)('a' + random.Next(2000))).ToString();
-                    target.addCharMapping((sbyte[])(Array)bytes, text);
+                    target.addCharMapping(bytes, text);
                     expected[(length, code)] = text;
                     reverse[text] = bytes;
                     if (askEarly && index == count / 2) Assert.NotNull(target.GetCodesFromUnicode(text));
@@ -371,7 +371,7 @@ public sealed class FastPathTests
                 for (var code = 0; code < 66_000; code += length == 1 ? 1 : 7)
                     Assert.Equal(strings.GetValueOrDefault((length, code)), map.ToUnicode(code, length));
             foreach (var ((length, code), text) in strings) Assert.Equal(text, map.ToUnicode(code, length));
-            foreach (var (text, bytes) in codes) Assert.Equal(bytes, (byte[])(Array)map.GetCodesFromUnicode(text));
+            foreach (var (text, bytes) in codes) Assert.Equal(bytes, map.GetCodesFromUnicode(text));
             Assert.Null(map.GetCodesFromUnicode("none"));
             Assert.Null(map.ToUnicode(-1, 2));
         }
@@ -455,7 +455,7 @@ public sealed class FastPathTests
             Add($"<</Type/XObject/Subtype/Image/Width 200/Height 200/BitsPerComponent 8/ColorSpace/DeviceGray/Filter/ASCIIHexDecode/Length {samples.Length}>>\nstream\n{samples}\nendstream");
         }
         pdf.Append("trailer\n<</Size 7/Root 1 0 R>>\n%%EOF");
-        return Loader.LoadPDF((sbyte[])(Array)Encoding.Latin1.GetBytes(pdf.ToString()));
+        return Loader.LoadPDF(Encoding.Latin1.GetBytes(pdf.ToString()));
 
         void Add(string body) => pdf.Append($"{++number} 0 obj\n{body}\nendobj\n");
     }

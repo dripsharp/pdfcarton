@@ -52,7 +52,7 @@ internal sealed class CCITTFaxFilter : global::DripSharp.PdfCarton.Filter.Filter
         global::DripSharp.PdfCarton.Filter.Filter.SyspropCcittfaxMaxbytes), " to override"));
     }
     int arraySize = (int)arraySizeLong;
-    sbyte[] decompressed = new sbyte[arraySize];
+    byte[] decompressed = new byte[arraySize];
     global::DripSharp.PdfCarton.Filter.CCITTFaxDecoderStream s;
     int type;
     long tiffOptions = 0;
@@ -65,7 +65,7 @@ internal sealed class CCITTFaxFilter : global::DripSharp.PdfCarton.Filter.Filter
           : global::DripSharp.PdfCarton.Filter.TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle);
       } else {
         type = global::DripSharp.PdfCarton.Filter.TIFFExtensionStatics.CompressionCcittT4;
-        sbyte[] streamData = new sbyte[20];
+        byte[] streamData = new byte[20];
         int bytesRead = global::DripSharp.Runtime.JavaCompat.InputStreamRead(encoded, streamData);
         if ((bytesRead == unchecked(-1))) {
           throw new global::System.IO.IOException("EOF while reading CCITT header");
@@ -74,17 +74,17 @@ internal sealed class CCITTFaxFilter : global::DripSharp.PdfCarton.Filter.Filter
           = new global::DripSharp.Runtime.JavaPushbackInputStream(encoded, streamData.Length);
         pushbackInputStream.Unread(streamData, 0, bytesRead);
         encoded = pushbackInputStream;
-        if ((((int)(streamData[0]) != 0) || (((streamData[1] >> unchecked((int)(4))) != 1)
+        if ((((int)(streamData[0]) != 0) || (((((sbyte)streamData[1]) >> unchecked((int)(4))) != 1)
           && ((int)(streamData[1]) != 1)))) {
           type
             = global::DripSharp.PdfCarton.Filter.TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle;
           short b
-            = unchecked((short)(unchecked((short)((unchecked(((streamData[0] << unchecked((int)(8)))
+            = unchecked((short)(unchecked((short)((unchecked(((((sbyte)streamData[0]) << unchecked((int)(8)))
             + (streamData[1] & 255))) >> unchecked((int)(4)))))));
           for (int i = 12; (i < unchecked((bytesRead * 8))); i++) {
             b = unchecked((short)(unchecked((short)(unchecked(((b << unchecked((int)(1)))
-              + ((streamData[global::DripSharp.Runtime.JavaCompat.IntegralDivide(i,
-              8)] >> unchecked((int)(unchecked((7
+              + ((((sbyte)streamData[global::DripSharp.Runtime.JavaCompat.IntegralDivide(i,
+              8)]) >> unchecked((int)(unchecked((7
               - global::DripSharp.Runtime.JavaCompat.IntegralRemainder(i, 8)))))) & 1)))))));
             if (((b & 4095) == 1)) {
               type = global::DripSharp.PdfCarton.Filter.TIFFExtensionStatics.CompressionCcittT4;
@@ -114,10 +114,10 @@ internal sealed class CCITTFaxFilter : global::DripSharp.PdfCarton.Filter.Filter
   }
 
   internal void readFromDecoderStream(global::DripSharp.PdfCarton.Filter.CCITTFaxDecoderStream decoderStream,
-    sbyte[] result) {
+    byte[] result) {
     int pos = 0;
     int read;
-    while (((read = decoderStream.Read(result, pos, unchecked((result.Length
+    while (((read = decoderStream.ReadBytes(result, pos, unchecked((result.Length
       - pos)))) > unchecked(-1))) {
       pos += read;
       if ((pos >= result.Length)) {
@@ -126,9 +126,9 @@ internal sealed class CCITTFaxFilter : global::DripSharp.PdfCarton.Filter.Filter
     }
   }
 
-  private void invertBitmap(sbyte[] bufferData) {
+  private void invertBitmap(byte[] bufferData) {
     for (int i = 0, c = bufferData.Length; (i < c); i++) {
-      bufferData[i] = unchecked((sbyte)(unchecked((sbyte)((~(bufferData[i]) & 255)))));
+      bufferData[i] = unchecked((byte)(unchecked((byte)((~bufferData[i] & 255)))));
     }
   }
 

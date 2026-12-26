@@ -11,9 +11,9 @@ namespace DripSharp.PdfCarton.Fonts.Cff;
 public sealed class Type1FontUtil {
   private Type1FontUtil() {}
 
-  public static string HexEncode(sbyte[] bytes) {
+  public static string HexEncode(byte[] bytes) {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
-    foreach (sbyte aByte in bytes) {
+    foreach (byte aByte in bytes) {
       string @string
         = global::DripSharp.Runtime.JavaCompat.ToHexString((aByte & 255));
       if ((@string.Length == 1)) {
@@ -24,65 +24,65 @@ public sealed class Type1FontUtil {
     return sb.ToString();
   }
 
-  public static sbyte[] HexDecode(string @string) {
+  public static byte[] HexDecode(string @string) {
     if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(@string.Length, 2)
       != 0)) {
       throw new global::System.ArgumentException();
     }
-    sbyte[] bytes
-      = new sbyte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(@string.Length,
+    byte[] bytes
+      = new byte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(@string.Length,
       2)];
     for (int i = 0; (i < @string.Length); i += 2) {
       bytes[global::DripSharp.Runtime.JavaCompat.IntegralDivide(i, 2)]
-        = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.Runtime.JavaCompat.StringSubstring(@string,
+        = unchecked((byte)(unchecked((byte)(global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.Runtime.JavaCompat.StringSubstring(@string,
         i, unchecked((i + 2))), 16)))));
     }
     return bytes;
   }
 
-  public static sbyte[] EexecEncrypt(sbyte[] buffer) {
+  public static byte[] EexecEncrypt(byte[] buffer) {
     return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.encrypt(buffer, 55665, 4);
   }
 
-  public static sbyte[] CharstringEncrypt(sbyte[] buffer, int n) {
+  public static byte[] CharstringEncrypt(byte[] buffer, int n) {
     return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.encrypt(buffer, 4330, n);
   }
 
-  private static sbyte[] encrypt(sbyte[] plaintextBytes, int r, int n) {
-    sbyte[] buffer = new sbyte[unchecked((plaintextBytes.Length + n))];
+  private static byte[] encrypt(byte[] plaintextBytes, int r, int n) {
+    byte[] buffer = new byte[unchecked((plaintextBytes.Length + n))];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(plaintextBytes, 0, buffer, n,
       unchecked((buffer.Length - n)));
     int c1 = 52845;
     int c2 = 22719;
-    sbyte[] ciphertextBytes = new sbyte[buffer.Length];
+    byte[] ciphertextBytes = new byte[buffer.Length];
     for (int i = 0; (i < buffer.Length); i++) {
       int plain = (buffer[i] & 255);
       int cipher = (plain ^ (r >> unchecked((int)(8))));
-      ciphertextBytes[i] = unchecked((sbyte)(unchecked((sbyte)(cipher))));
+      ciphertextBytes[i] = unchecked((byte)(unchecked((byte)(cipher))));
       r = (unchecked((unchecked((unchecked((cipher + r)) * c1)) + c2)) & 65535);
     }
     return ciphertextBytes;
   }
 
-  public static sbyte[] EexecDecrypt(sbyte[] buffer) {
+  public static byte[] EexecDecrypt(byte[] buffer) {
     return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.decrypt(buffer, 55665, 4);
   }
 
-  public static sbyte[] CharstringDecrypt(sbyte[] buffer, int n) {
+  public static byte[] CharstringDecrypt(byte[] buffer, int n) {
     return global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.decrypt(buffer, 4330, n);
   }
 
-  private static sbyte[] decrypt(sbyte[] ciphertextBytes, int r, int n) {
-    sbyte[] buffer = new sbyte[ciphertextBytes.Length];
+  private static byte[] decrypt(byte[] ciphertextBytes, int r, int n) {
+    byte[] buffer = new byte[ciphertextBytes.Length];
     int c1 = 52845;
     int c2 = 22719;
     for (int i = 0; (i < ciphertextBytes.Length); i++) {
       int cipher = (ciphertextBytes[i] & 255);
       int plain = (cipher ^ (r >> unchecked((int)(8))));
-      buffer[i] = unchecked((sbyte)(unchecked((sbyte)(plain))));
+      buffer[i] = unchecked((byte)(unchecked((byte)(plain))));
       r = (unchecked((unchecked((unchecked((cipher + r)) * c1)) + c2)) & 65535);
     }
-    sbyte[] plaintextBytes = new sbyte[unchecked((ciphertextBytes.Length - n))];
+    byte[] plaintextBytes = new byte[unchecked((ciphertextBytes.Length - n))];
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(buffer, n, plaintextBytes, 0,
       plaintextBytes.Length);
     return plaintextBytes;

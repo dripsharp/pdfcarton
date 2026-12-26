@@ -59,7 +59,7 @@ internal sealed class PNGConverter {
   private PNGConverter() {}
 
   internal static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject convertPNGImage(global::DripSharp.PdfCarton.Pdmodel.PDDocument doc,
-    sbyte[] imageData) {
+    byte[] imageData) {
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.PNGConverterState state
       = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.parsePNGChunks(imageData);
     if (!(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.checkConverterState(state))) {
@@ -208,9 +208,9 @@ internal sealed class PNGConverter {
     flateDecode.Decode(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.getIDATInputStream(state),
       outputStream, imageDict, 0);
     int length = unchecked((image.GetWidth() * image.GetHeight()));
-    sbyte[] bytes = new sbyte[length];
-    sbyte[] transparencyTable = state.tRNS.getData();
-    sbyte[] decodedIDAT = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(outputStream); {
+    byte[] bytes = new byte[length];
+    byte[] transparencyTable = state.tRNS.getData();
+    byte[] decodedIDAT = outputStream.ToArray(); {
       global::DripSharp.Runtime.JavaImageInputStream iis
         = new global::DripSharp.Runtime.JavaImageInputStream(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(decodedIDAT));
       global::System.Exception __dripsharpPrimary_271_31_0 = null!;
@@ -222,9 +222,9 @@ internal sealed class PNGConverter {
         for (int i = 0; (i < bytes.Length); i++) {
           int idx = (int)(iis.ReadBits(bitsPerComponent));
           if ((idx < transparencyTable.Length)) {
-            bytes[i] = unchecked((sbyte)(transparencyTable[idx]));
+            bytes[i] = unchecked((byte)(transparencyTable[idx]));
           } else {
-            bytes[i] = unchecked((sbyte)(255));
+            bytes[i] = unchecked((byte)0xFF);
           }
           w++;
           if ((w == state.width)) {
@@ -316,7 +316,7 @@ internal sealed class PNGConverter {
           state.sRGB.length)));
         return default!;
       }
-      int renderIntent = state.sRGB.bytes[state.sRGB.start];
+      int renderIntent = ((sbyte)state.sRGB.bytes[state.sRGB.start]);
       global::DripSharp.PdfCarton.Cos.COSName value
         = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.mapPNGRenderIntent(renderIntent);
       imageXObject.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Intent, value);
@@ -376,12 +376,12 @@ internal sealed class PNGConverter {
           global::DripSharp.Runtime.JavaCompat.StringValueOf("Invalid iCCP chunk, to few bytes"));
         return default!;
       }
-      sbyte compressionMethod = state.iCCP.bytes[unchecked((state.iCCP.start
+      byte compressionMethod = state.iCCP.bytes[unchecked((state.iCCP.start
         + iccProfileDataStart))];
       if (((int)compressionMethod != 0)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.JavaStringFormat("iCCP chunk: invalid compression method %d",
-          compressionMethod)));
+          ((sbyte)compressionMethod))));
         return default!;
       }
       iccProfileDataStart++; {
@@ -483,7 +483,7 @@ internal sealed class PNGConverter {
       return 1;
     }
 
-    public override int Read(sbyte[] b, int off, int len) {
+    public override int ReadBytes(byte[] b, int off, int len) {
       if (!(this.ensureStream())) {
         return unchecked(-1);
       }
@@ -491,7 +491,7 @@ internal sealed class PNGConverter {
         len);
       if ((ret == unchecked(-1))) {
         this.currentStream = default!;
-        return this.Read(b, off, len);
+        return this.ReadBytes(b, off, len);
       }
       return ret;
     }
@@ -600,7 +600,7 @@ internal sealed class PNGConverter {
   }
 
   internal sealed class Chunk {
-    internal sbyte[] bytes = null!;
+    internal byte[] bytes = null!;
 
     internal int chunkType = default;
 
@@ -610,8 +610,8 @@ internal sealed class PNGConverter {
 
     internal int length = default;
 
-    internal sbyte[] getData() {
-      return global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.bytes, this.start,
+    internal byte[] getData() {
+      return global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.bytes, this.start,
         unchecked((this.start + this.length)));
     }
   }
@@ -641,7 +641,7 @@ internal sealed class PNGConverter {
     internal int bitsPerComponent = default;
   }
 
-  private static int readInt(sbyte[] data, int offset) {
+  private static int readInt(byte[] data, int offset) {
     int b1 = ((data[offset] & 255) << unchecked((int)(24)));
     int b2 = ((data[unchecked((offset + 1))] & 255) << unchecked((int)(16)));
     int b3 = ((data[unchecked((offset + 2))] & 255) << unchecked((int)(8)));
@@ -649,12 +649,12 @@ internal sealed class PNGConverter {
     return (((b1 | b2) | b3) | b4);
   }
 
-  private static float readPNGFloat(sbyte[] bytes, int offset) {
+  private static float readPNGFloat(byte[] bytes, int offset) {
     int v = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.readInt(bytes, offset);
     return (v / (float)100000.0F);
   }
 
-  private static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.PNGConverterState parsePNGChunks(sbyte[] imageData) {
+  private static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.PNGConverterState parsePNGChunks(byte[] imageData) {
     if ((imageData.Length < 20)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("ByteArray way to small: ",
@@ -802,7 +802,7 @@ internal sealed class PNGConverter {
     }
   }
 
-  private static int updateCrc(sbyte[] buf, int offset, int len) {
+  private static int updateCrc(byte[] buf, int offset, int len) {
     int c = unchecked(-1);
     int end = unchecked((offset + len));
     for (int n = offset; (n < end); n++) {
@@ -812,7 +812,7 @@ internal sealed class PNGConverter {
     return c;
   }
 
-  internal static int crc(sbyte[] buf, int offset, int len) {
+  internal static int crc(byte[] buf, int offset, int len) {
     return ~(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.updateCrc(buf, offset,
       len));
   }

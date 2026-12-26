@@ -47,7 +47,7 @@ internal sealed class PdfCartonIccProfileData
     private readonly Lazy<MatrixTransform> matrixTransform;
     private readonly Lazy<InverseMatrixTransform?> inverseMatrixTransform;
 
-    internal PdfCartonIccProfileData(sbyte[] profile)
+    internal PdfCartonIccProfileData(byte[] profile)
     {
         ArgumentNullException.ThrowIfNull(profile);
         data = new byte[profile.Length];
@@ -124,31 +124,31 @@ internal sealed class PdfCartonIccProfileData
     internal int MinorVersion { get; }
     internal int RenderingIntent { get; }
 
-    internal sbyte[] GetData()
+    internal byte[] GetData()
     {
-        var result = new sbyte[data.Length];
+        var result = new byte[data.Length];
         for (var index = 0; index < data.Length; index++)
-            result[index] = unchecked((sbyte)data[index]);
+            result[index] = unchecked((byte)data[index]);
         return result;
     }
 
-    internal sbyte[] GetHeader()
+    internal byte[] GetHeader()
     {
-        var result = new sbyte[128];
+        var result = new byte[128];
         for (var index = 0; index < result.Length; index++)
-            result[index] = unchecked((sbyte)data[index]);
+            result[index] = unchecked((byte)data[index]);
         return result;
     }
 
-    internal sbyte[] GetTag(int signature)
+    internal byte[] GetTag(int signature)
     {
         var unsignedSignature = unchecked((uint)signature);
         if (!tags.TryGetValue(unsignedSignature, out var tag))
             throw new ArgumentException(
                 $"ICC profile does not contain tag `{Signature(unsignedSignature)}`.");
-        var result = new sbyte[tag.Size];
+        var result = new byte[tag.Size];
         for (var index = 0; index < result.Length; index++)
-            result[index] = unchecked((sbyte)data[tag.Offset + index]);
+            result[index] = unchecked((byte)data[tag.Offset + index]);
         return result;
     }
 

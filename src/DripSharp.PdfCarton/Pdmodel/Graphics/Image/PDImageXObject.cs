@@ -238,13 +238,13 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
   }
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject CreateFromByteArray(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    sbyte[] byteArray, string name) {
+    byte[] byteArray, string name) {
     return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject.CreateFromByteArray(document,
       byteArray, name, (global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.CustomFactory)default!);
   }
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject CreateFromByteArray(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    sbyte[] byteArray, string name,
+    byte[] byteArray, string name,
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.CustomFactory customFactory) {
     global::DripSharp.PdfCarton.Util.Filetypedetector.FileType fileType
       = global::DripSharp.PdfCarton.Util.Filetypedetector.FileTypeDetector.DetectFileType(byteArray);

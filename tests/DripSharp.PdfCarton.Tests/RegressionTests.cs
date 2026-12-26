@@ -255,7 +255,7 @@ public sealed class RegressionTests
         var cancellation = TestContext.Current.CancellationToken;
         await Task.Run(() => document.Save(saved), cancellation).WaitAsync(TimeSpan.FromSeconds(30), cancellation);
 
-        using var again = Loader.LoadPDF((sbyte[])(Array)saved.ToArray());
+        using var again = Loader.LoadPDF(saved.ToArray());
         var node = again.GetDocumentCatalog().GetCOSObject().GetCOSDictionary(COSName.GetPDFName("Tree"));
         for (var level = 1; level <= levels; level++)
         {
@@ -272,7 +272,7 @@ public sealed class RegressionTests
         $"<<{entries}/Length {content.Length}>>\nstream\n{content}\nendstream";
 
     /// <summary>A PDF with the given objects, numbered from 1. The first is the catalog.</summary>
-    private static sbyte[] Pdf(params string[] objects)
+    private static byte[] Pdf(params string[] objects)
     {
         var pdf = new StringBuilder("%PDF-1.4\n");
         var offsets = new List<int>();
@@ -286,6 +286,6 @@ public sealed class RegressionTests
         foreach (var offset in offsets)
             pdf.Append($"{offset:D10} 00000 n \n");
         pdf.Append($"trailer\n<</Size {offsets.Count + 1}/Root 1 0 R>>\nstartxref\n{table}\n%%EOF");
-        return (sbyte[])(Array)Encoding.Latin1.GetBytes(pdf.ToString());
+        return Encoding.Latin1.GetBytes(pdf.ToString());
     }
 }

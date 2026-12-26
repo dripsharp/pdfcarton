@@ -13,7 +13,7 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
 
   private readonly long length = default;
 
-  private readonly sbyte[] data = null!;
+  private readonly byte[] data = null!;
 
   private int currentPosition;
 
@@ -25,7 +25,7 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Stream is too long, size: ",
         this.length));
     }
-    this.data = new sbyte[(int)(this.length)];
+    this.data = new byte[(int)(this.length)];
     int remainingBytes = this.data.Length;
     int amountRead;
     while (((amountRead = randomAccessRead.Read(this.data, unchecked((this.data.Length
@@ -76,7 +76,7 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
     this.currentPosition = ((pos < this.length) ? (int)pos : (int)(this.length));
   }
 
-  public override int Read(sbyte[] b, int off, int len) {
+  public override int Read(byte[] b, int off, int len) {
     if ((this.currentPosition >= this.length)) {
       return unchecked(-1);
     }

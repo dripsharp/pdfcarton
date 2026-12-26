@@ -47,7 +47,7 @@ internal class RandomAccessReadUnbufferedDataStream
     this.randomAccessRead.Seek(pos);
   }
 
-  public override int Read(sbyte[] b, int off, int len) {
+  public override int Read(byte[] b, int off, int len) {
     return this.randomAccessRead.Read(b, off, len);
   }
 
@@ -83,11 +83,11 @@ internal class RandomAccessReadUnbufferedDataStream
       return this.randomAccessRead.Read();
     }
 
-    public override int Read(sbyte[] b) {
+    public override int ReadBytes(byte[] b) {
       return ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.randomAccessRead)).Read(b);
     }
 
-    public override int Read(sbyte[] b, int off, int len) {
+    public override int ReadBytes(byte[] b, int off, int len) {
       return this.randomAccessRead.Read(b, off, len);
     }
 

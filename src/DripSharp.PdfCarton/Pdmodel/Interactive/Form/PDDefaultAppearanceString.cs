@@ -35,7 +35,7 @@ internal class PDDefaultAppearanceString {
     this.processAppearanceStringOperators(defaultAppearance.GetBytes());
   }
 
-  private void processAppearanceStringOperators(sbyte[] content) {
+  private void processAppearanceStringOperators(byte[] content) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSBase>();
     global::DripSharp.PdfCarton.Pdfparser.PDFStreamParser parser

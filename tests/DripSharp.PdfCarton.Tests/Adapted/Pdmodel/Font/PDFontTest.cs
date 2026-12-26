@@ -103,7 +103,7 @@ public class PDFontTest {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument doc__140_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_140_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
@@ -322,7 +322,7 @@ public class PDFontTest {
     }
   }
 
-  private void testPDFBox3826checkFonts(sbyte[] byteArray,
+  private void testPDFBox3826checkFonts(byte[] byteArray,
     global::DripSharp.Runtime.JavaFile fontFile) { {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(byteArray);
@@ -367,7 +367,7 @@ public class PDFontTest {
     }
   }
 
-  private sbyte[] testPDFBox3826createDoc(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
+  private byte[] testPDFBox3826createDoc(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument doc
@@ -419,7 +419,7 @@ public class PDFontTest {
         global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_327_25_0);
       }
     }
-    return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos);
+    return baos.ToArray();
   }
 
   internal virtual void testDeleteFont() {
@@ -563,7 +563,7 @@ public class PDFontTest {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument doc__440_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_440_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
@@ -719,7 +719,7 @@ public class PDFontTest {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument doc__530_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_530_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper

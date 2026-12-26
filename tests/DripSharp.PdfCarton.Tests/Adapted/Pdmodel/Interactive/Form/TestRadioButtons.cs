@@ -442,13 +442,13 @@ public class TestRadioButtons {
         global::DripSharp.Testing.JavaAssertions.NotNull(vEntry__398_21,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should not be null after setValue"));
-        sbyte[] vBytes__402_20 = vEntry__398_21.GetBytes();
+        byte[] vBytes__402_20 = vEntry__398_21.GetBytes();
         global::DripSharp.Testing.JavaAssertions.False(this.containsSequence(vBytes__402_20,
-          new sbyte[] { unchecked((sbyte)(195)), unchecked((sbyte)(164)) }),
+          new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should not contain UTF-8 encoded \u00E4 (0xC3 0xA4)"));
         global::DripSharp.Testing.JavaAssertions.True(this.containsSequence(vBytes__402_20,
-          new sbyte[] { unchecked((sbyte)(228)) }),
+          new byte[] { unchecked((byte)0xE4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should contain ISO-8859-1 encoded \u00E4 (0xE4)"));
         global::DripSharp.PdfCarton.Cos.COSName asEntry__410_21
@@ -457,13 +457,13 @@ public class TestRadioButtons {
         global::DripSharp.Testing.JavaAssertions.NotNull(asEntry__410_21,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should not be null after setValue"));
-        sbyte[] asBytes__415_20 = asEntry__410_21.GetBytes();
+        byte[] asBytes__415_20 = asEntry__410_21.GetBytes();
         global::DripSharp.Testing.JavaAssertions.False(this.containsSequence(asBytes__415_20,
-          new sbyte[] { unchecked((sbyte)(195)), unchecked((sbyte)(164)) }),
+          new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should not contain UTF-8 encoded \u00E4 (0xC3 0xA4)"));
         global::DripSharp.Testing.JavaAssertions.True(this.containsSequence(asBytes__415_20,
-          new sbyte[] { unchecked((sbyte)(228)) }),
+          new byte[] { unchecked((byte)0xE4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should contain ISO-8859-1 encoded \u00E4 (0xE4)"));
         document__390_25.Save(baos);
@@ -476,7 +476,7 @@ public class TestRadioButtons {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument document__426_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_426_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDAcroForm acroForm__428_24
@@ -489,13 +489,13 @@ public class TestRadioButtons {
         global::DripSharp.Testing.JavaAssertions.NotNull(vEntry__432_21,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should not be null after reload"));
-        sbyte[] vBytes__435_20 = vEntry__432_21.GetBytes();
+        byte[] vBytes__435_20 = vEntry__432_21.GetBytes();
         global::DripSharp.Testing.JavaAssertions.False(this.containsSequence(vBytes__435_20,
-          new sbyte[] { unchecked((sbyte)(195)), unchecked((sbyte)(164)) }),
+          new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should still not contain UTF-8 \u00E4 after reload"));
         global::DripSharp.Testing.JavaAssertions.True(this.containsSequence(vBytes__435_20,
-          new sbyte[] { unchecked((sbyte)(228)) }),
+          new byte[] { unchecked((byte)0xE4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should still contain ISO-8859-1 \u00E4 after reload"));
         global::DripSharp.PdfCarton.Cos.COSName asEntry__442_21
@@ -504,13 +504,13 @@ public class TestRadioButtons {
         global::DripSharp.Testing.JavaAssertions.NotNull(asEntry__442_21,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should not be null after reload"));
-        sbyte[] asBytes__446_20 = asEntry__442_21.GetBytes();
+        byte[] asBytes__446_20 = asEntry__442_21.GetBytes();
         global::DripSharp.Testing.JavaAssertions.False(this.containsSequence(asBytes__446_20,
-          new sbyte[] { unchecked((sbyte)(195)), unchecked((sbyte)(164)) }),
+          new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should still not contain UTF-8 \u00E4 after reload"));
         global::DripSharp.Testing.JavaAssertions.True(this.containsSequence(asBytes__446_20,
-          new sbyte[] { unchecked((sbyte)(228)) }),
+          new byte[] { unchecked((byte)0xE4) }),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should still contain ISO-8859-1 \u00E4 after reload"));
       } catch (global::System.Exception __dripsharpCaught_426_25_0) {
@@ -523,7 +523,7 @@ public class TestRadioButtons {
     }
   }
 
-  private bool containsSequence(sbyte[] haystack, sbyte[] needle) {
+  private bool containsSequence(byte[] haystack, byte[] needle) {
     if ((needle.Length == 0)) {
       return true;
     }
@@ -533,7 +533,7 @@ public class TestRadioButtons {
     for (int i = 0; (i <= unchecked((haystack.Length - needle.Length))); i++) {
       bool match = true;
       for (int j = 0; (j < needle.Length); j++) {
-        if (((int)(haystack[unchecked((i + j))]) != (int)(needle[j]))) {
+        if (((int)((sbyte)(haystack[unchecked((i + j))])) != (int)((sbyte)(needle[j])))) {
           match = false;
           break;
         }

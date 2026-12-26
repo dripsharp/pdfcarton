@@ -11,34 +11,34 @@ namespace DripSharp.PdfCarton.Cos;
 public sealed class COSString : global::DripSharp.PdfCarton.Cos.COSBase {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  private sbyte[] bytes = null!;
+  private byte[] bytes = null!;
 
   private bool forceHexForm = default;
 
   public static readonly bool ForceParsing;
 
-  public COSString(sbyte[] bytes) : this(bytes, false) {
+  public COSString(byte[] bytes) : this(bytes, false) {
 
   }
 
-  public COSString(sbyte[] bytes, bool forceHex) {
+  public COSString(byte[] bytes, bool forceHex) {
     this.forceHexForm = forceHex;
-    this.bytes = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(bytes, bytes.Length);
+    this.bytes = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(bytes, bytes.Length);
   }
 
   /// <summary>A string that keeps the array itself. Nothing else may change it.</summary>
-  internal static global::DripSharp.PdfCarton.Cos.COSString Owning(sbyte[] bytes) {
+  internal static global::DripSharp.PdfCarton.Cos.COSString Owning(byte[] bytes) {
     return new global::DripSharp.PdfCarton.Cos.COSString(bytes, default(OwnsBytes));
   }
 
   private readonly struct OwnsBytes {}
 
-  private COSString(sbyte[] bytes, OwnsBytes _) {
+  private COSString(byte[] bytes, OwnsBytes _) {
     this.bytes = bytes;
   }
 
   /// <summary>The bytes without a copy, only for reading.</summary>
-  internal sbyte[] SharedBytes => this.bytes;
+  internal byte[] SharedBytes => this.bytes;
 
   public COSString(string text) : this(text, false) {
 
@@ -56,11 +56,11 @@ public sealed class COSString : global::DripSharp.PdfCarton.Cos.COSBase {
     if (isOnlyPDFDocEncoding) {
       this.bytes = global::DripSharp.PdfCarton.Cos.PDFDocEncoding.GetBytes(text);
     } else {
-      sbyte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes(text,
+      byte[] data = global::DripSharp.Runtime.JavaCompat.StringGetBytes(text,
         global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE);
-      this.bytes = new sbyte[unchecked((data.Length + 2))];
-      this.bytes[0] = unchecked((sbyte)(254));
-      this.bytes[1] = unchecked((sbyte)(255));
+      this.bytes = new byte[unchecked((data.Length + 2))];
+      this.bytes[0] = unchecked((byte)0xFE);
+      this.bytes[1] = unchecked((byte)0xFF);
       global::DripSharp.Runtime.JavaCompat.ArrayCopy(data, 0, this.bytes, 2, data.Length);
     }
   }
@@ -116,11 +116,11 @@ public sealed class COSString : global::DripSharp.PdfCarton.Cos.COSBase {
         }
       }
     }
-    return Owning(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(bytes));
+    return Owning(bytes.ToArray());
   }
 
-  public void SetValue(sbyte[] value) {
-    this.bytes = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(value, value.Length);
+  public void SetValue(byte[] value) {
+    this.bytes = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(value, value.Length);
   }
 
   public void SetForceHexForm(bool value) {
@@ -153,8 +153,8 @@ public sealed class COSString : global::DripSharp.PdfCarton.Cos.COSBase {
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
   }
 
-  public sbyte[] GetBytes() {
-    return global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(this.bytes, this.bytes.Length);
+  public byte[] GetBytes() {
+    return global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(this.bytes, this.bytes.Length);
   }
 
   public string ToHexString() {

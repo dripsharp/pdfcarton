@@ -73,9 +73,9 @@ public class PDShadingType4
             = new global::DripSharp.Runtime.JavaImageInputStream(imageStream);
           global::System.Exception __dripsharpPrimary_125_35_0 = null!;
           try {
-            sbyte flag = unchecked((sbyte)(0));
+            byte flag = unchecked((byte)(0));
             try {
-              flag = unchecked((sbyte)(unchecked((sbyte)((mciis.ReadBits(bitsPerFlag) & 3)))));
+              flag = unchecked((byte)(unchecked((byte)((mciis.ReadBits(bitsPerFlag) & 3)))));
             } catch (global::System.IO.EndOfStreamException ex) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShadingType4.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf(ex));
@@ -91,15 +91,15 @@ public class PDShadingType4
               int lastIndex;
               try {
                 switch (flag) {
-                  case var __case_150_30_0 when __case_150_30_0 == unchecked((sbyte)(0)):
+                  case var __case_150_30_0 when __case_150_30_0 == unchecked((byte)(0)):
                     p0 = this.ReadVertex(mciis, maxSrcCoord, maxSrcColor, rangeX, rangeY, colRange,
                       matrix, xform);
                     flag
-                      = unchecked((sbyte)(unchecked((sbyte)((mciis.ReadBits(bitsPerFlag) & 3)))));
+                      = unchecked((byte)(unchecked((byte)((mciis.ReadBits(bitsPerFlag) & 3)))));
                     if (((int)flag != 0)) {
                       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShadingType4.LOG,
                         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("bad triangle: ",
-                        flag)));
+                        ((sbyte)flag))));
                     }
                     p1 = this.ReadVertex(mciis, maxSrcCoord, maxSrcColor, rangeX, rangeY, colRange,
                       matrix, xform);
@@ -107,7 +107,7 @@ public class PDShadingType4
                     if (((int)flag != 0)) {
                       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShadingType4.LOG,
                         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("bad triangle: ",
-                        flag)));
+                        ((sbyte)flag))));
                     }
                     p2 = this.ReadVertex(mciis, maxSrcCoord, maxSrcColor, rangeX, rangeY, colRange,
                       matrix, xform);
@@ -118,10 +118,10 @@ public class PDShadingType4
                       new global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.ShadedTriangle(ps,
                       cs));
                     flag
-                      = unchecked((sbyte)(unchecked((sbyte)((mciis.ReadBits(bitsPerFlag) & 3)))));
+                      = unchecked((byte)(unchecked((byte)((mciis.ReadBits(bitsPerFlag) & 3)))));
                     break;
-                  case var __case_172_30_0 when __case_172_30_0 == unchecked((sbyte)(1)):
-                  case var __case_173_30_0 when __case_173_30_0 == unchecked((sbyte)(2)):
+                  case var __case_172_30_0 when __case_172_30_0 == unchecked((byte)(1)):
+                  case var __case_173_30_0 when __case_173_30_0 == unchecked((byte)(2)):
                     lastIndex
                       = unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(list) - 1));
                     if ((lastIndex < 0)) {
@@ -143,13 +143,13 @@ public class PDShadingType4
                         new global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.ShadedTriangle(ps,
                         cs));
                       flag
-                        = unchecked((sbyte)(unchecked((sbyte)((mciis.ReadBits(bitsPerFlag) & 3)))));
+                        = unchecked((byte)(unchecked((byte)((mciis.ReadBits(bitsPerFlag) & 3)))));
                     }
                     break;
                   default:
                     global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShadingType4.LOG,
                       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("bad flag ",
-                      flag), ", aborting")));
+                      ((sbyte)flag)), ", aborting")));
                     eof = true;
                     break;
                 }

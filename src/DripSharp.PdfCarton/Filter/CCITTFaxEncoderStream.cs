@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Filter;
 internal sealed class CCITTFaxEncoderStream : global::DripSharp.Runtime.JavaOutputStream {
   private int currentBufferLength;
 
-  private sbyte[] inputBuffer = null!;
+  private byte[] inputBuffer = null!;
 
   private readonly int inputBufferLength = default;
 
@@ -29,9 +29,9 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.Runtime.JavaOutp
 
   private int changesReferenceRowLength;
 
-  private sbyte outputBuffer;
+  private byte outputBuffer;
 
-  private sbyte outputBufferBitLength;
+  private byte outputBufferBitLength;
 
   private readonly int fillOrder = default;
 
@@ -43,8 +43,8 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.Runtime.JavaOutp
     this.currentRow = 0;
     this.changesCurrentRowLength = 0;
     this.changesReferenceRowLength = 0;
-    this.outputBuffer = unchecked((sbyte)(0));
-    this.outputBufferBitLength = unchecked((sbyte)(0));
+    this.outputBuffer = unchecked((byte)(0));
+    this.outputBufferBitLength = unchecked((byte)(0));
 
     this.stream = stream;
     this.columns = columns;
@@ -54,11 +54,11 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.Runtime.JavaOutp
     this.changesCurrentRow = new int[columns];
     this.inputBufferLength = global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((columns
       + 7)), 8);
-    this.inputBuffer = new sbyte[this.inputBufferLength];
+    this.inputBuffer = new byte[this.inputBufferLength];
   }
 
   public override void Write(int b) {
-    this.inputBuffer[this.currentBufferLength] = unchecked((sbyte)(unchecked((sbyte)(b))));
+    this.inputBuffer[this.currentBufferLength] = unchecked((byte)(unchecked((byte)(b))));
     this.currentBufferLength++;
     if ((this.currentBufferLength == this.inputBufferLength)) {
       this.encodeRow();
@@ -89,7 +89,7 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.Runtime.JavaOutp
     while ((index < this.columns)) {
       int byteIndex = global::DripSharp.Runtime.JavaCompat.IntegralDivide(index, 8);
       int bit = global::DripSharp.Runtime.JavaCompat.IntegralRemainder(index, 8);
-      if (((((this.inputBuffer[byteIndex] >> unchecked((int)(unchecked((7 - bit))))) & 1) == 1)
+      if (((((((sbyte)this.inputBuffer[byteIndex]) >> unchecked((int)(unchecked((7 - bit))))) & 1) == 1)
         == white)) {
         this.changesCurrentRow[this.changesCurrentRowLength] = index;
         this.changesCurrentRowLength++;
@@ -217,14 +217,14 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.Runtime.JavaOutp
         == global::DripSharp.PdfCarton.Filter.TIFFExtensionStatics.FillLeftToRight)) {
         global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref this.outputBuffer,
           __dripsharpValue_244_17_0
-          => unchecked((sbyte)((unchecked((byte)(__dripsharpValue_244_17_0)) | (codeBit
+          => unchecked((byte)((unchecked((byte)(__dripsharpValue_244_17_0)) | (codeBit
           ? (1 << unchecked((int)(unchecked((7
           - global::DripSharp.Runtime.JavaCompat.IntegralRemainder(this.outputBufferBitLength,
           8)))))) : 0)))));
       } else {
         global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref this.outputBuffer,
           __dripsharpValue_247_17_0
-          => unchecked((sbyte)((unchecked((byte)(__dripsharpValue_247_17_0)) | (codeBit
+          => unchecked((byte)((unchecked((byte)(__dripsharpValue_247_17_0)) | (codeBit
           ? (1 << unchecked((int)(global::DripSharp.Runtime.JavaCompat.IntegralRemainder(this.outputBufferBitLength,
           8)))) : 0)))));
       }
@@ -249,8 +249,8 @@ internal sealed class CCITTFaxEncoderStream : global::DripSharp.Runtime.JavaOutp
   }
 
   private void clearOutputBuffer() {
-    this.outputBuffer = unchecked((sbyte)(0));
-    this.outputBufferBitLength = unchecked((sbyte)(0));
+    this.outputBuffer = unchecked((byte)(0));
+    this.outputBufferBitLength = unchecked((byte)(0));
   }
 
   internal class Code {

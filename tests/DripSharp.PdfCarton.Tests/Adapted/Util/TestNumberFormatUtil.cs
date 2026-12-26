@@ -5,83 +5,83 @@
 namespace DripSharp.PdfCarton.Util;
 
 public class TestNumberFormatUtil {
-  private readonly sbyte[] buffer = new sbyte[64];
+  private readonly byte[] buffer = new byte[64];
 
   internal virtual void testFormatOfIntegerValues() {
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast((float)(51), 5,
       this.buffer), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('5')),
-        unchecked((sbyte)('1')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 2), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('5')),
+        unchecked((byte)('1')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 2), null);
     global::DripSharp.Testing.JavaAssertions.Equal(3,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast((float)(unchecked(-51)), 5,
       this.buffer), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('-')),
-        unchecked((sbyte)('5')), unchecked((sbyte)('1')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 3), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('-')),
+        unchecked((byte)('5')), unchecked((byte)('1')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 3), null);
     global::DripSharp.Testing.JavaAssertions.Equal(1,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast((float)(0), 5, this.buffer),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('0')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 1), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('0')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(19,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast((float)(long.MaxValue), 5,
       this.buffer), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('9')),
-        unchecked((sbyte)('2')), unchecked((sbyte)('2')), unchecked((sbyte)('3')),
-        unchecked((sbyte)('3')), unchecked((sbyte)('7')), unchecked((sbyte)('2')),
-        unchecked((sbyte)('0')), unchecked((sbyte)('3')), unchecked((sbyte)('6')),
-        unchecked((sbyte)('8')), unchecked((sbyte)('5')), unchecked((sbyte)('4')),
-        unchecked((sbyte)('7')), unchecked((sbyte)('7')), unchecked((sbyte)('5')),
-        unchecked((sbyte)('8')), unchecked((sbyte)('0')), unchecked((sbyte)('7')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 19), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('9')),
+        unchecked((byte)('2')), unchecked((byte)('2')), unchecked((byte)('3')),
+        unchecked((byte)('3')), unchecked((byte)('7')), unchecked((byte)('2')),
+        unchecked((byte)('0')), unchecked((byte)('3')), unchecked((byte)('6')),
+        unchecked((byte)('8')), unchecked((byte)('5')), unchecked((byte)('4')),
+        unchecked((byte)('7')), unchecked((byte)('7')), unchecked((byte)('5')),
+        unchecked((byte)('8')), unchecked((byte)('0')), unchecked((byte)('7')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 19), null);
     global::DripSharp.Testing.JavaAssertions.Equal(10,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast((float)(int.MaxValue), 5,
       this.buffer), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('2')),
-        unchecked((sbyte)('1')), unchecked((sbyte)('4')), unchecked((sbyte)('7')),
-        unchecked((sbyte)('4')), unchecked((sbyte)('8')), unchecked((sbyte)('3')),
-        unchecked((sbyte)('6')), unchecked((sbyte)('4')), unchecked((sbyte)('8')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 10), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('2')),
+        unchecked((byte)('1')), unchecked((byte)('4')), unchecked((byte)('7')),
+        unchecked((byte)('4')), unchecked((byte)('8')), unchecked((byte)('3')),
+        unchecked((byte)('6')), unchecked((byte)('4')), unchecked((byte)('8')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 10), null);
     global::DripSharp.Testing.JavaAssertions.Equal(11,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast((float)(int.MinValue), 5,
       this.buffer), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('-')),
-        unchecked((sbyte)('2')), unchecked((sbyte)('1')), unchecked((sbyte)('4')),
-        unchecked((sbyte)('7')), unchecked((sbyte)('4')), unchecked((sbyte)('8')),
-        unchecked((sbyte)('3')), unchecked((sbyte)('6')), unchecked((sbyte)('4')),
-        unchecked((sbyte)('8')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 11), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('-')),
+        unchecked((byte)('2')), unchecked((byte)('1')), unchecked((byte)('4')),
+        unchecked((byte)('7')), unchecked((byte)('4')), unchecked((byte)('8')),
+        unchecked((byte)('3')), unchecked((byte)('6')), unchecked((byte)('4')),
+        unchecked((byte)('8')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 11), null);
   }
 
   internal virtual void testFormatOfRealValues() {
     global::DripSharp.Testing.JavaAssertions.Equal(3,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(0.7F, 5, this.buffer),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('0')),
-        unchecked((sbyte)('.')), unchecked((sbyte)('7')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 3), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('0')),
+        unchecked((byte)('.')), unchecked((byte)('7')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 3), null);
     global::DripSharp.Testing.JavaAssertions.Equal(4,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(-0.7F, 5, this.buffer),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('-')),
-        unchecked((sbyte)('0')), unchecked((sbyte)('.')), unchecked((sbyte)('7')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 4), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('-')),
+        unchecked((byte)('0')), unchecked((byte)('.')), unchecked((byte)('7')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 4), null);
     global::DripSharp.Testing.JavaAssertions.Equal(5,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(0.003F, 5, this.buffer),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('0')),
-        unchecked((sbyte)('.')), unchecked((sbyte)('0')), unchecked((sbyte)('0')),
-        unchecked((sbyte)('3')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 5), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('0')),
+        unchecked((byte)('.')), unchecked((byte)('0')), unchecked((byte)('0')),
+        unchecked((byte)('3')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 5), null);
     global::DripSharp.Testing.JavaAssertions.Equal(6,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(-0.003F, 5, this.buffer),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('-')),
-        unchecked((sbyte)('0')), unchecked((sbyte)('.')), unchecked((sbyte)('0')),
-        unchecked((sbyte)('0')), unchecked((sbyte)('3')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 6), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('-')),
+        unchecked((byte)('0')), unchecked((byte)('.')), unchecked((byte)('0')),
+        unchecked((byte)('0')), unchecked((byte)('3')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 6), null);
   }
 
   internal virtual void testFormatOfRealValuesReturnsMinusOneIfItCannotBeFormatted() {
@@ -111,29 +111,29 @@ public class TestNumberFormatUtil {
     global::DripSharp.Testing.JavaAssertions.Equal(1,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(0.999999F, 5, this.buffer),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('1')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 1), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('1')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(4,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(0.125F, 2, this.buffer),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('0')),
-        unchecked((sbyte)('.')), unchecked((sbyte)('1')), unchecked((sbyte)('3')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 4), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('0')),
+        unchecked((byte)('.')), unchecked((byte)('1')), unchecked((byte)('3')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 4), null);
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(-0.999999F, 5, this.buffer),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('-')),
-        unchecked((sbyte)('1')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 2), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('-')),
+        unchecked((byte)('1')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 2), null);
   }
 
   internal virtual void testRoundingDown() {
     global::DripSharp.Testing.JavaAssertions.Equal(4,
       global::DripSharp.PdfCarton.Util.NumberFormatUtil.FormatFloatFast(0.994F, 2, this.buffer),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('0')),
-        unchecked((sbyte)('.')), unchecked((sbyte)('9')), unchecked((sbyte)('9')) },
-      global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.buffer, 0, 4), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('0')),
+        unchecked((byte)('.')), unchecked((byte)('9')), unchecked((byte)('9')) },
+      global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.buffer, 0, 4), null);
   }
 
   internal virtual void testFormattingInRange() {
@@ -148,7 +148,7 @@ public class TestNumberFormatUtil {
     global::System.Text.RegularExpressions.Regex pattern
       = global::DripSharp.Runtime.JavaCompat.CompileRegex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "^\\-?\\d+(\\.\\d+)?$"));
-    sbyte[] formatBuffer = new sbyte[32];
+    byte[] formatBuffer = new byte[32];
     for (int maxFractionDigits = 0; (maxFractionDigits <= 5); maxFractionDigits++) {
       global::DripSharp.Runtime.JavaCompat.JavaBigDecimal increment
         = global::DripSharp.Runtime.JavaCompat.JavaBigDecimalPow(global::DripSharp.Runtime.JavaCompat.JavaBigDecimalValueOf(10),

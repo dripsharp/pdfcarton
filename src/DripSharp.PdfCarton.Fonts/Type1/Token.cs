@@ -112,7 +112,7 @@ internal class Token {
 
   private string text = null!;
 
-  private sbyte[] data = null!;
+  private byte[] data = null!;
 
   private readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind kind = null!;
 
@@ -126,7 +126,7 @@ internal class Token {
     this.kind = type;
   }
 
-  internal Token(sbyte[] data, global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind type) {
+  internal Token(byte[] data, global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind type) {
     this.data = data;
     this.kind = type;
   }
@@ -151,7 +151,7 @@ internal class Token {
     return global::DripSharp.Runtime.JavaCompat.Equals(this.text, "true");
   }
 
-  public virtual sbyte[] GetData() {
+  public virtual byte[] GetData() {
     return this.data;
   }
 

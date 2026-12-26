@@ -398,7 +398,7 @@ public class JPEGFactoryTest {
   }
 
   internal virtual void testPDFBox5137() {
-    sbyte[] ba
+    byte[] ba
       = global::DripSharp.Runtime.JavaCompat.ReadAllBytes(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.PathOf(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/imgs"), "PDFBOX-5196-lotus.jpg")));

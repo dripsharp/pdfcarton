@@ -124,8 +124,7 @@ internal sealed class JavaDecimalFormat
             long integer => Format(integer),
             int integer => Format(integer),
             short integer => Format(integer),
-            sbyte integer => Format(integer),
-            byte integer => Format(integer),
+            byte integer => Format(((sbyte)integer)),
             IFormattable formattable =>
                 formattable.ToString(Pattern, format) ?? string.Empty,
             _ => value?.ToString() ?? string.Empty
@@ -627,7 +626,7 @@ internal sealed class JavaMessageFormat : JavaFormat
     private string FormatDefault(object? argument) => argument switch
     {
         null => "null",
-        sbyte or byte or short or ushort or int or uint or long or ulong =>
+        byte or byte or short or ushort or int or uint or long or ulong =>
             ((IFormattable)argument).ToString("N0", locale),
         Uri uri => JavaCompat.UriToString(uri),
         Regex regex => JavaCompat.RegexPattern(regex),

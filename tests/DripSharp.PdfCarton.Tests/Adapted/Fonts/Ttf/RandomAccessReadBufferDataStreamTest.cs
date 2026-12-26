@@ -6,7 +6,7 @@ namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class RandomAccessReadBufferDataStreamTest {
   internal virtual void testEOF() {
-    sbyte[] byteArray = new sbyte[10];
+    byte[] byteArray = new byte[10];
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessReadBuffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(byteArray); {
       global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream dataStream
@@ -29,7 +29,7 @@ public class RandomAccessReadBufferDataStreamTest {
   }
 
   internal virtual void testEOFUnsignedShort() {
-    sbyte[] byteArray = new sbyte[3];
+    byte[] byteArray = new byte[3];
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessReadBuffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(byteArray); {
       global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream dataStream
@@ -49,7 +49,7 @@ public class RandomAccessReadBufferDataStreamTest {
   }
 
   internal virtual void testEOFUnsignedInt() {
-    sbyte[] byteArray = new sbyte[5];
+    byte[] byteArray = new byte[5];
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessReadBuffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(byteArray); {
       global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream dataStream
@@ -69,7 +69,7 @@ public class RandomAccessReadBufferDataStreamTest {
   }
 
   internal virtual void testEOFUnsignedByte() {
-    sbyte[] byteArray = new sbyte[2];
+    byte[] byteArray = new byte[2];
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessReadBuffer
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(byteArray); {
       global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream dataStream
@@ -120,7 +120,7 @@ public class RandomAccessReadBufferDataStreamTest {
           __dripsharpPrimary_123_27_0);
       }
     }
-    sbyte[] readBuffer = new sbyte[2];
+    byte[] readBuffer = new byte[2];
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(path));
     {
@@ -169,7 +169,7 @@ public class RandomAccessReadBufferDataStreamTest {
     }
     global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead
       = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(path));
-    sbyte[] readBuffer = new sbyte[40]; {
+    byte[] readBuffer = new byte[40]; {
       global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream randomAccessReadDataStream
         = new global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream(randomAccessRead);
       global::System.Exception __dripsharpPrimary_165_41_0 = null!;

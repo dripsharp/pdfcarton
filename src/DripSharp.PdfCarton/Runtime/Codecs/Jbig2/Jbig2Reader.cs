@@ -79,7 +79,7 @@ internal sealed class Jbig2Reader
         return Data[Position++];
     }
 
-    internal int ReadSignedByte() => (sbyte)ReadByte();
+    internal int ReadSignedByte() => ((sbyte)(byte)ReadByte());
     internal int ReadUInt16() => ReadByte() << 8 | ReadByte();
     internal int ReadInt32() => ReadUInt16() << 16 | ReadUInt16();
 

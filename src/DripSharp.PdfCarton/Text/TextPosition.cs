@@ -221,7 +221,7 @@ public sealed class TextPosition {
       int codePoint = global::DripSharp.Runtime.JavaCompat.CodePointAt(text, index);
       nextIndex = unchecked((index
         + global::DripSharp.Runtime.JavaCompat.CharacterCharCount(codePoint)));
-      sbyte directionality
+      byte directionality
         = global::DripSharp.Runtime.PdfCartonFontCompat.CharacterDirectionality(codePoint);
       if (((((int)directionality == (int)2) || ((int)directionality == (int)1)) && ((index != 0)
         || (nextIndex < length)))) {

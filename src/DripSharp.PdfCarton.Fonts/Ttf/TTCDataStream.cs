@@ -29,7 +29,7 @@ internal class TTCDataStream : global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStre
     this.stream.Seek(pos);
   }
 
-  public override int Read(sbyte[] b, int off, int len) {
+  public override int Read(byte[] b, int off, int len) {
     return this.stream.Read(b, off, len);
   }
 

@@ -78,7 +78,7 @@ internal sealed class ASCIIHexFilter : global::DripSharp.PdfCarton.Filter.Filter
     int byteRead;
     while (((byteRead = global::DripSharp.Runtime.JavaCompat.InputStreamRead(input))
       != unchecked(-1))) {
-      global::DripSharp.PdfCarton.Util.Hex.WriteHexByte(unchecked((sbyte)(unchecked((sbyte)(byteRead)))),
+      global::DripSharp.PdfCarton.Util.Hex.WriteHexByte(unchecked((byte)(unchecked((byte)(byteRead)))),
         encoded);
     }
     encoded.Flush();

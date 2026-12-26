@@ -15,8 +15,8 @@ internal static class RegionDecoder
     private static readonly int[] RepeatContext = [0x9B25, 0x0795, 0x00E5, 0x0195];
 
     // Where the movable context pixels normally are, as x, y pairs, and their bits.
-    private static readonly sbyte[][] UsualPixels =
-        [[3, -1, -3, -1, 2, -2, -2, -2], [3, -1], [2, -1], [2, -1]];
+    private static readonly byte[][] UsualPixels =
+        [[3, 0xFF, 0xFD, 0xFF, 2, 0xFE, 0xFE, 0xFE], [3, 0xFF], [2, 0xFF], [2, 0xFF]];
     private static readonly int[][] MovableBits = [[4, 10, 11, 15], [3], [2], [4]];
 
     /// <summary>How many contexts a template needs.</summary>
@@ -30,16 +30,16 @@ internal static class RegionDecoder
     internal static int RefinementContextCount(int template) => template == 0 ? 1 << 13 : 1 << 10;
 
     /// <summary>Reads the positions of the movable context pixels.</summary>
-    internal static sbyte[] ReadMovablePixels(Jbig2Reader reader, int template)
+    internal static byte[] ReadMovablePixels(Jbig2Reader reader, int template)
     {
-        var pixels = new sbyte[UsualPixels[template].Length];
+        var pixels = new byte[UsualPixels[template].Length];
         for (var i = 0; i < pixels.Length; i++)
-            pixels[i] = (sbyte)reader.ReadSignedByte();
+            pixels[i] = (byte)reader.ReadSignedByte();
         return pixels;
     }
 
     internal static Jbig2Bitmap Decode(ArithmeticDecoder decoder, byte[] contexts, int template,
-        sbyte[] movablePixels, int width, int height, bool repeatsRows = false, Jbig2Bitmap? skip = null)
+        byte[] movablePixels, int width, int height, bool repeatsRows = false, Jbig2Bitmap? skip = null)
     {
         var bitmap = new Jbig2Bitmap(width, height);
         var usual = UsualPixels[template];
@@ -99,7 +99,7 @@ internal static class RegionDecoder
                         context &= ~moved;
                         for (var i = 0; i < MovableBits[template].Length; i++)
                             if ((moved >> MovableBits[template][i] & 1) != 0)
-                                context |= bitmap.GetPixel(x + movablePixels[2 * i], y + movablePixels[2 * i + 1])
+                                context |= bitmap.GetPixel(x + ((sbyte)movablePixels[2 * i]), y + ((sbyte)movablePixels[2 * i + 1]))
                                     << MovableBits[template][i];
                     }
                     pixel = decoder.DecodeBit(contexts, context);
@@ -117,7 +117,7 @@ internal static class RegionDecoder
     /// (dx, dy) in the new one.
     /// </summary>
     internal static Jbig2Bitmap Refine(ArithmeticDecoder decoder, byte[] contexts, int template,
-        sbyte[] movablePixels, int width, int height, Jbig2Bitmap reference, int dx, int dy,
+        byte[] movablePixels, int width, int height, Jbig2Bitmap reference, int dx, int dy,
         bool predictsRows = false)
     {
         var bitmap = new Jbig2Bitmap(width, height);
@@ -149,9 +149,9 @@ internal static class RegionDecoder
                         | bitmap.GetPixel(x, y - 1) << 2;
                     var context = template == 0
                         ? before
-                            | bitmap.GetPixel(x + movablePixels[0], y + movablePixels[1]) << 3
+                            | bitmap.GetPixel(x + ((sbyte)movablePixels[0]), y + ((sbyte)movablePixels[1])) << 3
                             | below << 4 | level << 7 | (over & 3) << 10
-                            | reference.GetPixel(rx + movablePixels[2], ry + movablePixels[3]) << 12
+                            | reference.GetPixel(rx + ((sbyte)movablePixels[2]), ry + ((sbyte)movablePixels[3])) << 12
                         : before
                             | bitmap.GetPixel(x - 1, y - 1) << 3
                             | (below & 3) << 4 | level << 6 | (over >> 1 & 1) << 9;
@@ -165,12 +165,12 @@ internal static class RegionDecoder
     }
 
     /// <summary>Reads the movable pixels for <see cref="Refine" />, which only template 0 has.</summary>
-    internal static sbyte[] ReadRefinementPixels(Jbig2Reader reader, int template)
+    internal static byte[] ReadRefinementPixels(Jbig2Reader reader, int template)
     {
-        var pixels = new sbyte[] { -1, -1, -1, -1 };
+        var pixels = new byte[] { 0xFF, 0xFF, 0xFF, 0xFF };
         if (template == 0)
             for (var i = 0; i < pixels.Length; i++)
-                pixels[i] = (sbyte)reader.ReadSignedByte();
+                pixels[i] = (byte)reader.ReadSignedByte();
         return pixels;
     }
 }

@@ -98,7 +98,7 @@ public sealed class LosslessFactory {
       }
     }
     return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.prepareImageXObject(document,
-      global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos),
+      baos.ToArray(),
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image), bpc,
       global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceGray.Instance);
@@ -112,33 +112,33 @@ public sealed class LosslessFactory {
     int bpc = 8;
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceColorSpace deviceColorSpace
       = global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceRGB.Instance;
-    sbyte[] imageData = new sbyte[unchecked((unchecked((width * height)) * 3))];
+    byte[] imageData = new byte[unchecked((unchecked((width * height)) * 3))];
     int byteIdx = 0;
     int alphaByteIdx = 0;
     int alphaBitPos = 7;
     int transparency = global::DripSharp.Runtime.PdfCartonFontCompat.GetTransparency(image);
     int apbc = ((transparency == global::DripSharp.Runtime.PdfCartonTransparency.BITMASK) ? 1 : 8);
-    sbyte[] alphaImageData;
+    byte[] alphaImageData;
     if ((transparency != global::DripSharp.Runtime.PdfCartonTransparency.OPAQUE)) {
       alphaImageData
-        = new sbyte[unchecked((unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((width
+        = new byte[unchecked((unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((width
         * apbc)), 8) + ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(unchecked((width
         * apbc)), 8) != 0) ? 1 : 0))) * height))];
     } else {
-      alphaImageData = new sbyte[0];
+      alphaImageData = new byte[0];
     }
     for (int y = 0; (y < height); ++y) {
       foreach (int pixel in global::DripSharp.Runtime.PdfCartonFontCompat.GetRgb(image, 0, y, width,
         1, rgbLineBuffer, 0, width)) {
         imageData[byteIdx++]
-          = unchecked((sbyte)(unchecked((sbyte)(((pixel >> unchecked((int)(16))) & 255)))));
+          = unchecked((byte)(unchecked((byte)(((pixel >> unchecked((int)(16))) & 255)))));
         imageData[byteIdx++]
-          = unchecked((sbyte)(unchecked((sbyte)(((pixel >> unchecked((int)(8))) & 255)))));
-        imageData[byteIdx++] = unchecked((sbyte)(unchecked((sbyte)((pixel & 255)))));
+          = unchecked((byte)(unchecked((byte)(((pixel >> unchecked((int)(8))) & 255)))));
+        imageData[byteIdx++] = unchecked((byte)(unchecked((byte)((pixel & 255)))));
         if ((transparency == global::DripSharp.Runtime.PdfCartonTransparency.BITMASK)) {
           global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref alphaImageData[alphaByteIdx],
             __dripsharpValue_199_21_0
-            => unchecked((sbyte)((unchecked((byte)(__dripsharpValue_199_21_0)) | (((pixel >> unchecked((int)(24))) & 1) << unchecked((int)(alphaBitPos)))))));
+            => unchecked((byte)((unchecked((byte)(__dripsharpValue_199_21_0)) | (((pixel >> unchecked((int)(24))) & 1) << unchecked((int)(alphaBitPos)))))));
           if ((--alphaBitPos < 0)) {
             alphaBitPos = 7;
             ++alphaByteIdx;
@@ -146,7 +146,7 @@ public sealed class LosslessFactory {
         } else {
           if ((transparency != global::DripSharp.Runtime.PdfCartonTransparency.OPAQUE)) {
             alphaImageData[alphaByteIdx++]
-              = unchecked((sbyte)(unchecked((sbyte)(((pixel >> unchecked((int)(24))) & 255)))));
+              = unchecked((byte)(unchecked((byte)(((pixel >> unchecked((int)(24))) & 255)))));
           }
         }
       }
@@ -172,7 +172,7 @@ public sealed class LosslessFactory {
   }
 
   internal static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject prepareImageXObject(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    sbyte[] byteArray, int width, int height, int bitsPerComponent,
+    byte[] byteArray, int width, int height, int bitsPerComponent,
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace initColorSpace) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(global::DripSharp.Runtime.JavaCompat.IntegralDivide(byteArray.Length,
@@ -182,7 +182,7 @@ public sealed class LosslessFactory {
     filter.Encode(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(byteArray), baos,
       new global::DripSharp.PdfCarton.Cos.COSDictionary(), 0);
     global::System.IO.MemoryStream encodedByteStream
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(baos.ToArray());
     return new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject(document,
       encodedByteStream, global::DripSharp.PdfCarton.Cos.COSName.FlateDecode, width, height,
       bitsPerComponent, initColorSpace);
@@ -205,31 +205,31 @@ public sealed class LosslessFactory {
 
     internal readonly int width = default;
 
-    internal readonly sbyte[] dataRawRowNone = null!;
+    internal readonly byte[] dataRawRowNone = null!;
 
-    internal readonly sbyte[] dataRawRowSub = null!;
+    internal readonly byte[] dataRawRowSub = null!;
 
-    internal readonly sbyte[] dataRawRowUp = null!;
+    internal readonly byte[] dataRawRowUp = null!;
 
-    internal readonly sbyte[] dataRawRowAverage = null!;
+    internal readonly byte[] dataRawRowAverage = null!;
 
-    internal readonly sbyte[] dataRawRowPaeth = null!;
+    internal readonly byte[] dataRawRowPaeth = null!;
 
     internal readonly int imageType = default;
 
     internal readonly bool hasAlpha = default;
 
-    internal readonly sbyte[] alphaImageData = null!;
+    internal readonly byte[] alphaImageData = null!;
 
-    internal readonly sbyte[] aValues = null!;
+    internal readonly byte[] aValues = null!;
 
-    internal readonly sbyte[] cValues = null!;
+    internal readonly byte[] cValues = null!;
 
-    internal readonly sbyte[] bValues = null!;
+    internal readonly byte[] bValues = null!;
 
-    internal readonly sbyte[] xValues = null!;
+    internal readonly byte[] xValues = null!;
 
-    internal readonly sbyte[] tmpResultValues = null!;
+    internal readonly byte[] tmpResultValues = null!;
 
     internal PredictorEncoder(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
       global::DripSharp.Runtime.PdfCartonImage image) {
@@ -252,24 +252,24 @@ public sealed class LosslessFactory {
       this.hasAlpha
         = (global::DripSharp.Runtime.PdfCartonFontCompat.GetColorModel(image).NumberOfComponents
         != global::DripSharp.Runtime.PdfCartonFontCompat.GetColorModel(image).NumberOfColorComponents);
-      this.alphaImageData = (this.hasAlpha ? new sbyte[unchecked((unchecked((this.width
-        * this.height)) * this.bytesPerComponent))] : (sbyte[])(default!));
+      this.alphaImageData = (this.hasAlpha ? new byte[unchecked((unchecked((this.width
+        * this.height)) * this.bytesPerComponent))] : (byte[])(default!));
       int dataRowByteCount = unchecked((unchecked((this.width * this.bytesPerPixel)) + 1));
-      this.dataRawRowNone = new sbyte[dataRowByteCount];
-      this.dataRawRowSub = new sbyte[dataRowByteCount];
-      this.dataRawRowUp = new sbyte[dataRowByteCount];
-      this.dataRawRowAverage = new sbyte[dataRowByteCount];
-      this.dataRawRowPaeth = new sbyte[dataRowByteCount];
-      this.dataRawRowNone[0] = unchecked((sbyte)(0));
-      this.dataRawRowSub[0] = unchecked((sbyte)(1));
-      this.dataRawRowUp[0] = unchecked((sbyte)(2));
-      this.dataRawRowAverage[0] = unchecked((sbyte)(3));
-      this.dataRawRowPaeth[0] = unchecked((sbyte)(4));
-      this.aValues = new sbyte[this.bytesPerPixel];
-      this.cValues = new sbyte[this.bytesPerPixel];
-      this.bValues = new sbyte[this.bytesPerPixel];
-      this.xValues = new sbyte[this.bytesPerPixel];
-      this.tmpResultValues = new sbyte[this.bytesPerPixel];
+      this.dataRawRowNone = new byte[dataRowByteCount];
+      this.dataRawRowSub = new byte[dataRowByteCount];
+      this.dataRawRowUp = new byte[dataRowByteCount];
+      this.dataRawRowAverage = new byte[dataRowByteCount];
+      this.dataRawRowPaeth = new byte[dataRowByteCount];
+      this.dataRawRowNone[0] = unchecked((byte)(0));
+      this.dataRawRowSub[0] = unchecked((byte)(1));
+      this.dataRawRowUp[0] = unchecked((byte)(2));
+      this.dataRawRowAverage[0] = unchecked((byte)(3));
+      this.dataRawRowPaeth[0] = unchecked((byte)(4));
+      this.aValues = new byte[this.bytesPerPixel];
+      this.cValues = new byte[this.bytesPerPixel];
+      this.bValues = new byte[this.bytesPerPixel];
+      this.xValues = new byte[this.bytesPerPixel];
+      this.tmpResultValues = new byte[this.bytesPerPixel];
     }
 
     internal virtual global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject encode() {
@@ -291,8 +291,8 @@ public sealed class LosslessFactory {
           case var __case_363_30_0 when __case_363_30_0
             == global::DripSharp.Runtime.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE:
           elementsInRowPerPixel = this.componentsPerPixel;
-          prevRow = new sbyte[unchecked((this.width * elementsInRowPerPixel))];
-          transferRow = new sbyte[unchecked((this.width * elementsInRowPerPixel))];
+          prevRow = new byte[unchecked((this.width * elementsInRowPerPixel))];
+          transferRow = new byte[unchecked((this.width * elementsInRowPerPixel))];
           break;
           default:
             return default!;
@@ -303,8 +303,8 @@ public sealed class LosslessFactory {
         case var __case_374_22_0 when __case_374_22_0
           == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_4BYTE_ABGR:
         elementsInRowPerPixel = this.componentsPerPixel;
-        prevRow = new sbyte[unchecked((this.width * elementsInRowPerPixel))];
-        transferRow = new sbyte[unchecked((this.width * elementsInRowPerPixel))];
+        prevRow = new byte[unchecked((this.width * elementsInRowPerPixel))];
+        transferRow = new byte[unchecked((this.width * elementsInRowPerPixel))];
         break;
         case var __case_380_22_0 when __case_380_22_0
           == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_BGR:
@@ -331,17 +331,17 @@ public sealed class LosslessFactory {
       for (int rowNum = 0; (rowNum < this.height); rowNum++) {
         imageRaster.GetDataElements(0, rowNum, this.width, 1, transferRow);
         int writerPtr = 1;
-        global::DripSharp.Runtime.JavaCompat.Fill(this.aValues, unchecked((sbyte)(0)));
-        global::DripSharp.Runtime.JavaCompat.Fill(this.cValues, unchecked((sbyte)(0)));
-        sbyte[] transferRowByte;
-        sbyte[] prevRowByte;
+        global::DripSharp.Runtime.JavaCompat.Fill(this.aValues, unchecked((byte)(0)));
+        global::DripSharp.Runtime.JavaCompat.Fill(this.cValues, unchecked((byte)(0)));
+        byte[] transferRowByte;
+        byte[] prevRowByte;
         int[] transferRowInt;
         int[] prevRowInt;
         short[] transferRowShort;
         short[] prevRowShort;
-        if ((transferRow is sbyte[])) {
-          transferRowByte = (sbyte[])(transferRow!);
-          prevRowByte = (sbyte[])(prevRow!);
+        if ((transferRow is byte[])) {
+          transferRowByte = (byte[])(transferRow!);
+          prevRowByte = (byte[])(prevRow!);
           transferRowInt = (prevRowInt = default!);
           transferRowShort = (prevRowShort = default!);
         } else {
@@ -362,19 +362,19 @@ public sealed class LosslessFactory {
           if ((transferRowByte != default!)) {
             this.copyImageBytes(transferRowByte, indexInTransferRow, this.xValues,
               this.alphaImageData, alphaPtr);
-            this.copyImageBytes(prevRowByte, indexInTransferRow, this.bValues, (sbyte[])default!,
+            this.copyImageBytes(prevRowByte, indexInTransferRow, this.bValues, (byte[])default!,
               0);
           } else {
             if ((transferRowInt != default!)) {
               this.copyIntToBytes(transferRowInt, indexInTransferRow, this.xValues,
                 this.alphaImageData, alphaPtr);
-              this.copyIntToBytes(prevRowInt, indexInTransferRow, this.bValues, (sbyte[])default!,
+              this.copyIntToBytes(prevRowInt, indexInTransferRow, this.bValues, (byte[])default!,
                 0);
             } else {
               global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.copyShortsToBytes(transferRowShort,
                 indexInTransferRow, this.xValues, this.alphaImageData, alphaPtr);
               global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.copyShortsToBytes(prevRowShort,
-                indexInTransferRow, this.bValues, (sbyte[])default!, 0);
+                indexInTransferRow, this.bValues, (byte[])default!, 0);
             }
           }
           int length = this.xValues.Length;
@@ -383,18 +383,18 @@ public sealed class LosslessFactory {
             int a = (this.aValues[bytePtr] & 255);
             int b = (this.bValues[bytePtr] & 255);
             int c = (this.cValues[bytePtr] & 255);
-            this.dataRawRowNone[writerPtr] = unchecked((sbyte)(unchecked((sbyte)(x))));
+            this.dataRawRowNone[writerPtr] = unchecked((byte)(unchecked((byte)(x))));
             this.dataRawRowSub[writerPtr]
-              = unchecked((sbyte)(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterSub(x,
+              = unchecked((byte)(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterSub(x,
               a)));
             this.dataRawRowUp[writerPtr]
-              = unchecked((sbyte)(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterUp(x,
+              = unchecked((byte)(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterUp(x,
               b)));
             this.dataRawRowAverage[writerPtr]
-              = unchecked((sbyte)(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterAverage(x,
+              = unchecked((byte)(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterAverage(x,
               a, b)));
             this.dataRawRowPaeth[writerPtr]
-              = unchecked((sbyte)(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterPaeth(x,
+              = unchecked((byte)(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterPaeth(x,
               a, b, c)));
             writerPtr++;
           }
@@ -403,7 +403,7 @@ public sealed class LosslessFactory {
           global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.bValues, 0, this.cValues, 0,
             this.bytesPerPixel);
         }
-        sbyte[] rowToWrite = this.chooseDataRowToWrite();
+        byte[] rowToWrite = this.chooseDataRowToWrite();
         zip.Write(rowToWrite, 0, rowToWrite.Length);
         object temp = prevRow;
         prevRow = transferRow;
@@ -414,66 +414,66 @@ public sealed class LosslessFactory {
       return this.preparePredictorPDImage(stream, unchecked((this.bytesPerComponent * 8)));
     }
 
-    internal void copyIntToBytes(int[] transferRow, int indexInTranferRow, sbyte[] targetValues,
-      sbyte[] alphaImageData, int alphaPtr) {
+    internal void copyIntToBytes(int[] transferRow, int indexInTranferRow, byte[] targetValues,
+      byte[] alphaImageData, int alphaPtr) {
       int val = transferRow[indexInTranferRow];
-      sbyte b0 = unchecked((sbyte)(unchecked((sbyte)((val & 255)))));
-      sbyte b1 = unchecked((sbyte)(unchecked((sbyte)(((val >> unchecked((int)(8))) & 255)))));
-      sbyte b2 = unchecked((sbyte)(unchecked((sbyte)(((val >> unchecked((int)(16))) & 255)))));
+      byte b0 = unchecked((byte)(unchecked((byte)((val & 255)))));
+      byte b1 = unchecked((byte)(unchecked((byte)(((val >> unchecked((int)(8))) & 255)))));
+      byte b2 = unchecked((byte)(unchecked((byte)(((val >> unchecked((int)(16))) & 255)))));
       switch (this.imageType) {
         case var __case_512_22_0 when __case_512_22_0
           == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_BGR:
-        targetValues[0] = unchecked((sbyte)(b0));
-        targetValues[1] = unchecked((sbyte)(b1));
-        targetValues[2] = unchecked((sbyte)(b2));
+        targetValues[0] = unchecked((byte)(b0));
+        targetValues[1] = unchecked((byte)(b1));
+        targetValues[2] = unchecked((byte)(b2));
         break;
         case var __case_518_22_0 when __case_518_22_0
           == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB:
-        targetValues[0] = unchecked((sbyte)(b2));
-        targetValues[1] = unchecked((sbyte)(b1));
-        targetValues[2] = unchecked((sbyte)(b0));
+        targetValues[0] = unchecked((byte)(b2));
+        targetValues[1] = unchecked((byte)(b1));
+        targetValues[2] = unchecked((byte)(b0));
         if ((alphaImageData != default!)) {
-          sbyte b3
-            = unchecked((sbyte)(unchecked((sbyte)(((val >> unchecked((int)(24))) & 255)))));
-          alphaImageData[alphaPtr] = unchecked((sbyte)(b3));
+          byte b3
+            = unchecked((byte)(unchecked((byte)(((val >> unchecked((int)(24))) & 255)))));
+          alphaImageData[alphaPtr] = unchecked((byte)(b3));
         }
         break;
         case var __case_528_22_0 when __case_528_22_0
           == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB:
-        targetValues[0] = unchecked((sbyte)(b2));
-        targetValues[1] = unchecked((sbyte)(b1));
-        targetValues[2] = unchecked((sbyte)(b0));
+        targetValues[0] = unchecked((byte)(b2));
+        targetValues[1] = unchecked((byte)(b1));
+        targetValues[2] = unchecked((byte)(b0));
         break;
         default:
           break;
       }
     }
 
-    internal void copyImageBytes(sbyte[] transferRow, int indexInTranferRow, sbyte[] targetValues,
-      sbyte[] alphaImageData, int alphaPtr) {
+    internal void copyImageBytes(byte[] transferRow, int indexInTranferRow, byte[] targetValues,
+      byte[] alphaImageData, int alphaPtr) {
       global::DripSharp.Runtime.JavaCompat.ArrayCopy(transferRow, indexInTranferRow, targetValues,
         0, targetValues.Length);
       if ((alphaImageData != default!)) {
-        alphaImageData[alphaPtr] = unchecked((sbyte)(transferRow[unchecked((indexInTranferRow
+        alphaImageData[alphaPtr] = unchecked((byte)(transferRow[unchecked((indexInTranferRow
           + targetValues.Length))]));
       }
     }
 
     internal static void copyShortsToBytes(short[] transferRow, int indexInTranferRow,
-      sbyte[] targetValues, sbyte[] alphaImageData, int alphaPtr) {
+      byte[] targetValues, byte[] alphaImageData, int alphaPtr) {
       int itr = indexInTranferRow;
       for (int i = 0; (i < unchecked((targetValues.Length - 1))); i += 2) {
         short val = transferRow[itr++];
         targetValues[i]
-          = unchecked((sbyte)(unchecked((sbyte)(((val >> unchecked((int)(8))) & 255)))));
-        targetValues[unchecked((i + 1))] = unchecked((sbyte)(unchecked((sbyte)((val & 255)))));
+          = unchecked((byte)(unchecked((byte)(((val >> unchecked((int)(8))) & 255)))));
+        targetValues[unchecked((i + 1))] = unchecked((byte)(unchecked((byte)((val & 255)))));
       }
       if ((alphaImageData != default!)) {
         short alpha = transferRow[itr];
         alphaImageData[alphaPtr]
-          = unchecked((sbyte)(unchecked((sbyte)(((alpha >> unchecked((int)(8))) & 255)))));
+          = unchecked((byte)(unchecked((byte)(((alpha >> unchecked((int)(8))) & 255)))));
         alphaImageData[unchecked((alphaPtr + 1))]
-          = unchecked((sbyte)(unchecked((sbyte)((alpha & 255)))));
+          = unchecked((byte)(unchecked((byte)((alpha & 255)))));
       }
     }
 
@@ -524,7 +524,7 @@ public sealed class LosslessFactory {
       }
       global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject imageXObject
         = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject(this.document,
-        global::DripSharp.Runtime.JavaCompat.NewMemoryStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(stream)),
+        global::DripSharp.Runtime.JavaCompat.NewMemoryStream(stream.ToArray()),
         global::DripSharp.PdfCarton.Cos.COSName.FlateDecode, w, h, bitsPerComponent, pdColorSpace);
       global::DripSharp.PdfCarton.Cos.COSDictionary decodeParms
         = new global::DripSharp.PdfCarton.Cos.COSDictionary();
@@ -552,8 +552,8 @@ public sealed class LosslessFactory {
       return imageXObject;
     }
 
-    internal sbyte[] chooseDataRowToWrite() {
-      sbyte[] rowToWrite = this.dataRawRowNone;
+    internal byte[] chooseDataRowToWrite() {
+      byte[] rowToWrite = this.dataRawRowNone;
       long estCompressSum
         = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.estCompressSum(this.dataRawRowNone);
       long estCompressSumSub
@@ -582,21 +582,21 @@ public sealed class LosslessFactory {
       return rowToWrite;
     }
 
-    internal static sbyte pngFilterSub(int x, int a) {
-      return unchecked((sbyte)(unchecked((sbyte)(unchecked(((x & 255) - (a & 255)))))));
+    internal static byte pngFilterSub(int x, int a) {
+      return unchecked((byte)(unchecked((byte)(unchecked(((x & 255) - (a & 255)))))));
     }
 
-    internal static sbyte pngFilterUp(int x, int b) {
+    internal static byte pngFilterUp(int x, int b) {
       return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.PredictorEncoder.pngFilterSub(x,
         b);
     }
 
-    internal static sbyte pngFilterAverage(int x, int a, int b) {
-      return unchecked((sbyte)(unchecked((sbyte)(unchecked((x
+    internal static byte pngFilterAverage(int x, int a, int b) {
+      return unchecked((byte)(unchecked((byte)(unchecked((x
         - global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((b + a)), 2)))))));
     }
 
-    internal static sbyte pngFilterPaeth(int x, int a, int b, int c) {
+    internal static byte pngFilterPaeth(int x, int a, int b, int c) {
       int p = unchecked((unchecked((a + b)) - c));
       int pa = global::System.Math.Abs(unchecked((p - a)));
       int pb = global::System.Math.Abs(unchecked((p - b)));
@@ -612,13 +612,13 @@ public sealed class LosslessFactory {
         }
       }
       int r = unchecked((x - pr));
-      return unchecked((sbyte)(unchecked((sbyte)(r))));
+      return unchecked((byte)(unchecked((byte)(r))));
     }
 
-    internal static long estCompressSum(sbyte[] dataRawRowSub) {
+    internal static long estCompressSum(byte[] dataRawRowSub) {
       long sum = 0;
-      foreach (sbyte aDataRawRowSub in dataRawRowSub) {
-        sum += global::System.Math.Abs((int)(aDataRawRowSub));
+      foreach (byte aDataRawRowSub in dataRawRowSub) {
+        sum += global::System.Math.Abs((int)((sbyte)(aDataRawRowSub)));
       }
       return sum;
     }

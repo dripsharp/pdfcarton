@@ -642,7 +642,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
             = ((global::DripSharp.PdfCarton.Cos.COSStream)(@base!)).CreateRawInputStream();
           global::System.Exception __dripsharpPrimary_1386_34_0 = null!;
           try {
-            sbyte[] b = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(stream);
+            byte[] b = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(stream);
             sb__1375_27.Append("COSStream{").Append(global::DripSharp.Runtime.JavaCompat.ArrayHash(b)).Append("}");
           } catch (global::System.Exception __dripsharpCaught_1386_34_0) {
             __dripsharpPrimary_1386_34_0 = __dripsharpCaught_1386_34_0;

@@ -28,13 +28,13 @@ public class TestPDDocument {
         global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_63_25_0);
       }
     }
-    sbyte[] pdf = global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos);
+    byte[] pdf = baos.ToArray();
     global::DripSharp.Testing.JavaAssertions.True((pdf.Length > 200), null);
     global::DripSharp.Testing.JavaAssertions.Equal("%PDF-1.4",
-      global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(pdf,
+      global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(pdf,
       0, 8), global::DripSharp.Runtime.JavaStandardCharsets.UTF8), null);
     global::DripSharp.Testing.JavaAssertions.Equal("%%EOF\n",
-      global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(pdf,
+      global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(pdf,
       unchecked((pdf.Length - 6)), pdf.Length),
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8), null); {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument loadDoc
@@ -74,14 +74,14 @@ public class TestPDDocument {
       }
     }
     global::DripSharp.Testing.JavaAssertions.True((targetFile.Length > 200), null);
-    sbyte[] pdf
+    byte[] pdf
       = global::DripSharp.Runtime.JavaCompat.ReadAllBytes(global::DripSharp.Runtime.JavaCompat.FileToPath(targetFile));
     global::DripSharp.Testing.JavaAssertions.True((pdf.Length > 200), null);
     global::DripSharp.Testing.JavaAssertions.Equal("%PDF-1.4",
-      global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(pdf,
+      global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(pdf,
       0, 8), global::DripSharp.Runtime.JavaStandardCharsets.UTF8), null);
     global::DripSharp.Testing.JavaAssertions.Equal("%%EOF\n",
-      global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(pdf,
+      global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(pdf,
       unchecked((pdf.Length - 6)), pdf.Length),
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8), null); {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument loadDoc
@@ -170,7 +170,7 @@ public class TestPDDocument {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument document__165_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_165_25_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal("1.6",
@@ -187,7 +187,7 @@ public class TestPDDocument {
       }
     }
     global::DripSharp.Testing.JavaAssertions.Equal("%PDF-1.6",
-      global::DripSharp.Runtime.JavaCompat.NewString(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos),
+      global::DripSharp.Runtime.JavaCompat.NewString(baos.ToArray(),
       0, 8, global::System.Text.Encoding.UTF8), null);
   }
 
@@ -271,7 +271,7 @@ public class TestPDDocument {
       }
     }
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-      => global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos)).Dispose(),
+      => global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray()).Dispose(),
       null);
     global::DripSharp.PdfCarton.Tests.Support.SetDefaultCulture(defaultLocale);
   }

@@ -243,7 +243,7 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ISO-8859-1")), null);
         this.__outer.TestByteArrays(global::DripSharp.Runtime.JavaCompat.StringGetBytes(this.__outer.floatToString(num),
           global::DripSharp.Runtime.JavaStandardCharsets.ISO88591),
-          global::DripSharp.Runtime.JavaCompat.ToSignedBytes(this.outStream));
+          this.outStream.ToArray());
         global::DripSharp.Runtime.JavaCompat.ResetMemoryStream(this.outStream);
       } catch (global::System.IO.IOException e) {
         global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
@@ -304,7 +304,7 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
           expected), "}"), cosFloat.ToString(), null);
         this.__outer.TestByteArrays(global::DripSharp.Runtime.JavaCompat.StringGetBytes(expected,
           global::DripSharp.Runtime.JavaStandardCharsets.ISO88591),
-          global::DripSharp.Runtime.JavaCompat.ToSignedBytes(this.outStream));
+          this.outStream.ToArray());
         global::DripSharp.Runtime.JavaCompat.ResetMemoryStream(this.outStream);
       } catch (global::System.IO.IOException e) {
         global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");

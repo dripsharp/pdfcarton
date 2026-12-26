@@ -1059,7 +1059,7 @@ internal static class Program
         }
     }
 
-    private static byte[] ToUnsigned(sbyte[] bytes)
+    private static byte[] ToUnsigned(byte[] bytes)
     {
         var unsigned = new byte[bytes.Length];
         Buffer.BlockCopy(bytes, 0, unsigned, 0, bytes.Length);

@@ -20,7 +20,7 @@ global::DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature.ExternalSigning
     return this.cosWriter.GetDataToSign();
   }
 
-  public virtual void SetSignature(sbyte[] signature) {
+  public virtual void SetSignature(byte[] signature) {
     this.cosWriter.WriteExternalSignature(signature);
   }
 

@@ -1162,10 +1162,10 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       return word;
     }
     int runCount = bidi.GetRunCount();
-    sbyte[] levels = new sbyte[runCount];
+    byte[] levels = new byte[runCount];
     int[] runs = new int[runCount];
     for (int i__1921_18 = 0; (i__1921_18 < runCount); i__1921_18++) {
-      levels[i__1921_18] = unchecked((sbyte)(unchecked((sbyte)(bidi.GetRunLevel(i__1921_18)))));
+      levels[i__1921_18] = unchecked((byte)(unchecked((byte)(bidi.GetRunLevel(i__1921_18)))));
       runs[i__1921_18] = i__1921_18;
     }
     global::DripSharp.Runtime.JavaBidi.ReorderVisually(levels, 0, runs, 0, runCount);
@@ -1174,7 +1174,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       int index = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(runs[i__1933_18]);
       int start = bidi.GetRunStart(index);
       int end = bidi.GetRunLimit(index);
-      int level = levels[index];
+      int level = ((sbyte)levels[index]);
       if (((level & 1) != 0)) {
         while ((--end >= start)) {
           char character = word[end];

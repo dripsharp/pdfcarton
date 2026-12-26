@@ -436,7 +436,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
   }
 
   internal virtual void processSubtype0(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
-    sbyte[] glyphMapping = data.Read(256);
+    byte[] glyphMapping = data.Read(256);
     this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(256);
     this.characterCodeToGlyphId
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,

@@ -140,8 +140,8 @@ public class Type1LexerTest {
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).IntValue(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.CHARSTRING,
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).GetKind(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new sbyte[] { unchecked((sbyte)('1')),
-        unchecked((sbyte)('2')), unchecked((sbyte)('3')) },
+    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('1')),
+        unchecked((byte)('2')), unchecked((byte)('3')) },
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).GetData(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME,
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).GetKind(), null);

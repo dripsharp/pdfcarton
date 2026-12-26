@@ -22,9 +22,9 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
 
   private static readonly char[] STARTXREF;
 
-  private static readonly sbyte[] ENDSTREAM;
+  private static readonly byte[] ENDSTREAM;
 
-  private static readonly sbyte[] ENDOBJ;
+  private static readonly byte[] ENDOBJ;
 
   private const long MINIMUM_SEARCH_OFFSET = 6;
 
@@ -32,7 +32,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
 
   private const int STRMBUFLEN = 2048;
 
-  private readonly sbyte[] strmBuf;
+  private readonly byte[] strmBuf;
 
   private global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission accessPermission = null!;
 
@@ -90,7 +90,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     global::System.IO.Stream keyStore, string keyAlias,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction)
   : base(source) {
-    this.strmBuf = new sbyte[global::DripSharp.PdfCarton.Pdfparser.COSParser.STRMBUFLEN];
+    this.strmBuf = new byte[global::DripSharp.PdfCarton.Pdfparser.COSParser.STRMBUFLEN];
     this.keyStoreInputStream = default!;
     this.password = "";
     this.keyAlias = default!;
@@ -307,12 +307,12 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
   }
 
   private long getStartxrefOffset() {
-    sbyte[] buf;
+    byte[] buf;
     long skipBytes;
     try {
       int trailByteCount = ((this.FileLen < this.readTrailBytes) ? (int)(this.FileLen)
         : this.readTrailBytes);
-      buf = new sbyte[trailByteCount];
+      buf = new byte[trailByteCount];
       skipBytes = unchecked((this.FileLen - trailByteCount));
       base.Source.Seek(skipBytes);
       int off = 0;
@@ -350,13 +350,13 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     }
   }
 
-  protected internal virtual int LastIndexOf(char[] pattern, sbyte[] buf, int endOff) {
+  protected internal virtual int LastIndexOf(char[] pattern, byte[] buf, int endOff) {
     int lastPatternChOff = unchecked((pattern.Length - 1));
     int bufOff = endOff;
     int patOff = lastPatternChOff;
     char lookupCh = pattern[patOff];
     while ((--bufOff >= 0)) {
-      if (((int)(buf[bufOff]) == (int)lookupCh)) {
+      if (((int)((sbyte)(buf[bufOff])) == (int)lookupCh)) {
         if ((--patOff < 0)) {
           return bufOff;
         }
@@ -685,7 +685,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     long contentLength = 0;
     int bufSize;
     int charMatchCount = 0;
-    sbyte[] keyw = global::DripSharp.PdfCarton.Pdfparser.COSParser.ENDSTREAM;
+    byte[] keyw = global::DripSharp.PdfCarton.Pdfparser.COSParser.ENDSTREAM;
     int quickTestOffset = 5;
     while (((bufSize = base.Source.Read(this.strmBuf, charMatchCount,
       unchecked((global::DripSharp.PdfCarton.Pdfparser.COSParser.STRMBUFLEN
@@ -696,21 +696,21 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       for (int maxQuicktestIdx = unchecked((bufSize - quickTestOffset)); (bIdx < bufSize); bIdx++) {
         quickTestIdx = unchecked((bIdx + quickTestOffset));
         if (((charMatchCount == 0) && (quickTestIdx < maxQuicktestIdx))) {
-          sbyte ch__1009_32 = this.strmBuf[quickTestIdx];
-          if ((((int)ch__1009_32 > (int)'t') || ((int)ch__1009_32 < (int)'a'))) {
+          byte ch__1009_32 = this.strmBuf[quickTestIdx];
+          if ((((int)((sbyte)ch__1009_32) > (int)'t') || ((int)((sbyte)ch__1009_32) < (int)'a'))) {
             bIdx = quickTestIdx;
             continue;
           }
         }
-        sbyte ch__1020_28 = this.strmBuf[bIdx];
-        if (((int)ch__1020_28 == (int)(keyw[charMatchCount]))) {
+        byte ch__1020_28 = this.strmBuf[bIdx];
+        if (((int)((sbyte)ch__1020_28) == (int)((sbyte)(keyw[charMatchCount])))) {
           if ((++charMatchCount == keyw.Length)) {
             bIdx++;
             break;
           }
         } else {
-          if (((charMatchCount == 3) && ((int)ch__1020_28
-            == (int)(global::DripSharp.PdfCarton.Pdfparser.COSParser.ENDOBJ[charMatchCount])))) {
+          if (((charMatchCount == 3) && ((int)((sbyte)ch__1020_28)
+            == (int)((sbyte)(global::DripSharp.PdfCarton.Pdfparser.COSParser.ENDOBJ[charMatchCount]))))) {
             keyw = global::DripSharp.PdfCarton.Pdfparser.COSParser.ENDOBJ;
             charMatchCount++;
           } else {
@@ -1064,11 +1064,11 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     return startXref;
   }
 
-  private bool isString(sbyte[] @string) {
+  private bool isString(byte[] @string) {
     bool bytesMatching = true;
     long originOffset = base.Source.GetPosition();
-    foreach (sbyte c in @string) {
-      if ((base.Source.Read() != (int)c)) {
+    foreach (byte c in @string) {
+      if ((base.Source.Read() != (int)((sbyte)c))) {
         bytesMatching = false;
         break;
       }
@@ -1207,7 +1207,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       return false;
     }
     string str = this.ReadString();
-    sbyte[] b = global::DripSharp.Runtime.JavaCompat.StringGetBytes(str,
+    byte[] b = global::DripSharp.Runtime.JavaCompat.StringGetBytes(str,
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
     ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Rewind(b.Length);
     this.XrefTrailerResolver.NextXrefObj(startByteOffset,
@@ -1351,21 +1351,21 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     XREF_TABLE = new char[] { 'x', 'r', 'e', 'f' };
     STARTXREF = new char[] { 's', 't', 'a', 'r', 't', 'x', 'r', 'e', 'f' };
     ENDSTREAM
-      = new sbyte[] { unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.E)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.N)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.D)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.S)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.T)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.R)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.E)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.A)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.M)) };
-    ENDOBJ = new sbyte[] { unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.E)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.N)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.D)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.O)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.B)),
-      unchecked((sbyte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.J)) };
+      = new byte[] { unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.E)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.N)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.D)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.S)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.T)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.R)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.E)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.A)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.M)) };
+    ENDOBJ = new byte[] { unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.E)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.N)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.D)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.O)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.B)),
+      unchecked((byte)(global::DripSharp.PdfCarton.Pdfparser.BaseParser.J)) };
     EofMarker = new char[] { '%', '%', 'E', 'O', 'F' };
     ObjMarker = new char[] { 'o', 'b', 'j' };
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSParser));

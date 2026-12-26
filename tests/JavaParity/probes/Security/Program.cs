@@ -216,7 +216,7 @@ internal static class Program
         signature.SetSignDate(
             new DateTimeOffset(2024, 2, 3, 4, 5, 6, TimeSpan.Zero));
         signature.SetByteRange(new[] { 0, 10, 20, 30 });
-        signature.SetContents(new sbyte[] { 1, 2, 3, 4 });
+        signature.SetContents(new byte[] { 1, 2, 3, 4 });
         Add(rows, "signature-dictionary", "roundtrip",
             string.Join("|",
                 signature.GetFilter(),
@@ -676,11 +676,11 @@ internal static class Program
         }
     }
 
-    private static sbyte[] Signed(byte[] value) =>
-        MemoryMarshal.Cast<byte, sbyte>(value.AsSpan()).ToArray();
+    private static byte[] Signed(byte[] value) =>
+        MemoryMarshal.Cast<byte, byte>(value.AsSpan()).ToArray();
 
-    private static byte[] Unsigned(sbyte[] value) =>
-        MemoryMarshal.Cast<sbyte, byte>(value.AsSpan()).ToArray();
+    private static byte[] Unsigned(byte[] value) =>
+        MemoryMarshal.Cast<byte, byte>(value.AsSpan()).ToArray();
 
     private static string EncryptionFixtureRoot(string fixtures) =>
         Path.Combine(

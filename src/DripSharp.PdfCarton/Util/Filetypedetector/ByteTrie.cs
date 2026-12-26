@@ -10,9 +10,9 @@ namespace DripSharp.PdfCarton.Util.Filetypedetector;
 
 internal class ByteTrie<T> {
   internal class ByteTrieNode<NestedT> {
-    internal readonly global::System.Collections.Generic.IDictionary<sbyte,
+    internal readonly global::System.Collections.Generic.IDictionary<byte,
       global::DripSharp.PdfCarton.Util.Filetypedetector.ByteTrie<object>.ByteTrieNode<NestedT>> children
-      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<sbyte,
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<byte,
       global::DripSharp.PdfCarton.Util.Filetypedetector.ByteTrie<object>.ByteTrieNode<NestedT>>();
 
     internal NestedT value = default!;
@@ -34,11 +34,11 @@ internal class ByteTrie<T> {
 
   private int maxDepth = default;
 
-  public virtual T Find(sbyte[] bytes) {
+  public virtual T Find(byte[] bytes) {
     global::DripSharp.PdfCarton.Util.Filetypedetector.ByteTrie<object>.ByteTrieNode<T> node
       = this.root;
     T val = node.GetValue();
-    foreach (sbyte b in bytes) {
+    foreach (byte b in bytes) {
       global::DripSharp.PdfCarton.Util.Filetypedetector.ByteTrie<object>.ByteTrieNode<T> child
         = global::DripSharp.Runtime.JavaCompat.MapGet(node.children, b);
       if ((child == default!)) {
@@ -52,12 +52,12 @@ internal class ByteTrie<T> {
     return val;
   }
 
-  public virtual void AddPath(T value, params sbyte[][] parts) {
+  public virtual void AddPath(T value, params byte[][] parts) {
     int depth = 0;
     global::DripSharp.PdfCarton.Util.Filetypedetector.ByteTrie<object>.ByteTrieNode<T> node
       = this.root;
-    foreach (sbyte[] part in parts) {
-      foreach (sbyte b in part) {
+    foreach (byte[] part in parts) {
+      foreach (byte b in part) {
         global::DripSharp.PdfCarton.Util.Filetypedetector.ByteTrie<object>.ByteTrieNode<T> child
           = global::DripSharp.Runtime.JavaCompat.MapGet(node.children, b);
         if ((child == default!)) {

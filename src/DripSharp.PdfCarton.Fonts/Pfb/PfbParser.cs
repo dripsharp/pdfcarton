@@ -23,7 +23,7 @@ public class PfbParser {
 
   private const int BUFFER_SIZE = 65535;
 
-  private sbyte[] pfbdata = null!;
+  private byte[] pfbdata = null!;
 
   private readonly int[] lengths = new int[3];
 
@@ -33,22 +33,22 @@ public class PfbParser {
   }
 
   public PfbParser(global::System.IO.Stream @in) {
-    sbyte[] pfb = this.readFully(@in);
+    byte[] pfb = this.readFully(@in);
     this.parsePfb(pfb);
   }
 
-  public PfbParser(sbyte[] bytes) {
+  public PfbParser(byte[] bytes) {
     this.parsePfb(bytes);
   }
 
-  private void parsePfb(sbyte[] pfb) {
+  private void parsePfb(byte[] pfb) {
     if ((pfb.Length < global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.PFB_HEADER_LENGTH)) {
       throw new global::System.IO.IOException("PFB header missing");
     }
     global::System.Collections.Generic.IList<int> typeList
       = new global::System.Collections.Generic.List<int>(3);
-    global::System.Collections.Generic.IList<sbyte[]> barrList
-      = new global::System.Collections.Generic.List<sbyte[]>(3);
+    global::System.Collections.Generic.IList<byte[]> barrList
+      = new global::System.Collections.Generic.List<byte[]>(3);
     global::System.IO.MemoryStream @in
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(pfb);
     long total = 0;
@@ -89,7 +89,7 @@ public class PfbParser {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("record size ",
           size), " would be larger than the input"));
       }
-      sbyte[] ar__175_20 = new sbyte[size];
+      byte[] ar__175_20 = new byte[size];
       int got = global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in,
         ar__175_20);
       if ((got != size)) {
@@ -103,8 +103,8 @@ public class PfbParser {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("total record size ",
         total), " would be larger than the input"));
     }
-    this.pfbdata = new sbyte[(int)total];
-    sbyte[] cleartomarkSegment = default!;
+    this.pfbdata = new byte[(int)total];
+    byte[] cleartomarkSegment = default!;
     int dstPos = 0;
     for (int i__201_18 = 0;
       (i__201_18 < global::DripSharp.Runtime.JavaCompat.CollectionCount(typeList));
@@ -113,7 +113,7 @@ public class PfbParser {
         != global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.ASCII_MARKER)) {
         continue;
       }
-      sbyte[] ar__207_20 = global::DripSharp.Runtime.JavaCompat.ListGet(barrList,
+      byte[] ar__207_20 = global::DripSharp.Runtime.JavaCompat.ListGet(barrList,
         i__201_18);
       if ((((i__201_18
         == unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(typeList)
@@ -135,7 +135,7 @@ public class PfbParser {
         != global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.BINARY_MARKER)) {
         continue;
       }
-      sbyte[] ar__226_20 = global::DripSharp.Runtime.JavaCompat.ListGet(barrList,
+      byte[] ar__226_20 = global::DripSharp.Runtime.JavaCompat.ListGet(barrList,
         i__220_18);
       global::DripSharp.Runtime.JavaCompat.ArrayCopy(ar__226_20, 0, this.pfbdata,
         dstPos, ar__226_20.Length);
@@ -149,24 +149,24 @@ public class PfbParser {
     }
   }
 
-  private sbyte[] readFully(global::System.IO.Stream @in) {
+  private byte[] readFully(global::System.IO.Stream @in) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream @out
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    sbyte[] tmpbuf = new sbyte[global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.BUFFER_SIZE];
+    byte[] tmpbuf = new byte[global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.BUFFER_SIZE];
     int amountRead;
     while (((amountRead = global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in,
       tmpbuf)) != unchecked(-1))) {
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, tmpbuf, 0,
         amountRead);
     }
-    return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out);
+    return @out.ToArray();
   }
 
   public virtual int[] GetLengths() {
     return this.lengths;
   }
 
-  public virtual sbyte[] GetPfbdata() {
+  public virtual byte[] GetPfbdata() {
     return this.pfbdata;
   }
 
@@ -178,13 +178,13 @@ public class PfbParser {
     return this.pfbdata.Length;
   }
 
-  public virtual sbyte[] GetSegment1() {
-    return global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.pfbdata, 0,
+  public virtual byte[] GetSegment1() {
+    return global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.pfbdata, 0,
       this.lengths[0]);
   }
 
-  public virtual sbyte[] GetSegment2() {
-    return global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.pfbdata,
+  public virtual byte[] GetSegment2() {
+    return global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.pfbdata,
       this.lengths[0], unchecked((this.lengths[0] + this.lengths[1])));
   }
 

@@ -82,16 +82,16 @@ public class PfbParserTest {
 
   internal virtual void testEmpty() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => global::DripSharp.PdfCarton.Fonts.Type1.Type1Font.CreateWithPFB(new sbyte[0]), null);
+      => global::DripSharp.PdfCarton.Fonts.Type1.Type1Font.CreateWithPFB(new byte[0]), null);
   }
 
   internal virtual void testNegativeRecordSize() {
-    sbyte[] crashInput = new sbyte[] { unchecked((sbyte)(128)), unchecked((sbyte)(1)),
-      unchecked((sbyte)(1)), unchecked((sbyte)(0)), unchecked((sbyte)(0)), unchecked((sbyte)(255)),
-      unchecked((sbyte)(255)), unchecked((sbyte)(255)), unchecked((sbyte)(255)),
-      unchecked((sbyte)(255)), unchecked((sbyte)(255)), unchecked((sbyte)(255)),
-      unchecked((sbyte)(39)), unchecked((sbyte)(5)), unchecked((sbyte)(248)),
-      unchecked((sbyte)(255)), unchecked((sbyte)(210)), unchecked((sbyte)(64)) };
+    byte[] crashInput = new byte[] { unchecked((byte)0x80), unchecked((byte)(1)),
+      unchecked((byte)(1)), unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)0xFF),
+      unchecked((byte)0xFF), unchecked((byte)0xFF), unchecked((byte)0xFF),
+      unchecked((byte)0xFF), unchecked((byte)0xFF), unchecked((byte)0xFF),
+      unchecked((byte)(39)), unchecked((byte)(5)), unchecked((byte)0xF8),
+      unchecked((byte)0xFF), unchecked((byte)0xD2), unchecked((byte)(64)) };
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => new global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser(crashInput), null);
   }

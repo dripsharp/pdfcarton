@@ -296,7 +296,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
     return height;
   }
 
-  protected internal override sbyte[] Encode(int unicode) {
+  protected internal override byte[] Encode(int unicode) {
     string name = this.GetGlyphList().CodePointToName(unicode);
     if (!(base.Encoding.Contains(name))) {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.JavaStringFormat("U+%04X ('%s') is not available in font %s encoding: %s",
@@ -313,7 +313,7 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
     int code
       = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(inverted,
       name));
-    return new sbyte[] { unchecked((sbyte)(unchecked((sbyte)(code)))) };
+    return new byte[] { unchecked((byte)(unchecked((byte)(code)))) };
   }
 
   public override float GetStringWidth(string @string) {

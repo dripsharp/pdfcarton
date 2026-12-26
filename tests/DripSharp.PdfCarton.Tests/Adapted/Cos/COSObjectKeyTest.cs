@@ -139,11 +139,11 @@ public class COSObjectKeyTest {
       }
     } {
       global::DripSharp.PdfCarton.Pdmodel.PDDocument doc1__160_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos1));
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos1.ToArray());
       global::System.Exception __dripsharpPrimary_160_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Pdmodel.PDDocument doc2__161_25
-          = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos2));
+          = global::DripSharp.PdfCarton.Loader.LoadPDF(baos2.ToArray());
         global::System.Exception __dripsharpPrimary_161_25_0 = null!;
         try {
           global::DripSharp.Testing.JavaAssertions.Equal(1, doc1__160_25.GetNumberOfPages(), null);

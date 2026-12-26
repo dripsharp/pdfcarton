@@ -15,7 +15,7 @@ public class PNGConverterTest {
     string[] chunkTypes = new string[] { "IHDR", "IDAT", "PLTE", "IEND", "tRNS", "cHRM", "gAMA",
       "iCCP", "sBIT", "sRGB", "tEXt", "zTXt", "iTXt", "kBKG", "hIST", "pHYs", "sPLT", "tIME" };
     foreach (string chunkType in chunkTypes) {
-      sbyte[] bytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(chunkType,
+      byte[] bytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(chunkType,
         global::System.Text.Encoding.UTF8);
       global::DripSharp.Testing.JavaAssertions.Equal(4, bytes.Length, null);
       global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -97,7 +97,7 @@ public class PNGConverterTest {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", name));
         global::System.Exception __dripsharpPrimary_171_26_0 = null!;
         try {
-          sbyte[] imageBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
+          byte[] imageBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject pdImageXObject
             = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.convertPNGImage(doc,
             imageBytes);
@@ -127,7 +127,7 @@ public class PNGConverterTest {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", name));
         global::System.Exception __dripsharpPrimary_182_26_0 = null!;
         try {
-          sbyte[] imageBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
+          byte[] imageBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject pdImageXObject
             = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.convertPNGImage(doc,
             imageBytes);
@@ -239,12 +239,12 @@ public class PNGConverterTest {
       null);
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.Chunk invalidChunk
       = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.Chunk();
-    invalidChunk.bytes = new sbyte[0];
+    invalidChunk.bytes = new byte[0];
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.checkChunkSane(invalidChunk),
       null);
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.Chunk validChunk
       = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.Chunk();
-    validChunk.bytes = new sbyte[16];
+    validChunk.bytes = new byte[16];
     validChunk.start = 4;
     validChunk.length = 8;
     validChunk.crc = 2077607535;
@@ -344,7 +344,7 @@ public class PNGConverterTest {
   }
 
   internal virtual void testCRCImpl() {
-    sbyte[] b1 = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Hello World!",
+    byte[] b1 = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Hello World!",
       global::System.Text.Encoding.UTF8);
     global::DripSharp.Testing.JavaAssertions.Equal(472456355,
       global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.crc(b1, 0, b1.Length), null);
@@ -380,7 +380,7 @@ public class PNGConverterTest {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "929316.png"));
         global::System.Exception __dripsharpPrimary_374_26_0 = null!;
         try {
-          sbyte[] imageBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
+          byte[] imageBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject pdImageXObject
             = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverter.convertPNGImage(doc,
             imageBytes);
@@ -393,7 +393,7 @@ public class PNGConverterTest {
             = (global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDICCBased)(indexedColorspace.GetBaseColorSpace()!);
           global::DripSharp.Runtime.JavaIccProfile rgbProfile
             = global::DripSharp.Runtime.PdfCartonFontCompat.GetIccProfile(global::DripSharp.Runtime.JavaColorSpace.CS_sRGB);
-          sbyte[] sRGB_bytes = rgbProfile.GetData();
+          byte[] sRGB_bytes = rgbProfile.GetData();
           global::DripSharp.Testing.JavaAssertions.Equal(sRGB_bytes,
             iccColorspace.GetPDStream().ToByteArray(), null);
         } catch (global::System.Exception __dripsharpCaught_374_26_0) {

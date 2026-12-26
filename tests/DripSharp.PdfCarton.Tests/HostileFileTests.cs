@@ -176,11 +176,11 @@ public sealed class HostileFileTests : IDisposable
     {
         const int depth = 60;
         // One byte holds -107 to 107. Type 2 adds a bias of 107 to the numbers of subroutines.
-        sbyte Number(int value) => unchecked((sbyte)(value + 139 - (type2 ? 107 : 0)));
+        byte Number(int value) => unchecked((byte)(value + 139 - (type2 ? 107 : 0)));
         var subroutines = Enumerable.Range(1, depth)
-            .Select(next => next == depth ? [11] : new[] { Number(next), (sbyte)10, Number(next), (sbyte)10, (sbyte)11 })
+            .Select(next => next == depth ? [11] : new[] { Number(next), (byte)10, Number(next), (byte)10, (byte)11 })
             .ToArray();
-        sbyte[] glyph = [Number(0), 10, 14];
+        byte[] glyph = [Number(0), 10, 14];
 
         Within(Seconds, () => TryRead(() =>
         {
@@ -204,8 +204,8 @@ public sealed class HostileFileTests : IDisposable
         {
             using var merged = new MemoryStream();
             var merger = new PDFMergerUtility();
-            merger.AddSource(new RandomAccessReadBuffer((sbyte[])(Array)pdf));
-            merger.AddSource(new RandomAccessReadBuffer((sbyte[])(Array)pdf));
+            merger.AddSource(new RandomAccessReadBuffer(pdf));
+            merger.AddSource(new RandomAccessReadBuffer(pdf));
             merger.SetDestinationStream(merged);
             merger.MergeDocuments(null!);
             Assert.InRange(merged.Length, 1, 100_000);
@@ -339,7 +339,7 @@ public sealed class HostileFileTests : IDisposable
 
     private static string Repeat(string text, int count) => string.Concat(Enumerable.Repeat(text, count));
 
-    private static PDDocument Load(byte[] pdf) => Loader.LoadPDF((sbyte[])(Array)pdf);
+    private static PDDocument Load(byte[] pdf) => Loader.LoadPDF(pdf);
 
     /// <summary>
     /// Refusing the file is fine: with an IOException, like for any other damage, or because it nests too deeply.

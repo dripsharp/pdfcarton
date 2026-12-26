@@ -257,12 +257,12 @@ public static class JavaBase64
 
 public sealed class JavaBase64Decoder
 {
-    public sbyte[] Decode(string value)
+    public byte[] Decode(string value)
     {
         ArgumentNullException.ThrowIfNull(value);
         try
         {
-            return JavaCompat.ToSignedBytes(Convert.FromBase64String(value));
+            return Convert.FromBase64String(value);
         }
         catch (FormatException error)
         {
@@ -279,10 +279,10 @@ public sealed class JavaBase64Decoder
 
 public sealed class JavaBase64Encoder
 {
-    public string EncodeToString(sbyte[] value)
+    public string EncodeToString(byte[] value)
     {
         ArgumentNullException.ThrowIfNull(value);
-        return Convert.ToBase64String(JavaCompat.ToUnsignedBytes(value));
+        return Convert.ToBase64String(JavaCompat.CopyBytes(value));
     }
 }
 
@@ -1561,7 +1561,7 @@ public sealed class JavaInflater
     public bool Finished() => engine.Finished;
     public bool NeedsInput() => engine.NeedsInput;
 
-    public void SetInput(sbyte[] input, int offset, int length)
+    public void SetInput(byte[] input, int offset, int length)
     {
         ObjectDisposedException.ThrowIf(ended, this);
         ArgumentNullException.ThrowIfNull(input);
@@ -1569,16 +1569,16 @@ public sealed class JavaInflater
         ArgumentOutOfRangeException.ThrowIfNegative(length);
         if (offset > input.Length - length)
             throw new ArgumentException("The input range exceeds the supplied buffer.");
-        engine.SetInput(MemoryMarshal.Cast<sbyte, byte>(new ReadOnlySpan<sbyte>(input, offset, length)));
+        engine.SetInput(MemoryMarshal.Cast<byte, byte>(new ReadOnlySpan<byte>(input, offset, length)));
     }
 
     // Decoded bytes are written into output as they are produced; when the
     // stream is malformed, those written before the error stay in output.
-    public int Inflate(sbyte[] output)
+    public int Inflate(byte[] output)
     {
         ObjectDisposedException.ThrowIf(ended, this);
         ArgumentNullException.ThrowIfNull(output);
-        return engine.Inflate(MemoryMarshal.Cast<sbyte, byte>(output.AsSpan()));
+        return engine.Inflate(MemoryMarshal.Cast<byte, byte>(output.AsSpan()));
     }
 
     public void End()
@@ -1625,7 +1625,7 @@ public sealed class JavaDeflaterOutputStream : JavaOutputStream
     }
 
     public override void Write(int value) => compressed.WriteByte(unchecked((byte)value));
-    public override void Write(sbyte[] buffer, int offset, int count)
+    public override void Write(byte[] buffer, int offset, int count)
     {
         ArgumentNullException.ThrowIfNull(buffer);
         JavaCompat.RequireByteRange(buffer.Length, offset, count);
@@ -1658,13 +1658,13 @@ public sealed class JavaDeflaterOutputStream : JavaOutputStream
 
 public sealed class JavaRandom
 {
-    public void NextBytes(sbyte[] destination)
+    public void NextBytes(byte[] destination)
     {
         ArgumentNullException.ThrowIfNull(destination);
         var bytes = new byte[destination.Length];
         using (var generator = RandomNumberGenerator.Create()) generator.GetBytes(bytes);
         for (var index = 0; index < destination.Length; index++)
-            destination[index] = unchecked((sbyte)bytes[index]);
+            destination[index] = unchecked((byte)bytes[index]);
     }
 
     public int NextInt()
@@ -1712,7 +1712,7 @@ public sealed class JavaCrc32
         return tables;
     }
 
-    public void Update(sbyte[] values, int offset, int length)
+    public void Update(byte[] values, int offset, int length)
     {
         ArgumentNullException.ThrowIfNull(values);
         if (offset < 0 || length < 0 || offset > values.Length - length)
@@ -3113,7 +3113,7 @@ public class JavaLinkedHashMap<K, V> :
         if (type.IsEnum) return true;
         if (type.IsValueType)
             return type == typeof(int) || type == typeof(long) || type == typeof(short) ||
-                   type == typeof(sbyte) || type == typeof(byte) || type == typeof(char) ||
+                   type == typeof(byte) || type == typeof(char) ||
                    type == typeof(bool) || type == typeof(ushort) || type == typeof(uint) ||
                    type == typeof(ulong);
         return type.IsSealed &&
@@ -4052,7 +4052,7 @@ internal static partial class JavaCompat
     internal static T[] ArrayCopy<T>(T[] source, int length, Type? _) => CopyOf(source, length);
 
     // Byte arrays (COSName keys among them) compare as spans, without LINQ.
-    internal static bool ArrayEquals(sbyte[]? left, sbyte[]? right) =>
+    internal static bool ArrayEquals(byte[]? left, byte[]? right) =>
         ReferenceEquals(left, right) ||
         (left is not null && right is not null && left.AsSpan().SequenceEqual(right));
     internal static bool ArrayEquals<T>(T[]? left, T[]? right) =>
@@ -5195,13 +5195,13 @@ internal static partial class JavaCompat
 
     // java.util.Arrays.hashCode: one typed overload per Java element type, so
     // elements are never boxed and each uses the Java wrapper's hashCode.
-    internal static int ArrayHash(sbyte[]? values)
+    internal static int ArrayHash(byte[]? values)
     {
         if (values is null) return 0;
         unchecked
         {
             var result = 1;
-            foreach (var value in values) result = 31 * result + value;
+            foreach (var value in values) result = 31 * result + ((sbyte)value);
             return result;
         }
     }
@@ -5297,7 +5297,7 @@ internal static partial class JavaCompat
     internal static int ArrayHash(Array? values) => values switch
     {
         null => 0,
-        sbyte[] typed => ArrayHash(typed),
+        byte[] typed => ArrayHash(typed),
         short[] typed => ArrayHash(typed),
         char[] typed => ArrayHash(typed),
         int[] typed => ArrayHash(typed),
@@ -5432,7 +5432,7 @@ internal static partial class JavaCompat
             case bool flag: return flag ? 1231 : 1237;
             case double number: return DoubleHashCode(number);
             case float number: return FloatToIntBits(number);
-            case sbyte number: return number;
+            case byte number: return ((sbyte)number);
             case short number: return number;
         }
         if (value is Uri uri)
@@ -5779,33 +5779,16 @@ internal static partial class JavaCompat
         IEnumerable<KeyValuePair<K, V>> values) where K : notnull =>
         values.ToDictionary(entry => entry.Key, entry => entry.Value);
 
-    // sbyte[] <-> byte[] conversions are one Buffer.BlockCopy of the
-    // requested range. Both element types are one byte wide, so the copy keeps
-    // every bit pattern, and the result is a real array of the target type.
-    internal static byte[] ToUnsignedBytes(sbyte[] values)
+    internal static byte[] CopyBytes(byte[] values)
     {
         ArgumentNullException.ThrowIfNull(values);
-        return ToUnsignedBytes(values, 0, values.Length);
+        return CopyBytes(values, 0, values.Length);
     }
-    internal static byte[] ToUnsignedBytes(sbyte[] values, int offset, int length)
+    internal static byte[] CopyBytes(byte[] values, int offset, int length)
     {
         ArgumentNullException.ThrowIfNull(values);
         RequireByteRange(values.Length, offset, length);
         var result = new byte[length];
-        Buffer.BlockCopy(values, offset, result, 0, length);
-        return result;
-    }
-    internal static byte[] ToUnsignedBytes(byte[] values) => values;
-    internal static sbyte[] ToSignedBytes(byte[] values)
-    {
-        ArgumentNullException.ThrowIfNull(values);
-        return ToSignedBytes(values, 0, values.Length);
-    }
-    internal static sbyte[] ToSignedBytes(byte[] values, int offset, int length)
-    {
-        ArgumentNullException.ThrowIfNull(values);
-        RequireByteRange(values.Length, offset, length);
-        var result = new sbyte[length];
         Buffer.BlockCopy(values, offset, result, 0, length);
         return result;
     }

@@ -82,23 +82,23 @@ public class Loader {
     return new global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument(global::DripSharp.PdfCarton.Util.XMLUtil.Parse(input));
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(sbyte[] input) {
+  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(byte[] input) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(input, "");
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(sbyte[] input,
+  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(byte[] input,
     string password) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(input, password,
       (global::System.IO.Stream)default!, (string)default!);
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(sbyte[] input,
+  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(byte[] input,
     string password, global::System.IO.Stream keyStore, string alias) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(input, password, keyStore, alias,
       global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(sbyte[] input,
+  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(byte[] input,
     string password, global::System.IO.Stream keyStore, string alias,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
     global::DripSharp.PdfCarton.IO.RandomAccessRead source = default!;

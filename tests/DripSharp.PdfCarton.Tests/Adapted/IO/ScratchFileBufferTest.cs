@@ -15,7 +15,7 @@ public class ScratchFileBufferTest {
       global::System.Exception __dripsharpPrimary_49_26_0 = null!;
       try {
         global::DripSharp.PdfCarton.IO.RandomAccess scratchFileBuffer = scratchFile.CreateBuffer();
-        sbyte[] bytes = new sbyte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
+        byte[] bytes = new byte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
         for (int i = 0; (i < global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.NUM_ITERATIONS);
           i++) {
           long p0 = scratchFileBuffer.GetPosition();
@@ -45,7 +45,7 @@ public class ScratchFileBufferTest {
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_71_26_0 = null!;
       try {
-        sbyte[] bytes = new sbyte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
+        byte[] bytes = new byte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
         global::DripSharp.PdfCarton.IO.RandomAccess scratchFileBuffer1 = scratchFile.CreateBuffer();
         scratchFileBuffer1.Write(bytes);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE),
@@ -64,7 +64,7 @@ public class ScratchFileBufferTest {
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_83_26_0 = null!;
       try {
-        sbyte[] bytes = new sbyte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
+        byte[] bytes = new byte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
         global::DripSharp.PdfCarton.IO.RandomAccess scratchFileBuffer1 = scratchFile.CreateBuffer();
         scratchFileBuffer1.Write(bytes);
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
@@ -86,7 +86,7 @@ public class ScratchFileBufferTest {
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_96_26_0 = null!;
       try {
-        sbyte[] bytes = new sbyte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
+        byte[] bytes = new byte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
         global::DripSharp.PdfCarton.IO.RandomAccess scratchFileBuffer1 = scratchFile.CreateBuffer();
         scratchFileBuffer1.Write(bytes);
         scratchFileBuffer1.Seek((long)(0));
@@ -107,7 +107,7 @@ public class ScratchFileBufferTest {
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_111_26_0 = null!;
       try {
-        sbyte[] bytes = new sbyte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
+        byte[] bytes = new byte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
         global::DripSharp.PdfCarton.IO.RandomAccess scratchFileBuffer = scratchFile.CreateBuffer();
         scratchFileBuffer.Write(bytes);
         scratchFileBuffer.Dispose();
@@ -128,7 +128,7 @@ public class ScratchFileBufferTest {
         = new global::DripSharp.PdfCarton.IO.ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupMainMemoryOnly());
       global::System.Exception __dripsharpPrimary_124_26_0 = null!;
       try {
-        sbyte[] bytes = new sbyte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
+        byte[] bytes = new byte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
         global::DripSharp.PdfCarton.IO.RandomAccess scratchFileBuffer1 = scratchFile.CreateBuffer();
         scratchFileBuffer1.Write(bytes);
         global::DripSharp.PdfCarton.IO.RandomAccess scratchFileBuffer2 = scratchFile.CreateBuffer();
@@ -162,10 +162,10 @@ public class ScratchFileBufferTest {
       global::System.Exception __dripsharpPrimary_156_26_0 = null!;
       try {
         global::DripSharp.PdfCarton.IO.RandomAccess scratchFileBuffer = scratchFile.CreateBuffer();
-        sbyte[] inputValues = new sbyte[] { unchecked((sbyte)(0)), unchecked((sbyte)(1)),
-          unchecked((sbyte)(2)), unchecked((sbyte)(3)), unchecked((sbyte)(4)),
-          unchecked((sbyte)(5)), unchecked((sbyte)(6)), unchecked((sbyte)(7)),
-          unchecked((sbyte)(8)), unchecked((sbyte)(9)), unchecked((sbyte)(10)) };
+        byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
+          unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)),
+          unchecked((byte)(5)), unchecked((byte)(6)), unchecked((byte)(7)),
+          unchecked((byte)(8)), unchecked((byte)(9)), unchecked((byte)(10)) };
         scratchFileBuffer.Write(inputValues);
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
           => scratchFileBuffer.CreateView((long)(0), (long)(10)), null);

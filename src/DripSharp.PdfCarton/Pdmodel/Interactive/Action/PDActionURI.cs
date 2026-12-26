@@ -23,7 +23,7 @@ public class PDActionURI : global::DripSharp.PdfCarton.Pdmodel.Interactive.Actio
     global::DripSharp.PdfCarton.Cos.COSBase @base
       = base.Action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Uri);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
-      sbyte[] bytes = ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).GetBytes();
+      byte[] bytes = ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).GetBytes();
       if ((bytes.Length >= 2)) {
         if ((((bytes[0] & 255) == 254) && ((bytes[1] & 255) == 255))) {
           return base.Action.GetString(global::DripSharp.PdfCarton.Cos.COSName.Uri);

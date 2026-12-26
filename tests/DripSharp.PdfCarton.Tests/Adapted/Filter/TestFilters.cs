@@ -21,7 +21,7 @@ public class TestFilters {
         global::DripSharp.PdfCarton.Tests.JavaRandom random
           = new global::DripSharp.PdfCarton.Tests.JavaRandom(seed);
         int numBytes = unchecked((10000 + random.NextInt(20000)));
-        sbyte[] original = new sbyte[numBytes];
+        byte[] original = new byte[numBytes];
         int upto = 0;
         while ((upto < numBytes)) {
           int left = unchecked((numBytes - upto));
@@ -29,14 +29,14 @@ public class TestFilters {
             int end__82_35 = unchecked((upto + global::System.Math.Min(left, unchecked((10
               + random.NextInt(100))))));
             while ((upto < end__82_35)) {
-              original[upto++] = unchecked((sbyte)(unchecked((sbyte)(random.NextInt()))));
+              original[upto++] = unchecked((byte)(unchecked((byte)(random.NextInt()))));
             }
           } else {
             int end__91_35 = unchecked((upto + global::System.Math.Min(left, unchecked((2
               + random.NextInt(10))))));
-            sbyte value = unchecked((sbyte)(unchecked((sbyte)(random.NextInt(4)))));
+            byte value = unchecked((byte)(unchecked((byte)(random.NextInt(4)))));
             while ((upto < end__91_35)) {
-              original[upto++] = unchecked((sbyte)(value));
+              original[upto++] = unchecked((byte)(value));
             }
           }
         }
@@ -86,7 +86,7 @@ public class TestFilters {
       try {
         global::DripSharp.PdfCarton.Filter.Filter lzwFilter
           = global::DripSharp.PdfCarton.Filter.FilterFactory.Instance.GetFilter(global::DripSharp.PdfCarton.Cos.COSName.LzwDecode);
-        sbyte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
+        byte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
         this.checkEncodeDecode(lzwFilter, byteArray);
       } catch (global::System.Exception __dripsharpCaught_151_26_0) {
         __dripsharpPrimary_151_26_0 = __dripsharpCaught_151_26_0;
@@ -100,25 +100,25 @@ public class TestFilters {
   internal virtual void testRLE() {
     global::DripSharp.PdfCarton.Filter.Filter rleFilter
       = global::DripSharp.PdfCarton.Filter.FilterFactory.Instance.GetFilter(global::DripSharp.PdfCarton.Cos.COSName.RunLengthDecode);
-    sbyte[] input0 = new sbyte[0];
+    byte[] input0 = new byte[0];
     this.checkEncodeDecode(rleFilter, input0);
-    sbyte[] input1 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)),
-      unchecked((sbyte)(3)), unchecked((sbyte)(4)), unchecked((sbyte)(5)), unchecked((sbyte)(128)),
-      unchecked((sbyte)(140)), unchecked((sbyte)(180)), unchecked((sbyte)(255)) };
+    byte[] input1 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
+      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)), unchecked((byte)0x80),
+      unchecked((byte)0x8C), unchecked((byte)0xB4), unchecked((byte)0xFF) };
     this.checkEncodeDecode(rleFilter, input1);
-    sbyte[] input2 = new sbyte[10];
+    byte[] input2 = new byte[10];
     this.checkEncodeDecode(rleFilter, input2);
-    sbyte[] input3 = new sbyte[128];
+    byte[] input3 = new byte[128];
     this.checkEncodeDecode(rleFilter, input3);
-    sbyte[] input4 = new sbyte[129];
+    byte[] input4 = new byte[129];
     this.checkEncodeDecode(rleFilter, input4);
-    sbyte[] input5 = new sbyte[unchecked((128 + 128))];
+    byte[] input5 = new byte[unchecked((128 + 128))];
     this.checkEncodeDecode(rleFilter, input5);
-    sbyte[] input6 = new sbyte[1];
+    byte[] input6 = new byte[1];
     this.checkEncodeDecode(rleFilter, input6);
-    sbyte[] input7 = new sbyte[] { unchecked((sbyte)(1)), unchecked((sbyte)(2)) };
+    byte[] input7 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)) };
     this.checkEncodeDecode(rleFilter, input7);
-    sbyte[] input8 = new sbyte[2];
+    byte[] input8 = new byte[2];
     this.checkEncodeDecode(rleFilter, input8);
   }
 
@@ -133,17 +133,17 @@ public class TestFilters {
   }
 
   private void checkEncodeDecode(global::DripSharp.PdfCarton.Filter.Filter filter,
-    sbyte[] original) {
+    byte[] original) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream encoded
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     filter.Encode(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(original), encoded,
       new global::DripSharp.PdfCarton.Cos.COSDictionary());
     global::DripSharp.Runtime.JavaByteArrayOutputStream decoded
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    filter.Decode(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(encoded)),
+    filter.Decode(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(encoded.ToArray()),
       decoded, new global::DripSharp.PdfCarton.Cos.COSDictionary(), 0);
     global::DripSharp.Testing.JavaAssertions.Equal(original,
-      global::DripSharp.Runtime.JavaCompat.ToSignedBytes(decoded),
+      decoded.ToArray(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Data that is encoded and then decoded through ",
       ((object)(filter)).GetType()), " does not match the original data")));

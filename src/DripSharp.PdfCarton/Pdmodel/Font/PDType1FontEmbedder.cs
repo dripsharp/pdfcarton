@@ -18,7 +18,7 @@ internal class PDType1FontEmbedder {
     global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.Encoding encoding) {
     dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.Cos.COSName.Type1);
-    sbyte[] pfbBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(pfbStream);
+    byte[] pfbBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(pfbStream);
     global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser pfbParser
       = new global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser(pfbBytes);
     this.type1 = global::DripSharp.PdfCarton.Fonts.Type1.Type1Font.CreateWithPFB(pfbBytes);

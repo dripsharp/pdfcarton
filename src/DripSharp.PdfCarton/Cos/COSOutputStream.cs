@@ -28,11 +28,11 @@ public sealed class COSOutputStream : global::DripSharp.Runtime.JavaFilterOutput
       ? (global::DripSharp.PdfCarton.IO.RandomAccess)(default!) : streamCache.CreateBuffer());
   }
 
-  public override void Write(sbyte[] b) {
+  public override void Write(byte[] b) {
     this.Write(b, 0, b.Length);
   }
 
-  public override void Write(sbyte[] b, int off, int len) {
+  public override void Write(byte[] b, int off, int len) {
     if ((this.buffer != default!)) {
       this.buffer.Write(b, off, len);
     } else {

@@ -93,7 +93,7 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     return 0;
   }
 
-  public override sbyte GetFlags(int i) {
+  public override byte GetFlags(int i) {
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c = this.getCompositeComp(i);
     if ((c != default!)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
@@ -101,7 +101,7 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
         c.GetGlyphIndex());
       return gd.GetFlags(unchecked((i - c.GetFirstIndex())));
     }
-    return unchecked((sbyte)(0));
+    return unchecked((byte)(0));
   }
 
   public override short GetXCoordinate(int i) {

@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Filter;
 internal sealed class CCITTFaxDecoderStream : global::DripSharp.Runtime.JavaFilterInputStream {
   private readonly int columns = default;
 
-  private readonly sbyte[] decodedRow = null!;
+  private readonly byte[] decodedRow = null!;
 
   private readonly bool optionG32D = default;
 
@@ -46,7 +46,7 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.Runtime.JavaFilt
     this.columns = columns;
     this.type = type;
     this.decodedRow
-      = new sbyte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((columns + 7)), 8)];
+      = new byte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((columns + 7)), 8)];
     this.changesReferenceRow = new int[unchecked((columns + 2))];
     this.changesCurrentRow = new int[unchecked((columns + 2))];
     switch (type) {
@@ -274,27 +274,27 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.Runtime.JavaFilt
         && (unchecked((nextChange - index)) > 0))) {
         global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref this.decodedRow[byteIndex],
           __dripsharpValue_340_17_0
-          => unchecked((sbyte)((unchecked((byte)(__dripsharpValue_340_17_0)) | (white ? 0
+          => unchecked((byte)((unchecked((byte)(__dripsharpValue_340_17_0)) | (white ? 0
           : (1 << unchecked((int)(unchecked((7
           - global::DripSharp.Runtime.JavaCompat.IntegralRemainder(index, 8)))))))))));
         index++;
       }
       if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(index, 8) == 0)) {
         byteIndex = global::DripSharp.Runtime.JavaCompat.IntegralDivide(index, 8);
-        sbyte value = unchecked((sbyte)(unchecked((sbyte)((white ? 0 : 255)))));
+        byte value = unchecked((byte)(unchecked((byte)((white ? 0 : 255)))));
         while ((unchecked((nextChange - index)) > 7)) {
-          this.decodedRow[byteIndex] = unchecked((sbyte)(value));
+          this.decodedRow[byteIndex] = unchecked((byte)(value));
           index += 8;
           ++byteIndex;
         }
       }
       while ((unchecked((nextChange - index)) > 0)) {
         if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(index, 8) == 0)) {
-          this.decodedRow[byteIndex] = unchecked((sbyte)(0));
+          this.decodedRow[byteIndex] = unchecked((byte)(0));
         }
         global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref this.decodedRow[byteIndex],
           __dripsharpValue_360_17_0
-          => unchecked((sbyte)((unchecked((byte)(__dripsharpValue_360_17_0)) | (white ? 0
+          => unchecked((byte)((unchecked((byte)(__dripsharpValue_360_17_0)) | (white ? 0
           : (1 << unchecked((int)(unchecked((7
           - global::DripSharp.Runtime.JavaCompat.IntegralRemainder(index, 8)))))))))));
         index++;
@@ -368,17 +368,17 @@ internal sealed class CCITTFaxDecoderStream : global::DripSharp.Runtime.JavaFilt
     return (this.decodedRow[this.decodedPos++] & 255);
   }
 
-  public override int Read(sbyte[] b, int off, int len) {
+  public override int ReadBytes(byte[] b, int off, int len) {
     if ((this.decodedLength < 0)) {
       global::DripSharp.Runtime.JavaCompat.Fill(b, off, unchecked((off + len)),
-        unchecked((sbyte)(0)));
+        unchecked((byte)(0)));
       return len;
     }
     if ((this.decodedPos >= this.decodedLength)) {
       this.fetch();
       if ((this.decodedLength < 0)) {
         global::DripSharp.Runtime.JavaCompat.Fill(b, off, unchecked((off + len)),
-          unchecked((sbyte)(0)));
+          unchecked((byte)(0)));
         return len;
       }
     }

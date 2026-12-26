@@ -298,8 +298,8 @@ public class TestPDFToImage {
       global::System.IO.Stream lin = global::DripSharp.Runtime.JavaCompat.OpenFileInput(left);
       global::System.IO.Stream rin = global::DripSharp.Runtime.JavaCompat.OpenFileInput(right);
       try {
-        sbyte[] lbuffer = new sbyte[4096];
-        sbyte[] rbuffer = new sbyte[lbuffer.Length];
+        byte[] lbuffer = new byte[4096];
+        byte[] rbuffer = new byte[lbuffer.Length];
         int lcount;
         while (((lcount = global::DripSharp.Runtime.JavaCompat.InputStreamRead(lin,
           lbuffer)) > 0)) {
@@ -310,7 +310,7 @@ public class TestPDFToImage {
             bytesRead += rcount;
           }
           for (int byteIndex = 0; (byteIndex < lcount); byteIndex++) {
-            if (((int)(lbuffer[byteIndex]) != (int)(rbuffer[byteIndex]))) {
+            if (((int)((sbyte)(lbuffer[byteIndex])) != (int)((sbyte)(rbuffer[byteIndex])))) {
               return false;
             }
           }

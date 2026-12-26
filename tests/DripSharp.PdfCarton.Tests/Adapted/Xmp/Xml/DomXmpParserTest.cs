@@ -829,14 +829,14 @@ public class DomXmpParserTest {
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
     ex
       = global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException>(()
-      => xmpParser3.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos)), null);
+      => xmpParser3.Parse(baos.ToArray()), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Invalid array definition, expecting Seq and found Text [prefix=dc; name=creator]",
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser4
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
     xmpParser4.SetStrictParsing(false);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp4
-      = xmpParser4.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+      = xmpParser4.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema
       = xmp4.GetDublinCoreSchema();
     global::DripSharp.Testing.JavaAssertions.Equal("[creator=TextType:Creator]",
@@ -880,7 +880,7 @@ public class DomXmpParserTest {
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
     xmpParser3.SetStrictParsing(false);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp3
-      = xmpParser3.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+      = xmpParser3.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema3
       = xmp3.GetDublinCoreSchema();
     global::DripSharp.Testing.JavaAssertions.Equal("Coverage", dublinCoreSchema3.GetCoverage(),
@@ -924,7 +924,7 @@ public class DomXmpParserTest {
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
     xmpParser3.SetStrictParsing(false);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp3
-      = xmpParser3.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+      = xmpParser3.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema3
       = xmp3.GetDublinCoreSchema();
     global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema3.GetTitle(), null);
@@ -1017,7 +1017,7 @@ public class DomXmpParserTest {
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
-      = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+      = xmpParser2.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema uaSchema2
       = xmp2.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "http://www.aiim.org/pdfua/ns/id/"));
@@ -1066,14 +1066,14 @@ public class DomXmpParserTest {
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
     ex
       = global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException>(()
-      => xmpParser3.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos)), null);
+      => xmpParser3.Parse(baos.ToArray()), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Cannot find a definition for the namespace http://ns.adobe.com/pdfx/1.3/, property: pdfx:XPressPrivate",
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser4
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
     xmpParser4.SetStrictParsing(false);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp4
-      = xmpParser4.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+      = xmpParser4.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema4
       = xmp4.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "http://ns.adobe.com/pdfx/1.3/"));
@@ -1118,7 +1118,7 @@ public class DomXmpParserTest {
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
     xmpParser3.SetStrictParsing(false);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp3
-      = xmpParser3.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+      = xmpParser3.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema3
       = xmp3.GetDublinCoreSchema();
     global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema3.GetCreators(), null);
@@ -1454,7 +1454,7 @@ public class DomXmpParserTest {
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
     xmpParser3.SetStrictParsing(false);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp3
-      = xmpParser3.Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+      = xmpParser3.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema3
       = xmp3.GetDublinCoreSchema();
     global::DripSharp.Testing.JavaAssertions.Equal("image/tiff", dublinCoreSchema3.GetFormat(),
@@ -1676,7 +1676,7 @@ public class DomXmpParserTest {
           = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
         serializer.Serialize(xmp, baos, true);
         xmp
-          = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser().Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(baos));
+          = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser().Parse(baos.ToArray());
         epaSchema = xmp.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "http://www.epo.org/patent-bibliographic-data/1.0/"));
         global::DripSharp.Testing.JavaAssertions.Equal("[TotalNumberOfPages=RealType:47.0]",

@@ -225,7 +225,7 @@ public class PDStream : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable
       global::DripSharp.PdfCarton.Pdmodel.Common.COSArrayList<object>.ConverterToCOSArray(global::DripSharp.Runtime.JavaCompat.CastObjects(decodeParams)));
   }
 
-  public virtual sbyte[] ToByteArray() { {
+  public virtual byte[] ToByteArray() { {
       global::System.IO.Stream @is = this.CreateInputStream();
       global::System.Exception __dripsharpPrimary_411_26_0 = null!;
       try {

@@ -6,7 +6,7 @@ namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSStream {
   internal virtual void testUncompressedStreamEncode() {
-    sbyte[] testString
+    byte[] testString
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.Cos.COSStream stream = this.createStream(testString,
@@ -15,7 +15,7 @@ public class TestCOSStream {
   }
 
   internal virtual void testUncompressedStreamDecode() {
-    sbyte[] testString
+    byte[] testString
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     global::DripSharp.PdfCarton.Cos.COSStream stream = this.createStream(testString,
@@ -24,10 +24,10 @@ public class TestCOSStream {
   }
 
   internal virtual void testCompressedStream1Encode() {
-    sbyte[] testString
+    byte[] testString
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    sbyte[] testStringEncoded = this.encodeData(testString,
+    byte[] testStringEncoded = this.encodeData(testString,
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
     global::DripSharp.PdfCarton.Cos.COSStream stream = this.createStream(testString,
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
@@ -35,10 +35,10 @@ public class TestCOSStream {
   }
 
   internal virtual void testCompressedStream1Decode() {
-    sbyte[] testString
+    byte[] testString
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    sbyte[] testStringEncoded = this.encodeData(testString,
+    byte[] testStringEncoded = this.encodeData(testString,
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream(); {
@@ -59,10 +59,10 @@ public class TestCOSStream {
   }
 
   internal virtual void testCompressedStream2Encode() {
-    sbyte[] testString
+    byte[] testString
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    sbyte[] testStringEncoded = this.encodeData(testString,
+    byte[] testStringEncoded = this.encodeData(testString,
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
     testStringEncoded = this.encodeData(testStringEncoded,
       global::DripSharp.PdfCarton.Cos.COSName.Ascii85Decode);
@@ -75,10 +75,10 @@ public class TestCOSStream {
   }
 
   internal virtual void testCompressedStream2Decode() {
-    sbyte[] testString
+    byte[] testString
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    sbyte[] testStringEncoded = this.encodeData(testString,
+    byte[] testStringEncoded = this.encodeData(testString,
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
     testStringEncoded = this.encodeData(testStringEncoded,
       global::DripSharp.PdfCarton.Cos.COSName.Ascii85Decode);
@@ -104,10 +104,10 @@ public class TestCOSStream {
   }
 
   internal virtual void testCompressedStreamDoubleClose() {
-    sbyte[] testString
+    byte[] testString
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    sbyte[] testStringEncoded = this.encodeData(testString,
+    byte[] testStringEncoded = this.encodeData(testString,
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream();
@@ -129,7 +129,7 @@ public class TestCOSStream {
           => { stream.CreateInputStream(); },
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "createInputStream should have thrown an IOException"));
-        sbyte[] testString
+        byte[] testString
           = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
           global::DripSharp.Runtime.JavaStandardCharsets.USASCII); {
           global::System.IO.Stream output = stream.CreateOutputStream();
@@ -153,17 +153,17 @@ public class TestCOSStream {
     }
   }
 
-  private sbyte[] encodeData(sbyte[] original, global::DripSharp.PdfCarton.Cos.COSName filter) {
+  private byte[] encodeData(byte[] original, global::DripSharp.PdfCarton.Cos.COSName filter) {
     global::DripSharp.PdfCarton.Filter.Filter encodingFilter
       = global::DripSharp.PdfCarton.Filter.FilterFactory.Instance.GetFilter(filter);
     global::DripSharp.Runtime.JavaByteArrayOutputStream encoded
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     encodingFilter.Encode(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(original), encoded,
       new global::DripSharp.PdfCarton.Cos.COSDictionary(), 0);
-    return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(encoded);
+    return encoded.ToArray();
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSStream createStream(sbyte[] testString,
+  private global::DripSharp.PdfCarton.Cos.COSStream createStream(byte[] testString,
     global::DripSharp.PdfCarton.Cos.COSBase filters) {
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = new global::DripSharp.PdfCarton.Cos.COSStream(); {
@@ -181,8 +181,8 @@ public class TestCOSStream {
     return stream;
   }
 
-  private void validateEncoded(global::DripSharp.PdfCarton.Cos.COSStream stream, sbyte[] expected) {
-    sbyte[] decoded
+  private void validateEncoded(global::DripSharp.PdfCarton.Cos.COSStream stream, byte[] expected) {
+    byte[] decoded
       = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(stream.CreateRawInputStream());
     stream.Dispose();
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ArrayEquals(expected,
@@ -190,8 +190,8 @@ public class TestCOSStream {
       "Encoded data doesn't match input"));
   }
 
-  private void validateDecoded(global::DripSharp.PdfCarton.Cos.COSStream stream, sbyte[] expected) {
-    sbyte[] encoded
+  private void validateDecoded(global::DripSharp.PdfCarton.Cos.COSStream stream, byte[] expected) {
+    byte[] encoded
       = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(stream.CreateInputStream());
     stream.Dispose();
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ArrayEquals(expected,

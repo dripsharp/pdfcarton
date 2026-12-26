@@ -141,7 +141,7 @@ internal sealed class JavaBidi
     internal int GetRunLimit(int run) => GetRun(run).Limit;
 
     internal static void ReorderVisually<T>(
-        sbyte[] levels, int levelStart, T[] objects, int objectStart, int count)
+        byte[] levels, int levelStart, T[] objects, int objectStart, int count)
     {
         ArgumentNullException.ThrowIfNull(levels);
         ArgumentNullException.ThrowIfNull(objects);

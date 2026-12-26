@@ -38,7 +38,7 @@ public class FDFAnnotationStamp : global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFAnn
         e)));
       return;
     }
-    sbyte[] decodedAppearanceXML;
+    byte[] decodedAppearanceXML;
     try {
       decodedAppearanceXML
         = global::DripSharp.PdfCarton.Util.Hex.DecodeBase64(base64EncodedAppearance);

@@ -17,9 +17,9 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.Runtime.JavaFil
 
   private int bytesDecoded;
 
-  private readonly sbyte[] buffer;
+  private readonly byte[] buffer;
 
-  private readonly sbyte[] decodedData;
+  private readonly byte[] decodedData;
 
   private readonly global::DripSharp.Runtime.JavaInflater inflater;
 
@@ -27,8 +27,8 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.Runtime.JavaFil
     this.isEOF = false;
     this.currentDataIndex = 0;
     this.bytesDecoded = 0;
-    this.buffer = new sbyte[2048];
-    this.decodedData = new sbyte[4096];
+    this.buffer = new byte[2048];
+    this.decodedData = new byte[4096];
     this.inflater = new global::DripSharp.Runtime.JavaInflater(true);
 
     global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in);
@@ -54,7 +54,7 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.Runtime.JavaFil
     try {
       if ((this.bytesDecoded > 0)) {
         global::DripSharp.Runtime.JavaCompat.Fill(this.decodedData, 0, this.bytesDecoded,
-          unchecked((sbyte)(0)));
+          unchecked((byte)(0)));
       }
       this.bytesDecoded = this.inflater.Inflate(this.decodedData);
     } catch (global::System.IO.InvalidDataException exception) {
@@ -86,7 +86,7 @@ public sealed class FlateFilterDecoderStream : global::DripSharp.Runtime.JavaFil
     return (this.decodedData[this.currentDataIndex++] & 255);
   }
 
-  public override int Read(sbyte[] data, int offset, int length) {
+  public override int ReadBytes(byte[] data, int offset, int length) {
     if (this.isEOF) {
       return unchecked(-1);
     }

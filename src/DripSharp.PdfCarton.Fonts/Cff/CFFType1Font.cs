@@ -25,7 +25,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
 
   private int nominalWidthX;
 
-  private sbyte[][] localSubrIndex = null!;
+  private byte[][] localSubrIndex = null!;
 
   internal class PrivateType1CharStringReader
   : global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
@@ -72,7 +72,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString type2
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.charStringCache, gid);
     if ((type2 == default!)) {
-      sbyte[] bytes = default!;
+      byte[] bytes = default!;
       if ((gid < this.CharStrings.Length)) {
         bytes = base.CharStrings[gid];
       }
@@ -114,10 +114,10 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
     this.encoding = encoding;
   }
 
-  private sbyte[][] getLocalSubrIndex() {
+  private byte[][] getLocalSubrIndex() {
     if ((this.localSubrIndex == default!)) {
       this.localSubrIndex
-        = (sbyte[][])(global::DripSharp.Runtime.JavaCompat.MapGet(this.privateDict,
+        = (byte[][])(global::DripSharp.Runtime.JavaCompat.MapGet(this.privateDict,
         "Subrs")!);
     }
     return this.localSubrIndex;

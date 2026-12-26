@@ -51,7 +51,7 @@ public class DomXmpParser {
     this.strictParsing = strictParsing;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.XMPMetadata Parse(sbyte[] xmp) {
+  public virtual global::DripSharp.PdfCarton.Xmp.XMPMetadata Parse(byte[] xmp) {
     global::System.IO.MemoryStream input
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(xmp);
     return this.Parse(input);

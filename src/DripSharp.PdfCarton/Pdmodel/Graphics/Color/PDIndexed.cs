@@ -14,7 +14,7 @@ public sealed class PDIndexed
 
   private global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace baseColorSpace;
 
-  private sbyte[] lookupData = null!;
+  private byte[] lookupData = null!;
 
   private float[][] colorTable = null!;
 
@@ -54,7 +54,7 @@ public sealed class PDIndexed
   }
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDIndexed Create(global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace @base,
-    int hival, sbyte[] lookupData) {
+    int hival, byte[] lookupData) {
     if ((@base == default!)) {
       throw new global::System.ArgumentException("base must not be null");
     }
@@ -74,7 +74,7 @@ public sealed class PDIndexed
     pdIndexed.baseColorSpace = @base;
     pdIndexed.Array.Set(1, @base.GetCOSObject());
     pdIndexed.Array.Set(2, hival);
-    pdIndexed.lookupData = global::DripSharp.Runtime.JavaCompat.CopyOf<sbyte>(lookupData,
+    pdIndexed.lookupData = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(lookupData,
       lookupData.Length);
     global::DripSharp.PdfCarton.Cos.COSString cosLookupData
       = new global::DripSharp.PdfCarton.Cos.COSString(pdIndexed.lookupData, true);
@@ -170,18 +170,18 @@ public sealed class PDIndexed
   public override global::DripSharp.Runtime.PdfCartonImage ToRawImage(global::DripSharp.Runtime.JavaRaster raster) {
     if (((this.baseColorSpace is global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDICCBased)
       && ((global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDICCBased)(this.baseColorSpace!)).IsSRGB())) {
-      sbyte[] r = new sbyte[this.colorTable.Length];
-      sbyte[] g = new sbyte[this.colorTable.Length];
-      sbyte[] b = new sbyte[this.colorTable.Length];
+      byte[] r = new byte[this.colorTable.Length];
+      byte[] g = new byte[this.colorTable.Length];
+      byte[] b = new byte[this.colorTable.Length];
       for (int i = 0; (i < this.colorTable.Length); i++) {
         r[i]
-          = unchecked((sbyte)(unchecked((sbyte)((unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((this.colorTable[i][0]
+          = unchecked((byte)(unchecked((byte)((unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((this.colorTable[i][0]
           * 255)))) & 255)))));
         g[i]
-          = unchecked((sbyte)(unchecked((sbyte)((unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((this.colorTable[i][1]
+          = unchecked((byte)(unchecked((byte)((unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((this.colorTable[i][1]
           * 255)))) & 255)))));
         b[i]
-          = unchecked((sbyte)(unchecked((sbyte)((unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((this.colorTable[i][2]
+          = unchecked((byte)(unchecked((byte)((unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((this.colorTable[i][2]
           * 255)))) & 255)))));
       }
       global::DripSharp.Runtime.JavaColorModel colorModel
@@ -212,7 +212,7 @@ public sealed class PDIndexed
             = new global::DripSharp.PdfCarton.Pdmodel.Common.PDStream((global::DripSharp.PdfCarton.Cos.COSStream)(lookupTable!)).ToByteArray();
         } else {
           if ((lookupTable == default!)) {
-            this.lookupData = new sbyte[0];
+            this.lookupData = new byte[0];
           } else {
             throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: Unknown type for lookup table ",
               lookupTable));

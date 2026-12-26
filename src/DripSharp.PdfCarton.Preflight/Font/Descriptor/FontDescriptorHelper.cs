@@ -135,7 +135,7 @@ public abstract class FontDescriptorHelper<T> where T
     try {
       global::DripSharp.PdfCarton.Pdmodel.Common.PDMetadata metadata = fontFile.GetMetadata();
       if ((metadata != default!)) {
-        sbyte[] mdAsBytes = this.GetMetaDataStreamAsBytes(metadata);
+        byte[] mdAsBytes = this.GetMetaDataStreamAsBytes(metadata);
         try {
           global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpBuilder
             = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
@@ -173,7 +173,7 @@ public abstract class FontDescriptorHelper<T> where T
     }
   }
 
-  protected internal sbyte[] GetMetaDataStreamAsBytes(global::DripSharp.PdfCarton.Pdmodel.Common.PDMetadata metadata) {
+  protected internal byte[] GetMetaDataStreamAsBytes(global::DripSharp.PdfCarton.Pdmodel.Common.PDMetadata metadata) {
     try { {
         global::System.IO.Stream metaDataContent = metadata.CreateInputStream();
         global::System.Exception __dripsharpPrimary_261_26_0 = null!;

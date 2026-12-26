@@ -110,7 +110,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
       : 0);
   }
 
-  private sbyte[][] getLocalSubrIndex(int gid) {
+  private byte[][] getLocalSubrIndex(int gid) {
     int fdArrayIndex = this.fdSelect.GetFDIndex(gid);
     if (((fdArrayIndex == unchecked(-1)) || (fdArrayIndex
       >= global::DripSharp.Runtime.JavaCompat.CollectionCount(this.privateDictionaries)))) {
@@ -119,7 +119,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
     global::System.Collections.Generic.IDictionary<string, object> privDict
       = global::DripSharp.Runtime.JavaCompat.ListGet(this.privateDictionaries,
       fdArrayIndex);
-    return (sbyte[][])(global::DripSharp.Runtime.JavaCompat.MapGet(privDict,
+    return (byte[][])(global::DripSharp.Runtime.JavaCompat.MapGet(privDict,
       "Subrs")!);
   }
 
@@ -128,7 +128,7 @@ public class CFFCIDFont : global::DripSharp.PdfCarton.Fonts.Cff.CFFFont {
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.charStringCache, cid);
     if ((type2 == default!)) {
       int gid = this.GetCharset().GetGIDForCID(cid);
-      sbyte[] bytes = base.CharStrings[gid];
+      byte[] bytes = base.CharStrings[gid];
       if ((bytes == default!)) {
         bytes = base.CharStrings[0];
       }

@@ -111,7 +111,7 @@ internal sealed class PDCIDFontType2Embedder
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     toUniWriter.WriteTo(@out);
     global::System.IO.Stream cMapStream
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out));
+      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(@out.ToArray());
     global::DripSharp.PdfCarton.Pdmodel.Common.PDStream stream
       = new global::DripSharp.PdfCarton.Pdmodel.Common.PDStream(this.document, cMapStream,
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
@@ -197,15 +197,15 @@ internal sealed class PDCIDFontType2Embedder
   private void buildCIDToGIDMap(global::DripSharp.Runtime.JavaTreeMap<int, int> cidToGid) {
     int cidMax
       = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.SortedLastKey(cidToGid));
-    sbyte[] buffer = new sbyte[unchecked((unchecked((cidMax * 2)) + 2))];
+    byte[] buffer = new byte[unchecked((unchecked((cidMax * 2)) + 2))];
     int bi = 0;
     for (int i = 0; (i <= cidMax); i++) {
       int? gid = global::DripSharp.Runtime.JavaCompat.MapGetNullable(cidToGid, i);
       if ((gid != default!)) {
         buffer[bi]
-          = unchecked((sbyte)(unchecked((sbyte)(((global::DripSharp.Runtime.JavaCompat.Unbox(gid) >> unchecked((int)(8))) & 255)))));
+          = unchecked((byte)(unchecked((byte)(((global::DripSharp.Runtime.JavaCompat.Unbox(gid) >> unchecked((int)(8))) & 255)))));
         buffer[unchecked((bi + 1))]
-          = unchecked((sbyte)(unchecked((sbyte)((global::DripSharp.Runtime.JavaCompat.Unbox(gid) & 255)))));
+          = unchecked((byte)(unchecked((byte)((global::DripSharp.Runtime.JavaCompat.Unbox(gid) & 255)))));
       }
       bi += 2;
     }
@@ -219,14 +219,14 @@ internal sealed class PDCIDFontType2Embedder
   private void buildCIDSet(global::DripSharp.Runtime.JavaTreeMap<int, int> cidToGid) {
     int cidMax
       = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.SortedLastKey(cidToGid));
-    sbyte[] bytes = new sbyte[unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(cidMax,
+    byte[] bytes = new byte[unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(cidMax,
       8) + 1))];
     for (int cid = 0; (cid <= cidMax); cid++) {
       int mask = (1 << unchecked((int)(unchecked((7
         - global::DripSharp.Runtime.JavaCompat.IntegralRemainder(cid, 8))))));
       global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref bytes[global::DripSharp.Runtime.JavaCompat.IntegralDivide(cid,
         8)], __dripsharpValue_327_13_0
-        => unchecked((sbyte)((unchecked((byte)(__dripsharpValue_327_13_0)) | mask))));
+        => unchecked((byte)((unchecked((byte)(__dripsharpValue_327_13_0)) | mask))));
     }
     global::System.IO.Stream input = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(bytes);
     global::DripSharp.PdfCarton.Pdmodel.Common.PDStream stream

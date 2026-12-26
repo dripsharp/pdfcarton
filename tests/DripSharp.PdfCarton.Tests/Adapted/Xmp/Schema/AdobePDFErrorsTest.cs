@@ -32,7 +32,7 @@ public class AdobePDFErrorsTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer().Serialize(this.metadata, bos, true);
     schem
-      = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser().Parse(global::DripSharp.Runtime.JavaCompat.ToSignedBytes(bos)).GetAdobePDFSchema();
+      = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser().Parse(bos.ToArray()).GetAdobePDFSchema();
     global::DripSharp.Testing.JavaAssertions.Equal("Keywords",
       schem.GetKeywordsProperty().GetPropertyName(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(keywords, schem.GetKeywords(), null);

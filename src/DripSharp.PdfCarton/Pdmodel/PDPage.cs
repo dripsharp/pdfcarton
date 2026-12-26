@@ -12,7 +12,7 @@ public class PDPage : global::DripSharp.PdfCarton.Contentstream.PDContentStream,
 global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  private static readonly sbyte[] DELIMITER;
+  private static readonly byte[] DELIMITER;
 
   private readonly global::DripSharp.PdfCarton.Cos.COSDictionary page = null!;
 
@@ -131,7 +131,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
     if ((contentsForRandomAccess != default!)) {
       return new global::DripSharp.PdfCarton.IO.RandomAccessInputStream(contentsForRandomAccess);
     }
-    return global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new sbyte[0]);
+    return global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[0]);
   }
 
   public virtual global::DripSharp.PdfCarton.IO.RandomAccessRead GetContentsForStreamParsing() {
@@ -212,7 +212,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
         return new global::DripSharp.PdfCarton.IO.SequenceRandomAccessRead(inputStreams);
       }
     }
-    return new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(new sbyte[0]);
+    return new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(new byte[0]);
   }
 
   public virtual bool HasContents() {
@@ -572,7 +572,7 @@ global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
 
   static PDPage() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDPage));
-    DELIMITER = new sbyte[] { unchecked((sbyte)('\n')) };
+    DELIMITER = new byte[] { unchecked((byte)('\n')) };
   }
 
   global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable.GetCOSObject()
