@@ -19,7 +19,7 @@ public class TestQuality {
       try {
         global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer
           = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc);
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage renderedImage
+        global::DripSharp.Runtime.PdfCartonImage renderedImage
           = renderer.RenderImageWithDPI(0, (float)(300));
         global::DripSharp.Testing.JavaAssertions.Equal(2,
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.ColorCount(renderedImage),
@@ -27,7 +27,7 @@ public class TestQuality {
         global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject xObjectImage
           = (global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject)(doc.GetPage(0).GetResources().GetXObject(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "I0")))!);
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage extractedImage
+        global::DripSharp.Runtime.PdfCartonImage extractedImage
           = xObjectImage.GetImage();
         global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.CheckIdent(extractedImage,
           renderedImage);

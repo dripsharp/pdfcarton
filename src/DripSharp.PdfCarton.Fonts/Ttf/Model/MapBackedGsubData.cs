@@ -35,21 +35,21 @@ public class MapBackedGsubData : global::DripSharp.PdfCarton.Fonts.Ttf.Model.Gsu
   }
 
   public virtual bool IsFeatureSupported(string featureName) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(this.glyphSubstitutionMap,
+    return global::DripSharp.Runtime.JavaCompat.MapContainsKey(this.glyphSubstitutionMap,
       featureName);
   }
 
   public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature GetFeature(string featureName) {
     if (!(this.IsFeatureSupported(featureName))) {
-      throw new global::System.NotSupportedException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("The feature ",
+      throw new global::System.NotSupportedException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The feature ",
         featureName), " is not supported!"));
     }
     return new global::DripSharp.PdfCarton.Fonts.Ttf.Model.MapBackedScriptFeature(featureName,
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.glyphSubstitutionMap,
+      global::DripSharp.Runtime.JavaCompat.MapGet(this.glyphSubstitutionMap,
       featureName));
   }
 
   public virtual global::System.Collections.Generic.ISet<string> GetSupportedFeatures() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapKeySet(this.glyphSubstitutionMap);
+    return global::DripSharp.Runtime.JavaCompat.MapKeySet(this.glyphSubstitutionMap);
   }
 }

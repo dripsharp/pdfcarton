@@ -58,7 +58,7 @@ public class TTFParser {
         __dripsharpPrimary_116_28_0 = __dripsharpCaught_116_28_0;
         throw;
       } finally {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CloseResource(dataStream,
+        global::DripSharp.Runtime.JavaCompat.CloseResource(dataStream,
           __dripsharpPrimary_116_28_0);
       }
     }
@@ -76,7 +76,7 @@ public class TTFParser {
       if ((table != default!)) {
         if ((unchecked((table.GetOffset() + table.GetLength())) > font.GetOriginalDataSize())) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser.LOG,
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Skip table '",
+            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Skip table '",
             table.GetTag()), "' which goes past the file size; offset: "), table.GetOffset()),
             ", size: "), table.GetLength()), ", font size: "), font.GetOriginalDataSize())));
         } else {
@@ -103,7 +103,7 @@ public class TTFParser {
         font.readTable(table);
       }
     }
-    bool hasCFF = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(font.Tables,
+    bool hasCFF = global::DripSharp.Runtime.JavaCompat.MapContainsKey(font.Tables,
       global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.Tag);
     bool isOTF = (font is global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont);
     bool isPostScript = (isOTF
@@ -168,13 +168,13 @@ public class TTFParser {
           }
         } else {
           if ((!((font is global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont))
-            && global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(font.Tables,
+            && global::DripSharp.Runtime.JavaCompat.MapContainsKey(font.Tables,
             global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.Tag))) {
             outHeaders.SetError("True Type fonts using CFF outlines are not supported");
             return outHeaders;
           } else {
             global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable gcid
-              = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(font.GetTableMap(),
+              = global::DripSharp.Runtime.JavaCompat.MapGet(font.GetTableMap(),
               "gcid");
             if (((gcid != default!) && (gcid.GetLength()
               >= global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders.BYTES_GCID))) {
@@ -198,9 +198,9 @@ public class TTFParser {
             ? (string)(default!) : global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable.Tag) };
         foreach (string tag in mandatoryTables) {
           if (((tag != default!)
-            && !global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(font.Tables,
+            && !global::DripSharp.Runtime.JavaCompat.MapContainsKey(font.Tables,
             tag))) {
-            outHeaders.SetError(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("'",
+            outHeaders.SetError(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("'",
               tag), "' table is mandatory"));
             return outHeaders;
           }
@@ -209,7 +209,7 @@ public class TTFParser {
         __dripsharpPrimary_263_27_0 = __dripsharpCaught_263_27_0;
         throw;
       } finally {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CloseResource(font,
+        global::DripSharp.Runtime.JavaCompat.CloseResource(font,
           __dripsharpPrimary_263_27_0);
       }
     }
@@ -297,7 +297,7 @@ public class TTFParser {
     table.setOffset(raf.ReadUnsignedInt());
     table.setLength(raf.ReadUnsignedInt());
     if (((table.GetLength() == 0)
-      && !global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(tag,
+      && !global::DripSharp.Runtime.JavaCompat.Equals(tag,
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable.Tag))) {
       return default!;
     }

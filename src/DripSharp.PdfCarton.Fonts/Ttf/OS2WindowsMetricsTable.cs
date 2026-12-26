@@ -473,7 +473,7 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
       this.winDescent = data.ReadUnsignedShort();
     } catch (global::System.IO.EndOfStreamException) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("EOF, probably some legacy TrueType font"));
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("EOF, probably some legacy TrueType font"));
       base.Initialized = true;
       return;
     }
@@ -485,7 +485,7 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
         this.version = 0;
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.LOG,
           (global::System.Exception)ex,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Could not read all expected parts of version >= 1, setting version to 0"));
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("Could not read all expected parts of version >= 1, setting version to 0"));
         base.Initialized = true;
         return;
       }
@@ -501,7 +501,7 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
         this.version = 1;
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.LOG,
           (global::System.Exception)ex,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Could not read all expected parts of version >= 2, setting version to 1"));
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("Could not read all expected parts of version >= 2, setting version to 1"));
         base.Initialized = true;
         return;
       }

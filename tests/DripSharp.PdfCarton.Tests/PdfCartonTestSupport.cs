@@ -379,17 +379,17 @@ internal static class Support
     internal static int ColorRgb(global::DripSharp.Runtime.JavaColor color) =>
         unchecked((int)(uint)(global::SkiaSharp.SKColor)color);
 
-    internal static global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage CreateCompatibleImage(
+    internal static global::DripSharp.Runtime.PdfCartonImage CreateCompatibleImage(
         int width, int height, int transparency) =>
         global::DripSharp.Runtime.PdfCartonFontCompat.CreateCompatibleImage(
             width, height, transparency);
 
-    internal static bool IsAlphaPremultiplied(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image) =>
+    internal static bool IsAlphaPremultiplied(global::DripSharp.Runtime.PdfCartonImage image) =>
         image.AlphaType == global::SkiaSharp.SKAlphaType.Premul;
 
     // A copy of the region (the tests only read subimages).
-    internal static global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage Subimage(
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage source,
+    internal static global::DripSharp.Runtime.PdfCartonImage Subimage(
+        global::DripSharp.Runtime.PdfCartonImage source,
         int x,
         int y,
         int width,
@@ -399,7 +399,7 @@ internal static class Support
             (long)x + width > source.Width || (long)y + height > source.Height)
             throw new global::System.ArgumentException(
                 "Requested subimage is outside the source image.");
-        var result = new global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage(source.Info.WithSize(width, height));
+        var result = new global::DripSharp.Runtime.PdfCartonImage(source.Info.WithSize(width, height));
         var from = source.GetPixelSpan();
         var to = result.GetPixelSpan();
         var rowLength = width * source.BytesPerPixel;
@@ -413,7 +413,7 @@ internal static class Support
     }
 
     internal static global::DripSharp.Runtime.JavaRaster CopyImageData(
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage source,
+        global::DripSharp.Runtime.PdfCartonImage source,
         global::DripSharp.Runtime.JavaRaster? destination)
     {
         global::DripSharp.Runtime.JavaRaster sourceRaster =
@@ -463,7 +463,7 @@ internal static class Support
             "Unsupported rectangular raster data layout.", nameof(values));
     }
 
-    internal static global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage ReadImage(global::System.Uri uri)
+    internal static global::DripSharp.Runtime.PdfCartonImage ReadImage(global::System.Uri uri)
     {
         using global::System.IO.Stream input = uri.IsFile
             ? global::System.IO.File.OpenRead(uri.LocalPath)
@@ -472,7 +472,7 @@ internal static class Support
     }
 
     internal static bool WriteImage(
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image,
+        global::DripSharp.Runtime.PdfCartonImage image,
         string format,
         global::DripSharp.Runtime.JavaFile destination)
     {
@@ -493,7 +493,7 @@ internal static class Support
     }
 
     internal static bool WriteImage(
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image,
+        global::DripSharp.Runtime.PdfCartonImage image,
         string format,
         global::System.IO.Stream output)
     {

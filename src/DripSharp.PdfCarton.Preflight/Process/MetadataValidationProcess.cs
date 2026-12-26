@@ -158,7 +158,7 @@ public class MetadataValidationProcess
         "xapGImg:image decoded base64 content is not in JPEG format"));
       return;
     }
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim;
+    global::DripSharp.Runtime.PdfCartonImage bim;
     try {
       bim
         = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(binImage));

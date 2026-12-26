@@ -30,7 +30,7 @@ public class DataInputByteArray : global::DripSharp.PdfCarton.Fonts.Cff.DataInpu
       throw new global::System.IO.IOException("position is negative");
     }
     if ((position >= this.inputBuffer.Length)) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("New position is out of range ",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("New position is out of range ",
         position), " >= "), this.inputBuffer.Length));
     }
     this.bufferPosition = position;
@@ -55,7 +55,7 @@ public class DataInputByteArray : global::DripSharp.PdfCarton.Fonts.Cff.DataInpu
       throw new global::System.IO.IOException("offset is negative");
     }
     if ((unchecked((this.bufferPosition + offset)) >= this.inputBuffer.Length)) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Offset position is out of range ",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Offset position is out of range ",
         unchecked((this.bufferPosition + offset))), " >= "), this.inputBuffer.Length));
     }
     return (this.inputBuffer[unchecked((this.bufferPosition + offset))] & 255);
@@ -69,7 +69,7 @@ public class DataInputByteArray : global::DripSharp.PdfCarton.Fonts.Cff.DataInpu
       throw new global::System.IO.IOException("Premature end of buffer reached");
     }
     sbyte[] bytes = new sbyte[length];
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayCopy(this.inputBuffer,
+    global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.inputBuffer,
       this.bufferPosition, bytes, 0, length);
     this.bufferPosition += length;
     return bytes;

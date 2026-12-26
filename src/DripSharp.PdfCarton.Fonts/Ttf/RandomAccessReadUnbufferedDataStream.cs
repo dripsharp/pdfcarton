@@ -64,15 +64,15 @@ internal class RandomAccessReadUnbufferedDataStream
     try {
       return this.randomAccessRead.CreateView(this.randomAccessRead.GetPosition(), length);
     } catch (global::System.IO.IOException) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Assert(() => false, ()
-        => global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Please implement ",
+      global::DripSharp.Runtime.JavaCompat.Assert(() => false, ()
+        => global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Please implement ",
         ((object)(this.randomAccessRead)).GetType()), ".createView()"));
       return default!;
     }
   }
 
   internal sealed class RandomAccessReadNonClosingInputStream
-  : global::DripSharp.PdfCarton.Runtime.Fonts.JavaInputStream {
+  : global::DripSharp.Runtime.JavaInputStream {
     internal readonly global::DripSharp.PdfCarton.IO.RandomAccessReadView randomAccessRead = null!;
 
     internal RandomAccessReadNonClosingInputStream(global::DripSharp.PdfCarton.IO.RandomAccessReadView randomAccessRead) {

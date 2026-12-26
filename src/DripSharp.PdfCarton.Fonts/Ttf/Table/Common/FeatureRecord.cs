@@ -29,7 +29,7 @@ public class FeatureRecord {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("FeatureRecord[featureTag=%s]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("FeatureRecord[featureTag=%s]",
       this.featureTag);
   }
 }

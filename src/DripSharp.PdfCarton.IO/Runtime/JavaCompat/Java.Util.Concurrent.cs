@@ -184,12 +184,7 @@ internal sealed class JavaFuture<T>
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaExecutorService
+public sealed class JavaExecutorService
 {
     private readonly object sync = new();
     private readonly List<Task> tasks = new();

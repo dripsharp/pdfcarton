@@ -31,11 +31,11 @@ public class ArrayProperty : global::DripSharp.PdfCarton.Xmp.Type.AbstractComple
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> allProperties
       = this.GetContainer().GetAllProperties();
     global::System.Collections.Generic.IList<string> retval
-      = new global::System.Collections.Generic.List<string>(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CollectionCount(allProperties));
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ForEach(allProperties, (tmp)
-      => global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(retval,
+      = new global::System.Collections.Generic.List<string>(global::DripSharp.Runtime.JavaCompat.CollectionCount(allProperties));
+    global::DripSharp.Runtime.JavaCompat.ForEach(allProperties, (tmp)
+      => global::DripSharp.Runtime.JavaCompat.Add(retval,
       ((global::DripSharp.PdfCarton.Xmp.Type.AbstractSimpleProperty)(tmp!)).GetStringValue()));
-    return global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.UnmodifiableList(retval);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(retval);
   }
 
   public override string GetNamespace() {

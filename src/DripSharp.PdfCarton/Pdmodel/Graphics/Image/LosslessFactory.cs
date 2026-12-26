@@ -14,7 +14,7 @@ public sealed class LosslessFactory {
   private LosslessFactory() {}
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject CreateFromImage(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image) {
+    global::DripSharp.Runtime.PdfCartonImage image) {
     if (global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.isGrayImage(image)) {
       return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.createFromGrayImage(image,
         document);
@@ -47,7 +47,7 @@ public sealed class LosslessFactory {
       document);
   }
 
-  private static bool isGrayImage(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image) {
+  private static bool isGrayImage(global::DripSharp.Runtime.PdfCartonImage image) {
     if ((global::DripSharp.Runtime.PdfCartonFontCompat.GetTransparency(image)
       != global::DripSharp.Runtime.PdfCartonTransparency.OPAQUE)) {
       return false;
@@ -65,7 +65,7 @@ public sealed class LosslessFactory {
     return false;
   }
 
-  private static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject createFromGrayImage(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image,
+  private static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject createFromGrayImage(global::DripSharp.Runtime.PdfCartonImage image,
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document) {
     int height = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image);
     int width = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image);
@@ -104,7 +104,7 @@ public sealed class LosslessFactory {
       global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceGray.Instance);
   }
 
-  private static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject createFromRGBImage(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image,
+  private static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject createFromRGBImage(global::DripSharp.Runtime.PdfCartonImage image,
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document) {
     int height = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image);
     int width = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image);
@@ -191,7 +191,7 @@ public sealed class LosslessFactory {
   internal class PredictorEncoder {
     internal readonly global::DripSharp.PdfCarton.Pdmodel.PDDocument document = null!;
 
-    internal readonly global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image = null!;
+    internal readonly global::DripSharp.Runtime.PdfCartonImage image = null!;
 
     internal readonly int componentsPerPixel = default;
 
@@ -232,7 +232,7 @@ public sealed class LosslessFactory {
     internal readonly sbyte[] tmpResultValues = null!;
 
     internal PredictorEncoder(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image) {
+      global::DripSharp.Runtime.PdfCartonImage image) {
       this.document = document;
       this.image = image;
       this.componentsPerPixel

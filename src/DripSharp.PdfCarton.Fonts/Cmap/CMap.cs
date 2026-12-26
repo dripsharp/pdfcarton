@@ -42,11 +42,11 @@ public class CMap {
 
   private readonly global::System.Collections.Generic.IDictionary<int,
     string> charToUnicodeMoreBytes
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, string>();
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, string>();
 
   private readonly global::System.Collections.Generic.IDictionary<int,
     global::System.Collections.Generic.IDictionary<int, int>> codeToCid
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int,
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
     global::System.Collections.Generic.IDictionary<int, int>>();
 
   private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange> codeToCidRanges
@@ -68,8 +68,8 @@ public class CMap {
   internal CMap() {}
 
   public virtual bool HasCIDMappings() {
-    return (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapIsEmpty(this.codeToCid)
-      || !global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(this.codeToCidRanges));
+    return (!global::DripSharp.Runtime.JavaCompat.MapIsEmpty(this.codeToCid)
+      || !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.codeToCidRanges));
   }
 
   public virtual bool HasUnicodeMappings() {
@@ -97,7 +97,7 @@ public class CMap {
     if ((length == 2)) {
       return this.charToUnicodeTwoBytes.Get(code);
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.charToUnicodeMoreBytes,
+    return global::DripSharp.Runtime.JavaCompat.MapGet(this.charToUnicodeMoreBytes,
       code);
   }
 
@@ -107,9 +107,9 @@ public class CMap {
 
   public virtual int ReadCode(global::System.IO.Stream @in) {
     sbyte[] bytes = new sbyte[this.maxCodeLength];
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(@in, bytes, 0,
+    global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in, bytes, 0,
       this.minCodeLength);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamMark(@in, this.maxCodeLength);
+    global::DripSharp.Runtime.JavaCompat.InputStreamMark(@in, this.maxCodeLength);
     for (int i__177_18 = unchecked((this.minCodeLength - 1)); (i__177_18 < this.maxCodeLength);
       i__177_18++) {
       int byteCount = unchecked((i__177_18 + 1));
@@ -118,24 +118,24 @@ public class CMap {
       }
       if ((byteCount < this.maxCodeLength)) {
         bytes[byteCount]
-          = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(@in)))));
+          = unchecked((sbyte)(unchecked((sbyte)(global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in)))));
       }
     }
     if (global::DripSharp.PdfCarton.Fonts.Cmap.CMap.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Warning)) {
       global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
       for (int i__192_22 = 0; (i__192_22 < this.maxCodeLength); ++i__192_22) {
-        sb.Append(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("0x%02X (%04o) ",
+        sb.Append(global::DripSharp.Runtime.JavaCompat.JavaStringFormat("0x%02X (%04o) ",
           bytes[i__192_22], bytes[i__192_22]));
       }
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cmap.CMap.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid character code sequence ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid character code sequence ",
         sb), "in CMap "), this.cmapName)));
     }
-    if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamMarkSupported(@in)) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamReset(@in);
+    if (global::DripSharp.Runtime.JavaCompat.InputStreamMarkSupported(@in)) {
+      global::DripSharp.Runtime.JavaCompat.InputStreamReset(@in);
     } else {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cmap.CMap.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("mark() and reset() not supported, ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("mark() and reset() not supported, ",
         unchecked((this.maxCodeLength - 1))), " bytes have been skipped")));
     }
     return global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(bytes, this.minCodeLength);
@@ -170,12 +170,12 @@ public class CMap {
     }
     int? cid = default!;
     global::System.Collections.Generic.IDictionary<int, int> codeToCidMap
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.codeToCid, code.Length);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.codeToCid, code.Length);
     if ((codeToCidMap != default!)) {
-      cid = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetNullable(codeToCidMap,
+      cid = global::DripSharp.Runtime.JavaCompat.MapGetNullable(codeToCidMap,
         global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(code));
     }
-    return ((cid! != default!) ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(cid!)
+    return ((cid! != default!) ? global::DripSharp.Runtime.JavaCompat.Unbox(cid!)
       : this.toCIDFromRanges(code));
   }
 
@@ -198,11 +198,11 @@ public class CMap {
     }
     int? cid = default!;
     global::System.Collections.Generic.IDictionary<int, int> codeToCidMap
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.codeToCid, length);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.codeToCid, length);
     if ((codeToCidMap != default!)) {
-      cid = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetNullable(codeToCidMap, code);
+      cid = global::DripSharp.Runtime.JavaCompat.MapGetNullable(codeToCidMap, code);
     }
-    return ((cid! != default!) ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(cid!)
+    return ((cid! != default!) ? global::DripSharp.Runtime.JavaCompat.Unbox(cid!)
       : this.toCIDFromRanges(code, length));
   }
 
@@ -233,14 +233,14 @@ public class CMap {
       global::System.Collections.Generic.IDictionary<string, sbyte[]> known
         = this.unicodeToByteCodes;
       if ((known != default!)) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(known, unicode,
+        global::DripSharp.Runtime.JavaCompat.MapPut(known, unicode,
           global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.ToBytes(code, codes.Length));
       }
     } else {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cmap.CMap.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Mappings with more than 4 bytes aren't supported yet"));
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("Mappings with more than 4 bytes aren't supported yet"));
     }
-    if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(global::DripSharp.PdfCarton.Fonts.Cmap.CMap.SPACE,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Fonts.Cmap.CMap.SPACE,
       unicode)) {
       this.spaceMapping = global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(codes);
     }
@@ -258,7 +258,7 @@ public class CMap {
       if ((length == 2)) {
         this.charToUnicodeTwoBytes.Put(code, unicode);
       } else {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.charToUnicodeMoreBytes,
+        global::DripSharp.Runtime.JavaCompat.MapPut(this.charToUnicodeMoreBytes,
           code, unicode);
       }
     }
@@ -274,12 +274,12 @@ public class CMap {
   private global::System.Collections.Generic.IDictionary<string, sbyte[]> getUnicodeToByteCodes() {
     global::System.Collections.Generic.IDictionary<string, sbyte[]> map = this.unicodeToByteCodes;
     if ((map == default!)) {
-      map = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string,
+      map = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
         sbyte[]>();
       foreach (CodeRun run in this.codeRuns) {
         for (int i = 0; (i < run.Count); i++) {
           int code = unchecked((run.Start + i));
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(map, this.ToUnicode(code,
+          global::DripSharp.Runtime.JavaCompat.MapPut(map, this.ToUnicode(code,
             run.Length), global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.ToBytes(code,
             run.Length));
         }
@@ -303,22 +303,22 @@ public class CMap {
   }
 
   public virtual sbyte[] GetCodesFromUnicode(string unicode) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.getUnicodeToByteCodes(),
+    return global::DripSharp.Runtime.JavaCompat.MapGet(this.getUnicodeToByteCodes(),
       unicode);
   }
 
   internal virtual void addCIDMapping(sbyte[] code, int cid) {
     global::System.Collections.Generic.IDictionary<int, int> codeToCidMap
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.codeToCid, code.Length);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.codeToCid, code.Length);
     if ((codeToCidMap == default!)) {
-      codeToCidMap = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int,
+      codeToCidMap = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
         int>();
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.codeToCid, code.Length,
+      global::DripSharp.Runtime.JavaCompat.MapPut(this.codeToCid, code.Length,
         codeToCidMap);
       this.minCidLength = global::System.Math.Min(this.minCidLength, code.Length);
       this.maxCidLength = global::System.Math.Max(this.maxCidLength, code.Length);
     }
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(codeToCidMap,
+    global::DripSharp.Runtime.JavaCompat.MapPut(codeToCidMap,
       global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(code), cid);
   }
 
@@ -330,13 +330,13 @@ public class CMap {
   private void addCIDRange(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange> cidRanges,
     int from, int to, int cid, int length) {
     global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange lastRange = default!;
-    if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(cidRanges)) {
-      lastRange = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(cidRanges,
-        unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(cidRanges)
+    if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(cidRanges)) {
+      lastRange = global::DripSharp.Runtime.JavaCompat.ListGet(cidRanges,
+        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(cidRanges)
         - 1)));
     }
     if (((lastRange! == default!) || !(lastRange!.Extend(from, to, cid, length)))) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(cidRanges,
+      global::DripSharp.Runtime.JavaCompat.Add(cidRanges,
         new global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange(from, to, cid, length));
       this.minCidLength = global::System.Math.Min(this.minCidLength, length);
       this.maxCidLength = global::System.Math.Max(this.maxCidLength, length);
@@ -344,27 +344,27 @@ public class CMap {
   }
 
   internal virtual void addCodespaceRange(global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange range) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.codespaceRanges, range);
+    global::DripSharp.Runtime.JavaCompat.Add(this.codespaceRanges, range);
     this.maxCodeLength = global::System.Math.Max(this.maxCodeLength, range.GetCodeLength());
     this.minCodeLength = global::System.Math.Min(this.minCodeLength, range.GetCodeLength());
   }
 
   internal virtual void useCmap(global::DripSharp.PdfCarton.Fonts.Cmap.CMap cmap) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(cmap.codespaceRanges,
+    global::DripSharp.Runtime.JavaCompat.ForEach(cmap.codespaceRanges,
       this.addCodespaceRange);
     if (cmap.HasUnicodeMappings()) {
       this.useStrings(cmap);
     }
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(cmap.codeToCid, (key, value) => {
+    global::DripSharp.Runtime.JavaCompat.ForEach(cmap.codeToCid, (key, value) => {
         global::System.Collections.Generic.IDictionary<int, int> existingMapping
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPutIfAbsent(this.codeToCid, key,
+        = global::DripSharp.Runtime.JavaCompat.MapPutIfAbsent(this.codeToCid, key,
         value);
         if ((existingMapping != default!)) {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPutAll(existingMapping,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CastDictionary<int, int>(value));
+          global::DripSharp.Runtime.JavaCompat.MapPutAll(existingMapping,
+          global::DripSharp.Runtime.JavaCompat.CastDictionary<int, int>(value));
         }
       });
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AddAll(this.codeToCidRanges,
+    global::DripSharp.Runtime.JavaCompat.AddAll(this.codeToCidRanges,
       cmap.codeToCidRanges);
     this.maxCodeLength = global::System.Math.Max(this.maxCodeLength, cmap.maxCodeLength);
     this.minCodeLength = global::System.Math.Min(this.minCodeLength, cmap.minCodeLength);
@@ -378,20 +378,20 @@ public class CMap {
     foreach (int code in cmap.getCodes(1)) {
       string unicode = cmap.ToUnicode(code, 1);
       this.addCode(code, 1, unicode);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(known, unicode,
+      global::DripSharp.Runtime.JavaCompat.MapPut(known, unicode,
         new sbyte[] { unchecked((sbyte)(code % 255)) });
     }
     foreach (int code in cmap.getCodes(2)) {
       string unicode = cmap.ToUnicode(code, 2);
       this.addCode(code, 2, unicode);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(known, unicode,
+      global::DripSharp.Runtime.JavaCompat.MapPut(known, unicode,
         new sbyte[] { unchecked((sbyte)(code >> 8)), unchecked((sbyte)code) });
     }
     foreach (global::System.Collections.Generic.KeyValuePair<int,
       string> mapping in cmap.charToUnicodeMoreBytes) {
       int length = ((mapping.Key <= 16777215) ? 3 : 4);
       this.addCode(mapping.Key, length, mapping.Value);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(known, mapping.Value,
+      global::DripSharp.Runtime.JavaCompat.MapPut(known, mapping.Value,
         global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.ToBytes(mapping.Key, length));
     }
   }

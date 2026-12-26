@@ -52,7 +52,7 @@ public class GlyphTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
         __dripsharpPrimary_83_37_0 = __dripsharpCaught_83_37_0;
         throw;
       } finally {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CloseResource(read,
+        global::DripSharp.Runtime.JavaCompat.CloseResource(read,
           __dripsharpPrimary_83_37_0);
       }
     }
@@ -101,7 +101,7 @@ public class GlyphTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
 
   private global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData getGlyphData(int gid, int level) {
     if ((level > this.maxp.GetMaxComponentDepth())) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("composite glyph maximum level (",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("composite glyph maximum level (",
         this.maxp.GetMaxComponentDepth()), ") reached"));
     }
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData glyph

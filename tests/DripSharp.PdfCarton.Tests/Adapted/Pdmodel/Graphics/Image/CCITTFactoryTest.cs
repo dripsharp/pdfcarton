@@ -30,7 +30,7 @@ public class CCITTFactoryTest {
           287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "tiff"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceGray.Instance.GetName()));
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim3
+        global::DripSharp.Runtime.PdfCartonImage bim3
           = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           tiffG3Path)));
         global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.CheckIdent(bim3,
@@ -65,7 +65,7 @@ public class CCITTFactoryTest {
           287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "tiff"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceGray.Instance.GetName()));
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim4
+        global::DripSharp.Runtime.PdfCartonImage bim4
           = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           tiffG3Path)));
         global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.CheckIdent(bim4,
@@ -147,7 +147,7 @@ public class CCITTFactoryTest {
               if ((ximage == default!)) {
                 break;
               }
-              global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+              global::DripSharp.Runtime.PdfCartonImage bim
                 = imageReader.Read(pdfPageNum, null);
               global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.Validate(ximage, 1,
                 global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim),
@@ -228,7 +228,7 @@ public class CCITTFactoryTest {
         = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
       global::System.Exception __dripsharpPrimary_171_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+        global::DripSharp.Runtime.PdfCartonImage bim
           = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           tiffG4Path)));
         global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject ximage3
@@ -293,7 +293,7 @@ public class CCITTFactoryTest {
         = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
       global::System.Exception __dripsharpPrimary_197_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+        global::DripSharp.Runtime.PdfCartonImage bim
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(343, 287,
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_BYTE_BINARY);
         global::DripSharp.Testing.JavaAssertions.NotEqual(unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim),
@@ -481,7 +481,7 @@ public class CCITTFactoryTest {
           2232, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "tiff"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceGray.Instance.GetName()));
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+        global::DripSharp.Runtime.PdfCartonImage bim
           = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(ba));
         global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.CheckIdent(bim,
           ximg.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));

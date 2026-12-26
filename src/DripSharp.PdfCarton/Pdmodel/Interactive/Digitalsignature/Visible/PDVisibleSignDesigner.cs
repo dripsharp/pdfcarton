@@ -21,7 +21,7 @@ public class PDVisibleSignDesigner {
 
   private float __field_pageWidth = default;
 
-  private global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image = null!;
+  private global::DripSharp.Runtime.PdfCartonImage image = null!;
 
   private string __field_signatureFieldName = "sig";
 
@@ -52,19 +52,19 @@ public class PDVisibleSignDesigner {
   }
 
   public PDVisibleSignDesigner(string filename,
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image, int page) {
+    global::DripSharp.Runtime.PdfCartonImage image, int page) {
     this.setImage(image);
     this.calculatePageSizeFromFile(filename, page);
   }
 
   public PDVisibleSignDesigner(global::DripSharp.PdfCarton.IO.RandomAccessRead documentSource,
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image, int page) {
+    global::DripSharp.Runtime.PdfCartonImage image, int page) {
     this.setImage(image);
     this.calculatePageSizeFromRandomAccessRead(documentSource, page);
   }
 
   public PDVisibleSignDesigner(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image, int page) {
+    global::DripSharp.Runtime.PdfCartonImage image, int page) {
     this.setImage(image);
     this.calculatePageSize(document, page);
   }
@@ -268,7 +268,7 @@ public class PDVisibleSignDesigner {
     return this;
   }
 
-  public virtual global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetImage() {
+  public virtual global::DripSharp.Runtime.PdfCartonImage GetImage() {
     return this.image;
   }
 
@@ -277,7 +277,7 @@ public class PDVisibleSignDesigner {
     this.setImage(global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(stream));
   }
 
-  private void setImage(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image) {
+  private void setImage(global::DripSharp.Runtime.PdfCartonImage image) {
     this.image = image;
     this.imageHeight = (float)(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image));
     this.imageWidth = (float)(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image));

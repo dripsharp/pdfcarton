@@ -318,11 +318,11 @@ public class XMPBasicSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType>();
       foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField abstractField in tmp) {
         if ((abstractField is global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType)) {
-          global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(thumbs,
+          global::DripSharp.Runtime.JavaCompat.Add(thumbs,
             (global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType)(abstractField!));
         } else {
-          throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("Thumbnail expected and ",
-            global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ClassName(((object)(abstractField)).GetType(),
+          throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Thumbnail expected and ",
+            global::DripSharp.Runtime.JavaCompat.ClassName(((object)(abstractField)).GetType(),
             "DripSharp.PdfCarton.Xmp", "org.apache.xmpbox")), " found."));
         }
       }

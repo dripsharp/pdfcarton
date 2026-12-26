@@ -120,17 +120,17 @@ public sealed class OpenTypeScript {
         new object[] { "Vai", new string[] { "vai " } }, new object[] { "Warang_Citi",
           new string[] { "wara" } }, new object[] { "Yi", new string[] { "yi  " } } };
       global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.UNICODE_SCRIPT_TO_OPENTYPE_TAG_MAP
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string,
+        = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
         string[]>(table.Length);
       foreach (object[] array in table) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.UNICODE_SCRIPT_TO_OPENTYPE_TAG_MAP,
+        global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.UNICODE_SCRIPT_TO_OPENTYPE_TAG_MAP,
           (string)(array[0]!), (string[])(array[1]!));
       }
     } {
       string path = "/org/apache/fontbox/unicode/Scripts.txt";
       try { {
           global::System.IO.Stream resourceAsStream
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassGetResourceAsStream(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript),
+            = global::DripSharp.Runtime.JavaCompat.ClassGetResourceAsStream(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript),
             path);
           global::System.Exception __dripsharpPrimary_223_26_0 = null!;
           try {
@@ -142,22 +142,22 @@ public sealed class OpenTypeScript {
               __dripsharpPrimary_224_26_0 = __dripsharpCaught_224_26_0;
               throw;
             } finally {
-              global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CloseResource(input,
+              global::DripSharp.Runtime.JavaCompat.CloseResource(input,
                 __dripsharpPrimary_224_26_0);
             }
           } catch (global::System.Exception __dripsharpCaught_223_26_0) {
             __dripsharpPrimary_223_26_0 = __dripsharpCaught_223_26_0;
             throw;
           } finally {
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CloseResource(resourceAsStream,
+            global::DripSharp.Runtime.JavaCompat.CloseResource(resourceAsStream,
               __dripsharpPrimary_223_26_0);
           }
         }
       } catch (global::System.IO.IOException e) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.LOG,
           (global::System.Exception)e,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Could not parse Scripts.txt, mirroring char map will be empty: ",
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ExceptionMessage(e))));
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Could not parse Scripts.txt, mirroring char map will be empty: ",
+          global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e))));
       }
     }
   }
@@ -172,12 +172,12 @@ public sealed class OpenTypeScript {
 
   private static void parseScriptsFile(global::System.IO.Stream inputStream) {
     global::System.Collections.Generic.IDictionary<int[], string> unicodeRanges
-      = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaTreeMap<int[],
+      = new global::DripSharp.Runtime.JavaTreeMap<int[],
       string>(global::System.Collections.Generic.Comparer<int[]>.Create((o1, o2)
-      => global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompareInt(o1[0], o2[0]))); {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaLineNumberReader rd
-        = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaLineNumberReader(new global::System.IO.StreamReader(inputStream,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.USASCII));
+      => global::DripSharp.Runtime.JavaCompat.CompareInt(o1[0], o2[0]))); {
+      global::DripSharp.Runtime.JavaLineNumberReader rd
+        = new global::DripSharp.Runtime.JavaLineNumberReader(new global::System.IO.StreamReader(inputStream,
+        global::DripSharp.Runtime.JavaStandardCharsets.USASCII));
       global::System.Exception __dripsharpPrimary_242_31_0 = null!;
       try {
         int[] lastRange = new int[] { int.MinValue, int.MinValue };
@@ -187,42 +187,42 @@ public sealed class OpenTypeScript {
           if ((s == default!)) {
             break;
           }
-          int comment = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringIndexOf(s,
+          int comment = global::DripSharp.Runtime.JavaCompat.StringIndexOf(s,
             (int)('#'));
           if ((comment != unchecked(-1))) {
-            s = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringSubstring(s, 0, comment);
+            s = global::DripSharp.Runtime.JavaCompat.StringSubstring(s, 0, comment);
           }
           if ((s.Length < 2)) {
             continue;
           }
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaStringTokenizer st
-            = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaStringTokenizer(s, ";");
+          global::DripSharp.Runtime.JavaStringTokenizer st
+            = new global::DripSharp.Runtime.JavaStringTokenizer(s, ";");
           int nFields = st.countTokens();
           if ((nFields < 2)) {
             continue;
           }
           string characters
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringTrim(st.nextToken());
+            = global::DripSharp.Runtime.JavaCompat.StringTrim(st.nextToken());
           string script
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringTrim(st.nextToken());
+            = global::DripSharp.Runtime.JavaCompat.StringTrim(st.nextToken());
           int[] range = new int[2];
           int rangeDelim = characters.IndexOf("..", global::System.StringComparison.Ordinal);
           if ((rangeDelim == unchecked(-1))) {
             range[0] = (range[1]
-              = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(characters, 16));
+              = global::DripSharp.Runtime.JavaCompat.ParseInt(characters, 16));
           } else {
             range[0]
-              = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringSubstring(characters,
+              = global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.Runtime.JavaCompat.StringSubstring(characters,
               0, rangeDelim), 16);
             range[1]
-              = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(characters.Substring(unchecked((rangeDelim
+              = global::DripSharp.Runtime.JavaCompat.ParseInt(characters.Substring(unchecked((rangeDelim
               + 2))), 16);
           }
           if (((range[0] == unchecked((lastRange[1] + 1)))
-            && global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(script, lastScript!))) {
+            && global::DripSharp.Runtime.JavaCompat.Equals(script, lastScript!))) {
             lastRange[1] = range[1];
           } else {
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(unicodeRanges, range,
+            global::DripSharp.Runtime.JavaCompat.MapPut(unicodeRanges, range,
               script);
             lastRange = range;
             lastScript = script;
@@ -232,17 +232,17 @@ public sealed class OpenTypeScript {
         __dripsharpPrimary_242_31_0 = __dripsharpCaught_242_31_0;
         throw;
       } finally {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CloseResource(rd,
+        global::DripSharp.Runtime.JavaCompat.CloseResource(rd,
           __dripsharpPrimary_242_31_0);
       }
     }
     global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.unicodeRangeStarts
-      = new int[global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapCount(unicodeRanges)];
+      = new int[global::DripSharp.Runtime.JavaCompat.MapCount(unicodeRanges)];
     global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.unicodeRangeScripts
-      = new string[global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapCount(unicodeRanges)];
+      = new string[global::DripSharp.Runtime.JavaCompat.MapCount(unicodeRanges)];
     int i = 0;
-    foreach (global::DripSharp.PdfCarton.Runtime.Fonts.JavaMapEntry<int[],
-      string> e in global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapEntrySet(unicodeRanges)) {
+    foreach (global::DripSharp.Runtime.JavaMapEntry<int[],
+      string> e in global::DripSharp.Runtime.JavaCompat.MapEntrySet(unicodeRanges)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.unicodeRangeStarts[i] = e.Key[0];
       global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.unicodeRangeScripts[i] = e.Value;
       i++;
@@ -251,12 +251,12 @@ public sealed class OpenTypeScript {
 
   private static string getUnicodeScript(int codePoint) {
     global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.ensureValidCodePoint(codePoint);
-    int type = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CharacterType(codePoint);
+    int type = global::DripSharp.Runtime.JavaCompat.CharacterType(codePoint);
     if ((type == (int)(0))) {
       return global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.Unknown;
     }
     int scriptIndex
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.BinarySearch(global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.unicodeRangeStarts,
+      = global::DripSharp.Runtime.JavaCompat.BinarySearch(global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.unicodeRangeStarts,
       codePoint);
     if ((scriptIndex < 0)) {
       scriptIndex = unchecked((unchecked(-scriptIndex) - 2));
@@ -268,13 +268,13 @@ public sealed class OpenTypeScript {
     global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.ensureValidCodePoint(codePoint);
     string unicode
       = global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.getUnicodeScript(codePoint);
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.UNICODE_SCRIPT_TO_OPENTYPE_TAG_MAP,
+    return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeScript.UNICODE_SCRIPT_TO_OPENTYPE_TAG_MAP,
       unicode);
   }
 
   private static void ensureValidCodePoint(int codePoint) {
     if (((codePoint < 0) || (codePoint > 0x10ffff))) {
-      throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid codepoint: ",
+      throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid codepoint: ",
         codePoint));
     }
   }

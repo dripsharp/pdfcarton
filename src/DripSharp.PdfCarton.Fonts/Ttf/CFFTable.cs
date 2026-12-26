@@ -22,7 +22,7 @@ public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     sbyte[] bytes = data.Read((int)((int)(this.GetLength())));
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser parser
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser();
-    this.cffFont = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(parser.Parse(bytes,
+    this.cffFont = global::DripSharp.Runtime.JavaCompat.ListGet(parser.Parse(bytes,
       new global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.CFFBytesource(ttf)), 0);
     base.Initialized = true;
   }
@@ -38,7 +38,7 @@ public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
         if ((subReader != default!)) {
           reader = subReader;
         } else {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Assert(() => false, ()
+          global::DripSharp.Runtime.JavaCompat.Assert(() => false, ()
             => "It is inefficient to read TTFDataStream into an array");
           sbyte[] bytes = data.Read((int)((int)(this.GetLength())));
           reader = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bytes);
@@ -49,7 +49,7 @@ public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
         __dripsharpPrimary_65_31_0 = __dripsharpCaught_65_31_0;
         throw;
       } finally {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CloseResource(subReader,
+        global::DripSharp.Runtime.JavaCompat.CloseResource(subReader,
           __dripsharpPrimary_65_31_0);
       }
     }
@@ -67,7 +67,7 @@ public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     }
 
     public virtual sbyte[] GetBytes() {
-      return this.ttf.GetTableBytes(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.ttf.GetTableMap(),
+      return this.ttf.GetTableBytes(global::DripSharp.Runtime.JavaCompat.MapGet(this.ttf.GetTableMap(),
         global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.Tag));
     }
   }

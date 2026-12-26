@@ -343,7 +343,7 @@ public abstract class PDFStreamEngine {
     if ((rectangle != default!)) {
       global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDGraphicsState graphicsState
         = this.GetGraphicsState();
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D clip
+      global::DripSharp.Runtime.JavaPath2D clip
         = rectangle.Transform(graphicsState.GetCurrentTransformationMatrix());
       graphicsState.IntersectClippingPath(clip);
     }

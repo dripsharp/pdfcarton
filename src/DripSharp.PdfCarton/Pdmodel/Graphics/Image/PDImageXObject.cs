@@ -12,7 +12,7 @@ public sealed class PDImageXObject : global::DripSharp.PdfCarton.Pdmodel.Graphic
 global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  private global::DripSharp.Runtime.JavaSoftReference<global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage> cachedImage
+  private global::DripSharp.Runtime.JavaSoftReference<global::DripSharp.Runtime.PdfCartonImage> cachedImage
     = null!;
 
   private global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace colorSpace = null!;
@@ -23,7 +23,7 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
 
   private bool jpxValuesInitialized;
 
-  private global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage jpxSMask;
+  private global::DripSharp.Runtime.PdfCartonImage jpxSMask;
 
   private readonly global::DripSharp.PdfCarton.Pdmodel.PDResources resources = null!;
 
@@ -154,7 +154,7 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
     if (((global::DripSharp.Runtime.JavaCompat.Equals("gif", ext)
       || global::DripSharp.Runtime.JavaCompat.Equals("bmp", ext))
       || global::DripSharp.Runtime.JavaCompat.Equals("png", ext))) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+      global::DripSharp.Runtime.PdfCartonImage bim
         = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(file);
       return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.CreateFromImage(doc,
         bim);
@@ -228,7 +228,7 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
     if ((((fileType! == global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Bmp)
       || (fileType! == global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Gif))
       || (fileType! == global::DripSharp.PdfCarton.Util.Filetypedetector.FileType.Png))) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+      global::DripSharp.Runtime.PdfCartonImage bim
         = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(file);
       return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.CreateFromImage(doc,
         bim);
@@ -283,7 +283,7 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
       }
       global::System.IO.MemoryStream bais
         = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(byteArray);
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+      global::DripSharp.Runtime.PdfCartonImage bim
         = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(bais);
       return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.CreateFromImage(document,
         bim);
@@ -313,21 +313,21 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
     this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.StructParent, key);
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetImage() {
+  public global::DripSharp.Runtime.PdfCartonImage GetImage() {
     return this.GetImage((global::SkiaSharp.SKRectI)default!, 1);
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetImage(global::SkiaSharp.SKRectI region,
+  public global::DripSharp.Runtime.PdfCartonImage GetImage(global::SkiaSharp.SKRectI region,
     int subsampling) {
     if ((((region == default!) && (subsampling == this.cachedImageSubsampling)) && (this.cachedImage
       != default!))) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage cached = this.cachedImage.Get();
+      global::DripSharp.Runtime.PdfCartonImage cached = this.cachedImage.Get();
       if ((cached != default!)) {
         return cached;
       }
     }
     this.initJPXValues();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image;
+    global::DripSharp.Runtime.PdfCartonImage image;
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject softMask = this.GetSoftMask();
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject mask = this.GetMask();
     if ((this.jpxSMask != default!)) {
@@ -357,12 +357,12 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
     if (((region == default!) && (subsampling <= this.cachedImageSubsampling))) {
       this.cachedImageSubsampling = subsampling;
       this.cachedImage
-        = new global::DripSharp.Runtime.JavaSoftReference<global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage>(image);
+        = new global::DripSharp.Runtime.JavaSoftReference<global::DripSharp.Runtime.PdfCartonImage>(image);
     }
     return image;
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetRawImage() {
+  public global::DripSharp.Runtime.PdfCartonImage GetRawImage() {
     return this.GetColorSpace().ToRawImage(this.GetRawRaster());
   }
 
@@ -386,7 +386,7 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
     return matte!;
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetStencilImage(global::DripSharp.Runtime.JavaPaint paint) {
+  public global::DripSharp.Runtime.PdfCartonImage GetStencilImage(global::DripSharp.Runtime.JavaPaint paint) {
     if (!(this.IsStencil())) {
       throw new global::System.InvalidOperationException("Image is not a stencil");
     }
@@ -394,18 +394,18 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
       paint);
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetOpaqueImage() {
+  public global::DripSharp.Runtime.PdfCartonImage GetOpaqueImage() {
     return this.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1);
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetOpaqueImage(global::SkiaSharp.SKRectI region,
+  public global::DripSharp.Runtime.PdfCartonImage GetOpaqueImage(global::SkiaSharp.SKRectI region,
     int subsampling) {
     return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.SampledImageReader.GetRGBImage(this,
       region, subsampling, (global::DripSharp.PdfCarton.Cos.COSArray)default!);
   }
 
-  private global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage applyMask(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image,
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage mask, bool interpolateMask,
+  private global::DripSharp.Runtime.PdfCartonImage applyMask(global::DripSharp.Runtime.PdfCartonImage image,
+    global::DripSharp.Runtime.PdfCartonImage mask, bool interpolateMask,
     bool isSoft, float[] matte) {
     if ((mask == default!)) {
       return image;
@@ -543,7 +543,7 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
     }
   }
 
-  private static global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage scaleImage(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image,
+  private static global::DripSharp.Runtime.PdfCartonImage scaleImage(global::DripSharp.Runtime.PdfCartonImage image,
     int width, int height, int type, bool interpolate) {
     // An image and a mask that are each within the limit can need more than it together.
     global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(width, height);
@@ -552,7 +552,7 @@ global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImage {
     bool largeScale = (unchecked((width * height)) > unchecked((unchecked((3000 * 3000)) * ((type
       == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_BYTE_GRAY) ? 3 : 1))));
     interpolate &= ((imgWidth != width) || (imgHeight != height));
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image2
+    global::DripSharp.Runtime.PdfCartonImage image2
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(width, height, type);
     if (interpolate) {
       global::SkiaSharp.SKMatrix af

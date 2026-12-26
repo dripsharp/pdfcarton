@@ -8,7 +8,7 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace DripSharp.PdfCarton.Runtime.Fonts
+namespace DripSharp.Runtime
 {
     /// <summary>
     /// Provides a mapped view of an underlying slice, selecting arbitrary indices

@@ -298,9 +298,9 @@ public class OverlayTest {
           global::DripSharp.Testing.JavaAssertions.Equal(modelDocument.GetNumberOfPages(),
             resultDocument.GetNumberOfPages(), null);
           for (int page = 0; (page < modelDocument.GetNumberOfPages()); ++page) {
-            global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage modelImage
+            global::DripSharp.Runtime.PdfCartonImage modelImage
               = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(modelDocument).RenderImage(page);
-            global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage resultImage
+            global::DripSharp.Runtime.PdfCartonImage resultImage
               = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(resultDocument).RenderImage(page);
             global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(modelImage),
               global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(resultImage), null);

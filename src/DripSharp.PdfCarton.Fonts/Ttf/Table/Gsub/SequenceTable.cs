@@ -27,9 +27,9 @@ public class SequenceTable {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("SequenceTable{",
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("SequenceTable{",
       "glyphCount="), this.glyphCount), ", substituteGlyphIDs="),
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayToString(this.substituteGlyphIDs)),
+      global::DripSharp.Runtime.JavaCompat.ArrayToString(this.substituteGlyphIDs)),
       '}');
   }
 }

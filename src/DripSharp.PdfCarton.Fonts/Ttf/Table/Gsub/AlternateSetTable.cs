@@ -27,9 +27,9 @@ public class AlternateSetTable {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("AlternateSetTable{",
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("AlternateSetTable{",
       "glyphCount="), this.glyphCount), ", alternateGlyphIDs="),
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayToString(this.alternateGlyphIDs)),
+      global::DripSharp.Runtime.JavaCompat.ArrayToString(this.alternateGlyphIDs)),
       '}');
   }
 }

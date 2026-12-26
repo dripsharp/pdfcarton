@@ -27,9 +27,9 @@ public class LookupTypeSingleSubstFormat2
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("LookupTypeSingleSubstFormat2[substFormat=%d,substituteGlyphIDs=%s]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("LookupTypeSingleSubstFormat2[substFormat=%d,substituteGlyphIDs=%s]",
       this.GetSubstFormat(),
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayToString(this.substituteGlyphIDs));
+      global::DripSharp.Runtime.JavaCompat.ArrayToString(this.substituteGlyphIDs));
   }
 
   static LookupTypeSingleSubstFormat2() {

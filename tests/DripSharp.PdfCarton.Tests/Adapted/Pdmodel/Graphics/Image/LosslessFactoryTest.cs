@@ -14,7 +14,7 @@ public class LosslessFactoryTest {
   internal virtual void testCreateLosslessFromImageRGB() {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+    global::DripSharp.Runtime.PdfCartonImage image
       = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject ximage1
@@ -28,7 +28,7 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.CheckIdent(image,
       ximage1.GetImage());
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage grayImage
+    global::DripSharp.Runtime.PdfCartonImage grayImage
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image),
       global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_BYTE_GRAY);
@@ -47,7 +47,7 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceGray.Instance.GetName()));
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.CheckIdent(grayImage,
       ximage2.GetImage());
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bitonalImage
+    global::DripSharp.Runtime.PdfCartonImage bitonalImage
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image),
       global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_BYTE_BINARY);
@@ -102,12 +102,12 @@ public class LosslessFactoryTest {
   internal virtual void testCreateLosslessFromImageINT_ARGB() {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+    global::DripSharp.Runtime.PdfCartonImage image
       = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
     int w = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image);
     int h = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage argbImage
+    global::DripSharp.Runtime.PdfCartonImage argbImage
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(w, h,
       global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB);
     global::DripSharp.Runtime.PdfCartonGraphics2D ag
@@ -163,12 +163,12 @@ public class LosslessFactoryTest {
   internal virtual void testCreateLosslessFromImage4BYTE_ABGR() {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+    global::DripSharp.Runtime.PdfCartonImage image
       = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
     int w = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image);
     int h = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage argbImage
+    global::DripSharp.Runtime.PdfCartonImage argbImage
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(w, h,
       global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_4BYTE_ABGR);
     global::DripSharp.Runtime.PdfCartonGraphics2D ag
@@ -215,12 +215,12 @@ public class LosslessFactoryTest {
   internal virtual void testCreateLosslessFromImageUSHORT_555_RGB() {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+    global::DripSharp.Runtime.PdfCartonImage image
       = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
     int w = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image);
     int h = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage rgbImage
+    global::DripSharp.Runtime.PdfCartonImage rgbImage
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(w, h,
       global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB);
     global::DripSharp.Runtime.PdfCartonGraphics2D ag
@@ -256,7 +256,7 @@ public class LosslessFactoryTest {
   internal virtual void testCreateLosslessFromTransparentGIF() {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+    global::DripSharp.Runtime.PdfCartonImage image
       = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "gif.gif")));
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.PdfCartonTransparency.BITMASK,
@@ -290,7 +290,7 @@ public class LosslessFactoryTest {
   internal virtual void testCreateLosslessFromTransparent1BitGIF() {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+    global::DripSharp.Runtime.PdfCartonImage image
       = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "gif-1bit-transparent.gif")));
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.PdfCartonTransparency.BITMASK,
@@ -326,7 +326,7 @@ public class LosslessFactoryTest {
   internal virtual void testCreateLosslessFromGovdocs032163() {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+    global::DripSharp.Runtime.PdfCartonImage image
       = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/imgs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBOX-4184-032163.jpg")));
@@ -346,8 +346,8 @@ public class LosslessFactoryTest {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4184-032163.pdf"));
   }
 
-  private void checkIdentRGB(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage expectedImage,
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage actualImage) {
+  private void checkIdentRGB(global::DripSharp.Runtime.PdfCartonImage expectedImage,
+    global::DripSharp.Runtime.PdfCartonImage actualImage) {
     string errMsg = "";
     int w = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(expectedImage);
     int h = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(expectedImage);
@@ -373,7 +373,7 @@ public class LosslessFactoryTest {
     }
   }
 
-  internal static void checkIdentRaw(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage expectedImage,
+  internal static void checkIdentRaw(global::DripSharp.Runtime.PdfCartonImage expectedImage,
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject actualImage) {
     global::DripSharp.Runtime.JavaRaster expectedRaster
       = global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(expectedImage);
@@ -424,7 +424,7 @@ public class LosslessFactoryTest {
       try {
         int width = 257;
         int height = 256;
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage argbImage
+        global::DripSharp.Runtime.PdfCartonImage argbImage
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(width, height, imageType);
         global::DripSharp.Runtime.PdfCartonGraphics2D g
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateGraphics(argbImage);
@@ -491,7 +491,7 @@ public class LosslessFactoryTest {
         global::DripSharp.Testing.JavaAssertions.Equal(2,
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.ColorCount(ximage.GetSoftMask().GetImage()),
           null);
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage maskImage
+        global::DripSharp.Runtime.PdfCartonImage maskImage
           = ximage.GetSoftMask().GetImage();
         global::DripSharp.Testing.JavaAssertions.NotEqual(0,
           global::DripSharp.Runtime.JavaCompat.IntegralRemainder(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(maskImage),
@@ -512,7 +512,7 @@ public class LosslessFactoryTest {
             }
           }
         }
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage rectImage
+        global::DripSharp.Runtime.PdfCartonImage rectImage
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(width, height,
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB);
         g = global::DripSharp.Runtime.PdfCartonFontCompat.CreateGraphics(rectImage);
@@ -576,7 +576,7 @@ public class LosslessFactoryTest {
   internal virtual void testCreateLosslessFromImageCMYK() {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+    global::DripSharp.Runtime.PdfCartonImage image
       = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
     global::DripSharp.Runtime.JavaColorSpace targetCS; {
@@ -598,8 +598,8 @@ public class LosslessFactoryTest {
     global::DripSharp.Runtime.JavaColorConvertOp op
       = new global::DripSharp.Runtime.JavaColorConvertOp(global::DripSharp.Runtime.PdfCartonFontCompat.GetColorModel(image).ColorSpace,
       targetCS);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage imageCMYK = op.Filter(image,
-      (global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage)default!);
+    global::DripSharp.Runtime.PdfCartonImage imageCMYK = op.Filter(image,
+      (global::DripSharp.Runtime.PdfCartonImage)default!);
     global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject ximage
       = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.CreateFromImage(document,
       imageCMYK);
@@ -616,7 +616,7 @@ public class LosslessFactoryTest {
   internal virtual void testCreateLosslessFrom16Bit() {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+    global::DripSharp.Runtime.PdfCartonImage image
       = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
     global::DripSharp.Runtime.JavaColorSpace targetCS
@@ -630,7 +630,7 @@ public class LosslessFactoryTest {
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image),
       targetCS.NumberOfComponents, new global::DripSharp.Runtime.JavaPoint(0, 0));
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage img16Bit
+    global::DripSharp.Runtime.PdfCartonImage img16Bit
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateImage(colorModel, targetRaster, false,
       new global::DripSharp.Runtime.JavaHashtable<object, object>());
     global::DripSharp.Runtime.JavaColorConvertOp op
@@ -658,10 +658,10 @@ public class LosslessFactoryTest {
         = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
       global::System.Exception __dripsharpPrimary_603_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+        global::DripSharp.Runtime.PdfCartonImage image
           = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage imgBgr
+        global::DripSharp.Runtime.PdfCartonImage imgBgr
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
           global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image),
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_BGR);
@@ -693,10 +693,10 @@ public class LosslessFactoryTest {
         = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
       global::System.Exception __dripsharpPrimary_620_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+        global::DripSharp.Runtime.PdfCartonImage image
           = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage imgRgb
+        global::DripSharp.Runtime.PdfCartonImage imgRgb
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
           global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image),
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB);
@@ -728,10 +728,10 @@ public class LosslessFactoryTest {
         = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
       global::System.Exception __dripsharpPrimary_637_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+        global::DripSharp.Runtime.PdfCartonImage image
           = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage imgRgb
+        global::DripSharp.Runtime.PdfCartonImage imgRgb
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
           global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image),
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_3BYTE_BGR);
@@ -761,7 +761,7 @@ public class LosslessFactoryTest {
   internal virtual void testCreateLosslessFrom16BitPNG() {
     global::DripSharp.PdfCarton.Pdmodel.PDDocument document
       = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+    global::DripSharp.Runtime.PdfCartonImage image
       = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/imgs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBOX-4184-16bit.png")));

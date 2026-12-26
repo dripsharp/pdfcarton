@@ -110,7 +110,7 @@ public class PDImageXObjectTest {
               typeof(global::DripSharp.PdfCarton.Pdmodel.PDDocument) },
             new object[] { (global::DripSharp.Runtime.JavaFile)file,
               (global::DripSharp.PdfCarton.Pdmodel.PDDocument)doc });
-          global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+          global::DripSharp.Runtime.PdfCartonImage bim
             = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(@is);
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject expectedImage
             = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.CreateFromImage(doc,
@@ -222,7 +222,7 @@ public class PDImageXObjectTest {
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject image
             = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject.CreateFromFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(file)), doc);
-          global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+          global::DripSharp.Runtime.PdfCartonImage bim
             = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(@is);
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject expectedImage
             = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.CreateFromImage(doc,
@@ -330,7 +330,7 @@ public class PDImageXObjectTest {
               typeof(global::DripSharp.PdfCarton.Pdmodel.PDDocument) },
             new object[] { (global::DripSharp.Runtime.JavaFile)file,
               (global::DripSharp.PdfCarton.Pdmodel.PDDocument)doc });
-          global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+          global::DripSharp.Runtime.PdfCartonImage bim
             = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(@is);
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject expectedImage
             = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.CreateFromImage(doc,
@@ -445,7 +445,7 @@ public class PDImageXObjectTest {
             global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject image
               = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject.CreateFromByteArray(doc,
               byteArray, (string)default!);
-            global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+            global::DripSharp.Runtime.PdfCartonImage bim
               = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(is1);
             global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject expectedImage
               = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.LosslessFactory.CreateFromImage(doc,
@@ -597,8 +597,8 @@ public class PDImageXObjectTest {
     }
   }
 
-  private void checkIdentARGB(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage expectedImage,
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage actualImage) {
+  private void checkIdentARGB(global::DripSharp.Runtime.PdfCartonImage expectedImage,
+    global::DripSharp.Runtime.PdfCartonImage actualImage) {
     string errMsg = "";
     int w = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(expectedImage);
     int h = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(expectedImage);
@@ -627,7 +627,7 @@ public class PDImageXObjectTest {
     sbyte[] byteArray) {
     global::System.IO.MemoryStream bais
       = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(byteArray);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+    global::DripSharp.Runtime.PdfCartonImage bim
       = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(bais);
     if (global::DripSharp.PdfCarton.Tests.Support.IsAlphaPremultiplied(bim)) {
       global::DripSharp.Runtime.JavaColorModel colorModel
@@ -638,7 +638,7 @@ public class PDImageXObjectTest {
       bim = global::DripSharp.Runtime.PdfCartonFontCompat.CreateImage(colorModel, raster, false,
         (global::DripSharp.Runtime.JavaHashtable<object, object>)default!);
     }
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage flattened
+    global::DripSharp.Runtime.PdfCartonImage flattened
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim),
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(bim),
       global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB);

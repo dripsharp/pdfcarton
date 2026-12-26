@@ -62,23 +62,13 @@ internal sealed class NoSuchFileException : IOException
     internal NoSuchFileException(string path) : base(path) { }
     internal NoSuchFileException(string path, Exception cause) : base(path, cause) { }
 }
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-enum JavaByteOrder
+public enum JavaByteOrder
 {
     BigEndian,
     LittleEndian
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaByteBuffer : IDisposable
+public sealed class JavaByteBuffer : IDisposable
 {
     private readonly sbyte[]? bytes;
     private readonly MemoryMappedFile? mappedFile;
@@ -505,23 +495,13 @@ sealed class JavaByteBuffer : IDisposable
     private void ThrowIfDisposed() => ObjectDisposedException.ThrowIf(disposed, this);
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-enum JavaCodingErrorAction
+public enum JavaCodingErrorAction
 {
     Report,
     Replace
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaCharsetDecoder
+public sealed class JavaCharsetDecoder
 {
     private readonly Encoding encoding;
     private readonly bool javaUtf16;
@@ -588,12 +568,7 @@ sealed class JavaCharsetDecoder
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaPath : IEquatable<JavaPath>
+public sealed class JavaPath : IEquatable<JavaPath>
 {
     internal string Value { get; }
     public JavaPath(string value) =>

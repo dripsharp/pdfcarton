@@ -31,7 +31,7 @@ public class ValidateXImage {
     global::DripSharp.Testing.JavaAssertions.Equal(rawRaster.Width, ximage.GetWidth(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(rawRaster.Height, ximage.GetHeight(), null);
     if (global::DripSharp.Runtime.JavaCompat.Equals(colorSpaceName, "ICCBased")) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage rawImage = ximage.GetRawImage();
+      global::DripSharp.Runtime.PdfCartonImage rawImage = ximage.GetRawImage();
       global::DripSharp.Testing.JavaAssertions.NotNull(rawImage, null);
       global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(rawImage),
         ximage.GetWidth(), null);
@@ -66,7 +66,7 @@ public class ValidateXImage {
     public override void Write(int b) {}
   }
 
-  public static int ColorCount(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim) {
+  public static int ColorCount(global::DripSharp.Runtime.PdfCartonImage bim) {
     global::System.Collections.Generic.ISet<int> colors
       = new global::System.Collections.Generic.HashSet<int>();
     int w = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim);
@@ -129,8 +129,8 @@ public class ValidateXImage {
     return count;
   }
 
-  public static void CheckIdent(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage expectedImage,
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage actualImage) {
+  public static void CheckIdent(global::DripSharp.Runtime.PdfCartonImage expectedImage,
+    global::DripSharp.Runtime.PdfCartonImage actualImage) {
     string errMsg = "";
     expectedImage
       = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.ConvertToSRGB(expectedImage);
@@ -159,7 +159,7 @@ public class ValidateXImage {
     }
   }
 
-  public static global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage ConvertToSRGB(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image) {
+  public static global::DripSharp.Runtime.PdfCartonImage ConvertToSRGB(global::DripSharp.Runtime.PdfCartonImage image) {
     if (global::DripSharp.Runtime.PdfCartonFontCompat.GetColorModel(image).ColorSpace.IsSrgb) {
       return image;
     }
@@ -176,7 +176,7 @@ public class ValidateXImage {
         global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
         global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image), colorModel.GetMasks(),
         new global::DripSharp.Runtime.JavaPoint(0, 0));
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image8Bit
+      global::DripSharp.Runtime.PdfCartonImage image8Bit
         = global::DripSharp.Runtime.PdfCartonFontCompat.CreateImage(colorModel, targetRaster, false,
         new global::DripSharp.Runtime.JavaHashtable<object, object>());
       global::DripSharp.Runtime.JavaRaster sourceRaster
@@ -210,7 +210,7 @@ public class ValidateXImage {
       }
       image = image8Bit;
     }
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage destination
+    global::DripSharp.Runtime.PdfCartonImage destination
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image),
       global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB);

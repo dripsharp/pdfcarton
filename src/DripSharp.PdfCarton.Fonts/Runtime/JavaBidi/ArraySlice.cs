@@ -10,7 +10,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace DripSharp.PdfCarton.Runtime.Fonts
+namespace DripSharp.Runtime
 {
     /// <summary>
     /// ArraySlice represents a contiguous region of arbitrary memory similar

@@ -26,25 +26,25 @@ public class MapBackedScriptFeature : global::DripSharp.PdfCarton.Fonts.Ttf.Mode
   }
 
   public virtual global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> GetAllGlyphIdsForSubstitution() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapKeySet(this.featureMap);
+    return global::DripSharp.Runtime.JavaCompat.MapKeySet(this.featureMap);
   }
 
   public virtual bool CanReplaceGlyphs(global::System.Collections.Generic.IList<int> glyphIds) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(this.featureMap,
+    return global::DripSharp.Runtime.JavaCompat.MapContainsKey(this.featureMap,
       glyphIds);
   }
 
   public virtual int? GetReplacementForGlyphs(global::System.Collections.Generic.IList<int> glyphIds) {
     if (!(this.CanReplaceGlyphs(glyphIds))) {
-      throw new global::System.NotSupportedException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("The glyphs ",
+      throw new global::System.NotSupportedException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The glyphs ",
         glyphIds), " cannot be replaced"));
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetNullable(this.featureMap,
+    return global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.featureMap,
       glyphIds);
   }
 
   public override int GetHashCode() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Hash(this.featureMap, this.name);
+    return global::DripSharp.Runtime.JavaCompat.Hash(this.featureMap, this.name);
   }
 
   public override bool Equals(object obj) {
@@ -56,8 +56,8 @@ public class MapBackedScriptFeature : global::DripSharp.PdfCarton.Fonts.Ttf.Mode
     }
     global::DripSharp.PdfCarton.Fonts.Ttf.Model.MapBackedScriptFeature other
       = (global::DripSharp.PdfCarton.Fonts.Ttf.Model.MapBackedScriptFeature)(obj!);
-    return (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(other.name, this.name)
-      && global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(other.featureMap,
+    return (global::DripSharp.Runtime.JavaCompat.Equals(other.name, this.name)
+      && global::DripSharp.Runtime.JavaCompat.Equals(other.featureMap,
       this.featureMap));
   }
 }

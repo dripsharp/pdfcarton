@@ -18,7 +18,7 @@ public class DefinedStructuredType : global::DripSharp.PdfCarton.Xmp.Type.Abstra
     this.definedProperties = default!;
 
     this.definedProperties
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.NewJavaDictionary<string,
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       global::DripSharp.PdfCarton.Xmp.Type.PropertyType>();
   }
 
@@ -27,13 +27,13 @@ public class DefinedStructuredType : global::DripSharp.PdfCarton.Xmp.Type.Abstra
     this.definedProperties = default!;
 
     this.definedProperties
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.NewJavaDictionary<string,
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       global::DripSharp.PdfCarton.Xmp.Type.PropertyType>();
   }
 
   public virtual void AddProperty(string name,
     global::DripSharp.PdfCarton.Xmp.Type.PropertyType type) {
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.MapPut(this.definedProperties, name, type);
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.definedProperties, name, type);
   }
 
   public virtual global::System.Collections.Generic.IDictionary<string,

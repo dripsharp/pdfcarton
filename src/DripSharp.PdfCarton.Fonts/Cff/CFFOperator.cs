@@ -16,7 +16,7 @@ public sealed class CFFOperator {
   }
 
   private static void register(int b0, int b1, string name) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Cff.CFFOperator.keyMap,
+    global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Cff.CFFOperator.keyMap,
       global::DripSharp.PdfCarton.Fonts.Cff.CFFOperator.calculateKey(b0, b1), name);
   }
 
@@ -25,7 +25,7 @@ public sealed class CFFOperator {
   }
 
   public static string GetOperator(int b0, int b1) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFOperator.keyMap,
+    return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFOperator.keyMap,
       global::DripSharp.PdfCarton.Fonts.Cff.CFFOperator.calculateKey(b0, b1));
   }
 
@@ -36,7 +36,7 @@ public sealed class CFFOperator {
   private static readonly global::System.Collections.Generic.IDictionary<int, string> keyMap;
 
   static CFFOperator() {
-    keyMap = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaLinkedHashMap<int, string>(52); {
+    keyMap = new global::DripSharp.Runtime.JavaLinkedHashMap<int, string>(52); {
       global::DripSharp.PdfCarton.Fonts.Cff.CFFOperator.register(0, "version");
       global::DripSharp.PdfCarton.Fonts.Cff.CFFOperator.register(1, "Notice");
       global::DripSharp.PdfCarton.Fonts.Cff.CFFOperator.register(12, 0, "Copyright");

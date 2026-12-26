@@ -23,10 +23,10 @@ public class Composite {
   }
 
   public virtual void AddPart(global::DripSharp.PdfCarton.Fonts.Afm.CompositePart part) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.parts, part);
+    global::DripSharp.Runtime.JavaCompat.Add(this.parts, part);
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.CompositePart> GetParts() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.parts);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.parts);
   }
 }

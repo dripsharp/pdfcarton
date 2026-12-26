@@ -264,12 +264,7 @@ internal sealed class JavaDecimalFormat
 // platform-dependent libm results exposed by System.Math. These routines are
 // adapted from the Freely Distributable Math Library algorithms used by
 // OpenJDK.
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaParsePosition
+public sealed class JavaParsePosition
 {
     public JavaParsePosition(int index)
     {
@@ -292,12 +287,7 @@ sealed class JavaParsePosition
     public void SetErrorIndex(int index) => ErrorIndex = index;
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaSimpleDateFormat
+public sealed class JavaSimpleDateFormat
 {
     private readonly string pattern;
     private readonly CultureInfo culture;

@@ -36,21 +36,21 @@ public class CMapStrings {
       for (int j = 0; (j < 256); j++) {
         sbyte[] bytes__53_24 = new sbyte[] { unchecked((sbyte)(unchecked((sbyte)(i__49_18)))),
           unchecked((sbyte)(unchecked((sbyte)(j)))) };
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteMappings,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewString(bytes__53_24,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.UTF16BE));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteValues,
+        global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteMappings,
+          global::DripSharp.Runtime.JavaCompat.NewString(bytes__53_24,
+          global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE));
+        global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteValues,
           bytes__53_24);
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.indexValues,
+        global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.indexValues,
           unchecked((unchecked((i__49_18 * 256)) + j)));
       }
     }
     for (int i__59_18 = 0; (i__59_18 < 256); i__59_18++) {
       sbyte[] bytes__61_20 = new sbyte[] { unchecked((sbyte)(unchecked((sbyte)(i__59_18)))) };
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteMappings,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewString(bytes__61_20,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.ISO88591));
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteValues,
+      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteMappings,
+        global::DripSharp.Runtime.JavaCompat.NewString(bytes__61_20,
+        global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
+      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteValues,
         bytes__61_20);
     }
   }
@@ -60,9 +60,9 @@ public class CMapStrings {
       return default!;
     }
     return ((bytes.Length == 1)
-      ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteMappings,
+      ? global::DripSharp.Runtime.JavaCompat.ListGet(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteMappings,
       global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(bytes))
-      : global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteMappings,
+      : global::DripSharp.Runtime.JavaCompat.ListGet(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteMappings,
       global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(bytes)));
   }
 
@@ -70,7 +70,7 @@ public class CMapStrings {
     if ((bytes.Length > 2)) {
       return default!;
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.indexValues,
+    return global::DripSharp.Runtime.JavaCompat.ListGet(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.indexValues,
       global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(bytes));
   }
 
@@ -95,9 +95,9 @@ public class CMapStrings {
       return default!;
     }
     return ((bytes.Length == 1)
-      ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteValues,
+      ? global::DripSharp.Runtime.JavaCompat.ListGet(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.oneByteValues,
       global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(bytes))
-      : global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteValues,
+      : global::DripSharp.Runtime.JavaCompat.ListGet(global::DripSharp.PdfCarton.Fonts.Cmap.CMapStrings.twoByteValues,
       global::DripSharp.PdfCarton.Fonts.Cmap.CMap.toInt(bytes)));
   }
 }

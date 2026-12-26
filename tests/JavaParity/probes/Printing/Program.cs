@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.Pdmodel.Common;
 using DripSharp.PdfCarton.Printing;
 using DripSharp.PdfCarton.Rendering;
 using SkiaSharp;
-using PdfCartonImage = DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage;
+using PdfCartonImage = DripSharp.Runtime.PdfCartonImage;
 
 internal static class Program
 {

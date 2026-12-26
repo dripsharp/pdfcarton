@@ -203,11 +203,11 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.Pdmodel.Common.
 
   public abstract float[] ToRGB(float[] value);
 
-  public abstract global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage ToRGBImage(global::DripSharp.Runtime.JavaRaster raster);
+  public abstract global::DripSharp.Runtime.PdfCartonImage ToRGBImage(global::DripSharp.Runtime.JavaRaster raster);
 
-  public abstract global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage ToRawImage(global::DripSharp.Runtime.JavaRaster raster);
+  public abstract global::DripSharp.Runtime.PdfCartonImage ToRawImage(global::DripSharp.Runtime.JavaRaster raster);
 
-  protected internal global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage ToRawImage(global::DripSharp.Runtime.JavaRaster raster,
+  protected internal global::DripSharp.Runtime.PdfCartonImage ToRawImage(global::DripSharp.Runtime.JavaRaster raster,
     global::DripSharp.Runtime.JavaColorSpace awtColorSpace) {
     global::DripSharp.Runtime.JavaColorModel colorModel
       = global::DripSharp.Runtime.PdfCartonFontCompat.ComponentColorModel(awtColorSpace, false,
@@ -217,15 +217,15 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.Pdmodel.Common.
       (global::DripSharp.Runtime.JavaHashtable<object, object>)default!);
   }
 
-  protected internal virtual global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage ToRGBImageAWT(global::DripSharp.Runtime.JavaRaster raster,
+  protected internal virtual global::DripSharp.Runtime.PdfCartonImage ToRGBImageAWT(global::DripSharp.Runtime.JavaRaster raster,
     global::DripSharp.Runtime.JavaColorSpace colorSpace) {
     global::DripSharp.Runtime.JavaColorModel colorModel
       = global::DripSharp.Runtime.PdfCartonFontCompat.ComponentColorModel(colorSpace, false, false,
       global::DripSharp.Runtime.PdfCartonTransparency.OPAQUE, raster.GetDataBuffer().DataType);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage src
+    global::DripSharp.Runtime.PdfCartonImage src
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateImage(colorModel, raster, false,
       (global::DripSharp.Runtime.JavaHashtable<object, object>)default!);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage dest
+    global::DripSharp.Runtime.PdfCartonImage dest
       = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(raster.Width, raster.Height,
       global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB);
     if (((global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(src) == 1)

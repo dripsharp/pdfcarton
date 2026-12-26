@@ -9,265 +9,265 @@
 namespace DripSharp.PdfCarton.Xmp.Type;
 
 public sealed class Types {
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Structured")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(0)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Structured")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Structured
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     (global::DripSharp.PdfCarton.Xmp.Type.Types)default!, (global::System.Type)default!);
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("DefinedType")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(1)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("DefinedType")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types DefinedType
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     (global::DripSharp.PdfCarton.Xmp.Type.Types)default!, (global::System.Type)default!);
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Text")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(2)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Text")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Text
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     (global::DripSharp.PdfCarton.Xmp.Type.Types)default!,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.TextType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Date")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(3)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Date")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(3)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Date
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     (global::DripSharp.PdfCarton.Xmp.Type.Types)default!,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.DateType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Boolean")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(4)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Boolean")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(4)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Boolean
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     (global::DripSharp.PdfCarton.Xmp.Type.Types)default!,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.BooleanType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Integer")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(5)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Integer")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(5)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Integer
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     (global::DripSharp.PdfCarton.Xmp.Type.Types)default!,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.IntegerType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Real")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(6)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Real")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(6)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Real
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     (global::DripSharp.PdfCarton.Xmp.Type.Types)default!,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.RealType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("GPSCoordinate")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(7)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("GPSCoordinate")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(7)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types GPSCoordinate
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.TextType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("ProperName")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(8)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ProperName")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(8)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types ProperName
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.ProperNameType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Locale")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(9)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Locale")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(9)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Locale
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.LocaleType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("AgentName")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(10)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("AgentName")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(10)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types AgentName
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.AgentNameType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("GUID")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(11)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("GUID")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(11)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Guid
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.GUIDType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("XPath")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(12)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("XPath")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(12)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types XPath
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.XPathType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Part")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(13)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Part")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(13)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Part
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.PartType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("URL")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(14)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("URL")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(14)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Url
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.URLType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("URI")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(15)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("URI")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(15)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Uri
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.URIType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Choice")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(16)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Choice")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(16)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Choice
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.ChoiceType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("MIMEType")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(17)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("MIMEType")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(17)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types MIMEType
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.MIMEType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("LangAlt")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(18)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("LangAlt")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(18)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types LangAlt
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.TextType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("RenditionClass")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(19)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RenditionClass")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(19)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types RenditionClass
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.RenditionClassType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Rational")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(20)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Rational")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(20)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Rational
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(true,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Text,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.RationalType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Colorant")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(21)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Colorant")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(21)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Colorant
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.ColorantType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Font")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(22)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Font")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(22)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Font
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.FontType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Layer")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(23)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Layer")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(23)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Layer
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.LayerType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Thumbnail")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(24)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Thumbnail")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(24)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Thumbnail
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("ResourceEvent")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(25)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ResourceEvent")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(25)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types ResourceEvent
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.ResourceEventType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("ResourceRef")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(26)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ResourceRef")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(26)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types ResourceRef
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.ResourceRefType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Version")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(27)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Version")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(27)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Version
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.VersionType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("PDFASchema")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(28)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("PDFASchema")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(28)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types PDFASchema
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.PDFASchemaType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("PDFAField")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(29)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("PDFAField")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(29)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types PDFAField
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.PDFAFieldType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("PDFAProperty")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(30)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("PDFAProperty")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(30)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types PDFAProperty
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.PDFAPropertyType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("PDFAType")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(31)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("PDFAType")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(31)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types PDFAType
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.PDFATypeType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Job")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(32)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Job")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(32)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Job
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.JobType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("OECF")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(33)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("OECF")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(33)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Oecf
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.OECFType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("CFAPattern")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(34)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("CFAPattern")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(34)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types CFAPattern
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.CFAPatternType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("DeviceSettings")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(35)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("DeviceSettings")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(35)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types DeviceSettings
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.DeviceSettingsType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Flash")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(36)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Flash")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(36)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Flash
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
     typeof(global::DripSharp.PdfCarton.Xmp.Type.FlashType));
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Dimensions")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(37)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Dimensions")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(37)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Types Dimensions
     = new global::DripSharp.PdfCarton.Xmp.Type.Types(false,
     global::DripSharp.PdfCarton.Xmp.Type.Types.Structured,
@@ -310,10 +310,10 @@ public sealed class Types {
   }
 
   public static Types[] values()
-    => global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.EnumValues<Types>();
+    => global::DripSharp.Runtime.JavaCompat.EnumValues<Types>();
   public static Types valueOf(string name)
-    => global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.EnumValueOf<Types>(name);
+    => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Types>(name);
 
   public override string ToString()
-    => global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.EnumName(this);
+    => global::DripSharp.Runtime.JavaCompat.EnumName(this);
 }

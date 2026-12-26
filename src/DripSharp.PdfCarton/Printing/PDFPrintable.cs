@@ -140,7 +140,7 @@ public sealed class PDFPrintable : global::DripSharp.Runtime.JavaPrintable {
       }
       global::SkiaSharp.SKMatrix printerBorderTransform = printerGraphics.GetTransform();
       double borderScale = scale;
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image = default!;
+      global::DripSharp.Runtime.PdfCartonImage image = default!;
       if ((rasterDpi > 0)) {
         float dpiScale = ((float)rasterDpi / 72);
         if (global::DripSharp.PdfCarton.Printing.PDFPrintable.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {

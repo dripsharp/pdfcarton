@@ -38,47 +38,47 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
   private void convertType1ToType2(global::System.Collections.Generic.IList<object> sequence) {
     this.pathCount = 0;
     global::System.Collections.Generic.IList<object> newSequence
-      = new global::System.Collections.Generic.List<object>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence));
+      = new global::System.Collections.Generic.List<object>(global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence));
     for (int i = 0;
-      (i < global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)); ++i) {
-      if ((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandDiv.Equals(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(sequence,
+      (i < global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)); ++i) {
+      if ((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandDiv.Equals(global::DripSharp.Runtime.JavaCompat.ListGet(sequence,
         i)) && (i >= 2))) {
-        object num = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(sequence,
+        object num = global::DripSharp.Runtime.JavaCompat.ListGet(sequence,
           unchecked((i - 2)));
-        object den = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(sequence,
+        object den = global::DripSharp.Runtime.JavaCompat.ListGet(sequence,
           unchecked((i - 1)));
         if (((num is global::System.IConvertible) && (den is global::System.IConvertible))) {
           float f = ((float)(global::System.Convert.ToSingle(((global::System.IConvertible)(num!)),
             global::System.Globalization.CultureInfo.InvariantCulture))
             / (float)(global::System.Convert.ToSingle(((global::System.IConvertible)(den!)),
             global::System.Globalization.CultureInfo.InvariantCulture)));
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(newSequence,
-            unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(newSequence)
+          global::DripSharp.Runtime.JavaCompat.ListRemove(newSequence,
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(newSequence)
             - 1)));
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(newSequence,
-            unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(newSequence)
+          global::DripSharp.Runtime.JavaCompat.ListRemove(newSequence,
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(newSequence)
             - 1)));
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(newSequence, f);
+          global::DripSharp.Runtime.JavaCompat.Add(newSequence, f);
         } else {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(newSequence,
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(sequence, i));
+          global::DripSharp.Runtime.JavaCompat.Add(newSequence,
+            global::DripSharp.Runtime.JavaCompat.ListGet(sequence, i));
         }
       } else {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(newSequence,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(sequence, i));
+        global::DripSharp.Runtime.JavaCompat.Add(newSequence,
+          global::DripSharp.Runtime.JavaCompat.ListGet(sequence, i));
       }
     }
     global::System.Collections.Generic.IList<global::System.IConvertible> numbers
       = new global::System.Collections.Generic.List<global::System.IConvertible>();
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(newSequence, (obj) => {
+    global::DripSharp.Runtime.JavaCompat.ForEach(newSequence, (obj) => {
         if ((obj is global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)) {
           global::System.Collections.Generic.IList<global::System.IConvertible> results
           = this.convertType2Command(numbers,
           (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(obj!));
           numbers.Clear();
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AddAll(numbers, results);
+          global::DripSharp.Runtime.JavaCompat.AddAll(numbers, results);
         } else {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(numbers,
+          global::DripSharp.Runtime.JavaCompat.Add(numbers,
           (global::System.IConvertible)(obj!));
         }
       });
@@ -92,7 +92,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
       this.AddCommand(numbers, command);
       return global::System.Array.Empty<global::System.IConvertible>();
     }
-    switch (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.EnumOrdinal(type2KeyWord)) {
+    switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(type2KeyWord)) {
       case 0:
       case 35:
       case 1:
@@ -100,7 +100,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
       case 36:
       case 37:
         numbers = this.clearStack(numbers,
-          (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralRemainder(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers),
+          (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers),
           2) != 0));
         this.expandStemHints(numbers, ((type2KeyWord
           == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hstem)
@@ -110,7 +110,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
       case 39:
       case 2:
         numbers = this.clearStack(numbers,
-          (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) > 1));
+          (global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) > 1));
         this.markPath();
         this.AddCommand(numbers, command);
         break;
@@ -129,11 +129,11 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
         break;
       case 34:
         numbers = this.clearStack(numbers,
-          ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) == 5)
-          || (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) == 1)));
+          ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) == 5)
+          || (global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) == 1)));
         this.closeCharString2Path();
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) == 4)) {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListAdd(numbers, 0, 0);
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) == 4)) {
+          global::DripSharp.Runtime.JavaCompat.ListAdd(numbers, 0, 0);
           this.AddCommand(numbers,
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(12, 6));
         } else {
@@ -142,7 +142,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
         break;
       case 38:
         numbers = this.clearStack(numbers,
-          (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) > 2));
+          (global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) > 2));
         this.markPath();
         this.AddCommand(numbers, command);
         break;
@@ -152,47 +152,47 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
           == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hvcurveto));
         break;
       case 30:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 7)) {
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 7)) {
           global::System.Collections.Generic.IList<global::System.IConvertible> first__189_30
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
-            0), 0, global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 2),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 3), 0);
+            = global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            0), 0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3), 0);
           global::System.Collections.Generic.IList<global::System.IConvertible> second__191_30
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
-            4), 0, global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 5),
-            -(global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+            = global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            4), 0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 5),
+            -(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             2), global::System.Globalization.CultureInfo.InvariantCulture)),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 6), 0);
-          this.addCommandList(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__189_30,
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 6), 0);
+          this.addCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__189_30,
             second__191_30),
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
         }
         break;
       case 31: {
           global::System.Collections.Generic.IList<global::System.IConvertible> first__198_26
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers, 0, 6);
+            = global::DripSharp.Runtime.JavaCompat.SubList(numbers, 0, 6);
           global::System.Collections.Generic.IList<global::System.IConvertible> second__199_26
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers, 6, 12);
-          this.addCommandList(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__198_26,
+            = global::DripSharp.Runtime.JavaCompat.SubList(numbers, 6, 12);
+          this.addCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__198_26,
             second__199_26),
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
           break;
         }
       case 32:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 9)) {
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 9)) {
           global::System.Collections.Generic.IList<global::System.IConvertible> first__206_30
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
-            0), global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 2),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 3),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 4), 0);
+            = global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            0), global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 4), 0);
           global::System.Collections.Generic.IList<global::System.IConvertible> second__208_30
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
-            5), 0, global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 6),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 7),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 8), 0);
-          this.addCommandList(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__206_30,
+            = global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            5), 0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 6),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 7),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 8), 0);
+          this.addCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__206_30,
             second__208_30),
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
         }
@@ -202,50 +202,50 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
           int dy = 0;
           for (int i = 0; (i < 5); i++) {
             dx
-              += global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+              += global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               unchecked((i * 2))));
             dy
-              += global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+              += global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               unchecked((unchecked((i * 2)) + 1))));
           }
           global::System.Collections.Generic.IList<global::System.IConvertible> first__222_26
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers, 0, 6);
+            = global::DripSharp.Runtime.JavaCompat.SubList(numbers, 0, 6);
           bool dxIsBigger = (global::System.Math.Abs(dx) > global::System.Math.Abs(dy));
           global::System.Collections.Generic.IList<global::System.IConvertible> second__224_26
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
-            6), global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 7),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 8),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 9), (dxIsBigger
-            ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 10)
+            = global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            6), global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 7),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 8),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 9), (dxIsBigger
+            ? global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 10)
             : (global::System.IConvertible)(unchecked(-dx))), (dxIsBigger
             ? (global::System.IConvertible)(unchecked(-dy))
-            : global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 10)));
-          this.addCommandList(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__222_26,
+            : global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 10)));
+          this.addCommandList(global::DripSharp.Runtime.JavaCompat.AsList<global::System.Collections.Generic.IList<global::System.IConvertible>>(first__222_26,
             second__224_26),
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
           break;
         }
       case 41:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 2)) {
-          this.addCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.split<global::System.IConvertible>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers,
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
+          this.addCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.split<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.SubList(numbers,
             0,
-            unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
             - 2))), 6), global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
-          this.AddCommand(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers,
-            unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)
-            - 2)), global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)),
+          this.AddCommand(global::DripSharp.Runtime.JavaCompat.SubList(numbers,
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
+            - 2)), global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)),
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRlineto);
         }
         break;
       case 42:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 6)) {
-          this.addCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.split<global::System.IConvertible>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers,
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 6)) {
+          this.addCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.split<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.SubList(numbers,
             0,
-            unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
             - 6))), 2), global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRlineto);
-          this.AddCommand(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers,
-            unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)
-            - 6)), global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)),
+          this.AddCommand(global::DripSharp.Runtime.JavaCompat.SubList(numbers,
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
+            - 6)), global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)),
             global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
         }
         break;
@@ -265,14 +265,14 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
     bool flag) {
     if (this.IsSequenceEmpty()) {
       if (flag) {
-        this.AddCommand(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(0,
-          (global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+        this.AddCommand(global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(0,
+          (global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
           0), global::System.Globalization.CultureInfo.InvariantCulture) + this.nominalWidthX)),
           global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandHsbw);
-        numbers = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers, 1,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers));
+        numbers = global::DripSharp.Runtime.JavaCompat.SubList(numbers, 1,
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers));
       } else {
-        this.AddCommand(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(0,
+        this.AddCommand(global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(0,
           this.defWidthX), global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandHsbw);
       }
     }
@@ -302,91 +302,91 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
 
   private void addAlternatingLine(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     bool horizontal) {
-    while (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(numbers)) {
-      this.AddCommand(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers, 0, 1),
+    while (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
+      this.AddCommand(global::DripSharp.Runtime.JavaCompat.SubList(numbers, 0, 1),
         (horizontal ? global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandHlineto
         : global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandVlineto));
-      numbers = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers, 1,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers));
+      numbers = global::DripSharp.Runtime.JavaCompat.SubList(numbers, 1,
+        global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers));
       horizontal = !horizontal;
     }
   }
 
   private void addAlternatingCurve(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     bool horizontal) {
-    while ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 4)) {
-      bool last = (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)
+    while ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 4)) {
+      bool last = (global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
         == 5);
       if (horizontal) {
-        this.AddCommand(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
-          0), 0, global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 2), (last
-          ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 4)
+        this.AddCommand(global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+          0), 0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2), (last
+          ? global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 4)
           : (global::System.IConvertible)(0)),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 3)),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3)),
           global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
       } else {
-        this.AddCommand(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(0,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 2),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 3), (last
-          ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 4)
+        this.AddCommand(global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(0,
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3), (last
+          ? global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 4)
           : (global::System.IConvertible)(0))),
           global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
       }
-      numbers = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers, (last ? 5
-        : 4), global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers));
+      numbers = global::DripSharp.Runtime.JavaCompat.SubList(numbers, (last ? 5
+        : 4), global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers));
       horizontal = !horizontal;
     }
   }
 
   private void addCurve(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     bool horizontal) {
-    while ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 4)) {
+    while ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 4)) {
       bool first
-        = (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralRemainder(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers),
+        = (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers),
         4) == 1);
       if (horizontal) {
-        this.AddCommand(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+        this.AddCommand(global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
           (first ? 1 : 0)), (first
-          ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0)
+          ? global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0)
           : (global::System.IConvertible)(0)),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, (first ? 2 : 1)),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, (first ? 3 : 2)),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, (first ? 4 : 3)),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, (first ? 2 : 1)),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, (first ? 3 : 2)),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, (first ? 4 : 3)),
           0), global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
       } else {
-        this.AddCommand(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>((first
-          ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0)
+        this.AddCommand(global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>((first
+          ? global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0)
           : (global::System.IConvertible)(0)),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, (first ? 1 : 0)),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, (first ? 2 : 1)),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, (first ? 3 : 2)), 0,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, (first ? 4 : 3))),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, (first ? 1 : 0)),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, (first ? 2 : 1)),
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, (first ? 3 : 2)), 0,
+          global::DripSharp.Runtime.JavaCompat.ListGet(numbers, (first ? 4 : 3))),
           global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandRrcurveto);
       }
-      numbers = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(numbers, (first ? 5
-        : 4), global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers));
+      numbers = global::DripSharp.Runtime.JavaCompat.SubList(numbers, (first ? 5
+        : 4), global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers));
     }
   }
 
   private void addCommandList(global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::System.IConvertible>> numbers,
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(numbers, (ns)
+    global::DripSharp.Runtime.JavaCompat.ForEach(numbers, (ns)
       => this.AddCommand(ns, command));
   }
 
   private static global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<E>> split<E>(global::System.Collections.Generic.IList<E> list,
     int size) {
     int listSize
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(list),
+      = global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.Runtime.JavaCompat.CollectionCount(list),
       size);
     global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<E>> result
       = new global::System.Collections.Generic.List<global::System.Collections.Generic.IList<E>>(listSize);
     for (int i = 0; (i < listSize); i++) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(result,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SubList(list, unchecked((i * size)),
+      global::DripSharp.Runtime.JavaCompat.Add(result,
+        global::DripSharp.Runtime.JavaCompat.SubList(list, unchecked((i * size)),
         unchecked((unchecked((i + 1)) * size))));
     }
     return result;

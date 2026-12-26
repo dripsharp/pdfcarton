@@ -8,7 +8,7 @@
 using System;
 using System.Text;
 
-namespace DripSharp.PdfCarton.Runtime.Fonts
+namespace DripSharp.Runtime
 {
     /// <summary>
     /// Represents a unicode string and all associated attributes

@@ -34,7 +34,7 @@ public class LigatureTable {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("%s[ligatureGlyph=%d, componentCount=%d]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%s[ligatureGlyph=%d, componentCount=%d]",
       typeof(global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureTable).Name,
       this.ligatureGlyph, this.componentCount);
   }

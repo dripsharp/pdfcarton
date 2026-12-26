@@ -14,12 +14,7 @@ using System.Globalization;
 
 namespace DripSharp.Runtime;
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaDatabaseMetaData
+public sealed class JavaDatabaseMetaData
 {
     private readonly DbConnection connection;
 
@@ -37,12 +32,7 @@ sealed class JavaDatabaseMetaData
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaResultSet : IDisposable
+public sealed class JavaResultSet : IDisposable
 {
     private readonly DataTable table;
     private readonly HashSet<string>? tableTypes;
@@ -100,12 +90,7 @@ sealed class JavaResultSet : IDisposable
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaResultSetMetaData
+public sealed class JavaResultSetMetaData
 {
     private readonly string[] columnLabels;
 

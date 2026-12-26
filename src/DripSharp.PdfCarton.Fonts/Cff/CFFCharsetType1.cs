@@ -12,26 +12,26 @@ public class CFFCharsetType1 : global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset 
   private const string EXCEPTION_MESSAGE = "Not a CIDFont";
 
   private readonly global::System.Collections.Generic.IDictionary<int, int> sidOrCidToGid
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, int>(250);
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(250);
 
   private readonly global::System.Collections.Generic.IDictionary<int, int> gidToSid
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, int>(250);
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(250);
 
   private readonly global::System.Collections.Generic.IDictionary<string, int> nameToSid
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string, int>(250);
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, int>(250);
 
   private readonly global::System.Collections.Generic.IDictionary<int, string> gidToName
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, string>(250);
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, string>(250);
 
   public virtual bool IsCIDFont() {
     return false;
   }
 
   public virtual void AddSID(int gid, int sid, string name) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.sidOrCidToGid, sid, gid);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.gidToSid, gid, sid);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.nameToSid, name, sid);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.gidToName, gid, name);
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.sidOrCidToGid, sid, gid);
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.gidToSid, gid, sid);
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.nameToSid, name, sid);
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.gidToName, gid, name);
   }
 
   public virtual void AddCID(int gid, int cid) {
@@ -39,22 +39,22 @@ public class CFFCharsetType1 : global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset 
   }
 
   public virtual int GetSIDForGID(int gid) {
-    int? sid = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetNullable(this.gidToSid,
+    int? sid = global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.gidToSid,
       gid);
     if ((sid == default!)) {
       return 0;
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>(sid);
+    return global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(sid);
   }
 
   public virtual int GetGIDForSID(int sid) {
     int? gid
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetNullable(this.sidOrCidToGid,
+      = global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.sidOrCidToGid,
       sid);
     if ((gid == default!)) {
       return 0;
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>(gid);
+    return global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(gid);
   }
 
   public virtual int GetGIDForCID(int cid) {
@@ -62,16 +62,16 @@ public class CFFCharsetType1 : global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset 
   }
 
   public virtual int GetSID(string name) {
-    int? sid = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetNullable(this.nameToSid,
+    int? sid = global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.nameToSid,
       name);
     if ((sid == default!)) {
       return 0;
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>(sid);
+    return global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(sid);
   }
 
   public virtual string GetNameForGID(int gid) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.gidToName, gid);
+    return global::DripSharp.Runtime.JavaCompat.MapGet(this.gidToName, gid);
   }
 
   public virtual int GetCIDForGID(int gid) {

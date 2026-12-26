@@ -30,15 +30,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
 
-#if DRIPSHARP_SHARED_JAVA_FILE
-using JavaUriMetadata = global::DripSharp.Runtime.JavaUriMetadata;
-#endif
 
 namespace DripSharp.Runtime;
 
 // JDK compatibility area: Java.IO
 
-#if !DRIPSHARP_SHARED_JAVA_FILE
 // A Java File is a pathname, not a validated CLR FileInfo. In particular the
 // empty pathname and embedded NUL survive construction on Java 17. Keep the
 // lexical value until the requested operation decides how to handle it.
@@ -600,7 +596,6 @@ internal static class JavaFileBridge
         return type;
     }
 }
-#endif
 
 
 internal sealed class JavaFileNotFoundException : FileNotFoundException
@@ -736,12 +731,7 @@ internal sealed class JavaRandomAccessFile : IDisposable
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-abstract class JavaInputStream : Stream, IDisposable
+public abstract class JavaInputStream : Stream, IDisposable
 {
     private bool disposeDispatching;
 
@@ -857,12 +847,7 @@ abstract class JavaInputStream : Stream, IDisposable
     public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-class JavaFilterInputStream : JavaInputStream
+public class JavaFilterInputStream : JavaInputStream
 {
     protected readonly Stream @in;
 
@@ -896,12 +881,7 @@ class JavaFilterInputStream : JavaInputStream
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-abstract class JavaOutputStream : Stream, IDisposable
+public abstract class JavaOutputStream : Stream, IDisposable
 {
     private bool disposeDispatching;
 
@@ -997,12 +977,7 @@ abstract class JavaOutputStream : Stream, IDisposable
     public override void SetLength(long value) => throw new NotSupportedException();
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-class JavaByteArrayOutputStream : MemoryStream, IDisposable
+public class JavaByteArrayOutputStream : MemoryStream, IDisposable
 {
     private bool disposeDispatching;
 
@@ -1204,12 +1179,7 @@ internal sealed class JavaSequenceInputStream : Stream
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-class JavaFilterOutputStream : JavaOutputStream
+public class JavaFilterOutputStream : JavaOutputStream
 {
     protected readonly Stream @out;
     private bool closed;

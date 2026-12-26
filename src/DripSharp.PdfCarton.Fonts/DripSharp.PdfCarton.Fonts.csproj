@@ -3,14 +3,12 @@
     <Title>PdfCarton Fonts</Title>
     <Description>Apache FontBox font parsing and subsetting for .NET, mechanically translated by DripSharp. This package is an independent translation and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.</Description>
     <PackageTags>pdf pdfbox fonts opentype truetype dotnet pdfcarton</PackageTags>
-    <DefineConstants>$(DefineConstants);DRIPSHARP_SHARED_JAVA_FILE</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="../DripSharp.PdfCarton.IO/DripSharp.PdfCarton.IO.csproj" />
     <PackageReference Include="SkiaSharp" Version="4.150.1" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.150.1" />
-    <PackageReference Include="System.Formats.Asn1" Version="10.0.13" />
   </ItemGroup>
 
   <ItemGroup>

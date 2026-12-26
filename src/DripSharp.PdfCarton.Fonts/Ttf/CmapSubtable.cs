@@ -26,11 +26,11 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
 
   private readonly global::System.Collections.Generic.IDictionary<int,
     global::System.Collections.Generic.IList<int>> glyphIdToCharacterCodeMultiple
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int,
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
     global::System.Collections.Generic.IList<int>>();
 
   private global::System.Collections.Generic.IDictionary<int, int> characterCodeToGlyphId
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.EmptyMap<int, int>();
+    = global::DripSharp.Runtime.JavaCompat.EmptyMap<int, int>();
 
   internal virtual void initData(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     this.platformId = data.ReadUnsignedShort();
@@ -81,7 +81,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
         this.processSubtype14(data, numGlyphs);
         break;
       default:
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Unknown cmap format:",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unknown cmap format:",
           subtableFormat));
     }
   }
@@ -95,10 +95,10 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     }
     this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(numGlyphs);
     this.characterCodeToGlyphId
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
     if ((numGlyphs == 0)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("subtable has no glyphs"));
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("subtable has no glyphs"));
       return;
     }
     for (long i = 0; (i < nbGroups); ++i) {
@@ -110,17 +110,17 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
       }
       for (long j = firstCode; (j <= endCode); ++j) {
         if ((j > int.MaxValue)) {
-          throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("[Sub Format 8] Invalid character code ",
+          throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("[Sub Format 8] Invalid character code ",
             j));
         }
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide((int)j, 8)
+        if ((global::DripSharp.Runtime.JavaCompat.IntegralDivide((int)j, 8)
           >= is32.Length)) {
-          throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("[Sub Format 8] Invalid character code ",
+          throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("[Sub Format 8] Invalid character code ",
             j));
         }
         int currentCharCode;
-        if (((is32[global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide((int)j,
-          8)] & (1 << unchecked((int)(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralRemainder((int)j,
+        if (((is32[global::DripSharp.Runtime.JavaCompat.IntegralDivide((int)j,
+          8)] & (1 << unchecked((int)(global::DripSharp.Runtime.JavaCompat.IntegralRemainder((int)j,
           8))))) == 0)) {
           currentCharCode = (int)j;
         } else {
@@ -130,7 +130,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
           long codepoint = unchecked((unchecked(((lead << unchecked((int)(10))) + trail))
             + global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.SURROGATE_OFFSET));
           if ((codepoint > int.MaxValue)) {
-            throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("[Sub Format 8] Invalid character code ",
+            throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("[Sub Format 8] Invalid character code ",
               codepoint));
           }
           currentCharCode = (int)codepoint;
@@ -140,7 +140,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
           throw new global::System.IO.IOException("CMap contains an invalid glyph index");
         }
         this.glyphIdToCharacterCode[(int)glyphIndex] = currentCharCode;
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.characterCodeToGlyphId,
+        global::DripSharp.Runtime.JavaCompat.MapPut(this.characterCodeToGlyphId,
           currentCharCode, (int)glyphIndex);
       }
     }
@@ -156,8 +156,8 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     if (((((startCode < 0) || (startCode > 1114111)) || (unchecked((startCode
       + numChars)) > 1114111)) || ((unchecked((startCode + numChars)) >= 55296)
       && (unchecked((startCode + numChars)) <= 57343)))) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid character codes, ",
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("startCode: 0x%X, numChars: %d",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid character codes, ",
+        global::DripSharp.Runtime.JavaCompat.JavaStringFormat("startCode: 0x%X, numChars: %d",
         startCode, numChars)));
     }
   }
@@ -168,10 +168,10 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     long nbGroups = data.ReadUnsignedInt();
     this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(numGlyphs);
     this.characterCodeToGlyphId
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
     if ((numGlyphs == 0)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("subtable has no glyphs"));
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("subtable has no glyphs"));
       return;
     }
     for (long i = 0; (i < nbGroups); ++i) {
@@ -180,28 +180,28 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
       long startGlyph = data.ReadUnsignedInt();
       if ((((firstCode < 0) || (firstCode > 1114111)) || ((firstCode >= 55296) && (firstCode
         <= 57343)))) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid character code ",
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("0x%X",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid character code ",
+          global::DripSharp.Runtime.JavaCompat.JavaStringFormat("0x%X",
           firstCode)));
       }
       if (((((endCode > 0) && (endCode < firstCode)) || (endCode > 1114111)) || ((endCode >= 55296)
         && (endCode <= 57343)))) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid character code ",
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("0x%X", endCode)));
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid character code ",
+          global::DripSharp.Runtime.JavaCompat.JavaStringFormat("0x%X", endCode)));
       }
       for (long j = 0; (j <= unchecked((endCode - firstCode))); ++j) {
         long glyphIndex = unchecked((startGlyph + j));
         if ((glyphIndex >= numGlyphs)) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Format 12 cmap contains an invalid glyph index"));
+            global::DripSharp.Runtime.JavaCompat.StringValueOf("Format 12 cmap contains an invalid glyph index"));
           break;
         }
         if ((unchecked((firstCode + j)) > 1114111)) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Format 12 cmap contains character beyond UCS-4"));
+            global::DripSharp.Runtime.JavaCompat.StringValueOf("Format 12 cmap contains character beyond UCS-4"));
         }
         maxGlyphId = global::System.Math.Max(maxGlyphId, (int)((int)glyphIndex));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.characterCodeToGlyphId,
+        global::DripSharp.Runtime.JavaCompat.MapPut(this.characterCodeToGlyphId,
           (int)(unchecked((firstCode + j))), (int)glyphIndex);
       }
     }
@@ -213,10 +213,10 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     long nbGroups = data.ReadUnsignedInt();
     this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(numGlyphs);
     this.characterCodeToGlyphId
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
     if ((numGlyphs == 0)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("subtable has no glyphs"));
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("subtable has no glyphs"));
       return;
     }
     for (long i = 0; (i < nbGroups); ++i) {
@@ -225,19 +225,19 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
       long glyphId = data.ReadUnsignedInt();
       if ((glyphId > numGlyphs)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Format 13 cmap contains an invalid glyph index"));
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("Format 13 cmap contains an invalid glyph index"));
         break;
       }
       if ((((firstCode < 0) || (firstCode > 1114111)) || ((firstCode >= 55296) && (firstCode
         <= 57343)))) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid character code ",
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("0x%X",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid character code ",
+          global::DripSharp.Runtime.JavaCompat.JavaStringFormat("0x%X",
           firstCode)));
       }
       if (((((endCode > 0) && (endCode < firstCode)) || (endCode > 1114111)) || ((endCode >= 55296)
         && (endCode <= 57343)))) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid character code ",
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("0x%X", endCode)));
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid character code ",
+          global::DripSharp.Runtime.JavaCompat.JavaStringFormat("0x%X", endCode)));
       }
       for (long j = 0; (j <= unchecked((endCode - firstCode))); ++j) {
         if ((unchecked((firstCode + j)) > int.MaxValue)) {
@@ -245,10 +245,10 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
         }
         if ((unchecked((firstCode + j)) > 1114111)) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Format 13 cmap contains character beyond UCS-4"));
+            global::DripSharp.Runtime.JavaCompat.StringValueOf("Format 13 cmap contains character beyond UCS-4"));
         }
         this.glyphIdToCharacterCode[(int)glyphId] = (int)(unchecked((firstCode + j)));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.characterCodeToGlyphId,
+        global::DripSharp.Runtime.JavaCompat.MapPut(this.characterCodeToGlyphId,
           (int)(unchecked((firstCode + j))), (int)glyphId);
       }
     }
@@ -257,7 +257,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
   internal virtual void processSubtype14(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int numGlyphs) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Format 14 cmap table is not supported and will be ignored"));
+      global::DripSharp.Runtime.JavaCompat.StringValueOf("Format 14 cmap table is not supported and will be ignored"));
   }
 
   internal virtual void processSubtype6(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
@@ -268,12 +268,12 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
       return;
     }
     this.characterCodeToGlyphId
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
     int[] glyphIdArray = data.ReadUnsignedShortArray(entryCount);
     int maxGlyphId = 0;
     for (int i = 0; (i < entryCount); i++) {
       maxGlyphId = global::System.Math.Max(maxGlyphId, glyphIdArray[i]);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.characterCodeToGlyphId,
+      global::DripSharp.Runtime.JavaCompat.MapPut(this.characterCodeToGlyphId,
         unchecked((firstCode + i)), glyphIdArray[i]);
     }
     this.buildGlyphIdToCharacterCodeLookup(maxGlyphId);
@@ -282,7 +282,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
   internal virtual void processSubtype4(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     int numGlyphs) {
     int segCountX2 = data.ReadUnsignedShort();
-    int segCount = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(segCountX2,
+    int segCount = global::DripSharp.Runtime.JavaCompat.IntegralDivide(segCountX2,
       2);
     int searchRange = data.ReadUnsignedShort();
     int entrySelector = data.ReadUnsignedShort();
@@ -294,7 +294,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     long idRangeOffsetPosition = data.GetCurrentPosition();
     int[] idRangeOffset = data.ReadUnsignedShortArray(segCount);
     this.characterCodeToGlyphId
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
     int maxGlyphId = 0;
     for (int i = 0; (i < segCount); i++) {
       int start = startCount[i];
@@ -308,7 +308,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
           if ((rangeOffset == 0)) {
             int glyphid = (unchecked((j + delta)) & 65535);
             maxGlyphId = global::System.Math.Max(glyphid, maxGlyphId);
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.characterCodeToGlyphId,
+            global::DripSharp.Runtime.JavaCompat.MapPut(this.characterCodeToGlyphId,
               j, glyphid);
           } else {
             long glyphOffset = unchecked((segmentRangeOffset + unchecked((unchecked((j - start))
@@ -318,16 +318,16 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
             if ((glyphIndex != 0)) {
               glyphIndex = (unchecked((glyphIndex + delta)) & 65535);
               maxGlyphId = global::System.Math.Max(glyphIndex, maxGlyphId);
-              global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.characterCodeToGlyphId,
+              global::DripSharp.Runtime.JavaCompat.MapPut(this.characterCodeToGlyphId,
                 j, glyphIndex);
             }
           }
         }
       }
     }
-    if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapIsEmpty(this.characterCodeToGlyphId)) {
+    if (global::DripSharp.Runtime.JavaCompat.MapIsEmpty(this.characterCodeToGlyphId)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("cmap format 4 subtable is empty"));
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("cmap format 4 subtable is empty"));
       return;
     }
     this.buildGlyphIdToCharacterCodeLookup(maxGlyphId);
@@ -335,24 +335,24 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
 
   private void buildGlyphIdToCharacterCodeLookup(int maxGlyphId) {
     this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(unchecked((maxGlyphId + 1)));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(this.characterCodeToGlyphId, (key,
+    global::DripSharp.Runtime.JavaCompat.ForEach(this.characterCodeToGlyphId, (key,
       value) => {
         if ((this.glyphIdToCharacterCode[value] == unchecked(-1))) {
           this.glyphIdToCharacterCode[value]
-          = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>(key);
+          = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(key);
         } else {
           global::System.Collections.Generic.IList<int> mappedValues
-          = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.glyphIdToCharacterCodeMultiple,
+          = global::DripSharp.Runtime.JavaCompat.MapGet(this.glyphIdToCharacterCodeMultiple,
           value);
           if ((mappedValues == default!)) {
             mappedValues = new global::System.Collections.Generic.List<int>(2);
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.glyphIdToCharacterCodeMultiple,
+            global::DripSharp.Runtime.JavaCompat.MapPut(this.glyphIdToCharacterCodeMultiple,
             value, mappedValues);
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(mappedValues,
+            global::DripSharp.Runtime.JavaCompat.Add(mappedValues,
             this.glyphIdToCharacterCode[value]);
             this.glyphIdToCharacterCode[value] = int.MinValue;
           }
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(mappedValues, key);
+          global::DripSharp.Runtime.JavaCompat.Add(mappedValues, key);
         }
       });
   }
@@ -364,7 +364,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     for (int i__498_18 = 0; (i__498_18 < 256); i__498_18++) {
       subHeaderKeys[i__498_18] = data.ReadUnsignedShort();
       maxSubHeaderIndex = global::System.Math.Max(maxSubHeaderIndex,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(subHeaderKeys[i__498_18],
+        global::DripSharp.Runtime.JavaCompat.IntegralDivide(subHeaderKeys[i__498_18],
         8));
     }
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.SubHeader[] subHeaders
@@ -384,10 +384,10 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     long startGlyphIndexOffset = data.GetCurrentPosition();
     this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(numGlyphs);
     this.characterCodeToGlyphId
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
     if ((numGlyphs == 0)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("subtable has no glyphs"));
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("subtable has no glyphs"));
       return;
     }
     global::System.Collections.Generic.ISet<int> logged
@@ -406,7 +406,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
           + j))));
         int p = data.ReadUnsignedShort();
         if ((p > 0)) {
-          p = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralRemainder(unchecked((p
+          p = global::DripSharp.Runtime.JavaCompat.IntegralRemainder(unchecked((p
             + idDelta__529_17)), 65536);
           if ((p < 0)) {
             p += 65536;
@@ -414,22 +414,22 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
         }
         if ((p >= numGlyphs)) {
           if ((!maxLoggingReached
-            && !global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionContains(logged,
+            && !global::DripSharp.Runtime.JavaCompat.CollectionContains(logged,
             p))) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-              global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("glyphId ",
+              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("glyphId ",
               p), " for charcode "), charCode), " ignored, numGlyphs is "), numGlyphs)));
             logged.Add(p);
             if ((logged.Count > 10)) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.LOG,
-                global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("too many bad glyphIds, more won't be reported for this table"));
+                global::DripSharp.Runtime.JavaCompat.StringValueOf("too many bad glyphIds, more won't be reported for this table"));
               maxLoggingReached = true;
             }
           }
           continue;
         }
         this.glyphIdToCharacterCode[p] = charCode;
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.characterCodeToGlyphId,
+        global::DripSharp.Runtime.JavaCompat.MapPut(this.characterCodeToGlyphId,
           charCode, p);
       }
     }
@@ -439,19 +439,19 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     sbyte[] glyphMapping = data.Read(256);
     this.glyphIdToCharacterCode = this.newGlyphIdToCharacterCode(256);
     this.characterCodeToGlyphId
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int,
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
       int>(glyphMapping.Length);
     for (int i = 0; (i < glyphMapping.Length); i++) {
       int glyphIndex = (glyphMapping[i] & 255);
       this.glyphIdToCharacterCode[glyphIndex] = i;
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.characterCodeToGlyphId, i,
+      global::DripSharp.Runtime.JavaCompat.MapPut(this.characterCodeToGlyphId, i,
         glyphIndex);
     }
   }
 
   private int[] newGlyphIdToCharacterCode(int size) {
     int[] gidToCode = new int[size];
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Fill(gidToCode, unchecked(-1));
+    global::DripSharp.Runtime.JavaCompat.Fill(gidToCode, unchecked(-1));
     return gidToCode;
   }
 
@@ -473,10 +473,10 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
 
   public virtual int GetGlyphId(int characterCode) {
     int? glyphId
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetNullable(this.characterCodeToGlyphId,
+      = global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.characterCodeToGlyphId,
       characterCode);
     return ((glyphId == default!) ? 0
-      : global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(glyphId));
+      : global::DripSharp.Runtime.JavaCompat.Unbox(glyphId));
   }
 
   private int getCharCode(int gid) {
@@ -495,20 +495,20 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     global::System.Collections.Generic.IList<int> codes = default!;
     if ((code == int.MinValue)) {
       global::System.Collections.Generic.IList<int> mappedValues
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.glyphIdToCharacterCodeMultiple,
+        = global::DripSharp.Runtime.JavaCompat.MapGet(this.glyphIdToCharacterCodeMultiple,
         gid);
       if ((mappedValues != default!)) {
         codes = new global::System.Collections.Generic.List<int>(mappedValues);
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.SortList(codes!);
+        global::DripSharp.Runtime.JavaCompat.SortList(codes!);
       }
     } else {
-      codes = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListOf<int>(code);
+      codes = global::DripSharp.Runtime.JavaCompat.ListOf<int>(code);
     }
     return codes!;
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("{",
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("{",
       this.GetPlatformId()), " "), this.GetPlatformEncodingId()), "}");
   }
 

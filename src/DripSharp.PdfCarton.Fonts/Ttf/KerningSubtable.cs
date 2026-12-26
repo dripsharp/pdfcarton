@@ -89,7 +89,7 @@ public class KerningSubtable {
       }
     } else {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("No kerning subtable data available due to an unsupported kerning subtable version"));
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("No kerning subtable data available due to an unsupported kerning subtable version"));
     }
     return kerning!;
   }
@@ -97,7 +97,7 @@ public class KerningSubtable {
   public virtual int GetKerning(int l, int r) {
     if ((this.pairs == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("No kerning subtable data available due to an unsupported kerning subtable version"));
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("No kerning subtable data available due to an unsupported kerning subtable version"));
       return 0;
     }
     return this.pairs.GetKerning(l, r);
@@ -107,14 +107,14 @@ public class KerningSubtable {
     int version = data.ReadUnsignedShort();
     if ((version != 0)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Unsupported kerning sub-table version: ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Unsupported kerning sub-table version: ",
         version)));
       return;
     }
     int length = data.ReadUnsignedShort();
     if ((length < 6)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Kerning sub-table too short, got ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Kerning sub-table too short, got ",
         length), " bytes, expect 6 or more.")));
       return;
     }
@@ -144,7 +144,7 @@ public class KerningSubtable {
         this.readSubtable0Format2(data);
       } else {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Skipped kerning subtable due to an unsupported kerning subtable version: ",
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Skipped kerning subtable due to an unsupported kerning subtable version: ",
           format)));
       }
     }
@@ -157,12 +157,12 @@ public class KerningSubtable {
 
   private void readSubtable0Format2(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Kerning subtable format 2 not yet supported."));
+      global::DripSharp.Runtime.JavaCompat.StringValueOf("Kerning subtable format 2 not yet supported."));
   }
 
   private void readSubtable1(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable.LOG,
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Kerning subtable format 1 not yet supported."));
+      global::DripSharp.Runtime.JavaCompat.StringValueOf("Kerning subtable format 1 not yet supported."));
   }
 
   private static bool isBitsSet(int bits, int mask, int shift) {
@@ -186,12 +186,12 @@ public class KerningSubtable {
     public virtual void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
       int numPairs = data.ReadUnsignedShort();
       int searchRange
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(data.ReadUnsignedShort(),
+        = global::DripSharp.Runtime.JavaCompat.IntegralDivide(data.ReadUnsignedShort(),
         6);
       int entrySelector = data.ReadUnsignedShort();
       int rangeShift = data.ReadUnsignedShort();
       this.pairs
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJaggedArray<int>(numPairs, 3);
+        = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<int>(numPairs, 3);
       for (int i = 0; (i < numPairs); ++i) {
         int left = data.ReadUnsignedShort();
         int right = data.ReadUnsignedShort();
@@ -204,7 +204,7 @@ public class KerningSubtable {
 
     public virtual int GetKerning(int l, int r) {
       int[] key = new int[] { l, r, 0 };
-      int index = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.BinarySearch(this.pairs, key,
+      int index = global::DripSharp.Runtime.JavaCompat.BinarySearch(this.pairs, key,
         this);
       if ((index >= 0)) {
         return this.pairs[index][2];
@@ -213,11 +213,11 @@ public class KerningSubtable {
     }
 
     public virtual int Compare(int[] p1, int[] p2) {
-      int cmp1 = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompareInt(p1[0], p2[0]);
+      int cmp1 = global::DripSharp.Runtime.JavaCompat.CompareInt(p1[0], p2[0]);
       if ((cmp1 != 0)) {
         return cmp1;
       }
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompareInt(p1[1], p2[1]);
+      return global::DripSharp.Runtime.JavaCompat.CompareInt(p1[1], p2[1]);
     }
   }
 

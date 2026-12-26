@@ -210,60 +210,47 @@ internal static class RuntimeBoundaryRegression
     internal static void RunAll()
     {
         Assembly io = typeof(DripSharp.PdfCarton.IO.RandomAccessReadBuffer).Assembly;
-        Assembly fonts = typeof(DripSharp.PdfCarton.Fonts.Ttf.TTFParser).Assembly;
         Type ioCompat = io.GetType("DripSharp.Runtime.JavaCompat", true)!;
-        Type fontCompat = fonts.GetType("DripSharp.PdfCarton.Runtime.Fonts.JavaCompat", true)!;
         Type fileType = io.GetType("DripSharp.Runtime.JavaFile", true)!;
-        Type[] runtimes = { ioCompat, fontCompat };
 
-        foreach (Type writer in runtimes)
-        foreach (Type reader in runtimes)
+        foreach (string text in new[] {
+            "file:/C:/Windows/Fonts/font%20name.ttf", "file:/tmp/font%25name.ttf",
+            "file:relative.ttf", "file:///C:", "http:///example",
+            "https://example.test/a/%2e%2e/b", "file://server/share/font.ttf" })
         {
-            foreach (string text in new[] {
-                "file:/C:/Windows/Fonts/font%20name.ttf", "file:/tmp/font%25name.ttf",
-                "file:relative.ttf", "file:///C:", "http:///example",
-                "https://example.test/a/%2e%2e/b", "file://server/share/font.ttf" })
+            var uri = (Uri)Call(ioCompat, "CreateUri", typeof(string), text)!;
+            Equal(text, Call(ioCompat, "UriToString", typeof(Uri), uri), "URI spelling");
+            if (text.StartsWith("file:/C:/", StringComparison.Ordinal) || text.StartsWith("file:/tmp/", StringComparison.Ordinal))
             {
-                var uri = (Uri)Call(writer, "CreateUri", typeof(string), text)!;
-                Equal(text, Call(reader, "UriToString", typeof(Uri), uri), "URI spelling across assemblies");
-                foreach (string operation in new[] { "UriRawAuthority", "UriRawPath", "UriIsOpaque", "UriUsesSingleSlashFileSyntax" })
-                    Equal(Call(writer, operation, typeof(Uri), uri), Call(reader, operation, typeof(Uri), uri), operation);
-                if (text.StartsWith("file:/C:/", StringComparison.Ordinal) || text.StartsWith("file:/tmp/", StringComparison.Ordinal))
+                object roundtrip = Call(ioCompat, "NewJavaFile", typeof(Uri), uri)!;
+                string path = Uri.UnescapeDataString(text.Substring("file:".Length));
+                if (OperatingSystem.IsWindows())
                 {
-                    object roundtrip = Call(reader, "NewJavaFile", typeof(Uri), uri)!;
-                    string path = Uri.UnescapeDataString(text.Substring("file:".Length));
-                    if (OperatingSystem.IsWindows())
-                    {
-                        if (path.Length > 2 && path[2] == ':') path = path.Substring(1);
-                        path = path.Replace('/', '\\');
-                    }
-                    Equal(path, Call(ioCompat, "FileGetPath", fileType, roundtrip), "File URI pathname");
+                    if (path.Length > 2 && path[2] == ':') path = path.Substring(1);
+                    path = path.Replace('/', '\\');
                 }
-                else if (text == "file:relative.ttf" || text.StartsWith("file://server", StringComparison.Ordinal))
-                {
-                    try
-                    {
-                        Call(reader, "NewJavaFile", typeof(Uri), uri);
-                        throw new InvalidOperationException("Invalid Java File URI was accepted: " + text);
-                    }
-                    catch (ArgumentException) { }
-                }
+                Equal(path, Call(ioCompat, "FileGetPath", fileType, roundtrip), "File URI pathname");
             }
-
-            // A real host pathname exercises FileToUri, including the drive URI
-            // carrier on Windows. Exact text assertions above also run on macOS.
-            string filename = Path.Combine(Path.GetTempPath(), "font name%#é.ttf");
-            object file = Call(ioCompat, "NewJavaFile", typeof(string), filename)!;
-            var fileUri = (Uri)Call(writer, "FileToUri", fileType, file)!;
-            Equal(Call(writer, "UriToString", typeof(Uri), fileUri),
-                Call(reader, "UriToString", typeof(Uri), fileUri), "FileToUri cross-assembly text");
-            object restored = Call(reader, "NewJavaFile", typeof(Uri), fileUri)!;
-            Equal(filename, Call(ioCompat, "FileGetPath", fileType, restored), "FileToUri roundtrip");
+            else if (text == "file:relative.ttf" || text.StartsWith("file://server", StringComparison.Ordinal))
+            {
+                try
+                {
+                    Call(ioCompat, "NewJavaFile", typeof(Uri), uri);
+                    throw new InvalidOperationException("Invalid Java File URI was accepted: " + text);
+                }
+                catch (ArgumentException) { }
+            }
         }
 
+        // A real host pathname exercises FileToUri, including the drive URI
+        // carrier on Windows. Exact text assertions above also run on macOS.
+        string filename = Path.Combine(Path.GetTempPath(), "font name%#é.ttf");
+        object file = Call(ioCompat, "NewJavaFile", typeof(string), filename)!;
+        var fileUri = (Uri)Call(ioCompat, "FileToUri", fileType, file)!;
+        object restored = Call(ioCompat, "NewJavaFile", typeof(Uri), fileUri)!;
+        Equal(filename, Call(ioCompat, "FileGetPath", fileType, restored), "FileToUri roundtrip");
+
         VerifyExceptions(io, "DripSharp.Runtime");
-        VerifyExceptions(fonts, "DripSharp.PdfCarton.Runtime.Fonts");
-        VerifyExceptions(typeof(DripSharp.PdfCarton.Xmp.XMPMetadata).Assembly, "DripSharp.PdfCarton.Runtime.Xmp");
     }
 
     private static object? Call(Type type, string method, Type argumentType, object argument)

@@ -18,7 +18,7 @@
 // Ported from: https://github.com/foliojs/unicode-trie
 // Copied from: https://github.com/toptensoftware/RichTextKit
 
-namespace DripSharp.PdfCarton.Runtime.Fonts
+namespace DripSharp.Runtime
 {
     internal partial class UnicodeTrieBuilder
     {

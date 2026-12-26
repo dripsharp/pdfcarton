@@ -18,16 +18,16 @@ public abstract class AbstractComplexProperty : global::DripSharp.PdfCarton.Xmp.
     string propertyName) : base(metadata, propertyName) {
     this.container = new global::DripSharp.PdfCarton.Xmp.Type.ComplexPropertyContainer();
     this.namespaceToPrefix
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.NewJavaDictionary<string, string>();
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, string>();
   }
 
   public virtual void AddNamespace(string @namespace, string prefix) {
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.MapPut(this.namespaceToPrefix, @namespace,
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.namespaceToPrefix, @namespace,
       prefix);
   }
 
   public virtual string GetNamespacePrefix(string @namespace) {
-    return global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.MapGet(this.namespaceToPrefix,
+    return global::DripSharp.Runtime.JavaCompat.MapGet(this.namespaceToPrefix,
       @namespace);
   }
 
@@ -61,7 +61,7 @@ public abstract class AbstractComplexProperty : global::DripSharp.PdfCarton.Xmp.
     if ((list == default!)) {
       return default!;
     }
-    return global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ListGet(list, 0);
+    return global::DripSharp.Runtime.JavaCompat.ListGet(list, 0);
   }
 
   public global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty GetArrayProperty(string fieldName) {
@@ -70,7 +70,7 @@ public abstract class AbstractComplexProperty : global::DripSharp.PdfCarton.Xmp.
     if ((list == default!)) {
       return default!;
     }
-    return (global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ListGet(list,
+    return (global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)(global::DripSharp.Runtime.JavaCompat.ListGet(list,
       0)!);
   }
 

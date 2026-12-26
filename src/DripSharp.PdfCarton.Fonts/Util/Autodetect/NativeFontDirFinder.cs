@@ -24,16 +24,16 @@ public abstract class NativeFontDirFinder
     if ((searchableDirectories != default!)) {
       foreach (string searchableDirectorie in searchableDirectories) {
         global::DripSharp.Runtime.JavaFile fontDir
-          = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaFile(searchableDirectorie);
+          = global::DripSharp.Runtime.JavaCompat.NewJavaFile(searchableDirectorie);
         try {
-          if ((global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontDiscovery.FileExists(fontDir)
-            && global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontDiscovery.FileCanRead(fontDir))) {
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(fontDirList, fontDir);
+          if ((global::DripSharp.Runtime.PdfCartonFontDiscovery.FileExists(fontDir)
+            && global::DripSharp.Runtime.PdfCartonFontDiscovery.FileCanRead(fontDir))) {
+            global::DripSharp.Runtime.JavaCompat.Add(fontDirList, fontDir);
           }
         } catch (global::System.Security.SecurityException e) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Util.Autodetect.NativeFontDirFinder.LOG,
             (global::System.Exception)e,
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Couldn't get native font directories - ignoring"));
+            global::DripSharp.Runtime.JavaCompat.StringValueOf("Couldn't get native font directories - ignoring"));
         }
       }
     }

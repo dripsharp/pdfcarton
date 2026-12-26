@@ -19,8 +19,8 @@ public class MacRomanEncoding : global::DripSharp.PdfCarton.Fonts.Encoding.Encod
 
   private MacRomanEncoding() {
     foreach (object[] encodingEntry in global::DripSharp.PdfCarton.Fonts.Encoding.MacRomanEncoding.MAC_ROMAN_ENCODING_TABLE) {
-      this.AddCharacterEncoding((int)(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox((int?)(encodingEntry[global::DripSharp.PdfCarton.Fonts.Encoding.MacRomanEncoding.CHAR_CODE]))),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(encodingEntry[global::DripSharp.PdfCarton.Fonts.Encoding.MacRomanEncoding.CHAR_NAME]));
+      this.AddCharacterEncoding((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)(encodingEntry[global::DripSharp.PdfCarton.Fonts.Encoding.MacRomanEncoding.CHAR_CODE]))),
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(encodingEntry[global::DripSharp.PdfCarton.Fonts.Encoding.MacRomanEncoding.CHAR_NAME]));
     }
   }
 

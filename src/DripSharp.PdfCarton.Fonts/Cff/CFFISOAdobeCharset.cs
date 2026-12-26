@@ -103,8 +103,8 @@ public sealed class CFFISOAdobeCharset : global::DripSharp.PdfCarton.Fonts.Cff.C
     int gid = 0;
     foreach (object[] charsetEntry in cffIsoAdobeCharsetTable) {
       this.AddSID(gid++,
-        (int)(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox((int?)(charsetEntry[global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.CHAR_CODE]))),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(charsetEntry[global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.CHAR_NAME]));
+        (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)(charsetEntry[global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.CHAR_CODE]))),
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(charsetEntry[global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.CHAR_NAME]));
     }
   }
 

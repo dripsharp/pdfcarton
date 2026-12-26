@@ -21,11 +21,11 @@ internal abstract class TTFDataStream : global::System.IDisposable {
 
   public virtual string ReadString(int length) {
     return this.ReadString(length,
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.ISO88591);
+      global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
   }
 
   public virtual string ReadString(int length, global::System.Text.Encoding charset) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewString(this.Read(length),
+    return global::DripSharp.Runtime.JavaCompat.NewString(this.Read(length),
       charset);
   }
 
@@ -52,7 +52,7 @@ internal abstract class TTFDataStream : global::System.IDisposable {
     long byte3 = this.Read();
     long byte4 = this.Read();
     if ((byte4 < 0)) {
-      throw new global::System.IO.EndOfStreamException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("EOF at ",
+      throw new global::System.IO.EndOfStreamException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("EOF at ",
         this.GetCurrentPosition()), ", b1: "), byte1), ", b2: "), byte2), ", b3: "), byte3),
         ", b4: "), byte4));
     }
@@ -64,7 +64,7 @@ internal abstract class TTFDataStream : global::System.IDisposable {
     int b1 = this.Read();
     int b2 = this.Read();
     if (((b1 | b2) < 0)) {
-      throw new global::System.IO.EndOfStreamException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("EOF at ",
+      throw new global::System.IO.EndOfStreamException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("EOF at ",
         this.GetCurrentPosition()), ", b1: "), b1), ", b2: "), b2));
     }
     return unchecked(((b1 << unchecked((int)(8))) + b2));
@@ -93,12 +93,12 @@ internal abstract class TTFDataStream : global::System.IDisposable {
   public virtual global::System.DateTimeOffset? ReadInternationalDate() {
     long secondsSince1904 = this.ReadLong();
     global::System.DateTimeOffset? cal
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CalendarInstance((global::System.TimeZoneInfo)(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Clone(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream.TIMEZONE_UTC)!));
-    cal = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CalendarSet(cal, 1904, 0, 1, 0, 0,
+      = global::DripSharp.Runtime.JavaCompat.CalendarInstance((global::System.TimeZoneInfo)(global::DripSharp.Runtime.JavaCompat.Clone(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream.TIMEZONE_UTC)!));
+    cal = global::DripSharp.Runtime.JavaCompat.CalendarSet(cal, 1904, 0, 1, 0, 0,
       0);
-    cal = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CalendarSet(cal, 14, 0);
+    cal = global::DripSharp.Runtime.JavaCompat.CalendarSet(cal, 14, 0);
     long millisFor1904
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CalendarGetTimeInMillis(cal);
+      = global::DripSharp.Runtime.JavaCompat.CalendarGetTimeInMillis(cal);
     millisFor1904 += unchecked((secondsSince1904 * 1000));
     // Broken fonts have dates outside what .NET can represent. Java accepts any.
     cal
@@ -109,8 +109,8 @@ internal abstract class TTFDataStream : global::System.IDisposable {
   }
 
   public virtual string ReadTag() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewString(this.Read(4),
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.USASCII);
+    return global::DripSharp.Runtime.JavaCompat.NewString(this.Read(4),
+      global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
   }
 
   public abstract void Seek(long pos);
@@ -143,7 +143,7 @@ internal abstract class TTFDataStream : global::System.IDisposable {
   public abstract long GetOriginalDataSize();
 
   static TTFDataStream() {
-    TIMEZONE_UTC = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.GetTimeZone("UTC");
+    TIMEZONE_UTC = global::DripSharp.Runtime.JavaCompat.GetTimeZone("UTC");
   }
 
   public abstract void Dispose();

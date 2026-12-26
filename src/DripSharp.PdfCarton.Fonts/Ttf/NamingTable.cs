@@ -58,7 +58,7 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
       nr__82_24.initData(ttf, data);
       if ((!onlyHeaders
         || global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable.isUsefulForOnlyHeaders(nr__82_24))) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.nameRecords, nr__82_24);
+        global::DripSharp.Runtime.JavaCompat.Add(this.nameRecords, nr__82_24);
       }
     }
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord nr__90_25 in this.nameRecords) {
@@ -72,11 +72,11 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
       string @string = data.ReadString(nr__90_25.GetStringLength(), charset);
       nr__90_25.SetString(@string);
     }
-    this.lookupTable = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int,
+    this.lookupTable = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
       global::System.Collections.Generic.IDictionary<int,
       global::System.Collections.Generic.IDictionary<int,
       global::System.Collections.Generic.IDictionary<int,
-      string>>>>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(this.nameRecords));
+      string>>>>(global::DripSharp.Runtime.JavaCompat.CollectionCount(this.nameRecords));
     this.fillLookupTable();
     this.readInterestingStrings();
   }
@@ -85,23 +85,23 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     int platform = nr.GetPlatformId();
     int encoding = nr.GetPlatformEncodingId();
     global::System.Text.Encoding charset
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.ISO88591;
+      = global::DripSharp.Runtime.JavaStandardCharsets.ISO88591;
     if (((platform == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.PlatformWindows)
       && ((encoding == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.EncodingWindowsSymbol)
       || (encoding
       == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.EncodingWindowsUnicodeBmp)))) {
-      charset = global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.UTF16;
+      charset = global::DripSharp.Runtime.JavaStandardCharsets.UTF16;
     } else {
       if ((platform == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.PlatformUnicode)) {
-        charset = global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.UTF16;
+        charset = global::DripSharp.Runtime.JavaStandardCharsets.UTF16;
       } else {
         if ((platform == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.PlatformIso)) {
           switch (encoding) {
             case var __case_127_22_0 when __case_127_22_0 == 0:
-              charset = global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.USASCII;
+              charset = global::DripSharp.Runtime.JavaStandardCharsets.USASCII;
               break;
             case var __case_130_22_0 when __case_130_22_0 == 1:
-              charset = global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.UTF16BE;
+              charset = global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE;
               break;
             default:
               break;
@@ -117,22 +117,22 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
       global::System.Collections.Generic.IDictionary<int,
         global::System.Collections.Generic.IDictionary<int,
         global::System.Collections.Generic.IDictionary<int, string>>> platformLookup
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ComputeIfAbsent(this.lookupTable,
+        = global::DripSharp.Runtime.JavaCompat.ComputeIfAbsent(this.lookupTable,
         nr.GetNameId(), (k)
-        => global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int,
+        => global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
         global::System.Collections.Generic.IDictionary<int,
         global::System.Collections.Generic.IDictionary<int, string>>>());
       global::System.Collections.Generic.IDictionary<int,
         global::System.Collections.Generic.IDictionary<int, string>> encodingLookup
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ComputeIfAbsent(platformLookup,
+        = global::DripSharp.Runtime.JavaCompat.ComputeIfAbsent(platformLookup,
         nr.GetPlatformId(), (k)
-        => global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int,
+        => global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
         global::System.Collections.Generic.IDictionary<int, string>>());
       global::System.Collections.Generic.IDictionary<int, string> languageLookup
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ComputeIfAbsent(encodingLookup,
+        = global::DripSharp.Runtime.JavaCompat.ComputeIfAbsent(encodingLookup,
         nr.GetPlatformEncodingId(), (k)
-        => global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, string>(1));
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(languageLookup,
+        => global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, string>(1));
+      global::DripSharp.Runtime.JavaCompat.MapPut(languageLookup,
         nr.GetLanguageId(), nr.GetString());
     }
   }
@@ -154,7 +154,7 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
         global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.LanguageWindowsEnUs);
     }
     if ((this.psName != default!)) {
-      this.psName = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringTrim(this.psName);
+      this.psName = global::DripSharp.Runtime.JavaCompat.StringTrim(this.psName);
     }
   }
 
@@ -195,22 +195,22 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     global::System.Collections.Generic.IDictionary<int,
       global::System.Collections.Generic.IDictionary<int,
       global::System.Collections.Generic.IDictionary<int, string>>> platforms
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.lookupTable, nameId);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.lookupTable, nameId);
     if ((platforms == default!)) {
       return default!;
     }
     global::System.Collections.Generic.IDictionary<int,
       global::System.Collections.Generic.IDictionary<int, string>> encodings
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(platforms, platformId);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(platforms, platformId);
     if ((encodings == default!)) {
       return default!;
     }
     global::System.Collections.Generic.IDictionary<int, string> languages
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(encodings, encodingId);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(encodings, encodingId);
     if ((languages == default!)) {
       return default!;
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(languages, languageId);
+    return global::DripSharp.Runtime.JavaCompat.MapGet(languages, languageId);
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord> GetNameRecords() {

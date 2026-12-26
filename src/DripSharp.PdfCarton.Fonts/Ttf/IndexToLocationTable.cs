@@ -36,7 +36,7 @@ public class IndexToLocationTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTab
           == (int)(global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable.LONG_OFFSETS))) {
           this.offsets[i] = data.ReadUnsignedInt();
         } else {
-          throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Error:TTF.loca unknown offset format: ",
+          throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error:TTF.loca unknown offset format: ",
             head.GetIndexToLocFormat()));
         }
       }

@@ -48,11 +48,11 @@ public sealed class WGL4Names {
       "threequarters", "franc", "Gbreve", "gbreve", "Idotaccent", "Scedilla", "scedilla", "Cacute",
       "cacute", "Ccaron", "ccaron", "dcroat" }; {
       global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.MAC_GLYPH_NAMES_INDICES
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string,
+        = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
         int>(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs);
       for (int i = 0; (i < global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs);
         ++i) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.MAC_GLYPH_NAMES_INDICES,
+        global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.MAC_GLYPH_NAMES_INDICES,
           global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.MAC_GLYPH_NAMES[i], i);
       }
     }
@@ -61,7 +61,7 @@ public sealed class WGL4Names {
   private WGL4Names() {}
 
   public static int? GetGlyphIndex(string name) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.MAC_GLYPH_NAMES_INDICES,
+    return global::DripSharp.Runtime.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.MAC_GLYPH_NAMES_INDICES,
       name);
   }
 
@@ -75,7 +75,7 @@ public sealed class WGL4Names {
   public static string[] GetAllNames() {
     string[] glyphNames
       = new string[global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs];
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayCopy(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.MAC_GLYPH_NAMES,
+    global::DripSharp.Runtime.JavaCompat.ArrayCopy(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.MAC_GLYPH_NAMES,
       0, glyphNames, 0, global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs);
     return glyphNames;
   }

@@ -19,7 +19,7 @@ public class TextType : global::DripSharp.PdfCarton.Xmp.Type.AbstractSimplePrope
 
   public override void SetValue(object value) {
     if (!((value is string))) {
-      throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("Value given is not allowed for the Text type : '",
+      throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Value given is not allowed for the Text type : '",
         value), "'"));
     } else {
       this.textValue = (string)(value!);

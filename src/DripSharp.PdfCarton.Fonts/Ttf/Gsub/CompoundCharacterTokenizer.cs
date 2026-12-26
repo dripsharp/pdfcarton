@@ -16,7 +16,7 @@ public class CompoundCharacterTokenizer {
   public CompoundCharacterTokenizer(global::System.Collections.Generic.ISet<string> compoundWords) {
     this.validateCompoundWords(compoundWords);
     this.regexExpression
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompileRegex(this.getRegexFromTokens(compoundWords));
+      = global::DripSharp.Runtime.JavaCompat.CompileRegex(this.getRegexFromTokens(compoundWords));
   }
 
   public CompoundCharacterTokenizer(global::System.Text.RegularExpressions.Regex pattern) {
@@ -25,15 +25,15 @@ public class CompoundCharacterTokenizer {
 
   private void validateCompoundWords(global::System.Collections.Generic.ISet<string> compoundWords) {
     if (((compoundWords == default!)
-      || global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionIsEmpty(compoundWords))) {
+      || global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(compoundWords))) {
       throw new global::System.ArgumentException("Compound words cannot be null or empty");
     }
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(compoundWords, (word) => {
-        if ((!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringStartsWith(word,
+    global::DripSharp.Runtime.JavaCompat.ForEach(compoundWords, (word) => {
+        if ((!global::DripSharp.Runtime.JavaCompat.StringStartsWith(word,
         global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.CompoundCharacterTokenizer.GLYPH_ID_SEPARATOR)
-        || !global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringEndsWith(word,
+        || !global::DripSharp.Runtime.JavaCompat.StringEndsWith(word,
         global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.CompoundCharacterTokenizer.GLYPH_ID_SEPARATOR))) {
-          throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Compound words should start and end with ",
+          throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Compound words should start and end with ",
           global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.CompoundCharacterTokenizer.GLYPH_ID_SEPARATOR));
         }
       });
@@ -42,19 +42,19 @@ public class CompoundCharacterTokenizer {
   public virtual global::System.Collections.Generic.IList<string> Tokenize(string text) {
     global::System.Collections.Generic.IList<string> tokens
       = new global::System.Collections.Generic.List<string>();
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaRegexMatcher regexMatcher
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.RegexMatcher(this.regexExpression,
+    global::DripSharp.Runtime.JavaRegexMatcher regexMatcher
+      = global::DripSharp.Runtime.JavaCompat.RegexMatcher(this.regexExpression,
       text);
     int lastIndexOfPrevMatch = 0;
     while (regexMatcher.Find(lastIndexOfPrevMatch)) {
       int beginIndexOfNextMatch = regexMatcher.Start();
-      string prevToken = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringSubstring(text,
+      string prevToken = global::DripSharp.Runtime.JavaCompat.StringSubstring(text,
         lastIndexOfPrevMatch, beginIndexOfNextMatch);
       if (!((prevToken.Length == 0))) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(tokens, prevToken);
+        global::DripSharp.Runtime.JavaCompat.Add(tokens, prevToken);
       }
       string currentMatch = regexMatcher.Group();
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(tokens, currentMatch);
+      global::DripSharp.Runtime.JavaCompat.Add(tokens, currentMatch);
       lastIndexOfPrevMatch = regexMatcher.End();
       if (((lastIndexOfPrevMatch < text.Length) && ((int)(text[lastIndexOfPrevMatch])
         != (int)'_'))) {
@@ -63,15 +63,15 @@ public class CompoundCharacterTokenizer {
     }
     string tail = text.Substring(lastIndexOfPrevMatch);
     if (!((tail.Length == 0))) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(tokens, tail);
+      global::DripSharp.Runtime.JavaCompat.Add(tokens, tail);
     }
     return tokens;
   }
 
   private string getRegexFromTokens(global::System.Collections.Generic.ISet<string> compoundWords) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaStringJoiner sj
-      = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaStringJoiner(")|(", "(", ")");
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(compoundWords, (value0)
+    global::DripSharp.Runtime.JavaStringJoiner sj
+      = new global::DripSharp.Runtime.JavaStringJoiner(")|(", "(", ")");
+    global::DripSharp.Runtime.JavaCompat.ForEach(compoundWords, (value0)
       => { sj.add(value0); });
     return sj.toString();
   }

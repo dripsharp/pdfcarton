@@ -17,7 +17,7 @@ public class CoverageTableFormat1
   }
 
   public override int GetCoverageIndex(int gid) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.BinarySearch(this.glyphArray, gid);
+    return global::DripSharp.Runtime.JavaCompat.BinarySearch(this.glyphArray, gid);
   }
 
   public override int GetGlyphId(int index) {
@@ -33,9 +33,9 @@ public class CoverageTableFormat1
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("CoverageTableFormat1[coverageFormat=%d,glyphArray=%s]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("CoverageTableFormat1[coverageFormat=%d,glyphArray=%s]",
       this.GetCoverageFormat(),
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayToString(this.glyphArray));
+      global::DripSharp.Runtime.JavaCompat.ArrayToString(this.glyphArray));
   }
 
   static CoverageTableFormat1() {

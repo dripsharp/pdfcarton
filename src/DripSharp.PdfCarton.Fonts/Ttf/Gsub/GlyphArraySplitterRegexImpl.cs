@@ -25,9 +25,9 @@ public class GlyphArraySplitterRegexImpl
     global::System.Collections.Generic.IList<string> tokens
       = this.compoundCharacterTokenizer.Tokenize(originalGlyphsAsText);
     global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<int>> modifiedGlyphs
-      = new global::System.Collections.Generic.List<global::System.Collections.Generic.IList<int>>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(tokens));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(tokens, (token)
-      => global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(modifiedGlyphs,
+      = new global::System.Collections.Generic.List<global::System.Collections.Generic.IList<int>>(global::DripSharp.Runtime.JavaCompat.CollectionCount(tokens));
+    global::DripSharp.Runtime.JavaCompat.ForEach(tokens, (token)
+      => global::DripSharp.Runtime.JavaCompat.Add(modifiedGlyphs,
       this.convertGlyphIdsToList(token)));
     return modifiedGlyphs;
   }
@@ -37,11 +37,11 @@ public class GlyphArraySplitterRegexImpl
       = new global::System.Collections.Generic.SortedSet<string>(global::System.Collections.Generic.Comparer<string>.Create((s1,
       s2) => {
         if ((s1.Length == s2.Length)) {
-          return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringCompareTo(s2, s1);
+          return global::DripSharp.Runtime.JavaCompat.StringCompareTo(s2, s1);
         }
         return unchecked((s2.Length - s1.Length));
       }));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(matchers, (glyphIds)
+    global::DripSharp.Runtime.JavaCompat.ForEach(matchers, (glyphIds)
       => stringMatchers.Add(this.convertGlyphIdsToString(glyphIds)));
     return stringMatchers;
   }
@@ -49,24 +49,24 @@ public class GlyphArraySplitterRegexImpl
   private string convertGlyphIdsToString(global::System.Collections.Generic.IList<int> glyphIds) {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(20);
     sb.Append(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphArraySplitterRegexImpl.GLYPH_ID_SEPARATOR);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(glyphIds, (glyphId)
-      => sb.Append(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(glyphId)).Append(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphArraySplitterRegexImpl.GLYPH_ID_SEPARATOR));
+    global::DripSharp.Runtime.JavaCompat.ForEach(glyphIds, (glyphId)
+      => sb.Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(glyphId)).Append(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphArraySplitterRegexImpl.GLYPH_ID_SEPARATOR));
     return sb.ToString();
   }
 
   private global::System.Collections.Generic.IList<int> convertGlyphIdsToList(string glyphIdsAsString) {
     global::System.Collections.Generic.IList<int> gsubProcessedGlyphsIds
       = new global::System.Collections.Generic.List<int>();
-    foreach (string __foreachValue_glyphId in global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringSplit(glyphIdsAsString,
+    foreach (string __foreachValue_glyphId in global::DripSharp.Runtime.JavaCompat.StringSplit(glyphIdsAsString,
       global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphArraySplitterRegexImpl.GLYPH_ID_SEPARATOR,
       0)) {
       string glyphId = __foreachValue_glyphId; {
-        glyphId = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringTrim(glyphId);
+        glyphId = global::DripSharp.Runtime.JavaCompat.StringTrim(glyphId);
         if ((glyphId.Length == 0)) {
           continue;
         }
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(gsubProcessedGlyphsIds,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(glyphId, 10));
+        global::DripSharp.Runtime.JavaCompat.Add(gsubProcessedGlyphsIds,
+          global::DripSharp.Runtime.JavaCompat.ParseInt(glyphId, 10));
       }
     }
     return gsubProcessedGlyphsIds;

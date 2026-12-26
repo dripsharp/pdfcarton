@@ -238,7 +238,7 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
       0));
   }
 
-  public override global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPath(int code) {
+  public override global::DripSharp.Runtime.JavaPath2D GetPath(int code) {
     int cid = this.CodeToCID(code);
     if (((this.cid2gid != default!) && this.__field_isEmbedded)) {
       cid = this.cid2gid[cid];
@@ -256,7 +256,7 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
     }
   }
 
-  public override global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetNormalizedPath(int code) {
+  public override global::DripSharp.Runtime.JavaPath2D GetNormalizedPath(int code) {
     return this.GetPath(code);
   }
 

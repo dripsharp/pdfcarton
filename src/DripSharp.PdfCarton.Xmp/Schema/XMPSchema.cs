@@ -31,7 +31,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
 
   public virtual global::DripSharp.PdfCarton.Xmp.Type.AbstractField GetAbstractProperty(string qualifiedName) {
     foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField child in this.GetContainer().GetAllProperties()) {
-      if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(child.GetPropertyName(),
+      if (global::DripSharp.Runtime.JavaCompat.Equals(child.GetPropertyName(),
         qualifiedName)) {
         return child;
       }
@@ -53,9 +53,9 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
   }
 
   public virtual void SetAbout(global::DripSharp.PdfCarton.Xmp.Type.Attribute about) {
-    if ((global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace,
+    if ((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace,
       about.GetNamespace())
-      && global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(global::DripSharp.PdfCarton.Xmp.XmpConstants.AboutName,
+      && global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Xmp.XmpConstants.AboutName,
       about.GetName()))) {
       this.SetAttribute(about);
       return;
@@ -76,7 +76,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
     string qualifiedName, object propertyValue) {
     if ((propertyValue == default!)) {
       foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField child__192_32 in this.GetContainer().GetAllProperties()) {
-        if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(child__192_32.GetPropertyName(),
+        if (global::DripSharp.Runtime.JavaCompat.Equals(child__192_32.GetPropertyName(),
           qualifiedName)) {
           this.GetContainer().RemoveProperty(child__192_32);
           return;
@@ -93,7 +93,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
           e);
       }
       foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField child__217_32 in this.GetAllProperties()) {
-        if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(child__217_32.GetPropertyName(),
+        if (global::DripSharp.Runtime.JavaCompat.Equals(child__217_32.GetPropertyName(),
           qualifiedName)) {
           this.RemoveProperty(child__217_32);
           this.AddProperty(specifiedTypeProperty);
@@ -106,7 +106,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
 
   private void setSpecifiedSimpleTypeProperty(global::DripSharp.PdfCarton.Xmp.Type.AbstractSimpleProperty prop) {
     foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField child in this.GetAllProperties()) {
-      if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(child.GetPropertyName(),
+      if (global::DripSharp.Runtime.JavaCompat.Equals(child.GetPropertyName(),
         prop.GetPropertyName())) {
         this.RemoveProperty(child);
         this.AddProperty(prop);
@@ -285,12 +285,12 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
     foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField abstractField in array.GetContainer().GetAllProperties()) {
       global::DripSharp.PdfCarton.Xmp.Type.AbstractSimpleProperty tmp
         = (global::DripSharp.PdfCarton.Xmp.Type.AbstractSimpleProperty)(abstractField!);
-      if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(tmp.GetStringValue(),
+      if (global::DripSharp.Runtime.JavaCompat.Equals(tmp.GetStringValue(),
         fieldValue)) {
-        global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(toDelete, tmp);
+        global::DripSharp.Runtime.JavaCompat.Add(toDelete, tmp);
       }
     }
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ForEach(toDelete,
+    global::DripSharp.Runtime.JavaCompat.ForEach(toDelete,
       array.GetContainer().RemoveProperty);
   }
 
@@ -349,11 +349,11 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
     foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField abstractField in array.GetContainer().GetAllProperties()) {
       global::DripSharp.PdfCarton.Xmp.Type.AbstractSimpleProperty tmp
         = (global::DripSharp.PdfCarton.Xmp.Type.AbstractSimpleProperty)(abstractField!);
-      if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(tmp, fieldValue)) {
-        global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(toDelete, tmp);
+      if (global::DripSharp.Runtime.JavaCompat.Equals(tmp, fieldValue)) {
+        global::DripSharp.Runtime.JavaCompat.Add(toDelete, tmp);
       }
     }
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ForEach(toDelete,
+    global::DripSharp.Runtime.JavaCompat.ForEach(toDelete,
       array.GetContainer().RemoveProperty);
   }
 
@@ -429,12 +429,12 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Type.AbstractField>();
     foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField tmp in seq.GetContainer().GetAllProperties()) {
       if (((tmp is global::DripSharp.PdfCarton.Xmp.Type.DateType)
-        && global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(((global::DripSharp.PdfCarton.Xmp.Type.DateType)(tmp!)).GetValue(),
+        && global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.Xmp.Type.DateType)(tmp!)).GetValue(),
         date))) {
-        global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(toDelete, tmp);
+        global::DripSharp.Runtime.JavaCompat.Add(toDelete, tmp);
       }
     }
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ForEach(toDelete,
+    global::DripSharp.Runtime.JavaCompat.ForEach(toDelete,
       seq.GetContainer().RemoveProperty);
   }
 
@@ -463,7 +463,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
       = new global::System.Collections.Generic.List<global::System.DateTimeOffset?>();
     foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField child in seq.GetContainer().GetAllProperties()) {
       if ((child is global::DripSharp.PdfCarton.Xmp.Type.DateType)) {
-        global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(retval,
+        global::DripSharp.Runtime.JavaCompat.Add(retval,
           ((global::DripSharp.PdfCarton.Xmp.Type.DateType)(child!)).GetValue());
       }
     }
@@ -471,37 +471,37 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
   }
 
   public virtual void ReorganizeAltOrder(global::DripSharp.PdfCarton.Xmp.Type.ComplexPropertyContainer alt) {
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaIterator<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> it
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Iterator(alt.GetAllProperties());
+    global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> it
+      = global::DripSharp.Runtime.JavaCompat.Iterator(alt.GetAllProperties());
     global::DripSharp.PdfCarton.Xmp.Type.AbstractField xdefault = default!;
     bool xdefaultFound = false;
     if ((it.HasNext()
-      && global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(it.Next()!.GetAttribute(global::DripSharp.PdfCarton.Xmp.XmpConstants.LangName).GetValue(),
+      && global::DripSharp.Runtime.JavaCompat.Equals(it.Next()!.GetAttribute(global::DripSharp.PdfCarton.Xmp.XmpConstants.LangName).GetValue(),
       global::DripSharp.PdfCarton.Xmp.XmpConstants.XDefault))) {
       return;
     }
     while ((it.HasNext() && !xdefaultFound)) {
       xdefault = it.Next()!;
-      if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(xdefault!.GetAttribute(global::DripSharp.PdfCarton.Xmp.XmpConstants.LangName).GetValue(),
+      if (global::DripSharp.Runtime.JavaCompat.Equals(xdefault!.GetAttribute(global::DripSharp.PdfCarton.Xmp.XmpConstants.LangName).GetValue(),
         global::DripSharp.PdfCarton.Xmp.XmpConstants.XDefault)) {
         alt.RemoveProperty(xdefault!);
         xdefaultFound = true;
       }
     }
     if (xdefaultFound) {
-      it = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Iterator(alt.GetAllProperties());
+      it = global::DripSharp.Runtime.JavaCompat.Iterator(alt.GetAllProperties());
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> reordered
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Type.AbstractField>();
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> toDelete
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Type.AbstractField>();
-      global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(reordered, xdefault!);
+      global::DripSharp.Runtime.JavaCompat.Add(reordered, xdefault!);
       while (it.HasNext()) {
         global::DripSharp.PdfCarton.Xmp.Type.AbstractField tmp = it.Next()!;
-        global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(reordered, tmp);
-        global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(toDelete, tmp);
+        global::DripSharp.Runtime.JavaCompat.Add(reordered, tmp);
+        global::DripSharp.Runtime.JavaCompat.Add(toDelete, tmp);
       }
-      global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ForEach(toDelete, alt.RemoveProperty);
-      it = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Iterator(reordered);
+      global::DripSharp.Runtime.JavaCompat.ForEach(toDelete, alt.RemoveProperty);
+      it = global::DripSharp.Runtime.JavaCompat.Iterator(reordered);
       while (it.HasNext()) {
         alt.AddProperty(it.Next()!);
       }
@@ -519,7 +519,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
       if ((property is global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)) {
         arrayProp = (global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)(property!);
         foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField child in arrayProp.GetContainer().GetAllProperties()) {
-          if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(child.GetAttribute(global::DripSharp.PdfCarton.Xmp.XmpConstants.LangName).GetValue(),
+          if (global::DripSharp.Runtime.JavaCompat.Equals(child.GetAttribute(global::DripSharp.PdfCarton.Xmp.XmpConstants.LangName).GetValue(),
             language)) {
             arrayProp.GetContainer().RemoveProperty(child);
             if ((value != default!)) {
@@ -564,14 +564,14 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
           global::DripSharp.PdfCarton.Xmp.Type.Attribute text
             = child.GetAttribute(global::DripSharp.PdfCarton.Xmp.XmpConstants.LangName);
           if (((text != default!)
-            && global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(text.GetValue(),
+            && global::DripSharp.Runtime.JavaCompat.Equals(text.GetValue(),
             language))) {
             return ((global::DripSharp.PdfCarton.Xmp.Type.TextType)(child!)).GetStringValue();
           }
         }
         return default!;
       }
-      throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("The property '",
+      throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The property '",
         name), "' is not of Lang Alt type"));
     }
     return default!;
@@ -586,44 +586,44 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> allProperties
           = arrayProp.GetContainer().GetAllProperties();
         global::System.Collections.Generic.IList<string> retval
-          = new global::System.Collections.Generic.List<string>(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CollectionCount(allProperties));
+          = new global::System.Collections.Generic.List<string>(global::DripSharp.Runtime.JavaCompat.CollectionCount(allProperties));
         foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField child in allProperties) {
           global::DripSharp.PdfCarton.Xmp.Type.Attribute text
             = child.GetAttribute(global::DripSharp.PdfCarton.Xmp.XmpConstants.LangName);
-          global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(retval, ((text != default!)
+          global::DripSharp.Runtime.JavaCompat.Add(retval, ((text != default!)
             ? text.GetValue() : global::DripSharp.PdfCarton.Xmp.XmpConstants.XDefault));
         }
         return retval;
       }
-      throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("The property '",
+      throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The property '",
         name), "' is not of Lang Alt type"));
     }
     return default!;
   }
 
   public virtual void Merge(global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema xmpSchema) {
-    if (!global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(((object)(xmpSchema)).GetType(),
+    if (!global::DripSharp.Runtime.JavaCompat.Equals(((object)(xmpSchema)).GetType(),
       ((object)(this)).GetType())) {
       throw new global::System.IO.IOException("Can only merge schemas of the same type.");
     }
     foreach (global::DripSharp.PdfCarton.Xmp.Type.Attribute att in xmpSchema.GetAllAttributes()) {
-      if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(att.GetNamespace(),
+      if (global::DripSharp.Runtime.JavaCompat.Equals(att.GetNamespace(),
         this.GetNamespace())) {
         this.SetAttribute(att);
       }
     }
     string analyzedPropQualifiedName;
     foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField child in xmpSchema.GetContainer().GetAllProperties()) {
-      if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(child.GetPrefix(),
+      if (global::DripSharp.Runtime.JavaCompat.Equals(child.GetPrefix(),
         this.GetPrefix())) {
         if ((child is global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)) {
           analyzedPropQualifiedName = child.GetPropertyName();
           foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField tmpEmbeddedProperty in this.GetAllProperties()) {
             if (((tmpEmbeddedProperty is global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)
-              && global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(tmpEmbeddedProperty.GetPropertyName(),
+              && global::DripSharp.Runtime.JavaCompat.Equals(tmpEmbeddedProperty.GetPropertyName(),
               analyzedPropQualifiedName))) {
-              global::DripSharp.PdfCarton.Runtime.Xmp.JavaIterator<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> itNewValues
-                = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Iterator(((global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)(child!)).GetContainer().GetAllProperties());
+              global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> itNewValues
+                = global::DripSharp.Runtime.JavaCompat.Iterator(((global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)(child!)).GetContainer().GetAllProperties());
               if (this.mergeComplexProperty(itNewValues,
                 (global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)(tmpEmbeddedProperty!))) {
                 return;
@@ -637,7 +637,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
     }
   }
 
-  private bool mergeComplexProperty(global::DripSharp.PdfCarton.Runtime.Xmp.JavaIterator<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> itNewValues,
+  private bool mergeComplexProperty(global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> itNewValues,
     global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty arrayProperty) {
     while (itNewValues.HasNext()) {
       global::DripSharp.PdfCarton.Xmp.Type.TextType tmpNewValue
@@ -645,7 +645,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
       foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField abstractField in arrayProperty.GetContainer().GetAllProperties()) {
         global::DripSharp.PdfCarton.Xmp.Type.TextType tmpOldValue
           = (global::DripSharp.PdfCarton.Xmp.Type.TextType)(abstractField!);
-        if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(tmpOldValue.GetStringValue(),
+        if (global::DripSharp.Runtime.JavaCompat.Equals(tmpOldValue.GetStringValue(),
           tmpNewValue.GetStringValue())) {
           return true;
         }
@@ -658,7 +658,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> GetUnqualifiedArrayList(string name) {
     global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty array = default!;
     foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField child in this.GetAllProperties()) {
-      if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(child.GetPropertyName(),
+      if (global::DripSharp.Runtime.JavaCompat.Equals(child.GetPropertyName(),
         name)) {
         if ((child is global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)) {
           array = (global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)(child!);
@@ -683,7 +683,7 @@ public class XMPSchema : global::DripSharp.PdfCarton.Xmp.Type.AbstractStructured
   internal virtual T getPropertyAs<T>(string name, global::System.Type type) {
     global::DripSharp.PdfCarton.Xmp.Type.AbstractField property = this.GetProperty(name);
     return (type.IsInstanceOfType(property)
-      ? (T)(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ClassCast<T>(type, property))
+      ? (T)(global::DripSharp.Runtime.JavaCompat.ClassCast<T>(type, property))
       : (T)(default!));
   }
 

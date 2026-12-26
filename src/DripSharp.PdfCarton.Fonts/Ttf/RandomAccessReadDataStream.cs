@@ -22,7 +22,7 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
 
     this.length = randomAccessRead.Length();
     if ((this.length > unchecked((int.MaxValue - 8)))) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Stream is too long, size: ",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Stream is too long, size: ",
         this.length));
     }
     this.data = new sbyte[(int)(this.length)];
@@ -70,7 +70,7 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
 
   public override void Seek(long pos) {
     if ((pos < 0)) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid position ",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid position ",
         pos));
     }
     this.currentPosition = ((pos < this.length) ? (int)pos : (int)(this.length));
@@ -82,7 +82,7 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
     }
     int remainingBytes = (int)(unchecked((this.length - this.currentPosition)));
     int bytesToRead = global::System.Math.Min(remainingBytes, len);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayCopy(this.data, this.currentPosition,
+    global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.data, this.currentPosition,
       b, off, bytesToRead);
     this.currentPosition += bytesToRead;
     return bytesToRead;
@@ -96,13 +96,13 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
     } catch (global::System.IO.IOException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.RandomAccessReadDataStream.LOG,
         (global::System.Exception)e,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Could not create a SubView"));
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("Could not create a SubView"));
       return default!;
     }
   }
 
   public override global::System.IO.Stream GetOriginalData() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewMemoryStream(this.data);
+    return global::DripSharp.Runtime.JavaCompat.NewMemoryStream(this.data);
   }
 
   public override long GetOriginalDataSize() {

@@ -19,7 +19,6 @@ using DripSharp.Runtime.Codecs.Jbig2;
 using SkiaSharp;
 
 // The managed image type lives in the FontBox assembly only.
-using PdfCartonImage = global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage;
 
 namespace DripSharp.Runtime;
 

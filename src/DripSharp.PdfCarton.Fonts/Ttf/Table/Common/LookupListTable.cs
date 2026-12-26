@@ -28,7 +28,7 @@ public class LookupListTable {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("%s[lookupCount=%d]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%s[lookupCount=%d]",
       typeof(global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupListTable).Name,
       this.lookupCount);
   }

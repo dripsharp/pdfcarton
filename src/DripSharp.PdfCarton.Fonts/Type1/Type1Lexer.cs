@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Fonts.Type1;
 internal class Type1Lexer {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  private readonly global::DripSharp.PdfCarton.Runtime.Fonts.JavaByteBuffer buffer = null!;
+  private readonly global::DripSharp.Runtime.JavaByteBuffer buffer = null!;
 
   private global::DripSharp.PdfCarton.Fonts.Type1.Token aheadToken = null!;
 
@@ -63,7 +63,7 @@ internal class Type1Lexer {
   }
 
   internal Type1Lexer(sbyte[] bytes) {
-    this.buffer = global::DripSharp.PdfCarton.Runtime.Fonts.JavaByteBuffer.wrap(bytes);
+    this.buffer = global::DripSharp.Runtime.JavaByteBuffer.wrap(bytes);
     this.aheadToken = this.readToken((global::DripSharp.PdfCarton.Fonts.Type1.Token)default!);
   }
 
@@ -123,7 +123,7 @@ internal class Type1Lexer {
                       if (((int)c == (int)'/')) {
                         string regular = this.readRegular();
                         if ((regular == default!)) {
-                          throw new global::DripSharp.PdfCarton.Fonts.Type1.DamagedFontException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Could not read token at position ",
+                          throw new global::DripSharp.PdfCarton.Fonts.Type1.DamagedFontException(global::DripSharp.Runtime.JavaCompat.Concat("Could not read token at position ",
                             this.buffer.position()));
                         }
                         return new global::DripSharp.PdfCarton.Fonts.Type1.Token(regular,
@@ -151,12 +151,12 @@ internal class Type1Lexer {
                                 global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME);
                             }
                           } else {
-                            if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IsWhitespace(c)) {
+                            if (global::DripSharp.Runtime.JavaCompat.IsWhitespace(c)) {
                               skip = true;
                             } else {
                               if (((int)c == 0)) {
                                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Type1.Type1Lexer.LOG,
-                                  global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("NULL byte in font, skipped"));
+                                  global::DripSharp.Runtime.JavaCompat.StringValueOf("NULL byte in font, skipped"));
                                 skip = true;
                               } else {
                                 this.buffer.position(unchecked((this.buffer.position() - 1)));
@@ -167,12 +167,12 @@ internal class Type1Lexer {
                                 } else {
                                   string name = this.readRegular();
                                   if ((name == default!)) {
-                                    throw new global::DripSharp.PdfCarton.Fonts.Type1.DamagedFontException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Could not read token at position ",
+                                    throw new global::DripSharp.PdfCarton.Fonts.Type1.DamagedFontException(global::DripSharp.Runtime.JavaCompat.Concat("Could not read token at position ",
                                       this.buffer.position()));
                                   }
-                                  if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(name,
+                                  if ((global::DripSharp.Runtime.JavaCompat.Equals(name,
                                     "RD")
-                                    || global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(name,
+                                    || global::DripSharp.Runtime.JavaCompat.Equals(name,
                                     "-|"))) {
                                     if (((prevToken != default!) && (prevToken.GetKind()
                                       == global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER))) {
@@ -212,7 +212,7 @@ internal class Type1Lexer {
       sb.Append(c);
       c = this.getChar();
     }
-    while (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IsDigit(c)) {
+    while (global::DripSharp.Runtime.JavaCompat.IsDigit(c)) {
       sb.Append(c);
       c = this.getChar();
       hasDigit = true;
@@ -238,7 +238,7 @@ internal class Type1Lexer {
         }
       }
     }
-    if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IsDigit(c)) {
+    if (global::DripSharp.Runtime.JavaCompat.IsDigit(c)) {
       sb.Append(c);
       c = this.getChar();
     } else {
@@ -247,7 +247,7 @@ internal class Type1Lexer {
         return default!;
       }
     }
-    while (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IsDigit(c)) {
+    while (global::DripSharp.Runtime.JavaCompat.IsDigit(c)) {
       sb.Append(c);
       c = this.getChar();
     }
@@ -258,14 +258,14 @@ internal class Type1Lexer {
         sb.Append(c);
         c = this.getChar();
       }
-      if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IsDigit(c)) {
+      if (global::DripSharp.Runtime.JavaCompat.IsDigit(c)) {
         sb.Append(c);
         c = this.getChar();
       } else {
         this.buffer.reset();
         return default!;
       }
-      while (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IsDigit(c)) {
+      while (global::DripSharp.Runtime.JavaCompat.IsDigit(c)) {
         sb.Append(c);
         c = this.getChar();
       }
@@ -274,13 +274,13 @@ internal class Type1Lexer {
     if ((radix! != default!)) {
       int val;
       try {
-        val = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(sb.ToString(),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(radix!, 10));
-      } catch (global::DripSharp.PdfCarton.Runtime.Fonts.JavaNumberFormatException ex) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid number '",
+        val = global::DripSharp.Runtime.JavaCompat.ParseInt(sb.ToString(),
+          global::DripSharp.Runtime.JavaCompat.ParseInt(radix!, 10));
+      } catch (global::DripSharp.Runtime.JavaNumberFormatException ex) {
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid number '",
           sb), "'"), ex);
       }
-      return new global::DripSharp.PdfCarton.Fonts.Type1.Token(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(val),
+      return new global::DripSharp.PdfCarton.Fonts.Type1.Token(global::DripSharp.Runtime.JavaCompat.StringValueOf(val),
         global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER);
     }
     return new global::DripSharp.PdfCarton.Fonts.Type1.Token(sb.ToString(),
@@ -292,7 +292,7 @@ internal class Type1Lexer {
     while ((this.buffer.Remaining > 0)) {
       this.buffer.mark();
       char c = this.getChar();
-      if (((((((((((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IsWhitespace(c) || ((int)c
+      if (((((((((((global::DripSharp.Runtime.JavaCompat.IsWhitespace(c) || ((int)c
         == (int)'(')) || ((int)c == (int)')')) || ((int)c == (int)'<')) || ((int)c == (int)'>'))
         || ((int)c == (int)'[')) || ((int)c == (int)']')) || ((int)c == (int)'{')) || ((int)c
         == (int)'}')) || ((int)c == (int)'/')) || ((int)c == (int)'%'))) {
@@ -366,14 +366,14 @@ internal class Type1Lexer {
             default:
               break;
           }
-          if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IsDigit(c1)) {
+          if (global::DripSharp.Runtime.JavaCompat.IsDigit(c1)) {
             string num
-              = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(new char[] { c1,
+              = global::DripSharp.Runtime.JavaCompat.StringValueOf(new char[] { c1,
                 this.getChar(), this.getChar() });
             try {
-              int code = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(num, 8);
+              int code = global::DripSharp.Runtime.JavaCompat.ParseInt(num, 8);
               sb.Append(unchecked((char)(unchecked((char)(code)))));
-            } catch (global::DripSharp.PdfCarton.Runtime.Fonts.JavaNumberFormatException ex) {
+            } catch (global::DripSharp.Runtime.JavaNumberFormatException ex) {
               throw new global::System.IO.IOException(null, ex);
             }
           }
@@ -392,7 +392,7 @@ internal class Type1Lexer {
 
   private global::DripSharp.PdfCarton.Fonts.Type1.Token readCharString(int length) {
     if ((length > this.buffer.array().Length)) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("String length ",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("String length ",
         length), " is larger than input"));
     }
     try {

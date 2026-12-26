@@ -33,13 +33,13 @@ public class TrueTypeCollection : global::System.IDisposable {
   private TrueTypeCollection(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream stream) {
     this.stream = stream;
     string tag = stream.ReadTag();
-    if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(tag, "ttcf")) {
+    if (!global::DripSharp.Runtime.JavaCompat.Equals(tag, "ttcf")) {
       throw new global::System.IO.IOException("Missing TTC header");
     }
     float version = stream.Read32Fixed();
     this.numFonts = (int)(stream.ReadUnsignedInt());
     if (((this.numFonts <= 0) || (this.numFonts > 1024))) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid number of fonts ",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid number of fonts ",
         this.numFonts));
     }
     this.fontOffsets = new long[this.numFonts];
@@ -103,21 +103,21 @@ public class TrueTypeCollection : global::System.IDisposable {
             __dripsharpPrimary_141_36_0 = __dripsharpCaught_141_36_0;
             throw;
           } finally {
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CloseResource(ttc,
+            global::DripSharp.Runtime.JavaCompat.CloseResource(ttc,
               __dripsharpPrimary_141_36_0);
           }
         } catch (global::System.Exception __dripsharpCaught_140_31_0) {
           __dripsharpPrimary_140_31_0 = __dripsharpCaught_140_31_0;
           throw;
         } finally {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CloseResource(stream,
+          global::DripSharp.Runtime.JavaCompat.CloseResource(stream,
             __dripsharpPrimary_140_31_0);
         }
       } catch (global::System.Exception __dripsharpCaught_139_34_0) {
         __dripsharpPrimary_139_34_0 = __dripsharpCaught_139_34_0;
         throw;
       } finally {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CloseResource(read,
+        global::DripSharp.Runtime.JavaCompat.CloseResource(read,
           __dripsharpPrimary_139_34_0);
       }
     }
@@ -132,7 +132,7 @@ public class TrueTypeCollection : global::System.IDisposable {
   private global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser createFontParserAtIndexAndSeek(int idx) {
     this.stream.Seek(this.fontOffsets[idx]);
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser parser;
-    if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(this.stream.ReadTag(),
+    if (global::DripSharp.Runtime.JavaCompat.Equals(this.stream.ReadTag(),
       "OTTO")) {
       parser = new global::DripSharp.PdfCarton.Fonts.Ttf.OTFParser(false);
     } else {
@@ -145,7 +145,7 @@ public class TrueTypeCollection : global::System.IDisposable {
   public virtual global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont GetFontByName(string name) {
     for (int i = 0; (i < this.numFonts); i++) {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.getFontAtIndex(i);
-      if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(font.GetName(), name)) {
+      if (global::DripSharp.Runtime.JavaCompat.Equals(font.GetName(), name)) {
         return font;
       }
     }

@@ -10,80 +10,80 @@ namespace DripSharp.PdfCarton.Xmp.Xml;
 
 public class XmpParsingException : global::System.Exception {
   public sealed class ErrorType {
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Undefined")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(0)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("Undefined")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType Undefined
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Configuration")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(1)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("Configuration")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType Configuration
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("XpacketBadStart")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(2)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("XpacketBadStart")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType XpacketBadStart
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("XpacketBadEnd")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(3)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("XpacketBadEnd")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(3)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType XpacketBadEnd
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("NoRootElement")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(4)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("NoRootElement")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(4)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType NoRootElement
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("NoSchema")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(5)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("NoSchema")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(5)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType NoSchema
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("InvalidPdfaSchema")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(6)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("InvalidPdfaSchema")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(6)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType InvalidPdfaSchema
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("NoType")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(7)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("NoType")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(7)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType NoType
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("InvalidType")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(8)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("InvalidType")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(8)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType InvalidType
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Format")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(9)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("Format")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(9)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType Format
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("NoValueType")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(10)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("NoValueType")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(10)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType NoValueType
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("RequiredProperty")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(11)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("RequiredProperty")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(11)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType RequiredProperty
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("InvalidPrefix")]
-    [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(12)]
+    [global::DripSharp.Runtime.JavaEnumNameAttribute("InvalidPrefix")]
+    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(12)]
     public static readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType InvalidPrefix
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType();
 
     private ErrorType() {}
 
     public static ErrorType[] values()
-      => global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.EnumValues<ErrorType>();
+      => global::DripSharp.Runtime.JavaCompat.EnumValues<ErrorType>();
     public static ErrorType valueOf(string name)
-      => global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.EnumValueOf<ErrorType>(name);
+      => global::DripSharp.Runtime.JavaCompat.EnumValueOf<ErrorType>(name);
 
     public override string ToString()
-      => global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.EnumName(this);
+      => global::DripSharp.Runtime.JavaCompat.EnumName(this);
   }
 
   private readonly global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType errorType

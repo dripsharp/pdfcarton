@@ -59,12 +59,12 @@ public class Type1CharStringParser {
           this.processCallOtherSubr(input, sequence);
         } else {
           if (((b0 >= 0) && (b0 <= 31))) {
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(sequence,
+            global::DripSharp.Runtime.JavaCompat.Add(sequence,
               this.readCommand(input, b0));
           } else {
             if (((b0 >= 32) && (b0 <= 255))) {
-              global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(sequence,
-                global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(this.readNumber(input,
+              global::DripSharp.Runtime.JavaCompat.Add(sequence,
+                global::DripSharp.Runtime.JavaCompat.Unbox(this.readNumber(input,
                 b0)));
             } else {
               throw new global::System.ArgumentException();
@@ -78,44 +78,44 @@ public class Type1CharStringParser {
 
   private void processCallSubr(global::System.Collections.Generic.IList<sbyte[]> subrs,
     global::System.Collections.Generic.IList<object> sequence) {
-    object obj = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(sequence,
-      unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+    object obj = global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
+      unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
       - 1)));
     if (!((obj is int))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Parameter ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Parameter ",
         obj), " for CALLSUBR is ignored, integer expected in glyph '"), this.currentGlyph),
         "' of font "), this.fontName)));
       return;
     }
     int operand = (int)obj;
     if (((operand >= 0)
-      && (operand < global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(subrs)))) {
-      sbyte[] subrBytes = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(subrs,
+      && (operand < global::DripSharp.Runtime.JavaCompat.CollectionCount(subrs)))) {
+      sbyte[] subrBytes = global::DripSharp.Runtime.JavaCompat.ListGet(subrs,
         operand);
       this.parse(subrBytes, subrs, sequence);
-      object lastItem = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(sequence,
-        unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+      object lastItem = global::DripSharp.Runtime.JavaCompat.ListGet(sequence,
+        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
         - 1)));
       if (((lastItem is global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)
         && (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.Ret
         == ((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(lastItem!)).GetType1KeyWord()))) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(sequence,
-          unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+        global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
+          unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
           - 1)));
       }
     } else {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("CALLSUBR is ignored, operand: ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("CALLSUBR is ignored, operand: ",
         operand), ", subrs.size(): "),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(subrs)),
+        global::DripSharp.Runtime.JavaCompat.CollectionCount(subrs)),
         " in glyph '"), this.currentGlyph), "' of font "), this.fontName)));
-      while ((!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(sequence)
-        && (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(sequence,
-        unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+      while ((!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(sequence)
+        && (global::DripSharp.Runtime.JavaCompat.ListGet(sequence,
+        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
         - 1))) is int))) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(sequence,
-          unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+        global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
+          unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
           - 1)));
       }
     }
@@ -125,41 +125,41 @@ public class Type1CharStringParser {
     global::System.Collections.Generic.IList<object> sequence) {
     input.ReadByte();
     int othersubrNum
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox((int?)global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(sequence,
-      unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+      = global::DripSharp.Runtime.JavaCompat.Unbox((int?)global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
+      unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
       - 1))));
     int numArgs
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox((int?)global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(sequence,
-      unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+      = global::DripSharp.Runtime.JavaCompat.Unbox((int?)global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
+      unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
       - 1))));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaDeque<int> results
-      = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaDeque<int>();
+    global::DripSharp.Runtime.JavaDeque<int> results
+      = new global::DripSharp.Runtime.JavaDeque<int>();
     switch (othersubrNum) {
       case var __case_155_14_0 when global::System.Object.Equals(__case_155_14_0, 0):
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.DequePush(results,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.DequePush(results,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(sequence,
-          unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+        global::DripSharp.Runtime.JavaCompat.DequePush(results,
+          global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
+        global::DripSharp.Runtime.JavaCompat.DequePush(results,
+          global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
+        global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
+          unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
           - 1)));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(sequence, 0);
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(sequence,
+        global::DripSharp.Runtime.JavaCompat.Add(sequence, 0);
+        global::DripSharp.Runtime.JavaCompat.Add(sequence,
           global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandCallothersubr);
         break;
       case var __case_163_14_0 when global::System.Object.Equals(__case_163_14_0, 1):
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(sequence, 1);
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(sequence,
+        global::DripSharp.Runtime.JavaCompat.Add(sequence, 1);
+        global::DripSharp.Runtime.JavaCompat.Add(sequence,
           global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandCallothersubr);
         break;
       case var __case_168_14_0 when global::System.Object.Equals(__case_168_14_0, 3):
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.DequePush(results,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
+        global::DripSharp.Runtime.JavaCompat.DequePush(results,
+          global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
         break;
       default:
         for (int i = 0; (i < numArgs); i++) {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.DequePush(results,
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
+          global::DripSharp.Runtime.JavaCompat.DequePush(results,
+            global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.removeInteger(sequence)));
         }
         break;
     }
@@ -169,18 +169,18 @@ public class Type1CharStringParser {
       == global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.POP))) {
       input.ReadByte();
       input.ReadByte();
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(sequence, results.Pop());
+      global::DripSharp.Runtime.JavaCompat.Add(sequence, results.Pop());
     }
-    if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionIsEmpty(results)) {
+    if (!global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(results)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Value left on the PostScript stack in glyph ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Value left on the PostScript stack in glyph ",
         this.currentGlyph), " of font "), this.fontName)));
     }
   }
 
   private static int? removeInteger(global::System.Collections.Generic.IList<object> sequence) {
-    object item = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(sequence,
-      unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+    object item = global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
+      unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
       - 1)));
     if ((item is int)) {
       return (int?)item;
@@ -190,16 +190,16 @@ public class Type1CharStringParser {
     if ((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.Div
       == command.GetType1KeyWord())) {
       int a
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox((int?)global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(sequence,
-        unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+        = global::DripSharp.Runtime.JavaCompat.Unbox((int?)global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
+        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
         - 1))));
       int b
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox((int?)global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(sequence,
-        unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+        = global::DripSharp.Runtime.JavaCompat.Unbox((int?)global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
+        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
         - 1))));
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(b, a);
+      return global::DripSharp.Runtime.JavaCompat.IntegralDivide(b, a);
     }
-    throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Unexpected char string command: ",
+    throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unexpected char string command: ",
       command.GetType1KeyWord()));
   }
 

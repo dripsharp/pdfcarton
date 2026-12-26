@@ -29,7 +29,7 @@ public class LookupTypeLigatureSubstitutionSubstFormat1
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("%s[substFormat=%d]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%s[substFormat=%d]",
       typeof(global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LookupTypeLigatureSubstitutionSubstFormat1).Name,
       this.GetSubstFormat());
   }

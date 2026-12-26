@@ -50,22 +50,22 @@ public class Type2CharStringParser {
           if (((b0 == global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.HINTMASK) || (b0
             == global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.CNTRMASK))) {
             glyphData.vstemCount
-              += global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(this.countNumbers(glyphData.sequence),
+              += global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.countNumbers(glyphData.sequence),
               2);
             int maskLength = this.getMaskLength(glyphData.hstemCount, glyphData.vstemCount);
             for (int i = 0; (i < maskLength); i++) {
               input.ReadUnsignedByte();
             }
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(glyphData.sequence,
+            global::DripSharp.Runtime.JavaCompat.Add(glyphData.sequence,
               global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(b0));
           } else {
             if (((((b0 >= 0) && (b0 <= 18)) || ((b0 >= 21) && (b0 <= 27))) || ((b0 >= 29) && (b0
               <= 31)))) {
-              global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(glyphData.sequence,
+              global::DripSharp.Runtime.JavaCompat.Add(glyphData.sequence,
                 this.readCommand(b0, input, glyphData));
             } else {
               if (((b0 == 28) || ((b0 >= 32) && (b0 <= 255)))) {
-                global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(glyphData.sequence,
+                global::DripSharp.Runtime.JavaCompat.Add(glyphData.sequence,
                   this.readNumber(b0, input));
               } else {
                 throw new global::System.ArgumentException();
@@ -80,8 +80,8 @@ public class Type2CharStringParser {
   private sbyte[] getSubrBytes(sbyte[][] subrIndex,
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     int subrNumber
-      = this.calculateSubrNumber((int)(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox((int?)global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(glyphData.sequence,
-      unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(glyphData.sequence)
+      = this.calculateSubrNumber((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)global::DripSharp.Runtime.JavaCompat.ListRemove(glyphData.sequence,
+      unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(glyphData.sequence)
       - 1))))), subrIndex.Length);
     return ((subrNumber < subrIndex.Length) ? subrIndex[subrNumber] : (sbyte[])(default!));
   }
@@ -106,14 +106,14 @@ public class Type2CharStringParser {
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharStringParser.GlyphData glyphData) {
     this.parseSequence(subrBytes, globalSubrIndex, localSubrIndex, glyphData);
     object lastItem
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(glyphData.sequence,
-      unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(glyphData.sequence)
+      = global::DripSharp.Runtime.JavaCompat.ListGet(glyphData.sequence,
+      unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(glyphData.sequence)
       - 1)));
     if (((lastItem is global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)
       && (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Ret
       == ((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(lastItem!)).GetType2KeyWord()))) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(glyphData.sequence,
-        unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(glyphData.sequence)
+      global::DripSharp.Runtime.JavaCompat.ListRemove(glyphData.sequence,
+        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(glyphData.sequence)
         - 1)));
     }
   }
@@ -135,13 +135,13 @@ public class Type2CharStringParser {
       case var __case_171_14_0 when __case_171_14_0 == 1:
       case var __case_172_14_0 when __case_172_14_0 == 18:
         glyphData.hstemCount
-          += global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(this.countNumbers(glyphData.sequence),
+          += global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.countNumbers(glyphData.sequence),
           2);
         return global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(b0);
       case var __case_175_14_0 when __case_175_14_0 == 3:
       case var __case_176_14_0 when __case_176_14_0 == 23:
         glyphData.vstemCount
-          += global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(this.countNumbers(glyphData.sequence),
+          += global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.countNumbers(glyphData.sequence),
           2);
         return global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(b0);
       case var __case_179_14_0 when __case_179_14_0 == 12:
@@ -181,8 +181,8 @@ public class Type2CharStringParser {
 
   private int getMaskLength(int hstemCount, int vstemCount) {
     int hintCount = unchecked((hstemCount + vstemCount));
-    int length = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(hintCount, 8);
-    if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralRemainder(hintCount,
+    int length = global::DripSharp.Runtime.JavaCompat.IntegralDivide(hintCount, 8);
+    if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(hintCount,
       8) > 0)) {
       length++;
     }
@@ -192,9 +192,9 @@ public class Type2CharStringParser {
   private int countNumbers(global::System.Collections.Generic.IList<object> sequence) {
     int count = 0;
     for (int i
-      = unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(sequence)
+      = unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
       - 1)); (i > unchecked(-1)); i--) {
-      if (!((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(sequence,
+      if (!((global::DripSharp.Runtime.JavaCompat.ListGet(sequence,
         i) is global::System.IConvertible))) {
         return count;
       }

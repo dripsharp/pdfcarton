@@ -9,7 +9,7 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace DripSharp.PdfCarton.Runtime.Fonts
+namespace DripSharp.Runtime
 {
     /// <summary>
     /// A helper type for avoiding allocations while building arrays.

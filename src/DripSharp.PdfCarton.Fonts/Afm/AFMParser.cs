@@ -160,7 +160,7 @@ public class AFMParser {
     fontMetrics.SetAFMVersion(this.readFloat());
     string nextCommand;
     bool charMetricsRead = false;
-    while (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.EndFontMetrics,
+    while (!global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.EndFontMetrics,
       (nextCommand = this.readString()))) {
       switch (nextCommand) {
         case var __case_354_18_0 when global::System.Object.Equals(__case_354_18_0,
@@ -301,7 +301,7 @@ public class AFMParser {
           break;
         default:
           if ((!reducedDataset || !charMetricsRead)) {
-            throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Unknown AFM key '",
+            throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Unknown AFM key '",
               nextCommand), "'"));
           }
           break;
@@ -312,7 +312,7 @@ public class AFMParser {
 
   private void parseKernData(global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics) {
     string nextCommand;
-    while (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals((nextCommand
+    while (!global::DripSharp.Runtime.JavaCompat.Equals((nextCommand
       = this.readString()), global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.EndKernData)) {
       switch (nextCommand) {
         case var __case_485_18_0 when global::System.Object.Equals(__case_485_18_0,
@@ -337,7 +337,7 @@ public class AFMParser {
           this.parseKernPairs1(fontMetrics);
           break;
         default:
-          throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Unknown kerning data type '",
+          throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Unknown kerning data type '",
             nextCommand), "'"));
       }
     }
@@ -387,37 +387,37 @@ public class AFMParser {
         return new global::DripSharp.PdfCarton.Fonts.Afm.KernPair(this.readString(),
           this.readString(), (float)(0), this.readFloat());
       default:
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Error expected kern pair command actual='",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Error expected kern pair command actual='",
           cmd), "'"));
     }
   }
 
   private string hexToString(string hexToString) {
     if ((hexToString.Length < 2)) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Error: Expected hex string of length >= 2 not='",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: Expected hex string of length >= 2 not='",
         hexToString));
     }
     if ((((int)(hexToString[0]) != (int)'<') || ((int)(hexToString[unchecked((hexToString.Length
       - 1))]) != (int)'>'))) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("String should be enclosed by angle brackets '",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("String should be enclosed by angle brackets '",
         hexToString), "'"));
     }
     string hexString
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringSubstring(hexToString, 1,
+      = global::DripSharp.Runtime.JavaCompat.StringSubstring(hexToString, 1,
       unchecked((hexToString.Length - 1)));
     sbyte[] data
-      = new sbyte[global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(hexString.Length,
+      = new sbyte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(hexString.Length,
       2)];
     for (int i = 0; (i < hexString.Length); i += 2) {
       string hex
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CodePointToString(hexString[i]),
+        = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.CodePointToString(hexString[i]),
         hexString[unchecked((i + 1))]);
-      data[global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(i, 2)]
+      data[global::DripSharp.Runtime.JavaCompat.IntegralDivide(i, 2)]
         = unchecked((sbyte)(unchecked((sbyte)(this.parseInt(hex,
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.BITS_IN_HEX)))));
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewString(data,
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.ISO88591);
+    return global::DripSharp.Runtime.JavaCompat.NewString(data,
+      global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
   }
 
   private void parseComposites(global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics) {
@@ -430,12 +430,12 @@ public class AFMParser {
 
   private global::DripSharp.PdfCarton.Fonts.Afm.Composite parseComposite() {
     string partData = this.readLine();
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaStringTokenizer tokenizer
-      = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaStringTokenizer(partData, " ;");
+    global::DripSharp.Runtime.JavaStringTokenizer tokenizer
+      = new global::DripSharp.Runtime.JavaStringTokenizer(partData, " ;");
     string cc = tokenizer.nextToken();
-    if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(cc,
+    if (!global::DripSharp.Runtime.JavaCompat.Equals(cc,
       global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Cc)) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Expected '",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expected '",
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Cc), "' actual='"), cc), "'"));
     }
     string name = tokenizer.nextToken();
@@ -444,9 +444,9 @@ public class AFMParser {
     int partCount = this.parseInt(tokenizer.nextToken());
     for (int i = 0; (i < partCount); i++) {
       string pcc = tokenizer.nextToken();
-      if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(pcc,
+      if (!global::DripSharp.Runtime.JavaCompat.Equals(pcc,
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Pcc)) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Expected '",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expected '",
           global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Pcc), "' actual='"), pcc), "'"));
       }
       string partName = tokenizer.nextToken();
@@ -470,8 +470,8 @@ public class AFMParser {
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric charMetric
       = new global::DripSharp.PdfCarton.Fonts.Afm.CharMetric();
     string metrics = this.readLine();
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaStringTokenizer metricsTokenizer
-      = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaStringTokenizer(metrics);
+    global::DripSharp.Runtime.JavaStringTokenizer metricsTokenizer
+      = new global::DripSharp.Runtime.JavaStringTokenizer(metrics);
     while (metricsTokenizer.hasMoreTokens()) {
       string nextCommand = metricsTokenizer.nextToken();
       switch (nextCommand) {
@@ -575,18 +575,18 @@ public class AFMParser {
           this.verifySemicolon(metricsTokenizer);
           break;
         default:
-          throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Unknown CharMetrics command '",
+          throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Unknown CharMetrics command '",
             nextCommand), "'"));
       }
     }
     return charMetric;
   }
 
-  private void verifySemicolon(global::DripSharp.PdfCarton.Runtime.Fonts.JavaStringTokenizer tokenizer) {
+  private void verifySemicolon(global::DripSharp.Runtime.JavaStringTokenizer tokenizer) {
     if (tokenizer.hasMoreTokens()) {
       string semicolon = tokenizer.nextToken();
-      if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(";", semicolon)) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Error: Expected semicolon in stream actual='",
+      if (!global::DripSharp.Runtime.JavaCompat.Equals(";", semicolon)) {
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Error: Expected semicolon in stream actual='",
           semicolon), "'"));
       }
     } else {
@@ -595,7 +595,7 @@ public class AFMParser {
   }
 
   private bool readBoolean() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseBoolean(this.readString());
+    return global::DripSharp.Runtime.JavaCompat.ParseBoolean(this.readString());
   }
 
   private int readInt() {
@@ -608,9 +608,9 @@ public class AFMParser {
 
   private int parseInt(string intValue, int radix) {
     try {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(intValue, radix);
-    } catch (global::DripSharp.PdfCarton.Runtime.Fonts.JavaNumberFormatException e) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Error parsing AFM document:",
+      return global::DripSharp.Runtime.JavaCompat.ParseInt(intValue, radix);
+    } catch (global::DripSharp.Runtime.JavaNumberFormatException e) {
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error parsing AFM document:",
         e), e);
     }
   }
@@ -621,49 +621,49 @@ public class AFMParser {
 
   private float parseFloat(string floatValue) {
     try {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseFloat(floatValue);
-    } catch (global::DripSharp.PdfCarton.Runtime.Fonts.JavaNumberFormatException e) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Error parsing AFM document:",
+      return global::DripSharp.Runtime.JavaCompat.ParseFloat(floatValue);
+    } catch (global::DripSharp.Runtime.JavaNumberFormatException e) {
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error parsing AFM document:",
         e), e);
     }
   }
 
   private string readLine() {
     global::System.Text.StringBuilder buf = new global::System.Text.StringBuilder(60);
-    int nextByte = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(this.input);
+    int nextByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(this.input);
     while (global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.isWhitespace(nextByte)) {
-      nextByte = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(this.input);
+      nextByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(this.input);
     }
     buf.Append(unchecked((char)(unchecked((char)(nextByte)))));
-    nextByte = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(this.input);
+    nextByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(this.input);
     while (((nextByte != unchecked(-1))
       && !(global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.isEOL(nextByte)))) {
       buf.Append(unchecked((char)(unchecked((char)(nextByte)))));
-      nextByte = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(this.input);
+      nextByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(this.input);
     }
     return buf.ToString();
   }
 
   private string readString() {
     global::System.Text.StringBuilder buf = new global::System.Text.StringBuilder(24);
-    int nextByte = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(this.input);
+    int nextByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(this.input);
     while (global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.isWhitespace(nextByte)) {
-      nextByte = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(this.input);
+      nextByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(this.input);
     }
     buf.Append(unchecked((char)(unchecked((char)(nextByte)))));
-    nextByte = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(this.input);
+    nextByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(this.input);
     while (((nextByte != unchecked(-1))
       && !(global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.isWhitespace(nextByte)))) {
       buf.Append(unchecked((char)(unchecked((char)(nextByte)))));
-      nextByte = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(this.input);
+      nextByte = global::DripSharp.Runtime.JavaCompat.InputStreamRead(this.input);
     }
     return buf.ToString();
   }
 
   private void readCommand(string expectedCommand) {
     string command = this.readString();
-    if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals(expectedCommand, command)) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Error: Expected '",
+    if (!global::DripSharp.Runtime.JavaCompat.Equals(expectedCommand, command)) {
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Error: Expected '",
         expectedCommand), "' actual '"), command), "'"));
     }
   }

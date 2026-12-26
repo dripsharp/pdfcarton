@@ -282,10 +282,10 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
     return this.ttf;
   }
 
-  public override global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPath(int code) {
+  public override global::DripSharp.Runtime.JavaPath2D GetPath(int code) {
     if (((this.otf != default!) && this.otf.IsPostScript())) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D path = this.getPathFromOutlines(code);
-      return ((path == default!) ? global::DripSharp.Runtime.PdfCartonFontCompat.CreatePath()
+      global::DripSharp.Runtime.JavaPath2D path = this.getPathFromOutlines(code);
+      return ((path == default!) ? global::DripSharp.Runtime.PdfCartonPaths.CreatePath()
         : path);
     }
     int gid = this.CodeToGID(code);
@@ -293,11 +293,11 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
     if ((glyph != default!)) {
       return glyph.GetPath();
     }
-    return global::DripSharp.Runtime.PdfCartonFontCompat.CreatePath();
+    return global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
   }
 
-  public override global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetNormalizedPath(int code) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D path = default!;
+  public override global::DripSharp.Runtime.JavaPath2D GetNormalizedPath(int code) {
+    global::DripSharp.Runtime.JavaPath2D path = default!;
     if (((this.otf != default!) && this.otf.IsPostScript())) {
       path = this.getPathFromOutlines(code);
     } else {
@@ -308,25 +308,25 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont
       }
     }
     if ((path! == default!)) {
-      return global::DripSharp.Runtime.PdfCartonFontCompat.CreatePath();
+      return global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
     }
     if ((this.ttf.GetUnitsPerEm() != 1000)) {
       float scale = ((float)1000.0F / this.ttf.GetUnitsPerEm());
       path
-        = (global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D)(global::DripSharp.Runtime.PdfCartonFontCompat.ClonePath(path!)!);
-      global::DripSharp.Runtime.PdfCartonFontCompat.TransformPath(path!,
+        = (global::DripSharp.Runtime.JavaPath2D)(global::DripSharp.Runtime.PdfCartonPaths.ClonePath(path!)!);
+      global::DripSharp.Runtime.PdfCartonPaths.TransformPath(path!,
         global::DripSharp.Runtime.PdfCartonFontCompat.Scale((double)(scale), (double)(scale)));
     }
     return path!;
   }
 
-  private global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D getPathFromOutlines(int code) {
+  private global::DripSharp.Runtime.JavaPath2D getPathFromOutlines(int code) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFFont cffFont = this.otf.GetCFF().GetFont();
     int gid = this.CodeToGID(code);
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString type2CharString
       = cffFont.GetType2CharString(gid);
     return ((type2CharString != default!) ? type2CharString.GetPath()
-      : (global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D)(default!));
+      : (global::DripSharp.Runtime.JavaPath2D)(default!));
   }
 
   public override bool HasGlyph(int code) {

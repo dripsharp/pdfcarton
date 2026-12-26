@@ -50,14 +50,14 @@ public class PostScriptTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     this.maxMemType1 = data.ReadUnsignedInt();
     if ((data.GetCurrentPosition() == data.GetOriginalDataSize())) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("No PostScript name data is provided for the font ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("No PostScript name data is provided for the font ",
         ttf.GetName())));
     } else {
-      if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompareFloat(this.formatType, 1.0F)
+      if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.formatType, 1.0F)
         == 0)) {
         this.glyphNames = global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.GetAllNames();
       } else {
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompareFloat(this.formatType,
+        if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.formatType,
           2.0F) == 0)) {
           int numGlyphs = data.ReadUnsignedShort();
           int[] glyphNameIndex__84_19 = new int[numGlyphs];
@@ -81,7 +81,7 @@ public class PostScriptTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
               } catch (global::System.IO.IOException ex) {
                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.LOG,
                   (global::System.Exception)ex,
-                  global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Error reading names in PostScript table at entry ",
+                  global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Error reading names in PostScript table at entry ",
                   i__102_26), " of "), nameArray!.Length),
                   ", setting remaining entries to .notdef")));
                 for (int j = i__102_26; (j < nameArray!.Length); ++j) {
@@ -109,7 +109,7 @@ public class PostScriptTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
             }
           }
         } else {
-          if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompareFloat(this.formatType,
+          if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.formatType,
             2.5F) == 0)) {
             int[] glyphNameIndex__143_19 = new int[ttf.GetNumberOfGlyphs()];
             for (int i__144_22 = 0; (i__144_22 < glyphNameIndex__143_19.Length); i__144_22++) {
@@ -128,16 +128,16 @@ public class PostScriptTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
                 }
               } else {
                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.LOG,
-                  global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("incorrect glyph name index ",
+                  global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("incorrect glyph name index ",
                   index__152_21), ", valid numbers 0.."),
                   global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs)));
               }
             }
           } else {
-            if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompareFloat(this.formatType,
+            if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.formatType,
               3.0F) == 0)) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.LOG,
-                global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("No PostScript name information is provided for the font ",
+                global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("No PostScript name information is provided for the font ",
                 ttf.GetName())));
             }
           }

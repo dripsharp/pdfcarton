@@ -29,7 +29,7 @@ public class LigatureSetTable {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("%s[ligatureCount=%d]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%s[ligatureCount=%d]",
       typeof(global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureSetTable).Name,
       this.ligatureCount);
   }

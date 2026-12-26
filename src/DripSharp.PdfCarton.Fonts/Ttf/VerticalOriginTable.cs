@@ -30,7 +30,7 @@ public class VerticalOriginTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTabl
     for (int i = 0; (i < numVertOriginYMetrics); ++i) {
       int g = data.ReadUnsignedShort();
       int y = data.ReadSignedShort();
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.origins, g, y);
+      global::DripSharp.Runtime.JavaCompat.MapPut(this.origins, g, y);
     }
     base.Initialized = true;
   }
@@ -40,7 +40,7 @@ public class VerticalOriginTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTabl
   }
 
   public virtual int GetOriginY(int gid) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetOrDefault(this.origins,
+    return global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetOrDefault(this.origins,
       gid, this.defaultVertOriginY));
   }
 

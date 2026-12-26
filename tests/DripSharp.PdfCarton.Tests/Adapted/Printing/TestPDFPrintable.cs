@@ -35,7 +35,7 @@ public class TestPDFPrintable {
         global::DripSharp.PdfCarton.Printing.PDFPrintable printable
           = new global::DripSharp.PdfCarton.Printing.PDFPrintable(doc,
           global::DripSharp.PdfCarton.Printing.Scaling.ActualSize, true, dpi);
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage output
+        global::DripSharp.Runtime.PdfCartonImage output
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH,
           global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT,
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB);
@@ -104,7 +104,7 @@ public class TestPDFPrintable {
         doc.AddPage(new global::DripSharp.PdfCarton.Pdmodel.PDPage());
         global::DripSharp.PdfCarton.Printing.PDFPrintable printable
           = new global::DripSharp.PdfCarton.Printing.PDFPrintable(doc);
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage output
+        global::DripSharp.Runtime.PdfCartonImage output
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH,
           global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT,
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB);
@@ -141,7 +141,7 @@ public class TestPDFPrintable {
         global::DripSharp.PdfCarton.Printing.PDFPrintable printable
           = new global::DripSharp.PdfCarton.Printing.PDFPrintable(doc,
           global::DripSharp.PdfCarton.Printing.Scaling.ActualSize, true, dpi);
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage output
+        global::DripSharp.Runtime.PdfCartonImage output
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH,
           global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT,
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB);
@@ -167,7 +167,7 @@ public class TestPDFPrintable {
     }
   }
 
-  private static void assertBorderPixelIsGray(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image) {
+  private static void assertBorderPixelIsGray(global::DripSharp.Runtime.PdfCartonImage image) {
     bool foundGray = false;
     int width = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image);
     for (int x = 0; (x < width); x++) {

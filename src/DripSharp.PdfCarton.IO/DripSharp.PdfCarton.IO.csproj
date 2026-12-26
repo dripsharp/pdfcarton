@@ -10,5 +10,6 @@
     <InternalsVisibleTo Include="DripSharp.PdfCarton.Fonts" />
     <InternalsVisibleTo Include="DripSharp.PdfCarton.Preflight" />
     <InternalsVisibleTo Include="DripSharp.PdfCarton.Tests" />
+    <InternalsVisibleTo Include="DripSharp.PdfCarton.Xmp" />
   </ItemGroup>
 </Project>

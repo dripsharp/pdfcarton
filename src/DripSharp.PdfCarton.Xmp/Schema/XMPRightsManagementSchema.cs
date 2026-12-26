@@ -58,7 +58,7 @@ public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.
   public virtual void SetMarked(bool? marked) {
     global::DripSharp.PdfCarton.Xmp.Type.BooleanType tt
       = (global::DripSharp.PdfCarton.Xmp.Type.BooleanType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Marked,
-      (((marked != default!) && global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Unbox(marked))
+      (((marked != default!) && global::DripSharp.Runtime.JavaCompat.Unbox(marked))
       ? (object)(global::DripSharp.PdfCarton.Xmp.Type.BooleanType.True)
       : (object)(global::DripSharp.PdfCarton.Xmp.Type.BooleanType.False)))!);
     this.SetMarkedProperty(tt);

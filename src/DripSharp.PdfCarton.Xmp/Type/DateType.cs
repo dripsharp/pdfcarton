@@ -46,7 +46,7 @@ public class DateType : global::DripSharp.PdfCarton.Xmp.Type.AbstractSimplePrope
       if ((value == default!)) {
         throw new global::System.ArgumentException("Value null is not allowed for the Date type");
       }
-      throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("Value given is not allowed for the Date type: ",
+      throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Value given is not allowed for the Date type: ",
         ((object)(value)).GetType()), ", value: "), value));
     } else {
       if ((value is string)) {

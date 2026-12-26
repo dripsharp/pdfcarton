@@ -19,7 +19,7 @@ public abstract class AbstractField {
   public AbstractField(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata, string propertyName) {
     this.metadata = metadata;
     this.propertyName = propertyName;
-    this.attributes = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.NewJavaDictionary<string,
+    this.attributes = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       global::DripSharp.PdfCarton.Xmp.Type.Attribute>();
   }
 
@@ -32,17 +32,17 @@ public abstract class AbstractField {
   }
 
   public void SetAttribute(global::DripSharp.PdfCarton.Xmp.Type.Attribute value) {
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.MapPut(this.attributes, value.GetName(),
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.attributes, value.GetName(),
       value);
   }
 
   public bool ContainsAttribute(string qualifiedName) {
-    return global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.MapContainsKey(this.attributes,
+    return global::DripSharp.Runtime.JavaCompat.MapContainsKey(this.attributes,
       qualifiedName);
   }
 
   public global::DripSharp.PdfCarton.Xmp.Type.Attribute GetAttribute(string qualifiedName) {
-    return global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.MapGet(this.attributes,
+    return global::DripSharp.Runtime.JavaCompat.MapGet(this.attributes,
       qualifiedName);
   }
 
@@ -51,7 +51,7 @@ public abstract class AbstractField {
   }
 
   public void RemoveAttribute(string qualifiedName) {
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.MapRemove(this.attributes, qualifiedName);
+    global::DripSharp.Runtime.JavaCompat.MapRemove(this.attributes, qualifiedName);
   }
 
   public global::DripSharp.PdfCarton.Xmp.XMPMetadata GetMetadata() {

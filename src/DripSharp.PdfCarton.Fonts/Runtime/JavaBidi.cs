@@ -14,7 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace DripSharp.PdfCarton.Runtime.Fonts;
+namespace DripSharp.Runtime;
 
 internal sealed class JavaBidi
 {

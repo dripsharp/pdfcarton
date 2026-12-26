@@ -18,7 +18,7 @@ public class OpenTypeFont : global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont {
 
   internal override void setVersion(float versionValue) {
     this.hasPostScriptTag
-      = (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.FloatToIntBits(versionValue)
+      = (global::DripSharp.Runtime.JavaCompat.FloatToIntBits(versionValue)
       == 1184802985);
     base.setVersion(versionValue);
   }
@@ -37,7 +37,7 @@ public class OpenTypeFont : global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont {
     return base.GetGlyph();
   }
 
-  public override global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPath(string name) {
+  public override global::DripSharp.Runtime.JavaPath2D GetPath(string name) {
     if ((this.hasPostScriptTag && this.IsSupportedOTF())) {
       int gid = this.NameToGID(name);
       return this.GetCFF().GetFont().GetType2CharString(gid).GetPath();
@@ -48,25 +48,25 @@ public class OpenTypeFont : global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont {
 
   public virtual bool IsPostScript() {
     return ((this.hasPostScriptTag
-      || global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(base.Tables,
+      || global::DripSharp.Runtime.JavaCompat.MapContainsKey(base.Tables,
       global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.Tag))
-      || global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(base.Tables, "CFF2"));
+      || global::DripSharp.Runtime.JavaCompat.MapContainsKey(base.Tables, "CFF2"));
   }
 
   public virtual bool IsSupportedOTF() {
     return !(((this.hasPostScriptTag
-      && !global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(base.Tables,
+      && !global::DripSharp.Runtime.JavaCompat.MapContainsKey(base.Tables,
       global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.Tag))
-      && global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(base.Tables, "CFF2")));
+      && global::DripSharp.Runtime.JavaCompat.MapContainsKey(base.Tables, "CFF2")));
   }
 
   public virtual bool HasLayoutTables() {
-    return ((((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(base.Tables,
-      "BASE") || global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(base.Tables,
-      "GDEF")) || global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(base.Tables,
-      "GPOS")) || global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(base.Tables,
+    return ((((global::DripSharp.Runtime.JavaCompat.MapContainsKey(base.Tables,
+      "BASE") || global::DripSharp.Runtime.JavaCompat.MapContainsKey(base.Tables,
+      "GDEF")) || global::DripSharp.Runtime.JavaCompat.MapContainsKey(base.Tables,
+      "GPOS")) || global::DripSharp.Runtime.JavaCompat.MapContainsKey(base.Tables,
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable.Tag))
-      || global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapContainsKey(base.Tables,
+      || global::DripSharp.Runtime.JavaCompat.MapContainsKey(base.Tables,
       global::DripSharp.PdfCarton.Fonts.Ttf.OTLTable.Tag));
   }
 

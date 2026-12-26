@@ -9,7 +9,7 @@ public class GsubWorkerForLatinTest {
     global::DripSharp.Runtime.JavaFile file
       = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "c:/windows/fonts/calibri.ttf"));
-    global::DripSharp.Testing.JavaAssertions.AssumeTrue(global::DripSharp.Runtime.PdfCartonFontDiscovery.FileExists(file),
+    global::DripSharp.Testing.JavaAssertions.AssumeTrue(global::DripSharp.Runtime.JavaCompat.FileExists(file),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "calibri ligature test skipped"));
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmapLookup;

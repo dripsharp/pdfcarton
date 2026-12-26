@@ -319,7 +319,7 @@ public abstract class PDAbstractAppearanceHandler
     global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle bbox = this.getRectangle();
     appearanceStream.SetBBox(bbox);
     global::SkiaSharp.SKMatrix transform
-      = global::DripSharp.Runtime.PdfCartonFontCompat.Translation((double)(-(bbox.GetLowerLeftX())),
+      = global::DripSharp.Runtime.PdfCartonPaths.Translation((double)(-(bbox.GetLowerLeftX())),
       (double)(-(bbox.GetLowerLeftY())));
     appearanceStream.SetMatrix(transform);
   }
@@ -337,7 +337,7 @@ public abstract class PDAbstractAppearanceHandler
       global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAppearanceStream appearanceStream
         = annotation.GetNormalAppearanceStream();
       global::SkiaSharp.SKMatrix transform
-        = global::DripSharp.Runtime.PdfCartonFontCompat.Translation((double)(-(rect.GetLowerLeftX())),
+        = global::DripSharp.Runtime.PdfCartonPaths.Translation((double)(-(rect.GetLowerLeftX())),
         (double)(-(rect.GetLowerLeftY())));
       appearanceStream.SetBBox(rect);
       appearanceStream.SetMatrix(transform);

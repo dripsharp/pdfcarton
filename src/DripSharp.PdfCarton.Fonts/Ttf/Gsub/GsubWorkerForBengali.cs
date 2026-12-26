@@ -42,18 +42,18 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
     foreach (string feature in global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.FEATURES_IN_ORDER) {
       if (!(this.gsubData.IsFeatureSupported(feature))) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("the feature ",
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("the feature ",
           feature), " was not found")));
         continue;
       }
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("applying the feature ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("applying the feature ",
         feature)));
       global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature
         = this.gsubData.GetFeature(feature);
       intermediateGlyphsFromGsub = this.applyGsubFeature(scriptFeature, intermediateGlyphsFromGsub);
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.repositionGlyphs(intermediateGlyphsFromGsub));
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.repositionGlyphs(intermediateGlyphsFromGsub));
   }
 
   private global::System.Collections.Generic.IList<int> repositionGlyphs(global::System.Collections.Generic.IList<int> originalGlyphIds) {
@@ -66,19 +66,19 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
     global::System.Collections.Generic.IList<int> repositionedGlyphIds
       = new global::System.Collections.Generic.List<int>(originalGlyphIds);
     for (int index = 1;
-      (index < global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(originalGlyphIds));
+      (index < global::DripSharp.Runtime.JavaCompat.CollectionCount(originalGlyphIds));
       index++) {
       int glyphId
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(originalGlyphIds,
+        = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.ListGet(originalGlyphIds,
         index));
-      if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionContains(this.beforeHalfGlyphIds,
+      if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.beforeHalfGlyphIds,
         glyphId)) {
         int previousGlyphId
-          = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(originalGlyphIds,
+          = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.ListGet(originalGlyphIds,
           unchecked((index - 1))));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(repositionedGlyphIds, index,
+        global::DripSharp.Runtime.JavaCompat.ListSet(repositionedGlyphIds, index,
           previousGlyphId);
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(repositionedGlyphIds,
+        global::DripSharp.Runtime.JavaCompat.ListSet(repositionedGlyphIds,
           unchecked((index - 1)), glyphId);
       }
     }
@@ -89,26 +89,26 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
     global::System.Collections.Generic.IList<int> repositionedGlyphIds
       = new global::System.Collections.Generic.List<int>(originalGlyphIds);
     for (int index = 1;
-      (index < global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(originalGlyphIds));
+      (index < global::DripSharp.Runtime.JavaCompat.CollectionCount(originalGlyphIds));
       index++) {
       int glyphId
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(originalGlyphIds,
+        = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.ListGet(originalGlyphIds,
         index));
       global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.BeforeAndAfterSpanComponent beforeAndAfterSpanComponent
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.beforeAndAfterSpanGlyphIds,
+        = global::DripSharp.Runtime.JavaCompat.MapGet(this.beforeAndAfterSpanGlyphIds,
         glyphId);
       if ((beforeAndAfterSpanComponent != default!)) {
         int previousGlyphId
-          = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(originalGlyphIds,
+          = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.ListGet(originalGlyphIds,
           unchecked((index - 1))));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(repositionedGlyphIds, index,
+        global::DripSharp.Runtime.JavaCompat.ListSet(repositionedGlyphIds, index,
           previousGlyphId);
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(repositionedGlyphIds,
+        global::DripSharp.Runtime.JavaCompat.ListSet(repositionedGlyphIds,
           unchecked((index - 1)),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(this.getGlyphId(beforeAndAfterSpanComponent.beforeComponentCharacter)));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListAdd(repositionedGlyphIds,
+          global::DripSharp.Runtime.JavaCompat.Unbox(this.getGlyphId(beforeAndAfterSpanComponent.beforeComponentCharacter)));
+        global::DripSharp.Runtime.JavaCompat.ListAdd(repositionedGlyphIds,
           unchecked((index + 1)),
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(this.getGlyphId(beforeAndAfterSpanComponent.afterComponentCharacter)));
+          global::DripSharp.Runtime.JavaCompat.Unbox(this.getGlyphId(beforeAndAfterSpanComponent.afterComponentCharacter)));
       }
     }
     return repositionedGlyphIds;
@@ -118,9 +118,9 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
     global::System.Collections.Generic.IList<int> originalGlyphs) {
     global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> allGlyphIdsForSubstitution
       = scriptFeature.GetAllGlyphIdsForSubstitution();
-    if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionIsEmpty(allGlyphIdsForSubstitution)) {
+    if (global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(allGlyphIdsForSubstitution)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("getAllGlyphIdsForSubstitution() for ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("getAllGlyphIdsForSubstitution() for ",
         scriptFeature.GetName()), " is empty")));
       return originalGlyphs;
     }
@@ -129,18 +129,18 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
     global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<int>> tokens
       = glyphArraySplitter.Split(originalGlyphs);
     global::System.Collections.Generic.IList<int> gsubProcessedGlyphs
-      = new global::System.Collections.Generic.List<int>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(tokens));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(tokens, (chunk) => {
+      = new global::System.Collections.Generic.List<int>(global::DripSharp.Runtime.JavaCompat.CollectionCount(tokens));
+    global::DripSharp.Runtime.JavaCompat.ForEach(tokens, (chunk) => {
         if (scriptFeature.CanReplaceGlyphs(chunk)) {
           int? glyphId = scriptFeature.GetReplacementForGlyphs(chunk);
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(gsubProcessedGlyphs,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(glyphId));
+          global::DripSharp.Runtime.JavaCompat.Add(gsubProcessedGlyphs,
+          global::DripSharp.Runtime.JavaCompat.Unbox(glyphId));
         } else {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AddAll(gsubProcessedGlyphs, chunk);
+          global::DripSharp.Runtime.JavaCompat.AddAll(gsubProcessedGlyphs, chunk);
         }
       });
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.LOG,
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("originalGlyphs: ",
+      global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("originalGlyphs: ",
       originalGlyphs), ", gsubProcessedGlyphs: "), gsubProcessedGlyphs)));
     return gsubProcessedGlyphs;
   }
@@ -149,18 +149,18 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
     global::System.Collections.Generic.IList<int> glyphIds
       = new global::System.Collections.Generic.List<int>(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.BEFORE_HALF_CHARS.Length);
     foreach (char character in global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.BEFORE_HALF_CHARS) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(glyphIds,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(this.getGlyphId(character)));
+      global::DripSharp.Runtime.JavaCompat.Add(glyphIds,
+        global::DripSharp.Runtime.JavaCompat.Unbox(this.getGlyphId(character)));
     }
     if (this.gsubData.IsFeatureSupported(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.INIT_FEATURE)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature feature
         = this.gsubData.GetFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.INIT_FEATURE);
       foreach (global::System.Collections.Generic.IList<int> glyphCluster in feature.GetAllGlyphIdsForSubstitution()) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(glyphIds,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(feature.GetReplacementForGlyphs(glyphCluster)));
+        global::DripSharp.Runtime.JavaCompat.Add(glyphIds,
+          global::DripSharp.Runtime.JavaCompat.Unbox(feature.GetReplacementForGlyphs(glyphCluster)));
       }
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(glyphIds);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(glyphIds);
   }
 
   private int? getGlyphId(char character) {
@@ -171,14 +171,14 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
     global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.BeforeAndAfterSpanComponent> getBeforeAndAfterSpanGlyphIds() {
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.BeforeAndAfterSpanComponent> result
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int,
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
       global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.BeforeAndAfterSpanComponent>();
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.BeforeAndAfterSpanComponent beforeAndAfterSpanComponent in global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.BEFORE_AND_AFTER_SPAN_CHARS) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(result,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(this.getGlyphId(beforeAndAfterSpanComponent.originalCharacter)),
+      global::DripSharp.Runtime.JavaCompat.MapPut(result,
+        global::DripSharp.Runtime.JavaCompat.Unbox(this.getGlyphId(beforeAndAfterSpanComponent.originalCharacter)),
         beforeAndAfterSpanComponent);
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableMap(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CastDictionary<int,
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
       global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.BeforeAndAfterSpanComponent>(result));
   }
 
@@ -199,7 +199,7 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
 
   static GsubWorkerForBengali() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(GsubWorkerForBengali));
-    FEATURES_IN_ORDER = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<string>("locl",
+    FEATURES_IN_ORDER = global::DripSharp.Runtime.JavaCompat.AsList<string>("locl",
       "nukt", "akhn", "rphf", "blwf", "pstf", "half", "vatu", "cjct",
       global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.INIT_FEATURE, "pres", "abvs",
       "blws", "psts", "haln", "calt");

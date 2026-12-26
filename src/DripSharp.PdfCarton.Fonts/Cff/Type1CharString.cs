@@ -17,18 +17,18 @@ public class Type1CharString {
 
   private readonly string glyphName = null!;
 
-  private global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D path = default!;
+  private global::DripSharp.Runtime.JavaPath2D path = default!;
 
   private int width = 0;
 
-  private global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D leftSideBearing = default!;
+  private global::DripSharp.Runtime.JavaPoint2D leftSideBearing = default!;
 
-  private global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D current = default!;
+  private global::DripSharp.Runtime.JavaPoint2D current = default!;
 
   private bool isFlex = false;
 
-  private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D> flexPoints
-    = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D>();
+  private readonly global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaPoint2D> flexPoints
+    = new global::System.Collections.Generic.List<global::DripSharp.Runtime.JavaPoint2D>();
 
   private readonly global::System.Collections.Generic.IList<object> type1Sequence
     = new global::System.Collections.Generic.List<object>();
@@ -38,7 +38,7 @@ public class Type1CharString {
   public Type1CharString(global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader font,
     string fontName, string glyphName, global::System.Collections.Generic.IList<object> sequence)
   : this(font, fontName, glyphName) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AddAll(this.type1Sequence, sequence);
+    global::DripSharp.Runtime.JavaCompat.AddAll(this.type1Sequence, sequence);
   }
 
   protected internal Type1CharString(global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader font,
@@ -46,7 +46,7 @@ public class Type1CharString {
     this.font = font;
     this.fontName = fontName;
     this.glyphName = glyphName;
-    this.current = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D((float)(0),
+    this.current = new global::DripSharp.Runtime.JavaPoint2D((float)(0),
       (float)(0));
   }
 
@@ -72,7 +72,7 @@ public class Type1CharString {
     return this.width;
   }
 
-  public virtual global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPath() {
+  public virtual global::DripSharp.Runtime.JavaPath2D GetPath() {
     lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
       if ((this.path == default!)) {
         this.render();
@@ -82,18 +82,18 @@ public class Type1CharString {
   }
 
   private void render() {
-    this.path = global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.CreatePath();
-    this.leftSideBearing = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D((float)(0),
+    this.path = global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
+    this.leftSideBearing = new global::DripSharp.Runtime.JavaPoint2D((float)(0),
       (float)(0));
     this.width = 0;
     global::System.Collections.Generic.IList<global::System.IConvertible> numbers
       = new global::System.Collections.Generic.List<global::System.IConvertible>();
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(this.type1Sequence, (obj) => {
+    global::DripSharp.Runtime.JavaCompat.ForEach(this.type1Sequence, (obj) => {
         if ((obj is global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)) {
           this.handleType1Command(numbers,
           (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(obj!));
         } else {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(numbers,
+          global::DripSharp.Runtime.JavaCompat.Add(numbers,
           (global::System.IConvertible)(obj!));
         }
       });
@@ -106,159 +106,159 @@ public class Type1CharString {
       = command.GetType1KeyWord();
     if ((type1KeyWord == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Unknown charstring command in glyph ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Unknown charstring command in glyph ",
         this.glyphName), " of font "), this.fontName)));
       numbers.Clear();
       return;
     }
-    switch (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.EnumOrdinal(type1KeyWord)) {
+    switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(type1KeyWord)) {
       case 22:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 2)) {
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
           if (this.isFlex) {
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.flexPoints,
-              new global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+            global::DripSharp.Runtime.JavaCompat.Add(this.flexPoints,
+              new global::DripSharp.Runtime.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               0), global::System.Globalization.CultureInfo.InvariantCulture),
-              global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+              global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               1), global::System.Globalization.CultureInfo.InvariantCulture)));
           } else {
-            this.rmoveTo(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0),
-              global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1));
+            this.rmoveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+              global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1));
           }
         }
         break;
       case 2:
-        if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(numbers)) {
+        if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
           if (this.isFlex) {
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.flexPoints,
-              new global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D(0.0F,
-              global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+            global::DripSharp.Runtime.JavaCompat.Add(this.flexPoints,
+              new global::DripSharp.Runtime.JavaPoint2D(0.0F,
+              global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               0), global::System.Globalization.CultureInfo.InvariantCulture)));
           } else {
-            this.rmoveTo(0, global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+            this.rmoveTo(0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               0));
           }
         }
         break;
       case 23:
-        if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(numbers)) {
+        if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
           if (this.isFlex) {
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.flexPoints,
-              new global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+            global::DripSharp.Runtime.JavaCompat.Add(this.flexPoints,
+              new global::DripSharp.Runtime.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               0), global::System.Globalization.CultureInfo.InvariantCulture), 0.0F));
           } else {
-            this.rmoveTo(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0),
+            this.rmoveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
               0);
           }
         }
         break;
       case 3:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 2)) {
-          this.rlineTo(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1));
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
+          this.rlineTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1));
         }
         break;
       case 4:
-        if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(numbers)) {
-          this.rlineTo(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0), 0);
+        if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
+          this.rlineTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0), 0);
         }
         break;
       case 5:
-        if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(numbers)) {
-          this.rlineTo(0, global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0));
+        if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
+          this.rlineTo(0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0));
         }
         break;
       case 6:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 6)) {
-          this.rrcurveTo(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 2),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 3),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 4),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 5));
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 6)) {
+          this.rrcurveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 4),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 5));
         }
         break;
       case 7:
         this.closeCharString1Path();
         break;
       case 15:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 3)) {
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 3)) {
           this.leftSideBearing
-            = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+            = new global::DripSharp.Runtime.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             0), global::System.Globalization.CultureInfo.InvariantCulture),
-            global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+            global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             1), global::System.Globalization.CultureInfo.InvariantCulture));
           this.width
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+            = global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             2));
           this.current.SetLocation(this.leftSideBearing);
         }
         break;
       case 20:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 2)) {
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
           this.leftSideBearing
-            = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+            = new global::DripSharp.Runtime.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             0), global::System.Globalization.CultureInfo.InvariantCulture), (float)(0));
           this.width
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+            = global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             1));
           this.current.SetLocation(this.leftSideBearing);
         }
         break;
       case 24:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 4)) {
-          this.rrcurveTo(0, global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
-            0), global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 2),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 3), 0);
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 4)) {
+          this.rrcurveTo(0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            0), global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3), 0);
         }
         break;
       case 25:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 4)) {
-          this.rrcurveTo(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0),
-            0, global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 2), 0,
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 3));
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 4)) {
+          this.rrcurveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+            0, global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2), 0,
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3));
         }
         break;
       case 14:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 5)) {
-          this.seac(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 0),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 2),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 3),
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 4));
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 5)) {
+          this.seac(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 2),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 3),
+            global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 4));
         }
         break;
       case 19:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 2)) {
-          this.setCurrentPoint(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
-            0), global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers, 1));
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
+          this.setCurrentPoint(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            0), global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 1));
         }
         break;
       case 17:
-        if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(numbers)) {
-          this.callOtherSubr(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+        if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
+          this.callOtherSubr(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             0)));
         }
         break;
       case 16:
-        if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers) >= 2)) {
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
           float b
-            = global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
-            unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)
+            = global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
             - 1))), global::System.Globalization.CultureInfo.InvariantCulture);
           float a
-            = global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
-            unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)
+            = global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
             - 2))), global::System.Globalization.CultureInfo.InvariantCulture);
           float result = ((float)a / (float)b);
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(numbers,
-            unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)
+          global::DripSharp.Runtime.JavaCompat.ListRemove(numbers,
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
             - 1)));
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListRemove(numbers,
-            unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(numbers)
+          global::DripSharp.Runtime.JavaCompat.ListRemove(numbers,
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers)
             - 1)));
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(numbers, result);
+          global::DripSharp.Runtime.JavaCompat.Add(numbers, result);
           return;
         }
         break;
@@ -273,11 +273,11 @@ public class Type1CharString {
       case 9:
       case 8:
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Unexpected charstring command: ",
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Unexpected charstring command: ",
           type1KeyWord), " in glyph "), this.glyphName), " of font "), this.fontName)));
         break;
       default:
-        throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Unhandled command: ",
+        throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Unhandled command: ",
           type1KeyWord));
     }
     numbers.Clear();
@@ -292,32 +292,32 @@ public class Type1CharString {
   private void callOtherSubr(int num) {
     if ((num == 0)) {
       this.isFlex = false;
-      if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(this.flexPoints) < 7)) {
+      if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.flexPoints) < 7)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("flex without moveTo in font ",
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("flex without moveTo in font ",
           this.fontName), ", glyph "), this.glyphName), ", command "), this.commandCount)));
         return;
       }
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D reference
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.flexPoints, 0);
+      global::DripSharp.Runtime.JavaPoint2D reference
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 0);
       reference.SetLocation((this.current.X + reference.X), (this.current.Y + reference.Y));
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D first
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.flexPoints, 1);
+      global::DripSharp.Runtime.JavaPoint2D first
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 1);
       first.SetLocation((reference.X + first.X), (reference.Y + first.Y));
       first.SetLocation((first.X - this.current.X), (first.Y - this.current.Y));
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D p1
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.flexPoints, 1);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D p2
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.flexPoints, 2);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D p3
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.flexPoints, 3);
+      global::DripSharp.Runtime.JavaPoint2D p1
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 1);
+      global::DripSharp.Runtime.JavaPoint2D p2
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 2);
+      global::DripSharp.Runtime.JavaPoint2D p3
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 3);
       this.rrcurveTo(p1.X, p1.Y, p2.X, p2.Y, p3.X, p3.Y);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D p4
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.flexPoints, 4);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D p5
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.flexPoints, 5);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPoint2D p6
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.flexPoints, 6);
+      global::DripSharp.Runtime.JavaPoint2D p4
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 4);
+      global::DripSharp.Runtime.JavaPoint2D p5
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 5);
+      global::DripSharp.Runtime.JavaPoint2D p6
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 6);
       this.rrcurveTo(p4.X, p4.Y, p5.X, p5.Y, p6.X, p6.Y);
       (this.flexPoints).Clear();
     } else {
@@ -325,7 +325,7 @@ public class Type1CharString {
         this.isFlex = true;
       } else {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid callothersubr parameter: ",
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Invalid callothersubr parameter: ",
           num)));
       }
     }
@@ -336,7 +336,7 @@ public class Type1CharString {
       global::System.Globalization.CultureInfo.InvariantCulture));
     float y = ((float)(this.current.Y) + global::System.Convert.ToSingle(dy,
       global::System.Globalization.CultureInfo.InvariantCulture));
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.MoveTo(this.path, x, y);
+    global::DripSharp.Runtime.PdfCartonPaths.MoveTo(this.path, x, y);
     this.current.SetLocation(x, y);
   }
 
@@ -345,14 +345,14 @@ public class Type1CharString {
       global::System.Globalization.CultureInfo.InvariantCulture));
     float y = ((float)(this.current.Y) + global::System.Convert.ToSingle(dy,
       global::System.Globalization.CultureInfo.InvariantCulture));
-    if ((global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.CurrentPoint(this.path)
+    if ((global::DripSharp.Runtime.PdfCartonPaths.CurrentPoint(this.path)
       == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("rlineTo without initial moveTo in font ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("rlineTo without initial moveTo in font ",
         this.fontName), ", glyph "), this.glyphName)));
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.MoveTo(this.path, x, y);
+      global::DripSharp.Runtime.PdfCartonPaths.MoveTo(this.path, x, y);
     } else {
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.LineTo(this.path, x, y);
+      global::DripSharp.Runtime.PdfCartonPaths.LineTo(this.path, x, y);
     }
     this.current.SetLocation(x, y);
   }
@@ -372,29 +372,29 @@ public class Type1CharString {
       global::System.Globalization.CultureInfo.InvariantCulture));
     float y3 = (y2 + global::System.Convert.ToSingle(dy3,
       global::System.Globalization.CultureInfo.InvariantCulture));
-    if ((global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.CurrentPoint(this.path)
+    if ((global::DripSharp.Runtime.PdfCartonPaths.CurrentPoint(this.path)
       == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("rrcurveTo without initial moveTo in font ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("rrcurveTo without initial moveTo in font ",
         this.fontName), ", glyph "), this.glyphName)));
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.MoveTo(this.path, x3, y3);
+      global::DripSharp.Runtime.PdfCartonPaths.MoveTo(this.path, x3, y3);
     } else {
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.CurveTo(this.path, x1, y1, x2,
+      global::DripSharp.Runtime.PdfCartonPaths.CurveTo(this.path, x1, y1, x2,
         y2, x3, y3);
     }
     this.current.SetLocation(x3, y3);
   }
 
   private void closeCharString1Path() {
-    if ((global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.CurrentPoint(this.path)
+    if ((global::DripSharp.Runtime.PdfCartonPaths.CurrentPoint(this.path)
       == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("closepath without initial moveTo in font ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("closepath without initial moveTo in font ",
         this.fontName), ", glyph "), this.glyphName)));
     } else {
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.Close(this.path);
+      global::DripSharp.Runtime.PdfCartonPaths.Close(this.path);
     }
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.MoveTo(this.path, this.current.X,
+    global::DripSharp.Runtime.PdfCartonPaths.MoveTo(this.path, this.current.X,
       this.current.Y);
   }
 
@@ -402,71 +402,71 @@ public class Type1CharString {
     global::System.IConvertible ady, global::System.IConvertible bchar,
     global::System.IConvertible achar) {
     string baseName
-      = global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.Instance.GetName(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(bchar));
+      = global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.Instance.GetName(global::DripSharp.Runtime.JavaCompat.NumberIntValue(bchar));
     try {
       global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString @base
         = this.font.GetType1CharString(baseName);
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.AppendPath(this.path,
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.PathIterator(@base.GetPath(),
+      global::DripSharp.Runtime.PdfCartonPaths.AppendPath(this.path,
+        global::DripSharp.Runtime.PdfCartonPaths.PathIterator(@base.GetPath(),
         (global::SkiaSharp.SKMatrix)default!), false);
     } catch (global::System.IO.IOException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
         (global::System.Exception)e,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("invalid seac character in glyph ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("invalid seac character in glyph ",
         this.glyphName), " of font "), this.fontName)));
     }
     string accentName
-      = global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.Instance.GetName(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(achar));
+      = global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.Instance.GetName(global::DripSharp.Runtime.JavaCompat.NumberIntValue(achar));
     try {
       global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString accent
         = this.font.GetType1CharString(accentName);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D accentPath = accent.GetPath();
+      global::DripSharp.Runtime.JavaPath2D accentPath = accent.GetPath();
       if ((this.path == accentPath)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Path for ",
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Path for ",
           baseName), " and for accent "), accentName), " are same, ignored")));
         return;
       }
       global::SkiaSharp.SKMatrix at
-        = global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.Translation(((this.leftSideBearing.X
+        = global::DripSharp.Runtime.PdfCartonPaths.Translation(((this.leftSideBearing.X
         + global::System.Convert.ToSingle(adx,
         global::System.Globalization.CultureInfo.InvariantCulture))
         - global::System.Convert.ToSingle(asb,
         global::System.Globalization.CultureInfo.InvariantCulture)), (this.leftSideBearing.Y
         + global::System.Convert.ToSingle(ady,
         global::System.Globalization.CultureInfo.InvariantCulture)));
-      global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.AppendPath(this.path,
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.PathIterator(accentPath, at),
+      global::DripSharp.Runtime.PdfCartonPaths.AppendPath(this.path,
+        global::DripSharp.Runtime.PdfCartonPaths.PathIterator(accentPath, at),
         false);
     } catch (global::System.IO.IOException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
         (global::System.Exception)e,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("invalid seac character in glyph ",
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("invalid seac character in glyph ",
         this.glyphName), " of font "), this.fontName)));
     }
   }
 
   protected internal virtual void AddCommand(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AddAll(this.type1Sequence, numbers);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.type1Sequence, command);
+    global::DripSharp.Runtime.JavaCompat.AddAll(this.type1Sequence, numbers);
+    global::DripSharp.Runtime.JavaCompat.Add(this.type1Sequence, command);
   }
 
   protected internal virtual bool IsSequenceEmpty() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(this.type1Sequence);
+    return global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.type1Sequence);
   }
 
   protected internal virtual object GetLastSequenceEntry() {
-    if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(this.type1Sequence)) {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.type1Sequence,
-        unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(this.type1Sequence)
+    if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.type1Sequence)) {
+      return global::DripSharp.Runtime.JavaCompat.ListGet(this.type1Sequence,
+        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.type1Sequence)
         - 1)));
     }
     return default!;
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ReplaceOrdinal(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ReplaceOrdinal(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(this.type1Sequence),
+    return global::DripSharp.Runtime.JavaCompat.ReplaceOrdinal(global::DripSharp.Runtime.JavaCompat.ReplaceOrdinal(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.type1Sequence),
       "|", "\n"), ",", " ");
   }
 

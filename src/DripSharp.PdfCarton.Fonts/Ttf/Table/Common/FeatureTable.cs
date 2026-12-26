@@ -34,7 +34,7 @@ public class FeatureTable {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("FeatureTable[lookupListIndicesCount=%d]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("FeatureTable[lookupListIndicesCount=%d]",
       this.lookupListIndices.Length);
   }
 }

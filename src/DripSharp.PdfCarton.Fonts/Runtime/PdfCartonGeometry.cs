@@ -12,9 +12,10 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using SkiaSharp;
 
-namespace DripSharp.PdfCarton.Runtime.Fonts;
+namespace DripSharp.Runtime;
 
-#pragma warning disable CS0618 // SKPath mutation is the m150 bridge for Java GeneralPath.
+#pragma warning disable CS0618 // Skia wants SKPathBuilder, which cannot be read while it is built.
+
 
 // A java.awt.geom.GeneralPath, Path2D.Float or Path2D.Double, a shape made by
 // AffineTransform.createTransformedShape, or (JavaArea) an Area. As Path2D
@@ -629,7 +630,7 @@ public sealed class JavaPathIterator : IDisposable
         ArgumentNullException.ThrowIfNull(path);
         source = path;
         count = path.SegmentCount;
-        if (transform is SKMatrix matrix && !PdfCartonFontCompat.IsDefaultMatrix(matrix))
+        if (transform is SKMatrix matrix && !PdfCartonPaths.IsDefaultMatrix(matrix))
         {
             this.transform = matrix;
             transformed = true;
@@ -692,7 +693,6 @@ public sealed class JavaPathIterator : IDisposable
     }
 }
 
-#pragma warning restore CS0618
 
 // A java.awt.image.BufferedImage (also java.awt.Image, RenderedImage and
 // RenderableImage). As in Java, its pixels are a plain array on the managed
@@ -974,5 +974,340 @@ internal sealed class PdfCartonPixelLease : IDisposable
         canvas?.Dispose();
         Bitmap?.Dispose();
         if (handle.IsAllocated) handle.Free();
+    }
+}
+
+public class JavaPoint2D
+{
+    public JavaPoint2D(double x, double y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public virtual double X { get; protected set; }
+    public virtual double Y { get; protected set; }
+
+    public virtual void SetLocation(JavaPoint2D point)
+    {
+        ArgumentNullException.ThrowIfNull(point);
+        X = point.X;
+        Y = point.Y;
+    }
+
+    public virtual void SetLocation(double x, double y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    public double Distance(JavaPoint2D point)
+    {
+        ArgumentNullException.ThrowIfNull(point);
+        var dx = X - point.X;
+        var dy = Y - point.Y;
+        return Math.Sqrt(dx * dx + dy * dy);
+    }
+}
+
+public class JavaPoint : JavaPoint2D, IEquatable<JavaPoint>
+{
+    public JavaPoint(int x, int y)
+        : base(x, y)
+    {
+        IntX = x;
+        IntY = y;
+    }
+
+    public int IntX { get; set; }
+    public int IntY { get; set; }
+    public override double X
+    {
+        get => IntX;
+        protected set => IntX = RoundCoordinate(value);
+    }
+    public override double Y
+    {
+        get => IntY;
+        protected set => IntY = RoundCoordinate(value);
+    }
+
+    public override void SetLocation(JavaPoint2D point)
+    {
+        ArgumentNullException.ThrowIfNull(point);
+        SetLocation(point.X, point.Y);
+    }
+
+    public override void SetLocation(double x, double y)
+    {
+        IntX = RoundCoordinate(x);
+        IntY = RoundCoordinate(y);
+    }
+
+    public bool Equals(JavaPoint? other) =>
+        other is not null && IntX == other.IntX && IntY == other.IntY;
+
+    public override bool Equals(object? other) =>
+        other is JavaPoint point && Equals(point);
+
+    public override int GetHashCode() => unchecked(IntX * 397 ^ IntY);
+
+    private static int RoundCoordinate(double value) =>
+        checked((int)Math.Floor(value + 0.5d));
+}
+
+public sealed class JavaEllipse
+{
+    private readonly double x;
+    private readonly double y;
+    private readonly double width;
+    private readonly double height;
+
+    public JavaEllipse(double x, double y, double width, double height)
+    {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+    }
+
+    public double Left => x;
+    public double Top => y;
+    public double Width => width;
+    public double Height => height;
+    public double Right => x + width;
+    public double Bottom => y + height;
+    public double CenterX => x + width / 2;
+    public double CenterY => y + height / 2;
+    public bool IsEmpty => width <= 0 || height <= 0;
+
+    internal JavaPathIterator GetPathIterator(object? transform, double flatness)
+    {
+        if (flatness < 0) throw new ArgumentException("Flatness must be non-negative.");
+        var radius = Math.Max(Math.Abs(width), Math.Abs(height)) / 2;
+        var steps = 4;
+        if (radius > 0 && flatness > 0)
+        {
+            var ratio = JavaCompat.Clamp(1 - flatness / radius, -1, 1);
+            var angle = 2 * Math.Acos(ratio);
+            if (angle > 0)
+            {
+                steps = Math.Max(4, (int)Math.Ceiling(2 * Math.PI / angle));
+            }
+        }
+
+        var path = new JavaPath2D();
+        for (var step = 0; step < steps; step++)
+        {
+            var angle = step * 2 * Math.PI / steps;
+            var pointX = x + width / 2 + width / 2 * Math.Cos(angle);
+            var pointY = y + height / 2 + height / 2 * Math.Sin(angle);
+            if (step == 0)
+            {
+                path.MoveTo((float)pointX, (float)pointY);
+            }
+            else
+            {
+                path.LineTo((float)pointX, (float)pointY);
+            }
+        }
+        path.ClosePath();
+        return new JavaPathIterator(path, transform);
+    }
+
+    // ToPath's segments as a managed path (new GeneralPath(ellipse) rounds
+    // them to float, an Area keeps them).
+    internal JavaPath2D ToJavaPath()
+    {
+        var path = new JavaPath2D(JavaPath2D.WIND_NON_ZERO, 6, doublePrecision: true);
+        if (width < 0 || height < 0) return path;
+        double rx = width / 2, ry = height / 2, cx = x + rx, cy = y + ry, right = x + width, bottom = y + height;
+        double kx = rx * JavaCurves.Control, ky = ry * JavaCurves.Control;
+        path.MoveTo(right, cy);
+        path.CurveTo(right, cy + ky, cx + kx, bottom, cx, bottom);
+        path.CurveTo(cx - kx, bottom, x, cy + ky, x, cy);
+        path.CurveTo(x, cy - ky, cx - kx, y, cx, y);
+        path.CurveTo(cx + kx, y, right, cy - ky, right, cy);
+        path.ClosePath();
+        return path;
+    }
+
+    // The path Java's Ellipse2D iterates (read back from Java 2D's
+    // PathIterator): four cubic quarters from the right end, downward on
+    // screen first, with control points 0.5522847498307933 of a radius from
+    // each end. A negative size has no path.
+    internal SKPath ToPath()
+    {
+        var path = new SKPath();
+        if (width < 0 || height < 0) return path;
+        double rx = width / 2, ry = height / 2, cx = x + rx, cy = y + ry, right = x + width, bottom = y + height;
+        double kx = rx * JavaCurves.Control, ky = ry * JavaCurves.Control;
+        path.MoveTo((float)right, (float)cy);
+        JavaCurves.CubicTo(path, right, cy + ky, cx + kx, bottom, cx, bottom);
+        JavaCurves.CubicTo(path, cx - kx, bottom, x, cy + ky, x, cy);
+        JavaCurves.CubicTo(path, x, cy - ky, cx - kx, y, cx, y);
+        JavaCurves.CubicTo(path, cx + kx, y, right, cy - ky, right, cy);
+        path.Close();
+        return path;
+    }
+}
+
+// What Java's Path2D, Area and AffineTransform do, for paths of any shape.
+internal static class PdfCartonPaths
+{
+    internal static SKMatrix Translation(double x, double y) =>
+        SKMatrix.CreateTranslation((float)x, (float)y);
+
+    internal static bool IsDefaultMatrix(SKMatrix matrix) =>
+        matrix.ScaleX == 0 &&
+        matrix.SkewX == 0 &&
+        matrix.TransX == 0 &&
+        matrix.SkewY == 0 &&
+        matrix.ScaleY == 0 &&
+        matrix.TransY == 0 &&
+        matrix.Persp0 == 0 &&
+        matrix.Persp1 == 0 &&
+        matrix.Persp2 == 0;
+
+    // Path2D.getCurrentPoint: null for an empty path, else the last point,
+    // or after a close the start of the closed subpath.
+    internal static JavaPoint2D? CurrentPoint(JavaPath2D path) =>
+        path.TryGetCurrentPoint(out var x, out var y) ? new JavaPoint2D(x, y) : null;
+
+    internal static JavaPathIterator PathIterator(JavaPath2D path, object? transform) =>
+        new(path, transform);
+
+    // Shape.getPathIterator: paths and areas are iterated in place.
+    internal static JavaPathIterator ShapePathIterator(object shape, object? transform) =>
+        new(ToJavaPath(shape), transform);
+
+    internal static void Close(JavaPath2D path) => path.ClosePath();
+
+    // Path2D.reset.
+    internal static void ResetPath(JavaPath2D path) => path.Reset();
+
+    // Path2D.clone: a path of the same precision.
+    internal static JavaPath2D ClonePath(JavaPath2D path) =>
+        new(path, path.IsDoublePrecision);
+
+    internal static void SetWindingRule(JavaPath2D path, int windingRule) =>
+        path.SetWindingRule(windingRule);
+
+    internal static void TransformPath(JavaPath2D path, SKMatrix transform)
+    {
+        ArgumentNullException.ThrowIfNull(path);
+        path.Transform(transform);
+    }
+
+    // AffineTransform.createTransformedShape: a path that reads the shape's
+    // segments through the transform (JavaPath2D), so a glyph outline drawn
+    // once per glyph shown is never copied.
+    internal static JavaPath2D CreateTransformedShape(SKMatrix transform, object shape)
+    {
+        ArgumentNullException.ThrowIfNull(shape);
+        return new JavaPath2D(ToJavaPath(shape), transform);
+    }
+
+    // The shape as a managed path to read: a path as it is, any other shape
+    // copied.
+    internal static JavaPath2D ToJavaPath(object shape)
+    {
+        ArgumentNullException.ThrowIfNull(shape);
+        if (shape is JavaPath2D path) return path;
+        if (shape is JavaEllipse ellipse) return ellipse.ToJavaPath();
+        var result = new JavaPath2D(JavaPath2D.WIND_NON_ZERO, 5, doublePrecision: true);
+        if (shape is SKRect or SKRectI)
+        {
+            var rectangle = shape is SKRectI i ? new SKRect(i.Left, i.Top, i.Right, i.Bottom) : (SKRect)shape;
+            // The rectangle's corners as SKPath.AddRect adds them.
+            result.MoveTo(rectangle.Left, rectangle.Top);
+            result.LineTo(rectangle.Right, rectangle.Top);
+            result.LineTo(rectangle.Right, rectangle.Bottom);
+            result.LineTo(rectangle.Left, rectangle.Bottom);
+            result.ClosePath();
+            return result;
+        }
+        if (shape is SKPath skiaPath)
+        {
+            result.ReadFrom(skiaPath);
+            return result;
+        }
+        throw new ArgumentException("Unsupported Java shape.", nameof(shape));
+    }
+
+    // new GeneralPath().
+    internal static JavaPath2D CreatePath() => new();
+
+    internal static JavaPath2D CreatePath(int windingRule, int initialCapacity) =>
+        new(windingRule, initialCapacity, doublePrecision: false);
+
+    // new GeneralPath(shape): a float copy.
+    internal static JavaPath2D CreatePath(object shape) =>
+        new(ToJavaPath(shape), doublePrecision: false);
+
+    // new Path2D.Double(shape).
+    internal static JavaPath2D CreateDoublePath(object shape) =>
+        new(ToJavaPath(shape), doublePrecision: true);
+
+    // new Area(shape).
+    internal static JavaArea CreateArea(object shape) => new(ToJavaPath(shape));
+
+    internal static void AddPath(JavaPath2D path, JavaPathIterator addition) =>
+        path.Append(addition, connect: false);
+
+    internal static void AppendPath(JavaPath2D path, object shape, bool connect) =>
+        path.Append(ShapePathIterator(shape, null), connect);
+
+    internal static void AppendPath(JavaPath2D path, JavaPathIterator addition, bool connect) =>
+        path.Append(addition, connect);
+
+    internal static void MoveTo(JavaPath2D path, double x, double y) => path.MoveTo(x, y);
+
+    internal static void LineTo(JavaPath2D path, double x, double y) => path.LineTo(x, y);
+
+    internal static void QuadTo(JavaPath2D path, double x1, double y1, double x2, double y2) =>
+        path.QuadTo(x1, y1, x2, y2);
+
+    internal static void CurveTo(
+        JavaPath2D path,
+        double x1,
+        double y1,
+        double x2,
+        double y2,
+        double x3,
+        double y3) =>
+        path.CurveTo(x1, y1, x2, y2, x3, y3);
+}
+
+// Paths of Java 2D's curved shapes, as their PathIterators report them.
+internal static class JavaCurves
+{
+    // The distance of a quarter ellipse's control points from its ends, in radii.
+    internal const double Control = 0.5522847498307933;
+
+    internal static void CubicTo(SKPath path, double x1, double y1, double x2, double y2, double x3, double y3) =>
+        path.CubicTo((float)x1, (float)y1, (float)x2, (float)y2, (float)x3, (float)y3);
+
+    // RoundRectangle2D: arcs of min(width, |arcWidth|) by min(height,
+    // |arcHeight|), from the top of the left side, downward first; a negative
+    // size has no path.
+    internal static SKPath RoundRectangle(double x, double y, double width, double height, double arcWidth, double arcHeight)
+    {
+        var path = new SKPath();
+        if (width < 0 || height < 0) return path;
+        var rx = Math.Min(width, Math.Abs(arcWidth)) / 2;
+        var ry = Math.Min(height, Math.Abs(arcHeight)) / 2;
+        double right = x + width, bottom = y + height, kx = rx * Control, ky = ry * Control;
+        path.MoveTo((float)x, (float)(y + ry));
+        path.LineTo((float)x, (float)(bottom - ry));
+        CubicTo(path, x, bottom - ry + ky, x + rx - kx, bottom, x + rx, bottom);
+        path.LineTo((float)(right - rx), (float)bottom);
+        CubicTo(path, right - rx + kx, bottom, right, bottom - ry + ky, right, bottom - ry);
+        path.LineTo((float)right, (float)(y + ry));
+        CubicTo(path, right, y + ry - ky, right - rx + kx, y, right - rx, y);
+        path.LineTo((float)(x + rx), (float)y);
+        CubicTo(path, x + rx - kx, y, x, y + ry - ky, x, y + ry);
+        path.Close();
+        return path;
     }
 }

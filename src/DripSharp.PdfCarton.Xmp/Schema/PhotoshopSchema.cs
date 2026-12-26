@@ -454,11 +454,11 @@ public class PhotoshopSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema 
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Type.LayerType>();
       foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField abstractField in tmp) {
         if ((abstractField is global::DripSharp.PdfCarton.Xmp.Type.LayerType)) {
-          global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(layers,
+          global::DripSharp.Runtime.JavaCompat.Add(layers,
             (global::DripSharp.PdfCarton.Xmp.Type.LayerType)(abstractField!));
         } else {
-          throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("Layer expected and ",
-            global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ClassName(((object)(abstractField)).GetType(),
+          throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Layer expected and ",
+            global::DripSharp.Runtime.JavaCompat.ClassName(((object)(abstractField)).GetType(),
             "DripSharp.PdfCarton.Xmp", "org.apache.xmpbox")), " found."));
         }
       }

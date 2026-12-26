@@ -29,7 +29,7 @@ public class FeatureListTable {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("%s[featureCount=%d]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%s[featureCount=%d]",
       typeof(global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.FeatureListTable).Name,
       this.featureCount);
   }

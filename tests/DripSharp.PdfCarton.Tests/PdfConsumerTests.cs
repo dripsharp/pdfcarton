@@ -13,8 +13,8 @@ using DripSharp.PdfCarton.Rendering;
 using SkiaSharp;
 using Xunit;
 using Compat = DripSharp.Runtime;
-using Geometry = DripSharp.PdfCarton.Runtime.Fonts;
-using PdfCartonImage = DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage;
+using Geometry = DripSharp.Runtime;
+using PdfCartonImage = DripSharp.Runtime.PdfCartonImage;
 
 namespace DripSharp.PdfCarton.Tests;
 
@@ -432,8 +432,8 @@ public sealed class PdfConsumerTests
         glyph.CurveTo(7, 6.1, 6.1, 7, 5, 7);
         glyph.ClosePath();
         var transform = SKMatrix.CreateScale(2, 3).PostConcat(SKMatrix.CreateTranslation(7, 11));
-        var transformed = Compat.PdfCartonFontCompat.CreateTransformedShape(transform, glyph);
-        var shape = Compat.PdfCartonFontCompat.CreatePath(transformed);
+        var transformed = Compat.PdfCartonPaths.CreateTransformedShape(transform, glyph);
+        var shape = Compat.PdfCartonPaths.CreatePath(transformed);
         Assert.NotSame(glyph, shape);
         Assert.Equal(Geometry.JavaPath2D.WIND_EVEN_ODD, shape.WindingRule);
         Assert.Equal(new SKRect(7, 11, 27, 71), shape.Bounds);
@@ -449,21 +449,21 @@ public sealed class PdfConsumerTests
     {
         var transform = SKMatrix.CreateTranslation(100, 0);
         static SKRect Bounds(object shape) => Compat.PdfCartonFontCompat.ShapeBounds(shape);
-        var source = Compat.PdfCartonFontCompat.CreatePath();
-        Compat.PdfCartonFontCompat.MoveTo(source, 0, 0);
-        Compat.PdfCartonFontCompat.LineTo(source, 10, 10);
-        var first = Compat.PdfCartonFontCompat.CreateTransformedShape(transform, source);
+        var source = Compat.PdfCartonPaths.CreatePath();
+        Compat.PdfCartonPaths.MoveTo(source, 0, 0);
+        Compat.PdfCartonPaths.LineTo(source, 10, 10);
+        var first = Compat.PdfCartonPaths.CreateTransformedShape(transform, source);
         Assert.IsNotAssignableFrom<IDisposable>(first);
-        var second = Compat.PdfCartonFontCompat.CreateTransformedShape(transform, source);
-        Compat.PdfCartonFontCompat.LineTo(source, 20, 30);
-        var third = Compat.PdfCartonFontCompat.CreateTransformedShape(transform, source);
-        Compat.PdfCartonFontCompat.SetWindingRule(source, Geometry.JavaPathIterator.WIND_EVEN_ODD);
-        var fourth = Compat.PdfCartonFontCompat.CreateTransformedShape(transform, source);
-        Compat.PdfCartonFontCompat.TransformPath(source, SKMatrix.CreateScale(2, 2));
-        var scaled = Compat.PdfCartonFontCompat.CreateTransformedShape(transform, source);
-        Compat.PdfCartonFontCompat.ResetPath(source);
-        Compat.PdfCartonFontCompat.MoveTo(source, 50, 50);
-        Compat.PdfCartonFontCompat.LineTo(source, 60, 60);
+        var second = Compat.PdfCartonPaths.CreateTransformedShape(transform, source);
+        Compat.PdfCartonPaths.LineTo(source, 20, 30);
+        var third = Compat.PdfCartonPaths.CreateTransformedShape(transform, source);
+        Compat.PdfCartonPaths.SetWindingRule(source, Geometry.JavaPathIterator.WIND_EVEN_ODD);
+        var fourth = Compat.PdfCartonPaths.CreateTransformedShape(transform, source);
+        Compat.PdfCartonPaths.TransformPath(source, SKMatrix.CreateScale(2, 2));
+        var scaled = Compat.PdfCartonPaths.CreateTransformedShape(transform, source);
+        Compat.PdfCartonPaths.ResetPath(source);
+        Compat.PdfCartonPaths.MoveTo(source, 50, 50);
+        Compat.PdfCartonPaths.LineTo(source, 60, 60);
 
         Assert.Equal(new SKRect(100, 0, 110, 10), Bounds(first));
         Assert.Equal(new SKRect(100, 0, 110, 10), Bounds(second));
@@ -474,7 +474,7 @@ public sealed class PdfConsumerTests
         Assert.Equal(new SKRect(50, 50, 60, 60), Bounds(source));
 
         // A shape changed itself takes segments of its own.
-        Compat.PdfCartonFontCompat.LineTo(first, 0, 0);
+        Compat.PdfCartonPaths.LineTo(first, 0, 0);
         Assert.Equal(new SKRect(0, 0, 110, 10), Bounds(first));
         Assert.Equal(new SKRect(100, 0, 110, 10), Bounds(second));
     }
@@ -485,18 +485,18 @@ public sealed class PdfConsumerTests
     [Fact]
     public void ManagedPathsKeepSegmentsAsPath2DDoes()
     {
-        var path = Compat.PdfCartonFontCompat.CreatePath();
-        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonFontCompat.LineTo(path, 1, 1));
-        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonFontCompat.Close(path));
-        Compat.PdfCartonFontCompat.MoveTo(path, 1, 1);
-        Compat.PdfCartonFontCompat.MoveTo(path, 0.1, 2);
-        Compat.PdfCartonFontCompat.LineTo(path, 3, 4);
-        Compat.PdfCartonFontCompat.Close(path);
-        Compat.PdfCartonFontCompat.Close(path);
-        Compat.PdfCartonFontCompat.LineTo(path, 5, 6);
+        var path = Compat.PdfCartonPaths.CreatePath();
+        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonPaths.LineTo(path, 1, 1));
+        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonPaths.Close(path));
+        Compat.PdfCartonPaths.MoveTo(path, 1, 1);
+        Compat.PdfCartonPaths.MoveTo(path, 0.1, 2);
+        Compat.PdfCartonPaths.LineTo(path, 3, 4);
+        Compat.PdfCartonPaths.Close(path);
+        Compat.PdfCartonPaths.Close(path);
+        Compat.PdfCartonPaths.LineTo(path, 5, 6);
         Assert.Equal(["0:0.10000000149011612,2", "1:3,4", "4:", "1:5,6"], PathIteratorTests.Segments(path.GetPathIterator(null)));
-        var copy = Compat.PdfCartonFontCompat.CreateDoublePath(path);
-        Compat.PdfCartonFontCompat.LineTo(copy, 0.1, 0.2);
+        var copy = Compat.PdfCartonPaths.CreateDoublePath(path);
+        Compat.PdfCartonPaths.LineTo(copy, 0.1, 0.2);
         Assert.Equal("1:0.1,0.2", PathIteratorTests.Segments(copy.GetPathIterator(null))[^1]);
         Assert.True(copy.IsDoublePrecision);
         Assert.False(path.IsDoublePrecision);
@@ -11244,19 +11244,19 @@ public sealed class PathIteratorTests
                  })
         {
             var expected = CopiedSegments(skiaPath, transform);
-            Assert.Equal(expected, Segments(Compat.PdfCartonFontCompat.PathIterator(path, transform)));
-            var area = Compat.PdfCartonFontCompat.CreateArea(path);
-            Assert.Equal(expected, Segments(Compat.PdfCartonFontCompat.ShapePathIterator(area, transform)));
+            Assert.Equal(expected, Segments(Compat.PdfCartonPaths.PathIterator(path, transform)));
+            var area = Compat.PdfCartonPaths.CreateArea(path);
+            Assert.Equal(expected, Segments(Compat.PdfCartonPaths.ShapePathIterator(area, transform)));
             Assert.Equal(expected, Segments(area.GetPathIterator(transform)));
             // A transformed shape reads the same segments, mapped once more.
-            var shape = Compat.PdfCartonFontCompat.CreateTransformedShape(rotation, path);
+            var shape = Compat.PdfCartonPaths.CreateTransformedShape(rotation, path);
             using (var rotated = new SKPath())
             {
                 skiaPath.Transform(in rotation, rotated);
                 Assert.Equal(CopiedSegments(rotated, transform),
-                    Segments(Compat.PdfCartonFontCompat.ShapePathIterator(shape, transform)));
+                    Segments(Compat.PdfCartonPaths.ShapePathIterator(shape, transform)));
             }
-            var iterator = Compat.PdfCartonFontCompat.PathIterator(path, transform);
+            var iterator = Compat.PdfCartonPaths.PathIterator(path, transform);
             Assert.Equal(Geometry.JavaPathIterator.WIND_EVEN_ODD, iterator.GetWindingRule());
             var floats = new float[6];
             Assert.Equal(Geometry.JavaPathIterator.SEG_MOVETO, iterator.CurrentSegment(floats));
@@ -11267,7 +11267,7 @@ public sealed class PathIteratorTests
         using var rectanglePath = new SKPath();
         rectanglePath.AddRect(rectangle);
         Assert.Equal(CopiedSegments(rectanglePath, rotation),
-            Segments(Compat.PdfCartonFontCompat.ShapePathIterator(rectangle, rotation)));
+            Segments(Compat.PdfCartonPaths.ShapePathIterator(rectangle, rotation)));
         var ellipse = new Compat.JavaEllipse(0, 0, 40, 20).GetPathIterator(rotation, 0.5);
         Assert.Equal("4:", Segments(ellipse)[^1]);
         Assert.True(ellipse.IsDone());
@@ -11281,9 +11281,9 @@ public sealed class PathIteratorTests
         var small = Polyline(10);
         long Allocated(Geometry.JavaPath2D path)
         {
-            Compat.PdfCartonFontCompat.PathIterator(path, null).IsDone();
+            Compat.PdfCartonPaths.PathIterator(path, null).IsDone();
             var before = GC.GetAllocatedBytesForCurrentThread();
-            var iterator = Compat.PdfCartonFontCompat.PathIterator(path, null);
+            var iterator = Compat.PdfCartonPaths.PathIterator(path, null);
             Assert.False(iterator.IsDone());
             var coordinates = new double[6];
             for (var segment = 0; segment < 5; segment++, iterator.Next())
@@ -11295,7 +11295,7 @@ public sealed class PathIteratorTests
         // The whole-path copy and per-segment arrays took ~11 MB here.
         Assert.Equal(Allocated(small), Allocated(large));
         Assert.True(Allocated(large) < 1024, $"{Allocated(large)} bytes");
-        Assert.Equal(100_001, Segments(Compat.PdfCartonFontCompat.PathIterator(large, null)).Count);
+        Assert.Equal(100_001, Segments(Compat.PdfCartonPaths.PathIterator(large, null)).Count);
     }
 
     // A managed path is drawn and clipped through a Skia path its graphics
@@ -11312,32 +11312,32 @@ public sealed class PathIteratorTests
         rectangle.Dispose();
 
         // A path appended to itself is read as it was.
-        Compat.PdfCartonFontCompat.AppendPath(path, path, false);
+        Compat.PdfCartonPaths.AppendPath(path, path, false);
         Assert.Equal(8, Segments(path.GetPathIterator(null)).Count);
-        Compat.PdfCartonFontCompat.AppendPath(
-            path, Compat.PdfCartonFontCompat.PathIterator(path, null), false);
+        Compat.PdfCartonPaths.AppendPath(
+            path, Compat.PdfCartonPaths.PathIterator(path, null), false);
         Assert.Equal(16, Segments(path.GetPathIterator(null)).Count);
 
         // Appending an iterator appends the segments it has not yet returned,
         // continuing the destination's current subpath as Path2D.append does.
-        var target = Compat.PdfCartonFontCompat.CreatePath();
+        var target = Compat.PdfCartonPaths.CreatePath();
         target.MoveTo(0, 0);
         var source = Polyline(3);
         source.ClosePath();
-        var iterator = Compat.PdfCartonFontCompat.PathIterator(source, SKMatrix.CreateTranslation(5, 0));
+        var iterator = Compat.PdfCartonPaths.PathIterator(source, SKMatrix.CreateTranslation(5, 0));
         iterator.Next();
         iterator.Next();
-        Compat.PdfCartonFontCompat.AppendPath(target, iterator, false);
+        Compat.PdfCartonPaths.AppendPath(target, iterator, false);
         Assert.True(iterator.IsDone());
         Assert.Equal(new[] { "0:0,0", "1:7,0", "1:8,1", "4:" },
-            Segments(Compat.PdfCartonFontCompat.PathIterator(target, null)));
+            Segments(Compat.PdfCartonPaths.PathIterator(target, null)));
         // A partially read iterator appended to its own path reads the
         // segments it had left; after a close, Path2D starts no new subpath.
-        var own = Compat.PdfCartonFontCompat.PathIterator(source, null);
+        var own = Compat.PdfCartonPaths.PathIterator(source, null);
         own.Next();
-        Compat.PdfCartonFontCompat.AppendPath(source, own, true);
+        Compat.PdfCartonPaths.AppendPath(source, own, true);
         Assert.Equal(new[] { "0:0,0", "1:1,1", "1:2,0", "1:3,1", "4:", "1:1,1", "1:2,0", "1:3,1", "4:" },
-            Segments(Compat.PdfCartonFontCompat.PathIterator(source, null)));
+            Segments(Compat.PdfCartonPaths.PathIterator(source, null)));
 
         // Drawing a managed path twice reuses the graphics' Skia path.
         var image = Compat.PdfCartonFontCompat.CreateBitmap(8, 8, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
@@ -11358,25 +11358,25 @@ public sealed class PathIteratorTests
         var small = Polyline(10);
         long Allocated(Geometry.JavaPath2D path)
         {
-            Compat.PdfCartonFontCompat.CreateArea(path);
+            Compat.PdfCartonPaths.CreateArea(path);
             var before = GC.GetAllocatedBytesForCurrentThread();
-            Compat.PdfCartonFontCompat.CreateArea(path);
+            Compat.PdfCartonPaths.CreateArea(path);
             return GC.GetAllocatedBytesForCurrentThread() - before;
         }
         Assert.Equal(Allocated(small), Allocated(large));
         Assert.True(Allocated(large) < 512, $"{Allocated(large)} bytes");
 
         var source = Polyline(3);
-        var area = Compat.PdfCartonFontCompat.CreateArea(source);
-        Compat.PdfCartonFontCompat.LineTo(source, 9, 9);
-        Compat.PdfCartonFontCompat.TransformPath(source, SKMatrix.CreateTranslation(100, 0));
+        var area = Compat.PdfCartonPaths.CreateArea(source);
+        Compat.PdfCartonPaths.LineTo(source, 9, 9);
+        Compat.PdfCartonPaths.TransformPath(source, SKMatrix.CreateTranslation(100, 0));
         Assert.Equal(new[] { "0:0,0", "1:1,1", "1:2,0", "1:3,1" }, Segments(area.GetPathIterator(null)));
-        var square = Compat.PdfCartonFontCompat.CreatePath(new SKRect(0, 0, 10, 10));
-        var other = Compat.PdfCartonFontCompat.CreateArea(square);
-        other.Intersect(Compat.PdfCartonFontCompat.CreateArea(new SKRect(5, 5, 20, 20)));
+        var square = Compat.PdfCartonPaths.CreatePath(new SKRect(0, 0, 10, 10));
+        var other = Compat.PdfCartonPaths.CreateArea(square);
+        other.Intersect(Compat.PdfCartonPaths.CreateArea(new SKRect(5, 5, 20, 20)));
         Assert.Equal(new SKRect(0, 0, 10, 10), square.Bounds);
         Assert.Equal(new SKRect(5, 5, 10, 10), other.Bounds);
-        Compat.PdfCartonFontCompat.LineTo(square, 30, 30);
+        Compat.PdfCartonPaths.LineTo(square, 30, 30);
         Assert.Equal(new SKRect(5, 5, 10, 10), other.Bounds);
     }
 
@@ -11408,15 +11408,15 @@ public sealed class PathIteratorTests
     [Fact]
     public void CurrentPointsAfterManyClosesStayCheap()
     {
-        var path = Compat.PdfCartonFontCompat.CreatePath();
-        Compat.PdfCartonFontCompat.MoveTo(path, 1, 2);
+        var path = Compat.PdfCartonPaths.CreatePath();
+        Compat.PdfCartonPaths.MoveTo(path, 1, 2);
         var watch = System.Diagnostics.Stopwatch.StartNew();
         for (var index = 0; index < 50_000; index++)
         {
-            Compat.PdfCartonFontCompat.LineTo(path, index, index % 7);
-            Assert.Equal((index, index % 7), Point(Compat.PdfCartonFontCompat.CurrentPoint(path)));
-            Compat.PdfCartonFontCompat.Close(path);
-            Assert.Equal((1, 2), Point(Compat.PdfCartonFontCompat.CurrentPoint(path)));
+            Compat.PdfCartonPaths.LineTo(path, index, index % 7);
+            Assert.Equal((index, index % 7), Point(Compat.PdfCartonPaths.CurrentPoint(path)));
+            Compat.PdfCartonPaths.Close(path);
+            Assert.Equal((1, 2), Point(Compat.PdfCartonPaths.CurrentPoint(path)));
         }
         Assert.True(watch.Elapsed < TimeSpan.FromSeconds(2), $"{watch.Elapsed}");
     }
@@ -11426,54 +11426,54 @@ public sealed class PathIteratorTests
     [Fact]
     public void GeneralPathsTrackTheCurrentPointAsPath2DDoes()
     {
-        var general = Compat.PdfCartonFontCompat.CreatePath();
+        var general = Compat.PdfCartonPaths.CreatePath();
         var corner = Polyline(2);
         void Step(Action<Geometry.JavaPath2D> change, (double X, double Y)? expected)
         {
             change(general);
-            Assert.Equal(expected, Point(Compat.PdfCartonFontCompat.CurrentPoint(general)));
+            Assert.Equal(expected, Point(Compat.PdfCartonPaths.CurrentPoint(general)));
         }
 
         Step(_ => { }, null);
         // Path2D throws for a close or a segment before any move.
-        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonFontCompat.Close(general));
-        Step(path => Compat.PdfCartonFontCompat.MoveTo(path, 1, 2), (1, 2));
-        Step(path => Compat.PdfCartonFontCompat.LineTo(path, 10.5, 2.25), (10.5, 2.25));
-        Step(path => Compat.PdfCartonFontCompat.QuadTo(path, 12, 4, 9, 9), (9, 9));
-        Step(path => Compat.PdfCartonFontCompat.CurveTo(path, 7, 11, 3, 12, 1.1, 8), ((float)1.1, 8));
-        Step(Compat.PdfCartonFontCompat.Close, (1, 2));
-        Step(Compat.PdfCartonFontCompat.Close, (1, 2));
-        Step(path => Compat.PdfCartonFontCompat.LineTo(path, 5, 6), (5, 6));
-        Step(Compat.PdfCartonFontCompat.Close, (1, 2));
-        Step(path => Compat.PdfCartonFontCompat.MoveTo(path, 20, 20), (20, 20));
-        Step(path => Compat.PdfCartonFontCompat.MoveTo(path, 21, 22), (21, 22));
-        Step(path => Compat.PdfCartonFontCompat.LineTo(path, 30, 25), (30, 25));
-        Step(path => Compat.PdfCartonFontCompat.SetWindingRule(path, Geometry.JavaPathIterator.WIND_EVEN_ODD), (30, 25));
-        Step(path => Compat.PdfCartonFontCompat.TransformPath(path, SKMatrix.CreateScaleTranslation(2, 2, 1, 1)), (61, 51));
-        Step(path => Compat.PdfCartonFontCompat.LineTo(path, 70, 50), (70, 50));
-        Step(path => Compat.PdfCartonFontCompat.AppendPath(path, new SKRect(2, 3, 12, 8), false), (2, 3));
-        Step(path => Compat.PdfCartonFontCompat.AppendPath(
-            path, Compat.PdfCartonFontCompat.PathIterator(corner, SKMatrix.CreateTranslation(40, 40)), true), (42, 40));
-        Step(path => Compat.PdfCartonFontCompat.AppendPath(path, corner, false), (2, 0));
-        Step(path => Compat.PdfCartonFontCompat.AddPath(path, Compat.PdfCartonFontCompat.PathIterator(corner, null)), (2, 0));
-        Step(Compat.PdfCartonFontCompat.ResetPath, null);
-        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonFontCompat.LineTo(general, 3, 4));
-        Step(path => Compat.PdfCartonFontCompat.MoveTo(path, 0, 0), (0, 0));
-        Step(path => Compat.PdfCartonFontCompat.LineTo(path, 3, 4), (3, 4));
-        Step(Compat.PdfCartonFontCompat.Close, (0, 0));
-        Step(path => Compat.PdfCartonFontCompat.CurveTo(path, 1, 1, 2, 2, 3, 3), (3, 3));
+        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonPaths.Close(general));
+        Step(path => Compat.PdfCartonPaths.MoveTo(path, 1, 2), (1, 2));
+        Step(path => Compat.PdfCartonPaths.LineTo(path, 10.5, 2.25), (10.5, 2.25));
+        Step(path => Compat.PdfCartonPaths.QuadTo(path, 12, 4, 9, 9), (9, 9));
+        Step(path => Compat.PdfCartonPaths.CurveTo(path, 7, 11, 3, 12, 1.1, 8), ((float)1.1, 8));
+        Step(Compat.PdfCartonPaths.Close, (1, 2));
+        Step(Compat.PdfCartonPaths.Close, (1, 2));
+        Step(path => Compat.PdfCartonPaths.LineTo(path, 5, 6), (5, 6));
+        Step(Compat.PdfCartonPaths.Close, (1, 2));
+        Step(path => Compat.PdfCartonPaths.MoveTo(path, 20, 20), (20, 20));
+        Step(path => Compat.PdfCartonPaths.MoveTo(path, 21, 22), (21, 22));
+        Step(path => Compat.PdfCartonPaths.LineTo(path, 30, 25), (30, 25));
+        Step(path => Compat.PdfCartonPaths.SetWindingRule(path, Geometry.JavaPathIterator.WIND_EVEN_ODD), (30, 25));
+        Step(path => Compat.PdfCartonPaths.TransformPath(path, SKMatrix.CreateScaleTranslation(2, 2, 1, 1)), (61, 51));
+        Step(path => Compat.PdfCartonPaths.LineTo(path, 70, 50), (70, 50));
+        Step(path => Compat.PdfCartonPaths.AppendPath(path, new SKRect(2, 3, 12, 8), false), (2, 3));
+        Step(path => Compat.PdfCartonPaths.AppendPath(
+            path, Compat.PdfCartonPaths.PathIterator(corner, SKMatrix.CreateTranslation(40, 40)), true), (42, 40));
+        Step(path => Compat.PdfCartonPaths.AppendPath(path, corner, false), (2, 0));
+        Step(path => Compat.PdfCartonPaths.AddPath(path, Compat.PdfCartonPaths.PathIterator(corner, null)), (2, 0));
+        Step(Compat.PdfCartonPaths.ResetPath, null);
+        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonPaths.LineTo(general, 3, 4));
+        Step(path => Compat.PdfCartonPaths.MoveTo(path, 0, 0), (0, 0));
+        Step(path => Compat.PdfCartonPaths.LineTo(path, 3, 4), (3, 4));
+        Step(Compat.PdfCartonPaths.Close, (0, 0));
+        Step(path => Compat.PdfCartonPaths.CurveTo(path, 1, 1, 2, 2, 3, 3), (3, 3));
 
         // A clone is followed on its own.
-        var clone = Compat.PdfCartonFontCompat.ClonePath(general);
-        Compat.PdfCartonFontCompat.Close(clone);
-        Assert.Equal((0, 0), Point(Compat.PdfCartonFontCompat.CurrentPoint(clone)));
-        Assert.Equal((3, 3), Point(Compat.PdfCartonFontCompat.CurrentPoint(general)));
-        var created = Compat.PdfCartonFontCompat.CreatePath(Geometry.JavaPathIterator.WIND_EVEN_ODD, 4);
-        Assert.Null(Compat.PdfCartonFontCompat.CurrentPoint(created));
+        var clone = Compat.PdfCartonPaths.ClonePath(general);
+        Compat.PdfCartonPaths.Close(clone);
+        Assert.Equal((0, 0), Point(Compat.PdfCartonPaths.CurrentPoint(clone)));
+        Assert.Equal((3, 3), Point(Compat.PdfCartonPaths.CurrentPoint(general)));
+        var created = Compat.PdfCartonPaths.CreatePath(Geometry.JavaPathIterator.WIND_EVEN_ODD, 4);
+        Assert.Null(Compat.PdfCartonPaths.CurrentPoint(created));
         Assert.Equal(Geometry.JavaPath2D.WIND_EVEN_ODD, created.WindingRule);
         // A transformed shape's current point is mapped as its segments are.
-        var shape = Compat.PdfCartonFontCompat.CreateTransformedShape(SKMatrix.CreateTranslation(10, 0), general);
-        Assert.Equal((13, 3), Point(Compat.PdfCartonFontCompat.CurrentPoint(shape)));
+        var shape = Compat.PdfCartonPaths.CreateTransformedShape(SKMatrix.CreateTranslation(10, 0), general);
+        Assert.Equal((13, 3), Point(Compat.PdfCartonPaths.CurrentPoint(shape)));
     }
 
     // PageDrawer asks for the current point before each l and c. Reading
@@ -11581,9 +11581,9 @@ public sealed class PathIteratorTests
         // and the other operand are unchanged.
         {
             var source = Polyline(4);
-            var area = Compat.PdfCartonFontCompat.CreateArea(source);
+            var area = Compat.PdfCartonPaths.CreateArea(source);
             Assert.NotSame(source, area);
-            var square = Compat.PdfCartonFontCompat.CreateArea(new SKRect(0, 0, 2, 2));
+            var square = Compat.PdfCartonPaths.CreateArea(new SKRect(0, 0, 2, 2));
             area.Intersect(square);
             Assert.Equal(5, Segments(source.GetPathIterator(null)).Count);
             Assert.Equal(5, Segments(square.GetPathIterator(null)).Count);
@@ -12179,9 +12179,9 @@ public sealed class PathIteratorTests
                      (staircase, new SKPoint(300, 100), new SKPoint(100, 300)),
                  })
         {
-            var area = Compat.PdfCartonFontCompat.CreateArea(path);
+            var area = Compat.PdfCartonPaths.CreateArea(path);
             path.Dispose();
-            area.Intersect(Compat.PdfCartonFontCompat.CreateArea(new SKRect(50, 60, 420, 380)));
+            area.Intersect(Compat.PdfCartonPaths.CreateArea(new SKRect(50, 60, 420, 380)));
             using var result = area.ToSKPath();
             Assert.True(result.Contains(inside.X, inside.Y), $"{inside}");
             Assert.False(result.Contains(outside.X, outside.Y), $"{outside}");
@@ -12200,8 +12200,8 @@ public sealed class PathIteratorTests
     {
         SKPath Intersection(SKPath first, SKPath second)
         {
-            var area = Compat.PdfCartonFontCompat.CreateArea(first);
-            area.Intersect(Compat.PdfCartonFontCompat.CreateArea(second));
+            var area = Compat.PdfCartonPaths.CreateArea(first);
+            area.Intersect(Compat.PdfCartonPaths.CreateArea(second));
             return area.ToSKPath();
         }
 

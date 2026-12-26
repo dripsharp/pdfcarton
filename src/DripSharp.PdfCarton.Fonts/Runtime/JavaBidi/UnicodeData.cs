@@ -4,7 +4,7 @@
 // Focused lookup facade over the pinned generated Avalonia bidirectional trie.
 #nullable enable
 
-namespace DripSharp.PdfCarton.Runtime.Fonts;
+namespace DripSharp.Runtime;
 
 internal static class BidiUnicodeData
 {

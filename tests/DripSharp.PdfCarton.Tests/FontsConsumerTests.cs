@@ -109,8 +109,8 @@ public sealed class RasterTests
             if (format is SkiaSharp.SKColorType.Gray8 or SkiaSharp.SKColorType.Rgb565 &&
                 alpha != SkiaSharp.SKAlphaType.Opaque) continue;
             var info = new SkiaSharp.SKImageInfo(19, 5, format, alpha);
-            var expected = new DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage(info);
-            var actual = new DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage(info);
+            var expected = new DripSharp.Runtime.PdfCartonImage(info);
+            var actual = new DripSharp.Runtime.PdfCartonImage(info);
             expected.GetPixelSpan().Fill(0x5a);
             actual.GetPixelSpan().Fill(0x5a);
             var reference = DripSharp.Runtime.PdfCartonFontCompat.GetRaster(expected);
@@ -234,7 +234,7 @@ public sealed class RasterTests
                 source.SetPixel(x, y, color);
                 colors[y * 5 + x] = source.GetPixel(x, y);
             }
-            var image = DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage.FromSKBitmap(source);
+            var image = DripSharp.Runtime.PdfCartonImage.FromSKBitmap(source);
             source.Erase(SkiaSharp.SKColors.Blue);
             source.Dispose();
             Assert.Equal((5, 3), (image.Width, image.Height));
@@ -246,7 +246,7 @@ public sealed class RasterTests
         }
     }
 
-    private static DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage Bitmap(int width, int height) =>
+    private static DripSharp.Runtime.PdfCartonImage Bitmap(int width, int height) =>
         new(new SkiaSharp.SKImageInfo(width, height, SkiaSharp.SKColorType.Bgra8888,
             SkiaSharp.SKAlphaType.Unpremul));
 

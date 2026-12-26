@@ -86,12 +86,12 @@ public class XMPMetadata {
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema GetSchema(string nsURI) {
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaIterator<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> it
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Iterator(this.schemas);
+    global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> it
+      = global::DripSharp.Runtime.JavaCompat.Iterator(this.schemas);
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema tmp;
     while (it.HasNext()) {
       tmp = it.Next()!;
-      if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(tmp.GetNamespace(), nsURI)) {
+      if (global::DripSharp.Runtime.JavaCompat.Equals(tmp.GetNamespace(), nsURI)) {
         return tmp;
       }
     }
@@ -100,20 +100,20 @@ public class XMPMetadata {
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema GetSchema(global::System.Type clz) {
     global::DripSharp.PdfCarton.Xmp.Type.StructuredType st
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(clz,
+      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(clz,
       typeof(global::DripSharp.PdfCarton.Xmp.Type.StructuredType))!;
     return this.GetSchema(st.@Namespace());
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema GetSchema(string prefix,
     string nsURI) {
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaIterator<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> it
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Iterator(this.GetAllSchemas());
+    global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> it
+      = global::DripSharp.Runtime.JavaCompat.Iterator(this.GetAllSchemas());
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema tmp;
     while (it.HasNext()) {
       tmp = it.Next()!;
-      if ((global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(tmp.GetNamespace(), nsURI)
-        && global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(tmp.GetPrefix(), prefix))) {
+      if ((global::DripSharp.Runtime.JavaCompat.Equals(tmp.GetNamespace(), nsURI)
+        && global::DripSharp.Runtime.JavaCompat.Equals(tmp.GetPrefix(), prefix))) {
         return tmp;
       }
     }
@@ -247,11 +247,11 @@ public class XMPMetadata {
   }
 
   public virtual void AddSchema(global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema obj) {
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(this.schemas, obj);
+    global::DripSharp.Runtime.JavaCompat.Add(this.schemas, obj);
   }
 
   public virtual void RemoveSchema(global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema) {
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.CollectionRemove(this.schemas, schema);
+    global::DripSharp.Runtime.JavaCompat.CollectionRemove(this.schemas, schema);
   }
 
   public virtual void ClearSchemas() {

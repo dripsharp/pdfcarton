@@ -29,9 +29,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
 
-#if DRIPSHARP_SHARED_JAVA_FILE
-using JavaUriMetadata = global::DripSharp.Runtime.JavaUriMetadata;
-#endif
 
 namespace DripSharp.Runtime;
 
@@ -40,7 +37,6 @@ namespace DripSharp.Runtime;
 // URI carriers cross the same assembly boundaries as JavaFile. Keep their
 // Java spelling and syntax markers with the shared owner, not each JavaCompat
 // copy. Independent generated modules compile their own internal store.
-#if !DRIPSHARP_SHARED_JAVA_FILE
 internal static class JavaUriMetadata
 {
     internal sealed class Text(string value)
@@ -53,7 +49,6 @@ internal static class JavaUriMetadata
     internal static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Uri, Text>
         OriginalUriTexts = new();
 }
-#endif
 
 
 internal sealed class JavaUriSyntaxException : UriFormatException
@@ -71,12 +66,7 @@ internal sealed class JavaUriSyntaxException : UriFormatException
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaSslContext
+public sealed class JavaSslContext
 {
     private static readonly JavaSslContext defaultContext = CreateDefault();
     private readonly string protocol;
@@ -266,12 +256,7 @@ internal sealed class JavaSslServerSocketFactory
         new(port, tls: true, serverCertificate: serverCertificate);
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaServerSocket : IDisposable
+public sealed class JavaServerSocket : IDisposable
 {
     private readonly System.Net.Sockets.TcpListener listener;
     private readonly bool tls;

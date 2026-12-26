@@ -33,12 +33,7 @@ namespace DripSharp.Runtime;
 
 // JDK compatibility area: Java.Time
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaSqlDate
+public sealed class JavaSqlDate
 {
     private static readonly Regex Pattern =
         new(@"^(\d{4})-(\d{1,2})-(\d{1,2})$", RegexOptions.CultureInvariant);
@@ -71,12 +66,7 @@ sealed class JavaSqlDate
         value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaSqlTime
+public sealed class JavaSqlTime
 {
     private static readonly Regex Pattern =
         new(@"^(\d{1,2}):(\d{1,2}):(\d{1,2})$", RegexOptions.CultureInvariant);
@@ -108,12 +98,7 @@ sealed class JavaSqlTime
         value.ToString(@"hh\:mm\:ss", CultureInfo.InvariantCulture);
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaSqlTimestamp
+public sealed class JavaSqlTimestamp
 {
     private static readonly Regex Pattern = new(
         @"^(\d{4})-(\d{1,2})-(\d{1,2}) (\d{1,2}):(\d{1,2}):(\d{1,2})(?:\.(\d{1,9}))?$",
@@ -175,12 +160,7 @@ internal static class JavaTimeUnits
         _ => throw new ArgumentOutOfRangeException(nameof(unit))
     };
 }
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaDateTimeFormatter
+public sealed class JavaDateTimeFormatter
 {
     private enum FormatterKind
     {

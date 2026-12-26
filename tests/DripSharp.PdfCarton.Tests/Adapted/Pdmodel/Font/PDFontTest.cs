@@ -598,12 +598,12 @@ public class PDFontTest {
         global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont tr
           = global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont.Load(doc, ttf,
           global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.WinAnsiEncoding.Instance);
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D path1
+        global::DripSharp.Runtime.JavaPath2D path1
           = tr.GetPath(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "oslash"));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D path2 = tr.GetPath(248);
-        global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.PdfCartonFontCompat.PathIterator(path2,
+        global::DripSharp.Runtime.JavaPath2D path2 = tr.GetPath(248);
+        global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.PdfCartonPaths.PathIterator(path2,
           (global::SkiaSharp.SKMatrix)default!).IsDone(), null);
-        global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.Runtime.PdfCartonFontCompat.CreateArea(path1)).Equals(global::DripSharp.Runtime.PdfCartonFontCompat.CreateArea(path2)),
+        global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.Runtime.PdfCartonPaths.CreateArea(path1)).Equals(global::DripSharp.Runtime.PdfCartonPaths.CreateArea(path2)),
           null);
       } catch (global::System.Exception __dripsharpCaught_459_25_0) {
         __dripsharpPrimary_459_25_0 = __dripsharpCaught_459_25_0;

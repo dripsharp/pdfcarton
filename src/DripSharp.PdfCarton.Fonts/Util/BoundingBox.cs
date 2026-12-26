@@ -28,16 +28,16 @@ public class BoundingBox {
 
   public BoundingBox(global::System.Collections.Generic.IList<global::System.IConvertible> numbers) {
     this.lowerLeftX
-      = global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+      = global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
       0), global::System.Globalization.CultureInfo.InvariantCulture);
     this.lowerLeftY
-      = global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+      = global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
       1), global::System.Globalization.CultureInfo.InvariantCulture);
     this.upperRightX
-      = global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+      = global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
       2), global::System.Globalization.CultureInfo.InvariantCulture);
     this.upperRightY
-      = global::System.Convert.ToSingle(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(numbers,
+      = global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
       3), global::System.Globalization.CultureInfo.InvariantCulture);
   }
 
@@ -87,7 +87,7 @@ public class BoundingBox {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("[",
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("[",
       this.GetLowerLeftX()), ","), this.GetLowerLeftY()), ","), this.GetUpperRightX()), ","),
       this.GetUpperRightY()), "]");
   }

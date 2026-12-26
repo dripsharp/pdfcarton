@@ -89,8 +89,8 @@ public sealed class CFFExpertCharset : global::DripSharp.PdfCarton.Fonts.Cff.CFF
     int gid = 0;
     foreach (object[] charsetEntry in cffExpertCharsetTable) {
       this.AddSID(gid++,
-        (int)(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox((int?)(charsetEntry[global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset.CHAR_CODE]))),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(charsetEntry[global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset.CHAR_NAME]));
+        (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)(charsetEntry[global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset.CHAR_CODE]))),
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(charsetEntry[global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset.CHAR_NAME]));
     }
   }
 

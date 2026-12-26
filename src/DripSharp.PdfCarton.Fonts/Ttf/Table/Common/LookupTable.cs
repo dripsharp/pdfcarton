@@ -43,7 +43,7 @@ public class LookupTable {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("LookupTable[lookupType=%d,lookupFlag=%d,markFilteringSet=%d]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("LookupTable[lookupType=%d,lookupFlag=%d,markFilteringSet=%d]",
       this.lookupType, this.lookupFlag, this.markFilteringSet);
   }
 }

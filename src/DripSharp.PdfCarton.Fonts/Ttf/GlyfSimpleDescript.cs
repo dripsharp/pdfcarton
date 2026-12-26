@@ -80,18 +80,18 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
         != 0)) {
         if (((this.flags[i__157_18] & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDescript.XShortVector)
           != 0)) {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompoundAssign(ref x,
+          global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref x,
             __dripsharpValue_163_21_0 => unchecked((short)((__dripsharpValue_163_21_0
             + unchecked((short)(bais.ReadUnsignedByte()))))));
         }
       } else {
         if (((this.flags[i__157_18] & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDescript.XShortVector)
           != 0)) {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompoundAssign(ref x,
+          global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref x,
             __dripsharpValue_170_21_0 => unchecked((short)((__dripsharpValue_170_21_0
             - unchecked((short)(bais.ReadUnsignedByte()))))));
         } else {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompoundAssign(ref x,
+          global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref x,
             __dripsharpValue_174_21_0 => unchecked((short)((__dripsharpValue_174_21_0
             + bais.ReadSignedShort()))));
         }
@@ -103,18 +103,18 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
         != 0)) {
         if (((this.flags[i__180_18] & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDescript.YShortVector)
           != 0)) {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompoundAssign(ref y,
+          global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref y,
             __dripsharpValue_186_21_0 => unchecked((short)((__dripsharpValue_186_21_0
             + unchecked((short)(bais.ReadUnsignedByte()))))));
         }
       } else {
         if (((this.flags[i__180_18] & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDescript.YShortVector)
           != 0)) {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompoundAssign(ref y,
+          global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref y,
             __dripsharpValue_193_21_0 => unchecked((short)((__dripsharpValue_193_21_0
             - unchecked((short)(bais.ReadUnsignedByte()))))));
         } else {
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompoundAssign(ref y,
+          global::DripSharp.Runtime.JavaCompat.CompoundAssign(ref y,
             __dripsharpValue_197_21_0 => unchecked((short)((__dripsharpValue_197_21_0
             + bais.ReadSignedShort()))));
         }
@@ -130,7 +130,7 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
         int repeats = bais.ReadUnsignedByte();
         for (int i = 1; (i <= repeats); i++) {
           if ((unchecked((index + i)) >= this.flags.Length)) {
-            throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("repeat count (",
+            throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("repeat count (",
               repeats), ") higher than remaining space"));
           }
           this.flags[unchecked((index + i))] = unchecked((sbyte)(this.flags[index]));

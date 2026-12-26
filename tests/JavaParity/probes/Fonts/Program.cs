@@ -912,8 +912,8 @@ internal static class Program
 
     private static void SetJavaProperty(string name, string value)
     {
-        var compatibility = typeof(FontFileFinder).Assembly.GetType(
-            "DripSharp.PdfCarton.Runtime.Fonts.JavaCompat",
+        var compatibility = typeof(DripSharp.PdfCarton.IO.RandomAccessReadBuffer).Assembly.GetType(
+            "DripSharp.Runtime.JavaCompat",
             throwOnError: true)!;
         var method = compatibility.GetMethod(
             "SetProperty",
@@ -926,7 +926,7 @@ internal static class Program
     private static void VerifyInaccessibleAdapter(string directory)
     {
         var adapter = typeof(FontFileFinder).Assembly.GetType(
-            "DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontDiscovery",
+            "DripSharp.Runtime.PdfCartonFontDiscovery",
             throwOnError: true)!;
         var javaFile = typeof(DripSharp.PdfCarton.IO.RandomAccessReadBuffer).Assembly
             .GetType("DripSharp.Runtime.JavaFile", throwOnError: true)!;

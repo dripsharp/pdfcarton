@@ -33,36 +33,21 @@ namespace DripSharp.Runtime;
 
 // JDK compatibility area: Java.Security
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaNoSuchAlgorithmException : CryptographicException
+public sealed class JavaNoSuchAlgorithmException : CryptographicException
 {
     public JavaNoSuchAlgorithmException(string message) : base(message) { }
     public JavaNoSuchAlgorithmException(string message, Exception cause)
         : base(message, cause) { }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaNoSuchPaddingException : CryptographicException
+public sealed class JavaNoSuchPaddingException : CryptographicException
 {
     public JavaNoSuchPaddingException(string message) : base(message) { }
     public JavaNoSuchPaddingException(string message, Exception cause)
         : base(message, cause) { }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaUnrecoverableKeyException : CryptographicException
+public sealed class JavaUnrecoverableKeyException : CryptographicException
 {
     public JavaUnrecoverableKeyException(string message) : base(message) { }
     public JavaUnrecoverableKeyException(string message, Exception cause)
@@ -161,31 +146,16 @@ internal sealed class JavaMessageDigest
         JavaCompat.FixedTimeEquals(left, right);
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-interface JavaSecretKey
+public interface JavaSecretKey
 {
     sbyte[] GetEncoded();
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaSecurityProvider
+public sealed class JavaSecurityProvider
 {
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaAlgorithmParameters
+public sealed class JavaAlgorithmParameters
 {
     private readonly sbyte[] encoded;
 
@@ -206,12 +176,7 @@ sealed class JavaAlgorithmParameters
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaAlgorithmParameterGenerator
+public sealed class JavaAlgorithmParameterGenerator
 {
     private readonly string algorithm;
 
@@ -252,12 +217,7 @@ sealed class JavaAlgorithmParameterGenerator
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaKeyGenerator
+public sealed class JavaKeyGenerator
 {
     private readonly string algorithm;
     private int keySize;
@@ -313,12 +273,7 @@ sealed class JavaKeyGenerator
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaSecretKeySpec : JavaSecretKey
+public sealed class JavaSecretKeySpec : JavaSecretKey
 {
     private readonly sbyte[] encoded;
 
@@ -335,12 +290,7 @@ sealed class JavaSecretKeySpec : JavaSecretKey
     public sbyte[] GetEncoded() => (sbyte[])encoded.Clone();
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaIvParameterSpec
+public sealed class JavaIvParameterSpec
 {
     public JavaIvParameterSpec(sbyte[] iv)
     {
@@ -351,12 +301,7 @@ sealed class JavaIvParameterSpec
     internal sbyte[] Iv { get; }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaCipher : IDisposable
+public sealed class JavaCipher : IDisposable
 {
     public const int ENCRYPT_MODE = 1;
     public const int DECRYPT_MODE = 2;
@@ -620,12 +565,7 @@ sealed class JavaCipher : IDisposable
     public void Dispose() => DisposeTransform();
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaCipherInputStream : Stream
+public sealed class JavaCipherInputStream : Stream
 {
     private readonly JavaCipher cipher;
     private readonly CryptoStream stream;
@@ -687,12 +627,7 @@ sealed class JavaCipherInputStream : Stream
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaKeyStore
+public sealed class JavaKeyStore
 {
     private readonly System.Security.Cryptography.X509Certificates.X509Certificate2Collection certificates = new();
 
@@ -816,12 +751,7 @@ sealed class JavaKeyStore
             : certificate.FriendlyName;
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaCertificateFactory
+public sealed class JavaCertificateFactory
 {
     private JavaCertificateFactory() { }
 

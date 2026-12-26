@@ -29,20 +29,12 @@ using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml;
-#if DRIPSHARP_SHARED_JAVA_FILE
-using JavaFile = global::DripSharp.Runtime.JavaFile;
-#endif
 
 namespace DripSharp.Runtime;
 
 // JDK compatibility area: Java.Lang
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-interface JavaCloneable
+public interface JavaCloneable
 {
 }
 
@@ -88,12 +80,7 @@ internal sealed class JavaNumberFormatException : ArgumentException
         : base(message, cause) { }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-abstract class JavaReference<T> where T : class
+public abstract class JavaReference<T> where T : class
 {
     public abstract T? Get();
     public abstract void Clear();
@@ -110,12 +97,7 @@ abstract class JavaReference<T> where T : class
 // unused ones become collectible as the heap fills. A demoted referent that is
 // still reachable elsewhere is promoted again by Get, like a Java soft
 // reference whose referent was never cleared.
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaSoftReference<T> : JavaReference<T> where T : class
+public sealed class JavaSoftReference<T> : JavaReference<T> where T : class
 {
     private JavaSoftReferenceSlot? slot;
 
@@ -320,12 +302,7 @@ internal sealed class JavaSoftReferenceSlot
     }
 }
 
-#if DRIPSHARP_INTERNAL_JAVA_COMPAT
-internal
-#else
-public
-#endif
-sealed class JavaWeakReference<T> : JavaReference<T> where T : class
+public sealed class JavaWeakReference<T> : JavaReference<T> where T : class
 {
     private WeakReference<T>? reference;
 

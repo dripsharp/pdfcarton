@@ -165,10 +165,10 @@ public class PNGConverterTest {
             new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PNGConverterTest.PARENTDIR,
               global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               global::DripSharp.Runtime.JavaCompat.Concat(name, ".pdf"))) });
-          global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+          global::DripSharp.Runtime.PdfCartonImage image
             = pdImageXObject.GetImage();
           global::DripSharp.Testing.JavaAssertions.NotNull(pdImageXObject.GetRawRaster(), null);
-          global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage expectedImage
+          global::DripSharp.Runtime.PdfCartonImage expectedImage
             = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(imageBytes));
           if (((imageProfile! != default!)
             && global::DripSharp.Runtime.PdfCartonFontCompat.GetColorModel(expectedImage).ColorSpace.IsSrgb)) {
@@ -178,7 +178,7 @@ public class PNGConverterTest {
           }
           global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.CheckIdent(expectedImage,
             image);
-          global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage rawImage
+          global::DripSharp.Runtime.PdfCartonImage rawImage
             = pdImageXObject.GetRawImage();
           if ((rawImage != default!)) {
             global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(rawImage),
@@ -203,7 +203,7 @@ public class PNGConverterTest {
     }
   }
 
-  public static global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetImageWithProfileData(global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage sourceImage,
+  public static global::DripSharp.Runtime.PdfCartonImage GetImageWithProfileData(global::DripSharp.Runtime.PdfCartonImage sourceImage,
     global::DripSharp.Runtime.JavaIccProfile realProfile) {
     global::DripSharp.Runtime.JavaHashtable<string, object> properties
       = new global::DripSharp.Runtime.JavaHashtable<string, object>();

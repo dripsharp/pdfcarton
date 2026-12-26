@@ -6,7 +6,7 @@
 using System.Collections;
 using System.Collections.Generic;
 
-namespace DripSharp.PdfCarton.Runtime.Fonts
+namespace DripSharp.Runtime
 {
     internal struct ImmutableReadOnlyListStructEnumerator<T> : IEnumerator<T>
     {

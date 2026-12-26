@@ -27,18 +27,18 @@ public class BooleanType : global::DripSharp.PdfCarton.Xmp.Type.AbstractSimplePr
 
   public override void SetValue(object value) {
     if ((value is bool)) {
-      this.booleanValue = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Unbox((bool?)value);
+      this.booleanValue = global::DripSharp.Runtime.JavaCompat.Unbox((bool?)value);
     } else {
       if ((value is string)) {
         string s
-          = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.StringTrim(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.StringValueOf(value)).ToUpper();
-        if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals("TRUE", s)) {
+          = global::DripSharp.Runtime.JavaCompat.StringTrim(global::DripSharp.Runtime.JavaCompat.StringValueOf(value)).ToUpper();
+        if (global::DripSharp.Runtime.JavaCompat.Equals("TRUE", s)) {
           this.booleanValue = true;
         } else {
-          if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals("FALSE", s)) {
+          if (global::DripSharp.Runtime.JavaCompat.Equals("FALSE", s)) {
             this.booleanValue = false;
           } else {
-            throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("Not a valid boolean value : '",
+            throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Not a valid boolean value : '",
               value), "'"));
           }
         }

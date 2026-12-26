@@ -14,16 +14,16 @@ internal sealed class GlyphCache {
   private readonly global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont font = null!;
 
   private readonly global::System.Collections.Generic.IDictionary<int,
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D> cache
+    global::DripSharp.Runtime.JavaPath2D> cache
     = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D>();
+    global::DripSharp.Runtime.JavaPath2D>();
 
   internal GlyphCache(global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont font) {
     this.font = font;
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPathForCharacterCode(int code) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D path
+  public global::DripSharp.Runtime.JavaPath2D GetPathForCharacterCode(int code) {
+    global::DripSharp.Runtime.JavaPath2D path
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.cache, code);
     if ((path != default!)) {
       return path;
@@ -48,7 +48,7 @@ internal sealed class GlyphCache {
               code), " in "), ((object)(this.font)).GetType().Name), " "), fontName__59_24),
               " (embedded or system font used: "), simpleFont.GetFontBoxFont().GetName()), ")")));
             if (((code == 10) && simpleFont.IsStandard14())) {
-              path = global::DripSharp.Runtime.PdfCartonFontCompat.CreatePath();
+              path = global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
               global::DripSharp.Runtime.JavaCompat.MapPut(this.cache, code, path);
               return path;
             }
@@ -69,7 +69,7 @@ internal sealed class GlyphCache {
         (global::System.Exception)e,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Glyph rendering failed for code ",
         code), " in font "), fontName__93_20)));
-      return global::DripSharp.Runtime.PdfCartonFontCompat.CreatePath();
+      return global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
     }
   }
 

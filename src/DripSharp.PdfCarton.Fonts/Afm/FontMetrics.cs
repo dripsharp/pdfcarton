@@ -73,7 +73,7 @@ public class FontMetrics {
 
   private readonly global::System.Collections.Generic.IDictionary<string,
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric> charMetricsMap
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string,
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric>();
 
   private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.TrackKern> trackKern
@@ -96,7 +96,7 @@ public class FontMetrics {
   public virtual float GetCharacterWidth(string name) {
     float result = 0;
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric metric
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.charMetricsMap, name);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.charMetricsMap, name);
     if ((metric != default!)) {
       result = metric.GetWx();
     }
@@ -106,10 +106,10 @@ public class FontMetrics {
   public virtual float GetCharacterHeight(string name) {
     float result = 0;
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric metric
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.charMetricsMap, name);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.charMetricsMap, name);
     if ((metric != default!)) {
       result = metric.GetWy();
-      if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CompareFloat(result, (float)(0))
+      if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(result, (float)(0))
         == 0)) {
         result = metric.GetBoundingBox().GetHeight();
       }
@@ -134,11 +134,11 @@ public class FontMetrics {
   }
 
   public virtual void AddComment(string comment) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.comments, comment);
+    global::DripSharp.Runtime.JavaCompat.Add(this.comments, comment);
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetComments() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.comments);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.comments);
   }
 
   public virtual float GetAFMVersion() {
@@ -155,7 +155,7 @@ public class FontMetrics {
 
   public virtual void SetMetricSets(int metricSetsValue) {
     if (((metricSetsValue < 0) || (metricSetsValue > 2))) {
-      throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("The metricSets attribute must be in the ",
+      throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The metricSets attribute must be in the ",
         "set {0,1,2} and not '"), metricSetsValue), "'"));
     }
     this.metricSets = metricSetsValue;
@@ -267,7 +267,7 @@ public class FontMetrics {
 
   public virtual bool GetIsFixedV() {
     return ((this.isFixedV == default!) ? (this.vVector != default!)
-      : global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(this.isFixedV));
+      : global::DripSharp.Runtime.JavaCompat.Unbox(this.isFixedV));
   }
 
   public virtual void SetIsFixedV(bool isFixedVValue) {
@@ -355,53 +355,53 @@ public class FontMetrics {
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.CharMetric> GetCharMetrics() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.charMetrics);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.charMetrics);
   }
 
   public virtual void AddCharMetric(global::DripSharp.PdfCarton.Fonts.Afm.CharMetric metric) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.charMetrics, metric);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.charMetricsMap,
+    global::DripSharp.Runtime.JavaCompat.Add(this.charMetrics, metric);
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.charMetricsMap,
       metric.GetName(), metric);
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.TrackKern> GetTrackKern() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.trackKern);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.trackKern);
   }
 
   public virtual void AddTrackKern(global::DripSharp.PdfCarton.Fonts.Afm.TrackKern kern) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.trackKern, kern);
+    global::DripSharp.Runtime.JavaCompat.Add(this.trackKern, kern);
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.Composite> GetComposites() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.composites);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.composites);
   }
 
   public virtual void AddComposite(global::DripSharp.PdfCarton.Fonts.Afm.Composite composite) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.composites, composite);
+    global::DripSharp.Runtime.JavaCompat.Add(this.composites, composite);
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> GetKernPairs() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.kernPairs);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.kernPairs);
   }
 
   public virtual void AddKernPair(global::DripSharp.PdfCarton.Fonts.Afm.KernPair kernPair) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.kernPairs, kernPair);
+    global::DripSharp.Runtime.JavaCompat.Add(this.kernPairs, kernPair);
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> GetKernPairs0() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.kernPairs0);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.kernPairs0);
   }
 
   public virtual void AddKernPair0(global::DripSharp.PdfCarton.Fonts.Afm.KernPair kernPair) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.kernPairs0, kernPair);
+    global::DripSharp.Runtime.JavaCompat.Add(this.kernPairs0, kernPair);
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> GetKernPairs1() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.kernPairs1);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.kernPairs1);
   }
 
   public virtual void AddKernPair1(global::DripSharp.PdfCarton.Fonts.Afm.KernPair kernPair) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.kernPairs1, kernPair);
+    global::DripSharp.Runtime.JavaCompat.Add(this.kernPairs1, kernPair);
   }
 
   public virtual float GetStandardHorizontalWidth() {

@@ -19,8 +19,8 @@ public class StandardEncoding : global::DripSharp.PdfCarton.Fonts.Encoding.Encod
 
   public StandardEncoding() {
     foreach (object[] encodingEntry in global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.STANDARD_ENCODING_TABLE) {
-      this.AddCharacterEncoding((int)(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox((int?)(encodingEntry[global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.CHAR_CODE]))),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(encodingEntry[global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.CHAR_NAME]));
+      this.AddCharacterEncoding((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)(encodingEntry[global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.CHAR_CODE]))),
+        global::DripSharp.Runtime.JavaCompat.StringValueOf(encodingEntry[global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.CHAR_NAME]));
     }
   }
 

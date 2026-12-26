@@ -9,9 +9,9 @@
 namespace DripSharp.PdfCarton.Pdmodel.Font;
 
 public interface PDVectorFont {
-  public global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPath(int code);
+  public global::DripSharp.Runtime.JavaPath2D GetPath(int code);
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetNormalizedPath(int code);
+  public global::DripSharp.Runtime.JavaPath2D GetNormalizedPath(int code);
 
   public bool HasGlyph(int code);
 }

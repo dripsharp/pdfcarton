@@ -8,7 +8,7 @@ using DripSharp.Runtime;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Rendering;
 using SkiaSharp;
-using PdfCartonImage = DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage;
+using PdfCartonImage = DripSharp.Runtime.PdfCartonImage;
 
 internal static class Program
 {

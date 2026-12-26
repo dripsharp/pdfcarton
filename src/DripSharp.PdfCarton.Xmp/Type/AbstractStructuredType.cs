@@ -26,7 +26,7 @@ public abstract class AbstractStructuredType
   public AbstractStructuredType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata,
     string namespaceURI) : this(metadata, namespaceURI, (string)default!, (string)default!) {
     global::DripSharp.PdfCarton.Xmp.Type.StructuredType st
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(((object)(this)).GetType(),
+      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(((object)(this)).GetType(),
       typeof(global::DripSharp.PdfCarton.Xmp.Type.StructuredType))!;
     if ((st != default!)) {
       this.@namespace = st.@Namespace();
@@ -40,7 +40,7 @@ public abstract class AbstractStructuredType
   public AbstractStructuredType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata,
     string namespaceURI, string fieldPrefix, string propertyName) : base(metadata, propertyName) {
     global::DripSharp.PdfCarton.Xmp.Type.StructuredType st
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(((object)(this)).GetType(),
+      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(((object)(this)).GetType(),
       typeof(global::DripSharp.PdfCarton.Xmp.Type.StructuredType))!;
     if ((st != default!)) {
       this.@namespace = st.@Namespace();

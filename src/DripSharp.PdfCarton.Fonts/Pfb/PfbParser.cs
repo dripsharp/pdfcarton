@@ -28,7 +28,7 @@ public class PfbParser {
   private readonly int[] lengths = new int[3];
 
   public PfbParser(string filename)
-  : this(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ReadAllBytes(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.PathOf(filename))) {
+  : this(global::DripSharp.Runtime.JavaCompat.ReadAllBytes(global::DripSharp.Runtime.JavaCompat.PathOf(filename))) {
 
   }
 
@@ -50,116 +50,116 @@ public class PfbParser {
     global::System.Collections.Generic.IList<sbyte[]> barrList
       = new global::System.Collections.Generic.List<sbyte[]>(3);
     global::System.IO.MemoryStream @in
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewMemoryStream(pfb);
+      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(pfb);
     long total = 0;
     do {
-      int r = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(@in);
+      int r = global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in);
       if (((r == unchecked(-1)) && (total > 0))) {
         break;
       }
       if ((r != global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.START_MARKER)) {
         throw new global::System.IO.IOException("Start marker missing");
       }
-      int recordType = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(@in);
+      int recordType = global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in);
       if ((recordType == global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.EOF_MARKER)) {
         break;
       }
       if (((recordType != global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.ASCII_MARKER)
         && (recordType != global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.BINARY_MARKER))) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Incorrect record type: ",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Incorrect record type: ",
           recordType));
       }
-      int size = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(@in);
+      int size = global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in);
       size
-        += (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(@in) << unchecked((int)(8)));
+        += (global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in) << unchecked((int)(8)));
       size
-        += (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(@in) << unchecked((int)(16)));
+        += (global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in) << unchecked((int)(16)));
       size
-        += (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(@in) << unchecked((int)(24)));
+        += (global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in) << unchecked((int)(24)));
       if (global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("record type: ",
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("record type: ",
           recordType), ", segment size: "), size)));
       }
       if ((size < 0)) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("record size ",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("record size ",
           size), " is negative"));
       }
       if ((size > pfb.Length)) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("record size ",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("record size ",
           size), " would be larger than the input"));
       }
       sbyte[] ar__175_20 = new sbyte[size];
-      int got = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(@in,
+      int got = global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in,
         ar__175_20);
       if ((got != size)) {
         throw new global::System.IO.EndOfStreamException("EOF while reading PFB font");
       }
       total += size;
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(typeList, recordType);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(barrList, ar__175_20);
+      global::DripSharp.Runtime.JavaCompat.Add(typeList, recordType);
+      global::DripSharp.Runtime.JavaCompat.Add(barrList, ar__175_20);
     } while (true);
     if ((total > pfb.Length)) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("total record size ",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("total record size ",
         total), " would be larger than the input"));
     }
     this.pfbdata = new sbyte[(int)total];
     sbyte[] cleartomarkSegment = default!;
     int dstPos = 0;
     for (int i__201_18 = 0;
-      (i__201_18 < global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(typeList));
+      (i__201_18 < global::DripSharp.Runtime.JavaCompat.CollectionCount(typeList));
       ++i__201_18) {
-      if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(typeList, i__201_18)
+      if ((global::DripSharp.Runtime.JavaCompat.ListGet(typeList, i__201_18)
         != global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.ASCII_MARKER)) {
         continue;
       }
-      sbyte[] ar__207_20 = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(barrList,
+      sbyte[] ar__207_20 = global::DripSharp.Runtime.JavaCompat.ListGet(barrList,
         i__201_18);
       if ((((i__201_18
-        == unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(typeList)
+        == unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(typeList)
         - 1))) && (ar__207_20.Length < 600))
-        && global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringContains(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewString(ar__207_20,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.USASCII), "cleartomark"))) {
+        && global::DripSharp.Runtime.JavaCompat.StringContains(global::DripSharp.Runtime.JavaCompat.NewString(ar__207_20,
+        global::DripSharp.Runtime.JavaStandardCharsets.USASCII), "cleartomark"))) {
         cleartomarkSegment = ar__207_20;
         continue;
       }
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayCopy(ar__207_20, 0, this.pfbdata,
+      global::DripSharp.Runtime.JavaCompat.ArrayCopy(ar__207_20, 0, this.pfbdata,
         dstPos, ar__207_20.Length);
       dstPos += ar__207_20.Length;
     }
     this.lengths[0] = dstPos;
     for (int i__220_18 = 0;
-      (i__220_18 < global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(typeList));
+      (i__220_18 < global::DripSharp.Runtime.JavaCompat.CollectionCount(typeList));
       ++i__220_18) {
-      if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(typeList, i__220_18)
+      if ((global::DripSharp.Runtime.JavaCompat.ListGet(typeList, i__220_18)
         != global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.BINARY_MARKER)) {
         continue;
       }
-      sbyte[] ar__226_20 = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(barrList,
+      sbyte[] ar__226_20 = global::DripSharp.Runtime.JavaCompat.ListGet(barrList,
         i__220_18);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayCopy(ar__226_20, 0, this.pfbdata,
+      global::DripSharp.Runtime.JavaCompat.ArrayCopy(ar__226_20, 0, this.pfbdata,
         dstPos, ar__226_20.Length);
       dstPos += ar__226_20.Length;
     }
     this.lengths[1] = unchecked((dstPos - this.lengths[0]));
     if ((cleartomarkSegment! != default!)) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayCopy(cleartomarkSegment!, 0,
+      global::DripSharp.Runtime.JavaCompat.ArrayCopy(cleartomarkSegment!, 0,
         this.pfbdata, dstPos, cleartomarkSegment!.Length);
       this.lengths[2] = cleartomarkSegment!.Length;
     }
   }
 
   private sbyte[] readFully(global::System.IO.Stream @in) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaByteArrayOutputStream @out
-      = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaByteArrayOutputStream();
+    global::DripSharp.Runtime.JavaByteArrayOutputStream @out
+      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     sbyte[] tmpbuf = new sbyte[global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser.BUFFER_SIZE];
     int amountRead;
-    while (((amountRead = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.InputStreamRead(@in,
+    while (((amountRead = global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in,
       tmpbuf)) != unchecked(-1))) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.OutputStreamWrite(@out, tmpbuf, 0,
+      global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, tmpbuf, 0,
         amountRead);
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ToSignedBytes(@out);
+    return global::DripSharp.Runtime.JavaCompat.ToSignedBytes(@out);
   }
 
   public virtual int[] GetLengths() {
@@ -171,7 +171,7 @@ public class PfbParser {
   }
 
   public virtual global::System.IO.Stream GetInputStream() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewMemoryStream(this.pfbdata);
+    return global::DripSharp.Runtime.JavaCompat.NewMemoryStream(this.pfbdata);
   }
 
   public virtual int Size() {
@@ -179,12 +179,12 @@ public class PfbParser {
   }
 
   public virtual sbyte[] GetSegment1() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CopyOfRange<sbyte>(this.pfbdata, 0,
+    return global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.pfbdata, 0,
       this.lengths[0]);
   }
 
   public virtual sbyte[] GetSegment2() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CopyOfRange<sbyte>(this.pfbdata,
+    return global::DripSharp.Runtime.JavaCompat.CopyOfRange<sbyte>(this.pfbdata,
       this.lengths[0], unchecked((this.lengths[0] + this.lengths[1])));
   }
 

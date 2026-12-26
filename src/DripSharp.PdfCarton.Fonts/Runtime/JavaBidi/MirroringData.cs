@@ -5,7 +5,7 @@
 // from OpenJDK 25.0.2 Character.isMirrored(int).
 #nullable enable
 
-namespace DripSharp.PdfCarton.Runtime.Fonts;
+namespace DripSharp.Runtime;
 
 internal static class JavaBidiMirroringData
 {

@@ -23,20 +23,20 @@ public class RealType : global::DripSharp.PdfCarton.Xmp.Type.AbstractSimplePrope
 
   public override void SetValue(object value) {
     if ((value is float)) {
-      this.realValue = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Unbox((float?)value);
+      this.realValue = global::DripSharp.Runtime.JavaCompat.Unbox((float?)value);
     } else {
       if ((value is string)) {
         this.realValue
-          = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ParseFloat((string)(value!));
+          = global::DripSharp.Runtime.JavaCompat.ParseFloat((string)(value!));
       } else {
-        throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("Value given is not allowed for the Real type: ",
+        throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Value given is not allowed for the Real type: ",
           value));
       }
     }
   }
 
   public override string GetStringValue() {
-    return global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.StringValueOf(this.realValue);
+    return global::DripSharp.Runtime.JavaCompat.StringValueOf(this.realValue);
   }
 
   static RealType() {

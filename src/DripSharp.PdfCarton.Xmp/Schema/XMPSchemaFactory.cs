@@ -40,7 +40,7 @@ public class XMPSchemaFactory {
         typeof(string), typeof(string) };
       schemaArgs = new object[] { metadata, this.@namespace, prefix };
     } else {
-      if (((prefix != default!) && !global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals("",
+      if (((prefix != default!) && !global::DripSharp.Runtime.JavaCompat.Equals("",
         prefix))) {
         argsClass = new global::System.Type[] { typeof(global::DripSharp.PdfCarton.Xmp.XMPMetadata),
           typeof(string) };
@@ -53,7 +53,7 @@ public class XMPSchemaFactory {
     }
     try {
       schema
-        = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ConstructorInvoke<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema>(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ClassGetDeclaredConstructor(this.schemaClass,
+        = global::DripSharp.Runtime.JavaCompat.ConstructorInvoke<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema>(global::DripSharp.Runtime.JavaCompat.ClassGetDeclaredConstructor(this.schemaClass,
         argsClass), schemaArgs);
       metadata.AddSchema(schema);
       return schema;

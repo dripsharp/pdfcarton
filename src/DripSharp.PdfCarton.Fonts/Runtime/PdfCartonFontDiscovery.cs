@@ -1,5 +1,3 @@
-using JavaFile = global::DripSharp.Runtime.JavaFile;
-using JavaFileBridge = global::DripSharp.Runtime.JavaFileBridge;
 // SPDX-FileCopyrightText: 2026 Isak Sky
 // SPDX-License-Identifier: Apache-2.0
 
@@ -12,7 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Security;
 
-namespace DripSharp.PdfCarton.Runtime.Fonts;
+namespace DripSharp.Runtime;
 
 internal static class PdfCartonFontDiscovery
 {

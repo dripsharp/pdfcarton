@@ -16,7 +16,7 @@ public class XmpSerializer {
   private global::System.Xml.XmlElement rdf = null!;
 
   public XmpSerializer() : this(new global::System.Xml.XmlWriterSettings(),
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.NewXmlReaderSettings()) {
+    global::DripSharp.Runtime.JavaCompat.NewXmlReaderSettings()) {
 
   }
 
@@ -25,7 +25,7 @@ public class XmpSerializer {
     this.transformerFactory = transformerFactory;
     try {
       this.documentBuilder
-        = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlReaderSettingsClone(documentBuilderFactory);
+        = global::DripSharp.Runtime.JavaCompat.XmlReaderSettingsClone(documentBuilderFactory);
     } catch (global::System.Xml.XmlException e) {
       throw new global::System.Exception(null, e);
     }
@@ -44,14 +44,14 @@ public class XmpSerializer {
   protected internal virtual global::System.Xml.XmlElement SerializeSchema(global::System.Xml.XmlDocument doc,
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema) {
     global::System.Xml.XmlElement selem
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlCreateElementNs(doc,
+      = global::DripSharp.Runtime.JavaCompat.XmlCreateElementNs(doc,
       global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace, "rdf:Description");
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlSetAttributeNs(selem,
+    global::DripSharp.Runtime.JavaCompat.XmlSetAttributeNs(selem,
       global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace, "rdf:about",
       schema.GetAboutValue());
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlSetAttributeNs(selem,
+    global::DripSharp.Runtime.JavaCompat.XmlSetAttributeNs(selem,
       "http://www.w3.org/2000/xmlns/",
-      global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("xmlns:", schema.GetPrefix()),
+      global::DripSharp.Runtime.JavaCompat.Concat("xmlns:", schema.GetPrefix()),
       schema.GetNamespace());
     this.fillElementWithAttributes(selem, schema);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> fields
@@ -77,30 +77,30 @@ public class XmpSerializer {
           localPrefix = simple.GetPrefix();
         }
         global::System.Xml.XmlElement esimple
-          = doc.CreateElement(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(localPrefix,
+          = doc.CreateElement(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(localPrefix,
           ":"), simple.GetPropertyName()));
         esimple.InnerText = simple.GetStringValue();
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.Attribute> attributes
           = simple.GetAllAttributes();
         foreach (global::DripSharp.PdfCarton.Xmp.Type.Attribute attribute in attributes) {
           string name = attribute.GetName();
-          if (((global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals("http://www.w3.org/XML/1998/namespace",
+          if (((global::DripSharp.Runtime.JavaCompat.Equals("http://www.w3.org/XML/1998/namespace",
             attribute.GetNamespace()) && (name != default!))
-            && !global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.StringContains(name, ":"))) {
-            global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlSetAttributeNs(esimple,
+            && !global::DripSharp.Runtime.JavaCompat.StringContains(name, ":"))) {
+            global::DripSharp.Runtime.JavaCompat.XmlSetAttributeNs(esimple,
               "http://www.w3.org/XML/1998/namespace",
-              global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("xml",
+              global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("xml",
               ":"), name), attribute.GetValue());
           } else {
-            global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlSetAttributeNs(esimple,
+            global::DripSharp.Runtime.JavaCompat.XmlSetAttributeNs(esimple,
               attribute.GetNamespace(), name, attribute.GetValue());
           }
         }
         if (((!((field.GetPrefix().Length == 0)) && (field.GetNamespace() != default!))
           && !((field.GetNamespace().Length == 0)))) {
-          global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlSetAttributeNs(this.rdf,
+          global::DripSharp.Runtime.JavaCompat.XmlSetAttributeNs(this.rdf,
             "http://www.w3.org/2000/xmlns/",
-            global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("xmlns:", field.GetPrefix()),
+            global::DripSharp.Runtime.JavaCompat.Concat("xmlns:", field.GetPrefix()),
             field.GetNamespace());
         }
         parent.AppendChild(esimple);
@@ -109,12 +109,12 @@ public class XmpSerializer {
           global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty array
             = (global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)(field!);
           global::System.Xml.XmlElement asimple
-            = doc.CreateElement(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(array.GetPrefix(),
+            = doc.CreateElement(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(array.GetPrefix(),
             ":"), array.GetPropertyName()));
           parent.AppendChild(asimple);
           this.fillElementWithAttributes(asimple, array);
           global::System.Xml.XmlElement econtainer
-            = doc.CreateElement(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultRdfPrefix,
+            = doc.CreateElement(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultRdfPrefix,
             ":"), array.GetArrayType()));
           asimple.AppendChild(econtainer);
           global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> innerFields__182_37
@@ -130,13 +130,13 @@ public class XmpSerializer {
             global::System.Xml.XmlElement listParent = parent;
             if (wrapWithProperty) {
               global::System.Xml.XmlElement nstructured
-                = doc.CreateElement(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(resourceNS,
+                = doc.CreateElement(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(resourceNS,
                 ":"), structured.GetPropertyName()));
               parent.AppendChild(nstructured);
               listParent = nstructured;
             }
             global::System.Xml.XmlElement estructured
-              = doc.CreateElement(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultRdfPrefix,
+              = doc.CreateElement(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultRdfPrefix,
               ":"), global::DripSharp.PdfCarton.Xmp.XmpConstants.ListName));
             listParent.AppendChild(estructured);
             estructured.SetAttribute("rdf:parseType", "Resource");
@@ -152,18 +152,18 @@ public class XmpSerializer {
     global::DripSharp.PdfCarton.Xmp.Type.AbstractComplexProperty property) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.Attribute> toSerialize
       = this.normalizeAttributes(property);
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ForEach(toSerialize, (attribute) => {
-        if (global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Equals(global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace,
+    global::DripSharp.Runtime.JavaCompat.ForEach(toSerialize, (attribute) => {
+        if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace,
         attribute.GetNamespace())) {
-          target.SetAttribute(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultRdfPrefix,
+          target.SetAttribute(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultRdfPrefix,
           ":"), attribute.GetName()), attribute.GetValue());
         } else {
           target.SetAttribute(attribute.GetName(), attribute.GetValue());
         }
       });
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ForEach(property.GetAllNamespacesWithPrefix(),
+    global::DripSharp.Runtime.JavaCompat.ForEach(property.GetAllNamespacesWithPrefix(),
       (key, value)
-      => target.SetAttribute(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("xmlns",
+      => target.SetAttribute(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("xmlns",
       ":"), value), key));
   }
 
@@ -177,14 +177,14 @@ public class XmpSerializer {
     foreach (global::DripSharp.PdfCarton.Xmp.Type.Attribute attribute in attributes) {
       bool matchesField = false;
       foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField field in fields) {
-        if ((global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.StringCompareTo(attribute.GetName(),
+        if ((global::DripSharp.Runtime.JavaCompat.StringCompareTo(attribute.GetName(),
           field.GetPropertyName()) == 0)) {
           matchesField = true;
           break;
         }
       }
       if (!matchesField) {
-        global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(toSerialize, attribute);
+        global::DripSharp.Runtime.JavaCompat.Add(toSerialize, attribute);
       }
     }
     return toSerialize;
@@ -195,25 +195,25 @@ public class XmpSerializer {
     if (withXpacket) {
       global::System.Xml.XmlProcessingInstruction beginXPacket
         = doc.CreateProcessingInstruction("xpacket",
-        global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("begin=\"",
+        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("begin=\"",
         metadata.GetXpacketBegin()), "\" id=\""), metadata.GetXpacketId()), "\""));
       doc.AppendChild(beginXPacket);
     }
     global::System.Xml.XmlElement xmpmeta
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlCreateElementNs(doc, "adobe:ns:meta/",
+      = global::DripSharp.Runtime.JavaCompat.XmlCreateElementNs(doc, "adobe:ns:meta/",
       "x:xmpmeta");
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlSetAttributeNs(xmpmeta,
+    global::DripSharp.Runtime.JavaCompat.XmlSetAttributeNs(xmpmeta,
       "http://www.w3.org/2000/xmlns/", "xmlns:x", "adobe:ns:meta/");
     doc.AppendChild(xmpmeta);
     if (withXpacket) {
       global::System.Xml.XmlProcessingInstruction endXPacket
         = doc.CreateProcessingInstruction("xpacket",
-        global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("end=\"",
+        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("end=\"",
         metadata.GetEndXPacket()), "\""));
       doc.AppendChild(endXPacket);
     }
     global::System.Xml.XmlElement rdfElement
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlCreateElementNs(doc,
+      = global::DripSharp.Runtime.JavaCompat.XmlCreateElementNs(doc,
       global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace, "rdf:RDF");
     xmpmeta.AppendChild(rdfElement);
     return rdfElement;
@@ -222,17 +222,17 @@ public class XmpSerializer {
   private void save(global::System.Xml.XmlNode doc, global::System.IO.Stream outStream,
     string encoding) {
     global::System.Xml.XmlWriterSettings transformer
-      = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlWriterSettingsClone(this.transformerFactory);
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlSetOutputProperty(transformer, "indent",
+      = global::DripSharp.Runtime.JavaCompat.XmlWriterSettingsClone(this.transformerFactory);
+    global::DripSharp.Runtime.JavaCompat.XmlSetOutputProperty(transformer, "indent",
       "yes");
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlSetOutputProperty(transformer,
+    global::DripSharp.Runtime.JavaCompat.XmlSetOutputProperty(transformer,
       "{http://xml.apache.org/xslt}indent-amount", "2");
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlSetOutputProperty(transformer, "encoding",
+    global::DripSharp.Runtime.JavaCompat.XmlSetOutputProperty(transformer, "encoding",
       encoding);
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlSetOutputProperty(transformer,
+    global::DripSharp.Runtime.JavaCompat.XmlSetOutputProperty(transformer,
       "omit-xml-declaration", "yes");
     global::System.IO.Stream result = outStream;
     global::System.Xml.XmlNode source = doc;
-    global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.XmlTransform(transformer, source, result);
+    global::DripSharp.Runtime.JavaCompat.XmlTransform(transformer, source, result);
   }
 }

@@ -32,8 +32,8 @@ public class ScriptTable {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("ScriptTable[hasDefault=%s,langSysRecordsCount=%d]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("ScriptTable[hasDefault=%s,langSysRecordsCount=%d]",
       (this.defaultLangSysTable != default!),
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapCount(this.langSysTables));
+      global::DripSharp.Runtime.JavaCompat.MapCount(this.langSysTables));
   }
 }

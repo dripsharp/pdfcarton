@@ -9,23 +9,23 @@
 namespace DripSharp.PdfCarton.Xmp.Type;
 
 public sealed class Cardinality {
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Simple")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(0)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Simple")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Cardinality Simple
     = new global::DripSharp.PdfCarton.Xmp.Type.Cardinality(false);
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Bag")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(1)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Bag")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Cardinality Bag
     = new global::DripSharp.PdfCarton.Xmp.Type.Cardinality(true);
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Seq")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(2)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Seq")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Cardinality Seq
     = new global::DripSharp.PdfCarton.Xmp.Type.Cardinality(true);
 
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumNameAttribute("Alt")]
-  [global::DripSharp.PdfCarton.Runtime.Xmp.JavaEnumOrdinalAttribute(3)]
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("Alt")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(3)]
   public static readonly global::DripSharp.PdfCarton.Xmp.Type.Cardinality Alt
     = new global::DripSharp.PdfCarton.Xmp.Type.Cardinality(true);
 
@@ -40,10 +40,10 @@ public sealed class Cardinality {
   }
 
   public static Cardinality[] values()
-    => global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.EnumValues<Cardinality>();
+    => global::DripSharp.Runtime.JavaCompat.EnumValues<Cardinality>();
   public static Cardinality valueOf(string name)
-    => global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.EnumValueOf<Cardinality>(name);
+    => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Cardinality>(name);
 
   public override string ToString()
-    => global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.EnumName(this);
+    => global::DripSharp.Runtime.JavaCompat.EnumName(this);
 }

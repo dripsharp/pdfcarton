@@ -12,7 +12,7 @@ public sealed class CCITTFactory {
   private CCITTFactory() {}
 
   public static global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject CreateFromImage(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image) {
+    global::DripSharp.Runtime.PdfCartonImage image) {
     if (((global::DripSharp.Runtime.PdfCartonFontCompat.GetImageType(image)
       != global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_BYTE_BINARY)
       && (global::DripSharp.Runtime.PdfCartonFontCompat.GetColorModel(image).PixelSize != 1))) {

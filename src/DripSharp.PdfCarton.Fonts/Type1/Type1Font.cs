@@ -110,7 +110,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     = new global::System.Collections.Generic.List<sbyte[]>();
 
   internal readonly global::System.Collections.Generic.IDictionary<string, sbyte[]> charstrings
-    = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaLinkedHashMap<string, sbyte[]>();
+    = new global::DripSharp.Runtime.JavaLinkedHashMap<string, sbyte[]>();
 
   private readonly global::System.Collections.Generic.IDictionary<string,
     global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString> charStringCache
@@ -129,11 +129,11 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
   }
 
   public global::System.Collections.Generic.IList<sbyte[]> GetSubrsArray() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.subrs);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.subrs);
   }
 
   public global::System.Collections.Generic.IDictionary<string, sbyte[]> GetCharStringsDict() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableMap(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CastDictionary<string,
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<string,
       sbyte[]>(this.charstrings));
   }
 
@@ -141,7 +141,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     return this.fontName;
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPath(string name) {
+  public global::DripSharp.Runtime.JavaPath2D GetPath(string name) {
     return this.GetType1CharString(name).GetPath();
   }
 
@@ -150,18 +150,18 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
   }
 
   public bool HasGlyph(string name) {
-    return (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.charstrings, name)
+    return (global::DripSharp.Runtime.JavaCompat.MapGet(this.charstrings, name)
       != default!);
   }
 
   public global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString GetType1CharString(string name) {
     global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString type1
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.charStringCache, name);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.charStringCache, name);
     if ((type1 == default!)) {
-      sbyte[] bytes = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.charstrings,
+      sbyte[] bytes = global::DripSharp.Runtime.JavaCompat.MapGet(this.charstrings,
         name);
       if ((bytes == default!)) {
-        bytes = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.charstrings,
+        bytes = global::DripSharp.Runtime.JavaCompat.MapGet(this.charstrings,
           ".notdef");
         if ((bytes == default!)) {
           throw new global::System.IO.IOException(".notdef is not defined");
@@ -171,7 +171,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
         this.subrs, name);
       type1 = new global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString(this, this.fontName, name,
         sequence);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.charStringCache, name,
+      global::DripSharp.Runtime.JavaCompat.MapPut(this.charStringCache, name,
         type1);
     }
     return type1;
@@ -202,12 +202,12 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
   }
 
   public global::System.Collections.Generic.IList<global::System.IConvertible> GetFontMatrix() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.fontMatrix);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.fontMatrix);
   }
 
   public global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetFontBBox() {
-    if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(this.fontBBox) < 4)) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("FontBBox must have 4 numbers, but is ",
+    if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.fontBBox) < 4)) {
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("FontBBox must have 4 numbers, but is ",
         this.fontBBox));
     }
     return new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox(this.fontBBox);
@@ -262,19 +262,19 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
   }
 
   public global::System.Collections.Generic.IList<global::System.IConvertible> GetBlueValues() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.blueValues);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.blueValues);
   }
 
   public global::System.Collections.Generic.IList<global::System.IConvertible> GetOtherBlues() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.otherBlues);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.otherBlues);
   }
 
   public global::System.Collections.Generic.IList<global::System.IConvertible> GetFamilyBlues() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.familyBlues);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.familyBlues);
   }
 
   public global::System.Collections.Generic.IList<global::System.IConvertible> GetFamilyOtherBlues() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.familyOtherBlues);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.familyOtherBlues);
   }
 
   public float GetBlueScale() {
@@ -290,19 +290,19 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
   }
 
   public global::System.Collections.Generic.IList<global::System.IConvertible> GetStdHW() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.stdHW);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stdHW);
   }
 
   public global::System.Collections.Generic.IList<global::System.IConvertible> GetStdVW() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.stdVW);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stdVW);
   }
 
   public global::System.Collections.Generic.IList<global::System.IConvertible> GetStemSnapH() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.stemSnapH);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stemSnapH);
   }
 
   public global::System.Collections.Generic.IList<global::System.IConvertible> GetStemSnapV() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.stemSnapV);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stemSnapV);
   }
 
   public bool IsForceBold() {
@@ -322,7 +322,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
       "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[fontName="), this.fontName),
       ", fullName="), this.fullName), ", encoding="), this.encoding), ", charStringsDict="),
       this.charstrings), "]");

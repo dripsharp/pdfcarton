@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using SkiaSharp;
 
-namespace DripSharp.PdfCarton.Runtime.Fonts;
+namespace DripSharp.Runtime;
 
 #pragma warning disable CS0618 // SKPath mutation is the m150 bridge for Java GeneralPath.
 

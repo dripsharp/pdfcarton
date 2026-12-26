@@ -3,7 +3,6 @@
     <Title>PdfCarton Preflight</Title>
     <Description>Apache Preflight PDF/A validation APIs for .NET, mechanically translated by DripSharp. This package is an independent translation and is not affiliated with, endorsed by, or sponsored by the Apache Software Foundation.</Description>
     <PackageTags>pdf pdfbox pdfa validation preflight dotnet pdfcarton</PackageTags>
-    <DefineConstants>$(DefineConstants);DRIPSHARP_SHARED_JAVA_FILE</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

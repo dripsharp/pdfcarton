@@ -136,7 +136,7 @@ public class CFFParser {
         topDictIndex[i]);
       font.setGlobalSubrIndex(globalSubrIndex);
       font.setData(this.source);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(fonts, font);
+      global::DripSharp.Runtime.JavaCompat.Add(fonts, font);
     }
     return fonts;
   }
@@ -151,7 +151,7 @@ public class CFFParser {
       long checksum = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readLong(input);
       long offset = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readLong(input);
       long length = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readLong(input);
-      if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Equals("CFF ", tagName)) {
+      if (global::DripSharp.Runtime.JavaCompat.Equals("CFF ", tagName)) {
         input.SetPosition((int)((int)offset));
         sbyte[] bytes2 = input.ReadBytes((int)((int)length));
         return new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes2);
@@ -162,8 +162,8 @@ public class CFFParser {
 
   private static string readTagName(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     sbyte[] b = input.ReadBytes(4);
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewString(b,
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.ISO88591);
+    return global::DripSharp.Runtime.JavaCompat.NewString(b,
+      global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
   }
 
   private static long readLong(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
@@ -173,7 +173,7 @@ public class CFFParser {
   private static int readOffSize(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input) {
     int offSize = input.ReadUnsignedByte();
     if (((offSize < 1) || (offSize > 4))) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Illegal (< 1 or > 4) offSize value ",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Illegal (< 1 or > 4) offSize value ",
         offSize), " in CFF font at position "), unchecked((input.GetPosition() - 1))));
     }
     return offSize;
@@ -198,7 +198,7 @@ public class CFFParser {
     for (int i = 0; (i <= count); i++) {
       int offset = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadOffset(offSize);
       if ((offset > input.Length())) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("illegal offset value ",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("illegal offset value ",
           offset), " in CFF font"));
       }
       offsets[i] = offset;
@@ -230,13 +230,13 @@ public class CFFParser {
     for (int i = 0; (i < count); i++) {
       int length = unchecked((offsets[unchecked((i + 1))] - offsets[i]));
       if ((length < 0)) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Negative index data length + ",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Negative index data length + ",
           length), " at "), i), ": offsets["), unchecked((i + 1))), "]="), offsets[unchecked((i
           + 1))]), ", offsets["), i), "]="), offsets[i]));
       }
       indexDataValues[i]
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewString(input.ReadBytes(length),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaStandardCharsets.ISO88591);
+        = global::DripSharp.Runtime.JavaCompat.NewString(input.ReadBytes(length),
+        global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
     }
     return indexDataValues;
   }
@@ -285,7 +285,7 @@ public class CFFParser {
               entry.AddOperand(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIntegerNumber(input,
                 b0));
             } else {
-              throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("invalid DICT data b0 byte: ",
+              throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("invalid DICT data b0 byte: ",
                 b0));
             }
           }
@@ -341,8 +341,8 @@ public class CFFParser {
     int[] nibbles = new int[2];
     while (!done) {
       int b = input.ReadUnsignedByte();
-      nibbles[0] = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralDivide(b, 16);
-      nibbles[1] = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.IntegralRemainder(b, 16);
+      nibbles[0] = global::DripSharp.Runtime.JavaCompat.IntegralDivide(b, 16);
+      nibbles[1] = global::DripSharp.Runtime.JavaCompat.IntegralRemainder(b, 16);
       foreach (int nibble in nibbles) {
         switch (nibble) {
           case var __case_457_22_0 when __case_457_22_0 == 0:
@@ -364,7 +364,7 @@ public class CFFParser {
           case var __case_473_22_0 when __case_473_22_0 == 11:
             if (hasExponent) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.LOG,
-                global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("duplicate 'E' ignored after ",
+                global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("duplicate 'E' ignored after ",
                 sb)));
               break;
             }
@@ -375,7 +375,7 @@ public class CFFParser {
           case var __case_483_22_0 when __case_483_22_0 == 12:
             if (hasExponent) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.LOG,
-                global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("duplicate 'E-' ignored after ",
+                global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("duplicate 'E-' ignored after ",
                 sb)));
               break;
             }
@@ -392,7 +392,7 @@ public class CFFParser {
             done = true;
             break;
           default:
-            throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("illegal nibble ",
+            throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("illegal nibble ",
               nibble));
         }
       }
@@ -404,8 +404,8 @@ public class CFFParser {
       return 0.0D;
     }
     try {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseDouble(sb.ToString());
-    } catch (global::DripSharp.PdfCarton.Runtime.Fonts.JavaNumberFormatException ex) {
+      return global::DripSharp.Runtime.JavaCompat.ParseDouble(sb.ToString());
+    } catch (global::DripSharp.Runtime.JavaNumberFormatException ex) {
       throw new global::System.IO.IOException(null, ex);
     }
   }
@@ -419,9 +419,9 @@ public class CFFParser {
       }
       global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont cffCIDFont
         = new global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont();
-      cffCIDFont.setRegistry(this.readString(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(rosEntry.GetNumber(0))));
-      cffCIDFont.setOrdering(this.readString(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(rosEntry.GetNumber(1))));
-      cffCIDFont.setSupplement(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(rosEntry.GetNumber(2)));
+      cffCIDFont.setRegistry(this.readString(global::DripSharp.Runtime.JavaCompat.NumberIntValue(rosEntry.GetNumber(0))));
+      cffCIDFont.setOrdering(this.readString(global::DripSharp.Runtime.JavaCompat.NumberIntValue(rosEntry.GetNumber(1))));
+      cffCIDFont.setSupplement(global::DripSharp.Runtime.JavaCompat.NumberIntValue(rosEntry.GetNumber(2)));
       return cffCIDFont;
     }
     return default!;
@@ -462,12 +462,12 @@ public class CFFParser {
     font.AddValueToTopDict("PaintType", topDict.GetNumber("PaintType", 0));
     font.AddValueToTopDict("CharstringType", topDict.GetNumber("CharstringType", 2));
     font.AddValueToTopDict("FontMatrix", topDict.GetArray("FontMatrix",
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(0.001D,
+      global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(0.001D,
       0, 0, 0.001D, 0, 0)));
     font.AddValueToTopDict("UniqueID", topDict.GetNumber("UniqueID",
       (global::System.IConvertible)default!));
     font.AddValueToTopDict("FontBBox", topDict.GetArray("FontBBox",
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(0, 0,
+      global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(0, 0,
       0, 0)));
     font.AddValueToTopDict("StrokeWidth", topDict.GetNumber("StrokeWidth", 0));
     font.AddValueToTopDict("XUID", topDict.GetArray("XUID",
@@ -478,7 +478,7 @@ public class CFFParser {
       throw new global::System.IO.IOException("CharStrings is missing or empty");
     }
     int charStringsOffset
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(charStringsEntry.GetNumber(0));
+      = global::DripSharp.Runtime.JavaCompat.NumberIntValue(charStringsEntry.GetNumber(0));
     input.SetPosition(charStringsOffset);
     sbyte[][] charStringsIndex
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
@@ -487,7 +487,7 @@ public class CFFParser {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset;
     if (((charsetEntry != default!) && charsetEntry.HasOperands())) {
       int charsetId
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(charsetEntry.GetNumber(0));
+        = global::DripSharp.Runtime.JavaCompat.NumberIntValue(charsetEntry.GetNumber(0));
       if ((!isCIDFont && (charsetId == 0))) {
         charset = global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.GetInstance();
       } else {
@@ -502,7 +502,7 @@ public class CFFParser {
               charset = this.readCharset(input, charStringsIndex.Length, isCIDFont);
             } else {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.LOG,
-                global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Couldn't read CharStrings index - returning empty charset instead"));
+                global::DripSharp.Runtime.JavaCompat.StringValueOf("Couldn't read CharStrings index - returning empty charset instead"));
               charset = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.EmptyCharsetType1();
             }
           }
@@ -522,7 +522,7 @@ public class CFFParser {
       int numEntries = 0;
       if ((charStringsIndex.Length == 0)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Couldn't read CharStrings index - parsing CIDFontDicts with number of char strings set to 0"));
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("Couldn't read CharStrings index - parsing CIDFontDicts with number of char strings set to 0"));
       } else {
         numEntries = charStringsIndex.Length;
       }
@@ -532,9 +532,9 @@ public class CFFParser {
         object>> fontDicts
         = ((global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont)(font!)).GetFontDicts();
       global::System.Collections.Generic.IList<global::System.IConvertible> privMatrix = default!;
-      if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(fontDicts)) {
+      if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontDicts)) {
         privMatrix
-          = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetOrDefault(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(fontDicts,
+          = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGetOrDefault(global::DripSharp.Runtime.JavaCompat.ListGet(fontDicts,
           0), "FontMatrix", (object)default!));
       }
       global::System.Collections.Generic.IList<global::System.IConvertible> matrix
@@ -545,7 +545,7 @@ public class CFFParser {
           font.AddValueToTopDict("FontMatrix", privMatrix!);
         } else {
           font.AddValueToTopDict("FontMatrix", topDict.GetArray("FontMatrix",
-            global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>(0.001D,
+            global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(0.001D,
             0.0D, 0.0D, 0.001D, 0.0D, 0.0D)));
         }
       } else {
@@ -563,52 +563,52 @@ public class CFFParser {
   private void concatenateMatrix(global::System.Collections.Generic.IList<global::System.IConvertible> matrixDest,
     global::System.Collections.Generic.IList<global::System.IConvertible> matrixConcat) {
     double a1
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixDest,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixDest,
       0), global::System.Globalization.CultureInfo.InvariantCulture);
     double b1
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixDest,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixDest,
       1), global::System.Globalization.CultureInfo.InvariantCulture);
     double c1
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixDest,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixDest,
       2), global::System.Globalization.CultureInfo.InvariantCulture);
     double d1
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixDest,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixDest,
       3), global::System.Globalization.CultureInfo.InvariantCulture);
     double x1
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixDest,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixDest,
       4), global::System.Globalization.CultureInfo.InvariantCulture);
     double y1
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixDest,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixDest,
       5), global::System.Globalization.CultureInfo.InvariantCulture);
     double a2
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixConcat,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixConcat,
       0), global::System.Globalization.CultureInfo.InvariantCulture);
     double b2
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixConcat,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixConcat,
       1), global::System.Globalization.CultureInfo.InvariantCulture);
     double c2
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixConcat,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixConcat,
       2), global::System.Globalization.CultureInfo.InvariantCulture);
     double d2
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixConcat,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixConcat,
       3), global::System.Globalization.CultureInfo.InvariantCulture);
     double x2
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixConcat,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixConcat,
       4), global::System.Globalization.CultureInfo.InvariantCulture);
     double y2
-      = global::System.Convert.ToDouble(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(matrixConcat,
+      = global::System.Convert.ToDouble(global::DripSharp.Runtime.JavaCompat.ListGet(matrixConcat,
       5), global::System.Globalization.CultureInfo.InvariantCulture);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(matrixDest, 0, ((a1 * a2) + (b1
+    global::DripSharp.Runtime.JavaCompat.ListSet(matrixDest, 0, ((a1 * a2) + (b1
       * c2)));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(matrixDest, 1, ((a1 * b2) + (b1
+    global::DripSharp.Runtime.JavaCompat.ListSet(matrixDest, 1, ((a1 * b2) + (b1
       * d1)));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(matrixDest, 2, ((c1 * a2) + (d1
+    global::DripSharp.Runtime.JavaCompat.ListSet(matrixDest, 2, ((c1 * a2) + (d1
       * c2)));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(matrixDest, 3, ((c1 * b2) + (d1
+    global::DripSharp.Runtime.JavaCompat.ListSet(matrixDest, 3, ((c1 * b2) + (d1
       * d2)));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(matrixDest, 4, (((x1 * a2) + (y1
+    global::DripSharp.Runtime.JavaCompat.ListSet(matrixDest, 4, (((x1 * a2) + (y1
       * c2)) + x2));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(matrixDest, 5, (((x1 * b2) + (y1
+    global::DripSharp.Runtime.JavaCompat.ListSet(matrixDest, 5, (((x1 * b2) + (y1
       * d2)) + y2));
   }
 
@@ -621,7 +621,7 @@ public class CFFParser {
       throw new global::System.IO.IOException("FDArray is missing for a CIDKeyed Font.");
     }
     int fontDictOffset
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(fdArrayEntry.GetNumber(0));
+      = global::DripSharp.Runtime.JavaCompat.NumberIntValue(fdArrayEntry.GetNumber(0));
     input.SetPosition(fontDictOffset);
     sbyte[][] fdIndex = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input);
     if ((fdIndex.Length == 0)) {
@@ -642,42 +642,42 @@ public class CFFParser {
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData fontDict
         = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readDictData(fontDictInput);
       global::System.Collections.Generic.IDictionary<string, object> fontDictMap
-        = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaLinkedHashMap<string, object>(4);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(fontDictMap, "FontName",
+        = new global::DripSharp.Runtime.JavaLinkedHashMap<string, object>(4);
+      global::DripSharp.Runtime.JavaCompat.MapPut(fontDictMap, "FontName",
         this.getString(fontDict, "FontName"));
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(fontDictMap, "FontType",
+      global::DripSharp.Runtime.JavaCompat.MapPut(fontDictMap, "FontType",
         fontDict.GetNumber("FontType", 0));
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(fontDictMap, "FontBBox",
+      global::DripSharp.Runtime.JavaCompat.MapPut(fontDictMap, "FontBBox",
         fontDict.GetArray("FontBBox",
         (global::System.Collections.Generic.IList<global::System.IConvertible>)default!));
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(fontDictMap, "FontMatrix",
+      global::DripSharp.Runtime.JavaCompat.MapPut(fontDictMap, "FontMatrix",
         fontDict.GetArray("FontMatrix",
         (global::System.Collections.Generic.IList<global::System.IConvertible>)default!));
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(fontDictionaries, fontDictMap);
+      global::DripSharp.Runtime.JavaCompat.Add(fontDictionaries, fontDictMap);
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry privateEntry
         = fontDict.GetEntry("Private");
       if (((privateEntry == default!) || (privateEntry.Size() < 2))) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(privateDictionaries,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string, object>());
+        global::DripSharp.Runtime.JavaCompat.Add(privateDictionaries,
+          global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, object>());
         continue;
       }
       int privateOffset
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(privateEntry.GetNumber(1));
+        = global::DripSharp.Runtime.JavaCompat.NumberIntValue(privateEntry.GetNumber(1));
       int privateSize
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(privateEntry.GetNumber(0));
+        = global::DripSharp.Runtime.JavaCompat.NumberIntValue(privateEntry.GetNumber(0));
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData privateDict
         = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readDictData(input, privateOffset,
         privateSize);
       privateDictPopulated = true;
       global::System.Collections.Generic.IDictionary<string, object> privDict
         = this.readPrivateDict(privateDict);
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(privateDictionaries, privDict);
+      global::DripSharp.Runtime.JavaCompat.Add(privateDictionaries, privDict);
       global::System.IConvertible localSubrOffset = privateDict.GetNumber("Subrs", 0);
       if (((localSubrOffset is int)
-        && (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>((int)localSubrOffset) > 0))) {
+        && (global::DripSharp.Runtime.JavaCompat.UnboxObject<int>((int)localSubrOffset) > 0))) {
         input.SetPosition(unchecked((privateOffset
-          + global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>((int)localSubrOffset))));
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "Subrs",
+          + global::DripSharp.Runtime.JavaCompat.UnboxObject<int>((int)localSubrOffset))));
+        global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "Subrs",
           global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input));
       }
     }
@@ -690,7 +690,7 @@ public class CFFParser {
       throw new global::System.IO.IOException("FDSelect is missing or empty");
     }
     int fdSelectPos
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(fdSelectEntry.GetNumber(0));
+      = global::DripSharp.Runtime.JavaCompat.NumberIntValue(fdSelectEntry.GetNumber(0));
     input.SetPosition(fdSelectPos);
     global::DripSharp.PdfCarton.Fonts.Cff.FDSelect fdSelect
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readFDSelect(input, nrOfcharStrings);
@@ -702,47 +702,47 @@ public class CFFParser {
   private global::System.Collections.Generic.IDictionary<string,
     object> readPrivateDict(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData privateDict) {
     global::System.Collections.Generic.IDictionary<string, object> privDict
-      = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaLinkedHashMap<string, object>(17);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "BlueValues",
+      = new global::DripSharp.Runtime.JavaLinkedHashMap<string, object>(17);
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "BlueValues",
       privateDict.GetDelta("BlueValues",
       (global::System.Collections.Generic.IList<global::System.IConvertible>)default!));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "OtherBlues",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "OtherBlues",
       privateDict.GetDelta("OtherBlues",
       (global::System.Collections.Generic.IList<global::System.IConvertible>)default!));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "FamilyBlues",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "FamilyBlues",
       privateDict.GetDelta("FamilyBlues",
       (global::System.Collections.Generic.IList<global::System.IConvertible>)default!));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "FamilyOtherBlues",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "FamilyOtherBlues",
       privateDict.GetDelta("FamilyOtherBlues",
       (global::System.Collections.Generic.IList<global::System.IConvertible>)default!));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "BlueScale",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "BlueScale",
       privateDict.GetNumber("BlueScale", 0.039625D));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "BlueShift",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "BlueShift",
       privateDict.GetNumber("BlueShift", 7));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "BlueFuzz",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "BlueFuzz",
       privateDict.GetNumber("BlueFuzz", 1));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "StdHW",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "StdHW",
       privateDict.GetNumber("StdHW", (global::System.IConvertible)default!));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "StdVW",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "StdVW",
       privateDict.GetNumber("StdVW", (global::System.IConvertible)default!));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "StemSnapH",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "StemSnapH",
       privateDict.GetDelta("StemSnapH",
       (global::System.Collections.Generic.IList<global::System.IConvertible>)default!));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "StemSnapV",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "StemSnapV",
       privateDict.GetDelta("StemSnapV",
       (global::System.Collections.Generic.IList<global::System.IConvertible>)default!));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "ForceBold",
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(privateDict.GetBoolean("ForceBold",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "ForceBold",
+      global::DripSharp.Runtime.JavaCompat.Unbox(privateDict.GetBoolean("ForceBold",
       false)));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "LanguageGroup",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "LanguageGroup",
       privateDict.GetNumber("LanguageGroup", 0));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "ExpansionFactor",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "ExpansionFactor",
       privateDict.GetNumber("ExpansionFactor", 0.06D));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "initialRandomSeed",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "initialRandomSeed",
       privateDict.GetNumber("initialRandomSeed", 0));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "defaultWidthX",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "defaultWidthX",
       privateDict.GetNumber("defaultWidthX", 0));
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(privDict, "nominalWidthX",
+    global::DripSharp.Runtime.JavaCompat.MapPut(privDict, "nominalWidthX",
       privateDict.GetNumber("nominalWidthX", 0));
     return privDict;
   }
@@ -755,7 +755,7 @@ public class CFFParser {
       = topDict.GetEntry("Encoding");
     global::DripSharp.PdfCarton.Fonts.Cff.CFFEncoding encoding;
     int encodingId = (((encodingEntry != default!) && encodingEntry.HasOperands())
-      ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(encodingEntry.GetNumber(0))
+      ? global::DripSharp.Runtime.JavaCompat.NumberIntValue(encodingEntry.GetNumber(0))
       : 0);
     switch (encodingId) {
       case var __case_873_18_0 when __case_873_18_0 == 0:
@@ -773,24 +773,24 @@ public class CFFParser {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry privateEntry
       = topDict.GetEntry("Private");
     if (((privateEntry == default!) || (privateEntry.Size() < 2))) {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Private dictionary entry missing for font ",
+      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Private dictionary entry missing for font ",
         font.GetName()));
     }
     int privateOffset
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(privateEntry.GetNumber(1));
+      = global::DripSharp.Runtime.JavaCompat.NumberIntValue(privateEntry.GetNumber(1));
     int privateSize
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(privateEntry.GetNumber(0));
+      = global::DripSharp.Runtime.JavaCompat.NumberIntValue(privateEntry.GetNumber(0));
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData privateDict
       = global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readDictData(input, privateOffset,
       privateSize);
     global::System.Collections.Generic.IDictionary<string, object> privDict
       = this.readPrivateDict(privateDict);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ForEach(privDict, font.addToPrivateDict);
+    global::DripSharp.Runtime.JavaCompat.ForEach(privDict, font.addToPrivateDict);
     global::System.IConvertible localSubrOffset = privateDict.GetNumber("Subrs", 0);
     if (((localSubrOffset is int)
-      && (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>((int)localSubrOffset) > 0))) {
+      && (global::DripSharp.Runtime.JavaCompat.UnboxObject<int>((int)localSubrOffset) > 0))) {
       input.SetPosition(unchecked((privateOffset
-        + global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>((int)localSubrOffset))));
+        + global::DripSharp.Runtime.JavaCompat.UnboxObject<int>((int)localSubrOffset))));
       font.addToPrivateDict("Subrs",
         global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.readIndexData(input));
     }
@@ -806,14 +806,14 @@ public class CFFParser {
     if (((this.stringIndex != default!) && (unchecked((index - 391)) < this.stringIndex.Length))) {
       return this.stringIndex[unchecked((index - 391))];
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("SID", index);
+    return global::DripSharp.Runtime.JavaCompat.Concat("SID", index);
   }
 
   private string getString(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData dict,
     string name) {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry entry = dict.GetEntry(name);
     return (((entry != default!) && entry.HasOperands())
-      ? this.readString(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(entry.GetNumber(0)))
+      ? this.readString(global::DripSharp.Runtime.JavaCompat.NumberIntValue(entry.GetNumber(0)))
       : (string)(default!));
   }
 
@@ -827,7 +827,7 @@ public class CFFParser {
       case var __case_942_18_0 when __case_942_18_0 == 1:
         return this.readFormat1Encoding(dataInput, charset, format);
       default:
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Invalid encoding base format ",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Invalid encoding base format ",
           baseFormat));
     }
   }
@@ -952,10 +952,10 @@ public class CFFParser {
     }
 
     public override string ToString() {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+      return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[nbRanges="), this.range3.Length),
         ", range3="),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayToString(this.range3)),
+        global::DripSharp.Runtime.JavaCompat.ArrayToString(this.range3)),
         " sentinel="), this.sentinel), "]");
     }
   }
@@ -971,7 +971,7 @@ public class CFFParser {
     }
 
     public override string ToString() {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+      return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[first="), this.first), ", fd="),
         this.fd), "]");
     }
@@ -992,9 +992,9 @@ public class CFFParser {
     }
 
     public override string ToString() {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+      return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[fds="),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayToString(this.fds)), "]");
+        global::DripSharp.Runtime.JavaCompat.ArrayToString(this.fds)), "]");
     }
   }
 
@@ -1009,7 +1009,7 @@ public class CFFParser {
       case var __case_1177_18_0 when __case_1177_18_0 == 2:
         return this.readFormat2Charset(dataInput, nGlyphs, isCIDFont);
       default:
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Incorrect charset format ",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Incorrect charset format ",
           format));
     }
   }
@@ -1119,7 +1119,7 @@ public class CFFParser {
     }
 
     public override string ToString() {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+      return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[major="), this.major), ", minor="),
         this.minor), ", hdrSize="), this.hdrSize), ", offSize="), this.offSize), "]");
     }
@@ -1128,24 +1128,24 @@ public class CFFParser {
   internal class DictData {
     internal readonly global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry> entries
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string,
+      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry>();
 
     public virtual void Add(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry entry) {
       if ((entry.operatorName != default!)) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.entries,
+        global::DripSharp.Runtime.JavaCompat.MapPut(this.entries,
           entry.operatorName, entry);
       }
     }
 
     public virtual global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry GetEntry(string name) {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.entries, name);
+      return global::DripSharp.Runtime.JavaCompat.MapGet(this.entries, name);
     }
 
     public virtual bool? GetBoolean(string name, bool defaultValue) {
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry entry = this.GetEntry(name);
       return (((entry != default!) && entry.HasOperands())
-        ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(entry.GetBoolean(0,
+        ? global::DripSharp.Runtime.JavaCompat.Unbox(entry.GetBoolean(0,
         (bool?)(defaultValue))) : defaultValue);
     }
 
@@ -1168,7 +1168,7 @@ public class CFFParser {
     }
 
     public override string ToString() {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+      return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[entries="), this.entries), "]");
     }
 
@@ -1179,18 +1179,18 @@ public class CFFParser {
       internal string operatorName = default!;
 
       public virtual global::System.IConvertible GetNumber(int index) {
-        return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.operands, index);
+        return global::DripSharp.Runtime.JavaCompat.ListGet(this.operands, index);
       }
 
       public virtual int Size() {
-        return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(this.operands);
+        return global::DripSharp.Runtime.JavaCompat.CollectionCount(this.operands);
       }
 
       public virtual bool? GetBoolean(int index, bool? defaultValue) {
         global::System.IConvertible operand
-          = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(this.operands, index);
+          = global::DripSharp.Runtime.JavaCompat.ListGet(this.operands, index);
         if ((operand is int)) {
-          switch (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(operand)) {
+          switch (global::DripSharp.Runtime.JavaCompat.NumberIntValue(operand)) {
             case var __case_1383_30_0 when __case_1383_30_0 == 0:
               return false;
             case var __case_1385_30_0 when __case_1385_30_0 == 1:
@@ -1200,17 +1200,17 @@ public class CFFParser {
           }
         }
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Expected boolean, got ",
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expected boolean, got ",
           operand), ", returning default "), defaultValue)));
         return defaultValue;
       }
 
       public virtual void AddOperand(global::System.IConvertible operand) {
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.operands, operand);
+        global::DripSharp.Runtime.JavaCompat.Add(this.operands, operand);
       }
 
       public virtual bool HasOperands() {
-        return !global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(this.operands);
+        return !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.operands);
       }
 
       public virtual global::System.Collections.Generic.IList<global::System.IConvertible> GetOperands() {
@@ -1221,22 +1221,22 @@ public class CFFParser {
         global::System.Collections.Generic.IList<global::System.IConvertible> result
           = new global::System.Collections.Generic.List<global::System.IConvertible>(this.operands);
         for (int i = 1;
-          (i < global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionCount(result)); i++) {
+          (i < global::DripSharp.Runtime.JavaCompat.CollectionCount(result)); i++) {
           global::System.IConvertible previous
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(result, unchecked((i
+            = global::DripSharp.Runtime.JavaCompat.ListGet(result, unchecked((i
             - 1)));
           global::System.IConvertible current
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListGet(result, i);
+            = global::DripSharp.Runtime.JavaCompat.ListGet(result, i);
           int sum
-            = unchecked((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(previous)
-            + global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(current)));
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListSet(result, i, sum);
+            = unchecked((global::DripSharp.Runtime.JavaCompat.NumberIntValue(previous)
+            + global::DripSharp.Runtime.JavaCompat.NumberIntValue(current)));
+          global::DripSharp.Runtime.JavaCompat.ListSet(result, i, sum);
         }
         return result;
       }
 
       public override string ToString() {
-        return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+        return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
           "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[operands="), this.operands),
           ", operator="), this.operatorName), "]");
       }
@@ -1261,7 +1261,7 @@ public class CFFParser {
       }
 
       public override string ToString() {
-        return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+        return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
           "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[code="), this.code), ", sid="),
           this.sid), "]");
       }
@@ -1287,10 +1287,10 @@ public class CFFParser {
     }
 
     public override string ToString() {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+      return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[nCodes="), this.nCodes),
         ", supplement="),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayToString(base.supplement)), "]");
+        global::DripSharp.Runtime.JavaCompat.ArrayToString(base.supplement)), "]");
     }
 
     static Format0Encoding() {
@@ -1307,10 +1307,10 @@ public class CFFParser {
     }
 
     public override string ToString() {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+      return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[nRanges="), this.nRanges),
         ", supplement="),
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ArrayToString(base.supplement)), "]");
+        global::DripSharp.Runtime.JavaCompat.ArrayToString(base.supplement)), "]");
     }
 
     static Format1Encoding() {
@@ -1327,7 +1327,7 @@ public class CFFParser {
     }
 
     public override string ToString() {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+      return global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.Fonts", "org.apache.fontbox");
     }
 
@@ -1342,7 +1342,7 @@ public class CFFParser {
     }
 
     public override string ToString() {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+      return global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.Fonts", "org.apache.fontbox");
     }
 
@@ -1371,7 +1371,7 @@ public class CFFParser {
     }
 
     public virtual void AddRangeMapping(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.RangeMapping rangeMapping) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.rangesCID2GID, rangeMapping);
+      global::DripSharp.Runtime.JavaCompat.Add(this.rangesCID2GID, rangeMapping);
     }
 
     public override int GetCIDForGID(int gid) {
@@ -1411,7 +1411,7 @@ public class CFFParser {
     }
 
     public virtual void AddRangeMapping(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.RangeMapping rangeMapping) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.rangesCID2GID, rangeMapping);
+      global::DripSharp.Runtime.JavaCompat.Add(this.rangesCID2GID, rangeMapping);
     }
 
     public override int GetCIDForGID(int gid) {
@@ -1472,7 +1472,7 @@ public class CFFParser {
     }
 
     public override string ToString() {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ClassName(((object)(this)).GetType(),
+      return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),
         "DripSharp.PdfCarton.Fonts", "org.apache.fontbox"), "[start value="), this.startValue),
         ", end value="), this.endValue), ", start mapped-value="), this.startMappedValue),
         ", end mapped-value="), this.endMappedValue), "]");
@@ -1492,7 +1492,7 @@ public class CFFParser {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(((object)(this)).GetType().Name,
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(((object)(this)).GetType().Name,
       "["), this.debugFontName), "]");
   }
 

@@ -152,7 +152,7 @@ public class JPEGFactoryTest {
       try {
         global::DripSharp.PdfCarton.Pdmodel.PDDocument document
           = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+        global::DripSharp.Runtime.PdfCartonImage image
           = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(@is);
         global::DripSharp.Testing.JavaAssertions.Equal(3,
           global::DripSharp.Runtime.PdfCartonFontCompat.GetColorModel(image).NumberOfComponents,
@@ -184,7 +184,7 @@ public class JPEGFactoryTest {
       try {
         global::DripSharp.PdfCarton.Pdmodel.PDDocument document
           = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+        global::DripSharp.Runtime.PdfCartonImage image
           = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(@is);
         global::DripSharp.Testing.JavaAssertions.Equal(1,
           global::DripSharp.Runtime.PdfCartonFontCompat.GetColorModel(image).NumberOfComponents,
@@ -226,11 +226,11 @@ public class JPEGFactoryTest {
       try {
         global::DripSharp.PdfCarton.Pdmodel.PDDocument document
           = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+        global::DripSharp.Runtime.PdfCartonImage image
           = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(@is);
         int width = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image);
         int height = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image);
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage argbImage
+        global::DripSharp.Runtime.PdfCartonImage argbImage
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(width, height,
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB);
         global::DripSharp.Runtime.PdfCartonGraphics2D ag
@@ -291,11 +291,11 @@ public class JPEGFactoryTest {
       try {
         global::DripSharp.PdfCarton.Pdmodel.PDDocument document
           = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+        global::DripSharp.Runtime.PdfCartonImage image
           = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(@is);
         int width = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image);
         int height = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image);
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage argbImage
+        global::DripSharp.Runtime.PdfCartonImage argbImage
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(width, height,
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_4BYTE_ABGR);
         global::DripSharp.Runtime.PdfCartonGraphics2D ag
@@ -356,11 +356,11 @@ public class JPEGFactoryTest {
       try {
         global::DripSharp.PdfCarton.Pdmodel.PDDocument document
           = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image
+        global::DripSharp.Runtime.PdfCartonImage image
           = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(@is);
         int width = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image);
         int height = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image);
-        global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage rgbImage
+        global::DripSharp.Runtime.PdfCartonImage rgbImage
           = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(width, height,
           global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB);
         global::DripSharp.Runtime.PdfCartonGraphics2D ag

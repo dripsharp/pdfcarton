@@ -34,7 +34,7 @@ public class RangeRecord {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("RangeRecord[startGlyphID=%d,endGlyphID=%d,startCoverageIndex=%d]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("RangeRecord[startGlyphID=%d,endGlyphID=%d,startCoverageIndex=%d]",
       this.startGlyphID, this.endGlyphID, this.startCoverageIndex);
   }
 }

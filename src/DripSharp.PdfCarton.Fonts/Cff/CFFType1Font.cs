@@ -40,7 +40,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
     }
   }
 
-  public override global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPath(string name) {
+  public override global::DripSharp.Runtime.JavaPath2D GetPath(string name) {
     return this.GetType1CharString(name).GetPath();
   }
 
@@ -63,14 +63,14 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
   }
 
   public override global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString GetType2CharString(int gid) {
-    string name = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("GID+", gid);
+    string name = global::DripSharp.Runtime.JavaCompat.Concat("GID+", gid);
     return this.getType2CharString(gid, name);
   }
 
   private global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString getType2CharString(int gid,
     string name) {
     global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString type2
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.charStringCache, gid);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.charStringCache, gid);
     if ((type2 == default!)) {
       sbyte[] bytes = default!;
       if ((gid < this.CharStrings.Length)) {
@@ -83,7 +83,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
         base.GlobalSubrIndex, this.getLocalSubrIndex(), name);
       type2 = new global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString(this.reader, this.GetName(),
         name, gid, type2seq, this.getDefaultWidthX(), this.getNominalWidthX());
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.charStringCache, gid, type2);
+      global::DripSharp.Runtime.JavaCompat.MapPut(this.charStringCache, gid, type2);
     }
     return type2;
   }
@@ -102,7 +102,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
 
   internal virtual void addToPrivateDict(string name, object value) {
     if ((value != default!)) {
-      global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.privateDict, name, value);
+      global::DripSharp.Runtime.JavaCompat.MapPut(this.privateDict, name, value);
     }
   }
 
@@ -117,19 +117,19 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
   private sbyte[][] getLocalSubrIndex() {
     if ((this.localSubrIndex == default!)) {
       this.localSubrIndex
-        = (sbyte[][])(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.privateDict,
+        = (sbyte[][])(global::DripSharp.Runtime.JavaCompat.MapGet(this.privateDict,
         "Subrs")!);
     }
     return this.localSubrIndex;
   }
 
   private object getProperty(string name) {
-    object topDictValue = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(base.TopDict,
+    object topDictValue = global::DripSharp.Runtime.JavaCompat.MapGet(base.TopDict,
       name);
     if ((topDictValue != default!)) {
       return topDictValue;
     }
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.privateDict, name);
+    return global::DripSharp.Runtime.JavaCompat.MapGet(this.privateDict, name);
   }
 
   private int getDefaultWidthX() {
@@ -137,7 +137,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
       global::System.IConvertible num
         = (global::System.IConvertible)(this.getProperty("defaultWidthX")!);
       this.defaultWidthX = ((num != default!)
-        ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(num) : 1000);
+        ? global::DripSharp.Runtime.JavaCompat.NumberIntValue(num) : 1000);
     }
     return this.defaultWidthX;
   }
@@ -147,7 +147,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
       global::System.IConvertible num
         = (global::System.IConvertible)(this.getProperty("nominalWidthX")!);
       this.nominalWidthX = ((num != default!)
-        ? global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NumberIntValue(num) : 0);
+        ? global::DripSharp.Runtime.JavaCompat.NumberIntValue(num) : 0);
     }
     return this.nominalWidthX;
   }
@@ -164,7 +164,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
     => (global::DripSharp.PdfCarton.Fonts.Encoding.Encoding)(this.GetEncoding());
 
   public CFFType1Font() {
-    this.privateDict = new global::DripSharp.PdfCarton.Runtime.Fonts.JavaLinkedHashMap<string,
+    this.privateDict = new global::DripSharp.Runtime.JavaLinkedHashMap<string,
       object>();
     this.charStringCache = new global::System.Collections.Concurrent.ConcurrentDictionary<int,
       global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString>();

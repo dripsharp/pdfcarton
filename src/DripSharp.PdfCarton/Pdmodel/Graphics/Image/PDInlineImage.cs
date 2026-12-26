@@ -242,12 +242,12 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.Pdmodel.Graphics
     return this.decodedData;
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetImage() {
+  public global::DripSharp.Runtime.PdfCartonImage GetImage() {
     return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.SampledImageReader.GetRGBImage(this,
       (global::DripSharp.PdfCarton.Cos.COSArray)default!);
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetImage(global::SkiaSharp.SKRectI region,
+  public global::DripSharp.Runtime.PdfCartonImage GetImage(global::SkiaSharp.SKRectI region,
     int subsampling) {
     return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.SampledImageReader.GetRGBImage(this,
       region, subsampling, (global::DripSharp.PdfCarton.Cos.COSArray)default!);
@@ -257,11 +257,11 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.Pdmodel.Graphics
     return global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.SampledImageReader.GetRawRaster(this);
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetRawImage() {
+  public global::DripSharp.Runtime.PdfCartonImage GetRawImage() {
     return this.GetColorSpace().ToRawImage(this.GetRawRaster());
   }
 
-  public global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage GetStencilImage(global::DripSharp.Runtime.JavaPaint paint) {
+  public global::DripSharp.Runtime.PdfCartonImage GetStencilImage(global::DripSharp.Runtime.JavaPaint paint) {
     if (!(this.IsStencil())) {
       throw new global::System.InvalidOperationException("Image is not a stencil");
     }

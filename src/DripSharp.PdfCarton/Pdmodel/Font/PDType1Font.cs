@@ -425,23 +425,23 @@ global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont {
     return ".notdef";
   }
 
-  public override global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPath(string name) {
+  public override global::DripSharp.Runtime.JavaPath2D GetPath(string name) {
     if ((global::DripSharp.Runtime.JavaCompat.Equals(name, ".notdef")
       && !(this.__field_isEmbedded))) {
-      return global::DripSharp.Runtime.PdfCartonFontCompat.CreatePath();
+      return global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
     } else {
       return this.genericFont.GetPath(this.getNameInFont(name));
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPath(int code) {
+  public virtual global::DripSharp.Runtime.JavaPath2D GetPath(int code) {
     string name = this.GetEncoding().GetName(code);
     return this.GetPath(name);
   }
 
-  public virtual global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetNormalizedPath(int code) {
+  public virtual global::DripSharp.Runtime.JavaPath2D GetNormalizedPath(int code) {
     string name = this.GetEncoding().GetName(code);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D path = this.GetPath(name);
+    global::DripSharp.Runtime.JavaPath2D path = this.GetPath(name);
     if ((path == default!)) {
       return this.GetPath(".notdef");
     }

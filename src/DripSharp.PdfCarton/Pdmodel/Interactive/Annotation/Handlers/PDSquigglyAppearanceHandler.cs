@@ -89,7 +89,7 @@ public class PDSquigglyAppearanceHandler
               - pathsArray[unchecked((i__117_22 * 8))])) / (float)height) * 40.0F) + 0.5F),
               (float)(13)));
             form.SetResources(new global::DripSharp.PdfCarton.Pdmodel.PDResources());
-            form.SetMatrix(global::DripSharp.Runtime.PdfCartonFontCompat.Translation((double)(0.5F),
+            form.SetMatrix(global::DripSharp.Runtime.PdfCartonPaths.Translation((double)(0.5F),
               (double)(0.5F)));
             cs.DrawForm(form); {
               global::DripSharp.PdfCarton.Pdmodel.PDFormContentStream formCS

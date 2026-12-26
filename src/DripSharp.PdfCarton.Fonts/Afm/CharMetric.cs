@@ -55,11 +55,11 @@ public class CharMetric {
   }
 
   public virtual void AddLigature(global::DripSharp.PdfCarton.Fonts.Afm.Ligature ligature) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.ligatures, ligature);
+    global::DripSharp.Runtime.JavaCompat.Add(this.ligatures, ligature);
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.Ligature> GetLigatures() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.ligatures);
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.ligatures);
   }
 
   public virtual string GetName() {

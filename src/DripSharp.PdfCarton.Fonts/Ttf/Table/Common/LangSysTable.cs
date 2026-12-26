@@ -42,7 +42,7 @@ public class LangSysTable {
   }
 
   public override string ToString() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat("LangSysTable[requiredFeatureIndex=%d]",
+    return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("LangSysTable[requiredFeatureIndex=%d]",
       this.requiredFeatureIndex);
   }
 }

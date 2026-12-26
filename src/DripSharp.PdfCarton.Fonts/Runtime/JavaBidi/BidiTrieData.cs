@@ -13,7 +13,7 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace DripSharp.PdfCarton.Runtime.Fonts;
+namespace DripSharp.Runtime;
 
 internal static class BiDiTrie
 {

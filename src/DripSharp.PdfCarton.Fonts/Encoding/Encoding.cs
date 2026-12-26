@@ -10,23 +10,23 @@ namespace DripSharp.PdfCarton.Fonts.Encoding;
 
 public abstract class Encoding {
   private readonly global::System.Collections.Generic.IDictionary<int, string> codeToName
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<int, string>(250);
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, string>(250);
 
   private readonly global::System.Collections.Generic.IDictionary<string, int> nameToCode
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string, int>(250);
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, int>(250);
 
   protected internal virtual void AddCharacterEncoding(int code, string name) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.codeToName, code, name);
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.nameToCode, name, code);
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.codeToName, code, name);
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.nameToCode, name, code);
   }
 
   public virtual int? GetCode(string name) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetNullable(this.nameToCode,
+    return global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.nameToCode,
       name);
   }
 
   public virtual string GetName(int code) {
-    string name = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.codeToName,
+    string name = global::DripSharp.Runtime.JavaCompat.MapGet(this.codeToName,
       code);
     if ((name != default!)) {
       return name;
@@ -35,7 +35,7 @@ public abstract class Encoding {
   }
 
   public virtual global::System.Collections.Generic.IDictionary<int, string> GetCodeToNameMap() {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableMap(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CastDictionary<int,
+    return global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
       string>(this.codeToName));
   }
 

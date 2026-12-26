@@ -33,7 +33,7 @@ public class XMPBasicJobTicketSchema : global::DripSharp.PdfCarton.Xmp.Schema.XM
   public virtual void AddJob(string id, string name, string url, string fieldPrefix) {
     if (((this.bagJobs != default!) && (fieldPrefix == default!))) {
       global::DripSharp.PdfCarton.Xmp.Type.JobType first
-        = (global::DripSharp.PdfCarton.Xmp.Type.JobType)(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ListGet(this.bagJobs.GetAllProperties(),
+        = (global::DripSharp.PdfCarton.Xmp.Type.JobType)(global::DripSharp.Runtime.JavaCompat.ListGet(this.bagJobs.GetAllProperties(),
         0)!);
       if ((first.GetPrefix() != default!)) {
         fieldPrefix = first.GetPrefix();
@@ -76,11 +76,11 @@ public class XMPBasicJobTicketSchema : global::DripSharp.PdfCarton.Xmp.Schema.XM
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Type.JobType>();
       foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField abstractField in tmp) {
         if ((abstractField is global::DripSharp.PdfCarton.Xmp.Type.JobType)) {
-          global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Add(layers,
+          global::DripSharp.Runtime.JavaCompat.Add(layers,
             (global::DripSharp.PdfCarton.Xmp.Type.JobType)(abstractField!));
         } else {
-          throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("Job expected and ",
-            global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ClassName(((object)(abstractField)).GetType(),
+          throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Job expected and ",
+            global::DripSharp.Runtime.JavaCompat.ClassName(((object)(abstractField)).GetType(),
             "DripSharp.PdfCarton.Xmp", "org.apache.xmpbox")), " found."));
         }
       }

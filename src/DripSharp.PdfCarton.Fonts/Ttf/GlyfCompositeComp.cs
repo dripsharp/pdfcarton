@@ -158,12 +158,12 @@ public class GlyfCompositeComp {
   }
 
   public virtual int ScaleX(int x, int y) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MathRoundFloat((float)((float)(((x
+    return global::DripSharp.Runtime.JavaCompat.MathRoundFloat((float)((float)(((x
       * this.xscale) + (y * this.scale10)))));
   }
 
   public virtual int ScaleY(int x, int y) {
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MathRoundFloat((float)((float)(((x
+    return global::DripSharp.Runtime.JavaCompat.MathRoundFloat((float)((float)(((x
       * this.scale01) + (y * this.yscale)))));
   }
 }

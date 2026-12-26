@@ -22,7 +22,7 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
 
   protected internal readonly global::System.Collections.Generic.IDictionary<string,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable> Tables
-    = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string,
+    = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable>();
 
   private readonly global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data = null!;
@@ -62,7 +62,7 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
   }
 
   internal virtual void addTable(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(this.Tables, table.GetTag(), table);
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.Tables, table.GetTag(), table);
   }
 
   public virtual global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable> GetTables() {
@@ -86,7 +86,7 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
 
   protected internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable GetTable(string tag) {
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.Tables, tag);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.Tables, tag);
     if (((table != default!) && !(table.GetInitialized()))) {
       this.readTable(table);
     }
@@ -183,7 +183,7 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
   internal virtual void readTableHeaders(string tag,
     global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders outHeaders) {
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table
-      = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGet(this.Tables, tag);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.Tables, tag);
     if ((table != default!)) {
       long currentPosition = this.data.GetCurrentPosition();
       this.data.Seek(table.GetOffset());
@@ -253,13 +253,13 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
         if ((psnames == default!)) {
           string[] names = ((post != default!) ? post.GetGlyphNames() : (string[])(default!));
           if ((names != default!)) {
-            psnames = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string,
+            psnames = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
               int>(names.Length);
             for (int i = 0; (i < names.Length); i++) {
-              global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapPut(psnames, names[i], i);
+              global::DripSharp.Runtime.JavaCompat.MapPut(psnames, names[i], i);
             }
           } else {
-            psnames = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.NewJavaDictionary<string,
+            psnames = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
               int>();
           }
           this.postScriptNames = psnames;
@@ -274,11 +274,11 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
 
   public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup GetUnicodeCmapLookup(bool isStrict) {
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable cmap = this.getUnicodeCmapImpl(isStrict);
-    if (!global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ListIsEmpty(this.enabledGsubFeatures)) {
+    if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.enabledGsubFeatures)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable table = this.GetGsub();
       if ((table != default!)) {
         return new global::DripSharp.PdfCarton.Fonts.Ttf.SubstitutingCmapLookup(cmap, table,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnmodifiableList(this.enabledGsubFeatures));
+          global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.enabledGsubFeatures));
       }
     }
     return cmap;
@@ -288,7 +288,7 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable cmapTable = this.GetCmap();
     if ((cmapTable == default!)) {
       if (isStrict) {
-        throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("The TrueType font ",
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The TrueType font ",
           this.GetName()), " does not contain a 'cmap' table"));
       } else {
         return default!;
@@ -333,12 +333,12 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     this.readPostScriptNames();
     if ((this.postScriptNames != default!)) {
       int? gid
-        = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.MapGetNullable(this.postScriptNames,
+        = global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.postScriptNames,
         name);
       if ((((gid != default!)
-        && (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(gid) > 0))
-        && (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Unbox(gid) < this.GetMaximumProfile().GetNumGlyphs()))) {
-        return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.UnboxObject<int>(gid);
+        && (global::DripSharp.Runtime.JavaCompat.Unbox(gid) > 0))
+        && (global::DripSharp.Runtime.JavaCompat.Unbox(gid) < this.GetMaximumProfile().GetNumGlyphs()))) {
+        return global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(gid);
       }
     }
     int uni = this.parseUniName(name);
@@ -346,8 +346,8 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
       global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmap = this.GetUnicodeCmapLookup(false);
       return cmap.GetGlyphId(uni);
     }
-    if (global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringMatches(name, "g\\d+")) {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(name.Substring(1), 10);
+    if (global::DripSharp.Runtime.JavaCompat.StringMatches(name, "g\\d+")) {
+      return global::DripSharp.Runtime.JavaCompat.ParseInt(name.Substring(1), 10);
     }
     return 0;
   }
@@ -364,14 +364,14 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
   }
 
   private int parseUniName(string name) {
-    if ((global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringStartsWith(name, "uni")
+    if ((global::DripSharp.Runtime.JavaCompat.StringStartsWith(name, "uni")
       && (name.Length == 7))) {
       int nameLength = name.Length;
       global::System.Text.StringBuilder uniStr = new global::System.Text.StringBuilder();
       try {
         for (int chPos = 3; (unchecked((chPos + 4)) <= nameLength); chPos += 4) {
           int codePoint
-            = global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ParseInt(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringSubstring(name,
+            = global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.Runtime.JavaCompat.StringSubstring(name,
             chPos, unchecked((chPos + 4))), 16);
           if (((codePoint <= 55295) || (codePoint >= 57344))) {
             uniStr.Append(unchecked((char)(unchecked((char)(codePoint)))));
@@ -381,19 +381,19 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
         if ((unicode.Length == 0)) {
           return unchecked(-1);
         }
-        return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CodePointAt(unicode, 0);
-      } catch (global::DripSharp.PdfCarton.Runtime.Fonts.JavaNumberFormatException) {
+        return global::DripSharp.Runtime.JavaCompat.CodePointAt(unicode, 0);
+      } catch (global::DripSharp.Runtime.JavaNumberFormatException) {
         return unchecked(-1);
       }
     }
     return unchecked(-1);
   }
 
-  public virtual global::DripSharp.PdfCarton.Runtime.Fonts.JavaPath2D GetPath(string name) {
+  public virtual global::DripSharp.Runtime.JavaPath2D GetPath(string name) {
     int gid = this.NameToGID(name);
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData glyph = this.GetGlyph().GetGlyph(gid);
     if ((glyph == default!)) {
-      return global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonFontCompat.CreatePath();
+      return global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
     } else {
       return glyph.GetPath();
     }
@@ -421,16 +421,16 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
 
   public virtual global::System.Collections.Generic.IList<global::System.IConvertible> GetFontMatrix() {
     float scale = ((float)1000.0F / this.GetUnitsPerEm());
-    return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.AsList<global::System.IConvertible>((0.001F
+    return global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>((0.001F
       * scale), 0, 0, (0.001F * scale), 0, 0);
   }
 
   public virtual void EnableGsubFeature(string featureTag) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Add(this.enabledGsubFeatures, featureTag);
+    global::DripSharp.Runtime.JavaCompat.Add(this.enabledGsubFeatures, featureTag);
   }
 
   public virtual void DisableGsubFeature(string featureTag) {
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.CollectionRemove(this.enabledGsubFeatures,
+    global::DripSharp.Runtime.JavaCompat.CollectionRemove(this.enabledGsubFeatures,
       featureTag);
   }
 
@@ -450,9 +450,9 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     } catch (global::System.IO.IOException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont.LOG,
         (global::System.Exception)e,
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf("Error getting the NamingTable for the font"));
-      return global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("(null - ",
-        global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.ExceptionMessage(e)), ")");
+        global::DripSharp.Runtime.JavaCompat.StringValueOf("Error getting the NamingTable for the font"));
+      return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("(null - ",
+        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), ")");
     }
   }
 

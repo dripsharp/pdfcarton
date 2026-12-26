@@ -33,7 +33,7 @@ public class KerningTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
         numSubtables = (int)(data.ReadUnsignedInt());
       } else {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.KerningTable.LOG,
-          global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.StringValueOf(global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.Concat("Skipped kerning table due to an unsupported kerning table version: ",
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Skipped kerning table due to an unsupported kerning table version: ",
           version)));
       }
     }

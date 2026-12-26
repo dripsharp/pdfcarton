@@ -53,24 +53,24 @@ public class PDInlineImageTest {
       (global::DripSharp.PdfCarton.Pdmodel.PDResources)default!);
     global::DripSharp.Runtime.JavaPaint paint
       = global::DripSharp.Runtime.PdfCartonFontCompat.ColorFromComponents(0, 0, 0);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage stencilImage
+    global::DripSharp.Runtime.PdfCartonImage stencilImage
       = inlineImage1.GetStencilImage(paint);
     global::DripSharp.Testing.JavaAssertions.Equal(width,
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(stencilImage), null);
     global::DripSharp.Testing.JavaAssertions.Equal(height,
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(stencilImage), null);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage stencilImage2
+    global::DripSharp.Runtime.PdfCartonImage stencilImage2
       = inlineImage2.GetStencilImage(paint);
     global::DripSharp.Testing.JavaAssertions.Equal(width,
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(stencilImage2), null);
     global::DripSharp.Testing.JavaAssertions.Equal(height,
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(stencilImage2), null);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image1 = inlineImage1.GetImage();
+    global::DripSharp.Runtime.PdfCartonImage image1 = inlineImage1.GetImage();
     global::DripSharp.Testing.JavaAssertions.Equal(width,
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(height,
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image1), null);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image2 = inlineImage2.GetImage();
+    global::DripSharp.Runtime.PdfCartonImage image2 = inlineImage2.GetImage();
     global::DripSharp.Testing.JavaAssertions.Equal(width,
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image2), null);
     global::DripSharp.Testing.JavaAssertions.Equal(height,
@@ -81,7 +81,7 @@ public class PDInlineImageTest {
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR,
       "/inline-grid1.png"))));
     global::DripSharp.Testing.JavaAssertions.True(writeOk, null);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim1
+    global::DripSharp.Runtime.PdfCartonImage bim1
       = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR,
       "/inline-grid1.png"))));
@@ -96,7 +96,7 @@ public class PDInlineImageTest {
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR,
       "/inline-grid2.png"))));
     global::DripSharp.Testing.JavaAssertions.True(writeOk, null);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim2
+    global::DripSharp.Runtime.PdfCartonImage bim2
       = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR,
       "/inline-grid2.png"))));
@@ -257,7 +257,7 @@ public class PDInlineImageTest {
       inlineImage.GetColorSpace(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(1, inlineImage.GetBitsPerComponent(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("tiff", inlineImage.GetSuffix(), null);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim = inlineImage.GetImage();
+    global::DripSharp.Runtime.PdfCartonImage bim = inlineImage.GetImage();
     global::DripSharp.Testing.JavaAssertions.Equal(width,
       global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim), null);
     global::DripSharp.Testing.JavaAssertions.Equal(height,

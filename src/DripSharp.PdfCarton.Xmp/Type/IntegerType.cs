@@ -23,20 +23,20 @@ public class IntegerType : global::DripSharp.PdfCarton.Xmp.Type.AbstractSimplePr
 
   public override void SetValue(object value) {
     if ((value is int)) {
-      this.integerValue = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Unbox((int?)value);
+      this.integerValue = global::DripSharp.Runtime.JavaCompat.Unbox((int?)value);
     } else {
       if ((value is string)) {
         this.integerValue
-          = global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.ParseInt((string)(value!), 10);
+          = global::DripSharp.Runtime.JavaCompat.ParseInt((string)(value!), 10);
       } else {
-        throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.Concat("Value given is not allowed for the Integer type: ",
+        throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Value given is not allowed for the Integer type: ",
           value));
       }
     }
   }
 
   public override string GetStringValue() {
-    return global::DripSharp.PdfCarton.Runtime.Xmp.JavaCompat.StringValueOf(this.integerValue);
+    return global::DripSharp.Runtime.JavaCompat.StringValueOf(this.integerValue);
   }
 
   static IntegerType() {

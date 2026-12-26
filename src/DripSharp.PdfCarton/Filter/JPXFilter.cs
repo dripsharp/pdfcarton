@@ -15,7 +15,7 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filter.Filter {
     global::DripSharp.PdfCarton.Filter.DecodeResult result
       = new global::DripSharp.PdfCarton.Filter.DecodeResult(new global::DripSharp.PdfCarton.Cos.COSDictionary());
     result.GetParameters().AddAll(parameters);
-    global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image = this.readJPX(encoded, options,
+    global::DripSharp.Runtime.PdfCartonImage image = this.readJPX(encoded, options,
       result);
     global::DripSharp.Runtime.JavaRaster raster
       = global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(image);
@@ -63,7 +63,7 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filter.Filter {
       global::DripSharp.PdfCarton.Filter.DecodeOptions.Default);
   }
 
-  private global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage readJPX(global::System.IO.Stream input,
+  private global::DripSharp.Runtime.PdfCartonImage readJPX(global::System.IO.Stream input,
     global::DripSharp.PdfCarton.Filter.DecodeOptions options,
     global::DripSharp.PdfCarton.Filter.DecodeResult result) {
     global::DripSharp.Runtime.JavaImageReader reader
@@ -80,7 +80,7 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filter.Filter {
           irp.SetSourceSubsampling(options.GetSubsamplingX(), options.GetSubsamplingY(),
             options.GetSubsamplingOffsetX(), options.GetSubsamplingOffsetY());
           options.setFilterSubsampled(true);
-          global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage image;
+          global::DripSharp.Runtime.PdfCartonImage image;
           try {
             image = reader.Read(0, irp);
           } catch (global::System.Exception e) when (e is not global::System.TypeInitializationException) {
@@ -109,14 +109,14 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filter.Filter {
               if (((global::DripSharp.Runtime.PdfCartonFontCompat.GetTransparency(image)
                 == global::DripSharp.Runtime.PdfCartonTransparency.TRANSLUCENT)
                 && (parameters.GetInt(global::DripSharp.PdfCarton.Cos.COSName.SmaskInData) > 0))) {
-                global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage smask
+                global::DripSharp.Runtime.PdfCartonImage smask
                   = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
                   global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image),
                   global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_BYTE_GRAY);
                 global::DripSharp.Runtime.PdfCartonFontCompat.SetImageData(smask,
                   global::DripSharp.Runtime.PdfCartonFontCompat.GetAlphaRaster(image));
                 result.setJPXSMask(smask);
-                global::DripSharp.PdfCarton.Runtime.Fonts.PdfCartonImage bim
+                global::DripSharp.Runtime.PdfCartonImage bim
                   = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(image),
                   global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(image),
                   global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB);

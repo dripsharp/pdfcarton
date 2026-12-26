@@ -14,7 +14,7 @@ public class CIDKeyedType2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Typ
   public CIDKeyedType2CharString(global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader font,
     string fontName, int cid, int gid, global::System.Collections.Generic.IList<object> sequence,
     int defaultWidthX, int nomWidthX) : base(font, fontName,
-    global::DripSharp.PdfCarton.Runtime.Fonts.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
+    global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.InvariantCulture,
     "%04x", cid), gid, sequence, defaultWidthX, nomWidthX) {
     this.cid = cid;
   }
