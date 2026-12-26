@@ -3351,6 +3351,13 @@ class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, JavaMapValueUpda
         set => Put(RequireKey(key), RequireValue(value));
     }
 
+    /// <summary>Finds the stored key that equals this one.</summary>
+    internal bool TryGetKey(K key, out K stored) {
+        var entry = Find(key);
+        stored = entry is null ? default! : entry.Key;
+        return entry is not null;
+    }
+
     internal V Get(K key) {
         var entry = Find(key);
         if (entry is null) {

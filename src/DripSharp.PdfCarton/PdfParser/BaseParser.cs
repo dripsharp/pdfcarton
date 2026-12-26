@@ -48,8 +48,6 @@ public abstract class BaseParser {
         return this.byteBuffer;
     }
 
-    readonly IDictionary<long, COSObjectKey> keyCache = JavaCompat.NewJavaDictionary<long, COSObjectKey>();
-
     static BaseParser() {
         LOG = PdfCartonLogger.For(typeof(BaseParser));
         MAX_LENGTH_LONG = JavaCompat.StringValueOf(long.MaxValue).Length;
@@ -141,18 +139,8 @@ public abstract class BaseParser {
     }
 
     protected internal virtual COSObjectKey GetObjectKey(long num, int gen) {
-        if (this.Document == null || this.Document.XrefTable.Count == 0) {
-            return new COSObjectKey(num, gen);
-        }
-        var xrefTable = this.Document.XrefTable;
-        if (xrefTable.Count > this.keyCache.Count) {
-            foreach (var key in JavaCompat.MapKeySet(xrefTable)) {
-                JavaCompat.MapPutIfAbsent(this.keyCache, key.InternalHash, key);
-            }
-        }
-        var internalHashCode = COSObjectKey.ComputeInternalHash(num, gen);
-        var foundKey = JavaCompat.MapGet(this.keyCache, internalHashCode);
-        return foundKey != null ? foundKey : new COSObjectKey(num, gen);
+        var key = new COSObjectKey(num, gen);
+        return this.Document == null ? key : this.Document.FindKey(key);
     }
 
     COSBase ParseCOSDictionaryValue() {
