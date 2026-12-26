@@ -51,6 +51,7 @@ PdfCartonSettings.LoggerFactory = loggerFactory; // Microsoft.Extensions.Logging
 PdfCartonSettings.MaxImagePixels = 180_000_000;        // width x height of an image in a PDF
 PdfCartonSettings.MaxPagePixels = 180_000_000;         // width x height of a rendered page
 PdfCartonSettings.MaxDecodedStreamBytes = 100_000_000; // a compressed stream, once decoded
+PdfCartonSettings.MaxPages = 100_000;                  // pages in a PDF
 PdfCartonSettings.MaxPageTime = TimeSpan.FromMinutes(2); // rendering a page, or extracting its text
 PdfCartonSettings.MaxPageCharacters = 1_000_000;       // text extraction from a page
 ```
@@ -59,12 +60,13 @@ A file of a few kilobytes can ask for gigabytes of memory, by declaring a huge i
 
 - Rendering leaves out images and page contents that are over a limit, logs a warning and draws the rest. Reading one directly, or rendering a page that is too large, throws an `IOException` that names the setting.
 - A stream may always decode to 20 times its compressed size, so large attachments still open. An image may also decode to what its width and height need.
+- A PDF with too many pages does not load. Lower this limit if you only expect small documents.
 - A page that takes too long, or has too many characters, ends with an `IOException` that names the setting. The next page starts with the full time again.
 - A file that nests too deeply, or without end, throws an `InsufficientExecutionStackException`. A stack overflow would end the whole process.
 
 What the limits do not cover:
 
-- They are for each page, not for the whole file. A file can have any number of pages, so limit how many you read.
+- Time, characters and pixels are limited for each page, not for the whole file. The longest a file can take is `MaxPages` times `MaxPageTime`, which is months with the default limits.
 - The time is checked between steps. One step, such as filling a path with millions of points, can run several seconds over.
 - There is no time limit on loading, saving, merging or splitting a file.
 - With the default limits, a single page can still take up to about 4 GB. If memory is short, set lower ones.

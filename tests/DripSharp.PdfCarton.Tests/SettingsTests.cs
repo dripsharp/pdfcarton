@@ -10,6 +10,7 @@ using DripSharp.PdfCarton.Pdmodel.Common;
 using DripSharp.PdfCarton.Pdmodel.Graphics.Color;
 using DripSharp.PdfCarton.Pdmodel.Graphics.Image;
 using DripSharp.PdfCarton.Rendering;
+using DripSharp.PdfCarton.Text;
 using DripSharp.Runtime.Codecs.Jbig2;
 using Microsoft.Extensions.Logging;
 using SkiaSharp;
@@ -30,8 +31,75 @@ public sealed class SettingsTests : IDisposable
         PdfCartonSettings.MaxImagePixels = PdfCartonSettings.DefaultMaxImagePixels;
         PdfCartonSettings.MaxPagePixels = PdfCartonSettings.DefaultMaxPagePixels;
         PdfCartonSettings.MaxDecodedStreamBytes = PdfCartonSettings.DefaultMaxDecodedStreamBytes;
+        PdfCartonSettings.MaxPages = PdfCartonSettings.DefaultMaxPages;
         PdfCartonSettings.MaxPageTime = PdfCartonSettings.DefaultMaxPageTime;
         PdfCartonSettings.MaxPageCharacters = PdfCartonSettings.DefaultMaxPageCharacters;
+    }
+
+    [Fact]
+    public void AFileWithTooManyPagesIsNotLoaded()
+    {
+        var pdf = PagesOfOne(4, claimed: 4);
+
+        Assert.Equal(100_000, PdfCartonSettings.MaxPages);
+        PdfCartonSettings.MaxPages = 3;
+        var error = Assert.ThrowsAny<IOException>(() => Loader.LoadPDF(pdf));
+        Assert.Equal("PDF has more than 3 pages; raise PdfCartonSettings.MaxPages to allow it.", error.Message);
+        PdfCartonSettings.MaxPages = 4;
+        Loader.LoadPDF(pdf).Dispose();
+        PdfCartonSettings.MaxPages = null;
+        Assert.Null(PdfCartonSettings.MaxPages);
+        Loader.LoadPDF(pdf).Dispose();
+        Assert.Throws<ArgumentOutOfRangeException>(() => PdfCartonSettings.MaxPages = 0);
+    }
+
+    // Some damaged files claim hundreds of millions.
+    [Fact]
+    public void PagesThatDoNotExistAreNotCounted()
+    {
+        PdfCartonSettings.MaxPages = 4;
+
+        using var document = Loader.LoadPDF(PagesOfOne(4, claimed: 213_804_087));
+
+        Assert.Equal(4, document.GetPages().Count());
+    }
+
+    [Fact]
+    public void GoingThroughMorePagesThanTheFileClaimsEndsAtTheLimit()
+    {
+        PdfCartonSettings.MaxPages = 3;
+        using var document = Loader.LoadPDF(PagesOfOne(4, claimed: 1));
+
+        Assert.ThrowsAny<IOException>(() => document.GetPages().Count());
+        Assert.ThrowsAny<IOException>(() => new PDFTextStripper().GetText(document));
+        PdfCartonSettings.MaxPages = 4;
+        Assert.Equal(4, document.GetPages().Count());
+    }
+
+    [Fact]
+    public void ADocumentYouMakeCanHaveAnyNumberOfPages()
+    {
+        PdfCartonSettings.MaxPages = 3;
+        using var document = Loader.LoadPDF(PagesOfOne(3, claimed: 3));
+        document.AddPage(new PDPage());
+
+        Assert.Equal(4, document.GetPages().Count());
+        document.Save(new MemoryStream());
+    }
+
+    /// <summary>A file that lists the same page over and over.</summary>
+    private static sbyte[] PagesOfOne(int count, int claimed)
+    {
+        using var document = new PDDocument();
+        var page = new PDPage(new PDRectangle(9, 9));
+        document.AddPage(page);
+        var pages = document.GetPages().GetCOSObject();
+        for (var i = 1; i < count; i++)
+            pages.GetCOSArray(COSName.Kids).Add(page.GetCOSObject());
+        pages.SetInt(COSName.Count, claimed);
+        using var saved = new MemoryStream();
+        document.Save(saved);
+        return (sbyte[])(Array)saved.ToArray();
     }
 
     // HostileFileTests covers what these two do.

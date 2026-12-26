@@ -32,6 +32,9 @@ public static class PdfCartonSettings
     /// <summary>The value <see cref="MaxPageCharacters"/> starts with: 1 million.</summary>
     public const long DefaultMaxPageCharacters = 1_000_000;
 
+    /// <summary>The value <see cref="MaxPages"/> starts with: 100 thousand.</summary>
+    public const int DefaultMaxPages = 100_000;
+
     /// <summary>The value <see cref="MaxPageTime"/> starts with: 2 minutes.</summary>
     public static readonly TimeSpan DefaultMaxPageTime = TimeSpan.FromMinutes(2);
 
@@ -46,6 +49,7 @@ public static class PdfCartonSettings
     private static long maxDecodedStreamBytes = DefaultMaxDecodedStreamBytes;
     private static long maxPageCharacters = DefaultMaxPageCharacters;
     private static long maxPageTicks = DefaultMaxPageTime.Ticks;
+    private static long maxPages = DefaultMaxPages;
 
     /// <summary>
     /// Where PdfCarton's log messages go, such as the reason an image or a font
@@ -143,6 +147,22 @@ public static class PdfCartonSettings
         set => Set(ref maxPageCharacters, value);
     }
 
+    /// <summary>
+    /// The most pages a PDF may have, or null for no limit. Loading one with more
+    /// throws an <see cref="IOException"/>. The other limits are for a single page, and
+    /// a small file can list the same page any number of times.
+    /// </summary>
+    /// <remarks>
+    /// Pages you add to a document yourself are not limited. A damaged file can hide
+    /// how many pages it has; going through them then throws, instead of loading.
+    /// </remarks>
+    /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
+    public static int? MaxPages
+    {
+        get => (int?)Get(ref maxPages);
+        set => Set(ref maxPages, value);
+    }
+
     private static long? Get(ref long setting)
     {
         var value = Interlocked.Read(ref setting);
@@ -164,6 +184,13 @@ public static class PdfCartonSettings
     /// <summary>What a page may take, in milliseconds; uint.MaxValue when there is no limit.</summary>
     internal static uint AllowedPageMilliseconds =>
         (uint)Math.Min(uint.MaxValue, Interlocked.Read(ref maxPageTicks) / TimeSpan.TicksPerMillisecond);
+
+    /// <summary>How many pages a file may have; long.MaxValue when there is no limit.</summary>
+    internal static long AllowedPages => Interlocked.Read(ref maxPages);
+
+    internal static IOException TooManyPages() =>
+        new LimitExceededException(FormattableString.Invariant(
+            $"PDF has more than {AllowedPages} pages; raise {nameof(PdfCartonSettings)}.{nameof(MaxPages)} to allow it."));
 
     /// <summary>Throws when a page has more characters than allowed.</summary>
     internal static void CheckPageCharacters(long characters)

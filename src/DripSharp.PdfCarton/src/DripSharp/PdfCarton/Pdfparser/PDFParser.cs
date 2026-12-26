@@ -49,6 +49,11 @@ public class PDFParser : global::DripSharp.PdfCarton.Pdfparser.COSParser {
     this.CheckPages(root);
     base.Document.SetDecrypted();
     base.InitialParseDone = true;
+    global::DripSharp.PdfCarton.Cos.COSDictionary pages
+      = root.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Pages);
+    if ((pages != default!)) {
+      new global::DripSharp.PdfCarton.Pdmodel.PDPageTree(pages).CheckNumberOfPages();
+    }
   }
 
   public virtual global::DripSharp.PdfCarton.Pdmodel.PDDocument Parse() {
