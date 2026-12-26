@@ -4,35 +4,36 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
-using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.PdModel.Graphics.State;
 
-internal static class Program
-{
-    private static readonly List<string> Observations = new();
-    private static string exchange = null!;
+static class Program {
+    static readonly List<string> Observations = new();
+    static string exchange = null!;
 
-    private static int Main(string[] args)
-    {
-        try
-        {
-            if (args.Length is < 2 or > 3)
+    static int Main(string[] args) {
+        try {
+            if (args.Length is < 2 or > 3) {
                 throw new ArgumentException(
-                    "Expected output trace, exchange directory, and optional --write-only.");
-            if (args.Length == 3 && args[2] != "--write-only")
+                    "Expected output trace, exchange directory, and optional --write-only."
+                );
+            }
+            if (args.Length == 3 && args[2] != "--write-only") {
                 throw new ArgumentException("The only supported probe mode is --write-only.");
+            }
 
             var output = args[0];
             exchange = args[1];
             Directory.CreateDirectory(exchange);
             WriteRepresentative(Path.Combine(exchange, "dotnet-lifecycle.pdf"));
-            if (args.Length == 3)
+            if (args.Length == 3) {
                 return 0;
+            }
 
             ObserveCatalogAndInformation();
             ObservePageInheritance();
@@ -43,23 +44,18 @@ internal static class Program
             ObserveImport();
             ObserveScratchAndStreamLifetime();
             ObserveLifecycleFailures();
-            ObservePublicDocumentIo(
-                Path.Combine(exchange, "dotnet-lifecycle.pdf"));
-            ObserveCrossRuntimeReopen(
-                Path.Combine(exchange, "java-lifecycle.pdf"));
+            ObservePublicDocumentIo(Path.Combine(exchange, "dotnet-lifecycle.pdf"));
+            ObserveCrossRuntimeReopen(Path.Combine(exchange, "java-lifecycle.pdf"));
 
             File.WriteAllLines(output, Observations, new UTF8Encoding(false));
             return 0;
-        }
-        catch (Exception error)
-        {
+        } catch (Exception error) {
             Console.Error.WriteLine(error);
             return 1;
         }
     }
 
-    private static void WriteRepresentative(string path)
-    {
+    static void WriteRepresentative(string path) {
         using var document = new PDDocument();
         var info = document.DocumentInformation;
         info.Title = "Lifecycle Contract";
@@ -74,8 +70,11 @@ internal static class Program
         first.Rotation = 90;
         document.AddPage(first);
         using (var content = new PDPageContentStream(
-                   document, first, PDPageContentStream.AppendMode.Overwrite, false))
-        {
+            document,
+            first,
+            PDPageContentStream.AppendMode.Overwrite,
+            false
+        )) {
             content.AppendRawCommands("0 0 m\n10 10 l\nS\n");
         }
 
@@ -85,8 +84,7 @@ internal static class Program
         document.Save(new FileInfo(path), CompressParameters.NoCompression);
     }
 
-    private static void ObserveCatalogAndInformation()
-    {
+    static void ObserveCatalogAndInformation() {
         using var document = new PDDocument();
         var catalog = document.DocumentCatalog;
         var catalogAgain = document.DocumentCatalog;
@@ -98,14 +96,16 @@ internal static class Program
             catalog.COSObject.GetCOSName(COSName.Type)?.Value,
             pages.COSObject.GetCOSName(COSName.Type)?.Value,
             pages.Count,
-            document.NumberOfPages);
+            document.NumberOfPages
+        );
 
         catalog.Language = "fr-CA";
         Observe(
             "catalog",
             "mutation",
             catalog.Language,
-            ReferenceEquals(pages.COSObject, document.Pages.COSObject));
+            ReferenceEquals(pages.COSObject, document.Pages.COSObject)
+        );
 
         var info = document.DocumentInformation;
         info.Title = "Title";
@@ -116,8 +116,7 @@ internal static class Program
         info.Producer = "Producer";
         info.SetCustomMetadataValue("Custom", "Value");
         info.Trapped = "True";
-        var date =
-            new DateTimeOffset(2021, 2, 3, 4, 5, 6, TimeSpan.FromHours(5.5));
+        var date = new DateTimeOffset(2021, 2, 3, 4, 5, 6, TimeSpan.FromHours(5.5));
         info.CreationDate = date;
         info.ModificationDate = date.AddMinutes(7);
         var creationDate = info.CreationDate
@@ -140,7 +139,8 @@ internal static class Program
             creationDate.Offset.TotalMinutes,
             modificationDate.ToUnixTimeMilliseconds(),
             modificationDate.Offset.TotalMinutes,
-            string.Join(",", info.MetadataKeys.OrderBy(value => value)));
+            string.Join(",", info.MetadataKeys.OrderBy(value => value))
+        );
 
         info.Title = null!;
         info.SetCustomMetadataValue("Custom", null!);
@@ -151,14 +151,16 @@ internal static class Program
             info.Title is null,
             info.GetCustomMetadataValue("Custom") is null,
             info.Trapped is null,
-            Fails<ArgumentException>(() => info.Trapped = "Maybe"));
+            Fails<ArgumentException>(() => info.Trapped = "Maybe")
+        );
 
         Observe(
             "document-version",
             "upgrade-and-downgrade",
             document.Version,
             document.Document.Version,
-            catalog.Version);
+            catalog.Version
+        );
         document.Version = 1.3f;
         var afterDowngrade = document.Version;
         document.Version = 1.7f;
@@ -168,11 +170,11 @@ internal static class Program
             afterDowngrade,
             document.Version,
             document.Document.Version,
-            catalog.Version);
+            catalog.Version
+        );
     }
 
-    private static void ObservePageInheritance()
-    {
+    static void ObservePageInheritance() {
         var parent = new COSDictionary();
         parent.SetItem(COSName.Type, COSName.Pages);
         parent.SetItem(COSName.MediaBox, new PDRectangle(10, 20, 300, 400));
@@ -199,7 +201,8 @@ internal static class Program
             crop.Width,
             crop.Height,
             page.Rotation,
-            ReferenceEquals(resourceDictionary, page.Resources.COSObject));
+            ReferenceEquals(resourceDictionary, page.Resources.COSObject)
+        );
 
         var cyclePage = new COSDictionary();
         cyclePage.SetItem(COSName.Type, COSName.Page);
@@ -213,11 +216,11 @@ internal static class Program
             "cycle-and-default",
             loopPage.Resources is null,
             loopPage.MediaBox.Width,
-            loopPage.MediaBox.Height);
+            loopPage.MediaBox.Height
+        );
     }
 
-    private static void ObservePageTreeMutation()
-    {
+    static void ObservePageTreeMutation() {
         using var document = new PDDocument();
         var one = NamedPage("one");
         var two = NamedPage("two");
@@ -237,7 +240,8 @@ internal static class Program
             document.Pages.IndexOf(three),
             document.Pages.IndexOf(two),
             document.Pages.IndexOf(four),
-            document.Pages.IndexOf(new PDPage()));
+            document.Pages.IndexOf(new PDPage())
+        );
 
         document.RemovePage(three);
         document.RemovePage(0);
@@ -246,12 +250,11 @@ internal static class Program
             "remove",
             document.NumberOfPages,
             PageOrder(document.Pages),
-            document.GetPage(0).COSObject
-                .GetString(COSName.GetPDFName("Probe")));
+            document.GetPage(0).COSObject.GetString(COSName.GetPDFName("Probe"))
+        );
     }
 
-    private static void ObserveMalformedPageTrees()
-    {
+    static void ObserveMalformedPageTrees() {
         var root = PageTreeRoot(3);
         var kids = root.GetCOSArray(COSName.Kids);
         kids.Add((COSBase)null!);
@@ -265,7 +268,8 @@ internal static class Program
             "null-nondictionary-invalid-type",
             PageOrder(malformed),
             kids.GetObject(0) is COSDictionary,
-            malformed.Get(0).COSObject.GetCOSName(COSName.Type)?.Value);
+            malformed.Get(0).COSObject.GetCOSName(COSName.Type)?.Value
+        );
 
         var cycleRoot = PageTreeRoot(1);
         var child = PageTreeRoot(1);
@@ -276,7 +280,8 @@ internal static class Program
             "page-tree-malformed",
             "cycle",
             PageOrder(cyclic),
-            Fails<InvalidOperationException>(() => cyclic.Get(0)));
+            Fails<InvalidOperationException>(() => cyclic.Get(0))
+        );
 
         var empty = new PDPageTree();
         Observe(
@@ -284,11 +289,11 @@ internal static class Program
             "bounds-iterator-constructor",
             Fails<ArgumentOutOfRangeException>(() => empty.Get(-1)),
             Fails<ArgumentOutOfRangeException>(() => empty.Get(0)),
-            Fails<ArgumentException>(() => new PDPageTree(null!)));
+            Fails<ArgumentException>(() => new PDPageTree(null!))
+        );
     }
 
-    private static void ObserveResources()
-    {
+    static void ObserveResources() {
         var resources = new PDResources();
         var firstState = new PDExtendedGraphicsState();
         firstState.LineWidth = 2.5f;
@@ -303,9 +308,9 @@ internal static class Program
             secondName.Value,
             string.Join(
                 ",",
-                resources.ExtGStateNames
-                    .Select(name => name.Value)
-                    .OrderBy(name => name)));
+                resources.ExtGStateNames.Select(name => name.Value).OrderBy(name => name)
+            )
+        );
 
         var indirectDictionary = new COSDictionary();
         indirectDictionary.SetFloat(COSName.Lw, 4.5f);
@@ -327,7 +332,8 @@ internal static class Program
             ReferenceEquals(loadedFirst, loadedSecond),
             ReferenceEquals(loadedFirst, removed),
             !ReferenceEquals(loadedFirst, loadedThird),
-            loadedThird.LineWidth);
+            loadedThird.LineWidth
+        );
 
         using var document = new PDDocument();
         var customCache = new DefaultResourceCache(false);
@@ -339,27 +345,37 @@ internal static class Program
             "document-page-cache",
             ReferenceEquals(customCache, document.ResourceCache),
             page.ResourceCache is null,
-            ReferenceEquals(customCache, document.GetPage(0).ResourceCache));
+            ReferenceEquals(customCache, document.GetPage(0).ResourceCache)
+        );
     }
 
-    private static void ObserveContentStreams()
-    {
+    static void ObserveContentStreams() {
         using var document = new PDDocument();
         var page = new PDPage();
         document.AddPage(page);
         var overwrite = new PDPageContentStream(
-            document, page, PDPageContentStream.AppendMode.Overwrite, false);
+            document,
+            page,
+            PDPageContentStream.AppendMode.Overwrite,
+            false
+        );
         overwrite.AppendRawCommands("0 0 m\n");
         overwrite.Dispose();
         overwrite.Dispose();
         using (var append = new PDPageContentStream(
-                   document, page, PDPageContentStream.AppendMode.Append, false))
-        {
+            document,
+            page,
+            PDPageContentStream.AppendMode.Append,
+            false
+        )) {
             append.AppendRawCommands("1 1 l\n");
         }
         using (var prepend = new PDPageContentStream(
-                   document, page, PDPageContentStream.AppendMode.Prepend, false))
-        {
+            document,
+            page,
+            PDPageContentStream.AppendMode.Prepend,
+            false
+        )) {
             prepend.AppendRawCommands("q\n");
         }
         Observe(
@@ -368,54 +384,45 @@ internal static class Program
             page.HasContents,
             CountContentStreams(page),
             CollapseWhitespace(ReadAll(page.GetContents())),
-            page.Resources is not null);
+            page.Resources is not null
+        );
 
         using var invalidContent = new PDPageContentStream(
-            document, new PDPage(), PDPageContentStream.AppendMode.Overwrite, false);
+            document,
+            new PDPage(),
+            PDPageContentStream.AppendMode.Overwrite,
+            false
+        );
         var invalidColor =
-            Fails<ArgumentException>(
-                () => invalidContent.SetNonStrokingColor(1.1f, 0, 0));
+            Fails<ArgumentException>(() => invalidContent.SetNonStrokingColor(1.1f, 0, 0));
         invalidContent.BeginText();
-        var invalidPath =
-            Fails<InvalidOperationException>(() => invalidContent.MoveTo(0, 0));
-        var nestedText =
-            Fails<InvalidOperationException>(() => invalidContent.BeginText());
+        var invalidPath = Fails<InvalidOperationException>(() => invalidContent.MoveTo(0, 0));
+        var nestedText = Fails<InvalidOperationException>(() => invalidContent.BeginText());
         invalidContent.EndText();
-        Observe(
-            "content-error",
-            "validation-and-text-mode",
-            invalidColor,
-            invalidPath,
-            nestedText);
+        Observe("content-error", "validation-and-text-mode", invalidColor, invalidPath, nestedText);
 
         var emptyPage = new PDPage();
         using var emptyContents = emptyPage.GetContents();
-        Observe(
-            "content-stream",
-            "missing",
-            emptyPage.HasContents,
-            ReadAll(emptyContents).Length);
+        Observe("content-stream", "missing", emptyPage.HasContents, ReadAll(emptyContents).Length);
     }
 
-    private static void ObserveImport()
-    {
+    static void ObserveImport() {
         using var source = new PDDocument();
         var sourcePage = new PDPage(new PDRectangle(210, 310));
         sourcePage.CropBox = new PDRectangle(10, 20, 180, 260);
         sourcePage.Rotation = 270;
         source.AddPage(sourcePage);
         using (var content = new PDPageContentStream(
-                   source,
-                   sourcePage,
-                   PDPageContentStream.AppendMode.Overwrite,
-                   false))
-        {
+            source,
+            sourcePage,
+            PDPageContentStream.AppendMode.Overwrite,
+            false
+        )) {
             content.AppendRawCommands("2 3 m\n");
         }
         var inheritedResources = new PDResources();
         inheritedResources.Add(new PDExtendedGraphicsState());
-        source.Pages.COSObject
-            .SetItem(COSName.Resources, inheritedResources);
+        source.Pages.COSObject.SetItem(COSName.Resources, inheritedResources);
         var inheritedPage = new PDPage();
         source.AddPage(inheritedPage);
 
@@ -432,30 +439,27 @@ internal static class Program
             imported.Rotation,
             CollapseWhitespace(ReadAll(imported.GetContents())),
             imported.COSObject.ContainsKey(COSName.Parent),
-            ReferenceEquals(
-                destination.ResourceCache, imported.ResourceCache));
+            ReferenceEquals(destination.ResourceCache, imported.ResourceCache)
+        );
         Observe(
             "import",
             "inherited-resource-policy",
             inheritedPage.Resources is not null,
             !inheritedPage.COSObject.ContainsKey(COSName.Resources),
             destination.ImportPage(inheritedPage).Resources is null,
-            destination.NumberOfPages);
+            destination.NumberOfPages
+        );
     }
 
-    private static void ObserveScratchAndStreamLifetime()
-    {
-        var payload = Enumerable.Range(0, 131_072)
-            .Select(index => unchecked((byte)(index * 31)))
-            .ToArray();
+    static void ObserveScratchAndStreamLifetime() {
+        var payload = Enumerable.Range(0, 131_072).Select(index => (byte)(index * 31)).ToArray();
         var input = new TrackingMemoryStream(payload);
         byte[] saved;
         var scratch = new PDDocument(IOUtils.CreateTempFileOnlyStreamCache());
         var page = new PDPage();
         page.SetContents(new PDStream(scratch, input));
         scratch.AddPage(page);
-        using (var output = new MemoryStream())
-        {
+        using (var output = new MemoryStream()) {
             scratch.Save(output, CompressParameters.NoCompression);
             saved = output.ToArray();
         }
@@ -467,16 +471,12 @@ internal static class Program
             input.Closed,
             saved.Length > payload.Length,
             scratchClosedBefore,
-            scratch.Document.IsClosed);
+            scratch.Document.IsClosed
+        );
 
-        using (var reopened = Loader.LoadPDF(ToSigned(saved)))
-        {
+        using (var reopened = Loader.LoadPDF(ToSigned(saved))) {
             using var contents = reopened.GetPage(0).GetContents();
-            Observe(
-                "scratch-storage",
-                "reopen",
-                reopened.NumberOfPages,
-                ReadAll(contents).Length);
+            Observe("scratch-storage", "reopen", reopened.NumberOfPages, ReadAll(contents).Length);
         }
 
         using var document = new PDDocument();
@@ -485,56 +485,46 @@ internal static class Program
         document.Save(saveOutput, CompressParameters.NoCompression);
         var openAfterSave = !saveOutput.Closed && saveOutput.CanWrite;
         saveOutput.Dispose();
-        Observe(
-            "stream-lifetime",
-            "input-output-ownership",
-            input.Closed,
-            openAfterSave);
+        Observe("stream-lifetime", "input-output-ownership", input.Closed, openAfterSave);
     }
 
-    private static void ObserveLifecycleFailures()
-    {
+    static void ObserveLifecycleFailures() {
         var document = new PDDocument();
         document.AddPage(new PDPage());
         var incrementalFailure =
-            Fails<InvalidOperationException>(
-                () => document.SaveIncremental(new MemoryStream()));
+            Fails<InvalidOperationException>(() => document.SaveIncremental(new MemoryStream()));
         document.Dispose();
         document.Dispose();
         var closed = document.Document.IsClosed;
-        var saveFailure =
-            Fails<IOException>(() => document.Save(new MemoryStream()));
+        var saveFailure = Fails<IOException>(() => document.Save(new MemoryStream()));
         Observe(
             "document-lifecycle",
             "close-and-save-failures",
             closed,
             incrementalFailure,
-            saveFailure);
+            saveFailure
+        );
 
         var invalidBytes = Encoding.UTF8.GetBytes("<script language='JavaScript'>");
-        var byteFailure =
-            Fails<IOException>(() => Loader.LoadPDF(ToSigned(invalidBytes)));
+        var byteFailure = Fails<IOException>(() => Loader.LoadPDF(ToSigned(invalidBytes)));
         var invalidPath = Path.Combine(exchange, "invalid-dotnet.pdf");
         File.WriteAllBytes(invalidPath, invalidBytes);
-        var fileFailure =
-            Fails<IOException>(() => Loader.LoadPDF(new FileInfo(invalidPath)));
+        var fileFailure = Fails<IOException>(() => Loader.LoadPDF(new FileInfo(invalidPath)));
         File.Delete(invalidPath);
         Observe(
             "loader-error",
             "invalid-byte-and-file",
             byteFailure,
             fileFailure,
-            !File.Exists(invalidPath));
+            !File.Exists(invalidPath)
+        );
     }
 
-    private static void ObservePublicDocumentIo(string sharedPath)
-    {
+    static void ObservePublicDocumentIo(string sharedPath) {
         var bytes = File.ReadAllBytes(sharedPath);
         using (var fileDocument = Loader.LoadPDF(new FileInfo(sharedPath)))
         using (var memoryDocument = Loader.LoadPDF(ToSigned(bytes)))
-        using (var boundary = new RandomAccessReadBuffer(
-                   new byte[] { 0, 127, 0x80, 0xFF }))
-        {
+        using (var boundary = new RandomAccessReadBuffer(new byte[] { 0, 127, 0x80, 0xFF })) {
             Observe(
                 "document-input",
                 "file-memory-and-boundary-bytes",
@@ -544,11 +534,11 @@ internal static class Program
                 boundary.Read(),
                 boundary.Read(),
                 boundary.Read(),
-                boundary.Read());
+                boundary.Read()
+            );
         }
 
-        foreach (var chunkSize in new[] { 1, 7, 4096 })
-        {
+        foreach (var chunkSize in new[] { 1, 7, 4096 }) {
             using var input = new ControlledInputStream(bytes, chunkSize);
             var source = new RandomAccessReadBuffer(input);
             string description;
@@ -561,28 +551,24 @@ internal static class Program
                 bytes.Length,
                 input.BytesRead,
                 input.Closed,
-                source.IsClosed);
+                source.IsClosed
+            );
         }
 
-        foreach (var truncation in new[]
-                 {
-                     (Name: "empty", Length: 0),
-                     (Name: "header-byte", Length: 1),
-                     (Name: "half", Length: bytes.Length / 2),
-                     (Name: "last-byte", Length: bytes.Length - 1)
-                 })
-        {
-            using var input = new ControlledInputStream(
-                bytes.AsSpan(0, truncation.Length).ToArray(), 7);
+        foreach (var truncation in new[] {
+            (Name: "empty", Length: 0),
+            (Name: "header-byte", Length: 1),
+            (Name: "half", Length: bytes.Length / 2),
+            (Name: "last-byte", Length: bytes.Length - 1),
+        }) {
+            using var input =
+                new ControlledInputStream(bytes.AsSpan(0, truncation.Length).ToArray(), 7);
             var source = new RandomAccessReadBuffer(input);
             string outcome;
-            try
-            {
+            try {
                 using var document = Loader.LoadPDF(source);
                 outcome = "ok:" + DescribeDocument(document);
-            }
-            catch (IOException)
-            {
+            } catch (IOException) {
                 outcome = "io";
             }
             Observe(
@@ -592,50 +578,44 @@ internal static class Program
                 input.BytesRead,
                 outcome,
                 input.Closed,
-                source.IsClosed);
+                source.IsClosed
+            );
             source.Dispose();
         }
 
-        foreach (var failurePosition in new[] { 0, 17 })
-        {
+        foreach (var failurePosition in new[] { 0, 17 }) {
             using var input = new ControlledInputStream(bytes, 7, failurePosition);
             var failure = "none";
-            try
-            {
+            try {
                 using var ignored = new RandomAccessReadBuffer(input);
-            }
-            catch (IOException)
-            {
+            } catch (IOException) {
                 failure = "io";
             }
-            if (failure == "none")
-                throw new InvalidOperationException(
-                    "Configured input failure was not observed.");
+            if (failure == "none") {
+                throw new InvalidOperationException("Configured input failure was not observed.");
+            }
             Observe(
                 "stream-failure",
                 $"buffer-read-{failurePosition}",
                 "buffer",
                 failure,
                 input.BytesRead,
-                input.Closed);
+                input.Closed
+            );
         }
 
-        foreach (var failurePosition in new[] { 0, 64 })
-        {
+        foreach (var failurePosition in new[] { 0, 64 }) {
             using var document = Loader.LoadPDF(ToSigned(bytes));
             using var output = new FailingOutputStream(failurePosition);
             var failure = "none";
-            try
-            {
+            try {
                 document.Save(output, CompressParameters.NoCompression);
-            }
-            catch (IOException)
-            {
+            } catch (IOException) {
                 failure = "io";
             }
-            if (failure == "none")
-                throw new InvalidOperationException(
-                    "Configured output failure was not observed.");
+            if (failure == "none") {
+                throw new InvalidOperationException("Configured output failure was not observed.");
+            }
 
             using var retry = new MemoryStream();
             document.Save(retry, CompressParameters.NoCompression);
@@ -648,39 +628,39 @@ internal static class Program
                 output.BytesWritten,
                 output.Closed,
                 reopened.NumberOfPages,
-                reopened.DocumentInformation.Title);
+                reopened.DocumentInformation.Title
+            );
         }
     }
 
-    private static string DescribeDocument(PDDocument document) =>
-        string.Join(
-            ",",
-            document.NumberOfPages,
-            document.DocumentInformation.Title,
-            document.DocumentInformation.Author,
-            document.DocumentCatalog.Language,
-            document.Version.ToString(CultureInfo.InvariantCulture),
-            document.GetPage(0).Rotation,
-            CollapseWhitespace(ReadAll(document.GetPage(0).GetContents())));
+    static string DescribeDocument(PDDocument document) => string.Join(
+        ",",
+        document.NumberOfPages,
+        document.DocumentInformation.Title,
+        document.DocumentInformation.Author,
+        document.DocumentCatalog.Language,
+        document.Version.ToString(CultureInfo.InvariantCulture),
+        document.GetPage(0).Rotation,
+        CollapseWhitespace(ReadAll(document.GetPage(0).GetContents()))
+    );
 
-    private static void ObserveCrossRuntimeReopen(string path)
-    {
+    static void ObserveCrossRuntimeReopen(string path) {
         using var loaded = Loader.LoadPDF(new FileInfo(path));
         var firstContent = CollapseWhitespace(ReadAll(loaded.GetPage(0).GetContents()));
         var creationDate = loaded.DocumentInformation.CreationDate
             ?? throw new InvalidDataException("Reopened document creation date is missing.");
-        var original =
-            string.Join(
-                "|",
-                loaded.NumberOfPages,
-                loaded.DocumentInformation.Title,
-                loaded.DocumentInformation.Author,
-                loaded.DocumentCatalog.Language,
-                loaded.Version.ToString(CultureInfo.InvariantCulture),
-                creationDate.ToUnixTimeMilliseconds(),
-                creationDate.Offset.TotalMinutes,
-                loaded.GetPage(0).Rotation,
-                firstContent);
+        var original = string.Join(
+            "|",
+            loaded.NumberOfPages,
+            loaded.DocumentInformation.Title,
+            loaded.DocumentInformation.Author,
+            loaded.DocumentCatalog.Language,
+            loaded.Version.ToString(CultureInfo.InvariantCulture),
+            creationDate.ToUnixTimeMilliseconds(),
+            creationDate.Offset.TotalMinutes,
+            loaded.GetPage(0).Rotation,
+            firstContent
+        );
 
         loaded.DocumentInformation.Title = "Mutated";
         loaded.AddPage(new PDPage(new PDRectangle(100, 200)));
@@ -695,7 +675,8 @@ internal static class Program
             mutated.NumberOfPages,
             mutated.DocumentInformation.Title,
             mutated.GetPage(1).MediaBox.Width,
-            mutated.GetPage(1).MediaBox.Height);
+            mutated.GetPage(1).MediaBox.Height
+        );
 
         var copy = Path.Combine(exchange, "delete-after-close-dotnet.pdf");
         File.Copy(path, copy, true);
@@ -706,18 +687,17 @@ internal static class Program
             "document-lifecycle",
             "loaded-file-release",
             deletionDocument.Document.IsClosed,
-            !File.Exists(copy));
+            !File.Exists(copy)
+        );
     }
 
-    private static PDPage NamedPage(string name)
-    {
+    static PDPage NamedPage(string name) {
         var page = new PDPage();
         page.COSObject.SetString(COSName.GetPDFName("Probe"), name);
         return page;
     }
 
-    private static COSDictionary PageTreeRoot(int count)
-    {
+    static COSDictionary PageTreeRoot(int count) {
         var root = new COSDictionary();
         root.SetItem(COSName.Type, COSName.Pages);
         root.SetItem(COSName.Kids, new COSArray());
@@ -725,107 +705,86 @@ internal static class Program
         return root;
     }
 
-    private static string PageOrder(PDPageTree tree)
-    {
+    static string PageOrder(PDPageTree tree) {
         var values = new List<string>();
-        foreach (var page in tree)
-        {
+        foreach (var page in tree) {
             values.Add(
                 page.COSObject.GetString(COSName.GetPDFName("Probe"))
-                ?? page.COSObject.GetCOSName(COSName.Type)?.Value
-                ?? "null");
+                    ?? page.COSObject.GetCOSName(COSName.Type)?.Value
+                    ?? "null"
+            );
         }
         return string.Join(",", values);
     }
 
-    private static int CountContentStreams(PDPage page) => page.GetContentStreams().Count;
+    static int CountContentStreams(PDPage page) => page.GetContentStreams().Count;
 
-    private static byte[] ReadAll(Stream stream)
-    {
+    static byte[] ReadAll(Stream stream) {
         using (stream)
-        using (var output = new MemoryStream())
-        {
+        using (var output = new MemoryStream()) {
             stream.CopyTo(output);
             return output.ToArray();
         }
     }
 
-    private static string CollapseWhitespace(byte[] bytes) =>
-        string.Join(
-            " ",
-            Encoding.ASCII.GetString(bytes)
-                .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+    static string CollapseWhitespace(byte[] bytes) => string.Join(
+        " ",
+        Encoding.ASCII.GetString(bytes).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
+    );
 
-    private static byte[] ToSigned(byte[] bytes)
-    {
+    static byte[] ToSigned(byte[] bytes) {
         var signed = new byte[bytes.Length];
         Buffer.BlockCopy(bytes, 0, signed, 0, bytes.Length);
         return signed;
     }
 
-    private static bool Fails<TException>(Action action)
-        where TException : Exception
-    {
-        try
-        {
+    static bool Fails<TException>(Action action)
+        where TException : Exception {
+        try {
             action();
             return false;
-        }
-        catch (TException)
-        {
+        } catch (TException) {
             return true;
         }
     }
 
-    private static void Observe(string family, string id, params object?[] values)
-    {
+    static void Observe(string family, string id, params object?[] values) {
         var rendered = string.Join("|", values.Select(Render));
         Observations.Add($"{family}\t{id}\t{rendered}");
     }
 
-    private static string Render(object? value) =>
-        value switch
-        {
-            null => "null",
-            bool boolean => boolean ? "true" : "false",
-            float number => number.ToString("0.0####", CultureInfo.InvariantCulture),
-            double number => number.ToString("0.0####", CultureInfo.InvariantCulture),
-            IFormattable formattable =>
-                formattable.ToString(null, CultureInfo.InvariantCulture)
-                    .Replace('\t', ' ')
-                    .Replace('\n', ' '),
-            _ => value.ToString()!.Replace('\t', ' ').Replace('\n', ' ')
-        };
+    static string Render(object? value) => value switch {
+        null => "null",
+        bool boolean => boolean ? "true" : "false",
+        float number => number.ToString("0.0####", CultureInfo.InvariantCulture),
+        double number => number.ToString("0.0####", CultureInfo.InvariantCulture),
+        IFormattable formattable => formattable
+            .ToString(null, CultureInfo.InvariantCulture)
+            .Replace('\t', ' ')
+            .Replace('\n', ' '),
+        _ => value.ToString()!.Replace('\t', ' ').Replace('\n', ' '),
+    };
 
-    private sealed class TrackingMemoryStream : MemoryStream
-    {
-        internal TrackingMemoryStream()
-        {
-        }
+    sealed class TrackingMemoryStream : MemoryStream {
+        internal TrackingMemoryStream() { }
 
-        internal TrackingMemoryStream(byte[] bytes)
-            : base(bytes)
-        {
-        }
+        internal TrackingMemoryStream(byte[] bytes) : base(bytes) { }
 
         internal bool Closed { get; private set; }
 
-        protected override void Dispose(bool disposing)
-        {
+        protected override void Dispose(bool disposing) {
             Closed = true;
             base.Dispose(disposing);
         }
     }
 
-    private sealed class ControlledInputStream : Stream
-    {
-        private readonly byte[] bytes;
-        private readonly int maxChunk;
-        private readonly int? failAt;
-        private int position;
+    sealed class ControlledInputStream : Stream {
+        readonly byte[] bytes;
+        readonly int maxChunk;
+        readonly int? failAt;
+        int position;
 
-        internal ControlledInputStream(byte[] bytes, int maxChunk, int? failAt = null)
-        {
+        internal ControlledInputStream(byte[] bytes, int maxChunk, int? failAt = null) {
             this.bytes = bytes;
             this.maxChunk = maxChunk;
             this.failAt = failAt;
@@ -834,25 +793,27 @@ internal static class Program
         internal int BytesRead => position;
         internal bool Closed { get; private set; }
 
-        public override int Read(byte[] buffer, int offset, int count)
-        {
-            if (failAt.HasValue && position >= failAt.Value)
+        public override int Read(byte[] buffer, int offset, int count) {
+            if (failAt.HasValue && position >= failAt.Value) {
                 throw new IOException("configured input failure");
-            if (position >= bytes.Length)
+            }
+            if (position >= bytes.Length) {
                 return 0;
+            }
             var available = bytes.Length - position;
-            if (failAt.HasValue)
+            if (failAt.HasValue) {
                 available = Math.Min(available, failAt.Value - position);
+            }
             var length = Math.Min(Math.Min(count, maxChunk), available);
-            if (length == 0)
+            if (length == 0) {
                 throw new IOException("configured input failure");
+            }
             Buffer.BlockCopy(bytes, position, buffer, offset, length);
             position += length;
             return length;
         }
 
-        protected override void Dispose(bool disposing)
-        {
+        protected override void Dispose(bool disposing) {
             Closed = true;
             base.Dispose(disposing);
         }
@@ -861,50 +822,52 @@ internal static class Program
         public override bool CanSeek => false;
         public override bool CanWrite => false;
         public override long Length => throw new NotSupportedException();
-        public override long Position
-        {
+        public override long Position {
             get => throw new NotSupportedException();
             set => throw new NotSupportedException();
         }
+
         public override void Flush() => throw new NotSupportedException();
+
         public override long Seek(long offset, SeekOrigin origin) =>
             throw new NotSupportedException();
-        public override void SetLength(long value) =>
-            throw new NotSupportedException();
+
+        public override void SetLength(long value) => throw new NotSupportedException();
+
         public override void Write(byte[] buffer, int offset, int count) =>
             throw new NotSupportedException();
     }
 
-    private sealed class FailingOutputStream : Stream
-    {
-        private readonly int failAt;
+    sealed class FailingOutputStream : Stream {
+        readonly int failAt;
 
         internal FailingOutputStream(int failAt) => this.failAt = failAt;
 
         internal int BytesWritten { get; private set; }
         internal bool Closed { get; private set; }
 
-        public override void Write(byte[] buffer, int offset, int count)
-        {
-            if (count == 0)
+        public override void Write(byte[] buffer, int offset, int count) {
+            if (count == 0) {
                 return;
-            if (BytesWritten >= failAt)
+            }
+            if (BytesWritten >= failAt) {
                 throw new IOException("configured output failure");
+            }
             var length = Math.Min(count, failAt - BytesWritten);
             BytesWritten += length;
-            if (length != count)
+            if (length != count) {
                 throw new IOException("configured output failure");
+            }
         }
 
-        public override void WriteByte(byte value)
-        {
-            if (BytesWritten >= failAt)
+        public override void WriteByte(byte value) {
+            if (BytesWritten >= failAt) {
                 throw new IOException("configured output failure");
+            }
             BytesWritten++;
         }
 
-        protected override void Dispose(bool disposing)
-        {
+        protected override void Dispose(bool disposing) {
             Closed = true;
             base.Dispose(disposing);
         }
@@ -913,19 +876,19 @@ internal static class Program
         public override bool CanSeek => false;
         public override bool CanWrite => true;
         public override long Length => BytesWritten;
-        public override long Position
-        {
+        public override long Position {
             get => BytesWritten;
             set => throw new NotSupportedException();
         }
-        public override void Flush()
-        {
-        }
+
+        public override void Flush() { }
+
         public override int Read(byte[] buffer, int offset, int count) =>
             throw new NotSupportedException();
+
         public override long Seek(long offset, SeekOrigin origin) =>
             throw new NotSupportedException();
-        public override void SetLength(long value) =>
-            throw new NotSupportedException();
+
+        public override void SetLength(long value) => throw new NotSupportedException();
     }
 }

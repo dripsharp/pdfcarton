@@ -5,29 +5,14 @@
 
 using System;
 using System.Collections.Generic;
-using System.Formats.Asn1;
-using System.IO;
-using System.IO.Compression;
-using System.Linq;
-using System.Numerics;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography;
-using System.Security.Cryptography.Pkcs;
-using System.Security.Cryptography.X509Certificates;
-using System.Threading;
-using System.Xml;
-using SkiaSharp;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Text;
 
 #pragma warning disable CS0618 // SKPath stays mutable while a path is built.
 
-internal class AttributedCharacterAttribute
-{
-    public AttributedCharacterAttribute(string name)
-    {
+class AttributedCharacterAttribute {
+    public AttributedCharacterAttribute(string name) {
         ArgumentException.ThrowIfNullOrEmpty(name);
         Name = name;
     }
@@ -37,19 +22,16 @@ internal class AttributedCharacterAttribute
     public override string ToString() => $"{GetType().FullName}({Name})";
 }
 
-internal sealed class AttributedString
-{
-    private readonly string text;
-    private readonly Dictionary<AttributedCharacterAttribute, object> attributes = new();
+sealed class AttributedString {
+    readonly string text;
+    readonly Dictionary<AttributedCharacterAttribute, object> attributes = new();
 
-    public AttributedString(string text)
-    {
+    public AttributedString(string text) {
         ArgumentNullException.ThrowIfNull(text);
         this.text = text;
     }
 
-    public void AddAttribute(AttributedCharacterAttribute attribute, object value)
-    {
+    public void AddAttribute(AttributedCharacterAttribute attribute, object value) {
         ArgumentNullException.ThrowIfNull(attribute);
         ArgumentNullException.ThrowIfNull(value);
         attributes[attribute] = value;
@@ -58,24 +40,23 @@ internal sealed class AttributedString
     public AttributedCharacterIterator Iterator => new(text, attributes);
 }
 
-internal sealed class AttributedCharacterIterator
-{
-    private readonly Dictionary<AttributedCharacterAttribute, object> attributes;
+sealed class AttributedCharacterIterator {
+    readonly Dictionary<AttributedCharacterAttribute, object> attributes;
 
     internal AttributedCharacterIterator(
         string text,
-        IReadOnlyDictionary<AttributedCharacterAttribute, object> attributes)
-    {
+        IReadOnlyDictionary<AttributedCharacterAttribute, object> attributes
+    ) {
         Text = text;
         this.attributes = new Dictionary<AttributedCharacterAttribute, object>();
-        foreach (var entry in attributes)
+        foreach (var entry in attributes) {
             this.attributes.Add(entry.Key, entry.Value);
+        }
     }
 
     public string Text { get; }
 
-    public object? GetAttribute(AttributedCharacterAttribute attribute)
-    {
+    public object? GetAttribute(AttributedCharacterAttribute attribute) {
         ArgumentNullException.ThrowIfNull(attribute);
         return attributes.TryGetValue(attribute, out var value) ? value : null;
     }

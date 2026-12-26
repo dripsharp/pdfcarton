@@ -2,80 +2,96 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Reflection;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public class TestDerivedType {
-  public const string Prefix = "myprefix";
+    public const string Prefix = "myprefix";
 
-  public const string Name = "myname";
+    public const string Name = "myname";
 
-  public const string Value = "myvalue";
+    public const string Value = "myvalue";
 
-  protected internal global::DripSharp.PdfCarton.Xmp.XMPMetadata Xmp = null!;
+    protected internal XMPMetadata Xmp = null;
 
-  protected internal string Type = default!;
+    protected internal string Type = null;
 
-  protected internal global::System.Type Clz = default!;
+    protected internal Type Clz = null;
 
-  protected internal global::System.Reflection.ConstructorInfo Constructor = default!;
+    protected internal ConstructorInfo Constructor = null;
 
-  internal virtual void Before() {
-    this.Xmp = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-  }
-
-  private static global::System.Collections.Generic.IEnumerable<object[]> InitializeParameters() {
-    return global::DripSharp.Runtime.JavaCompat.StreamOf(new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.AgentNameType),
-      "AgentName" }, new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.ChoiceType),
-      "Choice" }, new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.GUIDType), "GUID" },
-      new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.LocaleType), "Locale" },
-      new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.MIMEType), "MIME" },
-      new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.PartType), "Part" },
-      new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.ProperNameType), "ProperName" },
-      new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.RenditionClassType),
-      "RenditionClass" }, new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType),
-      "URI" }, new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.URLType), "URL" },
-      new object[] { typeof(global::DripSharp.PdfCarton.Xmp.Types.XPathType), "XPath" });
-  }
-
-  protected internal virtual global::DripSharp.PdfCarton.Xmp.Types.TextType Instanciate(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata,
-    string namespaceURI, string prefix, string propertyName, object value) {
-    object[] initargs = new object[] { metadata, namespaceURI, prefix, propertyName, value };
-    return global::DripSharp.Runtime.JavaCompat.ConstructorInvoke<global::DripSharp.PdfCarton.Xmp.Types.TextType>(this.Constructor,
-      initargs);
-  }
-
-  internal virtual void Test1(global::System.Type clz, string type) {
-    this.Constructor = global::DripSharp.Runtime.JavaCompat.ClassGetDeclaredConstructor(clz,
-      typeof(global::DripSharp.PdfCarton.Xmp.XMPMetadata), typeof(string), typeof(string),
-      typeof(string), typeof(object));
-    global::DripSharp.PdfCarton.Xmp.Types.TextType element = this.Instanciate(this.Xmp,
-      (string)default!, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestDerivedType.Prefix),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestDerivedType.Name),
-      global::DripSharp.PdfCarton.Xmp.Types.TestDerivedType.Value);
-    global::DripSharp.Testing.JavaAssertions.Null(element.Namespace, null);
-    global::DripSharp.Testing.JavaAssertions.True((element.Value is string), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Xmp.Types.TestDerivedType.Value,
-      element.Value, null);
-  }
-
-  public static global::System.Collections.Generic.IEnumerable<object[]> __Data_a6844f8ada0a8b25() {
-    foreach (var value in InitializeParameters()) {
-      object[] row = ((object?)value is object[] values)
-        ? values : new object[] { value! };
-      yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::System.Type>(row[0]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[1]) };
+    internal virtual void Before() {
+        this.Xmp = XMPMetadata.CreateXMPMetadata();
     }
-  }
 
-  [Xunit.Theory]
-  [Xunit.MemberData(nameof(__Data_a6844f8ada0a8b25))]
-  public void __Upstream_2257735135_beb035c8195efe61(global::System.Type clz, string type) {
-    this.Before();
-    try {
-      this.Test1(clz, type);
-    } finally {
+    static IEnumerable<object[]> InitializeParameters() {
+        return JavaCompat.StreamOf(
+            new object[] { typeof(AgentNameType), "AgentName" },
+            new object[] { typeof(ChoiceType), "Choice" },
+            new object[] { typeof(GUIDType), "GUID" },
+            new object[] { typeof(LocaleType), "Locale" },
+            new object[] { typeof(MIMEType), "MIME" },
+            new object[] { typeof(PartType), "Part" },
+            new object[] { typeof(ProperNameType), "ProperName" },
+            new object[] { typeof(RenditionClassType), "RenditionClass" },
+            new object[] { typeof(URIType), "URI" },
+            new object[] { typeof(URLType), "URL" },
+            new object[] { typeof(XPathType), "XPath" }
+        );
     }
-  }
+
+    protected internal virtual TextType Instanciate(
+        XMPMetadata metadata,
+        string namespaceURI,
+        string prefix,
+        string propertyName,
+        object value
+    ) {
+        var initargs = new object[] { metadata, namespaceURI, prefix, propertyName, value };
+        return JavaCompat.ConstructorInvoke<TextType>(this.Constructor, initargs);
+    }
+
+    internal virtual void Test1(Type clz, string type) {
+        this.Constructor = JavaCompat.ClassGetDeclaredConstructor(
+            clz,
+            typeof(XMPMetadata),
+            typeof(string),
+            typeof(string),
+            typeof(string),
+            typeof(object)
+        );
+        var element = Instanciate(
+            this.Xmp,
+            (string)null,
+            Support.TestPath("xmpbox", Prefix),
+            Support.TestPath("xmpbox", Name),
+            Value
+        );
+        JavaAssertions.Null(element.Namespace, null);
+        JavaAssertions.True(element.Value is string, null);
+        JavaAssertions.Equal(Value, element.Value, null);
+    }
+
+    public static IEnumerable<object[]> __Data_a6844f8ada0a8b25() {
+        foreach (var value in InitializeParameters()) {
+            object[] row = (object?)value is object[] values ? values : new object[] { value };
+            yield return new object[] {
+                Support.TheoryArgument<Type>(row[0]),
+                Support.TheoryArgument<string>(row[1]),
+            };
+        }
+    }
+
+    [Xunit.Theory]
+    [Xunit.MemberData(nameof(__Data_a6844f8ada0a8b25))]
+    public void __Upstream_2257735135_beb035c8195efe61(Type clz, string type) {
+        Before();
+        try {
+            Test1(clz, type);
+        } finally { }
+    }
 }

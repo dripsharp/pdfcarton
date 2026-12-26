@@ -5,16 +5,13 @@ using Xunit;
 
 namespace DripSharp.PdfCarton.ReleaseSmoke;
 
-public sealed class ReleaseSmokeFontsTests
-{
+public sealed class ReleaseSmokeFontsTests {
     [Fact]
-    public void EmbeddedLiberationSansLoadsThroughThePublicFontParser()
-    {
-        using Stream resource = typeof(PDDocument).Assembly.GetManifestResourceStream(
-            "org.apache.pdfbox.resources.ttf.LiberationSans-Regular.ttf")
-            ?? throw new InvalidOperationException("PdfCarton font resource is missing.");
-        using TrueTypeFont font =
-            new TTFParser().Parse(new RandomAccessReadBuffer(resource));
+    public void EmbeddedLiberationSansLoadsThroughThePublicFontParser() {
+        using var resource = typeof(PDDocument).Assembly.GetManifestResourceStream(
+                "org.apache.pdfbox.resources.ttf.LiberationSans-Regular.ttf"
+            ) ?? throw new InvalidOperationException("PdfCarton font resource is missing.");
+        using var font = new TTFParser().Parse(new RandomAccessReadBuffer(resource));
 
         Assert.Equal("LiberationSans", font.Name);
         Assert.Equal(2048, font.UnitsPerEm);

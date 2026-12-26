@@ -2,553 +2,570 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Globalization;
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Util;
 
 public class TestDateUtil {
-  private const int MINS = unchecked((60 * 1000));
+    const int MINS = unchecked(60 * 1000);
 
-  private static readonly int HRS;
+    static readonly int HRS = unchecked(60 * MINS);
 
-  private const int BAD = unchecked(-666);
+    const int BAD = -666;
 
-  internal virtual void TestExtract() {
-    global::System.TimeZoneInfo timezone = global::System.TimeZoneInfo.Local;
-    global::DripSharp.PdfCarton.Tests.Support.SetDefaultTimeZone(global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "UTC")));
-    this.AssertCalendarEquals(global::DripSharp.PdfCarton.Tests.Support.GregorianCalendar(2005, 4,
-      12),
-      global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "D:05/12/2005")));
-    this.AssertCalendarEquals(global::DripSharp.PdfCarton.Tests.Support.GregorianCalendar(2005, 4,
-      12, 15, 57, 16),
-      global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "5/12/2005 15:57:16")));
-    global::DripSharp.PdfCarton.Tests.Support.SetDefaultTimeZone(timezone);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar((string)default!),
-      null);
-  }
-
-  private void AssertCalendarEquals(global::System.DateTimeOffset? expect,
-    global::System.DateTimeOffset? was) {
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.CalendarGetTimeInMillis(expect),
-      global::DripSharp.Runtime.JavaCompat.CalendarGetTimeInMillis(was), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.TimeZoneRawOffset(global::DripSharp.Runtime.JavaCompat.CalendarGetTimeZone(expect)),
-      global::DripSharp.Runtime.JavaCompat.TimeZoneRawOffset(global::DripSharp.Runtime.JavaCompat.CalendarGetTimeZone(was)),
-      null);
-  }
-
-  internal virtual void TestDateConversion() {
-    global::System.DateTimeOffset? c
-      = global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "D:20050526205258+01'00'"));
-    global::DripSharp.Testing.JavaAssertions.Equal(2005,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(c, 1), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked((5 - 1)),
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(c, 2), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(26,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(c, 5), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(20,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(c, 11), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(52,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(c, 12), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(58,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(c, 13), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(c, 14), null);
-  }
-
-  private static void CheckParse(int yr, int mon, int day, int hr, int min, int sec,
-    int offsetHours, int offsetMinutes, string orig) {
-    string pdfDate
-      = global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "D:%04d%02d%02d%02d%02d%02d%+03d'%02d'"), yr, mon, day, hr, min, sec, offsetHours,
-      offsetMinutes);
-    string iso8601Date
-      = global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("%04d-%02d-%02d", "T%02d:%02d:%02d%+03d:%02d")),
-      yr, mon, day, hr, min, sec, offsetHours, offsetMinutes);
-    global::System.DateTimeOffset? cal
-      = global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      orig));
-    if ((cal != default!)) {
-      global::DripSharp.Testing.JavaAssertions.Equal(iso8601Date,
-        global::DripSharp.PdfCarton.Util.DateConverter.ToISO8601(cal), null);
-      global::DripSharp.Testing.JavaAssertions.Equal(pdfDate,
-        global::DripSharp.PdfCarton.Util.DateConverter.ToString(cal), null);
+    internal virtual void TestExtract() {
+        var timezone = TimeZoneInfo.Local;
+        Support.SetDefaultTimeZone(JavaCompat.GetTimeZone("UTC"));
+        AssertCalendarEquals(
+            Support.GregorianCalendar(2005, 4, 12),
+            DateConverter.ToCalendar(Support.TestPath("pdfbox", "D:05/12/2005"))
+        );
+        AssertCalendarEquals(
+            Support.GregorianCalendar(2005, 4, 12, 15, 57, 16),
+            DateConverter.ToCalendar(Support.TestPath("pdfbox", "5/12/2005 15:57:16"))
+        );
+        Support.SetDefaultTimeZone(timezone);
+        JavaAssertions.Null(DateConverter.ToCalendar((string)null), null);
     }
-    cal
-      = global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      orig));
-    if ((yr == global::DripSharp.PdfCarton.Util.TestDateUtil.BAD)) {
-      global::DripSharp.Testing.JavaAssertions.Equal((object)default!, cal, null);
-    } else {
-      global::DripSharp.Testing.JavaAssertions.Equal(pdfDate,
-        global::DripSharp.PdfCarton.Util.DateConverter.ToString(cal), null);
+
+    void AssertCalendarEquals(DateTimeOffset? expect, DateTimeOffset? was) {
+        JavaAssertions.Equal(
+            JavaCompat.CalendarGetTimeInMillis(expect),
+            JavaCompat.CalendarGetTimeInMillis(was),
+            null
+        );
+        JavaAssertions.Equal(
+            JavaCompat.TimeZoneRawOffset(JavaCompat.CalendarGetTimeZone(expect)),
+            JavaCompat.TimeZoneRawOffset(JavaCompat.CalendarGetTimeZone(was)),
+            null
+        );
     }
-  }
 
-  internal virtual void TestDateConverter() {
-    int year = global::DripSharp.Runtime.JavaCompat.CalendarGet(global::System.DateTimeOffset.Now,
-      1);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2010, 4, 23, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "D:20100423"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2011, 4, 23, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20110423"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2012, 1, 1, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "D:2012"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2013, 1, 1, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "2013"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2001, 1, 31, 10, 33, 0, +1, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "2001-01-31T10:33+01:00  "));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2001, 1, 31, 10, 33, 0, +1, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "2001-01-31T10:33.123+01:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2002, 5, 12, 9, 47, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "9:47 5/12/2002"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2003, 12, 17, 2, 2, 3, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "200312172:2:3"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2009, 3, 19, 20, 1, 22, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "  20090319 200122"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2014, 4, 1, 0, 0, 0, +2, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20140401+0200"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2115, 1, 11, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Friday, January 11, 2115"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1915, 1, 11, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Monday, Jan 11, 1915"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2215, 1, 11, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wed, January 11, 2215"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2015, 1, 11, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", " Sun, January 11, 2015 "));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2016, 4, 1, 0, 0, 0, +4, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20160401+04'00'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2017, 4, 1, 0, 0, 0, +9, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20170401+09'00'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2017, 4, 1, 0, 0, 0, +9, 30,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20170401+09'30'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2018, 4, 1, 0, 0, 0, unchecked(-2), 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20180401-02'00'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2019, 4, 1, 6, 1, 1, unchecked(-11), 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20190401 6:1:1 -1100"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2020, 5, 26, 11, 25, 10, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "26 May 2020 11:25:10"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2021, 5, 26, 11, 23, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "26 May 2021 11:23"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2016, 4, 1, 0, 0, 0, +4, 30,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20160401+04'30'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2017, 4, 1, 0, 0, 0, +9, 30,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20170401+09'30'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2018, 4, 1, 0, 0, 0, unchecked(-2), 30,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20180401-02'30'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2019, 4, 1, 6, 1, 1, unchecked(-11),
-      30, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "20190401 6:1:1 -1130"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2000, 2, 29, 0, 0, 0, +11, 30,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", " 2000 Feb 29 GMT + 11:30"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Tuesday, May 32 2000 11:27 UCT"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "32 May 2000 11:25"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Tuesday, May 32 2000 11:25"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "19921301 11:25"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "19921232 11:25"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "19921001 11:60"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "19920401 24:25"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "20070430193647+713'00' illegal tz hr"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "nodigits"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Unknown"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "333three digit year"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2000, 2, 29, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "2000 Feb 29"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2000, 2, 29, 0, 0, 0, +11, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", " 2000 Feb 29 GMT + 11:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2000, 2, 29, 0, 0, 0, +11, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", " 2000 Feb 29 UTC + 11:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "2100 Feb 29 GMT+11"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2012, 2, 29, 0, 0, 0, +11, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "2012 Feb 29 GMT+11"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      0, 0, 0, 0, 0, 0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "2012 Feb 30 GMT+11"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1970, 12, 23, 0, 8, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "1970 12 23:08"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1971, 7, 6, 17, 22, 1, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Tuesday, 6 Jul 1971 5:22:1 PM"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1972, 7, 6, 17, 22, 1, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Thu, July 6, 1972 5:22:1 pm"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1973, 7, 6, 17, 22, 1, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "7/6/1973 17:22:1"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1974, 7, 6, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "7/6/1974"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1975, 7, 6, 17, 22, 1, unchecked(-10),
-      0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "1975-7-6T17:22:1-1000"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1976, 7, 6, 17, 22, 1, unchecked(-4),
-      0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "1976-7-6T17:22:1GMT-4"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(global::DripSharp.PdfCarton.Util.TestDateUtil.BAD,
-      7, 6, 17, 22, 1, unchecked(-4), 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "2076-7-6T17:22:1EDT"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1960, 7, 6, 17, 22, 1, unchecked(-5),
-      0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "1960-7-6T17:22:1EST"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1977, 7, 6, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wednesday, Jul 6, 1977"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1978, 7, 6, 17, 22, 1, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Thu Jul 6, 1978 17:22:1"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1979, 7, 6, 17, 22, 1, +8, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Friday July 6 17:22:1 GMT+08:00 1979"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1980, 7, 6, 16, 23, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Sun, Jul 6, 1980 at 4:23pm"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1981, 7, 6, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Monday, July 6, 1981"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1982, 7, 6, 17, 22, 1, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "6 Jul 1982 17:22:1"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1983, 7, 6, 17, 22, 1, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "7/6/1983 17:22:1"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1984, 7, 6, 17, 22, 1, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "7/6/1984 17:22:01"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1985, 7, 6, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "7/6/1985"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1986, 7, 6, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "07/06/1986"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1987, 7, 6, 17, 22, 1, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "7/6/1987 17:22:1"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1988, 7, 6, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "7/6/1988"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(unchecked((year - 79)), 1, 1, 0, 0, 0,
-      0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("1/1/",
-      global::DripSharp.Runtime.JavaCompat.IntegralRemainder(unchecked((year - 79)), 100)),
-      " 00:00:00")));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(unchecked((year + 19)), 1, 1, 0, 0, 0,
-      0, 0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("1/1/",
-      global::DripSharp.Runtime.JavaCompat.IntegralRemainder(unchecked((year + 19)), 100))));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1991, 7, 6, 17, 7, 1, +6, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "19910706 17:7:1 Z+0600"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1992, 7, 6, 17, 7, 1, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "19920706 17:07:01"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1993, 7, 6, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "19930706+00'00'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1994, 7, 6, 0, 0, 0, 1, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "19940706+01'00'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1995, 7, 6, 0, 0, 0, 2, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "19950706+02'00'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1996, 7, 6, 0, 0, 0, 3, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "19960706+03'00'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1997, 7, 6, 0, 0, 0, unchecked(-10), 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "19970706-10'00'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1998, 7, 6, 0, 0, 0, unchecked(-11), 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "19980706-11'00'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(1999, 7, 6, 0, 0, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "19990706"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2073, 12, 25, 0, 8, 0, 0, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "2073 12 25:08"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParse(2016, 4, 11, 16, 1, 15, 12, 0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "D:20160411160115+12'00'"));
-  }
-
-  private static void CheckToString(int yr, int mon, int day, int hr, int min, int sec,
-    global::System.TimeZoneInfo tz, int offsetHours, int offsetMinutes) {
-    global::System.DateTimeOffset? cal = global::DripSharp.Runtime.JavaCompat.CalendarInstance(tz);
-    cal = global::DripSharp.Runtime.JavaCompat.CalendarSet(cal, yr, unchecked((mon - 1)), day, hr,
-      min, sec);
-    string pdfDate
-      = global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "D:%04d%02d%02d%02d%02d%02d%+03d'%02d'"), yr, mon, day, hr, min, sec, offsetHours,
-      offsetMinutes);
-    string iso8601Date
-      = global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("%04d-%02d-%02d", "T%02d:%02d:%02d%+03d:%02d")),
-      yr, mon, day, hr, min, sec, offsetHours, offsetMinutes);
-    global::DripSharp.Testing.JavaAssertions.Equal(pdfDate,
-      global::DripSharp.PdfCarton.Util.DateConverter.ToString(cal), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(iso8601Date,
-      global::DripSharp.PdfCarton.Util.DateConverter.ToISO8601(cal), null);
-  }
-
-  internal virtual void TestToString() {
-    global::System.TimeZoneInfo tzPgh
-      = global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "America/New_York"));
-    global::System.TimeZoneInfo tzBerlin
-      = global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Europe/Berlin"));
-    global::System.TimeZoneInfo tzMaputo
-      = global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Africa/Maputo"));
-    global::System.TimeZoneInfo tzAruba
-      = global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "America/Aruba"));
-    global::System.TimeZoneInfo tzJamaica
-      = global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "America/Jamaica"));
-    global::System.TimeZoneInfo tzMcMurdo
-      = global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Antartica/McMurdo"));
-    global::System.TimeZoneInfo tzAdelaide
-      = global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Australia/Adelaide"));
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar((global::DripSharp.PdfCarton.Cos.COSString)default!),
-      null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar((string)default!),
-      null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "D:    ")), null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "D:")), null);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(2013, 8, 28, 3, 14, 15, tzPgh,
-      unchecked(-4), 0);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(2014, 2, 28, 3, 14, 15, tzPgh,
-      unchecked(-5), 0);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(2015, 8, 28, 3, 14, 15, tzBerlin,
-      +2, 0);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(2016, 2, 28, 3, 14, 15, tzBerlin,
-      +1, 0);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(2017, 8, 28, 3, 14, 15, tzAruba,
-      unchecked(-4), 0);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(2018, 1, 1, 1, 14, 15, tzJamaica,
-      unchecked(-5), 0);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(2019, 12, 31, 12, 59, 59, tzJamaica,
-      unchecked(-5), 0);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(2020, 2, 29, 0, 0, 0, tzMaputo, +2,
-      0);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(2015, 8, 28, 3, 14, 15, tzAdelaide,
-      +9, 30);
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(2016, 2, 28, 3, 14, 15, tzAdelaide,
-      +10, 30);
-    for (int m = 1; (m <= 12); ++m) {
-      global::DripSharp.PdfCarton.Util.TestDateUtil.CheckToString(unchecked((1980 + m)), m, 1, 1,
-        14, 15, tzMcMurdo, +0, 0);
+    internal virtual void TestDateConversion() {
+        var c = DateConverter.ToCalendar(Support.TestPath("pdfbox", "D:20050526205258+01'00'"));
+        JavaAssertions.Equal(2005, JavaCompat.CalendarGet(c, 1), null);
+        JavaAssertions.Equal(unchecked(5 - 1), JavaCompat.CalendarGet(c, 2), null);
+        JavaAssertions.Equal(26, JavaCompat.CalendarGet(c, 5), null);
+        JavaAssertions.Equal(20, JavaCompat.CalendarGet(c, 11), null);
+        JavaAssertions.Equal(52, JavaCompat.CalendarGet(c, 12), null);
+        JavaAssertions.Equal(58, JavaCompat.CalendarGet(c, 13), null);
+        JavaAssertions.Equal(0, JavaCompat.CalendarGet(c, 14), null);
     }
-  }
 
-  private static void CheckParseTZ(int expect, string src) {
-    global::System.DateTimeOffset? dest = global::DripSharp.PdfCarton.Util.DateConverter.NewGreg();
-    global::DripSharp.PdfCarton.Util.DateConverter.ParseTZoffset(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      src), ref dest, new global::DripSharp.Runtime.JavaParsePosition(0));
-    global::DripSharp.Testing.JavaAssertions.Equal(expect,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(dest, 15), null);
-  }
-
-  internal virtual void TestParseTZ() {
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+00:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-0000"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((1
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+1:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked(-(unchecked((unchecked((1
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-1:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked(-(unchecked((unchecked((1
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((30
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-0130"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((11
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((59
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "1159"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((12
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((30
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "1230"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked(-(unchecked((unchecked((12
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((30
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-12:30"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Z"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked(-(unchecked((unchecked((8
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PST"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "EDT"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked(-(unchecked((unchecked((3
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "GMT-0300"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(+(unchecked((unchecked((11
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "GMT+11:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked(-(unchecked((unchecked((6
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "America/Chicago"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(+(unchecked((unchecked((3
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Europe/Moscow"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(+(unchecked((unchecked((9
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((30
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Australia/Adelaide"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((5
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "0500"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((5
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+0500"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((11
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+11'00'"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(0,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Z"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((12
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+12:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked(-(unchecked((unchecked((12
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-12:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked((unchecked((14
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "1400"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckParseTZ(unchecked(-(unchecked((unchecked((14
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.HRS)) + unchecked((0
-      * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS)))))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-1400"));
-  }
-
-  private static void CheckFormatOffset(double off, string expect) {
-    global::System.TimeZoneInfo tz
-      = global::DripSharp.Runtime.JavaCompat.NewSimpleTimeZone((int)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((((off
-      * 60) * 60) * 1000))))), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "junkID"));
-    string got
-      = global::DripSharp.PdfCarton.Util.DateConverter.FormatTZoffset((long)(global::DripSharp.Runtime.JavaCompat.TimeZoneRawOffset(tz)),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ":"));
-    global::DripSharp.Testing.JavaAssertions.Equal(expect, got, null);
-  }
-
-  internal virtual void TestFormatTZoffset() {
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(-12.1D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-12:06"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(12.1D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+12:06"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset((double)(0),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+00:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset((double)(unchecked(-1)),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-01:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(0.5D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+00:30"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(-0.5D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-00:30"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(0.1D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+00:06"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(-0.1D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-00:06"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset((double)(unchecked(-12)),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-12:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset((double)(12),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+12:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(-11.5D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-11:30"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(11.5D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+11:30"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(11.9D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+11:54"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(11.1D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+11:06"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(-11.9D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-11:54"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset(-11.1D,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-11:06"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset((double)(14),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "+14:00"));
-    global::DripSharp.PdfCarton.Util.TestDateUtil.CheckFormatOffset((double)(unchecked(-14)),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "-14:00"));
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_4210391190_44b5dc4960ebb745() {
-    try {
-      this.TestDateConversion();
-    } finally {
+    static void CheckParse(
+        int yr,
+        int mon,
+        int day,
+        int hr,
+        int min,
+        int sec,
+        int offsetHours,
+        int offsetMinutes,
+        string orig
+    ) {
+        var pdfDate = JavaCompat.JavaStringFormat(
+            CultureInfo.GetCultureInfo("en-US"),
+            Support.TestPath("pdfbox", "D:%04d%02d%02d%02d%02d%02d%+03d'%02d'"),
+            yr,
+            mon,
+            day,
+            hr,
+            min,
+            sec,
+            offsetHours,
+            offsetMinutes
+        );
+        var iso8601Date = JavaCompat.JavaStringFormat(
+            CultureInfo.GetCultureInfo("en-US"),
+            Support.TestPath("pdfbox", "%04d-%02d-%02dT%02d:%02d:%02d%+03d:%02d"),
+            yr,
+            mon,
+            day,
+            hr,
+            min,
+            sec,
+            offsetHours,
+            offsetMinutes
+        );
+        var cal = DateConverter.ToCalendar(Support.TestPath("pdfbox", orig));
+        if (cal != null) {
+            JavaAssertions.Equal(iso8601Date, DateConverter.ToISO8601(cal), null);
+            JavaAssertions.Equal(pdfDate, DateConverter.ToString(cal), null);
+        }
+        cal = DateConverter.ToCalendar(Support.TestPath("pdfbox", orig));
+        if (yr == BAD) {
+            JavaAssertions.Equal((object)null, cal, null);
+        } else {
+            JavaAssertions.Equal(pdfDate, DateConverter.ToString(cal), null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1105651232_503f3547b5b2d5e7() {
-    try {
-      this.TestDateConverter();
-    } finally {
+    internal virtual void TestDateConverter() {
+        var year = JavaCompat.CalendarGet(DateTimeOffset.Now, 1);
+        CheckParse(2010, 4, 23, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "D:20100423"));
+        CheckParse(2011, 4, 23, 0, 0, 0, 0, 0, "20110423");
+        CheckParse(2012, 1, 1, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "D:2012"));
+        CheckParse(2013, 1, 1, 0, 0, 0, 0, 0, "2013");
+        CheckParse(
+            2001,
+            1,
+            31,
+            10,
+            33,
+            0,
+            +1,
+            0,
+            Support.TestPath("pdfbox", "2001-01-31T10:33+01:00  ")
+        );
+        CheckParse(
+            2001,
+            1,
+            31,
+            10,
+            33,
+            0,
+            +1,
+            0,
+            Support.TestPath("pdfbox", "2001-01-31T10:33.123+01:00")
+        );
+        CheckParse(2002, 5, 12, 9, 47, 0, 0, 0, Support.TestPath("pdfbox", "9:47 5/12/2002"));
+        CheckParse(2003, 12, 17, 2, 2, 3, 0, 0, Support.TestPath("pdfbox", "200312172:2:3"));
+        CheckParse(2009, 3, 19, 20, 1, 22, 0, 0, "  20090319 200122");
+        CheckParse(2014, 4, 1, 0, 0, 0, +2, 0, "20140401+0200");
+        CheckParse(2115, 1, 11, 0, 0, 0, 0, 0, "Friday, January 11, 2115");
+        CheckParse(1915, 1, 11, 0, 0, 0, 0, 0, "Monday, Jan 11, 1915");
+        CheckParse(2215, 1, 11, 0, 0, 0, 0, 0, "Wed, January 11, 2215");
+        CheckParse(2015, 1, 11, 0, 0, 0, 0, 0, " Sun, January 11, 2015 ");
+        CheckParse(2016, 4, 1, 0, 0, 0, +4, 0, "20160401+04'00'");
+        CheckParse(2017, 4, 1, 0, 0, 0, +9, 0, "20170401+09'00'");
+        CheckParse(2017, 4, 1, 0, 0, 0, +9, 30, "20170401+09'30'");
+        CheckParse(2018, 4, 1, 0, 0, 0, -2, 0, "20180401-02'00'");
+        CheckParse(2019, 4, 1, 6, 1, 1, -11, 0, Support.TestPath("pdfbox", "20190401 6:1:1 -1100"));
+        CheckParse(
+            2020,
+            5,
+            26,
+            11,
+            25,
+            10,
+            0,
+            0,
+            Support.TestPath("pdfbox", "26 May 2020 11:25:10")
+        );
+        CheckParse(2021, 5, 26, 11, 23, 0, 0, 0, Support.TestPath("pdfbox", "26 May 2021 11:23"));
+        CheckParse(2016, 4, 1, 0, 0, 0, +4, 30, "20160401+04'30'");
+        CheckParse(2017, 4, 1, 0, 0, 0, +9, 30, "20170401+09'30'");
+        CheckParse(2018, 4, 1, 0, 0, 0, -2, 30, "20180401-02'30'");
+        CheckParse(
+            2019,
+            4,
+            1,
+            6,
+            1,
+            1,
+            -11,
+            30,
+            Support.TestPath("pdfbox", "20190401 6:1:1 -1130")
+        );
+        CheckParse(
+            2000,
+            2,
+            29,
+            0,
+            0,
+            0,
+            +11,
+            30,
+            Support.TestPath("pdfbox", " 2000 Feb 29 GMT + 11:30")
+        );
+        CheckParse(
+            BAD,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            Support.TestPath("pdfbox", "Tuesday, May 32 2000 11:27 UCT")
+        );
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "32 May 2000 11:25"));
+        CheckParse(
+            BAD,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            Support.TestPath("pdfbox", "Tuesday, May 32 2000 11:25")
+        );
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "19921301 11:25"));
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "19921232 11:25"));
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "19921001 11:60"));
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "19920401 24:25"));
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, "20070430193647+713'00' illegal tz hr");
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, "nodigits");
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, "Unknown");
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, "333three digit year");
+        CheckParse(2000, 2, 29, 0, 0, 0, 0, 0, "2000 Feb 29");
+        CheckParse(
+            2000,
+            2,
+            29,
+            0,
+            0,
+            0,
+            +11,
+            0,
+            Support.TestPath("pdfbox", " 2000 Feb 29 GMT + 11:00")
+        );
+        CheckParse(
+            2000,
+            2,
+            29,
+            0,
+            0,
+            0,
+            +11,
+            0,
+            Support.TestPath("pdfbox", " 2000 Feb 29 UTC + 11:00")
+        );
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, "2100 Feb 29 GMT+11");
+        CheckParse(2012, 2, 29, 0, 0, 0, +11, 0, "2012 Feb 29 GMT+11");
+        CheckParse(BAD, 0, 0, 0, 0, 0, 0, 0, "2012 Feb 30 GMT+11");
+        CheckParse(1970, 12, 23, 0, 8, 0, 0, 0, Support.TestPath("pdfbox", "1970 12 23:08"));
+        CheckParse(
+            1971,
+            7,
+            6,
+            17,
+            22,
+            1,
+            0,
+            0,
+            Support.TestPath("pdfbox", "Tuesday, 6 Jul 1971 5:22:1 PM")
+        );
+        CheckParse(
+            1972,
+            7,
+            6,
+            17,
+            22,
+            1,
+            0,
+            0,
+            Support.TestPath("pdfbox", "Thu, July 6, 1972 5:22:1 pm")
+        );
+        CheckParse(1973, 7, 6, 17, 22, 1, 0, 0, Support.TestPath("pdfbox", "7/6/1973 17:22:1"));
+        CheckParse(1974, 7, 6, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "7/6/1974"));
+        CheckParse(
+            1975,
+            7,
+            6,
+            17,
+            22,
+            1,
+            -10,
+            0,
+            Support.TestPath("pdfbox", "1975-7-6T17:22:1-1000")
+        );
+        CheckParse(
+            1976,
+            7,
+            6,
+            17,
+            22,
+            1,
+            -4,
+            0,
+            Support.TestPath("pdfbox", "1976-7-6T17:22:1GMT-4")
+        );
+        CheckParse(BAD, 7, 6, 17, 22, 1, -4, 0, Support.TestPath("pdfbox", "2076-7-6T17:22:1EDT"));
+        CheckParse(1960, 7, 6, 17, 22, 1, -5, 0, Support.TestPath("pdfbox", "1960-7-6T17:22:1EST"));
+        CheckParse(1977, 7, 6, 0, 0, 0, 0, 0, "Wednesday, Jul 6, 1977");
+        CheckParse(
+            1978,
+            7,
+            6,
+            17,
+            22,
+            1,
+            0,
+            0,
+            Support.TestPath("pdfbox", "Thu Jul 6, 1978 17:22:1")
+        );
+        CheckParse(
+            1979,
+            7,
+            6,
+            17,
+            22,
+            1,
+            +8,
+            0,
+            Support.TestPath("pdfbox", "Friday July 6 17:22:1 GMT+08:00 1979")
+        );
+        CheckParse(
+            1980,
+            7,
+            6,
+            16,
+            23,
+            0,
+            0,
+            0,
+            Support.TestPath("pdfbox", "Sun, Jul 6, 1980 at 4:23pm")
+        );
+        CheckParse(1981, 7, 6, 0, 0, 0, 0, 0, "Monday, July 6, 1981");
+        CheckParse(1982, 7, 6, 17, 22, 1, 0, 0, Support.TestPath("pdfbox", "6 Jul 1982 17:22:1"));
+        CheckParse(1983, 7, 6, 17, 22, 1, 0, 0, Support.TestPath("pdfbox", "7/6/1983 17:22:1"));
+        CheckParse(1984, 7, 6, 17, 22, 1, 0, 0, Support.TestPath("pdfbox", "7/6/1984 17:22:01"));
+        CheckParse(1985, 7, 6, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "7/6/1985"));
+        CheckParse(1986, 7, 6, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "07/06/1986"));
+        CheckParse(1987, 7, 6, 17, 22, 1, 0, 0, Support.TestPath("pdfbox", "7/6/1987 17:22:1"));
+        CheckParse(1988, 7, 6, 0, 0, 0, 0, 0, Support.TestPath("pdfbox", "7/6/1988"));
+        CheckParse(
+            year - 79,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            Support.TestPath("pdfbox", $"1/1/{(year - 79) % 100} 00:00:00")
+        );
+        CheckParse(
+            year + 19,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            Support.TestPath("pdfbox", $"1/1/{(year + 19) % 100}")
+        );
+        CheckParse(
+            1991,
+            7,
+            6,
+            17,
+            7,
+            1,
+            +6,
+            0,
+            Support.TestPath("pdfbox", "19910706 17:7:1 Z+0600")
+        );
+        CheckParse(1992, 7, 6, 17, 7, 1, 0, 0, Support.TestPath("pdfbox", "19920706 17:07:01"));
+        CheckParse(1993, 7, 6, 0, 0, 0, 0, 0, "19930706+00'00'");
+        CheckParse(1994, 7, 6, 0, 0, 0, 1, 0, "19940706+01'00'");
+        CheckParse(1995, 7, 6, 0, 0, 0, 2, 0, "19950706+02'00'");
+        CheckParse(1996, 7, 6, 0, 0, 0, 3, 0, "19960706+03'00'");
+        CheckParse(1997, 7, 6, 0, 0, 0, -10, 0, "19970706-10'00'");
+        CheckParse(1998, 7, 6, 0, 0, 0, -11, 0, "19980706-11'00'");
+        CheckParse(1999, 7, 6, 0, 0, 0, 0, 0, "19990706");
+        CheckParse(2073, 12, 25, 0, 8, 0, 0, 0, Support.TestPath("pdfbox", "2073 12 25:08"));
+        CheckParse(
+            2016,
+            4,
+            11,
+            16,
+            1,
+            15,
+            12,
+            0,
+            Support.TestPath("pdfbox", "D:20160411160115+12'00'")
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0449595279_c89c40a307bd56d2() {
-    try {
-      this.TestExtract();
-    } finally {
+    static void CheckToString(
+        int yr,
+        int mon,
+        int day,
+        int hr,
+        int min,
+        int sec,
+        TimeZoneInfo tz,
+        int offsetHours,
+        int offsetMinutes
+    ) {
+        DateTimeOffset? cal = JavaCompat.CalendarInstance(tz);
+        cal = JavaCompat.CalendarSet(cal, yr, mon - 1, day, hr, min, sec);
+        var pdfDate = JavaCompat.JavaStringFormat(
+            CultureInfo.GetCultureInfo("en-US"),
+            Support.TestPath("pdfbox", "D:%04d%02d%02d%02d%02d%02d%+03d'%02d'"),
+            yr,
+            mon,
+            day,
+            hr,
+            min,
+            sec,
+            offsetHours,
+            offsetMinutes
+        );
+        var iso8601Date = JavaCompat.JavaStringFormat(
+            CultureInfo.GetCultureInfo("en-US"),
+            Support.TestPath("pdfbox", "%04d-%02d-%02dT%02d:%02d:%02d%+03d:%02d"),
+            yr,
+            mon,
+            day,
+            hr,
+            min,
+            sec,
+            offsetHours,
+            offsetMinutes
+        );
+        JavaAssertions.Equal(pdfDate, DateConverter.ToString(cal), null);
+        JavaAssertions.Equal(iso8601Date, DateConverter.ToISO8601(cal), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2716052674_8ca3708f17633427() {
-    try {
-      this.TestFormatTZoffset();
-    } finally {
+    internal virtual void TestToString() {
+        var tzPgh = JavaCompat.GetTimeZone(Support.TestPath("pdfbox", "America/New_York"));
+        var tzBerlin = JavaCompat.GetTimeZone(Support.TestPath("pdfbox", "Europe/Berlin"));
+        var tzMaputo = JavaCompat.GetTimeZone(Support.TestPath("pdfbox", "Africa/Maputo"));
+        var tzAruba = JavaCompat.GetTimeZone(Support.TestPath("pdfbox", "America/Aruba"));
+        var tzJamaica = JavaCompat.GetTimeZone(Support.TestPath("pdfbox", "America/Jamaica"));
+        var tzMcMurdo = JavaCompat.GetTimeZone(Support.TestPath("pdfbox", "Antartica/McMurdo"));
+        var tzAdelaide = JavaCompat.GetTimeZone(Support.TestPath("pdfbox", "Australia/Adelaide"));
+        JavaAssertions.Null(DateConverter.ToCalendar((COSString)null), null);
+        JavaAssertions.Null(DateConverter.ToCalendar((string)null), null);
+        JavaAssertions.Null(DateConverter.ToCalendar(Support.TestPath("pdfbox", "D:    ")), null);
+        JavaAssertions.Null(DateConverter.ToCalendar(Support.TestPath("pdfbox", "D:")), null);
+        CheckToString(2013, 8, 28, 3, 14, 15, tzPgh, -4, 0);
+        CheckToString(2014, 2, 28, 3, 14, 15, tzPgh, -5, 0);
+        CheckToString(2015, 8, 28, 3, 14, 15, tzBerlin, +2, 0);
+        CheckToString(2016, 2, 28, 3, 14, 15, tzBerlin, +1, 0);
+        CheckToString(2017, 8, 28, 3, 14, 15, tzAruba, -4, 0);
+        CheckToString(2018, 1, 1, 1, 14, 15, tzJamaica, -5, 0);
+        CheckToString(2019, 12, 31, 12, 59, 59, tzJamaica, -5, 0);
+        CheckToString(2020, 2, 29, 0, 0, 0, tzMaputo, +2, 0);
+        CheckToString(2015, 8, 28, 3, 14, 15, tzAdelaide, +9, 30);
+        CheckToString(2016, 2, 28, 3, 14, 15, tzAdelaide, +10, 30);
+        for (int m = 1; m <= 12; ++m) {
+            CheckToString(1980 + m, m, 1, 1, 14, 15, tzMcMurdo, +0, 0);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0961916807_41ab5fda86585707() {
-    try {
-      this.TestParseTZ();
-    } finally {
+    static void CheckParseTZ(int expect, string src) {
+        var dest = DateConverter.NewGreg();
+        DateConverter.ParseTZoffset(
+            Support.TestPath("pdfbox", src),
+            ref dest,
+            new JavaParsePosition(0)
+        );
+        JavaAssertions.Equal(expect, JavaCompat.CalendarGet(dest, 15), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1084901662_54565a0602417721() {
-    try {
-      this.TestToString();
-    } finally {
+    internal virtual void TestParseTZ() {
+        CheckParseTZ(0 * HRS + unchecked(0 * MINS), Support.TestPath("pdfbox", "+00:00"));
+        CheckParseTZ(0 * HRS + unchecked(0 * MINS), "-0000");
+        CheckParseTZ(1 * HRS + unchecked(0 * MINS), Support.TestPath("pdfbox", "+1:00"));
+        CheckParseTZ(-(1 * HRS + unchecked(0 * MINS)), Support.TestPath("pdfbox", "-1:00"));
+        CheckParseTZ(-(1 * HRS + unchecked(30 * MINS)), "-0130");
+        CheckParseTZ(11 * HRS + unchecked(59 * MINS), "1159");
+        CheckParseTZ(12 * HRS + unchecked(30 * MINS), "1230");
+        CheckParseTZ(-(12 * HRS + unchecked(30 * MINS)), Support.TestPath("pdfbox", "-12:30"));
+        CheckParseTZ(0 * HRS + unchecked(0 * MINS), "Z");
+        CheckParseTZ(-(8 * HRS + unchecked(0 * MINS)), "PST");
+        CheckParseTZ(0 * HRS + unchecked(0 * MINS), "EDT");
+        CheckParseTZ(-(3 * HRS + unchecked(0 * MINS)), "GMT-0300");
+        CheckParseTZ(+(11 * HRS + unchecked(0 * MINS)), Support.TestPath("pdfbox", "GMT+11:00"));
+        CheckParseTZ(
+            -(6 * HRS + unchecked(0 * MINS)),
+            Support.TestPath("pdfbox", "America/Chicago")
+        );
+        CheckParseTZ(+(3 * HRS + unchecked(0 * MINS)), Support.TestPath("pdfbox", "Europe/Moscow"));
+        CheckParseTZ(
+            +(9 * HRS + unchecked(30 * MINS)),
+            Support.TestPath("pdfbox", "Australia/Adelaide")
+        );
+        CheckParseTZ(5 * HRS + unchecked(0 * MINS), "0500");
+        CheckParseTZ(5 * HRS + unchecked(0 * MINS), "+0500");
+        CheckParseTZ(11 * HRS + unchecked(0 * MINS), "+11'00'");
+        CheckParseTZ(0, "Z");
+        CheckParseTZ(12 * HRS + unchecked(0 * MINS), Support.TestPath("pdfbox", "+12:00"));
+        CheckParseTZ(-(12 * HRS + unchecked(0 * MINS)), Support.TestPath("pdfbox", "-12:00"));
+        CheckParseTZ(14 * HRS + unchecked(0 * MINS), "1400");
+        CheckParseTZ(-(14 * HRS + unchecked(0 * MINS)), "-1400");
     }
-  }
 
-  static TestDateUtil() {
-    HRS = unchecked((60 * global::DripSharp.PdfCarton.Util.TestDateUtil.MINS));
-  }
+    static void CheckFormatOffset(double off, string expect) {
+        var tz =
+            JavaCompat.NewSimpleTimeZone(JavaCompat.NumberIntValue(off * 60 * 60 * 1000), "junkID");
+        var got = DateConverter.FormatTZoffset(
+            JavaCompat.TimeZoneRawOffset(tz),
+            Support.TestPath("pdfbox", ":")
+        );
+        JavaAssertions.Equal(expect, got, null);
+    }
+
+    internal virtual void TestFormatTZoffset() {
+        CheckFormatOffset(-12.1D, Support.TestPath("pdfbox", "-12:06"));
+        CheckFormatOffset(12.1D, Support.TestPath("pdfbox", "+12:06"));
+        CheckFormatOffset(0, Support.TestPath("pdfbox", "+00:00"));
+        CheckFormatOffset(-1, Support.TestPath("pdfbox", "-01:00"));
+        CheckFormatOffset(0.5D, Support.TestPath("pdfbox", "+00:30"));
+        CheckFormatOffset(-0.5D, Support.TestPath("pdfbox", "-00:30"));
+        CheckFormatOffset(0.1D, Support.TestPath("pdfbox", "+00:06"));
+        CheckFormatOffset(-0.1D, Support.TestPath("pdfbox", "-00:06"));
+        CheckFormatOffset(-12, Support.TestPath("pdfbox", "-12:00"));
+        CheckFormatOffset(12, Support.TestPath("pdfbox", "+12:00"));
+        CheckFormatOffset(-11.5D, Support.TestPath("pdfbox", "-11:30"));
+        CheckFormatOffset(11.5D, Support.TestPath("pdfbox", "+11:30"));
+        CheckFormatOffset(11.9D, Support.TestPath("pdfbox", "+11:54"));
+        CheckFormatOffset(11.1D, Support.TestPath("pdfbox", "+11:06"));
+        CheckFormatOffset(-11.9D, Support.TestPath("pdfbox", "-11:54"));
+        CheckFormatOffset(-11.1D, Support.TestPath("pdfbox", "-11:06"));
+        CheckFormatOffset(14, Support.TestPath("pdfbox", "+14:00"));
+        CheckFormatOffset(-14, Support.TestPath("pdfbox", "-14:00"));
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_4210391190_44b5dc4960ebb745() {
+        try {
+            TestDateConversion();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1105651232_503f3547b5b2d5e7() {
+        try {
+            TestDateConverter();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0449595279_c89c40a307bd56d2() {
+        try {
+            TestExtract();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2716052674_8ca3708f17633427() {
+        try {
+            TestFormatTZoffset();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0961916807_41ab5fda86585707() {
+        try {
+            TestParseTZ();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1084901662_54565a0602417721() {
+        try {
+            TestToString();
+        } finally { }
+    }
 }

@@ -14,29 +14,25 @@ using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Encryption;
 using DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature;
 
-internal static class Program
-{
-    private const string FixtureOwnerPassword = "owner";
-    private const string FixtureUserPassword = "user";
-    private const string GeneratedOwnerPassword =
-        "owner-0123456789-abcdefghijklmnopqrstuvwxyz";
-    private const string GeneratedUserPassword =
-        "user-0123456789-abcdefghijklmnopqrstuvwxyz";
+static class Program {
+    const string FixtureOwnerPassword = "owner";
+    const string FixtureUserPassword = "user";
+    const string GeneratedOwnerPassword = "owner-0123456789-abcdefghijklmnopqrstuvwxyz";
+    const string GeneratedUserPassword = "user-0123456789-abcdefghijklmnopqrstuvwxyz";
 
-    private static int Main(string[] args)
-    {
-        if (args.Length is < 3 or > 4)
-        {
+    static int Main(string[] args) {
+        if (args.Length is < 3 or > 4) {
             Console.Error.WriteLine(
-                "usage: <trace.tsv> <exchange-directory> <fixture-root> [--write-only]");
+                "usage: <trace.tsv> <exchange-directory> <fixture-root> [--write-only]"
+            );
             return 2;
         }
 
         var trace = Path.GetFullPath(args[0]);
         var exchange = Path.GetFullPath(args[1]);
         var fixtures = Path.GetFullPath(args[2]);
-        var writeOnly = args.Length == 4 &&
-            string.Equals(args[3], "--write-only", StringComparison.Ordinal);
+        var writeOnly =
+            args.Length == 4 && string.Equals(args[3], "--write-only", StringComparison.Ordinal);
         Directory.CreateDirectory(Path.GetDirectoryName(trace)!);
         Directory.CreateDirectory(exchange);
 
@@ -48,21 +44,16 @@ internal static class Program
         RunCmsFailureRows(rows, exchange, fixtures, "dotnet");
         RunSignatureModels(rows);
         RunExternalSigning(rows, exchange, fixtures);
-        if (!writeOnly)
+        if (!writeOnly) {
             RunJavaExchange(rows, exchange, fixtures);
+        }
 
-        File.WriteAllLines(
-            trace,
-            rows.Select(entry => entry.Key + "\t" + entry.Value));
+        File.WriteAllLines(trace, rows.Select(entry => entry.Key + "\t" + entry.Value));
         return 0;
     }
 
-    private static void RunStandardFixtures(
-        IDictionary<string, string> rows,
-        string fixtures)
-    {
-        foreach (var bits in new[] { 40, 128, 256 })
-        {
+    static void RunStandardFixtures(IDictionary<string, string> rows, string fixtures) {
+        foreach (var bits in new[] { 40, 128, 256 }) {
             var pdf = Path.Combine(
                 fixtures,
                 "pdfbox",
@@ -73,60 +64,53 @@ internal static class Program
                 "apache",
                 "pdfbox",
                 "encryption",
-                "PasswordSample-" + bits.ToString(CultureInfo.InvariantCulture) +
-                "bit.pdf");
+                "PasswordSample-" + bits.ToString(CultureInfo.InvariantCulture) + "bit.pdf"
+            );
             using var owner = Load(pdf, FixtureOwnerPassword);
             using var user = Load(pdf, FixtureUserPassword);
             Add(
                 rows,
                 "standard-fixture",
                 bits + "-owner",
-                Permission(owner.CurrentAccessPermission));
-            Add(
-                rows,
-                "standard-fixture",
-                bits + "-user",
-                Permission(user.CurrentAccessPermission));
+                Permission(owner.CurrentAccessPermission)
+            );
+            Add(rows, "standard-fixture", bits + "-user", Permission(user.CurrentAccessPermission));
             Add(
                 rows,
                 "standard-revision",
                 bits.ToString(CultureInfo.InvariantCulture),
-                Encryption(owner));
+                Encryption(owner)
+            );
             Add(
                 rows,
                 "standard-wrong-credentials",
                 bits.ToString(CultureInfo.InvariantCulture),
-                Failure(() =>
-                {
+                Failure(() => {
                     using var ignored = Load(pdf, "definitely-wrong");
-                }));
+                })
+            );
         }
     }
 
-    private static void RunStandardRoundTrips(
-        IDictionary<string, string> rows,
-        string exchange)
-    {
-        foreach (var specification in new[]
-                 {
-                     (Bits: 40, Aes: false),
-                     (Bits: 128, Aes: false),
-                     (Bits: 128, Aes: true),
-                     (Bits: 256, Aes: true)
-                 })
-        {
-            var id = specification.Bits.ToString(CultureInfo.InvariantCulture) +
-                (specification.Aes ? "-aes" : "-rc4");
+    static void RunStandardRoundTrips(IDictionary<string, string> rows, string exchange) {
+        foreach (var specification in new[] {
+            (Bits: 40, Aes: false),
+            (Bits: 128, Aes: false),
+            (Bits: 128, Aes: true),
+            (Bits: 256, Aes: true),
+        }) {
+            var id = specification.Bits.ToString(CultureInfo.InvariantCulture)
+                + (specification.Aes ? "-aes" : "-rc4");
             var path = Path.Combine(exchange, "dotnet-standard-" + id + ".pdf");
             var permission = RestrictedPermission(canPrint: specification.Aes);
-            using (var document = new PDDocument())
-            {
+            using (var document = new PDDocument()) {
                 document.AddPage(new PDPage());
                 document.DocumentInformation.Title = "security-roundtrip";
                 var policy = new StandardProtectionPolicy(
                     GeneratedOwnerPassword,
                     GeneratedUserPassword,
-                    permission);
+                    permission
+                );
                 policy.EncryptionKeyLength = specification.Bits;
                 policy.IsPreferAES = specification.Aes;
                 document.Protect(policy);
@@ -137,52 +121,71 @@ internal static class Program
         }
     }
 
-    private static void RunPublicKeyFixtures(
-        IDictionary<string, string> rows,
-        string fixtures)
-    {
+    static void RunPublicKeyFixtures(IDictionary<string, string> rows, string fixtures) {
         var root = EncryptionFixtureRoot(fixtures);
-        foreach (var specification in new[]
-                 {
-                     (Pdf: "AESkeylength128.pdf", Store: "PDFBOX-4421-keystore.pfx",
-                         Password: "w!z%C*F-JaNdRgUk", Alias: "testnutzer", Bits: 128),
-                     (Pdf: "AESkeylength256.pdf", Store: "PDFBOX-4421-keystore.pfx",
-                         Password: "w!z%C*F-JaNdRgUk", Alias: "testnutzer", Bits: 256),
-                     (Pdf: "AES128ExposedMeta.pdf", Store: "PDFBOX-5249.p12",
-                         Password: "", Alias: "test", Bits: 128),
-                     (Pdf: "AES256ExposedMeta.pdf", Store: "PDFBOX-5249.p12",
-                         Password: "", Alias: "test", Bits: 256)
-                 })
-        {
+        foreach (var specification in new[] {
+            (
+                Pdf: "AESkeylength128.pdf",
+                Store: "PDFBOX-4421-keystore.pfx",
+                Password: "w!z%C*F-JaNdRgUk",
+                Alias: "testnutzer",
+                Bits: 128
+            ),
+            (
+                Pdf: "AESkeylength256.pdf",
+                Store: "PDFBOX-4421-keystore.pfx",
+                Password: "w!z%C*F-JaNdRgUk",
+                Alias: "testnutzer",
+                Bits: 256
+            ),
+            (
+                Pdf: "AES128ExposedMeta.pdf",
+                Store: "PDFBOX-5249.p12",
+                Password: "",
+                Alias: "test",
+                Bits: 128
+            ),
+            (
+                Pdf: "AES256ExposedMeta.pdf",
+                Store: "PDFBOX-5249.p12",
+                Password: "",
+                Alias: "test",
+                Bits: 256
+            ),
+        }) {
             using var store = File.OpenRead(Path.Combine(root, specification.Store));
             using var document = Loader.LoadPDF(
                 new FileInfo(Path.Combine(root, specification.Pdf)),
                 specification.Password,
                 store,
-                specification.Alias);
-            Add(rows, "public-key-fixture", specification.Pdf,
-                Encryption(document) + ";pages=" +
-                document.NumberOfPages.ToString(CultureInfo.InvariantCulture));
+                specification.Alias
+            );
+            Add(
+                rows,
+                "public-key-fixture",
+                specification.Pdf,
+                Encryption(document)
+                    + ";pages="
+                    + document.NumberOfPages.ToString(CultureInfo.InvariantCulture)
+            );
         }
     }
 
-    private static void RunPublicKeyRoundTrip(
+    static void RunPublicKeyRoundTrip(
         IDictionary<string, string> rows,
         string exchange,
-        string fixtures)
-    {
+        string fixtures
+    ) {
         var root = EncryptionFixtureRoot(fixtures);
-        var certificate = X509CertificateLoader.LoadCertificateFromFile(
-            Path.Combine(root, "test1.der"));
+        var certificate =
+            X509CertificateLoader.LoadCertificateFromFile(Path.Combine(root, "test1.der"));
         var otherStore = Path.Combine(root, "test2.pfx");
-        foreach (var bits in new[] { 40, 128, 256 })
-        {
+        foreach (var bits in new[] { 40, 128, 256 }) {
             var path = Path.Combine(
                 exchange,
-                "dotnet-public-" + bits.ToString(CultureInfo.InvariantCulture) +
-                ".pdf");
-            using (var document = new PDDocument())
-            {
+                "dotnet-public-" + bits.ToString(CultureInfo.InvariantCulture) + ".pdf"
+            );
+            using (var document = new PDDocument()) {
                 document.AddPage(new PDPage());
                 document.DocumentInformation.Title = "public-roundtrip";
                 var recipient = new PublicKeyRecipient();
@@ -200,12 +203,12 @@ internal static class Program
                 path,
                 "dotnet-" + bits.ToString(CultureInfo.InvariantCulture),
                 root,
-                otherStore);
+                otherStore
+            );
         }
     }
 
-    private static void RunSignatureModels(IDictionary<string, string> rows)
-    {
+    static void RunSignatureModels(IDictionary<string, string> rows) {
         var signature = new PDSignature();
         signature.SetFilter(PDSignature.FilterAdobePpklite);
         signature.SetSubFilter(PDSignature.SubfilterAdbePkcs7Detached);
@@ -216,23 +219,27 @@ internal static class Program
         signature.SignDate = new DateTimeOffset(2024, 2, 3, 4, 5, 6, TimeSpan.Zero);
         signature.ByteRange = new[] { 0, 10, 20, 30 };
         signature.Contents = new byte[] { 1, 2, 3, 4 };
-        Add(rows, "signature-dictionary", "roundtrip",
-            string.Join("|",
+        Add(
+            rows,
+            "signature-dictionary",
+            "roundtrip",
+            string.Join(
+                "|",
                 signature.Filter,
                 signature.SubFilter,
                 signature.Name,
                 signature.Reason,
                 signature.Location,
                 signature.ContactInfo,
-                (signature.SignDate
-                    ?? throw new InvalidDataException("Signature date is missing."))
-                .ToUnixTimeMilliseconds(),
+                (signature.SignDate ?? throw new InvalidDataException("Signature date is missing.")
+                ).ToUnixTimeMilliseconds(),
                 string.Join(",", signature.ByteRange),
-                signature.Contents.Length));
+                signature.Contents.Length
+            )
+        );
 
         signature.ByteRange = new[] { 1, 2, 3 };
-        Add(rows, "byte-range", "invalid-length",
-            string.Join(",", signature.ByteRange));
+        Add(rows, "byte-range", "invalid-length", string.Join(",", signature.ByteRange));
 
         var timestamp = new PDSeedValueTimeStamp();
         timestamp.URL = "https://tsa.invalid";
@@ -241,21 +248,31 @@ internal static class Program
         seed.TimeStamp = timestamp;
         seed.DigestMethod = new List<string> { "SHA256", "SHA512" };
         seed.IsDigestMethodRequired = true;
-        Add(rows, "timestamp-model", "roundtrip",
-            seed.TimeStamp.URL + "|" +
-            B(seed.TimeStamp.IsTimestampRequired) + "|" +
-            B(seed.IsDigestMethodRequired) + "|" +
-            string.Join(",", seed.DigestMethod));
-        Add(rows, "seed-value", "unsupported-digest",
-            Failure(() =>
-                seed.DigestMethod = new List<string> { "UNSUPPORTED" }));
+        Add(
+            rows,
+            "timestamp-model",
+            "roundtrip",
+            seed.TimeStamp.URL
+                + "|"
+                + B(seed.TimeStamp.IsTimestampRequired)
+                + "|"
+                + B(seed.IsDigestMethodRequired)
+                + "|"
+                + string.Join(",", seed.DigestMethod)
+        );
+        Add(
+            rows,
+            "seed-value",
+            "unsupported-digest",
+            Failure(() => seed.DigestMethod = new List<string> { "UNSUPPORTED" })
+        );
     }
 
-    private static void RunExternalSigning(
+    static void RunExternalSigning(
         IDictionary<string, string> rows,
         string exchange,
-        string fixtures)
-    {
+        string fixtures
+    ) {
         var exampleRoot = Path.Combine(
             fixtures,
             "examples",
@@ -266,17 +283,17 @@ internal static class Program
             "apache",
             "pdfbox",
             "examples",
-            "signature");
+            "signature"
+        );
         var input = Path.Combine(exampleRoot, "sign_me.pdf");
         var output = Path.Combine(exchange, "dotnet-signed.pdf");
-        var certificate = LoadSigningCertificate(
-            Path.Combine(exampleRoot, "keystore.p12"),
-            "123456");
+        var certificate =
+            LoadSigningCertificate(Path.Combine(exampleRoot, "keystore.p12"), "123456");
 
         using (var document = Loader.LoadPDF(new FileInfo(input)))
-        using (var destination = new FileStream(
-                   output, FileMode.Create, FileAccess.Write, FileShare.None))
-        {
+        using (var destination =
+            new FileStream(output, FileMode.Create, FileAccess.Write, FileShare.None)
+        ) {
             var signature = new PDSignature();
             signature.SetFilter(PDSignature.FilterAdobePpklite);
             signature.SetSubFilter(PDSignature.SubfilterAdbePkcs7Detached);
@@ -287,14 +304,9 @@ internal static class Program
             var signing = document.SaveIncrementalForExternalSigning(destination);
             using var content = signing.GetContent();
             var signedContent = ReadAll(content);
-            var cms = new SignedCms(
-                new ContentInfo(signedContent),
-                detached: true);
-            var signer = new CmsSigner(
-                SubjectIdentifierType.IssuerAndSerialNumber,
-                certificate)
-            {
-                DigestAlgorithm = new Oid("2.16.840.1.101.3.4.2.1")
+            var cms = new SignedCms(new ContentInfo(signedContent), detached: true);
+            var signer = new CmsSigner(SubjectIdentifierType.IssuerAndSerialNumber, certificate) {
+                DigestAlgorithm = new Oid("2.16.840.1.101.3.4.2.1"),
             };
             cms.ComputeSignature(signer, silent: true);
             signing.SetSignature(Signed(cms.Encode()));
@@ -303,249 +315,245 @@ internal static class Program
         ValidateSignedPdf(rows, output, "dotnet");
     }
 
-    private static void ValidateSignedPdf(
-        IDictionary<string, string> rows,
-        string path,
-        string id)
-    {
+    static void ValidateSignedPdf(IDictionary<string, string> rows, string path, string id) {
         var bytes = File.ReadAllBytes(path);
         using var signedDocument = Loader.LoadPDF(Signed(bytes));
         var signatures = signedDocument.GetSignatureDictionaries();
         var acroForm = signedDocument.DocumentCatalog.GetAcroForm(null);
-        var fields = acroForm?.Fields ??
-            Array.Empty<DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
+        var fields =
+            acroForm?.Fields ?? Array.Empty<DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
         var rawFields = acroForm?.COSObject.GetCOSArray(COSName.Fields);
-        Add(rows, "external-signing", id + "-signature-discovery",
-            "helpers=" + signatures.Count.ToString(CultureInfo.InvariantCulture) +
-            ";fields=" + fields.Count.ToString(CultureInfo.InvariantCulture) +
-            ";raw=" + (rawFields?.Count ?? 0).ToString(CultureInfo.InvariantCulture));
+        Add(
+            rows,
+            "external-signing",
+            id + "-signature-discovery",
+            "helpers="
+                + signatures.Count.ToString(CultureInfo.InvariantCulture)
+                + ";fields="
+                + fields.Count.ToString(CultureInfo.InvariantCulture)
+                + ";raw="
+                + (rawFields?.Count ?? 0).ToString(CultureInfo.InvariantCulture)
+        );
         PDSignature current;
-        if (signatures.Count > 0)
-        {
+        if (signatures.Count > 0) {
             current = signatures[signatures.Count - 1];
-        }
-        else
-        {
+        } else {
             var field = rawFields?.GetObject(0) as COSDictionary;
             var value = field?.GetCOSDictionary(COSName.V);
             current = value is null
                 ? throw new InvalidOperationException(
-                    "The incremental signature dictionary is missing: helpers=" +
-                    signatures.Count.ToString(CultureInfo.InvariantCulture) +
-                    ", fields=" +
-                    fields.Count.ToString(CultureInfo.InvariantCulture) +
-                    ", raw=" +
-                    (rawFields?.Count ?? 0).ToString(CultureInfo.InvariantCulture) +
-                    ", first=" +
-                    (rawFields?.GetObject(0)?.GetType().Name ?? "null") +
-                    ", value=" +
-                    (field?.GetDictionaryObject(COSName.V)?.GetType().Name ??
-                     "null"))
+                    "The incremental signature dictionary is missing: helpers="
+                        + signatures.Count.ToString(CultureInfo.InvariantCulture)
+                        + ", fields="
+                        + fields.Count.ToString(CultureInfo.InvariantCulture)
+                        + ", raw="
+                        + (rawFields?.Count ?? 0).ToString(CultureInfo.InvariantCulture)
+                        + ", first="
+                        + (rawFields?.GetObject(0)?.GetType().Name ?? "null")
+                        + ", value="
+                        + (field?.GetDictionaryObject(COSName.V)?.GetType().Name ?? "null")
+                )
                 : new PDSignature(value);
         }
         var signedBytes = Unsigned(current.GetSignedContent(Signed(bytes)));
         var cmsBytes = DerObject(Unsigned(current.GetContents(Signed(bytes))));
-        var validation = new SignedCms(
-            new ContentInfo(signedBytes),
-            detached: true);
+        var validation = new SignedCms(new ContentInfo(signedBytes), detached: true);
         validation.Decode(cmsBytes);
         validation.CheckSignature(verifySignatureOnly: true);
-        Add(rows, "external-signing", id + "-byte-range",
-            B(ValidByteRange(current.ByteRange, bytes.Length)) +
-            ";signatures=" +
-            signatures.Count.ToString(CultureInfo.InvariantCulture));
-        Add(rows, "signature-validation", id,
-            validation.SignerInfos.Count == 1 ? "valid" : "unexpected-signers");
+        Add(
+            rows,
+            "external-signing",
+            id + "-byte-range",
+            B(ValidByteRange(current.ByteRange, bytes.Length))
+                + ";signatures="
+                + signatures.Count.ToString(CultureInfo.InvariantCulture)
+        );
+        Add(
+            rows,
+            "signature-validation",
+            id,
+            validation.SignerInfos.Count == 1 ? "valid" : "unexpected-signers"
+        );
 
         var corrupt = (byte[])cmsBytes.Clone();
         corrupt[^1] ^= 1;
-        Add(rows, "corrupt-signature", id,
-            Failure(() =>
-            {
-                var invalid = new SignedCms(
-                    new ContentInfo(signedBytes),
-                    detached: true);
+        Add(
+            rows,
+            "corrupt-signature",
+            id,
+            Failure(() => {
+                var invalid = new SignedCms(new ContentInfo(signedBytes), detached: true);
                 invalid.Decode(corrupt);
                 invalid.CheckSignature(verifySignatureOnly: true);
-            }));
+            })
+        );
     }
 
-    private static void RunJavaExchange(
+    static void RunJavaExchange(
         IDictionary<string, string> rows,
         string exchange,
-        string fixtures)
-    {
-        foreach (var specification in new[]
-                 {
-                     (Bits: 40, Aes: false),
-                     (Bits: 128, Aes: false),
-                     (Bits: 128, Aes: true),
-                     (Bits: 256, Aes: true)
-                 })
-        {
-            var id = specification.Bits.ToString(CultureInfo.InvariantCulture) +
-                (specification.Aes ? "-aes" : "-rc4");
+        string fixtures
+    ) {
+        foreach (var specification in new[] {
+            (Bits: 40, Aes: false),
+            (Bits: 128, Aes: false),
+            (Bits: 128, Aes: true),
+            (Bits: 256, Aes: true),
+        }) {
+            var id = specification.Bits.ToString(CultureInfo.InvariantCulture)
+                + (specification.Aes ? "-aes" : "-rc4");
             AddStandardRoundTripRows(
                 rows,
                 Path.Combine(exchange, "java-standard-" + id + ".pdf"),
-                "java-" + id);
+                "java-" + id
+            );
         }
 
         var root = EncryptionFixtureRoot(fixtures);
-        foreach (var bits in new[] { 40, 128, 256 })
-        {
+        foreach (var bits in new[] { 40, 128, 256 }) {
             AddPublicKeyRoundTripRows(
                 rows,
                 Path.Combine(
                     exchange,
-                    "java-public-" +
-                    bits.ToString(CultureInfo.InvariantCulture) +
-                    ".pdf"),
+                    "java-public-" + bits.ToString(CultureInfo.InvariantCulture) + ".pdf"
+                ),
                 "java-" + bits.ToString(CultureInfo.InvariantCulture),
                 root,
-                Path.Combine(root, "test2.pfx"));
+                Path.Combine(root, "test2.pfx")
+            );
         }
 
         RunCmsFailureRows(rows, exchange, fixtures, "java");
-        ValidateSignedPdf(
-            rows,
-            Path.Combine(exchange, "java-signed.pdf"),
-            "java");
+        ValidateSignedPdf(rows, Path.Combine(exchange, "java-signed.pdf"), "java");
     }
 
-    private static void AddStandardRoundTripRows(
-        IDictionary<string, string> rows,
-        string path,
-        string id)
-    {
+    static void AddStandardRoundTripRows(IDictionary<string, string> rows, string path, string id) {
         using var owner = Load(path, GeneratedOwnerPassword);
         using var user = Load(path, GeneratedUserPassword);
-        Add(rows, "standard-roundtrip", id + "-owner",
-            Permission(owner.CurrentAccessPermission));
-        Add(rows, "standard-roundtrip", id + "-user",
-            Permission(user.CurrentAccessPermission));
+        Add(rows, "standard-roundtrip", id + "-owner", Permission(owner.CurrentAccessPermission));
+        Add(rows, "standard-roundtrip", id + "-user", Permission(user.CurrentAccessPermission));
         Add(rows, "standard-roundtrip", id + "-dictionary", Encryption(user));
-        Add(rows, "standard-roundtrip", id + "-content",
-            user.DocumentInformation.Title == "security-roundtrip"
-                ? "preserved"
-                : "changed");
-        Add(rows, "standard-wrong-credentials", "generated-" + id,
-            Failure(() =>
-            {
+        Add(
+            rows,
+            "standard-roundtrip",
+            id + "-content",
+            user.DocumentInformation.Title == "security-roundtrip" ? "preserved" : "changed"
+        );
+        Add(
+            rows,
+            "standard-wrong-credentials",
+            "generated-" + id,
+            Failure(() => {
                 using var ignored = Load(path, "definitely-wrong");
-            }));
+            })
+        );
     }
 
-    private static void AddPublicKeyRoundTripRows(
+    static void AddPublicKeyRoundTripRows(
         IDictionary<string, string> rows,
         string path,
         string id,
         string fixtureRoot,
-        string otherStore)
-    {
+        string otherStore
+    ) {
         using (var store = File.OpenRead(Path.Combine(fixtureRoot, "test1.pfx")))
-        using (var document = Loader.LoadPDF(
-                   new FileInfo(path), "test1", store, null))
-        {
-            Add(rows, "public-key-roundtrip", id,
-                Encryption(document) + ";" +
-                Permission(document.CurrentAccessPermission) +
-                ";content=" +
-                B(document.DocumentInformation.Title ==
-                  "public-roundtrip"));
+        using (var document = Loader.LoadPDF(new FileInfo(path), "test1", store, null)) {
+            Add(
+                rows,
+                "public-key-roundtrip",
+                id,
+                Encryption(document)
+                    + ";"
+                    + Permission(document.CurrentAccessPermission)
+                    + ";content="
+                    + B(document.DocumentInformation.Title == "public-roundtrip")
+            );
         }
 
-        Add(rows, "certificate-selection-failure", id,
-            Failure(() =>
-            {
+        Add(
+            rows,
+            "certificate-selection-failure",
+            id,
+            Failure(() => {
                 using var store = File.OpenRead(otherStore);
-                using var ignored = Loader.LoadPDF(
-                    new FileInfo(path), "test2", store, null);
-            }));
+                using var ignored = Loader.LoadPDF(new FileInfo(path), "test2", store, null);
+            })
+        );
     }
 
-    private static void RunCmsFailureRows(
+    static void RunCmsFailureRows(
         IDictionary<string, string> rows,
         string exchange,
         string fixtures,
-        string producer)
-    {
+        string producer
+    ) {
         var source = Path.Combine(exchange, producer + "-public-40.pdf");
         var corrupt = Path.Combine(exchange, producer + "-public-corrupt.pdf");
-        var unsupported =
-            Path.Combine(exchange, producer + "-public-unsupported.pdf");
+        var unsupported = Path.Combine(exchange, producer + "-public-unsupported.pdf");
         MutateRecipient(source, corrupt, RecipientMutation.CorruptDer);
         MutateRecipient(source, unsupported, RecipientMutation.UnsupportedAlgorithm);
-        var storePath = Path.Combine(
-            EncryptionFixtureRoot(fixtures),
-            "test1.pfx");
-        Add(rows, "corrupt-cms", producer,
-            Failure(() =>
-            {
+        var storePath = Path.Combine(EncryptionFixtureRoot(fixtures), "test1.pfx");
+        Add(
+            rows,
+            "corrupt-cms",
+            producer,
+            Failure(() => {
                 using var store = File.OpenRead(storePath);
-                using var ignored = Loader.LoadPDF(
-                    new FileInfo(corrupt), "test1", store, null);
-            }));
-        Add(rows, "unsupported-algorithm", producer,
-            Failure(() =>
-            {
+                using var ignored = Loader.LoadPDF(new FileInfo(corrupt), "test1", store, null);
+            })
+        );
+        Add(
+            rows,
+            "unsupported-algorithm",
+            producer,
+            Failure(() => {
                 using var store = File.OpenRead(storePath);
-                using var ignored = Loader.LoadPDF(
-                    new FileInfo(unsupported), "test1", store, null);
-            }));
+                using var ignored = Loader.LoadPDF(new FileInfo(unsupported), "test1", store, null);
+            })
+        );
     }
 
-    private enum RecipientMutation
-    {
+    enum RecipientMutation {
         CorruptDer,
-        UnsupportedAlgorithm
+        UnsupportedAlgorithm,
     }
 
-    private static void MutateRecipient(
-        string source,
-        string destination,
-        RecipientMutation mutation)
-    {
+    static void MutateRecipient(string source, string destination, RecipientMutation mutation) {
         var bytes = File.ReadAllBytes(source);
         var start = IndexOf(bytes, "/Recipients [<"u8.ToArray(), 0);
-        if (start < 0)
-            throw new InvalidOperationException(
-                "Public-key recipient array is missing.");
-        start += "/Recipients [<"u8.Length;
-        if (mutation == RecipientMutation.CorruptDer)
-        {
-            if (bytes[start] != (byte)'3' || bytes[start + 1] != (byte)'0')
-                throw new InvalidOperationException(
-                    "CMS recipient is not a DER sequence.");
-            bytes[start + 1] = (byte)'1';
+        if (start < 0) {
+            throw new InvalidOperationException("Public-key recipient array is missing.");
         }
-        else
-        {
+        start += "/Recipients [<"u8.Length;
+        if (mutation == RecipientMutation.CorruptDer) {
+            if (bytes[start] != (byte)'3' || bytes[start + 1] != (byte)'0') {
+                throw new InvalidOperationException("CMS recipient is not a DER sequence.");
+            }
+            bytes[start + 1] = (byte)'1';
+        } else {
             var rc2Oid = "06082A864886F70D0302"u8.ToArray();
             var oid = IndexOf(bytes, rc2Oid, start);
-            if (oid < 0)
-                throw new InvalidOperationException(
-                    "CMS RC2 algorithm identifier is missing.");
+            if (oid < 0) {
+                throw new InvalidOperationException("CMS RC2 algorithm identifier is missing.");
+            }
             bytes[oid + rc2Oid.Length - 1] = (byte)'3';
         }
         File.WriteAllBytes(destination, bytes);
     }
 
-    private static int IndexOf(byte[] bytes, byte[] pattern, int start)
-    {
-        for (var index = start; index <= bytes.Length - pattern.Length; index++)
-        {
-            if (bytes.AsSpan(index, pattern.Length).SequenceEqual(pattern))
+    static int IndexOf(byte[] bytes, byte[] pattern, int start) {
+        for (var index = start; index <= bytes.Length - pattern.Length; index++) {
+            if (bytes.AsSpan(index, pattern.Length).SequenceEqual(pattern)) {
                 return index;
+            }
         }
         return -1;
     }
 
-    private static PDDocument Load(string path, string password) =>
+    static PDDocument Load(string path, string password) =>
         Loader.LoadPDF(new FileInfo(path), password);
 
-    private static AccessPermission RestrictedPermission(bool canPrint)
-    {
+    static AccessPermission RestrictedPermission(bool canPrint) {
         var permission = new AccessPermission();
         permission.CanAssembleDocument = false;
         permission.CanExtractContent = false;
@@ -559,24 +567,25 @@ internal static class Program
         return permission;
     }
 
-    private static string Permission(AccessPermission permission) =>
-        string.Join(",",
-            B(permission.IsOwnerPermission),
-            B(permission.IsReadOnly),
-            B(permission.CanAssembleDocument),
-            B(permission.CanExtractContent),
-            B(permission.CanExtractForAccessibility),
-            B(permission.CanFillInForm),
-            B(permission.CanModify),
-            B(permission.CanModifyAnnotations),
-            B(permission.CanPrint),
-            B(permission.CanPrintFaithful));
+    static string Permission(AccessPermission permission) => string.Join(
+        ",",
+        B(permission.IsOwnerPermission),
+        B(permission.IsReadOnly),
+        B(permission.CanAssembleDocument),
+        B(permission.CanExtractContent),
+        B(permission.CanExtractForAccessibility),
+        B(permission.CanFillInForm),
+        B(permission.CanModify),
+        B(permission.CanModifyAnnotations),
+        B(permission.CanPrint),
+        B(permission.CanPrintFaithful)
+    );
 
-    private static string Encryption(PDDocument document)
-    {
+    static string Encryption(PDDocument document) {
         var encryption = document.Encryption;
         var handler = encryption.SecurityHandler;
-        return string.Join(",",
+        return string.Join(
+            ",",
             encryption.Filter,
             encryption.SubFilter ?? "-",
             encryption.Version,
@@ -584,123 +593,94 @@ internal static class Program
             encryption.Length,
             handler.KeyLength,
             B(handler.IsAES),
-            B(handler.IsDecryptMetadata));
+            B(handler.IsDecryptMetadata)
+        );
     }
 
-    private static string B(bool value) => value ? "true" : "false";
+    static string B(bool value) => value ? "true" : "false";
 
-    private static string Failure(Action action)
-    {
-        try
-        {
+    static string Failure(Action action) {
+        try {
             action();
             return "none";
-        }
-        catch (InvalidPasswordException)
-        {
+        } catch (InvalidPasswordException) {
             return "invalid-password";
-        }
-        catch (ArgumentException)
-        {
+        } catch (ArgumentException) {
             return "invalid-argument";
-        }
-        catch (CryptographicException)
-        {
+        } catch (CryptographicException) {
             return "cryptographic";
-        }
-        catch (IOException)
-        {
+        } catch (IOException) {
             return "io";
-        }
-        catch (InvalidOperationException)
-        {
+        } catch (InvalidOperationException) {
             return "invalid-state";
         }
     }
 
-    private static bool ValidByteRange(int[] range, int length) =>
-        range.Length == 4 &&
-        range[0] == 0 &&
-        range[1] > 0 &&
-        range[2] > range[1] &&
-        range[3] >= 0 &&
-        (long)range[2] + range[3] == length;
+    static bool ValidByteRange(int[] range, int length) => range.Length == 4
+        && range[0] == 0
+        && range[1] > 0
+        && range[2] > range[1]
+        && range[3] >= 0
+        && (long)range[2] + range[3] == length;
 
-    private static byte[] ReadAll(Stream input)
-    {
+    static byte[] ReadAll(Stream input) {
         using var output = new MemoryStream();
         input.CopyTo(output);
         return output.ToArray();
     }
 
-    private static X509Certificate2 LoadSigningCertificate(
-        string path,
-        string password)
-    {
-        try
-        {
+    static X509Certificate2 LoadSigningCertificate(string path, string password) {
+        try {
             return X509CertificateLoader.LoadPkcs12FromFile(
                 path,
                 password,
-                X509KeyStorageFlags.EphemeralKeySet |
-                X509KeyStorageFlags.Exportable);
-        }
-        catch (PlatformNotSupportedException)
-        {
+                X509KeyStorageFlags.EphemeralKeySet | X509KeyStorageFlags.Exportable
+            );
+        } catch (PlatformNotSupportedException) {
             return X509CertificateLoader.LoadPkcs12FromFile(
                 path,
                 password,
-                X509KeyStorageFlags.Exportable);
+                X509KeyStorageFlags.Exportable
+            );
         }
     }
 
-    private static byte[] DerObject(byte[] padded)
-    {
-        try
-        {
+    static byte[] DerObject(byte[] padded) {
+        try {
             AsnDecoder.ReadEncodedValue(
                 padded,
                 AsnEncodingRules.BER,
                 out _,
                 out _,
-                out var bytesConsumed);
+                out var bytesConsumed
+            );
             return padded.AsSpan(0, bytesConsumed).ToArray();
-        }
-        catch (AsnContentException error)
-        {
-            throw new CryptographicException(
-                "CMS value is not valid ASN.1.",
-                error);
+        } catch (AsnContentException error) {
+            throw new CryptographicException("CMS value is not valid ASN.1.", error);
         }
     }
 
-    private static byte[] Signed(byte[] value) =>
+    static byte[] Signed(byte[] value) => MemoryMarshal.Cast<byte, byte>(value.AsSpan()).ToArray();
+
+    static byte[] Unsigned(byte[] value) =>
         MemoryMarshal.Cast<byte, byte>(value.AsSpan()).ToArray();
 
-    private static byte[] Unsigned(byte[] value) =>
-        MemoryMarshal.Cast<byte, byte>(value.AsSpan()).ToArray();
+    static string EncryptionFixtureRoot(string fixtures) => Path.Combine(
+        fixtures,
+        "pdfbox",
+        "src",
+        "test",
+        "resources",
+        "org",
+        "apache",
+        "pdfbox",
+        "encryption"
+    );
 
-    private static string EncryptionFixtureRoot(string fixtures) =>
-        Path.Combine(
-            fixtures,
-            "pdfbox",
-            "src",
-            "test",
-            "resources",
-            "org",
-            "apache",
-            "pdfbox",
-            "encryption");
-
-    private static void Add(
-        IDictionary<string, string> rows,
-        string family,
-        string id,
-        object value)
-    {
+    static void Add(IDictionary<string, string> rows, string family, string id, object value) {
         var key = family + "\t" + id;
-        if (!rows.TryAdd(key, Convert.ToString(
-                value, CultureInfo.InvariantCulture) ?? string.Empty))
+        if (!rows.TryAdd(key, Convert.ToString(value, CultureInfo.InvariantCulture) ?? string.Empty)) {
             throw new InvalidOperationException("Duplicate trace key: " + key);
+        }
     }
 }

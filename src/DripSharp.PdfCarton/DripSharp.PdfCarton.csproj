@@ -19,14 +19,42 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Resources/**/*" LogicalName="org.apache.pdfbox.resources.$([System.String]::Copy('%(RecursiveDir)').Replace('\', '.').Replace('/', '.'))%(Filename)%(Extension)" />
+    <EmbeddedResource
+      Include="Resources/**/*"
+      LogicalName="org.apache.pdfbox.resources.$([System.String]::Copy('%(RecursiveDir)').Replace('\', '.').Replace('/', '.'))%(Filename)%(Extension)"
+    />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="../Legal/COPYRIGHT-JJ2000-5.1.txt" Pack="true" PackagePath="THIRD-PARTY/COPYRIGHT-JJ2000-5.1.txt" Visible="false" />
-    <None Include="../Legal/THIRD-PARTY-COREJ2K-LICENSE.txt" Pack="true" PackagePath="THIRD-PARTY/COREJ2K-LICENSE.txt" Visible="false" />
-    <None Include="../Legal/THIRD-PARTY-LIBJPEG-TURBO-LICENSE.md.txt" Pack="true" PackagePath="THIRD-PARTY/LIBJPEG-TURBO-LICENSE.md.txt" Visible="false" />
-    <None Include="../Legal/THIRD-PARTY-LIBJPEG-TURBO-NOTICE.txt" Pack="true" PackagePath="THIRD-PARTY/LIBJPEG-TURBO-NOTICE.txt" Visible="false" />
-    <None Include="../Legal/THIRD-PARTY-LIBJPEG-TURBO-README.ijg.txt" Pack="true" PackagePath="THIRD-PARTY/LIBJPEG-TURBO-README.ijg.txt" Visible="false" />
+    <None
+      Include="../Legal/COPYRIGHT-JJ2000-5.1.txt"
+      Pack="true"
+      PackagePath="THIRD-PARTY/COPYRIGHT-JJ2000-5.1.txt"
+      Visible="false"
+    />
+    <None
+      Include="../Legal/THIRD-PARTY-COREJ2K-LICENSE.txt"
+      Pack="true"
+      PackagePath="THIRD-PARTY/COREJ2K-LICENSE.txt"
+      Visible="false"
+    />
+    <None
+      Include="../Legal/THIRD-PARTY-LIBJPEG-TURBO-LICENSE.md.txt"
+      Pack="true"
+      PackagePath="THIRD-PARTY/LIBJPEG-TURBO-LICENSE.md.txt"
+      Visible="false"
+    />
+    <None
+      Include="../Legal/THIRD-PARTY-LIBJPEG-TURBO-NOTICE.txt"
+      Pack="true"
+      PackagePath="THIRD-PARTY/LIBJPEG-TURBO-NOTICE.txt"
+      Visible="false"
+    />
+    <None
+      Include="../Legal/THIRD-PARTY-LIBJPEG-TURBO-README.ijg.txt"
+      Pack="true"
+      PackagePath="THIRD-PARTY/LIBJPEG-TURBO-README.ijg.txt"
+      Visible="false"
+    />
   </ItemGroup>
 </Project>

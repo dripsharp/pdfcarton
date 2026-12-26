@@ -2,87 +2,88 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Rendering;
 
 public class TestRendering {
-  private const string INPUT_DIR = "src/test/resources/input/rendering";
+    const string INPUT_DIR = "src/test/resources/input/rendering";
 
-  private const string OUTPUT_DIR = "target/test-output/rendering";
+    const string OUTPUT_DIR = "target/test-output/rendering";
 
-  private const int MAX_NUM_FILES = 20;
+    const int MAX_NUM_FILES = 20;
 
-  private static global::System.Collections.Generic.ICollection<object[]> Data() {
-    global::DripSharp.Runtime.JavaFile[] testFiles
-      = global::DripSharp.PdfCarton.Tests.Support.ListFiles(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR)), (dir, name)
-      => (global::DripSharp.Runtime.JavaCompat.StringEndsWith(name,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ".pdf"))
-      || global::DripSharp.Runtime.JavaCompat.StringEndsWith(name,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ".ai"))));
-    return global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.StreamOf(testFiles),
-      (file) => new object[] { file.Name }));
-  }
-
-  private static global::System.Collections.Generic.ICollection<object[]> DataSubset() {
-    global::DripSharp.Runtime.JavaFile[] testFiles
-      = global::DripSharp.PdfCarton.Tests.Support.ListFiles(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR)), (dir, name)
-      => (global::DripSharp.Runtime.JavaCompat.StringEndsWith(name,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ".pdf"))
-      || global::DripSharp.Runtime.JavaCompat.StringEndsWith(name,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ".ai"))));
-    return global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.PdfCarton.Tests.Support.Limit(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.StreamOf(testFiles),
-      (file) => new object[] { file.Name }),
-      (long)(global::DripSharp.PdfCarton.Rendering.TestRendering.MAX_NUM_FILES)));
-  }
-
-  internal virtual void Render(string fileName) {
-    global::DripSharp.Runtime.JavaFile file
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", fileName)); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
-      global::System.Exception __dripsharpPrimary_71_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer
-          = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(document);
-        global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => renderer.RenderImage(0), null);
-      } catch (global::System.Exception __dripsharpCaught_71_25_0) {
-        __dripsharpPrimary_71_25_0 = __dripsharpCaught_71_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_71_25_0);
-      }
+    static ICollection<object[]> Data() {
+        var testFiles = Support.ListFiles(
+            Support.TestFile(Support.TestPath("pdfbox", INPUT_DIR)),
+            (dir, name) => name.EndsWith(
+                    Support.TestPath("pdfbox", ".pdf"),
+                    StringComparison.Ordinal
+                ) || name.EndsWith(Support.TestPath("pdfbox", ".ai"), StringComparison.Ordinal)
+        );
+        return JavaCompat.ToListValues(
+            JavaCompat.Map(JavaCompat.StreamOf(testFiles), (file) => new object[] { file.Name })
+        );
     }
-  }
 
-  internal virtual void RenderAndCompare(string fileName) {
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.Rendering.TestRendering.OUTPUT_DIR)));
-    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", fileName)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.Rendering.TestRendering.OUTPUT_DIR)))) {
-      global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
+    static ICollection<object[]> DataSubset() {
+        var testFiles = Support.ListFiles(
+            Support.TestFile(Support.TestPath("pdfbox", INPUT_DIR)),
+            (dir, name) => name.EndsWith(
+                    Support.TestPath("pdfbox", ".pdf"),
+                    StringComparison.Ordinal
+                ) || name.EndsWith(Support.TestPath("pdfbox", ".ai"), StringComparison.Ordinal)
+        );
+        return JavaCompat.ToListValues(
+            Support.Limit(
+                JavaCompat.Map(
+                    JavaCompat.StreamOf(testFiles),
+                    (file) => new object[] { file.Name }
+                ),
+                MAX_NUM_FILES
+            )
+        );
     }
-  }
 
-  public static global::System.Collections.Generic.IEnumerable<object[]> __Data_7d79ca178630efaa() {
-    foreach (var value in DataSubset()) {
-      object[] row = ((object?)value is object[] values)
-        ? values : new object[] { value! };
-      yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]) };
+    internal virtual void Render(string fileName) {
+        var file = JavaCompat.NewJavaFile(
+            Support.TestPath("pdfbox", INPUT_DIR),
+            Support.TestPath("pdfbox", fileName)
+        );
+        using (var document = Loader.LoadPDF(file)) {
+            var renderer = new PDFRenderer(document);
+            JavaAssertions.DoesNotThrow(() => renderer.RenderImage(0), null);
+        }
     }
-  }
 
-  [Xunit.Theory]
-  [Xunit.MemberData(nameof(__Data_7d79ca178630efaa))]
-  public void __Upstream_1212891542_5147fad8ad619184(string fileName) {
-    try {
-      this.Render(fileName);
-    } finally {
+    internal virtual void RenderAndCompare(string fileName) {
+        Support.Mkdirs(Support.TestFile(Support.TestPath("pdfbox", OUTPUT_DIR)));
+        if (!TestPDFToImage.DoTestFile(
+            JavaCompat.NewJavaFile(
+                Support.TestPath("pdfbox", INPUT_DIR),
+                Support.TestPath("pdfbox", fileName)
+            ),
+            Support.TestPath("pdfbox", INPUT_DIR),
+            Support.TestPath("pdfbox", OUTPUT_DIR)
+        )) {
+            JavaAssertions.Fail("Assertion failed.");
+        }
     }
-  }
+
+    public static IEnumerable<object[]> __Data_7d79ca178630efaa() {
+        foreach (var value in DataSubset()) {
+            object[] row = (object?)value is object[] values ? values : new object[] { value };
+            yield return new object[] { Support.TheoryArgument<string>(row[0]) };
+        }
+    }
+
+    [Xunit.Theory]
+    [Xunit.MemberData(nameof(__Data_7d79ca178630efaa))]
+    public void __Upstream_1212891542_5147fad8ad619184(string fileName) {
+        try {
+            Render(fileName);
+        } finally { }
+    }
 }

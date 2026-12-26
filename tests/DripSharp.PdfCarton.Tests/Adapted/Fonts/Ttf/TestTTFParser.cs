@@ -2,87 +2,76 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class TestTTFParser {
-  internal virtual void TestUTCDate() {
-    global::DripSharp.Runtime.JavaFile testFile
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "src/test/resources/ttf/LiberationSans-Regular.ttf"));
-    global::System.TimeZoneInfo utc
-      = global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "UTC"));
-    global::DripSharp.PdfCarton.Tests.Support.SetDefaultTimeZone(global::DripSharp.Runtime.JavaCompat.GetTimeZone(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "America/Los Angeles")));
-    global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser parser
-      = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser();
-    global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
-      = parser.Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(testFile));
-    global::System.DateTimeOffset? created = ttf.Header.Created;
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.CalendarGetTimeZone(created),
-      utc, null);
-    global::System.DateTimeOffset? target
-      = global::DripSharp.Runtime.JavaCompat.CalendarInstance(utc);
-    target = global::DripSharp.Runtime.JavaCompat.CalendarSet(target, 2010, 5, 18, 10, 23, 22);
-    target = global::DripSharp.Runtime.JavaCompat.CalendarSet(target, 14, 0);
-    global::DripSharp.Testing.JavaAssertions.Equal(target, created, null);
-  }
+    internal virtual void TestUTCDate() {
+        var testFile = Support.TestFile(
+            Support.TestPath("fontbox", "src/test/resources/ttf/LiberationSans-Regular.ttf")
+        );
+        var utc = JavaCompat.GetTimeZone("UTC");
+        Support.SetDefaultTimeZone(
+            JavaCompat.GetTimeZone(Support.TestPath("fontbox", "America/Los Angeles"))
+        );
+        var parser = new TTFParser();
+        var ttf = parser.Parse(new RandomAccessReadBufferedFile(testFile));
+        var created = ttf.Header.Created;
+        JavaAssertions.Equal(JavaCompat.CalendarGetTimeZone(created), utc, null);
+        DateTimeOffset? target = JavaCompat.CalendarInstance(utc);
+        target = JavaCompat.CalendarSet(target, 2010, 5, 18, 10, 23, 22);
+        target = JavaCompat.CalendarSet(target, 14, 0);
+        JavaAssertions.Equal(target, created, null);
+    }
 
-  internal virtual void TestPostTable() {
-    global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font; {
-      global::System.IO.Stream @is
-        = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.TestTTFParser),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-        "/ttf/LiberationSans-Regular.ttf"));
-      global::System.Exception __dripsharpPrimary_72_26_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser parser
-          = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser();
-        font = parser.Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(@is));
-      } catch (global::System.Exception __dripsharpCaught_72_26_0) {
-        __dripsharpPrimary_72_26_0 = __dripsharpCaught_72_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_72_26_0);
-      }
+    internal virtual void TestPostTable() {
+        TrueTypeFont font;
+        using (var @is = Support.ResourceStream(
+            typeof(TestTTFParser),
+            Support.TestPath("fontbox", "/ttf/LiberationSans-Regular.ttf")
+        )) {
+            var parser = new TTFParser();
+            font = parser.Parse(new RandomAccessReadBuffer(@is));
+        }
+        var cmapTable = font.Cmap;
+        JavaAssertions.NotNull(cmapTable, null);
+        var cmaps = cmapTable.Cmaps;
+        JavaAssertions.NotNull(cmaps, null);
+        CmapSubtable cmap = null;
+        foreach (var e in cmaps) {
+            if (e.PlatformId == NameRecord.PlatformWindows
+                && e.PlatformEncodingId == NameRecord.EncodingWindowsUnicodeBmp
+            ) {
+                cmap = e;
+                break;
+            }
+        }
+        JavaAssertions.NotNull(cmap, null);
+        var post = font.PostScript;
+        JavaAssertions.NotNull(post, null);
+        var glyphNames = font.PostScript.GlyphNames;
+        JavaAssertions.NotNull(glyphNames, null);
+        var gid = cmap.GetGlyphId(8482);
+        JavaAssertions.Equal("trademark", glyphNames[gid], null);
+        gid = cmap.GetGlyphId(8364);
+        JavaAssertions.Equal("Euro", glyphNames[gid], null);
     }
-    global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable cmapTable = font.Cmap;
-    global::DripSharp.Testing.JavaAssertions.NotNull(cmapTable, null);
-    global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable[] cmaps = cmapTable.Cmaps;
-    global::DripSharp.Testing.JavaAssertions.NotNull(cmaps, null);
-    global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable cmap = default!;
-    foreach (global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable e in cmaps) {
-      if (((e.PlatformId == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.PlatformWindows)
-        && (e.PlatformEncodingId
-        == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.EncodingWindowsUnicodeBmp))) {
-        cmap = e;
-        break;
-      }
-    }
-    global::DripSharp.Testing.JavaAssertions.NotNull(cmap!, null);
-    global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable post = font.PostScript;
-    global::DripSharp.Testing.JavaAssertions.NotNull(post, null);
-    string[] glyphNames = font.PostScript.GlyphNames;
-    global::DripSharp.Testing.JavaAssertions.NotNull(glyphNames, null);
-    int gid = cmap!.GetGlyphId(8482);
-    global::DripSharp.Testing.JavaAssertions.Equal("trademark", glyphNames[gid], null);
-    gid = cmap!.GetGlyphId(8364);
-    global::DripSharp.Testing.JavaAssertions.Equal("Euro", glyphNames[gid], null);
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0514455196_65f592dbc79f212b() {
-    try {
-      this.TestPostTable();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0514455196_65f592dbc79f212b() {
+        try {
+            TestPostTable();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0687480448_2f5f29809b9b482e() {
-    try {
-      this.TestUTCDate();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0687480448_2f5f29809b9b482e() {
+        try {
+            TestUTCDate();
+        } finally { }
     }
-  }
 }

@@ -2,255 +2,211 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+
 namespace DripSharp.PdfCarton.Text;
 
 public class BidiTest {
-  private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
+    static readonly ILogger LOG = NullLogger.Instance;
 
-  private static readonly global::DripSharp.Runtime.JavaFile IN_DIR;
+    static readonly JavaFile IN_DIR =
+        Support.TestFile(Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/text/"));
 
-  private static readonly global::DripSharp.Runtime.JavaFile OUT_DIR;
+    static readonly JavaFile OUT_DIR =
+        Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
 
-  private const string NAME_OF_PDF = "BidiSample.pdf";
+    const string NAME_OF_PDF = "BidiSample.pdf";
 
-  private const string ENCODING = "UTF-8";
+    const string ENCODING = "UTF-8";
 
-  private global::DripSharp.PdfCarton.PdModel.PDDocument document = null!;
+    PDDocument document = null;
 
-  private global::DripSharp.PdfCarton.Text.PDFTextStripper stripper = null!;
+    PDFTextStripper stripper = null;
 
-  internal virtual void SetUp() {
-    global::DripSharp.Runtime.JavaCompat.CreateDirectories(global::DripSharp.Runtime.JavaCompat.FileToPath(global::DripSharp.PdfCarton.Text.BidiTest.OUT_DIR));
-    this.document
-      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Text.BidiTest.IN_DIR,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.Text.BidiTest.NAME_OF_PDF)));
-    this.stripper = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
-    this.stripper.LineSeparator = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "\n");
-  }
-
-  internal virtual void TestSorted() {
-    global::DripSharp.Runtime.JavaFile testFile
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Text.BidiTest.IN_DIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.Text.BidiTest.NAME_OF_PDF));
-    this.DoTestFile(testFile, global::DripSharp.PdfCarton.Text.BidiTest.OUT_DIR, false, true);
-  }
-
-  internal virtual void TestNotSorted() {
-    global::DripSharp.Runtime.JavaFile testFile
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Text.BidiTest.IN_DIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.Text.BidiTest.NAME_OF_PDF));
-    this.DoTestFile(testFile, global::DripSharp.PdfCarton.Text.BidiTest.OUT_DIR, false, false);
-  }
-
-  internal virtual void TearDown() {
-    this.document.Dispose();
-  }
-
-  private void DoTestFile(global::DripSharp.Runtime.JavaFile inFile,
-    global::DripSharp.Runtime.JavaFile outDir, bool bLogResult, bool bSort) {
-    if (bSort) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Text.BidiTest.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Preparing to parse ",
-        inFile.Name), " for sorted test")));
-    } else {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Text.BidiTest.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Preparing to parse ",
-        inFile.Name), " for standard test")));
+    internal virtual void SetUp() {
+        JavaCompat.CreateDirectories(JavaCompat.FileToPath(OUT_DIR));
+        this.document =
+            Loader.LoadPDF(JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF)));
+        this.stripper = new PDFTextStripper();
+        this.stripper.LineSeparator = "\n";
     }
-    global::DripSharp.Runtime.JavaFile outFile;
-    global::DripSharp.Runtime.JavaFile expectedFile;
-    if (bSort) {
-      outFile = global::DripSharp.Runtime.JavaCompat.NewJavaFile(outDir,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.Concat(inFile.Name, "-sorted.txt")));
-      expectedFile
-        = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ParentFile(inFile),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.Concat(inFile.Name, "-sorted.txt")));
-    } else {
-      outFile = global::DripSharp.Runtime.JavaCompat.NewJavaFile(outDir,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.Concat(inFile.Name, ".txt")));
-      expectedFile
-        = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ParentFile(inFile),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.Concat(inFile.Name, ".txt")));
-    } {
-      global::System.IO.Stream os = global::DripSharp.Runtime.JavaCompat.OpenFileOutput(outFile);
-      global::System.Exception __dripsharpPrimary_125_27_0 = null!;
-      try {
-        global::System.IO.TextWriter writer = new global::System.IO.StreamWriter(os,
-          global::DripSharp.PdfCarton.Tests.Support.EncodingByName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.Text.BidiTest.ENCODING)), 1024, false);
-        global::System.Exception __dripsharpPrimary_126_21_0 = null!;
+
+    internal virtual void TestSorted() {
+        var testFile = JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF));
+        DoTestFile(testFile, OUT_DIR, false, true);
+    }
+
+    internal virtual void TestNotSorted() {
+        var testFile = JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF));
+        DoTestFile(testFile, OUT_DIR, false, false);
+    }
+
+    internal virtual void TearDown() {
+        this.document.Dispose();
+    }
+
+    void DoTestFile(JavaFile inFile, JavaFile outDir, bool bLogResult, bool bSort) {
+        if (bSort) {
+            LOG.LogInformation("Preparing to parse {InFileName} for sorted test", inFile.Name);
+        } else {
+            LOG.LogInformation("Preparing to parse {InFileName} for standard test", inFile.Name);
+        }
+        JavaFile outFile;
+        JavaFile expectedFile;
+        if (bSort) {
+            outFile = JavaCompat.NewJavaFile(
+                outDir,
+                Support.TestPath("pdfbox", $"{inFile.Name}-sorted.txt")
+            );
+            expectedFile = JavaCompat.NewJavaFile(
+                Support.ParentFile(inFile),
+                Support.TestPath("pdfbox", $"{inFile.Name}-sorted.txt")
+            );
+        } else {
+            outFile =
+                JavaCompat.NewJavaFile(outDir, Support.TestPath("pdfbox", $"{inFile.Name}.txt"));
+            expectedFile = JavaCompat.NewJavaFile(
+                Support.ParentFile(inFile),
+                Support.TestPath("pdfbox", $"{inFile.Name}.txt")
+            );
+        }
+        using (var os = JavaCompat.OpenFileOutput(outFile))
+        using (TextWriter writer = new StreamWriter(
+            os,
+            Support.EncodingByName(Support.TestPath("pdfbox", ENCODING)),
+            1024,
+            false
+        )) {
+            this.stripper.SortByPosition = bSort;
+            this.stripper.WriteText(this.document, writer);
+        }
+        if (bLogResult) {
+            LOG.LogInformation("Text for {InFileName}:", inFile.Name);
+            LOG.LogInformation("{Text}", this.stripper.GetText(this.document));
+        }
+        if (!File.Exists(expectedFile.FullName)) {
+            JavaAssertions.Fail("Assertion failed.");
+            return;
+        }
+        using (var expectedReader = new JavaLineNumberReader(
+            Support.NewInputStreamReader(
+                JavaCompat.OpenFileInput(expectedFile),
+                Support.TestPath("pdfbox", ENCODING)
+            )
+        ))
+        using (var actualReader = new JavaLineNumberReader(
+            Support.NewInputStreamReader(
+                JavaCompat.OpenFileInput(outFile),
+                Support.TestPath("pdfbox", ENCODING)
+            )
+        )) {
+            while (true) {
+                var expectedLine = expectedReader.ReadLine();
+                while (expectedLine != null && JavaCompat.StringTrim(expectedLine).Length == 0) {
+                    expectedLine = expectedReader.ReadLine();
+                }
+                var actualLine = actualReader.ReadLine();
+                while (actualLine != null && JavaCompat.StringTrim(actualLine).Length == 0) {
+                    actualLine = actualReader.ReadLine();
+                }
+                if (!StringsEqual(
+                    Support.TestPath("pdfbox", expectedLine),
+                    Support.TestPath("pdfbox", actualLine)
+                )) {
+                    JavaAssertions.Fail("Assertion failed.");
+                }
+                if (expectedLine == null || actualLine == null) {
+                    break;
+                }
+            }
+        }
+    }
+
+    bool StringsEqual(string expected, string actual) {
+        bool equals = true;
+        if (expected == null && actual == null) {
+            return true;
+        } else {
+            if (expected != null && actual != null) {
+                expected = JavaCompat.StringTrim(expected);
+                actual = JavaCompat.StringTrim(actual);
+                var expectedArray = expected.ToCharArray();
+                var actualArray = actual.ToCharArray();
+                int expectedIndex = 0;
+                int actualIndex = 0;
+                while (expectedIndex < expectedArray.Length && actualIndex < actualArray.Length) {
+                    if ((int)expectedArray[expectedIndex] != (int)actualArray[actualIndex]) {
+                        equals = false;
+                        LOG.LogWarning(
+                            "Lines differ at index expected:{ExpectedIndex}-{ExpectedArray} actual:{ActualIndex}-{ActualArray}",
+                            expectedIndex,
+                            (int)expectedArray[expectedIndex],
+                            actualIndex,
+                            (int)actualArray[actualIndex]
+                        );
+                        break;
+                    }
+                    expectedIndex = SkipWhitespace(expectedArray, expectedIndex);
+                    actualIndex = SkipWhitespace(actualArray, actualIndex);
+                    expectedIndex++;
+                    actualIndex++;
+                }
+                if (equals) {
+                    if (expectedIndex != expectedArray.Length) {
+                        equals = false;
+                        LOG.LogWarning("Expected line is longer at:{ExpectedIndex}", expectedIndex);
+                    }
+                    if (actualIndex != actualArray.Length) {
+                        equals = false;
+                        LOG.LogWarning("Actual line is longer at:{ActualIndex}", actualIndex);
+                    }
+                }
+            } else {
+                equals = (expected == null
+                        && actual != null
+                        && JavaCompat.StringTrim(actual).Length == 0
+                    )
+                    || (actual == null
+                        && expected != null
+                        && JavaCompat.StringTrim(expected).Length == 0
+                    );
+            }
+        }
+        return equals;
+    }
+
+    int SkipWhitespace(char[] array, int index) {
+        if ((int)array[index] == (int)' ' || (int)array[index] > 256) {
+            while (index < array.Length && ((int)array[index] == (int)' ' || (int)array[index] > 256)) {
+                index++;
+            }
+            index--;
+        }
+        return index;
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_4097564414_9fd6dec80f016149() {
+        SetUp();
         try {
-          this.stripper.SortByPosition = bSort;
-          this.stripper.WriteText(this.document, writer);
-        } catch (global::System.Exception __dripsharpCaught_126_21_0) {
-          __dripsharpPrimary_126_21_0 = __dripsharpCaught_126_21_0;
-          throw;
+            TestNotSorted();
         } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(writer, __dripsharpPrimary_126_21_0);
+            TearDown();
         }
-      } catch (global::System.Exception __dripsharpCaught_125_27_0) {
-        __dripsharpPrimary_125_27_0 = __dripsharpCaught_125_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(os, __dripsharpPrimary_125_27_0);
-      }
     }
-    if (bLogResult) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Text.BidiTest.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Text for ",
-        inFile.Name), ":")));
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Text.BidiTest.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(this.stripper.GetText(this.document)));
-    }
-    if (!global::System.IO.File.Exists(expectedFile.FullName)) {
-      global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
-      return;
-    } {
-      global::DripSharp.Runtime.JavaLineNumberReader expectedReader
-        = new global::DripSharp.Runtime.JavaLineNumberReader(global::DripSharp.PdfCarton.Tests.Support.NewInputStreamReader(global::DripSharp.Runtime.JavaCompat.OpenFileInput(expectedFile),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.Text.BidiTest.ENCODING)));
-      global::System.Exception __dripsharpPrimary_148_31_0 = null!;
-      try {
-        global::DripSharp.Runtime.JavaLineNumberReader actualReader
-          = new global::DripSharp.Runtime.JavaLineNumberReader(global::DripSharp.PdfCarton.Tests.Support.NewInputStreamReader(global::DripSharp.Runtime.JavaCompat.OpenFileInput(outFile),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.Text.BidiTest.ENCODING)));
-        global::System.Exception __dripsharpPrimary_150_31_0 = null!;
+
+    [Xunit.Fact]
+    public void __Upstream_3870625263_2da028b332e062ae() {
+        SetUp();
         try {
-          while (true) {
-            string expectedLine = expectedReader.ReadLine();
-            while (((expectedLine != default!)
-              && (global::DripSharp.Runtime.JavaCompat.StringTrim(expectedLine).Length == 0))) {
-              expectedLine = expectedReader.ReadLine();
-            }
-            string actualLine = actualReader.ReadLine();
-            while (((actualLine != default!)
-              && (global::DripSharp.Runtime.JavaCompat.StringTrim(actualLine).Length == 0))) {
-              actualLine = actualReader.ReadLine();
-            }
-            if (!(this.StringsEqual(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              expectedLine), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              actualLine)))) {
-              global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
-            }
-            if (((expectedLine == default!) || (actualLine == default!))) {
-              break;
-            }
-          }
-        } catch (global::System.Exception __dripsharpCaught_150_31_0) {
-          __dripsharpPrimary_150_31_0 = __dripsharpCaught_150_31_0;
-          throw;
+            TestSorted();
         } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(actualReader,
-            __dripsharpPrimary_150_31_0);
+            TearDown();
         }
-      } catch (global::System.Exception __dripsharpCaught_148_31_0) {
-        __dripsharpPrimary_148_31_0 = __dripsharpCaught_148_31_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(expectedReader,
-          __dripsharpPrimary_148_31_0);
-      }
     }
-  }
-
-  private bool StringsEqual(string expected, string actual) {
-    bool equals = true;
-    if (((expected == default!) && (actual == default!))) {
-      return true;
-    } else {
-      if (((expected != default!) && (actual != default!))) {
-        expected = global::DripSharp.Runtime.JavaCompat.StringTrim(expected);
-        actual = global::DripSharp.Runtime.JavaCompat.StringTrim(actual);
-        char[] expectedArray = expected.ToCharArray();
-        char[] actualArray = actual.ToCharArray();
-        int expectedIndex = 0;
-        int actualIndex = 0;
-        while (((expectedIndex < expectedArray.Length) && (actualIndex < actualArray.Length))) {
-          if (((int)(expectedArray[expectedIndex]) != (int)(actualArray[actualIndex]))) {
-            equals = false;
-            global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Text.BidiTest.LOG,
-              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Lines differ at index",
-              " expected:"), expectedIndex), "-"), (int)(expectedArray[expectedIndex])),
-              " actual:"), actualIndex), "-"), (int)(actualArray[actualIndex]))));
-            break;
-          }
-          expectedIndex = this.SkipWhitespace(expectedArray, expectedIndex);
-          actualIndex = this.SkipWhitespace(actualArray, actualIndex);
-          expectedIndex++;
-          actualIndex++;
-        }
-        if (equals) {
-          if ((expectedIndex != expectedArray.Length)) {
-            equals = false;
-            global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Text.BidiTest.LOG,
-              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Expected line is longer at:",
-              expectedIndex)));
-          }
-          if ((actualIndex != actualArray.Length)) {
-            equals = false;
-            global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Text.BidiTest.LOG,
-              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Actual line is longer at:",
-              actualIndex)));
-          }
-        }
-      } else {
-        equals = ((((expected == default!) && (actual != default!))
-          && (global::DripSharp.Runtime.JavaCompat.StringTrim(actual).Length == 0)) || (((actual
-          == default!) && (expected != default!))
-          && (global::DripSharp.Runtime.JavaCompat.StringTrim(expected).Length == 0)));
-      }
-    }
-    return equals;
-  }
-
-  private int SkipWhitespace(char[] array, int index) {
-    if ((((int)(array[index]) == (int)' ') || ((int)(array[index]) > 256))) {
-      while (((index < array.Length) && (((int)(array[index]) == (int)' ')
-        || ((int)(array[index]) > 256)))) {
-        index++;
-      }
-      index--;
-    }
-    return index;
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_4097564414_9fd6dec80f016149() {
-    this.SetUp();
-    try {
-      this.TestNotSorted();
-    } finally {
-      this.TearDown();
-    }
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_3870625263_2da028b332e062ae() {
-    this.SetUp();
-    try {
-      this.TestSorted();
-    } finally {
-      this.TearDown();
-    }
-  }
-
-  static BidiTest() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
-    IN_DIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "src/test/resources/org/apache/pdfbox/text/"));
-    OUT_DIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output"));
-  }
 }

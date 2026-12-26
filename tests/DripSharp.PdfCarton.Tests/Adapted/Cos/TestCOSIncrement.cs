@@ -2,531 +2,353 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.PdModel.Graphics.Image;
+using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSIncrement {
-  internal static void Init() {
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output")));
-  }
+    internal static void Init() {
+        Support.Mkdirs(Support.TestFile(Support.TestPath("pdfbox", "target/test-output")));
+    }
 
-  internal virtual void TestIncrementallyCreateDocument() {
-    byte[] documentData = new byte[0]; {
-      global::DripSharp.Runtime.JavaByteArrayOutputStream documentOutput__77_35
-        = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-      global::System.Exception __dripsharpPrimary_77_35_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument document__78_24
-          = global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-          => new global::DripSharp.PdfCarton.PdModel.PDDocument(),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Creating the document failed."));
-        global::System.Exception __dripsharpPrimary_78_24_0 = null!;
-        try {
-          document__78_24.AddPage(new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(100),
-            (float)(100))));
-          document__78_24.Save(documentOutput__77_35);
-          documentData = documentOutput__77_35.ToArray();
-        } catch (global::System.Exception __dripsharpCaught_78_24_0) {
-          __dripsharpPrimary_78_24_0 = __dripsharpCaught_78_24_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(document__78_24,
-            __dripsharpPrimary_78_24_0);
+    internal virtual void TestIncrementallyCreateDocument() {
+        var documentData = new byte[0];
+        using (var documentOutput = new JavaByteArrayOutputStream())
+        using (var document = JavaAssertions.DoesNotThrow(
+            () => new PDDocument(),
+            Support.TestPath("pdfbox", "Creating the document failed.")
+        )) {
+            document.AddPage(new PDPage(new PDRectangle(100, 100)));
+            document.Save(documentOutput);
+            documentData = documentOutput.ToArray();
         }
-      } catch (global::System.Exception __dripsharpCaught_77_35_0) {
-        __dripsharpPrimary_77_35_0 = __dripsharpCaught_77_35_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(documentOutput__77_35,
-          __dripsharpPrimary_77_35_0);
-      }
-    } {
-      global::DripSharp.Runtime.JavaByteArrayOutputStream documentOutput__89_35
-        = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-      global::System.Exception __dripsharpPrimary_89_35_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument document__90_24
-          = this.LoadDocument(documentData);
-        global::System.Exception __dripsharpPrimary_90_24_0 = null!;
-        try {
-          global::DripSharp.Testing.JavaAssertions.Equal(1, document__90_24.NumberOfPages,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Document should have contained 1 page."));
-          document__90_24.AddPage(new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(200),
-            (float)(200))));
-          document__90_24.AddPage(new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(100),
-            (float)(100))));
-          document__90_24.SaveIncremental(documentOutput__89_35);
-          documentData = documentOutput__89_35.ToArray();
-        } catch (global::System.Exception __dripsharpCaught_90_24_0) {
-          __dripsharpPrimary_90_24_0 = __dripsharpCaught_90_24_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(document__90_24,
-            __dripsharpPrimary_90_24_0);
+
+        using (var documentOutput = new JavaByteArrayOutputStream())
+        using (var document = LoadDocument(documentData)) {
+            JavaAssertions.Equal(
+                1,
+                document.NumberOfPages,
+                Support.TestPath("pdfbox", "Document should have contained 1 page.")
+            );
+            document.AddPage(new PDPage(new PDRectangle(200, 200)));
+            document.AddPage(new PDPage(new PDRectangle(100, 100)));
+            document.SaveIncremental(documentOutput);
+            documentData = documentOutput.ToArray();
         }
-      } catch (global::System.Exception __dripsharpCaught_89_35_0) {
-        __dripsharpPrimary_89_35_0 = __dripsharpCaught_89_35_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(documentOutput__89_35,
-          __dripsharpPrimary_89_35_0);
-      }
-    } {
-      global::DripSharp.Runtime.JavaByteArrayOutputStream documentOutput__102_35
-        = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-      global::System.Exception __dripsharpPrimary_102_35_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument document__103_24
-          = this.LoadDocument(documentData);
-        global::System.Exception __dripsharpPrimary_103_24_0 = null!;
-        try {
-          global::DripSharp.Testing.JavaAssertions.Equal(3, document__103_24.NumberOfPages,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Document should have contained 3 pages."));
-          document__103_24.RemovePage(document__103_24.GetPage(1));
-          document__103_24.SaveIncremental(documentOutput__102_35);
-          documentData = documentOutput__102_35.ToArray();
-        } catch (global::System.Exception __dripsharpCaught_103_24_0) {
-          __dripsharpPrimary_103_24_0 = __dripsharpCaught_103_24_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(document__103_24,
-            __dripsharpPrimary_103_24_0);
+
+        using (var documentOutput = new JavaByteArrayOutputStream())
+        using (var document = LoadDocument(documentData)) {
+            JavaAssertions.Equal(
+                3,
+                document.NumberOfPages,
+                Support.TestPath("pdfbox", "Document should have contained 3 pages.")
+            );
+            document.RemovePage(document.GetPage(1));
+            document.SaveIncremental(documentOutput);
+            documentData = documentOutput.ToArray();
         }
-      } catch (global::System.Exception __dripsharpCaught_102_35_0) {
-        __dripsharpPrimary_102_35_0 = __dripsharpCaught_102_35_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(documentOutput__102_35,
-          __dripsharpPrimary_102_35_0);
-      }
-    } {
-      global::DripSharp.Runtime.JavaByteArrayOutputStream documentOutput__114_35
-        = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-      global::System.Exception __dripsharpPrimary_114_35_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument document__115_24
-          = this.LoadDocument(documentData);
-        global::System.Exception __dripsharpPrimary_115_24_0 = null!;
-        try {
-          global::DripSharp.Testing.JavaAssertions.NotEqual((float)(200),
-            document__115_24.GetPage(1).MediaBox.Width,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Page 2 removal failed."));
-          global::DripSharp.Testing.JavaAssertions.Equal(2, document__115_24.NumberOfPages,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Document should have contained 2 pages."));
-          global::DripSharp.Testing.JavaAssertions.False(document__115_24.GetPage(0).HasContents,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 1 should not have had contents."));
-          global::DripSharp.Testing.JavaAssertions.Null(document__115_24.GetPage(0).Resources,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 1 should not have contained resources"));
-          global::DripSharp.Testing.JavaAssertions.False(document__115_24.GetPage(1).HasContents,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 2 should not have had contents."));
-          global::DripSharp.Testing.JavaAssertions.Null(document__115_24.GetPage(1).Resources,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 2 should not have contained resources")); {
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream__124_38
-              = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document__115_24,
-              document__115_24.GetPage(0));
-            global::System.Exception __dripsharpPrimary_124_38_0 = null!;
-            try {
-              global::System.Uri imageResource
-                = global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.Cos.TestCOSIncrement),
-                global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "simple.png"));
-              global::DripSharp.Testing.JavaAssertions.NotNull(imageResource,
-                global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                "Image resource not found."));
-              global::DripSharp.Runtime.JavaFile image
-                = global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-                => global::DripSharp.Runtime.JavaCompat.NewJavaFile(imageResource),
-                global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                "Image file could not be loaded"));
-              contentStream__124_38.DrawImage(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromFileByExtension(image, document__115_24), (float)(15),
-                (float)(20));
-            } catch (global::System.Exception __dripsharpCaught_124_38_0) {
-              __dripsharpPrimary_124_38_0 = __dripsharpCaught_124_38_0;
-              throw;
-            } finally {
-              global::DripSharp.Runtime.JavaCompat.CloseResource(contentStream__124_38,
-                __dripsharpPrimary_124_38_0);
+
+        using (var documentOutput = new JavaByteArrayOutputStream())
+        using (var document = LoadDocument(documentData)) {
+            JavaAssertions.NotEqual(
+                (float)200,
+                document.GetPage(1).MediaBox.Width,
+                Support.TestPath("pdfbox", "Page 2 removal failed.")
+            );
+            JavaAssertions.Equal(
+                2,
+                document.NumberOfPages,
+                Support.TestPath("pdfbox", "Document should have contained 2 pages.")
+            );
+            JavaAssertions.False(
+                document.GetPage(0).HasContents,
+                Support.TestPath("pdfbox", "Page 1 should not have had contents.")
+            );
+            JavaAssertions.Null(
+                document.GetPage(0).Resources,
+                "Page 1 should not have contained resources"
+            );
+            JavaAssertions.False(
+                document.GetPage(1).HasContents,
+                Support.TestPath("pdfbox", "Page 2 should not have had contents.")
+            );
+            JavaAssertions.Null(
+                document.GetPage(1).Resources,
+                "Page 2 should not have contained resources"
+            );
+            using (var contentStream = new PDPageContentStream(document, document.GetPage(0))) {
+                var imageResource = Support.ResourceUri(
+                    typeof(TestCOSIncrement),
+                    Support.TestPath("pdfbox", "simple.png")
+                );
+                JavaAssertions.NotNull(
+                    imageResource,
+                    Support.TestPath("pdfbox", "Image resource not found.")
+                );
+                var image = JavaAssertions.DoesNotThrow(
+                    () => JavaCompat.NewJavaFile(imageResource),
+                    "Image file could not be loaded"
+                );
+                contentStream.DrawImage(
+                    PDImageXObject.CreateFromFileByExtension(image, document),
+                    15,
+                    20
+                );
             }
-          }
-          document__115_24.SaveIncremental(documentOutput__114_35);
-          documentData = documentOutput__114_35.ToArray();
-        } catch (global::System.Exception __dripsharpCaught_115_24_0) {
-          __dripsharpPrimary_115_24_0 = __dripsharpCaught_115_24_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(document__115_24,
-            __dripsharpPrimary_115_24_0);
+            document.SaveIncremental(documentOutput);
+            documentData = documentOutput.ToArray();
         }
-      } catch (global::System.Exception __dripsharpCaught_114_35_0) {
-        __dripsharpPrimary_114_35_0 = __dripsharpCaught_114_35_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(documentOutput__114_35,
-          __dripsharpPrimary_114_35_0);
-      }
-    } {
-      global::DripSharp.Runtime.JavaByteArrayOutputStream documentOutput__138_35
-        = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-      global::System.Exception __dripsharpPrimary_138_35_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument document__139_24
-          = this.LoadDocument(documentData);
-        global::System.Exception __dripsharpPrimary_139_24_0 = null!;
-        try {
-          global::DripSharp.Testing.JavaAssertions.True(document__139_24.GetPage(0).HasContents,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 1 should have had contents."));
-          global::DripSharp.Testing.JavaAssertions.NotNull(document__139_24.GetPage(0).Resources,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 1 should have contained resources"));
-          global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.Iterator(document__139_24.GetPage(0).Resources.FontNames).HasNext,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 1 should not have contained a font"));
-          global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.Iterator(document__139_24.GetPage(0).Resources.XObjectNames).HasNext,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 1 should have contained an XObject"));
-          global::DripSharp.Testing.JavaAssertions.False(document__139_24.GetPage(1).HasContents,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 2 should not have had contents."));
-          global::DripSharp.Testing.JavaAssertions.Null(document__139_24.GetPage(1).Resources,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 2 should not have contained resources")); {
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream__150_38
-              = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document__139_24,
-              document__139_24.GetPage(1));
-            global::System.Exception __dripsharpPrimary_150_38_0 = null!;
-            try {
-              contentStream__150_38.BeginText();
-              contentStream__150_38.SetFont(new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica),
-                (float)(20));
-              contentStream__150_38.NewLineAtOffset((float)(20), (float)(50));
-              contentStream__150_38.ShowText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                "Page 2"));
-              contentStream__150_38.EndText();
-            } catch (global::System.Exception __dripsharpCaught_150_38_0) {
-              __dripsharpPrimary_150_38_0 = __dripsharpCaught_150_38_0;
-              throw;
-            } finally {
-              global::DripSharp.Runtime.JavaCompat.CloseResource(contentStream__150_38,
-                __dripsharpPrimary_150_38_0);
+
+        using (var documentOutput = new JavaByteArrayOutputStream())
+        using (var document = LoadDocument(documentData)) {
+            JavaAssertions.True(
+                document.GetPage(0).HasContents,
+                Support.TestPath("pdfbox", "Page 1 should have had contents.")
+            );
+            JavaAssertions.NotNull(
+                document.GetPage(0).Resources,
+                "Page 1 should have contained resources"
+            );
+            JavaAssertions.False(
+                JavaCompat.Iterator(document.GetPage(0).Resources.FontNames).HasNext,
+                "Page 1 should not have contained a font"
+            );
+            JavaAssertions.True(
+                JavaCompat.Iterator(document.GetPage(0).Resources.XObjectNames).HasNext,
+                "Page 1 should have contained an XObject"
+            );
+            JavaAssertions.False(
+                document.GetPage(1).HasContents,
+                Support.TestPath("pdfbox", "Page 2 should not have had contents.")
+            );
+            JavaAssertions.Null(
+                document.GetPage(1).Resources,
+                "Page 2 should not have contained resources"
+            );
+            using (var contentStream = new PDPageContentStream(document, document.GetPage(1))) {
+                contentStream.BeginText();
+                contentStream.SetFont(new PDType1Font(Standard14Fonts.FontName.Helvetica), 20);
+                contentStream.NewLineAtOffset(20, 50);
+                contentStream.ShowText("Page 2");
+                contentStream.EndText();
             }
-          }
-          document__139_24.SaveIncremental(documentOutput__138_35);
-          documentData = documentOutput__138_35.ToArray();
-        } catch (global::System.Exception __dripsharpCaught_139_24_0) {
-          __dripsharpPrimary_139_24_0 = __dripsharpCaught_139_24_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(document__139_24,
-            __dripsharpPrimary_139_24_0);
+            document.SaveIncremental(documentOutput);
+            documentData = documentOutput.ToArray();
         }
-      } catch (global::System.Exception __dripsharpCaught_138_35_0) {
-        __dripsharpPrimary_138_35_0 = __dripsharpCaught_138_35_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(documentOutput__138_35,
-          __dripsharpPrimary_138_35_0);
-      }
-    } {
-      global::DripSharp.Runtime.JavaByteArrayOutputStream documentOutput__164_35
-        = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-      global::System.Exception __dripsharpPrimary_164_35_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument document__165_24
-          = this.LoadDocument(documentData);
-        global::System.Exception __dripsharpPrimary_165_24_0 = null!;
-        try {
-          global::DripSharp.Testing.JavaAssertions.True(document__165_24.GetPage(0).HasContents,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 1 should have had contents."));
-          global::DripSharp.Testing.JavaAssertions.NotNull(document__165_24.GetPage(0).Resources,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 1 should have contained resources"));
-          global::DripSharp.Testing.JavaAssertions.NotNull(document__165_24.GetPage(1).Resources,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 2 should have contained resources"));
-          global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(document__165_24.GetPage(1).Annotations),
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 2 should not have contained an annotation."));
-          global::DripSharp.Testing.JavaAssertions.True(document__165_24.GetPage(1).HasContents,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 2 should have had contents."));
-          global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.Iterator(document__165_24.GetPage(1).Resources.FontNames).HasNext,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 2 should have contained a font"));
-          global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.Iterator(document__165_24.GetPage(1).Resources.XObjectNames).HasNext,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 1 should not have contained an XObject"));
-          global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText textAnnotation
-            = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText();
-          textAnnotation.Name = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "text annotation");
-          textAnnotation.Contents = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "text annotation");
-          textAnnotation.Open = true;
-          textAnnotation.Color = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[] { 1,
-              0, 0 }, global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance);
-          textAnnotation.Rectangle = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(4),
-            (float)(5), (float)(10), (float)(10));
-          textAnnotation.ConstructAppearances(document__165_24);
-          global::DripSharp.Runtime.JavaCompat.Add(document__165_24.GetPage(1).Annotations,
-            textAnnotation);
-          document__165_24.SaveIncremental(documentOutput__164_35);
-          documentData = documentOutput__164_35.ToArray();
-        } catch (global::System.Exception __dripsharpCaught_165_24_0) {
-          __dripsharpPrimary_165_24_0 = __dripsharpCaught_165_24_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(document__165_24,
-            __dripsharpPrimary_165_24_0);
+
+        using (var documentOutput = new JavaByteArrayOutputStream())
+        using (var document = LoadDocument(documentData)) {
+            JavaAssertions.True(
+                document.GetPage(0).HasContents,
+                Support.TestPath("pdfbox", "Page 1 should have had contents.")
+            );
+            JavaAssertions.NotNull(
+                document.GetPage(0).Resources,
+                "Page 1 should have contained resources"
+            );
+            JavaAssertions.NotNull(
+                document.GetPage(1).Resources,
+                "Page 2 should have contained resources"
+            );
+            JavaAssertions.True(
+                document.GetPage(1).Annotations.Count == 0,
+                Support.TestPath("pdfbox", "Page 2 should not have contained an annotation.")
+            );
+            JavaAssertions.True(
+                document.GetPage(1).HasContents,
+                Support.TestPath("pdfbox", "Page 2 should have had contents.")
+            );
+            JavaAssertions.True(
+                JavaCompat.Iterator(document.GetPage(1).Resources.FontNames).HasNext,
+                "Page 2 should have contained a font"
+            );
+            JavaAssertions.False(
+                JavaCompat.Iterator(document.GetPage(1).Resources.XObjectNames).HasNext,
+                "Page 1 should not have contained an XObject"
+            );
+            var textAnnotation = new PDAnnotationText();
+            textAnnotation.Name = "text annotation";
+            textAnnotation.Contents = "text annotation";
+            textAnnotation.Open = true;
+            textAnnotation.Color = new PDColor(new float[] { 1, 0, 0 }, PDDeviceRGB.Instance);
+            textAnnotation.Rectangle = new PDRectangle(4, 5, 10, 10);
+            textAnnotation.ConstructAppearances(document);
+            document.GetPage(1).Annotations.Add(textAnnotation);
+            document.SaveIncremental(documentOutput);
+            documentData = documentOutput.ToArray();
         }
-      } catch (global::System.Exception __dripsharpCaught_164_35_0) {
-        __dripsharpPrimary_164_35_0 = __dripsharpCaught_164_35_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(documentOutput__164_35,
-          __dripsharpPrimary_164_35_0);
-      }
-    } {
-      global::DripSharp.Runtime.JavaByteArrayOutputStream documentOutput__192_35
-        = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-      global::System.Exception __dripsharpPrimary_192_35_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument document__193_24
-          = this.LoadDocument(documentData);
-        global::System.Exception __dripsharpPrimary_193_24_0 = null!;
-        try {
-          global::DripSharp.Testing.JavaAssertions.Equal(1,
-            global::DripSharp.Runtime.JavaCompat.CollectionCount(document__193_24.GetPage(1).Annotations),
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Page 2 should have contained an annotation."));
-          document__193_24.SaveIncremental(documentOutput__192_35);
-          documentData = documentOutput__192_35.ToArray();
-        } catch (global::System.Exception __dripsharpCaught_193_24_0) {
-          __dripsharpPrimary_193_24_0 = __dripsharpCaught_193_24_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(document__193_24,
-            __dripsharpPrimary_193_24_0);
+
+        using (var documentOutput = new JavaByteArrayOutputStream())
+        using (var document = LoadDocument(documentData)) {
+            JavaAssertions.Equal(
+                1,
+                document.GetPage(1).Annotations.Count,
+                Support.TestPath("pdfbox", "Page 2 should have contained an annotation.")
+            );
+            document.SaveIncremental(documentOutput);
+            documentData = documentOutput.ToArray();
         }
-      } catch (global::System.Exception __dripsharpCaught_192_35_0) {
-        __dripsharpPrimary_192_35_0 = __dripsharpCaught_192_35_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(documentOutput__192_35,
-          __dripsharpPrimary_192_35_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__204_24
-        = this.LoadDocument(documentData);
-      global::System.Exception __dripsharpPrimary_204_24_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(2, document__204_24.NumberOfPages,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Document should have contained 2 pages."));
-        global::DripSharp.Testing.JavaAssertions.NotNull(document__204_24.GetPage(0).Resources,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Page 1 should have contained resources"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(document__204_24.GetPage(1).Resources,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Page 2 should have contained resources"));
-        global::DripSharp.Testing.JavaAssertions.True(document__204_24.GetPage(0).HasContents,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Page 1 should have had contents."));
-        global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.Iterator(document__204_24.GetPage(0).Resources.FontNames).HasNext,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Page 1 should not have contained a font"));
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.Iterator(document__204_24.GetPage(0).Resources.XObjectNames).HasNext,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Page 1 should have contained an XObject"));
-        global::DripSharp.Testing.JavaAssertions.True(document__204_24.GetPage(1).HasContents,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Page 2 should have had contents."));
-        global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(document__204_24.GetPage(1).Annotations),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Page 2 should have contained an annotation."));
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.Iterator(document__204_24.GetPage(1).Resources.FontNames).HasNext,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Page 2 should have contained a font"));
-      } catch (global::System.Exception __dripsharpCaught_204_24_0) {
-        __dripsharpPrimary_204_24_0 = __dripsharpCaught_204_24_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__204_24,
-          __dripsharpPrimary_204_24_0);
-      }
+
+        using (var document = LoadDocument(documentData)) {
+            JavaAssertions.Equal(
+                2,
+                document.NumberOfPages,
+                Support.TestPath("pdfbox", "Document should have contained 2 pages.")
+            );
+            JavaAssertions.NotNull(
+                document.GetPage(0).Resources,
+                "Page 1 should have contained resources"
+            );
+            JavaAssertions.NotNull(
+                document.GetPage(1).Resources,
+                "Page 2 should have contained resources"
+            );
+            JavaAssertions.True(
+                document.GetPage(0).HasContents,
+                Support.TestPath("pdfbox", "Page 1 should have had contents.")
+            );
+            JavaAssertions.False(
+                JavaCompat.Iterator(document.GetPage(0).Resources.FontNames).HasNext,
+                "Page 1 should not have contained a font"
+            );
+            JavaAssertions.True(
+                JavaCompat.Iterator(document.GetPage(0).Resources.XObjectNames).HasNext,
+                "Page 1 should have contained an XObject"
+            );
+            JavaAssertions.True(
+                document.GetPage(1).HasContents,
+                Support.TestPath("pdfbox", "Page 2 should have had contents.")
+            );
+            JavaAssertions.Equal(
+                1,
+                document.GetPage(1).Annotations.Count,
+                Support.TestPath("pdfbox", "Page 2 should have contained an annotation.")
+            );
+            JavaAssertions.True(
+                JavaCompat.Iterator(document.GetPage(1).Resources.FontNames).HasNext,
+                "Page 2 should have contained a font"
+            );
+        }
     }
-  }
 
-  internal virtual void TestConcurrentModification() {
-    global::System.Uri pdfLocation
-      = global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "https://issues.apache.org/jira/secure/attachment/12891316/YTW2VWJQTDAE67PGJT6GS7QSKW3GNUQR.pdf"));
-    {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(pdfLocation)));
-      global::System.Exception __dripsharpPrimary_246_25_0 = null!;
-      try {
-        document.IsAllSecurityToBeRemoved = true;
-        global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-          => document.Save(new global::DripSharp.Runtime.JavaByteArrayOutputStream()), null);
-      } catch (global::System.Exception __dripsharpCaught_246_25_0) {
-        __dripsharpPrimary_246_25_0 = __dripsharpCaught_246_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_246_25_0);
-      }
+    internal virtual void TestConcurrentModification() {
+        var pdfLocation = JavaCompat.NewUri(
+            Support.TestPath(
+                "pdfbox",
+                "https://issues.apache.org/jira/secure/attachment/12891316/YTW2VWJQTDAE67PGJT6GS7QSKW3GNUQR.pdf"
+            )
+        );
+
+        using (var document = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(JavaCompat.OpenUrlStream(pdfLocation))
+        )) {
+            document.IsAllSecurityToBeRemoved = true;
+            JavaAssertions.DoesNotThrow(() => document.Save(new JavaByteArrayOutputStream()), null);
+        }
     }
-  }
 
-  private global::DripSharp.PdfCarton.PdModel.PDDocument LoadDocument(byte[] documentData) {
-    return global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-      => global::DripSharp.PdfCarton.Loader.LoadPDF(documentData),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Loading the document failed."));
-  }
+    PDDocument LoadDocument(byte[] documentData) {
+        return JavaAssertions.DoesNotThrow(
+            () => Loader.LoadPDF(documentData),
+            Support.TestPath("pdfbox", "Loading the document failed.")
+        );
+    }
 
-  internal virtual void TestSubsetting() {
-    global::DripSharp.Runtime.JavaByteArrayOutputStream baos
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__267_25
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_267_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page__269_20
-          = new global::DripSharp.PdfCarton.PdModel.PDPage(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A4);
-        document__267_25.AddPage(page__269_20);
-        document__267_25.Save(baos);
-      } catch (global::System.Exception __dripsharpCaught_267_25_0) {
-        __dripsharpPrimary_267_25_0 = __dripsharpCaught_267_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__267_25,
-          __dripsharpPrimary_267_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__274_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
-      global::System.Exception __dripsharpPrimary_274_25_0 = null!;
-      try {
-        global::System.IO.Stream os
-          = global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "target/test-output/PDFBOX-5627.pdf"));
-        global::System.Exception __dripsharpPrimary_275_27_0 = null!;
-        try {
-          global::DripSharp.PdfCarton.PdModel.PDPage page__277_20 = document__274_25.GetPage(0);
-          global::DripSharp.PdfCarton.PdModel.Font.PDFont font__279_20
-            = global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.Load(document__274_25,
-            global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Cos.TestCOSIncrement),
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "/org/apache/pdfbox/resources/ttf/LiberationSans-Regular.ttf"))); {
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
-              = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document__274_25,
-              page__277_20);
-            global::System.Exception __dripsharpPrimary_282_38_0 = null!;
-            try {
-              contentStream.BeginText();
-              contentStream.SetFont(font__279_20, (float)(12));
-              contentStream.NewLineAtOffset((float)(75), (float)(750));
-              contentStream.ShowText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                "Apache PDFBox"));
-              contentStream.EndText();
-            } catch (global::System.Exception __dripsharpCaught_282_38_0) {
-              __dripsharpPrimary_282_38_0 = __dripsharpCaught_282_38_0;
-              throw;
-            } finally {
-              global::DripSharp.Runtime.JavaCompat.CloseResource(contentStream,
-                __dripsharpPrimary_282_38_0);
+    internal virtual void TestSubsetting() {
+        var baos = new JavaByteArrayOutputStream();
+        using (var document = new PDDocument()) {
+            var page = new PDPage(PDRectangle.A4);
+            document.AddPage(page);
+            document.Save(baos);
+        }
+
+        using (var document = Loader.LoadPDF(baos.ToArray()))
+        using (var os = JavaCompat.OpenFileOutput(
+            Support.TestPath("pdfbox", "target/test-output/PDFBOX-5627.pdf")
+        )) {
+            var page = document.GetPage(0);
+            PDFont font = PDType0Font.Load(
+                document,
+                Support.ResourceStream(
+                    typeof(TestCOSIncrement),
+                    Support.TestPath(
+                        "pdfbox",
+                        "/org/apache/pdfbox/resources/ttf/LiberationSans-Regular.ttf"
+                    )
+                )
+            );
+            using (var contentStream = new PDPageContentStream(document, page)) {
+                contentStream.BeginText();
+                contentStream.SetFont(font, 12);
+                contentStream.NewLineAtOffset(75, 750);
+                contentStream.ShowText("Apache PDFBox");
+                contentStream.EndText();
             }
-          }
-          global::DripSharp.PdfCarton.Cos.COSDictionary catalog
-            = document__274_25.DocumentCatalog.COSObject;
-          ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(catalog)).IsNeedToBeUpdated = true;
-          global::DripSharp.PdfCarton.Cos.COSDictionary pages
-            = catalog.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Pages);
-          ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(pages)).IsNeedToBeUpdated = true;
-          ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(page__277_20.COSObject)).IsNeedToBeUpdated = true;
-          document__274_25.SaveIncremental(os);
-        } catch (global::System.Exception __dripsharpCaught_275_27_0) {
-          __dripsharpPrimary_275_27_0 = __dripsharpCaught_275_27_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(os, __dripsharpPrimary_275_27_0);
+            var catalog = document.DocumentCatalog.COSObject;
+            ((COSUpdateInfo)catalog).IsNeedToBeUpdated = true;
+            var pages = catalog.GetCOSDictionary(COSName.Pages);
+            ((COSUpdateInfo)pages).IsNeedToBeUpdated = true;
+            ((COSUpdateInfo)page.COSObject).IsNeedToBeUpdated = true;
+            document.SaveIncremental(os);
         }
-      } catch (global::System.Exception __dripsharpCaught_274_25_0) {
-        __dripsharpPrimary_274_25_0 = __dripsharpCaught_274_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__274_25,
-          __dripsharpPrimary_274_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__300_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "target/test-output/PDFBOX-5627.pdf")));
-      global::System.Exception __dripsharpPrimary_300_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page__302_20 = document__300_25.GetPage(0);
-        global::DripSharp.PdfCarton.Cos.COSName fontName
-          = global::DripSharp.Runtime.JavaCompat.Iterator(page__302_20.Resources.FontNames).Next()!;
-        global::DripSharp.PdfCarton.PdModel.Font.PDFont font__304_20
-          = page__302_20.Resources.GetFont(fontName);
-        global::DripSharp.Testing.JavaAssertions.True(font__304_20.IsEmbedded, null);
-      } catch (global::System.Exception __dripsharpCaught_300_25_0) {
-        __dripsharpPrimary_300_25_0 = __dripsharpCaught_300_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__300_25,
-          __dripsharpPrimary_300_25_0);
-      }
+
+        using (var document = Loader.LoadPDF(
+            Support.TestFile(Support.TestPath("pdfbox", "target/test-output/PDFBOX-5627.pdf"))
+        )) {
+            var page = document.GetPage(0);
+            var fontName = JavaCompat.Iterator(page.Resources.FontNames).Next();
+            var font = page.Resources.GetFont(fontName);
+            JavaAssertions.True(font.IsEmbedded, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3069478949_b686fcdff344e4e4() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestConcurrentModification();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3069478949_b686fcdff344e4e4() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestConcurrentModification();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4152202508_e23d325484dbe2ae() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestIncrementallyCreateDocument();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_4152202508_e23d325484dbe2ae() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestIncrementallyCreateDocument();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0273144386_a624a6b4f6ff1bfd() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestSubsetting();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0273144386_a624a6b4f6ff1bfd() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestSubsetting();
+        } finally { }
     }
-  }
 
-  private static readonly bool __UpstreamBeforeAll;
+    static readonly bool __UpstreamBeforeAll;
 
-  private static bool __RunUpstreamBeforeAll() {
-    Init();
-    return true;
-  }
+    static bool __RunUpstreamBeforeAll() {
+        Init();
+        return true;
+    }
 
-  static TestCOSIncrement() {
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
+    static TestCOSIncrement() {
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    }
 }

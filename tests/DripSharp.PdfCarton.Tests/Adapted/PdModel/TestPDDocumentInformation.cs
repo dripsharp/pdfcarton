@@ -2,94 +2,91 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDDocumentInformation {
-  internal virtual void TestMetadataExtraction() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "src/test/resources/input/hello3.pdf")));
-      global::System.Exception __dripsharpPrimary_44_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentInformation info
-          = doc.DocumentInformation;
-        global::DripSharp.Testing.JavaAssertions.Equal("Brian Carrier", info.Author,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong author"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(info.CreationDate,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong creationDate"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Acrobat PDFMaker 8.1 for Word",
-          info.Creator, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Wrong creator"));
-        global::DripSharp.Testing.JavaAssertions.Null(info.Keywords,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong keywords"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(info.ModificationDate,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong modificationDate"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Acrobat Distiller 8.1.0 (Windows)",
-          info.Producer, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Wrong producer"));
-        global::DripSharp.Testing.JavaAssertions.Null(info.Subject,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong subject"));
-        global::DripSharp.Testing.JavaAssertions.Null(info.Trapped,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong trapped"));
-        global::System.Collections.Generic.IList<string> expectedMetadataKeys
-          = global::DripSharp.Runtime.JavaCompat.AsList<string>("CreationDate", "Author", "Creator",
-          "Producer", "ModDate", "Company", "SourceModified", "Title");
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.CollectionCount(expectedMetadataKeys),
-          info.MetadataKeys.Count, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Wrong metadata key count"));
-        global::DripSharp.Runtime.JavaCompat.ForEach(expectedMetadataKeys, (key)
-          => global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(info.MetadataKeys,
-          key), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat("Missing metadata key:", key))));
-        global::DripSharp.Testing.JavaAssertions.Equal("Basis Technology Corp.",
-          info.GetCustomMetadataValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Company")), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Wrong company"));
-        global::DripSharp.Testing.JavaAssertions.Equal("D:20080819181502",
-          info.GetCustomMetadataValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "SourceModified")), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Wrong sourceModified"));
-      } catch (global::System.Exception __dripsharpCaught_44_25_0) {
-        __dripsharpPrimary_44_25_0 = __dripsharpCaught_44_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_44_25_0);
-      }
+    internal virtual void TestMetadataExtraction() {
+        using (var doc = Loader.LoadPDF(
+            Support.TestFile(Support.TestPath("pdfbox", "src/test/resources/input/hello3.pdf"))
+        )) {
+            var info = doc.DocumentInformation;
+            JavaAssertions.Equal("Brian Carrier", info.Author, "Wrong author");
+            JavaAssertions.NotNull(info.CreationDate, "Wrong creationDate");
+            JavaAssertions.Equal("Acrobat PDFMaker 8.1 for Word", info.Creator, "Wrong creator");
+            JavaAssertions.Null(info.Keywords, "Wrong keywords");
+            JavaAssertions.NotNull(info.ModificationDate, "Wrong modificationDate");
+            JavaAssertions.Equal(
+                "Acrobat Distiller 8.1.0 (Windows)",
+                info.Producer,
+                "Wrong producer"
+            );
+            JavaAssertions.Null(info.Subject, "Wrong subject");
+            JavaAssertions.Null(info.Trapped, "Wrong trapped");
+            var expectedMetadataKeys = JavaCompat.AsList(
+                "CreationDate",
+                "Author",
+                "Creator",
+                "Producer",
+                "ModDate",
+                "Company",
+                "SourceModified",
+                "Title"
+            );
+            JavaAssertions.Equal(
+                expectedMetadataKeys.Count,
+                info.MetadataKeys.Count,
+                "Wrong metadata key count"
+            );
+            JavaCompat.ForEach(
+                expectedMetadataKeys,
+                (key) => JavaAssertions.True(
+                    info.MetadataKeys.Contains(key),
+                    Support.TestPath("pdfbox", $"Missing metadata key:{key}")
+                )
+            );
+            JavaAssertions.Equal(
+                "Basis Technology Corp.",
+                info.GetCustomMetadataValue("Company"),
+                "Wrong company"
+            );
+            JavaAssertions.Equal(
+                "D:20080819181502",
+                info.GetCustomMetadataValue("SourceModified"),
+                "Wrong sourceModified"
+            );
+        }
     }
-  }
 
-  internal virtual void TestPDFBox3068() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentInformation),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-3068.pdf"))));
-      global::System.Exception __dripsharpPrimary_81_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentInformation documentInformation
-          = doc.DocumentInformation;
-        global::DripSharp.Testing.JavaAssertions.Equal("Title", documentInformation.Title,
-          null);
-      } catch (global::System.Exception __dripsharpCaught_81_25_0) {
-        __dripsharpPrimary_81_25_0 = __dripsharpCaught_81_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_81_25_0);
-      }
+    internal virtual void TestPDFBox3068() {
+        using (var doc = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                Support.ResourceStream(
+                    typeof(TestPDDocumentInformation),
+                    Support.TestPath("pdfbox", "PDFBOX-3068.pdf")
+                )
+            )
+        )) {
+            var documentInformation = doc.DocumentInformation;
+            JavaAssertions.Equal("Title", documentInformation.Title, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0101124264_90f7badaa012a355() {
-    try {
-      this.TestMetadataExtraction();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0101124264_90f7badaa012a355() {
+        try {
+            TestMetadataExtraction();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1724543754_cdd6eefe656f3293() {
-    try {
-      this.TestPDFBox3068();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1724543754_cdd6eefe656f3293() {
+        try {
+            TestPDFBox3068();
+        } finally { }
     }
-  }
 }

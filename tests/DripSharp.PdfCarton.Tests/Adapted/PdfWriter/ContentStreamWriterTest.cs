@@ -2,106 +2,91 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.PdfParser;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.Rendering;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdfWriter;
 
 public class ContentStreamWriterTest {
-  private static readonly global::DripSharp.Runtime.JavaFile TESTDIRIN;
+    static readonly JavaFile TESTDIRIN;
 
-  private static readonly global::DripSharp.Runtime.JavaFile TESTDIROUT;
+    static readonly JavaFile TESTDIROUT;
 
-  internal static void SetUp() {
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN);
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIROUT);
-    global::DripSharp.PdfCarton.Drawing.ColorSpace csRGB
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB);
-    csRGB.ToRgb(new float[] { 0, 0, 0 });
-    global::DripSharp.PdfCarton.Drawing.ColorSpace csXYZ
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_CIEXYZ);
-    csXYZ.ToRgb(new float[] { 0, 0, 0 });
-  }
+    internal static void SetUp() {
+        Support.Mkdirs(TESTDIRIN);
+        Support.Mkdirs(TESTDIROUT);
+        var csRGB = DrawingHelpers.GetColorSpace(ColorSpace.CS_sRGB);
+        csRGB.ToRgb(new float[] { 0, 0, 0 });
+        var csXYZ = DrawingHelpers.GetColorSpace(ColorSpace.CS_CIEXYZ);
+        csXYZ.ToRgb(new float[] { 0, 0, 0 });
+    }
 
-  internal virtual void TestPDFBox4750() {
-    string filename = "PDFBOX-4750.pdf";
-    global::DripSharp.Runtime.JavaFile file
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/pdfs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
-      global::System.Exception __dripsharpPrimary_74_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.Rendering.PDFRenderer r
-          = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc);
-        for (int i = 0; (i < doc.NumberOfPages); ++i) {
-          global::DripSharp.PdfCarton.Drawing.Bitmap bim1 = r.RenderImageWithDPI(i,
-            (float)(96));
-          global::DripSharp.PdfCarton.Tests.Support.WriteImage(bim1,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-            global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(filename,
-            "-"), unchecked((i + 1))), ".png"))));
-          global::DripSharp.PdfCarton.PdModel.PDPage page = doc.GetPage(i);
-          global::DripSharp.PdfCarton.PdModel.Common.PDStream newContent
-            = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(doc); {
-            global::System.IO.Stream os
-              = newContent.CreateOutputStream(global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-            global::System.Exception __dripsharpPrimary_83_35_0 = null!;
-            try {
-              global::DripSharp.PdfCarton.PdfParser.PDFStreamParser parser
-                = new global::DripSharp.PdfCarton.PdfParser.PDFStreamParser(page);
-              global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriter tokenWriter
-                = new global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriter(os);
-              tokenWriter.WriteTokens(global::DripSharp.Runtime.JavaCompat.CastObjects(parser.Parse()));
-            } catch (global::System.Exception __dripsharpCaught_83_35_0) {
-              __dripsharpPrimary_83_35_0 = __dripsharpCaught_83_35_0;
-              throw;
-            } finally {
-              global::DripSharp.Runtime.JavaCompat.CloseResource(os, __dripsharpPrimary_83_35_0);
+    internal virtual void TestPDFBox4750() {
+        string filename = "PDFBOX-4750.pdf";
+        var file = JavaCompat.NewJavaFile(
+            Support.TestPath("pdfbox", "target/pdfs"),
+            Support.TestPath("pdfbox", filename)
+        );
+        using (var doc = Loader.LoadPDF(file)) {
+            var r = new PDFRenderer(doc);
+            for (int i = 0; i < doc.NumberOfPages; ++i) {
+                var bim1 = r.RenderImageWithDPI(i, 96);
+                Support.WriteImage(
+                    bim1,
+                    "png",
+                    JavaCompat.NewJavaFile(
+                        TESTDIRIN,
+                        Support.TestPath("pdfbox", $"{filename}-{i + 1}.png")
+                    )
+                );
+                var page = doc.GetPage(i);
+                var newContent = new PDStream(doc);
+                using (var os = newContent.CreateOutputStream(COSName.FlateDecode)) {
+                    var parser = new PDFStreamParser(page);
+                    var tokenWriter = new ContentStreamWriter(os);
+                    tokenWriter.WriteTokens(JavaCompat.CastObjects(parser.Parse()));
+                }
+                page.SetContents(newContent);
             }
-          }
-          page.SetContents(newContent);
+            doc.Save(JavaCompat.NewJavaFile(TESTDIRIN, Support.TestPath("pdfbox", filename)));
         }
-        doc.Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)));
-      } catch (global::System.Exception __dripsharpCaught_74_25_0) {
-        __dripsharpPrimary_74_25_0 = __dripsharpCaught_74_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_74_25_0);
-      }
+        if (!TestPDFToImage.DoTestFile(
+            JavaCompat.NewJavaFile(TESTDIRIN, Support.TestPath("pdfbox", filename)),
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(TESTDIRIN)),
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(TESTDIROUT))
+        )) {
+            JavaAssertions.Fail("Assertion failed.");
+        }
     }
-    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIROUT))))) {
-      global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
+
+    [Xunit.Fact]
+    public void __Upstream_1724580233_1070300929464e2e() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestPDFBox4750();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1724580233_1070300929464e2e() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestPDFBox4750();
-    } finally {
+    static readonly bool __UpstreamBeforeAll;
+
+    static bool __RunUpstreamBeforeAll() {
+        SetUp();
+        return true;
     }
-  }
 
-  private static readonly bool __UpstreamBeforeAll;
-
-  private static bool __RunUpstreamBeforeAll() {
-    SetUp();
-    return true;
-  }
-
-  static ContentStreamWriterTest() {
-    TESTDIRIN
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output/contentstream/in"));
-    TESTDIROUT
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output/contentstream/out"));
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
+    static ContentStreamWriterTest() {
+        TESTDIRIN =
+            Support.TestFile(Support.TestPath("pdfbox", "target/test-output/contentstream/in"));
+        TESTDIROUT =
+            Support.TestFile(Support.TestPath("pdfbox", "target/test-output/contentstream/out"));
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    }
 }

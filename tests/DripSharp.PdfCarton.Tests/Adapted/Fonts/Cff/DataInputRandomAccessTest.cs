@@ -2,220 +2,227 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.IO;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class DataInputRandomAccessTest {
-  internal virtual void TestReadBytes() {
-    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
-      unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
-      unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
-      unchecked((byte)(8)), unchecked((byte)0xF7) };
-    global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
-      = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data));
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => dataInput.ReadBytes(20), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(0)) },
-      dataInput.ReadBytes(1), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)0xFF),
-        unchecked((byte)(2)), unchecked((byte)0xFD) }, dataInput.ReadBytes(3), null);
-    dataInput.Position = 6;
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(6)),
-        unchecked((byte)0xF9), unchecked((byte)(8)) }, dataInput.ReadBytes(3), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => dataInput.ReadBytes(unchecked(-1)), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => dataInput.ReadBytes(5), null);
-  }
-
-  internal virtual void TestReadByte() {
-    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
-      unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
-      unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
-      unchecked((byte)(8)), unchecked((byte)0xF7) };
-    global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
-      = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data));
-    global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(dataInput.ReadByte())), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), (int)((sbyte)(dataInput.ReadByte())),
-      null);
-    dataInput.Position = 6;
-    global::DripSharp.Testing.JavaAssertions.Equal(6, (int)((sbyte)(dataInput.ReadByte())), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-7), (int)((sbyte)(dataInput.ReadByte())),
-      null);
-    dataInput.Position = unchecked((dataInput.Length - 1));
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-9), (int)((sbyte)(dataInput.ReadByte())),
-      null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => { dataInput.ReadByte(); }, null);
-  }
-
-  internal virtual void TestReadUnsignedByte() {
-    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
-      unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
-      unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
-      unchecked((byte)(8)), unchecked((byte)0xF7) };
-    global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
-      = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data));
-    global::DripSharp.Testing.JavaAssertions.Equal(0, dataInput.ReadUnsignedByte(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(255, dataInput.ReadUnsignedByte(), null);
-    dataInput.Position = 6;
-    global::DripSharp.Testing.JavaAssertions.Equal(6, dataInput.ReadUnsignedByte(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(249, dataInput.ReadUnsignedByte(), null);
-    dataInput.Position = unchecked((dataInput.Length - 1));
-    global::DripSharp.Testing.JavaAssertions.Equal(247, dataInput.ReadUnsignedByte(), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => { dataInput.ReadUnsignedByte(); }, null);
-  }
-
-  internal virtual void TestBasics() {
-    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
-      unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
-      unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
-      unchecked((byte)(8)), unchecked((byte)0xF7) };
-    global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
-      = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data));
-    global::DripSharp.Testing.JavaAssertions.Equal(10, dataInput.Length, null);
-    global::DripSharp.Testing.JavaAssertions.True(dataInput.HasRemaining, null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => dataInput.Position = unchecked(-1), null);
-    int length = dataInput.Length;
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => dataInput.Position = length, null);
-  }
-
-  internal virtual void TestPeek() {
-    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)0xFF),
-      unchecked((byte)(2)), unchecked((byte)0xFD), unchecked((byte)(4)),
-      unchecked((byte)0xFB), unchecked((byte)(6)), unchecked((byte)0xF9),
-      unchecked((byte)(8)), unchecked((byte)0xF7) };
-    global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
-      = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data));
-    global::DripSharp.Testing.JavaAssertions.Equal(0, dataInput.PeekUnsignedByte(0), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(251, dataInput.PeekUnsignedByte(5), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => dataInput.PeekUnsignedByte(unchecked(-1)), null);
-    int length = dataInput.Length;
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => dataInput.PeekUnsignedByte(length), null);
-  }
-
-  internal virtual void TestReadShort() {
-    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
-      unchecked((byte)0xAA), unchecked((byte)(0)), unchecked((byte)0xFE),
-      unchecked((byte)0xFF) };
-    global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
-      = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data));
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked((short)(15)),
-      ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadShort(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked((short)(43520)),
-      ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadShort(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked((short)(65279)),
-      ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadShort(), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => { dataInput.ReadShort(); }, null);
-  }
-
-  internal virtual void TestReadUnsignedShort() {
-    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
-      unchecked((byte)0xAA), unchecked((byte)(0)), unchecked((byte)0xFE),
-      unchecked((byte)0xFF) };
-    global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
-      = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data));
-    global::DripSharp.Testing.JavaAssertions.Equal(15,
-      ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadUnsignedShort(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(43520,
-      ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadUnsignedShort(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(65279,
-      ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadUnsignedShort(), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => { dataInput.ReadUnsignedShort(); }, null);
-    byte[] data2 = new byte[] { unchecked((byte)(0)) };
-    global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput2
-      = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data2));
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => { dataInput2.ReadUnsignedShort(); }, null);
-  }
-
-  internal virtual void TestReadInt() {
-    byte[] data = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
-      unchecked((byte)0xAA), unchecked((byte)(0)), unchecked((byte)0xFE),
-      unchecked((byte)0xFF), unchecked((byte)(48)), unchecked((byte)(80)) };
-    global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
-      = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data));
-    global::DripSharp.Testing.JavaAssertions.Equal(1026560,
-      ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadInt(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(-16830384,
-      ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(dataInput)).ReadInt(), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => { dataInput.ReadInt(); }, null);
-    byte[] data2 = new byte[] { unchecked((byte)(0)), unchecked((byte)(15)),
-      unchecked((byte)0xAA) };
-    global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput2
-      = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data2));
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => { dataInput2.ReadInt(); }, null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_3371019575_ad07d5bae5704b2c() {
-    try {
-      this.TestBasics();
-    } finally {
+    internal virtual void TestReadBytes() {
+        var data = new byte[] {
+            (byte)0,
+            (byte)0xFF,
+            (byte)2,
+            (byte)0xFD,
+            (byte)4,
+            (byte)0xFB,
+            (byte)6,
+            (byte)0xF9,
+            (byte)8,
+            (byte)0xF7,
+        };
+        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        JavaAssertions.Throws<IOException>(() => dataInput.ReadBytes(20), null);
+        JavaAssertions.Equal(new byte[] { (byte)0 }, dataInput.ReadBytes(1), null);
+        JavaAssertions.Equal(
+            new byte[] { (byte)0xFF, (byte)2, (byte)0xFD },
+            dataInput.ReadBytes(3),
+            null
+        );
+        dataInput.Position = 6;
+        JavaAssertions.Equal(
+            new byte[] { (byte)6, (byte)0xF9, (byte)8 },
+            dataInput.ReadBytes(3),
+            null
+        );
+        JavaAssertions.Throws<IOException>(() => dataInput.ReadBytes(-1), null);
+        JavaAssertions.Throws<IOException>(() => dataInput.ReadBytes(5), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1000575245_598a2a35af2811bc() {
-    try {
-      this.TestPeek();
-    } finally {
+    internal virtual void TestReadByte() {
+        var data = new byte[] {
+            (byte)0,
+            (byte)0xFF,
+            (byte)2,
+            (byte)0xFD,
+            (byte)4,
+            (byte)0xFB,
+            (byte)6,
+            (byte)0xF9,
+            (byte)8,
+            (byte)0xF7,
+        };
+        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        JavaAssertions.Equal(0, (int)(sbyte)dataInput.ReadByte(), null);
+        JavaAssertions.Equal(-1, (int)(sbyte)dataInput.ReadByte(), null);
+        dataInput.Position = 6;
+        JavaAssertions.Equal(6, (int)(sbyte)dataInput.ReadByte(), null);
+        JavaAssertions.Equal(-7, (int)(sbyte)dataInput.ReadByte(), null);
+        dataInput.Position = dataInput.Length - 1;
+        JavaAssertions.Equal(-9, (int)(sbyte)dataInput.ReadByte(), null);
+        JavaAssertions.Throws<IOException>(() => { dataInput.ReadByte(); }, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1993763440_57e37a04605bad91() {
-    try {
-      this.TestReadByte();
-    } finally {
+    internal virtual void TestReadUnsignedByte() {
+        var data = new byte[] {
+            (byte)0,
+            (byte)0xFF,
+            (byte)2,
+            (byte)0xFD,
+            (byte)4,
+            (byte)0xFB,
+            (byte)6,
+            (byte)0xF9,
+            (byte)8,
+            (byte)0xF7,
+        };
+        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        JavaAssertions.Equal(0, dataInput.ReadUnsignedByte(), null);
+        JavaAssertions.Equal(255, dataInput.ReadUnsignedByte(), null);
+        dataInput.Position = 6;
+        JavaAssertions.Equal(6, dataInput.ReadUnsignedByte(), null);
+        JavaAssertions.Equal(249, dataInput.ReadUnsignedByte(), null);
+        dataInput.Position = dataInput.Length - 1;
+        JavaAssertions.Equal(247, dataInput.ReadUnsignedByte(), null);
+        JavaAssertions.Throws<IOException>(() => { dataInput.ReadUnsignedByte(); }, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1677124611_9e1377f0b301e92e() {
-    try {
-      this.TestReadBytes();
-    } finally {
+    internal virtual void TestBasics() {
+        var data = new byte[] {
+            (byte)0,
+            (byte)0xFF,
+            (byte)2,
+            (byte)0xFD,
+            (byte)4,
+            (byte)0xFB,
+            (byte)6,
+            (byte)0xF9,
+            (byte)8,
+            (byte)0xF7,
+        };
+        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        JavaAssertions.Equal(10, dataInput.Length, null);
+        JavaAssertions.True(dataInput.HasRemaining, null);
+        JavaAssertions.Throws<IOException>(() => dataInput.Position = -1, null);
+        var length = dataInput.Length;
+        JavaAssertions.Throws<IOException>(() => dataInput.Position = length, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2835267975_d1cd83cb0724141f() {
-    try {
-      this.TestReadInt();
-    } finally {
+    internal virtual void TestPeek() {
+        var data = new byte[] {
+            (byte)0,
+            (byte)0xFF,
+            (byte)2,
+            (byte)0xFD,
+            (byte)4,
+            (byte)0xFB,
+            (byte)6,
+            (byte)0xF9,
+            (byte)8,
+            (byte)0xF7,
+        };
+        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        JavaAssertions.Equal(0, dataInput.PeekUnsignedByte(0), null);
+        JavaAssertions.Equal(251, dataInput.PeekUnsignedByte(5), null);
+        JavaAssertions.Throws<IOException>(() => dataInput.PeekUnsignedByte(-1), null);
+        var length = dataInput.Length;
+        JavaAssertions.Throws<IOException>(() => dataInput.PeekUnsignedByte(length), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1692313620_a838d4992bcd1157() {
-    try {
-      this.TestReadShort();
-    } finally {
+    internal virtual void TestReadShort() {
+        var data = new byte[] { (byte)0, (byte)15, (byte)0xAA, (byte)0, (byte)0xFE, (byte)0xFF };
+        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        JavaAssertions.Equal((short)15, dataInput.ReadShort(), null);
+        JavaAssertions.Equal(unchecked((short)43520), dataInput.ReadShort(), null);
+        JavaAssertions.Equal(unchecked((short)65279), dataInput.ReadShort(), null);
+        JavaAssertions.Throws<IOException>(() => { dataInput.ReadShort(); }, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0912382725_a007d087eba2526b() {
-    try {
-      this.TestReadUnsignedByte();
-    } finally {
+    internal virtual void TestReadUnsignedShort() {
+        var data = new byte[] { (byte)0, (byte)15, (byte)0xAA, (byte)0, (byte)0xFE, (byte)0xFF };
+        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        JavaAssertions.Equal(15, dataInput.ReadUnsignedShort(), null);
+        JavaAssertions.Equal(43520, dataInput.ReadUnsignedShort(), null);
+        JavaAssertions.Equal(65279, dataInput.ReadUnsignedShort(), null);
+        JavaAssertions.Throws<IOException>(() => { dataInput.ReadUnsignedShort(); }, null);
+        var data2 = new byte[] { (byte)0 };
+        DataInput dataInput2 = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data2));
+        JavaAssertions.Throws<IOException>(() => { dataInput2.ReadUnsignedShort(); }, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2529249823_b66f5212aa1bd588() {
-    try {
-      this.TestReadUnsignedShort();
-    } finally {
+    internal virtual void TestReadInt() {
+        var data = new byte[] {
+            (byte)0,
+            (byte)15,
+            (byte)0xAA,
+            (byte)0,
+            (byte)0xFE,
+            (byte)0xFF,
+            (byte)48,
+            (byte)80,
+        };
+        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        JavaAssertions.Equal(1026560, dataInput.ReadInt(), null);
+        JavaAssertions.Equal(-16830384, dataInput.ReadInt(), null);
+        JavaAssertions.Throws<IOException>(() => { dataInput.ReadInt(); }, null);
+        var data2 = new byte[] { (byte)0, (byte)15, (byte)0xAA };
+        DataInput dataInput2 = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data2));
+        JavaAssertions.Throws<IOException>(() => { dataInput2.ReadInt(); }, null);
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_3371019575_ad07d5bae5704b2c() {
+        try {
+            TestBasics();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1000575245_598a2a35af2811bc() {
+        try {
+            TestPeek();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1993763440_57e37a04605bad91() {
+        try {
+            TestReadByte();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1677124611_9e1377f0b301e92e() {
+        try {
+            TestReadBytes();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2835267975_d1cd83cb0724141f() {
+        try {
+            TestReadInt();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1692313620_a838d4992bcd1157() {
+        try {
+            TestReadShort();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0912382725_a007d087eba2526b() {
+        try {
+            TestReadUnsignedByte();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2529249823_b66f5212aa1bd588() {
+        try {
+            TestReadUnsignedShort();
+        } finally { }
+    }
 }

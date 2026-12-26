@@ -2,735 +2,680 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Text;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.PdfCarton.Xmp.Types;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
-internal class XMPSchemaTester {
-  private readonly global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata = null!;
+class XMPSchemaTester {
+    readonly XMPMetadata metadata = null;
 
-  private readonly global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = null!;
+    readonly XMPSchema schema = null;
 
-  private readonly global::System.Type schemaClass = null!;
+    readonly Type schemaClass = null;
 
-  private readonly string property = null!;
+    readonly string property = null;
 
-  private readonly global::DripSharp.PdfCarton.Xmp.Types.PropertyType type = null!;
+    readonly PropertyType type = null;
 
-  private readonly object value = null!;
+    readonly object value = null;
 
-  internal XMPSchemaTester(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata,
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema, global::System.Type schemaClass,
-    string property, global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, object value) {
-    this.metadata = metadata;
-    this.schema = schema;
-    this.schemaClass = schemaClass;
-    this.property = property;
-    this.type = type;
-    this.value = value;
-  }
-
-  public static global::DripSharp.PdfCarton.Xmp.Types.PropertyType CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types type) {
-    return global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(type,
-      global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple);
-  }
-
-  public static global::DripSharp.PdfCarton.Xmp.Types.PropertyType CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types type,
-    global::DripSharp.PdfCarton.Xmp.Types.Cardinality card) {
-    return global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(type, card);
-  }
-
-  public virtual void TestGetSetValue() {
-    if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Text) && (this.type.Card()
-      == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-      this.TestGetSetTextValue();
-    } else {
-      if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Boolean)
-        && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-        this.TestGetSetBooleanValue();
-      } else {
-        if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Integer)
-          && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-          this.TestGetSetIntegerValue();
-        } else {
-          if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Date)
-            && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-            this.TestGetSetDateValue();
-          } else {
-            if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Uri)
-              && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-              this.TestGetSetTextValue();
-            } else {
-              if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Url)
-                && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-                this.TestGetSetTextValue();
-              } else {
-                if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.AgentName)
-                  && (this.type.Card()
-                  == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-                  this.TestGetSetTextValue();
-                } else {
-                  if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)
-                    && (this.type.Card()
-                    == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {} else {
-                    if (((this.type.Type
-                      == global::DripSharp.PdfCarton.Xmp.Types.Types.ResourceRef)
-                      && (this.type.Card()
-                      == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {} else {
-                      if ((this.type.Card()
-                        != global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple)) {} else {
-                        throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                          global::DripSharp.Runtime.JavaCompat.Concat("Unknown type : ",
-                          this.type)));
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+    internal XMPSchemaTester(
+        XMPMetadata metadata,
+        XMPSchema schema,
+        Type schemaClass,
+        string property,
+        PropertyType type,
+        object value
+    ) {
+        this.metadata = metadata;
+        this.schema = schema;
+        this.schemaClass = schemaClass;
+        this.property = property;
+        this.type = type;
+        this.value = value;
     }
-  }
 
-  public virtual void TestGetSetProperty() {
-    if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Text) && (this.type.Card()
-      == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-      this.TestGetSetTextProperty();
-    } else {
-      if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Uri) && (this.type.Card()
-        == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-        this.TestGetSetURIProperty();
-      } else {
-        if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Url)
-          && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-          this.TestGetSetURLProperty();
+    public static PropertyType CreatePropertyType(Types.Types type) {
+        return TypeMapping.CreatePropertyType(type, Cardinality.Simple);
+    }
+
+    public static PropertyType CreatePropertyType(Types.Types type, Cardinality card) {
+        return TypeMapping.CreatePropertyType(type, card);
+    }
+
+    public virtual void TestGetSetValue() {
+        if (this.type.Type == Types.Types.Text && this.type.Card() == Cardinality.Simple) {
+            TestGetSetTextValue();
         } else {
-          if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.AgentName)
-            && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-            this.TestGetSetAgentNameProperty();
-          } else {
-            if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Boolean)
-              && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-              this.TestGetSetBooleanProperty();
+            if (this.type.Type == Types.Types.Boolean && this.type.Card() == Cardinality.Simple) {
+                TestGetSetBooleanValue();
             } else {
-              if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Integer)
-                && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-                this.TestGetSetIntegerProperty();
-              } else {
-                if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Date)
-                  && (this.type.Card()
-                  == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-                  this.TestGetSetDateProperty();
+                if (this.type.Type == Types.Types.Integer && this.type.Card() == Cardinality.Simple) {
+                    TestGetSetIntegerValue();
                 } else {
-                  if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Text)
-                    && (this.type.Card()
-                    == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Seq))) {
-                    this.TestGetSetTextListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                      "seq"));
-                  } else {
-                    if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Version)
-                      && (this.type.Card()
-                      == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Seq))) {
-                      this.TestGetSetTextListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                        "seq"));
+                    if (this.type.Type == Types.Types.Date && this.type.Card() == Cardinality.Simple) {
+                        TestGetSetDateValue();
                     } else {
-                      if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Text)
-                        && (this.type.Card()
-                        == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Bag))) {
-                        this.TestGetSetTextListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                          "bag"));
-                      } else {
-                        if (((this.type.Type
-                          == global::DripSharp.PdfCarton.Xmp.Types.Types.ProperName)
-                          && (this.type.Card()
-                          == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Bag))) {
-                          this.TestGetSetTextListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                            "bag"));
+                        if (this.type.Type == Types.Types.Uri && this.type.Card() == Cardinality.Simple) {
+                            TestGetSetTextValue();
                         } else {
-                          if (((this.type.Type
-                            == global::DripSharp.PdfCarton.Xmp.Types.Types.XPath)
-                            && (this.type.Card()
-                            == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Bag))) {
-                            this.TestGetSetTextListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                              "bag"));
-                          } else {
-                            if (((this.type.Type
-                              == global::DripSharp.PdfCarton.Xmp.Types.Types.Date)
-                              && (this.type.Card()
-                              == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Seq))) {
-                              this.TestGetSetDateListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                                "seq"));
+                            if (this.type.Type == Types.Types.Url
+                                && this.type.Card() == Cardinality.Simple
+                            ) {
+                                TestGetSetTextValue();
                             } else {
-                              if (((this.type.Type
-                                == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)
-                                && (this.type.Card()
-                                == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
-                                this.TestGetSetLangAltValue();
-                              } else {
-                                if (((this.type.Type
-                                  == global::DripSharp.PdfCarton.Xmp.Types.Types.Thumbnail)
-                                  && (this.type.Card()
-                                  == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Alt))) {
-                                  this.TestGetSetThumbnail();
+                                if (this.type.Type == Types.Types.AgentName
+                                    && this.type.Card() == Cardinality.Simple
+                                ) {
+                                    TestGetSetTextValue();
                                 } else {
-                                  throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                                    global::DripSharp.Runtime.JavaCompat.Concat("Unknown type : ",
-                                    this.type)));
+                                    if (this.type.Type == Types.Types.LangAlt
+                                        && this.type.Card() == Cardinality.Simple
+                                    ) { } else {
+                                        if (this.type.Type == Types.Types.ResourceRef
+                                            && this.type.Card() == Cardinality.Simple
+                                        ) { } else {
+                                            if (this.type.Card() != Cardinality.Simple) { } else {
+                                                throw new ArgumentException(
+                                                    Support.TestPath(
+                                                        "xmpbox",
+                                                        $"Unknown type : {JavaCompat.StringValueOf(this.type)}"
+                                                    )
+                                                );
+                                            }
+                                        }
+                                    }
                                 }
-                              }
                             }
-                          }
                         }
-                      }
                     }
-                  }
                 }
-              }
             }
-          }
         }
-      }
     }
-    global::System.Reflection.FieldInfo[] fields = this.schemaClass.GetFields();
-    foreach (global::System.Reflection.FieldInfo field in fields) {
-      if ((global::DripSharp.Runtime.JavaCompat.MemberIsAnnotationPresent(field,
-        typeof(global::DripSharp.PdfCarton.Xmp.Types.PropertyType))
-        && !global::DripSharp.Runtime.JavaCompat.Equals(field.GetValue(this.schema),
-        this.property))) {
-        global::DripSharp.PdfCarton.Xmp.Types.PropertyType pt
-          = global::DripSharp.Runtime.JavaCompat.FieldGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.PropertyType>(field,
-          typeof(global::DripSharp.PdfCarton.Xmp.Types.PropertyType))!;
-        if ((pt.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)) {} else {
-          if (((pt.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Thumbnail) && (pt.Card()
-            == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Alt))) {} else {
-            if ((pt.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.ResourceRef)) {} else {
-              if (((pt.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Version) && (pt.Card()
-                == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Seq))) {} else {
-                global::DripSharp.PdfCarton.Xmp.Types.PropertyType spt
-                  = this.RetrievePropertyType(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                  global::DripSharp.Runtime.JavaCompat.StringValueOf(field.GetValue(this.schema))));
-                string getNameProperty
-                  = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("get",
-                  this.PrepareName(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                  global::DripSharp.Runtime.JavaCompat.StringValueOf(field.GetValue(this.schema))),
-                  spt)), "Property");
-                global::System.Reflection.MethodInfo getMethod
-                  = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-                  global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getNameProperty));
-                global::DripSharp.Testing.JavaAssertions.Null(getMethod.Invoke(this.schema,
-                  new object?[] {  }), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                  global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(getNameProperty,
-                  " should return null when testing "), this.property)));
-                string getNameValue = global::DripSharp.Runtime.JavaCompat.Concat("get",
-                  this.PrepareName(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                  global::DripSharp.Runtime.JavaCompat.StringValueOf(field.GetValue(this.schema))),
-                  spt));
-                getMethod = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-                  global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getNameValue));
-                global::DripSharp.Testing.JavaAssertions.NotNull(getMethod,
-                  global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                  global::DripSharp.Runtime.JavaCompat.Concat(getNameValue,
-                  " method should exist")));
-                global::DripSharp.Testing.JavaAssertions.Null(getMethod.Invoke(this.schema,
-                  new object?[] {  }), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-                  global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(getNameValue,
-                  " should return null when testing "), this.property)));
-              }
+
+    public virtual void TestGetSetProperty() {
+        if (this.type.Type == Types.Types.Text && this.type.Card() == Cardinality.Simple) {
+            TestGetSetTextProperty();
+        } else {
+            if (this.type.Type == Types.Types.Uri && this.type.Card() == Cardinality.Simple) {
+                TestGetSetURIProperty();
+            } else {
+                if (this.type.Type == Types.Types.Url && this.type.Card() == Cardinality.Simple) {
+                    TestGetSetURLProperty();
+                } else {
+                    if (this.type.Type == Types.Types.AgentName
+                        && this.type.Card() == Cardinality.Simple
+                    ) {
+                        TestGetSetAgentNameProperty();
+                    } else {
+                        if (this.type.Type == Types.Types.Boolean
+                            && this.type.Card() == Cardinality.Simple
+                        ) {
+                            TestGetSetBooleanProperty();
+                        } else {
+                            if (this.type.Type == Types.Types.Integer
+                                && this.type.Card() == Cardinality.Simple
+                            ) {
+                                TestGetSetIntegerProperty();
+                            } else {
+                                if (this.type.Type == Types.Types.Date
+                                    && this.type.Card() == Cardinality.Simple
+                                ) {
+                                    TestGetSetDateProperty();
+                                } else {
+                                    if (this.type.Type == Types.Types.Text
+                                        && this.type.Card() == Cardinality.Seq
+                                    ) {
+                                        TestGetSetTextListValue("seq");
+                                    } else {
+                                        if (this.type.Type == Types.Types.Version
+                                            && this.type.Card() == Cardinality.Seq
+                                        ) {
+                                            TestGetSetTextListValue("seq");
+                                        } else {
+                                            if (this.type.Type == Types.Types.Text
+                                                && this.type.Card() == Cardinality.Bag
+                                            ) {
+                                                TestGetSetTextListValue("bag");
+                                            } else {
+                                                if (this.type.Type == Types.Types.ProperName
+                                                    && this.type.Card() == Cardinality.Bag
+                                                ) {
+                                                    TestGetSetTextListValue("bag");
+                                                } else {
+                                                    if (this.type.Type == Types.Types.XPath
+                                                        && this.type.Card() == Cardinality.Bag
+                                                    ) {
+                                                        TestGetSetTextListValue("bag");
+                                                    } else {
+                                                        if (this.type.Type == Types.Types.Date
+                                                            && this.type.Card() == Cardinality.Seq
+                                                        ) {
+                                                            TestGetSetDateListValue("seq");
+                                                        } else {
+                                                            if (this.type.Type
+                                                                    == Types.Types.LangAlt
+                                                                && this.type.Card()
+                                                                    == Cardinality.Simple
+                                                            ) {
+                                                                TestGetSetLangAltValue();
+                                                            } else {
+                                                                if (this.type.Type
+                                                                        == Types.Types.Thumbnail
+                                                                    && this.type.Card()
+                                                                        == Cardinality.Alt
+                                                                ) {
+                                                                    TestGetSetThumbnail();
+                                                                } else {
+                                                                    throw new ArgumentException(
+                                                                        Support.TestPath(
+                                                                            "xmpbox",
+                                                                            $"Unknown type : {JavaCompat.StringValueOf(this.type)}"
+                                                                        )
+                                                                    );
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
-          }
         }
-      }
-    }
-  }
-
-  protected internal virtual global::DripSharp.PdfCarton.Xmp.Types.PropertyType RetrievePropertyType(string prop) {
-    global::System.Reflection.FieldInfo[] fields = this.schemaClass.GetFields();
-    foreach (global::System.Reflection.FieldInfo field in fields) {
-      if (global::DripSharp.Runtime.JavaCompat.MemberIsAnnotationPresent(field,
-        typeof(global::DripSharp.PdfCarton.Xmp.Types.PropertyType))) {
-        global::DripSharp.PdfCarton.Xmp.Types.PropertyType pt
-          = global::DripSharp.Runtime.JavaCompat.FieldGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.PropertyType>(field,
-          typeof(global::DripSharp.PdfCarton.Xmp.Types.PropertyType))!;
-        if (global::DripSharp.Runtime.JavaCompat.Equals(field.GetValue(this.schema), prop)) {
-          return pt;
+        var fields = this.schemaClass.GetFields();
+        foreach (var field in fields) {
+            if (JavaCompat.MemberIsAnnotationPresent(field, typeof(PropertyType))
+                && !JavaCompat.Equals(field.GetValue(this.schema), this.property)
+            ) {
+                var pt = JavaCompat.FieldGetAnnotation<PropertyType>(field, typeof(PropertyType));
+                if (pt.Type == Types.Types.LangAlt) { } else {
+                    if (pt.Type == Types.Types.Thumbnail && pt.Card() == Cardinality.Alt) { } else {
+                        if (pt.Type == Types.Types.ResourceRef) { } else {
+                            if (pt.Type == Types.Types.Version && pt.Card() == Cardinality.Seq) { } else {
+                                var spt = RetrievePropertyType(
+                                    Support.TestPath(
+                                        "xmpbox",
+                                        JavaCompat.StringValueOf(field.GetValue(this.schema))
+                                    )
+                                );
+                                var getNameProperty =
+                                    $"get{PrepareName(Support.TestPath("xmpbox",
+                  JavaCompat.StringValueOf(field.GetValue(this.schema))),
+                  spt)}Property";
+                                var getMethod = Support.ReflectMethod(
+                                    this.schemaClass,
+                                    Support.TestPath("xmpbox", getNameProperty)
+                                );
+                                JavaAssertions.Null(
+                                    getMethod.Invoke(this.schema, new object?[] { }),
+                                    Support.TestPath(
+                                        "xmpbox",
+                                        $"{getNameProperty} should return null when testing {this.property}"
+                                    )
+                                );
+                                var getNameValue =
+                                    $"get{PrepareName(Support.TestPath("xmpbox",
+                  JavaCompat.StringValueOf(field.GetValue(this.schema))),
+                  spt)}";
+                                getMethod = Support.ReflectMethod(
+                                    this.schemaClass,
+                                    Support.TestPath("xmpbox", getNameValue)
+                                );
+                                JavaAssertions.NotNull(
+                                    getMethod,
+                                    Support.TestPath(
+                                        "xmpbox",
+                                        $"{getNameValue} method should exist"
+                                    )
+                                );
+                                JavaAssertions.Null(
+                                    getMethod.Invoke(this.schema, new object?[] { }),
+                                    Support.TestPath(
+                                        "xmpbox",
+                                        $"{getNameValue} should return null when testing {this.property}"
+                                    )
+                                );
+                            }
+                        }
+                    }
+                }
+            }
         }
-      }
     }
-    return this.type;
-  }
 
-  protected internal virtual string FirstUpper(string name) {
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(name.Length);
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.Runtime.JavaCompat.StringSubstring(name, 0, 1).ToUpper()));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", name.Substring(1)));
-    return sb.ToString();
-  }
-
-  protected internal virtual string PrepareName(string prop,
-    global::DripSharp.PdfCarton.Xmp.Types.PropertyType type) {
-    string fu = this.FirstUpper(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", prop));
-    global::System.Text.StringBuilder sb
-      = new global::System.Text.StringBuilder(unchecked((fu.Length + 1)));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fu));
-    if (global::DripSharp.Runtime.JavaCompat.StringEndsWith(fu,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "s"))) {} else {
-      if (global::DripSharp.Runtime.JavaCompat.StringEndsWith(fu,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "y"))) {} else {
-        if ((type.Card() != global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple)) {
-          sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "s"));
+    protected internal virtual PropertyType RetrievePropertyType(string prop) {
+        var fields = this.schemaClass.GetFields();
+        foreach (var field in fields) {
+            if (JavaCompat.MemberIsAnnotationPresent(field, typeof(PropertyType))) {
+                var pt = JavaCompat.FieldGetAnnotation<PropertyType>(field, typeof(PropertyType));
+                if (JavaCompat.Equals(field.GetValue(this.schema), prop)) {
+                    return pt;
+                }
+            }
         }
-      }
+        return this.type;
     }
-    return sb.ToString();
-  }
 
-  protected internal virtual string SetMethod(string prop) {
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(unchecked((3
-      + prop.Length)));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "set")).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.PrepareName(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", prop),
-      this.type))).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "Property"));
-    return sb.ToString();
-  }
-
-  protected internal virtual string AddMethod(string prop) {
-    string fu = this.FirstUpper(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", prop));
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(unchecked((3
-      + prop.Length)));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "add")).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fu));
-    return sb.ToString();
-  }
-
-  protected internal virtual string GetMethod(string prop) {
-    string fu = this.FirstUpper(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", prop));
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(unchecked((3
-      + prop.Length)));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "get")).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      fu)).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "Property"));
-    return sb.ToString();
-  }
-
-  protected internal virtual string SetValueMethod(string prop) {
-    string fu = this.FirstUpper(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", prop));
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(unchecked((8
-      + prop.Length)));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "set")).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fu));
-    return sb.ToString();
-  }
-
-  protected internal virtual string GetValueMethod(string prop) {
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(unchecked((8
-      + prop.Length)));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "get")).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.PrepareName(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", prop),
-      this.type)));
-    return sb.ToString();
-  }
-
-  protected internal virtual string AddToValueMethod(string prop) {
-    string fu = this.FirstUpper(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", prop));
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(unchecked((10
-      + prop.Length)));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "add")).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fu));
-    return sb.ToString();
-  }
-
-  protected internal virtual void TestGetSetBooleanProperty() {
-    string setName = this.SetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName = this.GetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::DripSharp.PdfCarton.Xmp.Types.BooleanType bt
-      = new global::DripSharp.PdfCarton.Xmp.Types.BooleanType(this.metadata, (string)default!,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.schema.Prefix),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.property), this.value);
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName),
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.BooleanType));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { bt });
-    bool? found = ((global::DripSharp.PdfCarton.Xmp.Types.BooleanType)(getMethod.Invoke(this.schema,
-      new object?[] {  })!)).Value;
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
-
-  protected internal virtual void TestGetSetDateProperty() {
-    string setName = this.SetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName = this.GetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::DripSharp.PdfCarton.Xmp.Types.DateType dt
-      = new global::DripSharp.PdfCarton.Xmp.Types.DateType(this.metadata, (string)default!,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.schema.Prefix),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.property), this.value);
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName),
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { dt });
-    global::System.DateTimeOffset? found
-      = ((global::DripSharp.PdfCarton.Xmp.Types.DateType)(getMethod.Invoke(this.schema,
-      new object?[] {  })!)).Value;
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
-
-  protected internal virtual void TestGetSetIntegerProperty() {
-    string setName = this.SetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName = this.GetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::DripSharp.PdfCarton.Xmp.Types.IntegerType it
-      = new global::DripSharp.PdfCarton.Xmp.Types.IntegerType(this.metadata, (string)default!,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.schema.Prefix),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.property), this.value);
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName),
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { it });
-    int? found = ((global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(getMethod.Invoke(this.schema,
-      new object?[] {  })!)).Value;
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
-
-  protected internal virtual void TestGetSetTextProperty() {
-    string setName = this.SetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName = this.GetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = this.metadata.TypeMapping.CreateText((string)default!,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.schema.Prefix),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.property),
-      (string)(this.value!));
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName),
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { tt });
-    string found = ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(getMethod.Invoke(this.schema,
-      new object?[] {  })!)).StringValue;
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
-
-  protected internal virtual void TestGetSetURIProperty() {
-    string setName = this.SetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName = this.GetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::DripSharp.PdfCarton.Xmp.Types.URIType tt
-      = this.metadata.TypeMapping.CreateURI((string)default!,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.schema.Prefix),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.property),
-      (string)(this.value!));
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName),
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { tt });
-    string found = ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(getMethod.Invoke(this.schema,
-      new object?[] {  })!)).StringValue;
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
-
-  protected internal virtual void TestGetSetURLProperty() {
-    string setName = this.SetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName = this.GetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::DripSharp.PdfCarton.Xmp.Types.URLType tt
-      = this.metadata.TypeMapping.CreateURL((string)default!,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.schema.Prefix),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.property),
-      (string)(this.value!));
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName),
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.URLType));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { tt });
-    string found = ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(getMethod.Invoke(this.schema,
-      new object?[] {  })!)).StringValue;
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
-
-  protected internal virtual void TestGetSetAgentNameProperty() {
-    string setName = this.SetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName = this.GetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::DripSharp.PdfCarton.Xmp.Types.AgentNameType tt
-      = this.metadata.TypeMapping.CreateAgentName((string)default!,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.schema.Prefix),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.property),
-      (string)(this.value!));
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName),
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.AgentNameType));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { tt });
-    string found
-      = ((global::DripSharp.PdfCarton.Xmp.Types.AgentNameType)(getMethod.Invoke(this.schema,
-      new object?[] {  })!)).StringValue;
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
-
-  protected internal virtual void TestGetSetTextListValue(string tp) {
-    string setName
-      = this.AddToValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName
-      = this.GetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string[] svalue = (string[])(this.value!);
-    global::System.Array.Sort(svalue);
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName), typeof(string));
-    foreach (string @string in svalue) {
-      setMethod.Invoke(this.schema, new object?[] { @string });
+    protected internal virtual string FirstUpper(string name) {
+        var sb = new StringBuilder(name.Length);
+        sb.Append(Support.TestPath("xmpbox", name.Substring(0, 1).ToUpper()));
+        sb.Append(Support.TestPath("xmpbox", name.Substring(1)));
+        return sb.ToString();
     }
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    global::System.Collections.Generic.IList<string> fields
-      = global::DripSharp.Runtime.JavaCompat.CastList<string>(getMethod.Invoke(this.schema,
-      new object?[] {  }));
-    foreach (string field in fields) {
-      global::DripSharp.Testing.JavaAssertions.True((global::System.Array.BinarySearch(svalue,
-        field) >= 0), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-        global::DripSharp.Runtime.JavaCompat.Concat(field, " should be found in list")));
+
+    protected internal virtual string PrepareName(string prop, PropertyType type) {
+        var fu = FirstUpper(Support.TestPath("xmpbox", prop));
+        var sb = new StringBuilder(fu.Length + 1);
+        sb.Append(Support.TestPath("xmpbox", fu));
+        if (fu.EndsWith("s", StringComparison.Ordinal)) { } else {
+            if (fu.EndsWith("y", StringComparison.Ordinal)) { } else {
+                if (type.Card() != Cardinality.Simple) {
+                    sb.Append("s");
+                }
+            }
+        }
+        return sb.ToString();
     }
-  }
 
-  protected internal virtual void TestGetSetDateListValue(string tp) {
-    string setName
-      = this.AddToValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName
-      = this.GetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::System.DateTimeOffset?[] svalue = (global::System.DateTimeOffset?[])(this.value!);
-    global::System.Array.Sort(svalue);
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName),
-      typeof(global::System.DateTimeOffset?));
-    foreach (global::System.DateTimeOffset? inst in svalue) {
-      setMethod.Invoke(this.schema, new object?[] { inst });
+    protected internal virtual string SetMethod(string prop) {
+        var sb = new StringBuilder(3 + prop.Length);
+        sb.Append("set")
+            .Append(
+                Support.TestPath("xmpbox", PrepareName(Support.TestPath("xmpbox", prop), this.type))
+            )
+            .Append("Property");
+        return sb.ToString();
     }
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    global::System.Collections.Generic.IList<global::System.DateTimeOffset?> fields
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.DateTimeOffset?>(getMethod.Invoke(this.schema,
-      new object?[] {  }));
-    foreach (global::System.DateTimeOffset? field in fields) {
-      global::DripSharp.Testing.JavaAssertions.True((global::System.Array.BinarySearch(svalue,
-        field) >= 0), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-        global::DripSharp.Runtime.JavaCompat.Concat(field, " should be found in list")));
+
+    protected internal virtual string AddMethod(string prop) {
+        var fu = FirstUpper(Support.TestPath("xmpbox", prop));
+        var sb = new StringBuilder(3 + prop.Length);
+        sb.Append("add").Append(Support.TestPath("xmpbox", fu));
+        return sb.ToString();
     }
-  }
 
-  protected internal virtual void TestGetSetThumbnail() {
-    string addName = this.AddMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName = this.GetMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", addName), typeof(int),
-      typeof(int), typeof(string), typeof(string));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    int height = 162;
-    int width = 400;
-    string format = "JPEG";
-    string img = "/9j/4AAQSkZJRgABAgEASABIAAD";
-    setMethod.Invoke(this.schema, new object?[] { height, width, format, img });
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType> found
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType>(getMethod.Invoke(this.schema,
-      new object?[] {  }));
-    global::DripSharp.Testing.JavaAssertions.Equal(1,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(found), null);
-    global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType t1
-      = global::DripSharp.Runtime.JavaCompat.ListGet(found, 0);
-    global::DripSharp.Testing.JavaAssertions.Equal(height, t1.Height, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(width, t1.Width, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(format, t1.Format, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(img, t1.Image, null);
-  }
-
-  protected internal virtual void TestGetSetLangAltValue() {
-    string setName
-      = this.AddToValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName
-      = this.GetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::System.Collections.Generic.IDictionary<string, string> svalue
-      = global::DripSharp.Runtime.JavaCompat.CastDictionary<string, string>(this.value);
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName), typeof(string),
-      typeof(string));
-    foreach (global::DripSharp.Runtime.JavaMapEntry<string,
-      string> inst in global::DripSharp.Runtime.JavaCompat.MapEntrySet(svalue)) {
-      setMethod.Invoke(this.schema, new object?[] { inst.Key, inst.Value });
+    protected internal virtual string GetMethod(string prop) {
+        var fu = FirstUpper(Support.TestPath("xmpbox", prop));
+        var sb = new StringBuilder(3 + prop.Length);
+        sb.Append("get").Append(Support.TestPath("xmpbox", fu)).Append("Property");
+        return sb.ToString();
     }
-    string getLanguagesName
-      = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("get",
-      this.FirstUpper(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.property))),
-      "Languages");
-    global::System.Reflection.MethodInfo getLanguages
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getLanguagesName));
-    global::System.Collections.Generic.IList<string> lgs
-      = global::DripSharp.Runtime.JavaCompat.CastList<string>(getLanguages.Invoke(this.schema,
-      new object?[] {  }));
-    foreach (string @string in lgs) {
-      global::System.Reflection.MethodInfo getMethod
-        = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName), typeof(string));
-      string res = (string)(getMethod.Invoke(this.schema, new object?[] { @string })!);
-      global::DripSharp.Testing.JavaAssertions.Equal(res,
-        global::DripSharp.Runtime.JavaCompat.MapGet(svalue, @string), null);
+
+    protected internal virtual string SetValueMethod(string prop) {
+        var fu = FirstUpper(Support.TestPath("xmpbox", prop));
+        var sb = new StringBuilder(8 + prop.Length);
+        sb.Append("set").Append(Support.TestPath("xmpbox", fu));
+        return sb.ToString();
     }
-  }
 
-  protected internal virtual void TestGetSetURLValue() {
-    string setName
-      = this.AddToValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName
-      = this.GetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string svalue = (string)(this.value!);
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName), typeof(string),
-      typeof(string));
-    setMethod.Invoke(this.schema, new object?[] { this.property, svalue });
-    string getLanguagesName
-      = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("get",
-      this.FirstUpper(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.property))),
-      "Languages");
-    global::System.Reflection.MethodInfo getLanguages
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getLanguagesName));
-    global::System.Collections.Generic.IList<string> lgs
-      = global::DripSharp.Runtime.JavaCompat.CastList<string>(getLanguages.Invoke(this.schema,
-      new object?[] {  }));
-    foreach (string @string in lgs) {
-      global::System.Reflection.MethodInfo getMethod
-        = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName), typeof(string));
-      string res = (string)(getMethod.Invoke(this.schema, new object?[] { @string })!);
-      global::DripSharp.Testing.JavaAssertions.Equal(res, svalue, null);
+    protected internal virtual string GetValueMethod(string prop) {
+        var sb = new StringBuilder(8 + prop.Length);
+        sb.Append("get")
+            .Append(
+                Support.TestPath("xmpbox", PrepareName(Support.TestPath("xmpbox", prop), this.type))
+            );
+        return sb.ToString();
     }
-  }
 
-  protected internal virtual void TestGetSetTextValue() {
-    string setName
-      = this.SetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName
-      = this.GetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName), typeof(string));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { this.value });
-    string found = (string)(getMethod.Invoke(this.schema, new object?[] {  })!);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
+    protected internal virtual string AddToValueMethod(string prop) {
+        var fu = FirstUpper(Support.TestPath("xmpbox", prop));
+        var sb = new StringBuilder(10 + prop.Length);
+        sb.Append("add").Append(Support.TestPath("xmpbox", fu));
+        return sb.ToString();
+    }
 
-  protected internal virtual void TestGetSetBooleanValue() {
-    string setName
-      = this.SetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName
-      = this.GetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName), typeof(bool));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { this.value });
-    bool found = global::DripSharp.Runtime.JavaCompat.Unbox((bool?)(getMethod.Invoke(this.schema,
-      new object?[] {  })));
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
+    protected internal virtual void TestGetSetBooleanProperty() {
+        var setName = SetMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetMethod(Support.TestPath("xmpbox", this.property));
+        var bt = new BooleanType(
+            this.metadata,
+            (string)null,
+            Support.TestPath("xmpbox", this.schema.Prefix),
+            Support.TestPath("xmpbox", this.property),
+            this.value
+        );
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(BooleanType)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { bt });
+        var found = ((BooleanType)getMethod.Invoke(this.schema, new object?[] { })).Value;
+        JavaAssertions.Equal(this.value, found, null);
+    }
 
-  protected internal virtual void TestGetSetDateValue() {
-    string setName
-      = this.SetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName
-      = this.GetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName),
-      typeof(global::System.DateTimeOffset?));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { this.value });
-    global::System.DateTimeOffset? found
-      = (global::System.DateTimeOffset?)(getMethod.Invoke(this.schema, new object?[] {  })!);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
+    protected internal virtual void TestGetSetDateProperty() {
+        var setName = SetMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetMethod(Support.TestPath("xmpbox", this.property));
+        var dt = new DateType(
+            this.metadata,
+            (string)null,
+            Support.TestPath("xmpbox", this.schema.Prefix),
+            Support.TestPath("xmpbox", this.property),
+            this.value
+        );
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(DateType)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { dt });
+        var found = ((DateType)getMethod.Invoke(this.schema, new object?[] { })).Value;
+        JavaAssertions.Equal(this.value, found, null);
+    }
 
-  protected internal virtual void TestGetSetIntegerValue() {
-    string setName
-      = this.SetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    string getName
-      = this.GetValueMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.property));
-    global::System.Reflection.MethodInfo setMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setName), typeof(int));
-    global::System.Reflection.MethodInfo getMethod
-      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getName));
-    setMethod.Invoke(this.schema, new object?[] { this.value });
-    int found = global::DripSharp.Runtime.JavaCompat.Unbox((int?)(getMethod.Invoke(this.schema,
-      new object?[] {  })));
-    global::DripSharp.Testing.JavaAssertions.Equal(this.value, found, null);
-  }
+    protected internal virtual void TestGetSetIntegerProperty() {
+        var setName = SetMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetMethod(Support.TestPath("xmpbox", this.property));
+        var it = new IntegerType(
+            this.metadata,
+            (string)null,
+            Support.TestPath("xmpbox", this.schema.Prefix),
+            Support.TestPath("xmpbox", this.property),
+            this.value
+        );
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(IntegerType)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { it });
+        var found = ((IntegerType)getMethod.Invoke(this.schema, new object?[] { })).Value;
+        JavaAssertions.Equal(this.value, found, null);
+    }
+
+    protected internal virtual void TestGetSetTextProperty() {
+        var setName = SetMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetMethod(Support.TestPath("xmpbox", this.property));
+        var tt = this.metadata.TypeMapping.CreateText(
+            (string)null,
+            Support.TestPath("xmpbox", this.schema.Prefix),
+            Support.TestPath("xmpbox", this.property),
+            (string)this.value
+        );
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(TextType)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { tt });
+        var found = ((TextType)getMethod.Invoke(this.schema, new object?[] { })).StringValue;
+        JavaAssertions.Equal(this.value, found, null);
+    }
+
+    protected internal virtual void TestGetSetURIProperty() {
+        var setName = SetMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetMethod(Support.TestPath("xmpbox", this.property));
+        var tt = this.metadata.TypeMapping.CreateURI(
+            (string)null,
+            Support.TestPath("xmpbox", this.schema.Prefix),
+            Support.TestPath("xmpbox", this.property),
+            (string)this.value
+        );
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(URIType)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { tt });
+        var found = ((TextType)getMethod.Invoke(this.schema, new object?[] { })).StringValue;
+        JavaAssertions.Equal(this.value, found, null);
+    }
+
+    protected internal virtual void TestGetSetURLProperty() {
+        var setName = SetMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetMethod(Support.TestPath("xmpbox", this.property));
+        var tt = this.metadata.TypeMapping.CreateURL(
+            (string)null,
+            Support.TestPath("xmpbox", this.schema.Prefix),
+            Support.TestPath("xmpbox", this.property),
+            (string)this.value
+        );
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(URLType)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { tt });
+        var found = ((TextType)getMethod.Invoke(this.schema, new object?[] { })).StringValue;
+        JavaAssertions.Equal(this.value, found, null);
+    }
+
+    protected internal virtual void TestGetSetAgentNameProperty() {
+        var setName = SetMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetMethod(Support.TestPath("xmpbox", this.property));
+        var tt = this.metadata.TypeMapping.CreateAgentName(
+            (string)null,
+            Support.TestPath("xmpbox", this.schema.Prefix),
+            Support.TestPath("xmpbox", this.property),
+            (string)this.value
+        );
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(AgentNameType)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { tt });
+        var found = ((AgentNameType)getMethod.Invoke(this.schema, new object?[] { })).StringValue;
+        JavaAssertions.Equal(this.value, found, null);
+    }
+
+    protected internal virtual void TestGetSetTextListValue(string tp) {
+        var setName = AddToValueMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetValueMethod(Support.TestPath("xmpbox", this.property));
+        var svalue = (string[])this.value;
+        Array.Sort(svalue);
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(string)
+        );
+        foreach (var @string in svalue) {
+            setMethod.Invoke(this.schema, new object?[] { @string });
+        }
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        var fields = JavaCompat.CastList<string>(getMethod.Invoke(this.schema, new object?[] { }));
+        foreach (var field in fields) {
+            JavaAssertions.True(
+                Array.BinarySearch(svalue, field) >= 0,
+                Support.TestPath("xmpbox", $"{field} should be found in list")
+            );
+        }
+    }
+
+    protected internal virtual void TestGetSetDateListValue(string tp) {
+        var setName = AddToValueMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetValueMethod(Support.TestPath("xmpbox", this.property));
+        var svalue = (DateTimeOffset?[])this.value;
+        Array.Sort(svalue);
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(DateTimeOffset?)
+        );
+        foreach (var inst in svalue) {
+            setMethod.Invoke(this.schema, new object?[] { inst });
+        }
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        var fields =
+            JavaCompat.CastList<DateTimeOffset?>(getMethod.Invoke(this.schema, new object?[] { }));
+        foreach (var field in fields) {
+            JavaAssertions.True(
+                Array.BinarySearch(svalue, field) >= 0,
+                Support.TestPath(
+                    "xmpbox",
+                    $"{JavaCompat.StringValueOf(field)} should be found in list"
+                )
+            );
+        }
+    }
+
+    protected internal virtual void TestGetSetThumbnail() {
+        var addName = AddMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetMethod(Support.TestPath("xmpbox", this.property));
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", addName),
+            typeof(int),
+            typeof(int),
+            typeof(string),
+            typeof(string)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        int height = 162;
+        int width = 400;
+        string format = "JPEG";
+        string img = "/9j/4AAQSkZJRgABAgEASABIAAD";
+        setMethod.Invoke(this.schema, new object?[] { height, width, format, img });
+        var found =
+            JavaCompat.CastList<ThumbnailType>(getMethod.Invoke(this.schema, new object?[] { }));
+        JavaAssertions.Equal(1, found.Count, null);
+        var t1 = found[0];
+        JavaAssertions.Equal(height, t1.Height, null);
+        JavaAssertions.Equal(width, t1.Width, null);
+        JavaAssertions.Equal(format, t1.Format, null);
+        JavaAssertions.Equal(img, t1.Image, null);
+    }
+
+    protected internal virtual void TestGetSetLangAltValue() {
+        var setName = AddToValueMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetValueMethod(Support.TestPath("xmpbox", this.property));
+        var svalue = JavaCompat.CastDictionary<string, string>(this.value);
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(string),
+            typeof(string)
+        );
+        foreach (var inst in JavaCompat.MapEntrySet(svalue)) {
+            setMethod.Invoke(this.schema, new object?[] { inst.Key, inst.Value });
+        }
+        var getLanguagesName = $"get{FirstUpper(Support.TestPath("xmpbox", this.property))}Languages";
+        var getLanguages =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getLanguagesName));
+        var lgs = JavaCompat.CastList<string>(getLanguages.Invoke(this.schema, new object?[] { }));
+        foreach (var @string in lgs) {
+            var getMethod = Support.ReflectMethod(
+                this.schemaClass,
+                Support.TestPath("xmpbox", getName),
+                typeof(string)
+            );
+            var res = (string)getMethod.Invoke(this.schema, new object?[] { @string });
+            JavaAssertions.Equal(res, JavaCompat.MapGet(svalue, @string), null);
+        }
+    }
+
+    protected internal virtual void TestGetSetURLValue() {
+        var setName = AddToValueMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetValueMethod(Support.TestPath("xmpbox", this.property));
+        var svalue = (string)this.value;
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(string),
+            typeof(string)
+        );
+        setMethod.Invoke(this.schema, new object?[] { this.property, svalue });
+        var getLanguagesName = $"get{FirstUpper(Support.TestPath("xmpbox", this.property))}Languages";
+        var getLanguages =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getLanguagesName));
+        var lgs = JavaCompat.CastList<string>(getLanguages.Invoke(this.schema, new object?[] { }));
+        foreach (var @string in lgs) {
+            var getMethod = Support.ReflectMethod(
+                this.schemaClass,
+                Support.TestPath("xmpbox", getName),
+                typeof(string)
+            );
+            var res = (string)getMethod.Invoke(this.schema, new object?[] { @string });
+            JavaAssertions.Equal(res, svalue, null);
+        }
+    }
+
+    protected internal virtual void TestGetSetTextValue() {
+        var setName = SetValueMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetValueMethod(Support.TestPath("xmpbox", this.property));
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(string)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { this.value });
+        var found = (string)getMethod.Invoke(this.schema, new object?[] { });
+        JavaAssertions.Equal(this.value, found, null);
+    }
+
+    protected internal virtual void TestGetSetBooleanValue() {
+        var setName = SetValueMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetValueMethod(Support.TestPath("xmpbox", this.property));
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(bool)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { this.value });
+        var found = ((bool?)getMethod.Invoke(this.schema, new object?[] { })).Value;
+        JavaAssertions.Equal(this.value, found, null);
+    }
+
+    protected internal virtual void TestGetSetDateValue() {
+        var setName = SetValueMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetValueMethod(Support.TestPath("xmpbox", this.property));
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(DateTimeOffset?)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { this.value });
+        var found = (DateTimeOffset?)getMethod.Invoke(this.schema, new object?[] { });
+        JavaAssertions.Equal(this.value, found, null);
+    }
+
+    protected internal virtual void TestGetSetIntegerValue() {
+        var setName = SetValueMethod(Support.TestPath("xmpbox", this.property));
+        var getName = GetValueMethod(Support.TestPath("xmpbox", this.property));
+        var setMethod = Support.ReflectMethod(
+            this.schemaClass,
+            Support.TestPath("xmpbox", setName),
+            typeof(int)
+        );
+        var getMethod =
+            Support.ReflectMethod(this.schemaClass, Support.TestPath("xmpbox", getName));
+        setMethod.Invoke(this.schema, new object?[] { this.value });
+        var found = ((int?)getMethod.Invoke(this.schema, new object?[] { })).Value;
+        JavaAssertions.Equal(this.value, found, null);
+    }
 }

@@ -2,72 +2,69 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.PdModel.Interactive.Actions;
+using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination;
+using DripSharp.PdfCarton.Tests;
+
 namespace DripSharp.PdfCarton.Preflight.Actions.PdfA1b;
 
-public class TestGotoAction
-: global::DripSharp.PdfCarton.Preflight.Actions.PdfA1b.AbstractTestAction {
-  internal virtual void TestGoto_OK() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo gotoAction
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo();
-    gotoAction.Destination = new Anonymous_38_35();
-    this.Valid(gotoAction, true);
-  }
-
-  private sealed class Anonymous_38_35
-  : global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination {
-    public Anonymous_38_35() {}
-
-    public override global::DripSharp.PdfCarton.Cos.COSName COSObject => global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        "ADest"));
-  }
-
-  internal virtual void TestGoto_KO_invalidContent() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo gotoAction
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo();
-    gotoAction.Destination = new Anonymous_54_35();
-    this.Valid(gotoAction, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxDictInvalid));
-  }
-
-  private sealed class Anonymous_54_35
-  : global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination {
-    public Anonymous_54_35() {}
-
-    public override global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => new global::DripSharp.PdfCarton.Cos.COSDictionary();
-  }
-
-  internal virtual void TestGoto_KO_missingD() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo gotoAction
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo();
-    this.Valid(gotoAction, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey));
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_3865789971_a1ac4a9aeaca6d3b() {
-    try {
-      this.TestGoto_KO_invalidContent();
-    } finally {
+public class TestGotoAction : AbstractTestAction {
+    internal virtual void TestGoto_OK() {
+        var gotoAction = new PDActionGoTo();
+        gotoAction.Destination = new Anonymous_38_35();
+        Valid(gotoAction, true);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1459825647_322921a798af3d53() {
-    try {
-      this.TestGoto_KO_missingD();
-    } finally {
+    sealed class Anonymous_38_35 : PDDestination {
+        public Anonymous_38_35() { }
+
+        public override COSName COSObject => COSName.GetPDFName("ADest");
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1966848326_21b833d372276278() {
-    try {
-      this.TestGoto_OK();
-    } finally {
+    internal virtual void TestGoto_KO_invalidContent() {
+        var gotoAction = new PDActionGoTo();
+        gotoAction.Destination = new Anonymous_54_35();
+        Valid(
+            gotoAction,
+            false,
+            Support.TestPath("preflight", PreflightConstants.ErrorSyntaxDictInvalid)
+        );
     }
-  }
 
-  static TestGotoAction() {
-    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Actions.PdfA1b.AbstractTestAction).TypeHandle);
-  }
+    sealed class Anonymous_54_35 : PDDestination {
+        public Anonymous_54_35() { }
+
+        public override COSDictionary COSObject => new COSDictionary();
+    }
+
+    internal virtual void TestGoto_KO_missingD() {
+        var gotoAction = new PDActionGoTo();
+        Valid(
+            gotoAction,
+            false,
+            Support.TestPath("preflight", PreflightConstants.ErrorActionMisingKey)
+        );
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3865789971_a1ac4a9aeaca6d3b() {
+        try {
+            TestGoto_KO_invalidContent();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1459825647_322921a798af3d53() {
+        try {
+            TestGoto_KO_missingD();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1966848326_21b833d372276278() {
+        try {
+            TestGoto_OK();
+        } finally { }
+    }
 }

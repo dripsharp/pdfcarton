@@ -2,442 +2,522 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Globalization;
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class CFFParserTest {
-  private static global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font testCFFType1Font = null!;
+    static CFFType1Font testCFFType1Font = null;
 
-  internal static void LoadCFFFont() {
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> fonts
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.ReadFont(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "target/fonts/SourceSansProBold.otf"));
-    global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font
-      = (global::DripSharp.PdfCarton.Fonts.Cff.CFFType1Font)(global::DripSharp.Runtime.JavaCompat.ListGet(fonts,
-      0)!);
-  }
-
-  internal virtual void TestFontname() {
-    global::DripSharp.Testing.JavaAssertions.Equal("SourceSansPro-Bold",
-      global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.Name, null);
-  }
-
-  internal virtual void TestFontBBox() {
-    global::DripSharp.PdfCarton.Fonts.Util.BoundingBox fontBBox
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.FontBBox;
-    global::DripSharp.Testing.JavaAssertions.NotNull(fontBBox,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "FontBBox must not be null"));
-    global::DripSharp.Testing.JavaAssertions.Equal(-231.0F, fontBBox.LowerLeftX, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(-384.0F, fontBBox.LowerLeftY, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1223.0F, fontBBox.UpperRightX, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(974.0F, fontBBox.UpperRightY, null);
-  }
-
-  internal virtual void TestFontMatrix() {
-    global::System.Collections.Generic.IList<global::System.IConvertible> fontMatrix
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.FontMatrix;
-    global::DripSharp.Testing.JavaAssertions.NotNull(fontMatrix,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "FontMatrix must not be null"));
-    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("FontMatrix values are different than expected",
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(fontMatrix))), new float[] { 0.001F, 0.0F,
-        0.0F, 0.001F, 0.0F, 0.0F }, fontMatrix);
-  }
-
-  internal virtual void TestCharset() {
-    global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.Charset;
-    global::DripSharp.Testing.JavaAssertions.NotNull(charset,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Charset must not be null"));
-    global::DripSharp.Testing.JavaAssertions.False(charset.IsCIDFont,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "isCIDFont has to be false"));
-    global::DripSharp.Testing.JavaAssertions.Equal("Format1Charset",
-      ((object)(charset)).GetType().Name,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Charset is not an instance of Format1Charset"));
-    global::DripSharp.Testing.JavaAssertions.Equal(".notdef", charset.GetNameForGID(0),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for gid2name mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal("space", charset.GetNameForGID(1),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for gid2name mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal("F", charset.GetNameForGID(7),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for gid2name mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal("jcircumflex", charset.GetNameForGID(300),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for gid2name mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal("infinity", charset.GetNameForGID(700),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for gid2name mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal(0, charset.GetSIDForGID(0),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for gid2sid mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal(1, charset.GetSIDForGID(1),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for gid2sid mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal(39, charset.GetSIDForGID(7),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for gid2sid mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal(585, charset.GetSIDForGID(300),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for gid2sid mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal(872, charset.GetSIDForGID(700),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for gid2sid mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal(0,
-      charset.GetSID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", ".notdef")),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for name2sid mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal(1,
-      charset.GetSID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "space")),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for name2sid mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal(39,
-      charset.GetSID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "F")),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for name2sid mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal(585,
-      charset.GetSID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "jcircumflex")),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for name2sid mapping"));
-    global::DripSharp.Testing.JavaAssertions.Equal(872,
-      charset.GetSID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "infinity")),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Unexpected value for name2sid mapping"));
-  }
-
-  internal virtual void VoidEncoding() {
-    global::DripSharp.PdfCarton.Fonts.Cff.CFFEncoding encoding
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.Encoding;
-    global::DripSharp.Testing.JavaAssertions.NotNull(encoding,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Encoding must not be null"));
-    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding>(encoding,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Encoding is not an instance of CFFStandardEncoding"));
-  }
-
-  internal virtual void TestCharStringBytess() {
-    global::System.Collections.Generic.IList<byte[]> charStringBytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.CharStringBytes;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(charStringBytes),
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(824,
-      global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.NumCharStrings,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)0xFC),
-        unchecked((byte)(15)), unchecked((byte)(14)) },
-      global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 1),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Other char strings byte values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(72)),
-        unchecked((byte)(29)), unchecked((byte)0xF3), unchecked((byte)(29)),
-        unchecked((byte)0xF7), unchecked((byte)0xB6),
-        unchecked((byte)0xF7), unchecked((byte)(43)), unchecked((byte)(3)),
-        unchecked((byte)(33)), unchecked((byte)(29)), unchecked((byte)(14)) },
-      global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 16),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Other char strings byte values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)0xD7),
-        unchecked((byte)(88)), unchecked((byte)(29)), unchecked((byte)0xD1),
-        unchecked((byte)0xF7), unchecked((byte)(12)), unchecked((byte)(1)),
-        unchecked((byte)0x85), unchecked((byte)(10)), unchecked((byte)(3)),
-        unchecked((byte)(35)), unchecked((byte)(29)), unchecked((byte)0xF7),
-        unchecked((byte)0xCE), unchecked((byte)0xF7), unchecked((byte)(62)),
-        unchecked((byte)0xF7), unchecked((byte)(3)), unchecked((byte)(10)),
-        unchecked((byte)(85)), unchecked((byte)0xC8), unchecked((byte)(61)),
-        unchecked((byte)(10)) }, global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 195),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Other char strings byte values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)0xFB),
-        unchecked((byte)0xBB), unchecked((byte)0xC3),
-        unchecked((byte)0xF8), unchecked((byte)(28)), unchecked((byte)(1)),
-        unchecked((byte)0xF7), unchecked((byte)(57)), unchecked((byte)0xD9),
-        unchecked((byte)0xBF), unchecked((byte)(29)), unchecked((byte)(14)) },
-      global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 525),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Other char strings byte values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(107)),
-        unchecked((byte)0xD0), unchecked((byte)(10)), unchecked((byte)0xF7),
-        unchecked((byte)(20)), unchecked((byte)0xF7), unchecked((byte)(123)),
-        unchecked((byte)(3)), unchecked((byte)0xF7), unchecked((byte)0x90),
-        unchecked((byte)0xF8), unchecked((byte)0xD2), unchecked((byte)(21)),
-        unchecked((byte)0xF6), unchecked((byte)(115)), unchecked((byte)(10)) },
-      global::DripSharp.Runtime.JavaCompat.ListGet(charStringBytes, 738),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Other char strings byte values than expected"));
-  }
-
-  internal virtual void TestGlobalSubrIndex() {
-    global::System.Collections.Generic.IList<byte[]> globalSubrIndex
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GlobalSubrIndex;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(globalSubrIndex),
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(278,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(globalSubrIndex), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(21)),
-        unchecked((byte)0xBA), unchecked((byte)0xAD),
-        unchecked((byte)0xAB), unchecked((byte)0xB8),
-        unchecked((byte)0xB8), unchecked((byte)(105)),
-        unchecked((byte)0xAB), unchecked((byte)(92)), unchecked((byte)(91)),
-        unchecked((byte)(105)), unchecked((byte)(107)), unchecked((byte)(10)),
-        unchecked((byte)0xAD), unchecked((byte)0xF7), unchecked((byte)(62)),
-        unchecked((byte)(10)) }, global::DripSharp.Runtime.JavaCompat.ListGet(globalSubrIndex, 12),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Other global subr index values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(58)),
-        unchecked((byte)(122)), unchecked((byte)(29)), unchecked((byte)0xFB),
-        unchecked((byte)(48)), unchecked((byte)(6)), unchecked((byte)(11)) },
-      global::DripSharp.Runtime.JavaCompat.ListGet(globalSubrIndex, 120),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Other global subr index values than expected"));
-    global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(68)),
-        unchecked((byte)(80)), unchecked((byte)(29)), unchecked((byte)0xD3),
-        unchecked((byte)0xF7), unchecked((byte)(16)), unchecked((byte)0xF8),
-        unchecked((byte)0xA4), unchecked((byte)(119)), unchecked((byte)(11)) },
-      global::DripSharp.Runtime.JavaCompat.ListGet(globalSubrIndex, 253),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "Other global subr index values than expected"));
-  }
-
-  internal virtual void TestDeltaLists() {
-    global::System.Collections.Generic.IList<global::System.IConvertible> blues
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
-      "BlueValues"));
-    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("Blue values are different than expected: ",
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(blues))), new int[] { unchecked(-12), 0,
-        496, 508, 578, 590, 635, 647, 652, 664, 701, 713 }, blues);
-    global::System.Collections.Generic.IList<global::System.IConvertible> otherBlues
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
-      "OtherBlues"));
-    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("Other blues are different than expected: ",
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(otherBlues))), new int[] { unchecked(-196),
-        unchecked(-184) }, otherBlues);
-    global::System.Collections.Generic.IList<global::System.IConvertible> familyBlues
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
-      "FamilyBlues"));
-    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("Other blues are different than expected: ",
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(familyBlues))), new int[] { unchecked(-12),
-        0, 486, 498, 574, 586, 638, 650, 656, 668, 712, 724 }, familyBlues);
-    global::System.Collections.Generic.IList<global::System.IConvertible> familyOtherBlues
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
-      "FamilyOtherBlues"));
-    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("Other blues are different than expected: ",
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(familyOtherBlues))),
-      new int[] { unchecked(-217), unchecked(-205) }, familyOtherBlues);
-    global::System.Collections.Generic.IList<global::System.IConvertible> stemSnapH
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
-      "StemSnapH"));
-    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("StemSnapH values are different than expected: ",
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(stemSnapH))), new int[] { 115 },
-      stemSnapH);
-    global::System.Collections.Generic.IList<global::System.IConvertible> stemSnapV
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
-      "StemSnapV"));
-    this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("StemSnapV values are different than expected: ",
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(stemSnapV))), new int[] { 146, 150 },
-      stemSnapV);
-  }
-
-  internal virtual void TestMultiThreadParse() {
-    global::System.Threading.CountdownEvent latch = new global::System.Threading.CountdownEvent(2);
-    global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.PathRunner pathRunner1
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.PathRunner(latch, this);
-    global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.PathRunner pathRunner2
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.PathRunner(latch, this);
-    global::DripSharp.Runtime.JavaAtomicBoolean wasCalled
-      = new global::DripSharp.Runtime.JavaAtomicBoolean(false);
-    global::System.Action<global::DripSharp.PdfCarton.Tests.JavaTestThread,
-      global::System.Exception> handler = (t, e) => wasCalled.Set(true);
-    global::DripSharp.PdfCarton.Tests.JavaTestThread thread1
-      = new global::DripSharp.PdfCarton.Tests.JavaTestThread(pathRunner1);
-    thread1.SetUncaughtExceptionHandler(handler);
-    global::DripSharp.PdfCarton.Tests.JavaTestThread thread2
-      = new global::DripSharp.PdfCarton.Tests.JavaTestThread(pathRunner2);
-    thread2.SetUncaughtExceptionHandler(handler);
-    thread1.Start();
-    thread2.Start();
-    latch.Wait();
-    global::DripSharp.Testing.JavaAssertions.False(wasCalled.Get(), null);
-  }
-
-  internal class PathRunner {
-    internal readonly global::System.Threading.CountdownEvent latch = null!;
-
-    internal PathRunner(global::System.Threading.CountdownEvent latch,
-      global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest __outer) {
-      this.__outer = __outer;
-
-      this.latch = latch;
+    internal static void LoadCFFFont() {
+        var fonts = ReadFont(Support.TestPath("fontbox", "target/fonts/SourceSansProBold.otf"));
+        testCFFType1Font = (CFFType1Font)fonts[0];
     }
 
-    public virtual void Run() {
-      try {
-        for (char i = unchecked((char)(33)); ((int)i < 126); i++) {
-          global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPath(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-            global::DripSharp.Runtime.JavaCompat.StringValueOf(i)));
+    internal virtual void TestFontname() {
+        JavaAssertions.Equal("SourceSansPro-Bold", testCFFType1Font.Name, null);
+    }
+
+    internal virtual void TestFontBBox() {
+        var fontBBox = testCFFType1Font.FontBBox;
+        JavaAssertions.NotNull(fontBBox, "FontBBox must not be null");
+        JavaAssertions.Equal(-231.0F, fontBBox.LowerLeftX, null);
+        JavaAssertions.Equal(-384.0F, fontBBox.LowerLeftY, null);
+        JavaAssertions.Equal(1223.0F, fontBBox.UpperRightX, null);
+        JavaAssertions.Equal(974.0F, fontBBox.UpperRightY, null);
+    }
+
+    internal virtual void TestFontMatrix() {
+        var fontMatrix = testCFFType1Font.FontMatrix;
+        JavaAssertions.NotNull(fontMatrix, "FontMatrix must not be null");
+        AssertNumberList(
+            Support.TestPath(
+                "fontbox",
+                $"FontMatrix values are different than expected{JavaCompat.StringValueOf(fontMatrix)}"
+            ),
+            new float[] { 0.001F, 0.0F, 0.0F, 0.001F, 0.0F, 0.0F },
+            fontMatrix
+        );
+    }
+
+    internal virtual void TestCharset() {
+        var charset = testCFFType1Font.Charset;
+        JavaAssertions.NotNull(charset, "Charset must not be null");
+        JavaAssertions.False(charset.IsCIDFont, "isCIDFont has to be false");
+        JavaAssertions.Equal(
+            "Format1Charset",
+            ((object)charset).GetType().Name,
+            "Charset is not an instance of Format1Charset"
+        );
+        JavaAssertions.Equal(
+            ".notdef",
+            charset.GetNameForGID(0),
+            "Unexpected value for gid2name mapping"
+        );
+        JavaAssertions.Equal(
+            "space",
+            charset.GetNameForGID(1),
+            "Unexpected value for gid2name mapping"
+        );
+        JavaAssertions.Equal(
+            "F",
+            charset.GetNameForGID(7),
+            "Unexpected value for gid2name mapping"
+        );
+        JavaAssertions.Equal(
+            "jcircumflex",
+            charset.GetNameForGID(300),
+            "Unexpected value for gid2name mapping"
+        );
+        JavaAssertions.Equal(
+            "infinity",
+            charset.GetNameForGID(700),
+            "Unexpected value for gid2name mapping"
+        );
+        JavaAssertions.Equal(0, charset.GetSIDForGID(0), "Unexpected value for gid2sid mapping");
+        JavaAssertions.Equal(1, charset.GetSIDForGID(1), "Unexpected value for gid2sid mapping");
+        JavaAssertions.Equal(39, charset.GetSIDForGID(7), "Unexpected value for gid2sid mapping");
+        JavaAssertions.Equal(
+            585,
+            charset.GetSIDForGID(300),
+            "Unexpected value for gid2sid mapping"
+        );
+        JavaAssertions.Equal(
+            872,
+            charset.GetSIDForGID(700),
+            "Unexpected value for gid2sid mapping"
+        );
+        JavaAssertions.Equal(
+            0,
+            charset.GetSID(Support.TestPath("fontbox", ".notdef")),
+            "Unexpected value for name2sid mapping"
+        );
+        JavaAssertions.Equal(1, charset.GetSID("space"), "Unexpected value for name2sid mapping");
+        JavaAssertions.Equal(39, charset.GetSID("F"), "Unexpected value for name2sid mapping");
+        JavaAssertions.Equal(
+            585,
+            charset.GetSID("jcircumflex"),
+            "Unexpected value for name2sid mapping"
+        );
+        JavaAssertions.Equal(
+            872,
+            charset.GetSID("infinity"),
+            "Unexpected value for name2sid mapping"
+        );
+    }
+
+    internal virtual void VoidEncoding() {
+        var encoding = testCFFType1Font.Encoding;
+        JavaAssertions.NotNull(encoding, "Encoding must not be null");
+        JavaAssertions.InstanceOf<CFFStandardEncoding>(
+            encoding,
+            "Encoding is not an instance of CFFStandardEncoding"
+        );
+    }
+
+    internal virtual void TestCharStringBytess() {
+        var charStringBytes = testCFFType1Font.CharStringBytes;
+        JavaAssertions.False(charStringBytes.Count == 0, null);
+        JavaAssertions.Equal(824, testCFFType1Font.NumCharStrings, null);
+        JavaAssertions.Equal(
+            new byte[] { (byte)0xFC, (byte)15, (byte)14 },
+            charStringBytes[1],
+            "Other char strings byte values than expected"
+        );
+        JavaAssertions.Equal(
+            new byte[] {
+                (byte)72,
+                (byte)29,
+                (byte)0xF3,
+                (byte)29,
+                (byte)0xF7,
+                (byte)0xB6,
+                (byte)0xF7,
+                (byte)43,
+                (byte)3,
+                (byte)33,
+                (byte)29,
+                (byte)14,
+            },
+            charStringBytes[16],
+            "Other char strings byte values than expected"
+        );
+        JavaAssertions.Equal(
+            new byte[] {
+                (byte)0xD7,
+                (byte)88,
+                (byte)29,
+                (byte)0xD1,
+                (byte)0xF7,
+                (byte)12,
+                (byte)1,
+                (byte)0x85,
+                (byte)10,
+                (byte)3,
+                (byte)35,
+                (byte)29,
+                (byte)0xF7,
+                (byte)0xCE,
+                (byte)0xF7,
+                (byte)62,
+                (byte)0xF7,
+                (byte)3,
+                (byte)10,
+                (byte)85,
+                (byte)0xC8,
+                (byte)61,
+                (byte)10,
+            },
+            charStringBytes[195],
+            "Other char strings byte values than expected"
+        );
+        JavaAssertions.Equal(
+            new byte[] {
+                (byte)0xFB,
+                (byte)0xBB,
+                (byte)0xC3,
+                (byte)0xF8,
+                (byte)28,
+                (byte)1,
+                (byte)0xF7,
+                (byte)57,
+                (byte)0xD9,
+                (byte)0xBF,
+                (byte)29,
+                (byte)14,
+            },
+            charStringBytes[525],
+            "Other char strings byte values than expected"
+        );
+        JavaAssertions.Equal(
+            new byte[] {
+                (byte)107,
+                (byte)0xD0,
+                (byte)10,
+                (byte)0xF7,
+                (byte)20,
+                (byte)0xF7,
+                (byte)123,
+                (byte)3,
+                (byte)0xF7,
+                (byte)0x90,
+                (byte)0xF8,
+                (byte)0xD2,
+                (byte)21,
+                (byte)0xF6,
+                (byte)115,
+                (byte)10,
+            },
+            charStringBytes[738],
+            "Other char strings byte values than expected"
+        );
+    }
+
+    internal virtual void TestGlobalSubrIndex() {
+        var globalSubrIndex = testCFFType1Font.GlobalSubrIndex;
+        JavaAssertions.False(globalSubrIndex.Count == 0, null);
+        JavaAssertions.Equal(278, globalSubrIndex.Count, null);
+        JavaAssertions.Equal(
+            new byte[] {
+                (byte)21,
+                (byte)0xBA,
+                (byte)0xAD,
+                (byte)0xAB,
+                (byte)0xB8,
+                (byte)0xB8,
+                (byte)105,
+                (byte)0xAB,
+                (byte)92,
+                (byte)91,
+                (byte)105,
+                (byte)107,
+                (byte)10,
+                (byte)0xAD,
+                (byte)0xF7,
+                (byte)62,
+                (byte)10,
+            },
+            globalSubrIndex[12],
+            "Other global subr index values than expected"
+        );
+        JavaAssertions.Equal(
+            new byte[] { (byte)58, (byte)122, (byte)29, (byte)0xFB, (byte)48, (byte)6, (byte)11 },
+            globalSubrIndex[120],
+            "Other global subr index values than expected"
+        );
+        JavaAssertions.Equal(
+            new byte[] {
+                (byte)68,
+                (byte)80,
+                (byte)29,
+                (byte)0xD3,
+                (byte)0xF7,
+                (byte)16,
+                (byte)0xF8,
+                (byte)0xA4,
+                (byte)119,
+                (byte)11,
+            },
+            globalSubrIndex[253],
+            "Other global subr index values than expected"
+        );
+    }
+
+    internal virtual void TestDeltaLists() {
+        var blues = JavaCompat.CastList<IConvertible>(
+            JavaCompat.MapGet(testCFFType1Font.PrivateDict, "BlueValues")
+        );
+        AssertNumberList(
+            Support.TestPath(
+                "fontbox",
+                $"Blue values are different than expected: {JavaCompat.StringValueOf(blues)}"
+            ),
+            new int[] { -12, 0, 496, 508, 578, 590, 635, 647, 652, 664, 701, 713 },
+            blues
+        );
+        var otherBlues = JavaCompat.CastList<IConvertible>(
+            JavaCompat.MapGet(testCFFType1Font.PrivateDict, "OtherBlues")
+        );
+        AssertNumberList(
+            Support.TestPath(
+                "fontbox",
+                $"Other blues are different than expected: {JavaCompat.StringValueOf(otherBlues)}"
+            ),
+            new int[] { -196, -184 },
+            otherBlues
+        );
+        var familyBlues = JavaCompat.CastList<IConvertible>(
+            JavaCompat.MapGet(testCFFType1Font.PrivateDict, "FamilyBlues")
+        );
+        AssertNumberList(
+            Support.TestPath(
+                "fontbox",
+                $"Other blues are different than expected: {JavaCompat.StringValueOf(familyBlues)}"
+            ),
+            new int[] { -12, 0, 486, 498, 574, 586, 638, 650, 656, 668, 712, 724 },
+            familyBlues
+        );
+        var familyOtherBlues = JavaCompat.CastList<IConvertible>(
+            JavaCompat.MapGet(testCFFType1Font.PrivateDict, "FamilyOtherBlues")
+        );
+        AssertNumberList(
+            Support.TestPath(
+                "fontbox",
+                $"Other blues are different than expected: {JavaCompat.StringValueOf(familyOtherBlues)}"
+            ),
+            new int[] { -217, -205 },
+            familyOtherBlues
+        );
+        var stemSnapH = JavaCompat.CastList<IConvertible>(
+            JavaCompat.MapGet(testCFFType1Font.PrivateDict, "StemSnapH")
+        );
+        AssertNumberList(
+            Support.TestPath(
+                "fontbox",
+                $"StemSnapH values are different than expected: {JavaCompat.StringValueOf(stemSnapH)}"
+            ),
+            new int[] { 115 },
+            stemSnapH
+        );
+        var stemSnapV = JavaCompat.CastList<IConvertible>(
+            JavaCompat.MapGet(testCFFType1Font.PrivateDict, "StemSnapV")
+        );
+        AssertNumberList(
+            Support.TestPath(
+                "fontbox",
+                $"StemSnapV values are different than expected: {JavaCompat.StringValueOf(stemSnapV)}"
+            ),
+            new int[] { 146, 150 },
+            stemSnapV
+        );
+    }
+
+    internal virtual void TestMultiThreadParse() {
+        var latch = new CountdownEvent(2);
+        var pathRunner1 = new PathRunner(latch, this);
+        var pathRunner2 = new PathRunner(latch, this);
+        var wasCalled = new JavaAtomicBoolean(false);
+        Action<JavaTestThread, Exception> handler = (t, e) => wasCalled.Set(true);
+        var thread1 = new JavaTestThread(pathRunner1);
+        thread1.SetUncaughtExceptionHandler(handler);
+        var thread2 = new JavaTestThread(pathRunner2);
+        thread2.SetUncaughtExceptionHandler(handler);
+        thread1.Start();
+        thread2.Start();
+        latch.Wait();
+        JavaAssertions.False(wasCalled.Get(), null);
+    }
+
+    internal class PathRunner {
+        internal readonly CountdownEvent latch = null;
+
+        internal PathRunner(CountdownEvent latch, CFFParserTest __outer) {
+            this.outer = __outer;
+
+            this.latch = latch;
         }
-      } catch (global::System.Exception e) when (e is not global::System.TypeInitializationException) {
-        throw new global::System.InvalidOperationException(null, e);
-      } finally {
-        (this.latch).Signal();
-      }
+
+        public virtual void Run() {
+            try {
+                for (char i = (char)33; (int)i < 126; i++) {
+                    testCFFType1Font.GetPath(
+                        Support.TestPath("fontbox", JavaCompat.StringValueOf(i))
+                    );
+                }
+            } catch (Exception e) when (e is not TypeInitializationException) {
+                throw new InvalidOperationException(null, e);
+            } finally {
+                this.latch.Signal();
+            }
+        }
+
+        static readonly bool __UpstreamBeforeAll;
+
+        static bool __RunUpstreamBeforeAll() {
+            LoadCFFFont();
+            return true;
+        }
+
+        static PathRunner() {
+            __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+        }
+
+        readonly CFFParserTest outer;
+
+        public static implicit operator Action(PathRunner value) => value.Run;
     }
 
-    private static readonly bool __UpstreamBeforeAll;
-
-    private static bool __RunUpstreamBeforeAll() {
-      LoadCFFFont();
-      return true;
+    static IList<CFFFont> ReadFont(string filename) {
+        var randomAccessRead =
+            new RandomAccessReadBufferedFile(Support.TestPath("fontbox", filename));
+        var parser = new CFFParser();
+        return parser.Parse(randomAccessRead);
     }
 
-    static PathRunner() {
-      __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    void AssertNumberList(string message, int[] expected, IList<IConvertible> found) {
+        JavaAssertions.Equal(expected.Length, found.Count, Support.TestPath("fontbox", message));
+        for (int i = 0; i < expected.Length; i++) {
+            JavaAssertions.Equal(
+                expected[i],
+                JavaCompat.NumberIntValue(found[i]),
+                Support.TestPath("fontbox", message)
+            );
+        }
     }
 
-    private readonly global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest __outer;
-
-    public static implicit operator global::System.Action(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.PathRunner value)
-      => value.Run;
-  }
-
-  private static global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> ReadFont(string filename) {
-    global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile randomAccessRead
-      = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      filename));
-    global::DripSharp.PdfCarton.Fonts.Cff.CFFParser parser
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser();
-    return parser.Parse(randomAccessRead);
-  }
-
-  private void AssertNumberList(string message, int[] expected,
-    global::System.Collections.Generic.IList<global::System.IConvertible> found) {
-    global::DripSharp.Testing.JavaAssertions.Equal(expected.Length,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(found),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", message));
-    for (int i = 0; (i < expected.Length); i++) {
-      global::DripSharp.Testing.JavaAssertions.Equal(expected[i],
-        global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ListGet(found,
-        i)), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", message));
+    void AssertNumberList(string message, float[] expected, IList<IConvertible> found) {
+        JavaAssertions.Equal(expected.Length, found.Count, Support.TestPath("fontbox", message));
+        for (int i = 0; i < expected.Length; i++) {
+            JavaAssertions.Equal(
+                expected[i],
+                Convert.ToSingle(found[i], CultureInfo.InvariantCulture),
+                Support.TestPath("fontbox", message)
+            );
+        }
     }
-  }
 
-  private void AssertNumberList(string message, float[] expected,
-    global::System.Collections.Generic.IList<global::System.IConvertible> found) {
-    global::DripSharp.Testing.JavaAssertions.Equal(expected.Length,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(found),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", message));
-    for (int i = 0; (i < expected.Length); i++) {
-      global::DripSharp.Testing.JavaAssertions.Equal(expected[i],
-        global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(found, i),
-        global::System.Globalization.CultureInfo.InvariantCulture),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", message));
+    [Xunit.Fact]
+    public void __Upstream_3148039169_303f35b729c0b2b9() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCharStringBytess();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3148039169_303f35b729c0b2b9() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCharStringBytess();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2493959258_5013422966d26fc9() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCharset();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2493959258_5013422966d26fc9() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCharset();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3059309807_da20e5a42b2a4b1b() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestDeltaLists();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3059309807_da20e5a42b2a4b1b() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestDeltaLists();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3226880426_2f65c3054345b261() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestFontBBox();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3226880426_2f65c3054345b261() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestFontBBox();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0409398050_1118604bd73d1422() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestFontMatrix();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0409398050_1118604bd73d1422() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestFontMatrix();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3228220940_44e9aa51960c16be() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestFontname();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3228220940_44e9aa51960c16be() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestFontname();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1342619243_281f007625ced089() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestGlobalSubrIndex();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1342619243_281f007625ced089() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestGlobalSubrIndex();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3098147970_14f1e8aaea120f1b() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestMultiThreadParse();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3098147970_14f1e8aaea120f1b() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestMultiThreadParse();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0566234887_f0329ea70beebbbe() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            VoidEncoding();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0566234887_f0329ea70beebbbe() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.VoidEncoding();
-    } finally {
+    static readonly bool __UpstreamBeforeAll;
+
+    static bool __RunUpstreamBeforeAll() {
+        LoadCFFFont();
+        return true;
     }
-  }
 
-  private static readonly bool __UpstreamBeforeAll;
-
-  private static bool __RunUpstreamBeforeAll() {
-    LoadCFFFont();
-    return true;
-  }
-
-  static CFFParserTest() {
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
+    static CFFParserTest() {
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    }
 }

@@ -2,60 +2,59 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class PDTextFieldTest {
-  private global::DripSharp.PdfCarton.PdModel.PDDocument document = null!;
+    PDDocument document = null;
 
-  private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm = null!;
+    PDAcroForm acroForm = null;
 
-  internal virtual void SetUp() {
-    this.document = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    this.acroForm
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
-  }
-
-  internal virtual void CreateDefaultTextField() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField textField
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
-    global::DripSharp.Testing.JavaAssertions.Equal(textField.FieldType,
-      textField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Tx", textField.FieldType, null);
-  }
-
-  internal virtual void CreateWidgetForGet() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textField
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
-    global::DripSharp.Testing.JavaAssertions.Null(textField.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type),
-      null);
-    global::DripSharp.Testing.JavaAssertions.Null(textField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
-      null);
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-      = global::DripSharp.Runtime.JavaCompat.ListGet(textField.Widgets, 0);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
-      textField.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget.SubType,
-      textField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(widget.COSObject, textField.COSObject,
-      null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_1373097896_096aa6c73fe042b7() {
-    this.SetUp();
-    try {
-      this.CreateDefaultTextField();
-    } finally {
+    internal virtual void SetUp() {
+        this.document = new PDDocument();
+        this.acroForm = new PDAcroForm(this.document);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0574834765_1dea948058135b7c() {
-    this.SetUp();
-    try {
-      this.CreateWidgetForGet();
-    } finally {
+    internal virtual void CreateDefaultTextField() {
+        PDField textField = new PDTextField(this.acroForm);
+        JavaAssertions.Equal(
+            textField.FieldType,
+            textField.COSObject.GetNameAsString(COSName.Ft),
+            null
+        );
+        JavaAssertions.Equal("Tx", textField.FieldType, null);
     }
-  }
+
+    internal virtual void CreateWidgetForGet() {
+        var textField = new PDTextField(this.acroForm);
+        JavaAssertions.Null(textField.COSObject.GetItem(COSName.Type), null);
+        JavaAssertions.Null(textField.COSObject.GetNameAsString(COSName.Subtype), null);
+        var widget = textField.Widgets[0];
+        JavaAssertions.Equal(COSName.Annot, textField.COSObject.GetItem(COSName.Type), null);
+        JavaAssertions.Equal(
+            PDAnnotationWidget.SubType,
+            textField.COSObject.GetNameAsString(COSName.Subtype),
+            null
+        );
+        JavaAssertions.Equal(widget.COSObject, textField.COSObject, null);
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1373097896_096aa6c73fe042b7() {
+        SetUp();
+        try {
+            CreateDefaultTextField();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0574834765_1dea948058135b7c() {
+        SetUp();
+        try {
+            CreateWidgetForGet();
+        } finally { }
+    }
 }

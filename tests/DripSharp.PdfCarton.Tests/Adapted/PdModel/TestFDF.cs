@@ -2,105 +2,82 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Text;
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestFDF {
-  internal virtual void TestLoad2() {
-    this.CheckFields(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "/org/apache/pdfbox/pdfparser/withcatalog.fdf"));
-    this.CheckFields(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "/org/apache/pdfbox/pdfparser/nocatalog.fdf"));
-  }
+    internal virtual void TestLoad2() {
+        CheckFields(Support.TestPath("pdfbox", "/org/apache/pdfbox/pdfparser/withcatalog.fdf"));
+        CheckFields(Support.TestPath("pdfbox", "/org/apache/pdfbox/pdfparser/nocatalog.fdf"));
+    }
 
-  internal virtual void TestPDFBox5894() { {
-      global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument fdf
-        = global::DripSharp.PdfCarton.Loader.LoadFDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "target/pdfs/PDFBOX-5894.fdf")));
-      global::System.Exception __dripsharpPrimary_69_26_0 = null!;
-      try {
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObject> objectsByType
-          = fdf.Document.GetObjectsByType(global::DripSharp.PdfCarton.Cos.COSName.Annot);
-        global::DripSharp.Testing.JavaAssertions.Equal(4,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(objectsByType), null);
-        foreach (global::DripSharp.PdfCarton.Cos.COSObject obj in objectsByType) {
-          global::DripSharp.PdfCarton.Cos.COSBase @base = obj.GetObject();
-          global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
-            ((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!)).GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Type),
-            null);
+    internal virtual void TestPDFBox5894() {
+        using (var fdf = Loader.LoadFDF(
+            Support.TestFile(Support.TestPath("pdfbox", "target/pdfs/PDFBOX-5894.fdf"))
+        )) {
+            var objectsByType = fdf.Document.GetObjectsByType(COSName.Annot);
+            JavaAssertions.Equal(4, objectsByType.Count, null);
+            foreach (var obj in objectsByType) {
+                var @base = obj.GetObject();
+                JavaAssertions.Equal(
+                    COSName.Annot,
+                    ((COSDictionary)@base).GetDictionaryObject(COSName.Type),
+                    null
+                );
+            }
         }
-      } catch (global::System.Exception __dripsharpCaught_69_26_0) {
-        __dripsharpPrimary_69_26_0 = __dripsharpCaught_69_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(fdf, __dripsharpPrimary_69_26_0);
-      }
     }
-  }
 
-  private void CheckFields(string name) { {
-      global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument fdf
-        = global::DripSharp.PdfCarton.Loader.LoadFDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.TestFDF),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", name))));
-      global::System.Exception __dripsharpPrimary_83_26_0 = null!;
-      try {
-        fdf.SaveXFDF(new global::System.IO.StreamWriter(new global::DripSharp.Runtime.JavaByteArrayOutputStream(),
-          global::System.Text.Encoding.UTF8, 1024, false));
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> fields
-          = fdf.Catalog.FDF.Fields;
-        global::DripSharp.Testing.JavaAssertions.Equal(2,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(fields), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Field1",
-          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 0).PartialFieldName, null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Field2",
-          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 1).PartialFieldName, null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Test1",
-          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 0).Value, null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Test2",
-          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 1).Value, null); {
-          global::DripSharp.PdfCarton.PdModel.PDDocument pdf
-            = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.TestFDF),
-              global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              "/org/apache/pdfbox/pdfparser/SimpleForm2Fields.pdf"))));
-          global::System.Exception __dripsharpPrimary_95_29_0 = null!;
-          try {
-            global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-              = pdf.DocumentCatalog.AcroForm;
-            acroForm.ImportFDF(fdf);
-            global::DripSharp.Testing.JavaAssertions.Equal("Test1",
-              acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              "Field1")).ValueAsString, null);
-            global::DripSharp.Testing.JavaAssertions.Equal("Test2",
-              acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              "Field2")).ValueAsString, null);
-          } catch (global::System.Exception __dripsharpCaught_95_29_0) {
-            __dripsharpPrimary_95_29_0 = __dripsharpCaught_95_29_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(pdf, __dripsharpPrimary_95_29_0);
-          }
+    void CheckFields(string name) {
+        using (var fdf = Loader.LoadFDF(
+            JavaCompat.NewJavaFile(
+                Support.ResourceUri(typeof(TestFDF), Support.TestPath("pdfbox", name))
+            )
+        )) {
+            fdf.SaveXFDF(
+                new StreamWriter(new JavaByteArrayOutputStream(), Encoding.UTF8, 1024, false)
+            );
+            var fields = fdf.Catalog.FDF.Fields;
+            JavaAssertions.Equal(2, fields.Count, null);
+            JavaAssertions.Equal("Field1", fields[0].PartialFieldName, null);
+            JavaAssertions.Equal("Field2", fields[1].PartialFieldName, null);
+            JavaAssertions.Equal("Test1", fields[0].Value, null);
+            JavaAssertions.Equal("Test2", fields[1].Value, null);
+            using (var pdf = Loader.LoadPDF(
+                JavaCompat.NewJavaFile(
+                    Support.ResourceUri(
+                        typeof(TestFDF),
+                        Support.TestPath(
+                            "pdfbox",
+                            "/org/apache/pdfbox/pdfparser/SimpleForm2Fields.pdf"
+                        )
+                    )
+                )
+            )) {
+                var acroForm = pdf.DocumentCatalog.AcroForm;
+                acroForm.ImportFDF(fdf);
+                JavaAssertions.Equal("Test1", acroForm.GetField("Field1").ValueAsString, null);
+                JavaAssertions.Equal("Test2", acroForm.GetField("Field2").ValueAsString, null);
+            }
         }
-      } catch (global::System.Exception __dripsharpCaught_83_26_0) {
-        __dripsharpPrimary_83_26_0 = __dripsharpCaught_83_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(fdf, __dripsharpPrimary_83_26_0);
-      }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0949661338_c35e7bd329b2edc7() {
-    try {
-      this.TestLoad2();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0949661338_c35e7bd329b2edc7() {
+        try {
+            TestLoad2();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1724611113_e3ae5e885cc81e41() {
-    try {
-      this.TestPDFBox5894();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1724611113_e3ae5e885cc81e41() {
+        try {
+            TestPDFBox5894();
+        } finally { }
     }
-  }
 }

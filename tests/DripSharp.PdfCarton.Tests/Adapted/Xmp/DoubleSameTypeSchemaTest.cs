@@ -2,62 +2,70 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.PdfCarton.Xmp.Schema;
+using DripSharp.PdfCarton.Xmp.Types;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Xmp;
 
 public class DoubleSameTypeSchemaTest {
-  private readonly global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
-    = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
+    readonly XMPMetadata metadata = XMPMetadata.CreateXMPMetadata();
 
-  internal virtual void TestDoubleDublinCore() {
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc1
-      = this.metadata.CreateAndAddDublinCoreSchema();
-    string ownPrefix = "test";
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc2
-      = new global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema(this.metadata,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", ownPrefix));
-    this.metadata.AddSchema(dc2);
-    global::System.Collections.Generic.IList<string> creators
-      = new global::System.Collections.Generic.List<string>();
-    global::DripSharp.Runtime.JavaCompat.Add(creators, "creator1");
-    global::DripSharp.Runtime.JavaCompat.Add(creators, "creator2");
-    string format = "application/pdf";
-    dc1.Format = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", format);
-    dc1.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.Runtime.JavaCompat.ListGet(creators, 0)));
-    dc1.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.Runtime.JavaCompat.ListGet(creators, 1)));
-    string coverage = "Coverage";
-    dc2.Coverage = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", coverage);
-    dc2.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.Runtime.JavaCompat.ListGet(creators, 0)));
-    dc2.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.Runtime.JavaCompat.ListGet(creators, 1)));
-    global::DripSharp.PdfCarton.Xmp.Types.StructuredType stDub
-      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema),
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
-    global::DripSharp.Testing.JavaAssertions.Equal(format,
-      ((global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(this.metadata.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      stDub.PreferredPrefix), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      stDub.@Namespace()))!)).Format, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(coverage,
-      ((global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(this.metadata.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      ownPrefix), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      stDub.@Namespace()))!)).Coverage, null);
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> schems
-      = this.metadata.AllSchemas;
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc;
-    foreach (global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema xmpSchema in schems) {
-      dc = (global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(xmpSchema!);
-      global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ContainsAll(dc.Creators,
-        global::DripSharp.Runtime.JavaCompat.CastObjects(creators)), null);
+    internal virtual void TestDoubleDublinCore() {
+        var dc1 = this.metadata.CreateAndAddDublinCoreSchema();
+        string ownPrefix = "test";
+        var dc2 = new DublinCoreSchema(this.metadata, Support.TestPath("xmpbox", ownPrefix));
+        this.metadata.AddSchema(dc2);
+        IList<string> creators = new List<string>();
+        creators.Add("creator1");
+        creators.Add("creator2");
+        string format = "application/pdf";
+        dc1.Format = Support.TestPath("xmpbox", format);
+        dc1.AddCreator(Support.TestPath("xmpbox", creators[0]));
+        dc1.AddCreator(Support.TestPath("xmpbox", creators[1]));
+        string coverage = "Coverage";
+        dc2.Coverage = Support.TestPath("xmpbox", coverage);
+        dc2.AddCreator(Support.TestPath("xmpbox", creators[0]));
+        dc2.AddCreator(Support.TestPath("xmpbox", creators[1]));
+        var stDub = JavaCompat.ClassGetAnnotation<StructuredType>(
+            typeof(DublinCoreSchema),
+            typeof(StructuredType)
+        );
+        JavaAssertions.Equal(
+            format,
+            ((DublinCoreSchema)
+                this.metadata.GetSchema(
+                    Support.TestPath("xmpbox", stDub.PreferredPrefix),
+                    Support.TestPath("xmpbox", stDub.@Namespace())
+                )).Format,
+            null
+        );
+        JavaAssertions.Equal(
+            coverage,
+            ((DublinCoreSchema)
+                this.metadata.GetSchema(
+                    Support.TestPath("xmpbox", ownPrefix),
+                    Support.TestPath("xmpbox", stDub.@Namespace())
+                )).Coverage,
+            null
+        );
+        var schems = this.metadata.AllSchemas;
+        DublinCoreSchema dc;
+        foreach (var xmpSchema in schems) {
+            dc = (DublinCoreSchema)xmpSchema;
+            JavaAssertions.True(
+                JavaCompat.ContainsAll(dc.Creators, JavaCompat.CastObjects(creators)),
+                null
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1343937058_41b497e61185a983() {
-    try {
-      this.TestDoubleDublinCore();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1343937058_41b497e61185a983() {
+        try {
+            TestDoubleDublinCore();
+        } finally { }
     }
-  }
 }

@@ -7,7 +7,6 @@ using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 using SkiaSharp;
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Drawing;
 
@@ -20,20 +19,17 @@ namespace DripSharp.PdfCarton.Drawing;
 // undisposed (an undisposed Graphics2D) is finalized at the first collection
 // after it became unreachable, which releases the canvas and unpins the
 // array, so the next collection can free the pixels.
-internal sealed class PixelLease : IDisposable
-{
-    private GCHandle handle;
-    private SKCanvas? canvas;
-    private int disposed;
+sealed class PixelLease : IDisposable {
+    GCHandle handle;
+    SKCanvas? canvas;
+    int disposed;
 
-    internal PixelLease(Bitmap image)
-    {
+    internal PixelLease(Bitmap image) {
         Image = image;
         var pixels = image.Storage;
         handle = GCHandle.Alloc(pixels, GCHandleType.Pinned);
         Bitmap = new SKBitmap();
-        if (!Bitmap.InstallPixels(image.Info, handle.AddrOfPinnedObject(), image.RowBytes))
-        {
+        if (!Bitmap.InstallPixels(image.Info, handle.AddrOfPinnedObject(), image.RowBytes)) {
             Dispose();
             throw new InvalidOperationException("Unable to wrap the image's pixels.");
         }
@@ -43,19 +39,21 @@ internal sealed class PixelLease : IDisposable
     internal SKBitmap Bitmap { get; }
     internal SKCanvas Canvas => canvas ??= new SKCanvas(Bitmap);
 
-    public void Dispose()
-    {
+    public void Dispose() {
         Release();
         GC.SuppressFinalize(this);
     }
 
     ~PixelLease() => Release();
 
-    private void Release()
-    {
-        if (Interlocked.Exchange(ref disposed, 1) != 0) return;
+    void Release() {
+        if (Interlocked.Exchange(ref disposed, 1) != 0) {
+            return;
+        }
         canvas?.Dispose();
         Bitmap?.Dispose();
-        if (handle.IsAllocated) handle.Free();
+        if (handle.IsAllocated) {
+            handle.Free();
+        }
     }
 }

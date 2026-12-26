@@ -2,336 +2,217 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.MultiPdf;
+using DripSharp.PdfCarton.PdfWriter.Compress;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Interactive.Form;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdfWriter;
 
 public class COSWriterTest {
-  internal virtual void TestPDFBox4321() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_63_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page
-          = new global::DripSharp.PdfCarton.PdModel.PDPage();
-        doc.AddPage(page);
-        global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
-            doc.Save(new global::System.IO.BufferedStream(new Anonymous_69_51(1024)));
-          }, null);
-      } catch (global::System.Exception __dripsharpCaught_63_25_0) {
-        __dripsharpPrimary_63_25_0 = __dripsharpCaught_63_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_63_25_0);
-      }
-    }
-  }
-
-  private sealed class Anonymous_69_51 : global::DripSharp.Runtime.JavaByteArrayOutputStream {
-    public Anonymous_69_51(int baseArgument0) : base(baseArgument0) {}
-
-    public override void Dispose() {
-      throw new global::System.IO.IOException(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        "Stream was closed"));
-    }
-  }
-
-  internal virtual void TestPDFBox5485() {
-    global::DripSharp.Runtime.JavaFile pdfFile
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.PathOf(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "src"), "test", "resources", "input", "PDFBOX-3110-poems-beads.pdf"))); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument pdfDocument
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
-      global::System.Exception __dripsharpPrimary_86_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.MultiPdf.PageExtractor pageExtractor
-          = new global::DripSharp.PdfCarton.MultiPdf.PageExtractor(pdfDocument, 2, 2); {
-          global::DripSharp.PdfCarton.PdModel.PDDocument pdfPages = pageExtractor.Extract();
-          global::System.Exception __dripsharpPrimary_89_29_0 = null!;
-          try {
-            global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-              => pdfPages.Save(new global::DripSharp.Runtime.JavaByteArrayOutputStream()), null);
-          } catch (global::System.Exception __dripsharpCaught_89_29_0) {
-            __dripsharpPrimary_89_29_0 = __dripsharpCaught_89_29_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(pdfPages,
-              __dripsharpPrimary_89_29_0);
-          }
+    internal virtual void TestPDFBox4321() {
+        using (var doc = new PDDocument()) {
+            var page = new PDPage();
+            doc.AddPage(page);
+            JavaAssertions.DoesNotThrow(
+                () => {
+                    doc.Save(new BufferedStream(new Anonymous_69_51(1024)));
+                },
+                null
+            );
         }
-      } catch (global::System.Exception __dripsharpCaught_86_25_0) {
-        __dripsharpPrimary_86_25_0 = __dripsharpCaught_86_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(pdfDocument, __dripsharpPrimary_86_25_0);
-      }
     }
-  }
 
-  internal virtual void TestPDFBox5945() {
-    byte[] input = global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.Create();
-    global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.CheckTrailerSize(input);
-    byte[] output = global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.Edit(input);
-    global::DripSharp.PdfCarton.PdfWriter.COSWriterTest.CheckTrailerSize(output);
-  }
+    sealed class Anonymous_69_51 : JavaByteArrayOutputStream {
+        public Anonymous_69_51(int baseArgument0) : base(baseArgument0) { }
 
-  private static void CheckTrailerSize(byte[] docData) { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument pdDocument
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(docData);
-      global::System.Exception __dripsharpPrimary_108_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.Cos.COSDocument cosDocument = pdDocument.Document;
-        long maxObjNumber
-          = global::DripSharp.PdfCarton.Tests.Support.MaxLong(global::DripSharp.Runtime.JavaCompat.MapToLong(global::DripSharp.Runtime.JavaCompat.Stream(global::DripSharp.Runtime.JavaCompat.MapKeySet(cosDocument.XrefTable)),
-          (value0) => value0.Number)).Value;
-        long sizeFromTrailer
-          = cosDocument.Trailer.GetLong(global::DripSharp.PdfCarton.Cos.COSName.Size);
-        global::DripSharp.Testing.JavaAssertions.Equal(unchecked((maxObjNumber + 1)),
-          sizeFromTrailer, null);
-      } catch (global::System.Exception __dripsharpCaught_108_25_0) {
-        __dripsharpPrimary_108_25_0 = __dripsharpCaught_108_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(pdDocument, __dripsharpPrimary_108_25_0);
-      }
+        public override void Dispose() {
+            throw new IOException("Stream was closed");
+        }
     }
-  }
 
-  private static byte[] Create() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument pdDocument
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_120_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(pdDocument);
-        pdDocument.DocumentCatalog.AcroForm = acroForm;
-        global::DripSharp.PdfCarton.PdModel.Font.PDFont font1
-          = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica);
-        global::DripSharp.PdfCarton.PdModel.Font.PDFont font2
-          = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.ZapfDingbats);
-        global::DripSharp.PdfCarton.PdModel.PDResources resources
-          = new global::DripSharp.PdfCarton.PdModel.PDResources();
-        resources.Put(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Helv")), font1);
-        resources.Put(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "ZaDb")), font2);
-        acroForm.DefaultResources = resources;
-        global::DripSharp.PdfCarton.PdModel.PDPage page
-          = new global::DripSharp.PdfCarton.PdModel.PDPage(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A4);
-        pdDocument.AddPage(page);
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textField
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(acroForm);
-        textField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "textFieldName");
-        global::DripSharp.Runtime.JavaCompat.Add(acroForm.Fields, textField);
-        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-          = global::DripSharp.Runtime.JavaCompat.ListGet(textField.Widgets, 0);
-        widget.Page = page;
-        global::DripSharp.Runtime.JavaCompat.Add(page.Annotations, widget);
-        global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle
-          = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(10), (float)(200),
-          (float)(200), (float)(15));
-        widget.Rectangle = rectangle;
-        global::DripSharp.Runtime.JavaByteArrayOutputStream @out
-          = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-        pdDocument.Save(@out,
-          global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.NoCompression);
-        return @out.ToArray();
-      } catch (global::System.Exception __dripsharpCaught_120_25_0) {
-        __dripsharpPrimary_120_25_0 = __dripsharpCaught_120_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(pdDocument, __dripsharpPrimary_120_25_0);
-      }
+    internal virtual void TestPDFBox5485() {
+        var pdfFile = JavaCompat.NewJavaFile(
+            Support.TestPath(
+                "pdfbox",
+                JavaCompat.PathOf(
+                    "src",
+                    "test",
+                    "resources",
+                    "input",
+                    "PDFBOX-3110-poems-beads.pdf"
+                )
+            )
+        );
+        using (var pdfDocument = Loader.LoadPDF(pdfFile)) {
+            var pageExtractor = new PageExtractor(pdfDocument, 2, 2);
+            using (var pdfPages = pageExtractor.Extract()) {
+                JavaAssertions.DoesNotThrow(
+                    () => pdfPages.Save(new JavaByteArrayOutputStream()),
+                    null
+                );
+            }
+        }
     }
-  }
 
-  private static byte[] Edit(byte[] input) { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument pdDocument
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(input);
-      global::System.Exception __dripsharpPrimary_148_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textField
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(pdDocument.DocumentCatalog.AcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "textFieldName"))!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(textField, null);
-        textField.IsMultiline = true;
-        global::DripSharp.Runtime.JavaByteArrayOutputStream @out
-          = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-        pdDocument.SaveIncremental(@out);
-        return @out.ToArray();
-      } catch (global::System.Exception __dripsharpCaught_148_25_0) {
-        __dripsharpPrimary_148_25_0 = __dripsharpCaught_148_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(pdDocument, __dripsharpPrimary_148_25_0);
-      }
+    internal virtual void TestPDFBox5945() {
+        var input = Create();
+        CheckTrailerSize(input);
+        var output = Edit(input);
+        CheckTrailerSize(output);
     }
-  }
 
-  internal virtual void TestPDFBox6036() {
-    global::System.Uri emptyURL
-      = global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "https://issues.apache.org/jira/secure/attachment/13066015/empty.pdf"));
-    global::System.Uri roboURL
-      = global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "https://issues.apache.org/jira/secure/attachment/13066016/roboto-14.pdf"));
-    byte[] emptyPDF = default!;
-    byte[] roboPDF = default!; {
-      global::System.IO.Stream isEmpty
-        = global::DripSharp.Runtime.JavaCompat.OpenUrlStream(emptyURL);
-      global::System.Exception __dripsharpPrimary_175_26_0 = null!;
-      try {
-        global::System.IO.Stream isRobo
-          = global::DripSharp.Runtime.JavaCompat.OpenUrlStream(roboURL);
-        global::System.Exception __dripsharpPrimary_175_71_0 = null!;
+    static void CheckTrailerSize(byte[] docData) {
+        using (var pdDocument = Loader.LoadPDF(docData)) {
+            var cosDocument = pdDocument.Document;
+            var maxObjNumber = Support
+                .MaxLong(
+                    JavaCompat.MapToLong(
+                        JavaCompat.Stream(JavaCompat.MapKeySet(cosDocument.XrefTable)),
+                        (value0) => value0.Number
+                    )
+                )
+                .Value;
+            var sizeFromTrailer = cosDocument.Trailer.GetLong(COSName.Size);
+            JavaAssertions.Equal(maxObjNumber + 1, sizeFromTrailer, null);
+        }
+    }
+
+    static byte[] Create() {
+        using (var pdDocument = new PDDocument()) {
+            var acroForm = new PDAcroForm(pdDocument);
+            pdDocument.DocumentCatalog.AcroForm = acroForm;
+            PDFont font1 = new PDType1Font(Standard14Fonts.FontName.Helvetica);
+            PDFont font2 = new PDType1Font(Standard14Fonts.FontName.ZapfDingbats);
+            var resources = new PDResources();
+            resources.Put(COSName.GetPDFName("Helv"), font1);
+            resources.Put(COSName.GetPDFName("ZaDb"), font2);
+            acroForm.DefaultResources = resources;
+            var page = new PDPage(PDRectangle.A4);
+            pdDocument.AddPage(page);
+            var textField = new PDTextField(acroForm);
+            textField.PartialName = "textFieldName";
+            acroForm.Fields.Add(textField);
+            var widget = textField.Widgets[0];
+            widget.Page = page;
+            page.Annotations.Add(widget);
+            var rectangle = new PDRectangle(10, 200, 200, 15);
+            widget.Rectangle = rectangle;
+            var @out = new JavaByteArrayOutputStream();
+            pdDocument.Save(@out, CompressParameters.NoCompression);
+            return @out.ToArray();
+        }
+    }
+
+    static byte[] Edit(byte[] input) {
+        using (var pdDocument = Loader.LoadPDF(input)) {
+            var textField = (PDTextField)pdDocument.DocumentCatalog.AcroForm.GetField("textFieldName");
+            JavaAssertions.NotNull(textField, null);
+            textField.IsMultiline = true;
+            var @out = new JavaByteArrayOutputStream();
+            pdDocument.SaveIncremental(@out);
+            return @out.ToArray();
+        }
+    }
+
+    internal virtual void TestPDFBox6036() {
+        var emptyURL = JavaCompat.NewUri(
+            Support.TestPath(
+                "pdfbox",
+                "https://issues.apache.org/jira/secure/attachment/13066015/empty.pdf"
+            )
+        );
+        var roboURL = JavaCompat.NewUri(
+            Support.TestPath(
+                "pdfbox",
+                "https://issues.apache.org/jira/secure/attachment/13066016/roboto-14.pdf"
+            )
+        );
+        byte[] emptyPDF = null;
+        byte[] roboPDF = null;
+        using (var isEmpty = JavaCompat.OpenUrlStream(emptyURL))
+        using (var isRobo = JavaCompat.OpenUrlStream(roboURL)) {
+            emptyPDF = IOUtils.ToByteArray(isEmpty);
+            roboPDF = IOUtils.ToByteArray(isRobo);
+        }
+        var baosCompressed = new JavaByteArrayOutputStream();
+        using (var targetDoc = Loader.LoadPDF(emptyPDF))
+        using (var doc2 = Loader.LoadPDF(roboPDF)) {
+            var sourcePage = doc2.GetPage(0);
+            targetDoc.ImportPage(sourcePage);
+            targetDoc.Save(baosCompressed);
+        }
+
+        using (var targetDoc = Loader.LoadPDF(baosCompressed.ToArray())) {
+            JavaAssertions.NotNull(targetDoc.DocumentCatalog.StructureTreeRoot, null);
+            var res = targetDoc.GetPage(1).Resources;
+            JavaAssertions.Equal(
+                "BCDEEE+Roboto-Regular",
+                res.GetFont(COSName.GetPDFName("F1")).Name,
+                null
+            );
+            JavaAssertions.Equal(
+                "BCDFEE+Roboto-Regular",
+                res.GetFont(COSName.GetPDFName("F2")).Name,
+                null
+            );
+        }
+        var baosUncompressed = new JavaByteArrayOutputStream();
+        using (var targetDoc = Loader.LoadPDF(emptyPDF))
+        using (var doc2 = Loader.LoadPDF(roboPDF)) {
+            var sourcePage = doc2.GetPage(0);
+            targetDoc.ImportPage(sourcePage);
+            targetDoc.Save(baosUncompressed, CompressParameters.NoCompression);
+        }
+
+        using (var targetDoc = Loader.LoadPDF(baosUncompressed.ToArray())) {
+            JavaAssertions.NotNull(targetDoc.DocumentCatalog.StructureTreeRoot, null);
+            var res = targetDoc.GetPage(1).Resources;
+            JavaAssertions.Equal(
+                "BCDEEE+Roboto-Regular",
+                res.GetFont(COSName.GetPDFName("F1")).Name,
+                null
+            );
+            JavaAssertions.Equal(
+                "BCDFEE+Roboto-Regular",
+                res.GetFont(COSName.GetPDFName("F2")).Name,
+                null
+            );
+        }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1724576297_1c1656de78521df4() {
         try {
-          emptyPDF = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(isEmpty);
-          roboPDF = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(isRobo);
-        } catch (global::System.Exception __dripsharpCaught_175_71_0) {
-          __dripsharpPrimary_175_71_0 = __dripsharpCaught_175_71_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(isRobo, __dripsharpPrimary_175_71_0);
-        }
-      } catch (global::System.Exception __dripsharpCaught_175_26_0) {
-        __dripsharpPrimary_175_26_0 = __dripsharpCaught_175_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(isEmpty, __dripsharpPrimary_175_26_0);
-      }
+            TestPDFBox4321();
+        } finally { }
     }
-    global::DripSharp.Runtime.JavaByteArrayOutputStream baosCompressed
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument targetDoc__182_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(emptyPDF!);
-      global::System.Exception __dripsharpPrimary_182_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument doc2__183_28
-          = global::DripSharp.PdfCarton.Loader.LoadPDF(roboPDF!);
-        global::System.Exception __dripsharpPrimary_183_28_0 = null!;
+
+    [Xunit.Fact]
+    public void __Upstream_1724607239_7c2cd3532ade2d86() {
         try {
-          global::DripSharp.PdfCarton.PdModel.PDPage sourcePage__185_20 = doc2__183_28.GetPage(0);
-          targetDoc__182_25.ImportPage(sourcePage__185_20);
-          targetDoc__182_25.Save(baosCompressed);
-        } catch (global::System.Exception __dripsharpCaught_183_28_0) {
-          __dripsharpPrimary_183_28_0 = __dripsharpCaught_183_28_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(doc2__183_28,
-            __dripsharpPrimary_183_28_0);
-        }
-      } catch (global::System.Exception __dripsharpCaught_182_25_0) {
-        __dripsharpPrimary_182_25_0 = __dripsharpCaught_182_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(targetDoc__182_25,
-          __dripsharpPrimary_182_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument targetDoc__189_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(baosCompressed.ToArray());
-      global::System.Exception __dripsharpPrimary_189_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.NotNull(targetDoc__189_25.DocumentCatalog.StructureTreeRoot,
-          null);
-        global::DripSharp.PdfCarton.PdModel.PDResources res__192_25
-          = targetDoc__189_25.GetPage(1).Resources;
-        global::DripSharp.Testing.JavaAssertions.Equal("BCDEEE+Roboto-Regular",
-          res__192_25.GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "F1"))).Name, null);
-        global::DripSharp.Testing.JavaAssertions.Equal("BCDFEE+Roboto-Regular",
-          res__192_25.GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "F2"))).Name, null);
-      } catch (global::System.Exception __dripsharpCaught_189_25_0) {
-        __dripsharpPrimary_189_25_0 = __dripsharpCaught_189_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(targetDoc__189_25,
-          __dripsharpPrimary_189_25_0);
-      }
+            TestPDFBox5485();
+        } finally { }
     }
-    global::DripSharp.Runtime.JavaByteArrayOutputStream baosUncompressed
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument targetDoc__199_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(emptyPDF!);
-      global::System.Exception __dripsharpPrimary_199_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument doc2__200_28
-          = global::DripSharp.PdfCarton.Loader.LoadPDF(roboPDF!);
-        global::System.Exception __dripsharpPrimary_200_28_0 = null!;
+
+    [Xunit.Fact]
+    public void __Upstream_1724611920_80b19cb515c64c39() {
         try {
-          global::DripSharp.PdfCarton.PdModel.PDPage sourcePage__202_20 = doc2__200_28.GetPage(0);
-          targetDoc__199_25.ImportPage(sourcePage__202_20);
-          targetDoc__199_25.Save(baosUncompressed,
-            global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.NoCompression);
-        } catch (global::System.Exception __dripsharpCaught_200_28_0) {
-          __dripsharpPrimary_200_28_0 = __dripsharpCaught_200_28_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(doc2__200_28,
-            __dripsharpPrimary_200_28_0);
-        }
-      } catch (global::System.Exception __dripsharpCaught_199_25_0) {
-        __dripsharpPrimary_199_25_0 = __dripsharpCaught_199_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(targetDoc__199_25,
-          __dripsharpPrimary_199_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument targetDoc__206_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(baosUncompressed.ToArray());
-      global::System.Exception __dripsharpPrimary_206_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.NotNull(targetDoc__206_25.DocumentCatalog.StructureTreeRoot,
-          null);
-        global::DripSharp.PdfCarton.PdModel.PDResources res__209_25
-          = targetDoc__206_25.GetPage(1).Resources;
-        global::DripSharp.Testing.JavaAssertions.Equal("BCDEEE+Roboto-Regular",
-          res__209_25.GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "F1"))).Name, null);
-        global::DripSharp.Testing.JavaAssertions.Equal("BCDFEE+Roboto-Regular",
-          res__209_25.GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "F2"))).Name, null);
-      } catch (global::System.Exception __dripsharpCaught_206_25_0) {
-        __dripsharpPrimary_206_25_0 = __dripsharpCaught_206_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(targetDoc__206_25,
-          __dripsharpPrimary_206_25_0);
-      }
+            TestPDFBox5945();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1724576297_1c1656de78521df4() {
-    try {
-      this.TestPDFBox4321();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1724633032_6eb5068150657b3a() {
+        try {
+            TestPDFBox6036();
+        } finally { }
     }
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_1724607239_7c2cd3532ade2d86() {
-    try {
-      this.TestPDFBox5485();
-    } finally {
-    }
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_1724611920_80b19cb515c64c39() {
-    try {
-      this.TestPDFBox5945();
-    } finally {
-    }
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_1724633032_6eb5068150657b3a() {
-    try {
-      this.TestPDFBox6036();
-    } finally {
-    }
-  }
 }

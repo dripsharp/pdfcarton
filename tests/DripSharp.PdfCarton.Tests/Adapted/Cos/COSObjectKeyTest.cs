@@ -2,240 +2,177 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.MultiPdf;
+using DripSharp.PdfCarton.PdModel.Graphics.Image;
+using DripSharp.PdfCarton.Rendering;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSObjectKeyTest {
-  internal virtual void TestInputValues() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => new global::DripSharp.PdfCarton.Cos.COSObjectKey(unchecked(-1L), 0), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => new global::DripSharp.PdfCarton.Cos.COSObjectKey(1L, unchecked(-1)), null);
-  }
+    internal virtual void TestInputValues() {
+        JavaAssertions.Throws<ArgumentException>(() => new COSObjectKey(-1L, 0), null);
+        JavaAssertions.Throws<ArgumentException>(() => new COSObjectKey(1L, -1), null);
+    }
 
-  internal virtual void CompareToInputNotNullOutputZero() {
-    global::DripSharp.PdfCarton.Cos.COSObjectKey objectUnderTest
-      = new global::DripSharp.PdfCarton.Cos.COSObjectKey(1L, 0);
-    global::DripSharp.PdfCarton.Cos.COSObjectKey other
-      = new global::DripSharp.PdfCarton.Cos.COSObjectKey(1L, 0);
-    int retval = objectUnderTest.CompareTo(other);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, retval, null);
-  }
+    internal virtual void CompareToInputNotNullOutputZero() {
+        var objectUnderTest = new COSObjectKey(1L, 0);
+        var other = new COSObjectKey(1L, 0);
+        var retval = objectUnderTest.CompareTo(other);
+        JavaAssertions.Equal(0, retval, null);
+    }
 
-  internal virtual void CompareToInputNotNullOutputNotNull() {
-    global::DripSharp.PdfCarton.Cos.COSObjectKey objectUnderTest
-      = new global::DripSharp.PdfCarton.Cos.COSObjectKey(1L, 0);
-    global::DripSharp.PdfCarton.Cos.COSObjectKey other
-      = new global::DripSharp.PdfCarton.Cos.COSObjectKey(9999999L, 0);
-    int retvalNegative = objectUnderTest.CompareTo(other);
-    int retvalPositive = other.CompareTo(objectUnderTest);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), retvalNegative, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, retvalPositive, null);
-  }
+    internal virtual void CompareToInputNotNullOutputNotNull() {
+        var objectUnderTest = new COSObjectKey(1L, 0);
+        var other = new COSObjectKey(9999999L, 0);
+        var retvalNegative = objectUnderTest.CompareTo(other);
+        var retvalPositive = other.CompareTo(objectUnderTest);
+        JavaAssertions.Equal(-1, retvalNegative, null);
+        JavaAssertions.Equal(1, retvalPositive, null);
+    }
 
-  internal virtual void TestEquals() {
-    global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100),
-      0), new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100), 0), null);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100),
-      0), new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(101), 0), null);
-  }
+    internal virtual void TestEquals() {
+        JavaAssertions.Equal(new COSObjectKey(100, 0), new COSObjectKey(100, 0), null);
+        JavaAssertions.NotEqual(new COSObjectKey(100, 0), new COSObjectKey(101, 0), null);
+    }
 
-  internal virtual void TestInternalRepresentation() {
-    global::DripSharp.PdfCarton.Cos.COSObjectKey key
-      = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100), 0);
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(100), key.Number, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, key.Generation, null);
-    key = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(200), 4);
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(200), key.Number, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(4, key.Generation, null);
-    key = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(200000), 0);
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(200000), key.Number, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, key.Generation, null);
-    key = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(87654321), 123);
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(87654321), key.Number, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(123, key.Generation, null);
-  }
+    internal virtual void TestInternalRepresentation() {
+        var key = new COSObjectKey(100, 0);
+        JavaAssertions.Equal((long)100, key.Number, null);
+        JavaAssertions.Equal(0, key.Generation, null);
+        key = new COSObjectKey(200, 4);
+        JavaAssertions.Equal((long)200, key.Number, null);
+        JavaAssertions.Equal(4, key.Generation, null);
+        key = new COSObjectKey(200000, 0);
+        JavaAssertions.Equal((long)200000, key.Number, null);
+        JavaAssertions.Equal(0, key.Generation, null);
+        key = new COSObjectKey(87654321, 123);
+        JavaAssertions.Equal((long)87654321, key.Number, null);
+        JavaAssertions.Equal(123, key.Generation, null);
+    }
 
-  internal virtual void TestSortingOrder() {
-    global::DripSharp.PdfCarton.Cos.COSObjectKey key40
-      = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(4), 0);
-    global::DripSharp.PdfCarton.Cos.COSObjectKey key41
-      = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(4), 1);
-    global::DripSharp.PdfCarton.Cos.COSObjectKey key50
-      = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(5), 0);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, key40.CompareTo(key40), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, key41.CompareTo(key41), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), key40.CompareTo(key41), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), key40.CompareTo(key50), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), key41.CompareTo(key50), null);
-  }
+    internal virtual void TestSortingOrder() {
+        var key40 = new COSObjectKey(4, 0);
+        var key41 = new COSObjectKey(4, 1);
+        var key50 = new COSObjectKey(5, 0);
+        JavaAssertions.Equal(0, key40.CompareTo(key40), null);
+        JavaAssertions.Equal(0, key41.CompareTo(key41), null);
+        JavaAssertions.Equal(-1, key40.CompareTo(key41), null);
+        JavaAssertions.Equal(-1, key40.CompareTo(key50), null);
+        JavaAssertions.Equal(-1, key41.CompareTo(key50), null);
+    }
 
-  internal virtual void CheckHashCode() {
-    global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100),
-      0).GetHashCode(), new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100),
-      0).GetHashCode(), null);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100),
-      0).GetHashCode(), new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(200),
-      0).GetHashCode(), null);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100),
-      0).GetHashCode(), new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(99),
-      1).GetHashCode(), null);
-  }
+    internal virtual void CheckHashCode() {
+        JavaAssertions.Equal(
+            new COSObjectKey(100, 0).GetHashCode(),
+            new COSObjectKey(100, 0).GetHashCode(),
+            null
+        );
+        JavaAssertions.NotEqual(
+            new COSObjectKey(100, 0).GetHashCode(),
+            new COSObjectKey(200, 0).GetHashCode(),
+            null
+        );
+        JavaAssertions.NotEqual(
+            new COSObjectKey(100, 0).GetHashCode(),
+            new COSObjectKey(99, 1).GetHashCode(),
+            null
+        );
+    }
 
-  internal virtual void TestPDFBox5742() {
-    global::DripSharp.Runtime.JavaByteArrayOutputStream baos1
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    global::DripSharp.Runtime.JavaByteArrayOutputStream baos2
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    global::DripSharp.PdfCarton.Drawing.Bitmap bim1orig;
-    global::DripSharp.PdfCarton.Drawing.Bitmap bim2orig; {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "target/pdfs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-5742.pdf")));
-      global::System.Exception __dripsharpPrimary_145_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer
-          = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc);
-        bim1orig = renderer.RenderImage(0);
-        bim2orig = renderer.RenderImage(1);
-        global::DripSharp.PdfCarton.MultiPdf.Splitter splitter
-          = new global::DripSharp.PdfCarton.MultiPdf.Splitter();
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.PDDocument> splits
-          = splitter.Split(doc);
-        global::DripSharp.Testing.JavaAssertions.Equal(2,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(splits), null); {
-          global::DripSharp.PdfCarton.PdModel.PDDocument doc1__153_29
-            = global::DripSharp.Runtime.JavaCompat.ListGet(splits, 0);
-          global::System.Exception __dripsharpPrimary_153_29_0 = null!;
-          try {
-            global::DripSharp.PdfCarton.PdModel.PDDocument doc2__154_29
-              = global::DripSharp.Runtime.JavaCompat.ListGet(splits, 1);
-            global::System.Exception __dripsharpPrimary_154_29_0 = null!;
-            try {
-              doc1__153_29.Save(baos1);
-              doc2__154_29.Save(baos2);
-            } catch (global::System.Exception __dripsharpCaught_154_29_0) {
-              __dripsharpPrimary_154_29_0 = __dripsharpCaught_154_29_0;
-              throw;
-            } finally {
-              global::DripSharp.Runtime.JavaCompat.CloseResource(doc2__154_29,
-                __dripsharpPrimary_154_29_0);
+    internal virtual void TestPDFBox5742() {
+        var baos1 = new JavaByteArrayOutputStream();
+        var baos2 = new JavaByteArrayOutputStream();
+        Bitmap bim1orig;
+        Bitmap bim2orig;
+        using (var doc = Loader.LoadPDF(
+            JavaCompat.NewJavaFile(
+                Support.TestPath("pdfbox", "target/pdfs"),
+                Support.TestPath("pdfbox", "PDFBOX-5742.pdf")
+            )
+        )) {
+            var renderer = new PDFRenderer(doc);
+            bim1orig = renderer.RenderImage(0);
+            bim2orig = renderer.RenderImage(1);
+            var splitter = new Splitter();
+            var splits = splitter.Split(doc);
+            JavaAssertions.Equal(2, splits.Count, null);
+            using (var doc1 = splits[0])
+            using (var doc2 = splits[1]) {
+                doc1.Save(baos1);
+                doc2.Save(baos2);
             }
-          } catch (global::System.Exception __dripsharpCaught_153_29_0) {
-            __dripsharpPrimary_153_29_0 = __dripsharpCaught_153_29_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(doc1__153_29,
-              __dripsharpPrimary_153_29_0);
-          }
         }
-      } catch (global::System.Exception __dripsharpCaught_145_25_0) {
-        __dripsharpPrimary_145_25_0 = __dripsharpCaught_145_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_145_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc1__160_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos1.ToArray());
-      global::System.Exception __dripsharpPrimary_160_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument doc2__161_25
-          = global::DripSharp.PdfCarton.Loader.LoadPDF(baos2.ToArray());
-        global::System.Exception __dripsharpPrimary_161_25_0 = null!;
+
+        using (var doc1 = Loader.LoadPDF(baos1.ToArray()))
+        using (var doc2 = Loader.LoadPDF(baos2.ToArray())) {
+            JavaAssertions.Equal(1, doc1.NumberOfPages, null);
+            JavaAssertions.Equal(1, doc2.NumberOfPages, null);
+            var renderer1 = new PDFRenderer(doc1);
+            var renderer2 = new PDFRenderer(doc2);
+            var bim1new = renderer1.RenderImage(0);
+            var bim2new = renderer2.RenderImage(0);
+            ValidateXImage.CheckIdent(bim1orig, bim1new);
+            ValidateXImage.CheckIdent(bim2orig, bim2new);
+        }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0414870851_f30412dc496283a4() {
         try {
-          global::DripSharp.Testing.JavaAssertions.Equal(1, doc1__160_25.NumberOfPages, null);
-          global::DripSharp.Testing.JavaAssertions.Equal(1, doc2__161_25.NumberOfPages, null);
-          global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer1
-            = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc1__160_25);
-          global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer2
-            = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc2__161_25);
-          global::DripSharp.PdfCarton.Drawing.Bitmap bim1new
-            = renderer1.RenderImage(0);
-          global::DripSharp.PdfCarton.Drawing.Bitmap bim2new
-            = renderer2.RenderImage(0);
-          global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(bim1orig,
-            bim1new);
-          global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(bim2orig,
-            bim2new);
-        } catch (global::System.Exception __dripsharpCaught_161_25_0) {
-          __dripsharpPrimary_161_25_0 = __dripsharpCaught_161_25_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(doc2__161_25,
-            __dripsharpPrimary_161_25_0);
-        }
-      } catch (global::System.Exception __dripsharpCaught_160_25_0) {
-        __dripsharpPrimary_160_25_0 = __dripsharpCaught_160_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc1__160_25,
-          __dripsharpPrimary_160_25_0);
-      }
+            CheckHashCode();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0414870851_f30412dc496283a4() {
-    try {
-      this.CheckHashCode();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2578868841_43ab294bcad116e1() {
+        try {
+            CompareToInputNotNullOutputNotNull();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2578868841_43ab294bcad116e1() {
-    try {
-      this.CompareToInputNotNullOutputNotNull();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3049629081_d98440224a86372a() {
+        try {
+            CompareToInputNotNullOutputZero();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3049629081_d98440224a86372a() {
-    try {
-      this.CompareToInputNotNullOutputZero();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3471735537_544d0c96d4870e40() {
+        try {
+            TestEquals();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3471735537_544d0c96d4870e40() {
-    try {
-      this.TestEquals();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1250203034_d4f17768df5da2b2() {
+        try {
+            TestInputValues();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1250203034_d4f17768df5da2b2() {
-    try {
-      this.TestInputValues();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1596929052_5696a30cbac20e9b() {
+        try {
+            TestInternalRepresentation();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1596929052_5696a30cbac20e9b() {
-    try {
-      this.TestInternalRepresentation();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1724609995_c3e6fa3c642b66c7() {
+        try {
+            TestPDFBox5742();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1724609995_c3e6fa3c642b66c7() {
-    try {
-      this.TestPDFBox5742();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3283968476_69b69ebfa3a84b72() {
+        try {
+            TestSortingOrder();
+        } finally { }
     }
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_3283968476_69b69ebfa3a84b72() {
-    try {
-      this.TestSortingOrder();
-    } finally {
-    }
-  }
 }

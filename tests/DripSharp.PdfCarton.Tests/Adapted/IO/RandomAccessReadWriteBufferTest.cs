@@ -2,357 +2,260 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadWriteBufferTest {
-  private const int NUM_ITERATIONS = 3;
+    const int NUM_ITERATIONS = 3;
 
-  internal virtual void TestClose() {
-    global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
-      = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
-    randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-        unchecked((byte)(3)), unchecked((byte)(4)) });
-    global::DripSharp.Testing.JavaAssertions.False(randomAccessReadWrite.IsClosed, null);
-    randomAccessReadWrite.Dispose();
-    global::DripSharp.Testing.JavaAssertions.True(randomAccessReadWrite.IsClosed, null);
-  }
-
-  internal virtual void TestClear() { {
-      global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer(4);
-      global::System.Exception __dripsharpPrimary_49_27_0 = null!;
-      try {
-        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-            unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-            unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)),
-            unchecked((byte)(9)), unchecked((byte)(10)) });
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(10), randomAccessReadWrite.Length,
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(10),
-          randomAccessReadWrite.Position, null);
-        randomAccessReadWrite.Clear();
-        global::DripSharp.Testing.JavaAssertions.False(randomAccessReadWrite.IsClosed, null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessReadWrite.Length,
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0),
-          randomAccessReadWrite.Position, null);
-      } catch (global::System.Exception __dripsharpCaught_49_27_0) {
-        __dripsharpPrimary_49_27_0 = __dripsharpCaught_49_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessReadWrite,
-          __dripsharpPrimary_49_27_0);
-      }
-    }
-  }
-
-  internal virtual void TestLengthWriteByte() { {
-      global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
-      global::System.Exception __dripsharpPrimary_64_27_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessReadWrite.Length,
-          null);
-        randomAccessReadWrite.Write(1);
-        randomAccessReadWrite.Write(2);
-        randomAccessReadWrite.Write(3);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(3), randomAccessReadWrite.Length,
-          null);
-      } catch (global::System.Exception __dripsharpCaught_64_27_0) {
-        __dripsharpPrimary_64_27_0 = __dripsharpCaught_64_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessReadWrite,
-          __dripsharpPrimary_64_27_0);
-      }
-    }
-  }
-
-  internal virtual void TestLengthWriteBytes() { {
-      global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
-      global::System.Exception __dripsharpPrimary_77_27_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessReadWrite.Length,
-          null);
-        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-            unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-            unchecked((byte)(6)), unchecked((byte)(7)) });
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(7), randomAccessReadWrite.Length,
-          null);
-        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
-            unchecked((byte)(10)), unchecked((byte)(11)) });
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(11), randomAccessReadWrite.Length,
-          null);
-      } catch (global::System.Exception __dripsharpCaught_77_27_0) {
-        __dripsharpPrimary_77_27_0 = __dripsharpCaught_77_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessReadWrite,
-          __dripsharpPrimary_77_27_0);
-      }
-    }
-  }
-
-  internal virtual void TestPaging() { {
-      global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer(5);
-      global::System.Exception __dripsharpPrimary_90_27_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessReadWrite.Length,
-          null);
-        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-            unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-            unchecked((byte)(6)), unchecked((byte)(7)) });
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(7), randomAccessReadWrite.Length,
-          null);
-        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
-            unchecked((byte)(10)), unchecked((byte)(11)) });
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(11), randomAccessReadWrite.Length,
-          null);
-      } catch (global::System.Exception __dripsharpCaught_90_27_0) {
-        __dripsharpPrimary_90_27_0 = __dripsharpCaught_90_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessReadWrite,
-          __dripsharpPrimary_90_27_0);
-      }
-    }
-  }
-
-  internal virtual void TestRandomAccessRead() { {
-      global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
-      global::System.Exception __dripsharpPrimary_103_27_0 = null!;
-      try {
-        randomAccessReadWrite.Write(new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-            unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-            unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)),
-            unchecked((byte)(9)), unchecked((byte)(10)), unchecked((byte)(11)) });
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(11), randomAccessReadWrite.Length,
-          null);
-        randomAccessReadWrite.Seek((long)(0));
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(11), randomAccessReadWrite.Length,
-          null);
-        byte[] bytesRead = new byte[11];
-        global::DripSharp.Testing.JavaAssertions.Equal(11,
-          ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessReadWrite)).Read(bytesRead),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal(1, (int)((sbyte)(bytesRead[0])), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(7, (int)((sbyte)(bytesRead[6])), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(8, (int)((sbyte)(bytesRead[7])), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(11, (int)((sbyte)(bytesRead[10])), null);
-      } catch (global::System.Exception __dripsharpCaught_103_27_0) {
-        __dripsharpPrimary_103_27_0 = __dripsharpCaught_103_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessReadWrite,
-          __dripsharpPrimary_103_27_0);
-      }
-    }
-  }
-
-  internal virtual void TestEOFBugInSeek() { {
-      global::DripSharp.PdfCarton.IO.RandomAccess randomAccessRwedWrite
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
-      global::System.Exception __dripsharpPrimary_127_27_0 = null!;
-      try {
-        byte[] bytes
-          = new byte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
-        for (int i = 0;
-          (i < global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBufferTest.NUM_ITERATIONS);
-          i++) {
-          long p0 = randomAccessRwedWrite.Position;
-          randomAccessRwedWrite.Write(bytes);
-          long p1 = randomAccessRwedWrite.Position;
-          global::DripSharp.Testing.JavaAssertions.Equal((long)(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb),
-            unchecked((p1 - p0)), null);
-          randomAccessRwedWrite.Write(bytes);
-          long p2 = randomAccessRwedWrite.Position;
-          global::DripSharp.Testing.JavaAssertions.Equal((long)(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb),
-            unchecked((p2 - p1)), null);
-          randomAccessRwedWrite.Seek((long)(0));
-          randomAccessRwedWrite.Seek((long)(unchecked((unchecked((i * 2))
-            * global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb))));
-        }
-      } catch (global::System.Exception __dripsharpCaught_127_27_0) {
-        __dripsharpPrimary_127_27_0 = __dripsharpCaught_127_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessRwedWrite,
-          __dripsharpPrimary_127_27_0);
-      }
-    }
-  }
-
-  internal virtual void TestBufferLength() { {
-      global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
-      global::System.Exception __dripsharpPrimary_149_27_0 = null!;
-      try {
-        byte[] bytes
-          = new byte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
-        randomAccessReadWrite.Write(bytes);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb),
-          randomAccessReadWrite.Length, null);
-      } catch (global::System.Exception __dripsharpCaught_149_27_0) {
-        __dripsharpPrimary_149_27_0 = __dripsharpCaught_149_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessReadWrite,
-          __dripsharpPrimary_149_27_0);
-      }
-    }
-  }
-
-  internal virtual void TestBufferSeek() { {
-      global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
-      global::System.Exception __dripsharpPrimary_160_27_0 = null!;
-      try {
-        byte[] bytes
-          = new byte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
-        randomAccessReadWrite.Write(bytes);
-        global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-          => randomAccessReadWrite.Seek((long)(unchecked(-1))), null);
-      } catch (global::System.Exception __dripsharpCaught_160_27_0) {
-        __dripsharpPrimary_160_27_0 = __dripsharpCaught_160_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessReadWrite,
-          __dripsharpPrimary_160_27_0);
-      }
-    }
-  }
-
-  internal virtual void TestBufferEOF() { {
-      global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
-      global::System.Exception __dripsharpPrimary_171_27_0 = null!;
-      try {
-        byte[] bytes
-          = new byte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
-        randomAccessReadWrite.Write(bytes);
-        randomAccessReadWrite.Seek((long)(0));
-        global::DripSharp.Testing.JavaAssertions.False(randomAccessReadWrite.IsEOF, null);
-        randomAccessReadWrite.Seek((long)(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb));
-        global::DripSharp.Testing.JavaAssertions.True(randomAccessReadWrite.IsEOF, null);
-      } catch (global::System.Exception __dripsharpCaught_171_27_0) {
-        __dripsharpPrimary_171_27_0 = __dripsharpCaught_171_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessReadWrite,
-          __dripsharpPrimary_171_27_0);
-      }
-    }
-  }
-
-  internal virtual void TestAlreadyClose() { {
-      global::DripSharp.PdfCarton.IO.RandomAccess randomAccessReadWrite
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadWriteBuffer();
-      global::System.Exception __dripsharpPrimary_185_27_0 = null!;
-      try {
-        byte[] bytes
-          = new byte[global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb];
-        randomAccessReadWrite.Write(bytes);
+    internal virtual void TestClose() {
+        RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer();
+        randomAccessReadWrite.Write(new byte[] { (byte)1, (byte)2, (byte)3, (byte)4 });
+        JavaAssertions.False(randomAccessReadWrite.IsClosed, null);
         randomAccessReadWrite.Dispose();
-        global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-          => randomAccessReadWrite.Seek((long)(0)), null);
-      } catch (global::System.Exception __dripsharpCaught_185_27_0) {
-        __dripsharpPrimary_185_27_0 = __dripsharpCaught_185_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessReadWrite,
-          __dripsharpPrimary_185_27_0);
-      }
+        JavaAssertions.True(randomAccessReadWrite.IsClosed, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2559771186_da842f384b1a4d7a() {
-    try {
-      this.TestAlreadyClose();
-    } finally {
+    internal virtual void TestClear() {
+        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer(4)) {
+            randomAccessReadWrite.Write(new byte[] {
+                (byte)1,
+                (byte)2,
+                (byte)3,
+                (byte)4,
+                (byte)5,
+                (byte)6,
+                (byte)7,
+                (byte)8,
+                (byte)9,
+                (byte)10,
+            });
+            JavaAssertions.Equal((long)10, randomAccessReadWrite.Length, null);
+            JavaAssertions.Equal((long)10, randomAccessReadWrite.Position, null);
+            randomAccessReadWrite.Clear();
+            JavaAssertions.False(randomAccessReadWrite.IsClosed, null);
+            JavaAssertions.Equal((long)0, randomAccessReadWrite.Length, null);
+            JavaAssertions.Equal((long)0, randomAccessReadWrite.Position, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2878664746_d480391b2c873558() {
-    try {
-      this.TestBufferEOF();
-    } finally {
+    internal virtual void TestLengthWriteByte() {
+        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+            JavaAssertions.Equal((long)0, randomAccessReadWrite.Length, null);
+            randomAccessReadWrite.Write(1);
+            randomAccessReadWrite.Write(2);
+            randomAccessReadWrite.Write(3);
+            JavaAssertions.Equal((long)3, randomAccessReadWrite.Length, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0911464696_ed55b5e9aa5e0ba9() {
-    try {
-      this.TestBufferLength();
-    } finally {
+    internal virtual void TestLengthWriteBytes() {
+        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+            JavaAssertions.Equal((long)0, randomAccessReadWrite.Length, null);
+            randomAccessReadWrite.Write(new byte[] {
+                (byte)1,
+                (byte)2,
+                (byte)3,
+                (byte)4,
+                (byte)5,
+                (byte)6,
+                (byte)7,
+            });
+            JavaAssertions.Equal((long)7, randomAccessReadWrite.Length, null);
+            randomAccessReadWrite.Write(new byte[] { (byte)8, (byte)9, (byte)10, (byte)11 });
+            JavaAssertions.Equal((long)11, randomAccessReadWrite.Length, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3339700490_4cac0c9f45ce9c37() {
-    try {
-      this.TestBufferSeek();
-    } finally {
+    internal virtual void TestPaging() {
+        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer(5)) {
+            JavaAssertions.Equal((long)0, randomAccessReadWrite.Length, null);
+            randomAccessReadWrite.Write(new byte[] {
+                (byte)1,
+                (byte)2,
+                (byte)3,
+                (byte)4,
+                (byte)5,
+                (byte)6,
+                (byte)7,
+            });
+            JavaAssertions.Equal((long)7, randomAccessReadWrite.Length, null);
+            randomAccessReadWrite.Write(new byte[] { (byte)8, (byte)9, (byte)10, (byte)11 });
+            JavaAssertions.Equal((long)11, randomAccessReadWrite.Length, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0941264091_f95b617b31b20a0e() {
-    try {
-      this.TestClear();
-    } finally {
+    internal virtual void TestRandomAccessRead() {
+        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+            randomAccessReadWrite.Write(new byte[] {
+                (byte)1,
+                (byte)2,
+                (byte)3,
+                (byte)4,
+                (byte)5,
+                (byte)6,
+                (byte)7,
+                (byte)8,
+                (byte)9,
+                (byte)10,
+                (byte)11,
+            });
+            JavaAssertions.Equal((long)11, randomAccessReadWrite.Length, null);
+            randomAccessReadWrite.Seek(0);
+            JavaAssertions.Equal((long)11, randomAccessReadWrite.Length, null);
+            var bytesRead = new byte[11];
+            JavaAssertions.Equal(
+                11,
+                ((RandomAccessRead)randomAccessReadWrite).Read(bytesRead),
+                null
+            );
+            JavaAssertions.Equal(1, (int)(sbyte)bytesRead[0], null);
+            JavaAssertions.Equal(7, (int)(sbyte)bytesRead[6], null);
+            JavaAssertions.Equal(8, (int)(sbyte)bytesRead[7], null);
+            JavaAssertions.Equal(11, (int)(sbyte)bytesRead[10], null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0941274246_8d404e4487336801() {
-    try {
-      this.TestClose();
-    } finally {
+    internal virtual void TestEOFBugInSeek() {
+        using (RandomAccess randomAccessRwedWrite = new RandomAccessReadWriteBuffer()) {
+            var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
+            for (int i = 0; i < NUM_ITERATIONS; i++) {
+                var p0 = randomAccessRwedWrite.Position;
+                randomAccessRwedWrite.Write(bytes);
+                var p1 = randomAccessRwedWrite.Position;
+                JavaAssertions.Equal(
+                    (long)RandomAccessReadBuffer.DefaultChunkSize4kb,
+                    p1 - p0,
+                    null
+                );
+                randomAccessRwedWrite.Write(bytes);
+                var p2 = randomAccessRwedWrite.Position;
+                JavaAssertions.Equal(
+                    (long)RandomAccessReadBuffer.DefaultChunkSize4kb,
+                    p2 - p1,
+                    null
+                );
+                randomAccessRwedWrite.Seek(0);
+                randomAccessRwedWrite.Seek(i * 2 * RandomAccessReadBuffer.DefaultChunkSize4kb);
+            }
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0069909735_5b6dfd1ffea2c74d() {
-    try {
-      this.TestEOFBugInSeek();
-    } finally {
+    internal virtual void TestBufferLength() {
+        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+            var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
+            randomAccessReadWrite.Write(bytes);
+            JavaAssertions.Equal(
+                (long)RandomAccessReadBuffer.DefaultChunkSize4kb,
+                randomAccessReadWrite.Length,
+                null
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3902958159_c2d8d0741964c8ac() {
-    try {
-      this.TestLengthWriteByte();
-    } finally {
+    internal virtual void TestBufferSeek() {
+        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+            var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
+            randomAccessReadWrite.Write(bytes);
+            JavaAssertions.Throws<IOException>(() => randomAccessReadWrite.Seek(-1), null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0732618756_6c6270a4d8f0cb06() {
-    try {
-      this.TestLengthWriteBytes();
-    } finally {
+    internal virtual void TestBufferEOF() {
+        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+            var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
+            randomAccessReadWrite.Write(bytes);
+            randomAccessReadWrite.Seek(0);
+            JavaAssertions.False(randomAccessReadWrite.IsEOF, null);
+            randomAccessReadWrite.Seek(RandomAccessReadBuffer.DefaultChunkSize4kb);
+            JavaAssertions.True(randomAccessReadWrite.IsEOF, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3771470526_a15fe758e51f2f07() {
-    try {
-      this.TestPaging();
-    } finally {
+    internal virtual void TestAlreadyClose() {
+        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+            var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
+            randomAccessReadWrite.Write(bytes);
+            randomAccessReadWrite.Dispose();
+            JavaAssertions.Throws<IOException>(() => randomAccessReadWrite.Seek(0), null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3884728047_1e54b5ba13f58c72() {
-    try {
-      this.TestRandomAccessRead();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2559771186_da842f384b1a4d7a() {
+        try {
+            TestAlreadyClose();
+        } finally { }
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_2878664746_d480391b2c873558() {
+        try {
+            TestBufferEOF();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0911464696_ed55b5e9aa5e0ba9() {
+        try {
+            TestBufferLength();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3339700490_4cac0c9f45ce9c37() {
+        try {
+            TestBufferSeek();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0941264091_f95b617b31b20a0e() {
+        try {
+            TestClear();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0941274246_8d404e4487336801() {
+        try {
+            TestClose();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0069909735_5b6dfd1ffea2c74d() {
+        try {
+            TestEOFBugInSeek();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3902958159_c2d8d0741964c8ac() {
+        try {
+            TestLengthWriteByte();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0732618756_6c6270a4d8f0cb06() {
+        try {
+            TestLengthWriteBytes();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3771470526_a15fe758e51f2f07() {
+        try {
+            TestPaging();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3884728047_1e54b5ba13f58c72() {
+        try {
+            TestRandomAccessRead();
+        } finally { }
+    }
 }

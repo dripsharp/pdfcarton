@@ -2,149 +2,113 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Rendering;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class AcroFormsRotationTest {
-  private static readonly global::DripSharp.Runtime.JavaFile OUT_DIR;
+    static readonly JavaFile OUT_DIR =
+        Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
 
-  private static readonly global::DripSharp.Runtime.JavaFile IN_DIR;
+    static readonly JavaFile IN_DIR = Support.TestFile(
+        Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form")
+    );
 
-  private const string NAME_OF_PDF = "AcroFormsRotation.pdf";
+    const string NAME_OF_PDF = "AcroFormsRotation.pdf";
 
-  private const string TEST_VALUE
-    = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.";
+    const string TEST_VALUE =
+        "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.";
 
-  private global::DripSharp.PdfCarton.PdModel.PDDocument document = null!;
+    PDDocument document = null;
 
-  private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm = null!;
+    PDAcroForm acroForm = null;
 
-  internal virtual void SetUp() {
-    this.document
-      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.IN_DIR,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.NAME_OF_PDF)));
-    this.acroForm = this.document.DocumentCatalog.AcroForm;
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.OUT_DIR);
-  }
-
-  internal virtual void FillFields() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
-      = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.portrait.single.rotation0"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      field.FullyQualifiedName));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.portrait.single.rotation90"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      field.FullyQualifiedName));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.portrait.single.rotation180"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      field.FullyQualifiedName));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.portrait.single.rotation270"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      field.FullyQualifiedName));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.portrait.multi.rotation0"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(field.FullyQualifiedName,
-      "\n"),
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.TEST_VALUE)));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.portrait.multi.rotation90"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(field.FullyQualifiedName,
-      "\n"),
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.TEST_VALUE)));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.portrait.multi.rotation180"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(field.FullyQualifiedName,
-      "\n"),
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.TEST_VALUE)));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.portrait.multi.rotation270"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(field.FullyQualifiedName,
-      "\n"),
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.TEST_VALUE)));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.single.rotation0"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.single.rotation0"));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.single.rotation90"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.single.rotation90"));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.single.rotation180"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.single.rotation180"));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.single.rotation270"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.single.rotation270"));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.multi.rotation0"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(field.FullyQualifiedName,
-      "\n"),
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.TEST_VALUE)));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.multi.rotation90"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(field.FullyQualifiedName,
-      "\n"),
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.TEST_VALUE)));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.multi.rotation180"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(field.FullyQualifiedName,
-      "\n"),
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.TEST_VALUE)));
-    field = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox.page90.multi.rotation270"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(field.FullyQualifiedName,
-      "\n"),
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.TEST_VALUE)));
-    global::DripSharp.Runtime.JavaFile file
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.OUT_DIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.NAME_OF_PDF));
-    this.document.Save(file);
-    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(file, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.OUT_DIR))))) {
-      global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
-        file), " failed or is not identical to expected rendering in "),
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.AcroFormsRotationTest.IN_DIR),
-        " directory")));
+    internal virtual void SetUp() {
+        this.document =
+            Loader.LoadPDF(JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF)));
+        this.acroForm = this.document.DocumentCatalog.AcroForm;
+        Support.Mkdirs(OUT_DIR);
     }
-  }
 
-  internal virtual void TearDown() {
-    this.document.Dispose();
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_1189016092_43fdb1fa6e36f495() {
-    this.SetUp();
-    try {
-      this.FillFields();
-    } finally {
-      this.TearDown();
+    internal virtual void FillFields() {
+        var field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.portrait.single.rotation0"));
+        field.SetValue(Support.TestPath("pdfbox", field.FullyQualifiedName));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.portrait.single.rotation90"));
+        field.SetValue(Support.TestPath("pdfbox", field.FullyQualifiedName));
+        field = this.acroForm.GetField(
+            Support.TestPath("pdfbox", "pdfbox.portrait.single.rotation180")
+        );
+        field.SetValue(Support.TestPath("pdfbox", field.FullyQualifiedName));
+        field = this.acroForm.GetField(
+            Support.TestPath("pdfbox", "pdfbox.portrait.single.rotation270")
+        );
+        field.SetValue(Support.TestPath("pdfbox", field.FullyQualifiedName));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.portrait.multi.rotation0"));
+        field.SetValue(Support.TestPath("pdfbox", $"{field.FullyQualifiedName}\n{TEST_VALUE}"));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.portrait.multi.rotation90"));
+        field.SetValue(Support.TestPath("pdfbox", $"{field.FullyQualifiedName}\n{TEST_VALUE}"));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.portrait.multi.rotation180"));
+        field.SetValue(Support.TestPath("pdfbox", $"{field.FullyQualifiedName}\n{TEST_VALUE}"));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.portrait.multi.rotation270"));
+        field.SetValue(Support.TestPath("pdfbox", $"{field.FullyQualifiedName}\n{TEST_VALUE}"));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.page90.single.rotation0"));
+        field.SetValue(Support.TestPath("pdfbox", "pdfbox.page90.single.rotation0"));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.page90.single.rotation90"));
+        field.SetValue(Support.TestPath("pdfbox", "pdfbox.page90.single.rotation90"));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.page90.single.rotation180"));
+        field.SetValue(Support.TestPath("pdfbox", "pdfbox.page90.single.rotation180"));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.page90.single.rotation270"));
+        field.SetValue(Support.TestPath("pdfbox", "pdfbox.page90.single.rotation270"));
+        field = this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.page90.multi.rotation0"));
+        field.SetValue(Support.TestPath("pdfbox", $"{field.FullyQualifiedName}\n{TEST_VALUE}"));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.page90.multi.rotation90"));
+        field.SetValue(Support.TestPath("pdfbox", $"{field.FullyQualifiedName}\n{TEST_VALUE}"));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.page90.multi.rotation180"));
+        field.SetValue(Support.TestPath("pdfbox", $"{field.FullyQualifiedName}\n{TEST_VALUE}"));
+        field =
+            this.acroForm.GetField(Support.TestPath("pdfbox", "pdfbox.page90.multi.rotation270"));
+        field.SetValue(Support.TestPath("pdfbox", $"{field.FullyQualifiedName}\n{TEST_VALUE}"));
+        var file = JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", NAME_OF_PDF));
+        this.document.Save(file);
+        if (!TestPDFToImage.DoTestFile(
+            file,
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(IN_DIR)),
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(OUT_DIR))
+        )) {
+            Support.ErrorStream.WriteLine(
+                Support.TestPath(
+                    "pdfbox",
+                    $"Rendering of {JavaCompat.StringValueOf(file)} failed or is not identical to expected rendering in {JavaCompat.StringValueOf(IN_DIR)} directory"
+                )
+            );
+        }
     }
-  }
 
-  static AcroFormsRotationTest() {
-    OUT_DIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output"));
-    IN_DIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form"));
-  }
+    internal virtual void TearDown() {
+        this.document.Dispose();
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1189016092_43fdb1fa6e36f495() {
+        SetUp();
+        try {
+            FillFields();
+        } finally {
+            TearDown();
+        }
+    }
 }

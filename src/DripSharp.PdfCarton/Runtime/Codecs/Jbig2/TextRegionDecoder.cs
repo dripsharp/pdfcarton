@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using DripSharp.PdfCarton;
 
 namespace DripSharp.Runtime.Codecs.Jbig2;
 
@@ -12,17 +13,19 @@ namespace DripSharp.Runtime.Codecs.Jbig2;
 /// <param name="arithmetic">Null for a Huffman-coded region.</param>
 /// <param name="symbols">The symbols to draw, which may grow while decoding.</param>
 /// <param name="symbolIdLength">How many bits a symbol number has.</param>
-internal sealed class TextRegionDecoder(Jbig2Reader reader, ArithmeticDecoder? arithmetic,
-    IReadOnlyList<Jbig2Bitmap> symbols, int symbolIdLength)
-{
+sealed class TextRegionDecoder(
+    Jbig2Reader reader,
+    ArithmeticDecoder? arithmetic,
+    IReadOnlyList<Jbig2Bitmap> symbols,
+    int symbolIdLength
+) {
     internal const int TopLeft = 1;
-    private const int BottomLeft = 0;
-    private const int BottomRight = 2;
-    private const int TopRight = 3;
+    const int BottomLeft = 0;
+    const int BottomRight = 2;
+    const int TopRight = 3;
 
     /// <summary>The Huffman tables for each kind of number, for a Huffman-coded region.</summary>
-    internal sealed class HuffmanTables
-    {
+    internal sealed class HuffmanTables {
         internal HuffmanTable FirstS = HuffmanTable.Standard[6];
         internal HuffmanTable DeltaS = HuffmanTable.Standard[8];
         internal HuffmanTable DeltaT = HuffmanTable.Standard[11];
@@ -38,8 +41,7 @@ internal sealed class TextRegionDecoder(Jbig2Reader reader, ArithmeticDecoder? a
     /// The adaptive state for each kind of number. A symbol dictionary shares one of
     /// these between all the symbols it makes from others.
     /// </summary>
-    internal sealed class Contexts(int symbolIdLength)
-    {
+    internal sealed class Contexts(int symbolIdLength) {
         internal readonly byte[] DeltaT = new byte[512];
         internal readonly byte[] FirstS = new byte[512];
         internal readonly byte[] DeltaS = new byte[512];
@@ -66,31 +68,35 @@ internal sealed class TextRegionDecoder(Jbig2Reader reader, ArithmeticDecoder? a
     internal bool DefaultPixel;
     internal int DeltaSOffset;
 
-    internal Jbig2Bitmap Decode(int width, int height)
-    {
+    internal Jbig2Bitmap Decode(int width, int height) {
         var region = new Jbig2Bitmap(width, height);
-        if (DefaultPixel)
+        if (DefaultPixel) {
             region.Fill(true);
+        }
         var stripT = -Number(Tables.DeltaT, Numbers.DeltaT) << LogStripSize;
         var firstS = 0;
         var instance = 0;
-        while (instance < Instances)
-        {
+        while (instance < Instances) {
             stripT += Number(Tables.DeltaT, Numbers.DeltaT) << LogStripSize;
             firstS += Number(Tables.FirstS, Numbers.FirstS);
             var s = firstS;
-            while (true)
-            {
-                global::DripSharp.PdfCarton.PageBudget.Check();
-                if (instance++ >= Instances)
+            while (true) {
+                PageBudget.Check();
+                if (instance++ >= Instances) {
                     throw new IOException("JBIG2 text region has more symbols than it says.");
-                var t = stripT + (LogStripSize == 0 ? 0
-                    : arithmetic == null ? reader.ReadBits(LogStripSize)
-                    : arithmetic.DecodeInteger(Numbers.InstanceT) ?? 0);
+                }
+                var t = stripT
+                    + (LogStripSize == 0
+                            ? 0
+                            : arithmetic == null
+                                ? reader.ReadBits(LogStripSize)
+                                : arithmetic.DecodeInteger(Numbers.InstanceT) ?? 0
+                    );
                 Place(region, ReadSymbol(), ref s, t);
                 // "Out of band" ends the strip.
-                if (NumberOrEnd(Tables.DeltaS, Numbers.DeltaS) is not { } delta)
+                if (NumberOrEnd(Tables.DeltaS, Numbers.DeltaS) is not { } delta) {
                     break;
+                }
                 s += delta + DeltaSOffset;
             }
         }
@@ -98,31 +104,40 @@ internal sealed class TextRegionDecoder(Jbig2Reader reader, ArithmeticDecoder? a
     }
 
     // Draws a symbol, and moves s to its far edge.
-    private void Place(Jbig2Bitmap region, Jbig2Bitmap symbol, ref int s, int t)
-    {
+    void Place(Jbig2Bitmap region, Jbig2Bitmap symbol, ref int s, int t) {
         var length = (Transposed ? symbol.Height : symbol.Width) - 1;
         var isRight = Corner is TopRight or BottomRight;
         var isBottom = Corner is BottomLeft or BottomRight;
         var movesFirst = Transposed ? isBottom : isRight;
-        if (movesFirst)
+        if (movesFirst) {
             s += length;
+        }
         var (x, y) = Transposed ? (t, s) : (s, t);
-        region.Draw(symbol, (long)x - (isRight ? symbol.Width - 1 : 0),
-            (long)y - (isBottom ? symbol.Height - 1 : 0), Combination);
-        if (!movesFirst)
+        region.Draw(
+            symbol,
+            (long)x - (isRight ? symbol.Width - 1 : 0),
+            (long)y - (isBottom ? symbol.Height - 1 : 0),
+            Combination
+        );
+        if (!movesFirst) {
             s += length;
+        }
     }
 
-    private Jbig2Bitmap ReadSymbol()
-    {
+    Jbig2Bitmap ReadSymbol() {
         var id = arithmetic == null
             ? Tables.SymbolId.Decode(reader) ?? -1
             : arithmetic.DecodeSymbolId(Numbers.SymbolId, symbolIdLength);
-        if (id < 0 || id >= symbols.Count)
+        if (id < 0 || id >= symbols.Count) {
             throw new IOException($"JBIG2 text region uses symbol {id} of {symbols.Count}.");
+        }
         var symbol = symbols[id];
-        if (!Refines || (arithmetic == null ? reader.ReadBit() : arithmetic.DecodeInteger(Numbers.IsRefined)) != 1)
+        if (!Refines
+            || (arithmetic == null ? reader.ReadBit() : arithmetic.DecodeInteger(Numbers.IsRefined))
+                != 1
+        ) {
             return symbol;
+        }
 
         var widthChange = Number(Tables.RefinementWidth, Numbers.RefinementWidth);
         var heightChange = Number(Tables.RefinementHeight, Numbers.RefinementHeight);
@@ -132,33 +147,51 @@ internal sealed class TextRegionDecoder(Jbig2Reader reader, ArithmeticDecoder? a
     }
 
     /// <summary>Decodes a changed version of a symbol.</summary>
-    internal Jbig2Bitmap Refine(Jbig2Bitmap symbol, int width, int height, int dx, int dy)
-    {
-        if (arithmetic != null)
-            return RegionDecoder.Refine(arithmetic, RefinementContexts, RefinementTemplate,
-                RefinementPixels, width, height, symbol, dx, dy);
+    internal Jbig2Bitmap Refine(Jbig2Bitmap symbol, int width, int height, int dx, int dy) {
+        if (arithmetic != null) {
+            return RegionDecoder.Refine(
+                arithmetic,
+                RefinementContexts,
+                RefinementTemplate,
+                RefinementPixels,
+                width,
+                height,
+                symbol,
+                dx,
+                dy
+            );
+        }
 
         // Among Huffman codes, the arithmetic-coded pixels are a block of whole bytes.
         var size = Tables.RefinementSize.Decode(reader) ?? 0;
         reader.Align();
-        var result = RegionDecoder.Refine(new ArithmeticDecoder(reader), RefinementContexts,
-            RefinementTemplate, RefinementPixels, width, height, symbol, dx, dy);
+        var result = RegionDecoder.Refine(
+            new ArithmeticDecoder(reader),
+            RefinementContexts,
+            RefinementTemplate,
+            RefinementPixels,
+            width,
+            height,
+            symbol,
+            dx,
+            dy
+        );
         reader.Skip(size);
         return result;
     }
 
-    private int? NumberOrEnd(HuffmanTable table, byte[] contexts) =>
+    int? NumberOrEnd(HuffmanTable table, byte[] contexts) =>
         arithmetic == null ? table.Decode(reader) : arithmetic.DecodeInteger(contexts);
 
-    private int Number(HuffmanTable table, byte[] contexts) =>
-        NumberOrEnd(table, contexts) ?? throw new IOException("JBIG2 text region is missing a number.");
+    int Number(HuffmanTable table, byte[] contexts) => NumberOrEnd(table, contexts)
+        ?? throw new IOException("JBIG2 text region is missing a number.");
 
     /// <summary>How many bits it takes to number this many things.</summary>
-    internal static int BitsFor(long count)
-    {
+    internal static int BitsFor(long count) {
         var bits = 0;
-        while (1L << bits < count)
+        while (1L << bits < count) {
             bits++;
+        }
         return bits;
     }
 }

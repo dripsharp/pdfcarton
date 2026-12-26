@@ -43,9 +43,30 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
     <PackageReference Include="System.Memory" Version="4.6.3" />
     <PackageReference Include="System.Text.Encoding.CodePages" Version="10.0.0" />
-    <SourceRoot Include="$(MSBuildThisFileDirectory)" RepositoryUrl="https://github.com/dripsharp/pdfcarton.git" SourceControl="git" RevisionId="$(RepositoryCommit)" SourceLinkUrl="https://raw.githubusercontent.com/dripsharp/pdfcarton/$(RepositoryCommit)/src/*" />
-    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" Visible="false" />
-    <None Include="$(MSBuildThisFileDirectory)Legal/LICENSE.txt" Pack="true" PackagePath="LICENSE.txt" Visible="false" />
-    <None Include="$(MSBuildThisFileDirectory)Legal/NOTICE.txt" Pack="true" PackagePath="NOTICE.txt" Visible="false" />
+    <SourceRoot
+      Include="$(MSBuildThisFileDirectory)"
+      RepositoryUrl="https://github.com/dripsharp/pdfcarton.git"
+      SourceControl="git"
+      RevisionId="$(RepositoryCommit)"
+      SourceLinkUrl="https://raw.githubusercontent.com/dripsharp/pdfcarton/$(RepositoryCommit)/src/*"
+    />
+    <None
+      Include="$(MSBuildThisFileDirectory)../README.md"
+      Pack="true"
+      PackagePath="/"
+      Visible="false"
+    />
+    <None
+      Include="$(MSBuildThisFileDirectory)Legal/LICENSE.txt"
+      Pack="true"
+      PackagePath="LICENSE.txt"
+      Visible="false"
+    />
+    <None
+      Include="$(MSBuildThisFileDirectory)Legal/NOTICE.txt"
+      Pack="true"
+      PackagePath="NOTICE.txt"
+      Visible="false"
+    />
   </ItemGroup>
 </Project>

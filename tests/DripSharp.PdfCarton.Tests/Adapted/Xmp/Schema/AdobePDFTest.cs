@@ -2,148 +2,164 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.PdfCarton.Xmp.Types;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
 public class AdobePDFTest {
-  private global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata = null!;
+    XMPMetadata metadata = null;
 
-  private global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = null!;
+    XMPSchema schema = null;
 
-  private global::System.Type schemaClass = null!;
+    Type schemaClass = null;
 
-  internal virtual void InitMetadata() {
-    this.metadata = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    this.schema = this.metadata.CreateAndAddAdobePDFSchema();
-    this.schemaClass = typeof(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema);
-  }
-
-  internal virtual void TestElementValue(string property,
-    global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, string value) {
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester xmpSchemaTester
-      = new global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester(this.metadata, this.schema,
-      this.schemaClass, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", property),
-      type, value);
-    xmpSchemaTester.TestGetSetValue();
-  }
-
-  internal virtual void TestElementProperty(string property,
-    global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, string value) {
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester xmpSchemaTester
-      = new global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester(this.metadata, this.schema,
-      this.schemaClass, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", property),
-      type, value);
-    xmpSchemaTester.TestGetSetProperty();
-  }
-
-  internal static global::System.Collections.Generic.IEnumerable<object[]> InitializeParameters() {
-    return global::DripSharp.Runtime.JavaCompat.StreamOf(new object[] { "Keywords",
-        global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text),
-      "kw1 kw2 kw3" }, new object[] { "PDFVersion",
-        global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text),
-      "1.4" }, new object[] { "Producer",
-        global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text),
-      "testcase" });
-  }
-
-  internal virtual void TestPDFAIdentification() {
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata2
-      = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema schem
-      = metadata2.CreateAndAddAdobePDFSchema();
-    string keywords = "keywords ihih";
-    string pdfVersion = "1.4";
-    string producer = "producer";
-    schem.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", keywords);
-    schem.PDFVersion = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", pdfVersion);
-    global::DripSharp.Testing.JavaAssertions.Null(schem.Producer, null);
-    schem.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", producer);
-    global::DripSharp.Testing.JavaAssertions.Equal("pdf", schem.KeywordsProperty.Prefix,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Keywords",
-      schem.KeywordsProperty.PropertyName, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(keywords, schem.Keywords, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("pdf", schem.PDFVersionProperty.Prefix,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal("PDFVersion",
-      schem.PDFVersionProperty.PropertyName, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(pdfVersion, schem.PDFVersion, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("pdf", schem.ProducerProperty.Prefix,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Producer",
-      schem.ProducerProperty.PropertyName, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(producer, schem.Producer, null);
-  }
-
-  internal virtual void TestBadPDFAConformanceId() {
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata2
-      = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
-      = metadata2.CreateAndAddPDFAIdentificationSchema();
-    string conformance = "kiohiohiohiohio";
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException>(()
-      => {
-        pdfaid.Conformance = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-        conformance);
-      }, null);
-  }
-
-  public static global::System.Collections.Generic.IEnumerable<object[]> __Data_72360d4ff6f4ddb2() {
-    foreach (var value in InitializeParameters()) {
-      object[] row = ((object?)value is object[] values)
-        ? values : new object[] { value! };
-      yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.PropertyType>(row[1]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[2]) };
+    internal virtual void InitMetadata() {
+        this.metadata = XMPMetadata.CreateXMPMetadata();
+        this.schema = this.metadata.CreateAndAddAdobePDFSchema();
+        this.schemaClass = typeof(AdobePDFSchema);
     }
-  }
 
-  public static global::System.Collections.Generic.IEnumerable<object[]> __Data_7a27442fa6395e6e() {
-    foreach (var value in InitializeParameters()) {
-      object[] row = ((object?)value is object[] values)
-        ? values : new object[] { value! };
-      yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.PropertyType>(row[1]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[2]) };
+    internal virtual void TestElementValue(string property, PropertyType type, string value) {
+        var xmpSchemaTester = new XMPSchemaTester(
+            this.metadata,
+            this.schema,
+            this.schemaClass,
+            Support.TestPath("xmpbox", property),
+            type,
+            value
+        );
+        xmpSchemaTester.TestGetSetValue();
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1655032942_75a20cb52b367ca2() {
-    this.InitMetadata();
-    try {
-      this.TestBadPDFAConformanceId();
-    } finally {
+    internal virtual void TestElementProperty(string property, PropertyType type, string value) {
+        var xmpSchemaTester = new XMPSchemaTester(
+            this.metadata,
+            this.schema,
+            this.schemaClass,
+            Support.TestPath("xmpbox", property),
+            type,
+            value
+        );
+        xmpSchemaTester.TestGetSetProperty();
     }
-  }
 
-  [Xunit.Theory]
-  [Xunit.MemberData(nameof(__Data_72360d4ff6f4ddb2))]
-  public void __Upstream_1084695039_d73afb776a94e59c(string property,
-    global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, string value) {
-    this.InitMetadata();
-    try {
-      this.TestElementProperty(property, type, value);
-    } finally {
+    internal static IEnumerable<object[]> InitializeParameters() {
+        return JavaCompat.StreamOf(
+            new object[] {
+                "Keywords",
+                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
+                "kw1 kw2 kw3",
+            },
+            new object[] {
+                "PDFVersion",
+                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
+                "1.4",
+            },
+            new object[] {
+                "Producer",
+                XMPSchemaTester.CreatePropertyType(Types.Types.Text),
+                "testcase",
+            }
+        );
     }
-  }
 
-  [Xunit.Theory]
-  [Xunit.MemberData(nameof(__Data_7a27442fa6395e6e))]
-  public void __Upstream_2596523399_347caddb44c68241(string property,
-    global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, string value) {
-    this.InitMetadata();
-    try {
-      this.TestElementValue(property, type, value);
-    } finally {
+    internal virtual void TestPDFAIdentification() {
+        var metadata2 = XMPMetadata.CreateXMPMetadata();
+        var schem = metadata2.CreateAndAddAdobePDFSchema();
+        string keywords = "keywords ihih";
+        string pdfVersion = "1.4";
+        string producer = "producer";
+        schem.Keywords = Support.TestPath("xmpbox", keywords);
+        schem.PDFVersion = Support.TestPath("xmpbox", pdfVersion);
+        JavaAssertions.Null(schem.Producer, null);
+        schem.Producer = Support.TestPath("xmpbox", producer);
+        JavaAssertions.Equal("pdf", schem.KeywordsProperty.Prefix, null);
+        JavaAssertions.Equal("Keywords", schem.KeywordsProperty.PropertyName, null);
+        JavaAssertions.Equal(keywords, schem.Keywords, null);
+        JavaAssertions.Equal("pdf", schem.PDFVersionProperty.Prefix, null);
+        JavaAssertions.Equal("PDFVersion", schem.PDFVersionProperty.PropertyName, null);
+        JavaAssertions.Equal(pdfVersion, schem.PDFVersion, null);
+        JavaAssertions.Equal("pdf", schem.ProducerProperty.Prefix, null);
+        JavaAssertions.Equal("Producer", schem.ProducerProperty.PropertyName, null);
+        JavaAssertions.Equal(producer, schem.Producer, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3790297615_36a5712055d1a772() {
-    this.InitMetadata();
-    try {
-      this.TestPDFAIdentification();
-    } finally {
+    internal virtual void TestBadPDFAConformanceId() {
+        var metadata2 = XMPMetadata.CreateXMPMetadata();
+        var pdfaid = metadata2.CreateAndAddPDFAIdentificationSchema();
+        string conformance = "kiohiohiohiohio";
+        JavaAssertions.Throws<BadFieldValueException>(
+            () => {
+                pdfaid.Conformance = Support.TestPath("xmpbox", conformance);
+            },
+            null
+        );
     }
-  }
+
+    public static IEnumerable<object[]> __Data_72360d4ff6f4ddb2() {
+        foreach (var value in InitializeParameters()) {
+            object[] row = (object?)value is object[] values ? values : new object[] { value };
+            yield return new object[] {
+                Support.TheoryArgument<string>(row[0]),
+                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<string>(row[2]),
+            };
+        }
+    }
+
+    public static IEnumerable<object[]> __Data_7a27442fa6395e6e() {
+        foreach (var value in InitializeParameters()) {
+            object[] row = (object?)value is object[] values ? values : new object[] { value };
+            yield return new object[] {
+                Support.TheoryArgument<string>(row[0]),
+                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<string>(row[2]),
+            };
+        }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1655032942_75a20cb52b367ca2() {
+        InitMetadata();
+        try {
+            TestBadPDFAConformanceId();
+        } finally { }
+    }
+
+    [Xunit.Theory]
+    [Xunit.MemberData(nameof(__Data_72360d4ff6f4ddb2))]
+    public void __Upstream_1084695039_d73afb776a94e59c(
+        string property,
+        PropertyType type,
+        string value
+    ) {
+        InitMetadata();
+        try {
+            TestElementProperty(property, type, value);
+        } finally { }
+    }
+
+    [Xunit.Theory]
+    [Xunit.MemberData(nameof(__Data_7a27442fa6395e6e))]
+    public void __Upstream_2596523399_347caddb44c68241(
+        string property,
+        PropertyType type,
+        string value
+    ) {
+        InitMetadata();
+        try {
+            TestElementValue(property, type, value);
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3790297615_36a5712055d1a772() {
+        InitMetadata();
+        try {
+            TestPDFAIdentification();
+        } finally { }
+    }
 }

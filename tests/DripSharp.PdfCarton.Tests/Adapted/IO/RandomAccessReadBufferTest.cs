@@ -2,467 +2,365 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadBufferTest {
-  internal virtual void TestPositionSkip() {
-    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
-      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)(10)) };
-    global::System.IO.MemoryStream bais
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
-      global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessSource
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bais);
-      global::System.Exception __dripsharpPrimary_49_37_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.Position,
-          null);
-        ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Skip(5);
-        global::DripSharp.Testing.JavaAssertions.Equal(5, randomAccessSource.Read(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(6), randomAccessSource.Position,
-          null);
-      } catch (global::System.Exception __dripsharpCaught_49_37_0) {
-        __dripsharpPrimary_49_37_0 = __dripsharpCaught_49_37_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessSource,
-          __dripsharpPrimary_49_37_0);
-      }
-    }
-  }
-
-  internal virtual void TestPositionRead() {
-    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
-      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)(10)) };
-    global::System.IO.MemoryStream bais
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues);
-    global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessSource
-      = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bais);
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.Position,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, randomAccessSource.Read(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, randomAccessSource.Read(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, randomAccessSource.Read(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(3), randomAccessSource.Position,
-      null);
-    global::DripSharp.Testing.JavaAssertions.False(randomAccessSource.IsClosed, null);
-    randomAccessSource.Dispose();
-    global::DripSharp.Testing.JavaAssertions.True(randomAccessSource.IsClosed, null);
-  }
-
-  internal virtual void TestSeekEOF() {
-    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
-      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)(10)) };
-    global::System.IO.MemoryStream bais
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues);
-    global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessSource
-      = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bais);
-    randomAccessSource.Seek((long)(3));
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(3), randomAccessSource.Position,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => randomAccessSource.Seek((long)(unchecked(-1))),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
-      "seek should have thrown an IOException"));
-    global::DripSharp.Testing.JavaAssertions.False(randomAccessSource.IsEOF, null);
-    randomAccessSource.Seek((long)(20));
-    global::DripSharp.Testing.JavaAssertions.True(randomAccessSource.IsEOF, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), randomAccessSource.Read(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
-      randomAccessSource.Read(new byte[1], 0, 1), null);
-    randomAccessSource.Dispose();
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => { randomAccessSource.Read(); }, global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
-      "checkClosed should have thrown an IOException"));
-  }
-
-  internal virtual void TestPositionReadBytes() {
-    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
-      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)(10)) };
-    global::System.IO.MemoryStream bais
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
-      global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessSource
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bais);
-      global::System.Exception __dripsharpPrimary_108_37_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.Position,
-          null);
-        byte[] buffer = new byte[4];
-        ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Read(buffer);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(buffer[0])), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(3, (int)((sbyte)(buffer[3])), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(4), randomAccessSource.Position,
-          null);
-        randomAccessSource.Read(buffer, 1, 2);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(buffer[0])), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(4, (int)((sbyte)(buffer[1])), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(5, (int)((sbyte)(buffer[2])), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(3, (int)((sbyte)(buffer[3])), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(6), randomAccessSource.Position,
-          null);
-      } catch (global::System.Exception __dripsharpCaught_108_37_0) {
-        __dripsharpPrimary_108_37_0 = __dripsharpCaught_108_37_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessSource,
-          __dripsharpPrimary_108_37_0);
-      }
-    }
-  }
-
-  internal virtual void TestPositionPeek() {
-    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
-      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)(10)) };
-    global::System.IO.MemoryStream bais
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
-      global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessSource
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bais);
-      global::System.Exception __dripsharpPrimary_132_37_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.Position,
-          null);
-        ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Skip(6);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(6), randomAccessSource.Position,
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal(6,
-          ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Peek(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(6), randomAccessSource.Position,
-          null);
-      } catch (global::System.Exception __dripsharpCaught_132_37_0) {
-        __dripsharpPrimary_132_37_0 = __dripsharpCaught_132_37_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessSource,
-          __dripsharpPrimary_132_37_0);
-      }
-    }
-  }
-
-  internal virtual void TestPositionUnreadBytes() {
-    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
-      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)(10)) };
-    global::System.IO.MemoryStream bais
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
-      global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessSource
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bais);
-      global::System.Exception __dripsharpPrimary_149_37_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.Position,
-          null);
-        randomAccessSource.Read();
-        randomAccessSource.Read();
-        byte[] readBytes = new byte[6];
-        global::DripSharp.Testing.JavaAssertions.Equal(readBytes.Length,
-          ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Read(readBytes),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(8), randomAccessSource.Position,
-          null);
-        ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Rewind(readBytes.Length);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(2), randomAccessSource.Position,
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal(2, randomAccessSource.Read(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(3), randomAccessSource.Position,
-          null);
-        randomAccessSource.Read(readBytes, 2, 4);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(7), randomAccessSource.Position,
-          null);
-        ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Rewind(4);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(3), randomAccessSource.Position,
-          null);
-      } catch (global::System.Exception __dripsharpCaught_149_37_0) {
-        __dripsharpPrimary_149_37_0 = __dripsharpCaught_149_37_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessSource,
-          __dripsharpPrimary_149_37_0);
-      }
-    }
-  }
-
-  internal virtual void TestEmptyBuffer() { {
-      global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessSource
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer((new global::DripSharp.Runtime.JavaByteArrayOutputStream()).ToArray());
-      global::System.Exception __dripsharpPrimary_171_37_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), randomAccessSource.Read(),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
-          ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Peek(), null);
-        byte[] readBytes = new byte[6];
-        global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
-          ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Read(readBytes),
-          null);
-        randomAccessSource.Seek((long)(0));
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.Position,
-          null);
-        randomAccessSource.Seek((long)(6));
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(0), randomAccessSource.Position,
-          null);
-        global::DripSharp.Testing.JavaAssertions.True(randomAccessSource.IsEOF, null);
-        global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-          => ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessSource)).Rewind(3),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
-          "seek should have thrown an IOException"));
-      } catch (global::System.Exception __dripsharpCaught_171_37_0) {
-        __dripsharpPrimary_171_37_0 = __dripsharpCaught_171_37_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessSource,
-          __dripsharpPrimary_171_37_0);
-      }
-    }
-  }
-
-  internal virtual void TestView() {
-    byte[] inputValues = new byte[] { unchecked((byte)(0)), unchecked((byte)(1)),
-      unchecked((byte)(2)), unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)),
-      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)(10)) };
-    global::System.IO.MemoryStream bais
-      = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(inputValues); {
-      global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessSource
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bais);
-      global::System.Exception __dripsharpPrimary_194_37_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.IO.RandomAccessReadView view
-          = randomAccessSource.CreateView((long)(3), (long)(5));
-        global::System.Exception __dripsharpPrimary_195_35_0 = null!;
-        try {
-          global::DripSharp.Testing.JavaAssertions.Equal((long)(0), view.Position, null);
-          global::DripSharp.Testing.JavaAssertions.Equal(3, view.Read(), null);
-          global::DripSharp.Testing.JavaAssertions.Equal(4, view.Read(), null);
-          global::DripSharp.Testing.JavaAssertions.Equal(5, view.Read(), null);
-          global::DripSharp.Testing.JavaAssertions.Equal((long)(3), view.Position, null);
-        } catch (global::System.Exception __dripsharpCaught_195_35_0) {
-          __dripsharpPrimary_195_35_0 = __dripsharpCaught_195_35_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(view, __dripsharpPrimary_195_35_0);
+    internal virtual void TestPositionSkip() {
+        var inputValues = new byte[] {
+            (byte)0,
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            (byte)8,
+            (byte)9,
+            (byte)10,
+        };
+        var bais = JavaCompat.NewMemoryStream(inputValues);
+        using (var randomAccessSource = new RandomAccessReadBuffer(bais)) {
+            JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
+            ((RandomAccessRead)randomAccessSource).Skip(5);
+            JavaAssertions.Equal(5, randomAccessSource.Read(), null);
+            JavaAssertions.Equal((long)6, randomAccessSource.Position, null);
         }
-      } catch (global::System.Exception __dripsharpCaught_194_37_0) {
-        __dripsharpPrimary_194_37_0 = __dripsharpCaught_194_37_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessSource,
-          __dripsharpPrimary_194_37_0);
-      }
     }
-  }
 
-  internal virtual void TestPDFBOX5111() { {
-      global::System.IO.Stream @is
-        = global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
-        "https://issues.apache.org/jira/secure/attachment/13017227/stringwidth.pdf")));
-      global::System.Exception __dripsharpPrimary_208_26_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessSource
-          = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(@is);
-        global::System.Exception __dripsharpPrimary_211_37_0 = null!;
-        try {
-          global::DripSharp.Testing.JavaAssertions.Equal((long)(34060), randomAccessSource.Length,
-            null);
-        } catch (global::System.Exception __dripsharpCaught_211_37_0) {
-          __dripsharpPrimary_211_37_0 = __dripsharpCaught_211_37_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(randomAccessSource,
-            __dripsharpPrimary_211_37_0);
+    internal virtual void TestPositionRead() {
+        var inputValues = new byte[] {
+            (byte)0,
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            (byte)8,
+            (byte)9,
+            (byte)10,
+        };
+        var bais = JavaCompat.NewMemoryStream(inputValues);
+        var randomAccessSource = new RandomAccessReadBuffer(bais);
+        JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
+        JavaAssertions.Equal(0, randomAccessSource.Read(), null);
+        JavaAssertions.Equal(1, randomAccessSource.Read(), null);
+        JavaAssertions.Equal(2, randomAccessSource.Read(), null);
+        JavaAssertions.Equal((long)3, randomAccessSource.Position, null);
+        JavaAssertions.False(randomAccessSource.IsClosed, null);
+        randomAccessSource.Dispose();
+        JavaAssertions.True(randomAccessSource.IsClosed, null);
+    }
+
+    internal virtual void TestSeekEOF() {
+        var inputValues = new byte[] {
+            (byte)0,
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            (byte)8,
+            (byte)9,
+            (byte)10,
+        };
+        var bais = JavaCompat.NewMemoryStream(inputValues);
+        var randomAccessSource = new RandomAccessReadBuffer(bais);
+        randomAccessSource.Seek(3);
+        JavaAssertions.Equal((long)3, randomAccessSource.Position, null);
+        JavaAssertions.Throws<IOException>(
+            () => randomAccessSource.Seek(-1),
+            "seek should have thrown an IOException"
+        );
+        JavaAssertions.False(randomAccessSource.IsEOF, null);
+        randomAccessSource.Seek(20);
+        JavaAssertions.True(randomAccessSource.IsEOF, null);
+        JavaAssertions.Equal(-1, randomAccessSource.Read(), null);
+        JavaAssertions.Equal(-1, randomAccessSource.Read(new byte[1], 0, 1), null);
+        randomAccessSource.Dispose();
+        JavaAssertions.Throws<IOException>(
+            () => { randomAccessSource.Read(); },
+            "checkClosed should have thrown an IOException"
+        );
+    }
+
+    internal virtual void TestPositionReadBytes() {
+        var inputValues = new byte[] {
+            (byte)0,
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            (byte)8,
+            (byte)9,
+            (byte)10,
+        };
+        var bais = JavaCompat.NewMemoryStream(inputValues);
+        using (var randomAccessSource = new RandomAccessReadBuffer(bais)) {
+            JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
+            var buffer = new byte[4];
+            ((RandomAccessRead)randomAccessSource).Read(buffer);
+            JavaAssertions.Equal(0, (int)(sbyte)buffer[0], null);
+            JavaAssertions.Equal(3, (int)(sbyte)buffer[3], null);
+            JavaAssertions.Equal((long)4, randomAccessSource.Position, null);
+            randomAccessSource.Read(buffer, 1, 2);
+            JavaAssertions.Equal(0, (int)(sbyte)buffer[0], null);
+            JavaAssertions.Equal(4, (int)(sbyte)buffer[1], null);
+            JavaAssertions.Equal(5, (int)(sbyte)buffer[2], null);
+            JavaAssertions.Equal(3, (int)(sbyte)buffer[3], null);
+            JavaAssertions.Equal((long)6, randomAccessSource.Position, null);
         }
-      } catch (global::System.Exception __dripsharpCaught_208_26_0) {
-        __dripsharpPrimary_208_26_0 = __dripsharpCaught_208_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_208_26_0);
-      }
     }
-  }
 
-  internal virtual void TestPDFBOX5158() {
-    global::DripSharp.Runtime.JavaPath path
-      = global::DripSharp.Runtime.JavaCompat.createTempFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
-      "len4096"), global::DripSharp.PdfCarton.Tests.Support.TestPath("io", ".pdf")); {
-      global::System.IO.Stream os = global::DripSharp.Runtime.JavaCompat.NewOutputStream(path);
-      global::System.Exception __dripsharpPrimary_228_27_0 = null!;
-      try {
-        global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(os, new byte[4096]);
-      } catch (global::System.Exception __dripsharpCaught_228_27_0) {
-        __dripsharpPrimary_228_27_0 = __dripsharpCaught_228_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(os, __dripsharpPrimary_228_27_0);
-      }
-    }
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(4096),
-      global::DripSharp.Runtime.JavaCompat.NewJavaFile(path).Length, null); {
-      global::System.IO.Stream @is = global::DripSharp.Runtime.JavaCompat.OpenInputStream(path);
-      global::System.Exception __dripsharpPrimary_233_26_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.IO.RandomAccessRead rar
-          = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(@is);
-        global::System.Exception __dripsharpPrimary_234_31_0 = null!;
-        try {
-          global::DripSharp.Testing.JavaAssertions.Equal(0, rar.Read(), null);
-        } catch (global::System.Exception __dripsharpCaught_234_31_0) {
-          __dripsharpPrimary_234_31_0 = __dripsharpCaught_234_31_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(rar, __dripsharpPrimary_234_31_0);
+    internal virtual void TestPositionPeek() {
+        var inputValues = new byte[] {
+            (byte)0,
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            (byte)8,
+            (byte)9,
+            (byte)10,
+        };
+        var bais = JavaCompat.NewMemoryStream(inputValues);
+        using (var randomAccessSource = new RandomAccessReadBuffer(bais)) {
+            JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
+            ((RandomAccessRead)randomAccessSource).Skip(6);
+            JavaAssertions.Equal((long)6, randomAccessSource.Position, null);
+            JavaAssertions.Equal(6, ((RandomAccessRead)randomAccessSource).Peek(), null);
+            JavaAssertions.Equal((long)6, randomAccessSource.Position, null);
         }
-      } catch (global::System.Exception __dripsharpCaught_233_26_0) {
-        __dripsharpPrimary_233_26_0 = __dripsharpCaught_233_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_233_26_0);
-      }
     }
-    global::DripSharp.Runtime.JavaCompat.DeleteIfExists(path);
-  }
 
-  internal virtual void TestPDFBOX5161() { {
-      global::DripSharp.PdfCarton.IO.RandomAccessRead rar
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(new byte[4099]));
-      global::System.Exception __dripsharpPrimary_250_31_0 = null!;
-      try {
-        byte[] buf = new byte[4096];
-        int bytesRead = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(buf);
-        global::DripSharp.Testing.JavaAssertions.Equal(4096, bytesRead, null);
-        bytesRead = rar.Read(buf, 0, 3);
-        global::DripSharp.Testing.JavaAssertions.Equal(3, bytesRead, null);
-      } catch (global::System.Exception __dripsharpCaught_250_31_0) {
-        __dripsharpPrimary_250_31_0 = __dripsharpCaught_250_31_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(rar, __dripsharpPrimary_250_31_0);
-      }
+    internal virtual void TestPositionUnreadBytes() {
+        var inputValues = new byte[] {
+            (byte)0,
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            (byte)8,
+            (byte)9,
+            (byte)10,
+        };
+        var bais = JavaCompat.NewMemoryStream(inputValues);
+        using (var randomAccessSource = new RandomAccessReadBuffer(bais)) {
+            JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
+            randomAccessSource.Read();
+            randomAccessSource.Read();
+            var readBytes = new byte[6];
+            JavaAssertions.Equal(
+                readBytes.Length,
+                ((RandomAccessRead)randomAccessSource).Read(readBytes),
+                null
+            );
+            JavaAssertions.Equal((long)8, randomAccessSource.Position, null);
+            ((RandomAccessRead)randomAccessSource).Rewind(readBytes.Length);
+            JavaAssertions.Equal((long)2, randomAccessSource.Position, null);
+            JavaAssertions.Equal(2, randomAccessSource.Read(), null);
+            JavaAssertions.Equal((long)3, randomAccessSource.Position, null);
+            randomAccessSource.Read(readBytes, 2, 4);
+            JavaAssertions.Equal((long)7, randomAccessSource.Position, null);
+            ((RandomAccessRead)randomAccessSource).Rewind(4);
+            JavaAssertions.Equal((long)3, randomAccessSource.Position, null);
+        }
     }
-  }
 
-  internal virtual void TestPDFBOX5764() {
-    int bufferSize = 4096;
-    int limit = 2048;
-    global::DripSharp.Runtime.JavaByteBuffer buffer
-      = global::DripSharp.Runtime.JavaByteBuffer.wrap(new byte[bufferSize]);
-    buffer.limit(limit); {
-      global::DripSharp.PdfCarton.IO.RandomAccessRead rar
-        = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(buffer);
-      global::System.Exception __dripsharpPrimary_272_31_0 = null!;
-      try {
-        byte[] buf = new byte[bufferSize];
-        int bytesRead = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(buf);
-        global::DripSharp.Testing.JavaAssertions.Equal(limit, bytesRead, null);
-      } catch (global::System.Exception __dripsharpCaught_272_31_0) {
-        __dripsharpPrimary_272_31_0 = __dripsharpCaught_272_31_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(rar, __dripsharpPrimary_272_31_0);
-      }
+    internal virtual void TestEmptyBuffer() {
+        using (var randomAccessSource =
+            new RandomAccessReadBuffer(new JavaByteArrayOutputStream().ToArray())
+        ) {
+            JavaAssertions.Equal(-1, randomAccessSource.Read(), null);
+            JavaAssertions.Equal(-1, ((RandomAccessRead)randomAccessSource).Peek(), null);
+            var readBytes = new byte[6];
+            JavaAssertions.Equal(-1, ((RandomAccessRead)randomAccessSource).Read(readBytes), null);
+            randomAccessSource.Seek(0);
+            JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
+            randomAccessSource.Seek(6);
+            JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
+            JavaAssertions.True(randomAccessSource.IsEOF, null);
+            JavaAssertions.Throws<IOException>(
+                () => ((RandomAccessRead)randomAccessSource).Rewind(3),
+                "seek should have thrown an IOException"
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2184989691_eb35d455a9af82c8() {
-    try {
-      this.TestEmptyBuffer();
-    } finally {
+    internal virtual void TestView() {
+        var inputValues = new byte[] {
+            (byte)0,
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            (byte)8,
+            (byte)9,
+            (byte)10,
+        };
+        var bais = JavaCompat.NewMemoryStream(inputValues);
+        using (var randomAccessSource = new RandomAccessReadBuffer(bais))
+        using (var view = randomAccessSource.CreateView(3, 5)) {
+            JavaAssertions.Equal((long)0, view.Position, null);
+            JavaAssertions.Equal(3, view.Read(), null);
+            JavaAssertions.Equal(4, view.Read(), null);
+            JavaAssertions.Equal(5, view.Read(), null);
+            JavaAssertions.Equal((long)3, view.Position, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0778918631_5dc412849264183d() {
-    try {
-      this.TestPDFBOX5111();
-    } finally {
+    internal virtual void TestPDFBOX5111() {
+        using (var @is = JavaCompat.OpenUrlStream(
+            JavaCompat.NewUri(
+                Support.TestPath(
+                    "io",
+                    "https://issues.apache.org/jira/secure/attachment/13017227/stringwidth.pdf"
+                )
+            )
+        ))
+        using (var randomAccessSource = new RandomAccessReadBuffer(@is)) {
+            JavaAssertions.Equal((long)34060, randomAccessSource.Length, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0778918762_e918f80b0c094a89() {
-    try {
-      this.TestPDFBOX5158();
-    } finally {
+    internal virtual void TestPDFBOX5158() {
+        JavaPath path = JavaCompat.createTempFile("len4096", Support.TestPath("io", ".pdf"));
+        using (Stream os = JavaCompat.NewOutputStream(path)) {
+            JavaCompat.OutputStreamWrite(os, new byte[4096]);
+        }
+        JavaAssertions.Equal((long)4096, JavaCompat.NewJavaFile(path).Length, null);
+        using (var @is = JavaCompat.OpenInputStream(path))
+        using (RandomAccessRead rar = new RandomAccessReadBuffer(@is)) {
+            JavaAssertions.Equal(0, rar.Read(), null);
+        }
+        JavaCompat.DeleteIfExists(path);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0778918786_3f669e6aa83d427a() {
-    try {
-      this.TestPDFBOX5161();
-    } finally {
+    internal virtual void TestPDFBOX5161() {
+        using (RandomAccessRead rar =
+            new RandomAccessReadBuffer(JavaCompat.NewMemoryStream(new byte[4099]))
+        ) {
+            var buf = new byte[4096];
+            var bytesRead = rar.Read(buf);
+            JavaAssertions.Equal(4096, bytesRead, null);
+            bytesRead = rar.Read(buf, 0, 3);
+            JavaAssertions.Equal(3, bytesRead, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0778924555_9987abeb901799a8() {
-    try {
-      this.TestPDFBOX5764();
-    } finally {
+    internal virtual void TestPDFBOX5764() {
+        int bufferSize = 4096;
+        int limit = 2048;
+        var buffer = JavaByteBuffer.wrap(new byte[bufferSize]);
+        buffer.limit(limit);
+        using (RandomAccessRead rar = new RandomAccessReadBuffer(buffer)) {
+            var buf = new byte[bufferSize];
+            var bytesRead = rar.Read(buf);
+            JavaAssertions.Equal(limit, bytesRead, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3212513238_a3fe487edbf3cea0() {
-    try {
-      this.TestPositionPeek();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2184989691_eb35d455a9af82c8() {
+        try {
+            TestEmptyBuffer();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3212572689_5b8046109835ac2e() {
-    try {
-      this.TestPositionRead();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0778918631_5dc412849264183d() {
+        try {
+            TestPDFBOX5111();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0136067802_14bca0f49b9d235b() {
-    try {
-      this.TestPositionReadBytes();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0778918762_e918f80b0c094a89() {
+        try {
+            TestPDFBOX5158();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3212608506_cd7745e2063fbaf8() {
-    try {
-      this.TestPositionSkip();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0778918786_3f669e6aa83d427a() {
+        try {
+            TestPDFBOX5161();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1224508193_e133a5224541192b() {
-    try {
-      this.TestPositionUnreadBytes();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0778924555_9987abeb901799a8() {
+        try {
+            TestPDFBOX5764();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3726669426_2e19c1329933fb3b() {
-    try {
-      this.TestSeekEOF();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3212513238_a3fe487edbf3cea0() {
+        try {
+            TestPositionPeek();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1000757847_2ea0c62c2ee3901e() {
-    try {
-      this.TestView();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3212572689_5b8046109835ac2e() {
+        try {
+            TestPositionRead();
+        } finally { }
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_0136067802_14bca0f49b9d235b() {
+        try {
+            TestPositionReadBytes();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3212608506_cd7745e2063fbaf8() {
+        try {
+            TestPositionSkip();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1224508193_e133a5224541192b() {
+        try {
+            TestPositionUnreadBytes();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3726669426_2e19c1329933fb3b() {
+        try {
+            TestSeekEOF();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1000757847_2ea0c62c2ee3901e() {
+        try {
+            TestView();
+        } finally { }
+    }
 }

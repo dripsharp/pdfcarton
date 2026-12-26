@@ -18,22 +18,22 @@ using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
 using DripSharp.PdfCarton.PdModel.Interactive.Form;
 using DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 
-internal static class Program
-{
-    private static readonly List<string> Observations = new();
-    private static string exchange = null!;
-    private static string fixtures = null!;
+static class Program {
+    static readonly List<string> Observations = new();
+    static string exchange = null!;
+    static string fixtures = null!;
 
-    private static int Main(string[] args)
-    {
-        try
-        {
-            if (args.Length is < 3 or > 4)
+    static int Main(string[] args) {
+        try {
+            if (args.Length is < 3 or > 4) {
                 throw new ArgumentException(
                     "Expected output trace, exchange directory, fixture directory, "
-                    + "and optional --write-only.");
-            if (args.Length == 4 && args[3] != "--write-only")
+                        + "and optional --write-only."
+                );
+            }
+            if (args.Length == 4 && args[3] != "--write-only") {
                 throw new ArgumentException("The only supported probe mode is --write-only.");
+            }
 
             var output = args[0];
             exchange = args[1];
@@ -41,8 +41,9 @@ internal static class Program
             Directory.CreateDirectory(exchange);
 
             WriteRepresentative(Path.Combine(exchange, "dotnet-interaction.pdf"));
-            if (args.Length == 4)
+            if (args.Length == 4) {
                 return 0;
+            }
 
             ObserveFormModel();
             ObserveFormImportExport();
@@ -54,21 +55,17 @@ internal static class Program
             ObserveDestinationsAndOutlines();
             ObservePageLabels();
             ObserveAttachments();
-            ObserveCrossRuntimeReopen(
-                Path.Combine(exchange, "java-interaction.pdf"));
+            ObserveCrossRuntimeReopen(Path.Combine(exchange, "java-interaction.pdf"));
 
             File.WriteAllLines(output, Observations, new UTF8Encoding(false));
             return 0;
-        }
-        catch (Exception error)
-        {
+        } catch (Exception error) {
             Console.Error.WriteLine(error);
             return 1;
         }
     }
 
-    private static void WriteRepresentative(string path)
-    {
+    static void WriteRepresentative(string path) {
         using var document = new PDDocument();
         var first = new PDPage(PDRectangle.A4);
         var second = new PDPage(new PDRectangle(400, 300));
@@ -92,7 +89,8 @@ internal static class Program
         choice.PartialName = "customer-plan";
         choice.SetOptions(
             new List<string> { "basic", "pro" },
-            new List<string> { "Basic", "Professional" });
+            new List<string> { "Basic", "Professional" }
+        );
         AddWidget(choice, first, new PDRectangle(40, 660, 180, 24));
         choice.SetValue("pro");
         form.Fields = new List<PDField> { text, choice };
@@ -109,8 +107,7 @@ internal static class Program
         var uri = new PDActionURI();
         uri.URI = "https://pdfbox.apache.org/";
         uri.ShouldTrackMousePosition = true;
-        var chainedScript =
-            new PDActionJavaScript("app.alert('stored, not executed');");
+        var chainedScript = new PDActionJavaScript("app.alert('stored, not executed');");
         uri.Next = new List<PDAction> { chainedScript };
         var link = new PDAnnotationLink();
         link.Rectangle = new PDRectangle(40, 560, 220, 24);
@@ -138,8 +135,7 @@ internal static class Program
         var appearance = new PDAppearanceStream(document);
         appearance.BBox = new PDRectangle(80, 60);
         appearance.Resources = new PDResources();
-        using (var stream = appearance.COSObject.CreateOutputStream())
-        {
+        using (var stream = appearance.COSObject.CreateOutputStream()) {
             var bytes = Encoding.ASCII.GetBytes("0 0 80 60 re S\n");
             stream.Write(bytes, 0, bytes.Length);
         }
@@ -154,23 +150,16 @@ internal static class Program
         xyz.Top = 250;
         xyz.Zoom = 1.25f;
         var destinations = new PDDestinationNameTreeNode();
-        destinations.Names = new SortedDictionary<string, PDPageDestination>
-            {
-                ["chapter.two"] = xyz
-            };
+        destinations.Names = new SortedDictionary<string, PDPageDestination> { ["chapter.two"] = xyz };
 
-        var namedScript =
-            new PDActionJavaScript("this.print({bUI:false});");
+        var namedScript = new PDActionJavaScript("this.print({bUI:false});");
         var scripts = new PDJavascriptNameTreeNode();
-        scripts.Names = new SortedDictionary<string, PDActionJavaScript>
-            {
-                ["print.silent"] = namedScript
-            };
+        scripts.Names = new SortedDictionary<string, PDActionJavaScript> {
+            ["print.silent"] = namedScript,
+        };
 
-        var attachmentBytes =
-            Encoding.UTF8.GetBytes("PdfCarton representative attachment\n");
-        var embedded =
-            new PDEmbeddedFile(document, new MemoryStream(attachmentBytes));
+        var attachmentBytes = Encoding.UTF8.GetBytes("PdfCarton representative attachment\n");
+        var embedded = new PDEmbeddedFile(document, new MemoryStream(attachmentBytes));
         embedded.Subtype = "text/plain";
         embedded.Size = attachmentBytes.Length;
         embedded.CheckSum = "0123456789abcdef";
@@ -183,10 +172,9 @@ internal static class Program
         specification.EmbeddedFile = embedded;
         specification.EmbeddedFileUnicode = embedded;
         var embeddedFiles = new PDEmbeddedFilesNameTreeNode();
-        embeddedFiles.Names = new SortedDictionary<string, PDComplexFileSpecification>
-            {
-                ["contract.txt"] = specification
-            };
+        embeddedFiles.Names = new SortedDictionary<string, PDComplexFileSpecification> {
+            ["contract.txt"] = specification,
+        };
 
         var names = new PDDocumentNameDictionary(catalog);
         names.Dests = destinations;
@@ -243,37 +231,28 @@ internal static class Program
         document.Save(new FileInfo(path), CompressParameters.NoCompression);
     }
 
-    private static void AddWidget(
-        PDField field,
-        PDPage page,
-        PDRectangle rectangle)
-    {
+    static void AddWidget(PDField field, PDPage page, PDRectangle rectangle) {
         var widget = field.Widgets[0];
         widget.Rectangle = rectangle;
         widget.Page = page;
         page.Annotations.Add(widget);
     }
 
-    private static void ObserveFormModel()
-    {
+    static void ObserveFormModel() {
         using (var document = Loader.LoadPDF(
-                   new FileInfo(Fixture(
-                       "org/apache/pdfbox/pdmodel/interactive/form/"
-                       + "MultilineFields.pdf"))))
-        {
+            new FileInfo(
+                Fixture("org/apache/pdfbox/pdmodel/interactive/form/" + "MultilineFields.pdf")
+            )
+        )) {
             var form = document.DocumentCatalog.AcroForm;
             var fields = new List<string>();
             var widgets = 0;
             var widgetAppearances = 0;
-            foreach (var field in form.FieldTree)
-            {
-                fields.Add(
-                    Render(field.FullyQualifiedName)
-                    + ":"
-                    + field.GetType().Name);
+            foreach (var field in form.FieldTree) {
+                fields.Add(Render(field.FullyQualifiedName) + ":" + field.GetType().Name);
                 widgets += field.Widgets.Count;
-                widgetAppearances += field.Widgets.Count(
-                    widget => widget.GetNormalAppearanceStream() is not null);
+                widgetAppearances +=
+                    field.Widgets.Count(widget => widget.GetNormalAppearanceStream() is not null);
             }
             fields.Sort(StringComparer.Ordinal);
             Observe(
@@ -286,11 +265,11 @@ internal static class Program
                 fields[0],
                 fields[^1],
                 form.DefaultAppearance,
-                form.NeedAppearances);
+                form.NeedAppearances
+            );
         }
 
-        using (var document = new PDDocument())
-        {
+        using (var document = new PDDocument()) {
             document.AddPage(new PDPage());
             var form = new PDAcroForm(document);
             form.SetNeedAppearances(true);
@@ -309,7 +288,8 @@ internal static class Program
             choice.PartialName = "invoice-status";
             choice.SetOptions(
                 new List<string> { "new", "paid" },
-                new List<string> { "New", "Paid" });
+                new List<string> { "New", "Paid" }
+            );
             choice.SetValue("paid");
             form.Fields = new List<PDField> { text, choice };
             form.CalcOrder = new List<PDField> { choice, text };
@@ -326,16 +306,15 @@ internal static class Program
                 text.MaxLen,
                 choice.HasSeparateExportAndDisplayValues,
                 JoinFields(form.CalcOrder),
-                form.IsCachingFields);
+                form.IsCachingFields
+            );
         }
     }
 
-    private static void ObserveFormImportExport()
-    {
+    static void ObserveFormImportExport() {
         var fdfPath = Path.Combine(exchange, "dotnet-export.fdf");
         var xfdfPath = Path.Combine(exchange, "dotnet-export.xfdf");
-        using (var document = new PDDocument())
-        {
+        using (var document = new PDDocument()) {
             document.AddPage(new PDPage());
             var form = new PDAcroForm(document);
             form.SetNeedAppearances(true);
@@ -361,9 +340,8 @@ internal static class Program
                 fields[0].Value,
                 text.Value,
                 new FileInfo(fdfPath).Length > 0,
-                File.ReadAllText(xfdfPath).Contains(
-                    "account-owner",
-                    StringComparison.Ordinal));
+                File.ReadAllText(xfdfPath).Contains("account-owner", StringComparison.Ordinal)
+            );
         }
         using var loadedFdf = Loader.LoadFDF(new FileInfo(fdfPath));
         using var loadedXfdf = Loader.LoadXFDF(new FileInfo(xfdfPath));
@@ -373,26 +351,22 @@ internal static class Program
             loadedFdf.Catalog.FDF.Fields.Count,
             loadedFdf.Catalog.FDF.Fields[0].Value,
             loadedXfdf.Catalog.FDF.Fields.Count,
-            loadedXfdf.Catalog.FDF.Fields[0].Value);
+            loadedXfdf.Catalog.FDF.Fields[0].Value
+        );
     }
 
-    private static void ObserveFlatten()
-    {
-        var source = Fixture(
-            "org/apache/pdfbox/pdmodel/interactive/form/MultilineFields.pdf");
+    static void ObserveFlatten() {
+        var source = Fixture("org/apache/pdfbox/pdmodel/interactive/form/MultilineFields.pdf");
         var flattened = Path.Combine(exchange, "dotnet-flattened.pdf");
         int beforeFields;
         int beforeAnnotations;
-        using (var document = Loader.LoadPDF(new FileInfo(source)))
-        {
+        using (var document = Loader.LoadPDF(new FileInfo(source))) {
             var form = document.DocumentCatalog.AcroForm;
             beforeFields = form.Fields.Count;
             beforeAnnotations = document.GetPage(0).Annotations.Count;
             var field = form.GetField("AlignLeft-Filled");
             form.Flatten(new List<PDField> { field }, false);
-            document.Save(
-                new FileInfo(flattened),
-                CompressParameters.NoCompression);
+            document.Save(new FileInfo(flattened), CompressParameters.NoCompression);
             Observe(
                 "form-flatten",
                 "focused-upstream-field",
@@ -400,23 +374,22 @@ internal static class Program
                 form.Fields.Count,
                 form.GetField("AlignLeft-Filled") is null,
                 beforeAnnotations,
-                document.GetPage(0).Annotations.Count);
+                document.GetPage(0).Annotations.Count
+            );
         }
         using var reopened = Loader.LoadPDF(new FileInfo(flattened));
         Observe(
             "form-flatten",
             "serialization-reopen",
             reopened.DocumentCatalog.AcroForm.Fields.Count,
-            reopened.DocumentCatalog.AcroForm
-                .GetField("AlignLeft-Filled") is null,
+            reopened.DocumentCatalog.AcroForm.GetField("AlignLeft-Filled") is null,
             reopened.GetPage(0).Annotations.Count,
-            CountContentStreams(reopened.GetPage(0)));
+            CountContentStreams(reopened.GetPage(0))
+        );
     }
 
-    private static void ObserveMalformedForms()
-    {
-        using (var document = new PDDocument())
-        {
+    static void ObserveMalformedForms() {
+        using (var document = new PDDocument()) {
             var form = new PDAcroForm(document);
             document.DocumentCatalog.AcroForm = form;
             form.COSObject.RemoveItem(COSName.Fields);
@@ -425,12 +398,12 @@ internal static class Program
                 "missing-required-fields",
                 form.Fields is not null,
                 form.Fields!.Count == 0,
-                form.GetField("missing") is null);
+                form.GetField("missing") is null
+            );
         }
 
         string invalidType;
-        using (var document = new PDDocument())
-        {
+        using (var document = new PDDocument()) {
             var dictionary = new COSDictionary();
             var fields = new COSArray();
             var field = new COSDictionary();
@@ -443,8 +416,7 @@ internal static class Program
         }
 
         string invalidAppearance;
-        using (var document = new PDDocument())
-        {
+        using (var document = new PDDocument()) {
             var page = new PDPage();
             document.AddPage(page);
             var form = new PDAcroForm(document);
@@ -461,28 +433,29 @@ internal static class Program
             "form-malformed",
             "unknown-type-and-bad-appearance",
             invalidType,
-            invalidAppearance);
+            invalidAppearance
+        );
     }
 
-    private static void ObserveAnnotationFixture()
-    {
+    static void ObserveAnnotationFixture() {
         using var document = Loader.LoadPDF(
-            new FileInfo(Fixture(
-                "org/apache/pdfbox/pdmodel/interactive/annotation/"
-                + "AnnotationTypes.pdf")));
+            new FileInfo(
+                Fixture("org/apache/pdfbox/pdmodel/interactive/annotation/" + "AnnotationTypes.pdf")
+            )
+        );
         var subtypes = new SortedDictionary<string, int>(StringComparer.Ordinal);
         var appearances = 0;
         var borderStyles = 0;
-        foreach (var page in document.Pages)
-        {
-            foreach (var annotation in page.Annotations)
-            {
+        foreach (var page in document.Pages) {
+            foreach (var annotation in page.Annotations) {
                 var subtype = Render(annotation.Subtype);
                 subtypes[subtype] = subtypes.GetValueOrDefault(subtype) + 1;
-                if (annotation.GetNormalAppearanceStream() is not null)
+                if (annotation.GetNormalAppearanceStream() is not null) {
                     appearances++;
-                if (annotation.COSObject.ContainsKey(COSName.Bs))
+                }
+                if (annotation.COSObject.ContainsKey(COSName.Bs)) {
                     borderStyles++;
+                }
             }
         }
         Observe(
@@ -492,11 +465,11 @@ internal static class Program
             subtypes.Values.Sum(),
             JoinCounts(subtypes),
             appearances,
-            borderStyles);
+            borderStyles
+        );
     }
 
-    private static void ObserveAnnotationModel()
-    {
+    static void ObserveAnnotationModel() {
         var text = new PDAnnotationText();
         text.Contents = "A note";
         text.Name = PDAnnotationText.NameKey;
@@ -538,10 +511,10 @@ internal static class Program
             link.QuadPoints.Length,
             ((PDActionURI)link.Action).URI,
             PDAnnotation.CreateAnnotation(text.COSObject).GetType().Name,
-            PDAnnotation.CreateAnnotation(link.COSObject).GetType().Name);
+            PDAnnotation.CreateAnnotation(link.COSObject).GetType().Name
+        );
 
-        var supported = new List<PDAnnotation>
-        {
+        var supported = new List<PDAnnotation> {
             new PDAnnotationFileAttachment(),
             new PDAnnotationLine(),
             new PDAnnotationLink(),
@@ -560,14 +533,12 @@ internal static class Program
             new PDAnnotationWidget(),
             new PDAnnotationFreeText(),
             new PDAnnotationCaret(),
-            new PDAnnotationSound()
+            new PDAnnotationSound(),
         };
-        var factoryTypes = supported.Select(annotation =>
-            annotation.Subtype
+        var factoryTypes = supported.Select(annotation => annotation.Subtype
             + ":"
-            + PDAnnotation.CreateAnnotation(annotation.COSObject)
-                .GetType()
-                .Name);
+            + PDAnnotation.CreateAnnotation(annotation.COSObject).GetType().Name
+        );
         var unsupported = new COSDictionary();
         unsupported.SetName(COSName.Subtype, "3D");
         Observe(
@@ -576,8 +547,8 @@ internal static class Program
             supported.Count,
             string.Join(",", factoryTypes),
             PDAnnotation.CreateAnnotation(unsupported).GetType().Name,
-            FailureCategory(
-                () => PDAnnotation.CreateAnnotation(new COSString("bad"))));
+            FailureCategory(() => PDAnnotation.CreateAnnotation(new COSString("bad")))
+        );
 
         using var document = new PDDocument();
         var stream = new PDAppearanceStream(document);
@@ -595,11 +566,11 @@ internal static class Program
             entry.IsSubDictionary,
             entry.AppearanceStream.BBox.Width,
             entry.AppearanceStream.BBox.Height,
-            square.GetNormalAppearanceStream() is not null);
+            square.GetNormalAppearanceStream() is not null
+        );
     }
 
-    private static void ObserveActions()
-    {
+    static void ObserveActions() {
         var fit = new PDPageFitDestination();
         fit.PageNumber = 2;
         fit.FitBoundingBox = true;
@@ -628,8 +599,7 @@ internal static class Program
         hide.H = true;
         uri.Next = new List<PDAction> { javascript, named };
 
-        var actions = new List<PDAction>
-        {
+        var actions = new List<PDAction> {
             goTo,
             uri,
             javascript,
@@ -637,15 +607,15 @@ internal static class Program
             launch,
             reset,
             submit,
-            hide
+            hide,
         };
         var reconstructed = actions
-            .Select(action =>
-                ((object)PDActionFactory.CreateAction(action.COSObject))
+            .Select(action => ((object)PDActionFactory.CreateAction(action.COSObject))
                     .GetType()
                     .Name
                 + ":"
-                + action.SubType)
+                + action.SubType
+            )
             .ToList();
         Observe(
             "action",
@@ -665,28 +635,27 @@ internal static class Program
             reset.Flags,
             reset.Fields.Count,
             submit.Flags,
-            hide.H);
+            hide.H
+        );
 
         var fdfJavaScript = new FDFJavaScript();
         fdfJavaScript.Before = "beforeImport();";
         fdfJavaScript.After = "afterImport();";
-        fdfJavaScript.Doc = new Dictionary<string, PDActionJavaScript>
-            {
-                ["validate"] = new PDActionJavaScript("validate();")
-            };
+        fdfJavaScript.Doc = new Dictionary<string, PDActionJavaScript> {
+            ["validate"] = new PDActionJavaScript("validate();"),
+        };
         Observe(
             "javascript",
             "fdf-model",
             fdfJavaScript.Before,
             fdfJavaScript.After,
             fdfJavaScript.Doc.Count,
-            !fdfJavaScript.Doc.ContainsKey("validate"));
+            !fdfJavaScript.Doc.ContainsKey("validate")
+        );
     }
 
-    private static void ObserveDestinationsAndOutlines()
-    {
-        using (var document = new PDDocument())
-        {
+    static void ObserveDestinationsAndOutlines() {
+        using (var document = new PDDocument()) {
             var first = new PDPage();
             var second = new PDPage();
             document.AddPage(first);
@@ -697,12 +666,8 @@ internal static class Program
             xyz.Top = 700;
             xyz.Zoom = 1.5f;
             var tree = new PDDestinationNameTreeNode();
-            tree.Names = new Dictionary<string, PDPageDestination>
-                {
-                    ["target"] = xyz
-                };
-            var names = new PDDocumentNameDictionary(
-                document.DocumentCatalog);
+            tree.Names = new Dictionary<string, PDPageDestination> { ["target"] = xyz };
+            var names = new PDDocumentNameDictionary(document.DocumentCatalog);
             names.Dests = tree;
             document.DocumentCatalog.Names = names;
 
@@ -730,14 +695,16 @@ internal static class Program
                 tree.GetValue("target").RetrievePageNumber(),
                 document.DocumentCatalog
                     .FindNamedDestinationPage(new PDNamedDestination("target"))
-                    .RetrievePageNumber());
+                    .RetrievePageNumber()
+            );
             Observe(
                 "named-destination",
                 "name-tree-limits-and-lookup",
                 tree.Names.Count,
                 tree.LowerLimit,
                 tree.UpperLimit,
-                tree.GetValue("missing") is null);
+                tree.GetValue("missing") is null
+            );
             Observe(
                 "outline",
                 "mutation-and-resolution",
@@ -748,13 +715,13 @@ internal static class Program
                 root.IsBold,
                 root.FirstChild.Title,
                 document.Pages.IndexOf(root.FindDestinationPage(document)),
-                document.Pages.IndexOf(child.FindDestinationPage(document)));
+                document.Pages.IndexOf(child.FindDestinationPage(document))
+            );
         }
 
-        using (var document = Loader.LoadPDF(
-                   new FileInfo(Fixture(
-                       "org/apache/pdfbox/pdmodel/with_outline.pdf"))))
-        {
+        using (var document =
+            Loader.LoadPDF(new FileInfo(Fixture("org/apache/pdfbox/pdmodel/with_outline.pdf")))
+        ) {
             var outline = document.DocumentCatalog.DocumentOutline;
             var titles = new List<string>();
             CollectOutlineTitles(outline.FirstChild, titles);
@@ -763,16 +730,16 @@ internal static class Program
                 "upstream-fixture",
                 titles.Count,
                 string.Join(",", titles),
-                outline.FirstChild.FindDestinationPage(document) is not null);
+                outline.FirstChild.FindDestinationPage(document) is not null
+            );
         }
     }
 
-    private static void ObservePageLabels()
-    {
-        using (var document = new PDDocument())
-        {
-            for (var i = 0; i < 5; i++)
+    static void ObservePageLabels() {
+        using (var document = new PDDocument()) {
+            for (var i = 0; i < 5; i++) {
                 document.AddPage(new PDPage());
+            }
             var labels = new PDPageLabels(document);
             var front = new PDPageLabelRange();
             front.Style = PDPageLabelRange.StyleRomanLower;
@@ -790,13 +757,13 @@ internal static class Program
                 labels.PageRangeCount,
                 Join(labels.GetLabelsByPageIndices()),
                 RenderIntegerSet(labels.PageIndices),
-                labels.GetPageIndicesByLabels()["P-10"]);
+                labels.GetPageIndicesByLabels()["P-10"]
+            );
         }
 
         using (var document = Loader.LoadPDF(
-                   new FileInfo(Fixture(
-                       "org/apache/pdfbox/pdmodel/test_pagelabels.pdf"))))
-        {
+            new FileInfo(Fixture("org/apache/pdfbox/pdmodel/test_pagelabels.pdf"))
+        )) {
             var labels = document.DocumentCatalog.PageLabels;
             var rendered = labels.GetLabelsByPageIndices();
             Observe(
@@ -807,33 +774,31 @@ internal static class Program
                 rendered.Length,
                 rendered[0],
                 rendered[^1],
-                RenderIntegerSet(labels.PageIndices));
+                RenderIntegerSet(labels.PageIndices)
+            );
         }
     }
 
-    private static void ObserveAttachments()
-    {
+    static void ObserveAttachments() {
         using (var document = Loader.LoadPDF(
-                   new FileInfo(Fixture(
-                       "org/apache/pdfbox/pdmodel/common/"
-                       + "testPDF_multiFormatEmbFiles.pdf"))))
-        {
-            var tree =
-                document.DocumentCatalog.Names.EmbeddedFiles;
+            new FileInfo(
+                Fixture("org/apache/pdfbox/pdmodel/common/" + "testPDF_multiFormatEmbFiles.pdf")
+            )
+        )) {
+            var tree = document.DocumentCatalog.Names.EmbeddedFiles;
             var kids = tree.Kids?.Count ?? 0;
             var names = new List<string>();
             var variants = 0;
-            if (tree.Names is { } rootNames)
+            if (tree.Names is { } rootNames) {
                 names.AddRange(rootNames.Keys);
-            if (tree.Kids is { } childNodes)
-            {
-                foreach (var kid in childNodes)
-                {
-                    if (kid.Names is not { } childNames)
+            }
+            if (tree.Kids is { } childNodes) {
+                foreach (var kid in childNodes) {
+                    if (kid.Names is not { } childNames) {
                         continue;
+                    }
                     names.AddRange(childNames.Keys);
-                    foreach (var specification in childNames.Values)
-                    {
+                    foreach (var specification in childNames.Values) {
                         variants += specification.EmbeddedFile is not null ? 1 : 0;
                         variants += specification.EmbeddedFileMac is not null ? 1 : 0;
                         variants += specification.EmbeddedFileDos is not null ? 1 : 0;
@@ -848,14 +813,13 @@ internal static class Program
                 kids,
                 names.Count,
                 string.Join(",", names),
-                variants);
+                variants
+            );
         }
 
-        using (var document = new PDDocument())
-        {
+        using (var document = new PDDocument()) {
             var bytes = Encoding.UTF8.GetBytes("attachment-data");
-            var embedded =
-                new PDEmbeddedFile(document, new MemoryStream(bytes));
+            var embedded = new PDEmbeddedFile(document, new MemoryStream(bytes));
             embedded.Subtype = "text/plain";
             embedded.Size = bytes.Length;
             embedded.CheckSum = "checksum";
@@ -877,13 +841,12 @@ internal static class Program
                 specification.EmbeddedFile.Subtype,
                 specification.EmbeddedFile.Size,
                 specification.EmbeddedFile.CheckSum,
-                Encoding.UTF8.GetString(
-                    ToUnsigned(specification.EmbeddedFile.ToByteArray())));
+                Encoding.UTF8.GetString(ToUnsigned(specification.EmbeddedFile.ToByteArray()))
+            );
         }
     }
 
-    private static void ObserveCrossRuntimeReopen(string path)
-    {
+    static void ObserveCrossRuntimeReopen(string path) {
         using var document = Loader.LoadPDF(new FileInfo(path));
         var catalog = document.DocumentCatalog;
         var form = catalog.AcroForm;
@@ -891,24 +854,21 @@ internal static class Program
         var names = catalog.Names;
         var destination = names.Dests.GetValue("chapter.two");
         var namedScript = names.JavaScript.GetValue("print.silent");
-        var specification =
-            names.EmbeddedFiles.GetValue("contract.txt");
+        var specification = names.EmbeddedFiles.GetValue("contract.txt");
         var outline = catalog.DocumentOutline;
         var chapter = outline.FirstChild;
         var thread = catalog.Threads[0];
         var firstBead = thread.FirstBead;
         var annotations = document.GetPage(0).Annotations;
         var subtypes = new SortedDictionary<string, int>(StringComparer.Ordinal);
-        foreach (var annotation in annotations)
-        {
+        foreach (var annotation in annotations) {
             var subtype = annotation.Subtype;
             subtypes[subtype] = subtypes.GetValueOrDefault(subtype) + 1;
         }
         var formAppearances = 0;
-        foreach (var field in form.FieldTree)
-        {
-            formAppearances += field.Widgets.Count(
-                widget => widget.GetNormalAppearanceStream() is not null);
+        foreach (var field in form.FieldTree) {
+            formAppearances +=
+                field.Widgets.Count(widget => widget.GetNormalAppearanceStream() is not null);
         }
 
         Observe(
@@ -933,21 +893,18 @@ internal static class Program
             firstBead.NextBead!.PreviousBead is not null,
             specification.FileUnicode,
             specification.EmbeddedFile.Size,
-            Encoding.UTF8.GetString(
-                    ToUnsigned(specification.EmbeddedFile.ToByteArray()))
-                .Trim());
-        var link = (PDAnnotationLink)annotations.First(
-            annotation => annotation is PDAnnotationLink);
+            Encoding.UTF8.GetString(ToUnsigned(specification.EmbeddedFile.ToByteArray())).Trim()
+        );
+        var link = (PDAnnotationLink)annotations.First(annotation => annotation is PDAnnotationLink);
         Observe(
             "javascript",
             "stored-without-execution",
             openAction.Action,
             names.JavaScript.Names.Count,
             namedScript.Action,
-            ((PDActionJavaScript)((PDActionURI)link.Action).Next[0])
-                .Action);
-        var square = (PDAnnotationSquare)annotations.First(
-            annotation => annotation is PDAnnotationSquare);
+            ((PDActionJavaScript)((PDActionURI)link.Action).Next[0]).Action
+        );
+        var square = (PDAnnotationSquare)annotations.First(annotation => annotation is PDAnnotationSquare);
         Observe(
             "annotation-appearance",
             "serialization-reopen",
@@ -956,7 +913,8 @@ internal static class Program
             square.GetNormalAppearanceStream().BBox.Height,
             square.BorderEffect.Style,
             square.BorderEffect.Intensity,
-            Join(square.RectDifferences));
+            Join(square.RectDifferences)
+        );
         Observe(
             "thread",
             "serialization-reopen",
@@ -965,104 +923,85 @@ internal static class Program
             document.Pages.IndexOf(firstBead.Page),
             document.Pages.IndexOf(firstBead.NextBead.Page),
             firstBead.Rectangle.Width,
-            firstBead.NextBead.Rectangle.Height);
+            firstBead.NextBead.Rectangle.Height
+        );
         Observe(
             "named-destination",
             "serialization-reopen",
             names.Dests.Names.Count,
             names.Dests.LowerLimit,
             names.Dests.UpperLimit,
-            destination.RetrievePageNumber());
+            destination.RetrievePageNumber()
+        );
     }
 
-    private static void CollectOutlineTitles(
-        PDOutlineItem? item,
-        ICollection<string> titles)
-    {
-        for (var current = item; current is not null; current = current.NextSibling)
-        {
+    static void CollectOutlineTitles(PDOutlineItem? item, ICollection<string> titles) {
+        for (var current = item; current is not null; current = current.NextSibling) {
             titles.Add(current.Title);
-            if (current.FirstChild is { } child)
+            if (current.FirstChild is { } child) {
                 CollectOutlineTitles(child, titles);
+            }
         }
     }
 
-    private static int CountContentStreams(PDPage page) => page.GetContentStreams().Count;
+    static int CountContentStreams(PDPage page) => page.GetContentStreams().Count;
 
-    private static DateTimeOffset FixedCalendar() =>
-        new(2020, 5, 4, 3, 2, 1, TimeSpan.FromHours(-7));
+    static DateTimeOffset FixedCalendar() => new(2020, 5, 4, 3, 2, 1, TimeSpan.FromHours(-7));
 
-    private static string Fixture(string relative) =>
+    static string Fixture(string relative) =>
         Path.Combine(fixtures, relative.Replace('/', Path.DirectorySeparatorChar));
 
-    private static string JoinFields(IList<PDField> fields) =>
+    static string JoinFields(IList<PDField> fields) =>
         string.Join(",", fields.Select(field => field.FullyQualifiedName));
 
-    private static string JoinCounts(IEnumerable<KeyValuePair<string, int>> counts) =>
+    static string JoinCounts(IEnumerable<KeyValuePair<string, int>> counts) =>
         string.Join(",", counts.Select(entry => $"{entry.Key}={entry.Value}"));
 
-    private static string Join(IEnumerable<string> values) =>
-        string.Join(",", values.Select(Render));
+    static string Join(IEnumerable<string> values) => string.Join(",", values.Select(Render));
 
-    private static string Join(IEnumerable<float> values) =>
+    static string Join(IEnumerable<float> values) =>
         string.Join(",", values.Select(value => Render(value)));
 
-    private static string RenderIntegerSet(IEnumerable<int> values) =>
+    static string RenderIntegerSet(IEnumerable<int> values) =>
         "[" + string.Join(", ", values) + "]";
 
-    private static string FailureCategory(Action action)
-    {
-        try
-        {
+    static string FailureCategory(Action action) {
+        try {
             action();
             return "none";
-        }
-        catch (ArgumentException)
-        {
+        } catch (ArgumentException) {
             return "argument";
-        }
-        catch (NotSupportedException)
-        {
+        } catch (NotSupportedException) {
             return "unsupported";
-        }
-        catch (IOException)
-        {
+        } catch (IOException) {
             return "io";
-        }
-        catch (NullReferenceException)
-        {
+        } catch (NullReferenceException) {
             return "null";
-        }
-        catch
-        {
+        } catch {
             return "other";
         }
     }
 
-    private static byte[] ToUnsigned(byte[] bytes)
-    {
+    static byte[] ToUnsigned(byte[] bytes) {
         var unsigned = new byte[bytes.Length];
         Buffer.BlockCopy(bytes, 0, unsigned, 0, bytes.Length);
         return unsigned;
     }
 
-    private static void Observe(string family, string id, params object?[] values)
-    {
+    static void Observe(string family, string id, params object?[] values) {
         var rendered = string.Join("|", values.Select(Render));
         Observations.Add($"{family}\t{id}\t{rendered}");
     }
 
-    private static string Render(object? value) =>
-        value switch
-        {
-            null => "null",
-            bool boolean => boolean ? "true" : "false",
-            float number => number.ToString("0.0####", CultureInfo.InvariantCulture),
-            double number => number.ToString("0.0####", CultureInfo.InvariantCulture),
-            IFormattable formattable =>
-                formattable.ToString(null, CultureInfo.InvariantCulture)
-                    .Replace('\t', ' ')
-                    .Replace('\n', ' '),
-            _ => value.ToString()!.Replace('\t', ' ').Replace('\n', ' ')
-        };
+    static string Render(object? value) => value switch {
+        null => "null",
+        bool boolean => boolean ? "true" : "false",
+        float number => number.ToString("0.0####", CultureInfo.InvariantCulture),
+        double number => number.ToString("0.0####", CultureInfo.InvariantCulture),
+        IFormattable formattable => formattable
+            .ToString(null, CultureInfo.InvariantCulture)
+            .Replace('\t', ' ')
+            .Replace('\n', ' '),
+        _ => value.ToString()!.Replace('\t', ' ').Replace('\n', ' '),
+    };
 }

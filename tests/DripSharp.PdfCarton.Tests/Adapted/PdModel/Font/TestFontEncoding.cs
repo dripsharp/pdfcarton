@@ -2,93 +2,82 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.PdModel.Font.Encodings;
+using DripSharp.PdfCarton.Text;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Font;
 
 public class TestFontEncoding {
-  internal virtual void TestAdd() {
-    int codeForSpace
-      = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.PdModel.Font.Encodings.WinAnsiEncoding.Instance.NameToCodeMap,
-      "space"));
-    global::DripSharp.Testing.JavaAssertions.Equal(32, codeForSpace, null);
-    codeForSpace
-      = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.PdModel.Font.Encodings.MacRomanEncoding.Instance.NameToCodeMap,
-      "space"));
-    global::DripSharp.Testing.JavaAssertions.Equal(32, codeForSpace, null);
-  }
-
-  internal virtual void TestOverwrite() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dictEncodingDict
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    dictEncodingDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
-      global::DripSharp.PdfCarton.Cos.COSName.Encoding);
-    dictEncodingDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.BaseEncoding,
-      global::DripSharp.PdfCarton.Cos.COSName.WinAnsiEncoding);
-    global::DripSharp.PdfCarton.Cos.COSArray differences
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    differences.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(32)));
-    differences.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "a")));
-    dictEncodingDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Differences, differences);
-    global::DripSharp.PdfCarton.PdModel.Font.Encodings.DictionaryEncoding dictEncoding
-      = new global::DripSharp.PdfCarton.PdModel.Font.Encodings.DictionaryEncoding(dictEncodingDict,
-      false, (global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding)default!);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.Runtime.JavaCompat.MapGetNullable(dictEncoding.NameToCodeMap,
-      "space"), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(32,
-      global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.Runtime.JavaCompat.MapGetNullable(dictEncoding.NameToCodeMap,
-      "a")), null);
-  }
-
-  internal virtual void TestPDFBox3884() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument doc
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.PdModel.PDPage page
-      = new global::DripSharp.PdfCarton.PdModel.PDPage();
-    doc.AddPage(page);
-    global::DripSharp.PdfCarton.PdModel.PDPageContentStream cs
-      = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(doc, page);
-    cs.SetFont(new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica),
-      (float)(20));
-    cs.BeginText();
-    cs.NewLineAtOffset((float)(100), (float)(700));
-    cs.ShowText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "~\u02DC"));
-    cs.EndText();
-    cs.Dispose();
-    global::DripSharp.Runtime.JavaByteArrayOutputStream baos
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    doc.Save(baos);
-    doc.Dispose();
-    doc
-      = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
-    global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
-      = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
-    string text = stripper.GetText(doc);
-    global::DripSharp.Testing.JavaAssertions.Equal("~\u02DC",
-      global::DripSharp.Runtime.JavaCompat.StringTrim(text), null);
-    doc.Dispose();
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_0724998831_11c3cde8df2b8e54() {
-    try {
-      this.TestAdd();
-    } finally {
+    internal virtual void TestAdd() {
+        var codeForSpace = JavaCompat.UnboxObject<int>(
+            JavaCompat.MapGetNullable(WinAnsiEncoding.Instance.NameToCodeMap, "space")
+        );
+        JavaAssertions.Equal(32, codeForSpace, null);
+        codeForSpace = JavaCompat.UnboxObject<int>(
+            JavaCompat.MapGetNullable(MacRomanEncoding.Instance.NameToCodeMap, "space")
+        );
+        JavaAssertions.Equal(32, codeForSpace, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2072108825_abae7362d8a260ae() {
-    try {
-      this.TestOverwrite();
-    } finally {
+    internal virtual void TestOverwrite() {
+        var dictEncodingDict = new COSDictionary();
+        dictEncodingDict.SetItem(COSName.Type, COSName.Encoding);
+        dictEncodingDict.SetItem(COSName.BaseEncoding, COSName.WinAnsiEncoding);
+        var differences = new COSArray();
+        differences.Add(COSInteger.Get(32));
+        differences.Add(COSName.GetPDFName("a"));
+        dictEncodingDict.SetItem(COSName.Differences, differences);
+        var dictEncoding = new DictionaryEncoding(dictEncodingDict, false, (Encoding)null);
+        JavaAssertions.Null(JavaCompat.MapGetNullable(dictEncoding.NameToCodeMap, "space"), null);
+        JavaAssertions.Equal(
+            32,
+            JavaCompat.MapGetNullable(dictEncoding.NameToCodeMap, "a").Value,
+            null
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1724551500_50a82be69205bea4() {
-    try {
-      this.TestPDFBox3884();
-    } finally {
+    internal virtual void TestPDFBox3884() {
+        var doc = new PDDocument();
+        var page = new PDPage();
+        doc.AddPage(page);
+        var cs = new PDPageContentStream(doc, page);
+        cs.SetFont(new PDType1Font(Standard14Fonts.FontName.Helvetica), 20);
+        cs.BeginText();
+        cs.NewLineAtOffset(100, 700);
+        cs.ShowText("~\u02DC");
+        cs.EndText();
+        cs.Dispose();
+        var baos = new JavaByteArrayOutputStream();
+        doc.Save(baos);
+        doc.Dispose();
+        doc = Loader.LoadPDF(baos.ToArray());
+        var stripper = new PDFTextStripper();
+        var text = stripper.GetText(doc);
+        JavaAssertions.Equal("~\u02DC", JavaCompat.StringTrim(text), null);
+        doc.Dispose();
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_0724998831_11c3cde8df2b8e54() {
+        try {
+            TestAdd();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2072108825_abae7362d8a260ae() {
+        try {
+            TestOverwrite();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1724551500_50a82be69205bea4() {
+        try {
+            TestPDFBox3884();
+        } finally { }
+    }
 }

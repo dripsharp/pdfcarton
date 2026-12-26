@@ -2,317 +2,362 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using SkiaSharp;
+
 namespace DripSharp.PdfCarton.Rendering;
 
 public class TestPDFToImage {
-  private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
+    static readonly ILogger LOG = NullLogger.Instance;
 
-  public TestPDFToImage() {}
+    public TestPDFToImage() { }
 
-  private static global::DripSharp.PdfCarton.Drawing.Bitmap CreateEmptyDiffImage(int minWidth,
-    int minHeight, int maxWidth, int maxHeight) {
-    global::DripSharp.PdfCarton.Drawing.Bitmap bim3
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(maxWidth, maxHeight,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
-    global::DripSharp.PdfCarton.Drawing.Graphics2D graphics
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(bim3);
-    if (((minWidth != maxWidth) || (minHeight != maxHeight))) {
-      graphics.Color = (global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Black;
-      graphics.FillRect(0, 0, maxWidth, maxHeight);
-    }
-    graphics.Color = global::DripSharp.PdfCarton.Drawing.RgbColor.White;
-    graphics.FillRect(0, 0, minWidth, minHeight);
-    graphics.Dispose();
-    return bim3;
-  }
-
-  private static global::DripSharp.PdfCarton.Drawing.Bitmap DiffImages(global::DripSharp.PdfCarton.Drawing.Bitmap bim1,
-    global::DripSharp.PdfCarton.Drawing.Bitmap bim2) {
-    int minWidth
-      = global::System.Math.Min(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim1),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim2));
-    int minHeight
-      = global::System.Math.Min(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim1),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim2));
-    int maxWidth
-      = global::System.Math.Max(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim1),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim2));
-    int maxHeight
-      = global::System.Math.Max(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim1),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim2));
-    global::DripSharp.PdfCarton.Drawing.Bitmap bim3 = default!;
-    if (((minWidth != maxWidth) || (minHeight != maxHeight))) {
-      bim3 = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.CreateEmptyDiffImage(minWidth,
-        minHeight, maxWidth, maxHeight);
-    }
-    for (int x = 0; (x < minWidth); ++x) {
-      for (int y = 0; (y < minHeight); ++y) {
-        int rgb1 = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(bim1, x, y);
-        int rgb2 = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(bim2, x, y);
-        if (((rgb1 != rgb2) && (((global::System.Math.Abs(unchecked(((rgb1 & 255)
-          - (rgb2 & 255)))) > 3)
-          || (global::System.Math.Abs(unchecked((((rgb1 >> unchecked((int)(8))) & 255)
-          - ((rgb2 >> unchecked((int)(8))) & 255)))) > 3))
-          || (global::System.Math.Abs(unchecked((((rgb1 >> unchecked((int)(16))) & 255)
-          - ((rgb2 >> unchecked((int)(16))) & 255)))) > 3)))) {
-          if ((bim3! == default!)) {
-            bim3
-              = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.CreateEmptyDiffImage(minWidth,
-              minHeight, maxWidth, maxHeight);
-          }
-          int r = global::System.Math.Abs(unchecked(((rgb1 & 255) - (rgb2 & 255))));
-          int g = global::System.Math.Abs(unchecked(((rgb1 & 65280) - (rgb2 & 65280))));
-          int b = global::System.Math.Abs(unchecked(((rgb1 & 16711680) - (rgb2 & 16711680))));
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(bim3!, x, y, unchecked((16777215
-            - ((r | g) | b))));
-        } else {
-          if ((bim3! != default!)) {
-            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(bim3!, x, y,
-              global::DripSharp.PdfCarton.Tests.Support.ColorRgb(global::DripSharp.PdfCarton.Drawing.RgbColor.White));
-          }
+    static Bitmap CreateEmptyDiffImage(int minWidth, int minHeight, int maxWidth, int maxHeight) {
+        var bim3 = DrawingHelpers.CreateBitmap(maxWidth, maxHeight, DrawingHelpers.TYPE_INT_RGB);
+        var graphics = DrawingHelpers.CreateGraphics(bim3);
+        if (minWidth != maxWidth || minHeight != maxHeight) {
+            graphics.Color = (RgbColor)SKColors.Black;
+            graphics.FillRect(0, 0, maxWidth, maxHeight);
         }
-      }
+        graphics.Color = RgbColor.White;
+        graphics.FillRect(0, 0, minWidth, minHeight);
+        graphics.Dispose();
+        return bim3;
     }
-    return bim3!;
-  }
 
-  public static bool DoTestFile(global::System.IO.FileInfo file, string inDir, string outDir) {
-    bool failed = false;
-    global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Opening: ",
-      file.Name)));
-    global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".parseerror")))).Dispose();
-    try { {
-        global::DripSharp.PdfCarton.PdModel.PDDocument document
-          = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
-        global::System.Exception __dripsharpPrimary_171_25_0 = null!;
+    static Bitmap DiffImages(Bitmap bim1, Bitmap bim2) {
+        var minWidth =
+            Math.Min(DrawingHelpers.GetImageWidth(bim1), DrawingHelpers.GetImageWidth(bim2));
+        var minHeight =
+            Math.Min(DrawingHelpers.GetImageHeight(bim1), DrawingHelpers.GetImageHeight(bim2));
+        var maxWidth =
+            Math.Max(DrawingHelpers.GetImageWidth(bim1), DrawingHelpers.GetImageWidth(bim2));
+        var maxHeight =
+            Math.Max(DrawingHelpers.GetImageHeight(bim1), DrawingHelpers.GetImageHeight(bim2));
+        Bitmap bim3 = null;
+        if (minWidth != maxWidth || minHeight != maxHeight) {
+            bim3 = CreateEmptyDiffImage(minWidth, minHeight, maxWidth, maxHeight);
+        }
+        for (int x = 0; x < minWidth; ++x) {
+            for (int y = 0; y < minHeight; ++y) {
+                var rgb1 = DrawingHelpers.GetRgb(bim1, x, y);
+                var rgb2 = DrawingHelpers.GetRgb(bim2, x, y);
+                if (rgb1 != rgb2
+                    && (Math.Abs((rgb1 & 255) - (rgb2 & 255)) > 3
+                        || Math.Abs(((rgb1 >> 8) & 255) - ((rgb2 >> 8) & 255)) > 3
+                        || Math.Abs(((rgb1 >> 16) & 255) - ((rgb2 >> 16) & 255)) > 3
+                    )
+                ) {
+                    if (bim3 == null) {
+                        bim3 = CreateEmptyDiffImage(minWidth, minHeight, maxWidth, maxHeight);
+                    }
+                    var r = Math.Abs((rgb1 & 255) - (rgb2 & 255));
+                    var g = Math.Abs((rgb1 & 65280) - (rgb2 & 65280));
+                    var b = Math.Abs((rgb1 & 16711680) - (rgb2 & 16711680));
+                    DrawingHelpers.SetRgb(bim3, x, y, 16777215 - ((r | g) | b));
+                } else {
+                    if (bim3 != null) {
+                        DrawingHelpers.SetRgb(bim3, x, y, Support.ColorRgb(RgbColor.White));
+                    }
+                }
+            }
+        }
+        return bim3;
+    }
+
+    public static bool DoTestFile(FileInfo file, string inDir, string outDir) {
+        bool failed = false;
+        LOG.LogInformation("Opening: {FileName}", file.Name);
+        JavaCompat
+            .OpenFileOutput(
+                JavaCompat.NewJavaFile(
+                    Support.TestPath("pdfbox", outDir),
+                    Support.TestPath("pdfbox", $"{file.Name}.parseerror")
+                )
+            )
+            .Dispose();
         try {
-          int numPages = document.NumberOfPages;
-          if ((numPages < 1)) {
+            using (var document = Loader.LoadPDF(file)) {
+                var numPages = document.NumberOfPages;
+                if (numPages < 1) {
+                    failed = true;
+                    LOG.LogError("file {FileName} has < 1 page", file.Name);
+                } else {
+                    JavaCompat.FileDelete(
+                        JavaCompat.NewJavaFile(
+                            Support.TestPath("pdfbox", outDir),
+                            Support.TestPath("pdfbox", $"{file.Name}.parseerror")
+                        )
+                    );
+                    Support.DeleteOnExit(
+                        JavaCompat.NewJavaFile(
+                            Support.TestPath("pdfbox", outDir),
+                            Support.TestPath("pdfbox", $"{file.Name}.parseerror")
+                        )
+                    );
+                }
+                LOG.LogInformation("Rendering: {FileName}", file.Name);
+                var renderer = new PDFRenderer(document);
+                for (int i = 0; i < numPages; i++) {
+                    var fileName = $"{file.Name}-{i + 1}.png";
+                    JavaCompat
+                        .OpenFileOutput(
+                            JavaCompat.NewJavaFile(
+                                Support.TestPath("pdfbox", outDir),
+                                Support.TestPath("pdfbox", $"{fileName}.rendererror")
+                            )
+                        )
+                        .Dispose();
+                    var image = renderer.RenderImageWithDPI(i, 96);
+                    JavaCompat.FileDelete(
+                        JavaCompat.NewJavaFile(
+                            Support.TestPath("pdfbox", outDir),
+                            Support.TestPath("pdfbox", $"{fileName}.rendererror")
+                        )
+                    );
+                    Support.DeleteOnExit(
+                        JavaCompat.NewJavaFile(
+                            Support.TestPath("pdfbox", outDir),
+                            Support.TestPath("pdfbox", $"{fileName}.rendererror")
+                        )
+                    );
+                    LOG.LogInformation("Writing: {FileName}", fileName);
+                    JavaCompat
+                        .OpenFileOutput(
+                            JavaCompat.NewJavaFile(
+                                Support.TestPath("pdfbox", outDir),
+                                Support.TestPath("pdfbox", $"{fileName}.writeerror")
+                            )
+                        )
+                        .Dispose();
+                    var writeSuccess = Support.WriteImage(
+                        image,
+                        "PNG",
+                        JavaCompat.NewJavaFile(
+                            Support.TestPath("pdfbox", outDir),
+                            Support.TestPath("pdfbox", fileName)
+                        )
+                    );
+                    if (writeSuccess) {
+                        JavaCompat.FileDelete(
+                            JavaCompat.NewJavaFile(
+                                Support.TestPath("pdfbox", outDir),
+                                Support.TestPath("pdfbox", $"{fileName}.writeerror")
+                            )
+                        );
+                        Support.DeleteOnExit(
+                            JavaCompat.NewJavaFile(
+                                Support.TestPath("pdfbox", outDir),
+                                Support.TestPath("pdfbox", $"{fileName}.writeerror")
+                            )
+                        );
+                    }
+                }
+                JavaCompat
+                    .OpenFileOutput(
+                        JavaCompat.NewJavaFile(
+                            Support.TestPath("pdfbox", outDir),
+                            Support.TestPath("pdfbox", $"{file.Name}.saveerror")
+                        )
+                    )
+                    .Dispose();
+                var tmpFile = JavaCompat.NewJavaFile(
+                    JavaCompat.createTempFile("pdfbox", Support.TestPath("pdfbox", ".pdf"))
+                );
+                document.IsAllSecurityToBeRemoved = true;
+                document.Save(tmpFile);
+                JavaCompat.FileDelete(
+                    JavaCompat.NewJavaFile(
+                        Support.TestPath("pdfbox", outDir),
+                        Support.TestPath("pdfbox", $"{file.Name}.saveerror")
+                    )
+                );
+                Support.DeleteOnExit(
+                    JavaCompat.NewJavaFile(
+                        Support.TestPath("pdfbox", outDir),
+                        Support.TestPath("pdfbox", $"{file.Name}.saveerror")
+                    )
+                );
+                JavaCompat
+                    .OpenFileOutput(
+                        JavaCompat.NewJavaFile(
+                            Support.TestPath("pdfbox", outDir),
+                            Support.TestPath("pdfbox", $"{file.Name}.reloaderror")
+                        )
+                    )
+                    .Dispose();
+                Loader.LoadPDF(tmpFile).Dispose();
+                JavaCompat.FileDelete(
+                    JavaCompat.NewJavaFile(
+                        Support.TestPath("pdfbox", outDir),
+                        Support.TestPath("pdfbox", $"{file.Name}.reloaderror")
+                    )
+                );
+                Support.DeleteOnExit(
+                    JavaCompat.NewJavaFile(
+                        Support.TestPath("pdfbox", outDir),
+                        Support.TestPath("pdfbox", $"{file.Name}.reloaderror")
+                    )
+                );
+                JavaCompat.FileDelete(tmpFile);
+                Support.DeleteOnExit(tmpFile);
+            }
+        } catch (IOException) {
             failed = true;
-            global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("file ",
-              file.Name), " has < 1 page")));
-          } else {
-            global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".parseerror"))));
-            global::DripSharp.PdfCarton.Tests.Support.DeleteOnExit(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".parseerror"))));
-          }
-          global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Rendering: ",
-            file.Name)));
-          global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer
-            = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(document);
-          for (int i = 0; (i < numPages); i++) {
-            string fileName
-              = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(file.Name,
-              "-"), unchecked((i + 1))), ".png");
-            global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              global::DripSharp.Runtime.JavaCompat.Concat(fileName, ".rendererror")))).Dispose();
-            global::DripSharp.PdfCarton.Drawing.Bitmap image
-              = renderer.RenderImageWithDPI(i, (float)(96));
-            global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              global::DripSharp.Runtime.JavaCompat.Concat(fileName, ".rendererror"))));
-            global::DripSharp.PdfCarton.Tests.Support.DeleteOnExit(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              global::DripSharp.Runtime.JavaCompat.Concat(fileName, ".rendererror"))));
-            global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Writing: ",
-              fileName)));
-            global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              global::DripSharp.Runtime.JavaCompat.Concat(fileName, ".writeerror")))).Dispose();
-            bool writeSuccess = global::DripSharp.PdfCarton.Tests.Support.WriteImage(image,
-              global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PNG"),
-              global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", fileName)));
-            if (writeSuccess) {
-              global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                global::DripSharp.Runtime.JavaCompat.Concat(fileName, ".writeerror"))));
-              global::DripSharp.PdfCarton.Tests.Support.DeleteOnExit(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                global::DripSharp.Runtime.JavaCompat.Concat(fileName, ".writeerror"))));
-            }
-          }
-          global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".saveerror")))).Dispose();
-          global::DripSharp.Runtime.JavaFile tmpFile
-            = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.Runtime.JavaCompat.createTempFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "pdfbox"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ".pdf")));
-          document.IsAllSecurityToBeRemoved = true;
-          document.Save(tmpFile);
-          global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".saveerror"))));
-          global::DripSharp.PdfCarton.Tests.Support.DeleteOnExit(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".saveerror"))));
-          global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".reloaderror")))).Dispose();
-          global::DripSharp.PdfCarton.Loader.LoadPDF(tmpFile).Dispose();
-          global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".reloaderror"))));
-          global::DripSharp.PdfCarton.Tests.Support.DeleteOnExit(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".reloaderror"))));
-          global::DripSharp.Runtime.JavaCompat.FileDelete(tmpFile);
-          global::DripSharp.PdfCarton.Tests.Support.DeleteOnExit(tmpFile);
-        } catch (global::System.Exception __dripsharpCaught_171_25_0) {
-          __dripsharpPrimary_171_25_0 = __dripsharpCaught_171_25_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_171_25_0);
+            LOG.LogError("Error converting file {FileName}", file.Name);
+            throw;
         }
-      }
-    } catch (global::System.IO.IOException) {
-      failed = true;
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Error converting file ",
-        file.Name)));
-      throw;
+        LOG.LogInformation("Comparing: {FileName}", file.Name);
+        try {
+            JavaCompat.FileDelete(
+                JavaCompat.NewJavaFile(
+                    Support.TestPath("pdfbox", outDir),
+                    Support.TestPath("pdfbox", $"{file.Name}.cmperror")
+                )
+            );
+            var outFiles = Support.ListFiles(
+                Support.TestFile(Support.TestPath("pdfbox", outDir)),
+                (dir, name) => {
+                    return name.EndsWith(
+                            Support.TestPath("pdfbox", ".png"),
+                            StringComparison.Ordinal
+                        )
+                        && JavaCompat.StringStartsWith(
+                            name,
+                            Support.TestPath("pdfbox", file.Name),
+                            0
+                        )
+                        && !name.EndsWith(
+                            Support.TestPath("pdfbox", ".png-diff.png"),
+                            StringComparison.Ordinal
+                        );
+                }
+            );
+            if (outFiles.Length == 0) {
+                failed = true;
+                LOG.LogWarning(
+                    "*** TEST FAILURE *** Output missing for file: {FileName}",
+                    file.Name
+                );
+            }
+            foreach (var outFile in outFiles) {
+                JavaCompat.FileDelete(
+                    Support.TestFile(
+                        Support.TestPath(
+                            "pdfbox",
+                            $"{JavaCompat.FileGetAbsolutePath(outFile)}-diff.png"
+                        )
+                    )
+                );
+                var inFile =
+                    Support.TestFile(Support.TestPath("pdfbox", $"{inDir}/{outFile.Name}"));
+                if (!File.Exists(inFile.FullName)) {
+                    failed = true;
+                    LOG.LogWarning(
+                        "*** TEST FAILURE *** Input missing for file: {InFileName}",
+                        inFile.Name
+                    );
+                } else {
+                    if (!FilesAreIdentical(outFile, inFile)) {
+                        var bim3 = DiffImages(
+                            DrawingHelpers.ReadImage(inFile),
+                            DrawingHelpers.ReadImage(outFile)
+                        );
+                        if (bim3 != null) {
+                            failed = true;
+                            LOG.LogWarning(
+                                "*** TEST FAILURE *** Input and output not identical for file: {InFileName}",
+                                inFile.Name
+                            );
+                            Support.WriteImage(
+                                bim3,
+                                "png",
+                                Support.TestFile(
+                                    Support.TestPath(
+                                        "pdfbox",
+                                        $"{JavaCompat.FileGetAbsolutePath(outFile)}-diff.png"
+                                    )
+                                )
+                            );
+                            Support.ErrorStream.WriteLine(
+                                Support.TestPath(
+                                    "pdfbox",
+                                    $"Files differ: {JavaCompat.FileGetAbsolutePath(inFile)}\n              {JavaCompat.FileGetAbsolutePath(outFile)}"
+                                )
+                            );
+                        } else {
+                            LOG.LogInformation(
+                                "*** TEST OK *** for file: {InFileName}",
+                                inFile.Name
+                            );
+                            LOG.LogInformation("Deleting: {OutFileName}", outFile.Name);
+                            JavaCompat.FileDelete(outFile);
+                            Support.DeleteOnExit(outFile);
+                        }
+                    } else {
+                        LOG.LogInformation("*** TEST OK *** for file: {InFileName}", inFile.Name);
+                        LOG.LogInformation("Deleting: {OutFileName}", outFile.Name);
+                        JavaCompat.FileDelete(outFile);
+                        Support.DeleteOnExit(outFile);
+                    }
+                }
+            }
+        } catch (Exception e) when (e is not TypeInitializationException) {
+            JavaCompat
+                .OpenFileOutput(
+                    JavaCompat.NewJavaFile(
+                        Support.TestPath("pdfbox", outDir),
+                        Support.TestPath("pdfbox", $"{file.Name}.cmperror")
+                    )
+                )
+                .Dispose();
+            failed = true;
+            LOG.LogError(e, "Error comparing file output for {FileName}", file.Name);
+        }
+        return !failed;
     }
-    global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Comparing: ",
-      file.Name)));
-    try {
-      global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".cmperror"))));
-      global::DripSharp.Runtime.JavaFile[] outFiles
-        = global::DripSharp.PdfCarton.Tests.Support.ListFiles(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        outDir)), (dir, name) => {
-          return ((global::DripSharp.Runtime.JavaCompat.StringEndsWith(name,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ".png"))
-          && global::DripSharp.Runtime.JavaCompat.StringStartsWith(name,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", file.Name), 0))
-          && !global::DripSharp.Runtime.JavaCompat.StringEndsWith(name,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ".png-diff.png")));
-        });
-      if ((outFiles.Length == 0)) {
-        failed = true;
-        global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("*** TEST FAILURE *** Output missing for file: ",
-          file.Name)));
-      }
-      foreach (global::DripSharp.Runtime.JavaFile outFile in outFiles) {
-        global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(outFile),
-          "-diff.png"))));
-        global::DripSharp.Runtime.JavaFile inFile
-          = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(inDir,
-          '/'), outFile.Name)));
-        if (!global::System.IO.File.Exists(inFile.FullName)) {
-          failed = true;
-          global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("*** TEST FAILURE *** Input missing for file: ",
-            inFile.Name)));
+
+    static bool FilesAreIdentical(JavaFile left, JavaFile right) {
+        if (left != null && right != null && File.Exists(left.FullName) && File.Exists(right.FullName)) {
+            if (left.Length != right.Length) {
+                return false;
+            }
+            var lin = JavaCompat.OpenFileInput(left);
+            var rin = JavaCompat.OpenFileInput(right);
+            try {
+                var lbuffer = new byte[4096];
+                var rbuffer = new byte[lbuffer.Length];
+                int lcount;
+                while ((lcount = JavaCompat.InputStreamRead(lin, lbuffer)) > 0) {
+                    int bytesRead = 0;
+                    int rcount;
+                    while ((rcount = JavaCompat.InputStreamRead(
+                                rin,
+                                rbuffer,
+                                bytesRead,
+                                lcount - bytesRead
+                            )
+                        ) > 0
+                    ) {
+                        bytesRead += rcount;
+                    }
+                    for (int byteIndex = 0; byteIndex < lcount; byteIndex++) {
+                        if ((sbyte)lbuffer[byteIndex] != (sbyte)rbuffer[byteIndex]) {
+                            return false;
+                        }
+                    }
+                }
+            } finally {
+                lin.Dispose();
+                rin.Dispose();
+            }
+            return true;
         } else {
-          if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.FilesAreIdentical(outFile,
-            inFile))) {
-            global::DripSharp.PdfCarton.Drawing.Bitmap bim3
-              = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DiffImages(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(inFile),
-              global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(outFile));
-            if ((bim3 != default!)) {
-              failed = true;
-              global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-                global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("*** TEST FAILURE *** Input and output not identical for file: ",
-                inFile.Name)));
-              global::DripSharp.PdfCarton.Tests.Support.WriteImage(bim3,
-                global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-                global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(outFile),
-                "-diff.png"))));
-              global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Files differ: ",
-                global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(inFile)), "\n"),
-                "              "),
-                global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(outFile))));
-            } else {
-              global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-                global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("*** TEST OK *** for file: ",
-                inFile.Name)));
-              global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-                global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Deleting: ",
-                outFile.Name)));
-              global::DripSharp.Runtime.JavaCompat.FileDelete(outFile);
-              global::DripSharp.PdfCarton.Tests.Support.DeleteOnExit(outFile);
-            }
-          } else {
-            global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("*** TEST OK *** for file: ",
-              inFile.Name)));
-            global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Deleting: ",
-              outFile.Name)));
-            global::DripSharp.Runtime.JavaCompat.FileDelete(outFile);
-            global::DripSharp.PdfCarton.Tests.Support.DeleteOnExit(outFile);
-          }
+            return false;
         }
-      }
-    } catch (global::System.Exception e) when (e is not global::System.TypeInitializationException) {
-      global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".cmperror")))).Dispose();
-      failed = true;
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
-        (global::System.Exception)e,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Error comparing file output for ",
-        file.Name)));
     }
-    return !failed;
-  }
-
-  private static bool FilesAreIdentical(global::DripSharp.Runtime.JavaFile left,
-    global::DripSharp.Runtime.JavaFile right) {
-    if (((((left != default!) && (right != default!))
-      && global::System.IO.File.Exists(left.FullName))
-      && global::System.IO.File.Exists(right.FullName))) {
-      if ((left.Length != right.Length)) {
-        return false;
-      }
-      global::System.IO.Stream lin = global::DripSharp.Runtime.JavaCompat.OpenFileInput(left);
-      global::System.IO.Stream rin = global::DripSharp.Runtime.JavaCompat.OpenFileInput(right);
-      try {
-        byte[] lbuffer = new byte[4096];
-        byte[] rbuffer = new byte[lbuffer.Length];
-        int lcount;
-        while (((lcount = global::DripSharp.Runtime.JavaCompat.InputStreamRead(lin,
-          lbuffer)) > 0)) {
-          int bytesRead = 0;
-          int rcount;
-          while (((rcount = global::DripSharp.Runtime.JavaCompat.InputStreamRead(rin, rbuffer,
-            bytesRead, unchecked((lcount - bytesRead)))) > 0)) {
-            bytesRead += rcount;
-          }
-          for (int byteIndex = 0; (byteIndex < lcount); byteIndex++) {
-            if (((int)((sbyte)(lbuffer[byteIndex])) != (int)((sbyte)(rbuffer[byteIndex])))) {
-              return false;
-            }
-          }
-        }
-      } finally {
-        lin.Dispose();
-        rin.Dispose();
-      }
-      return true;
-    } else {
-      return false;
-    }
-  }
-
-  static TestPDFToImage() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
-  }
 }

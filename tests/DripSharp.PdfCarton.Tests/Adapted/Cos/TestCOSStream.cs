@@ -2,264 +2,211 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Filters;
+using DripSharp.PdfCarton.IO;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSStream {
-  internal virtual void TestUncompressedStreamEncode() {
-    byte[] testString
-      = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
-      global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    global::DripSharp.PdfCarton.Cos.COSStream stream = this.CreateStream(testString,
-      (global::DripSharp.PdfCarton.Cos.COSBase)default!);
-    this.ValidateEncoded(stream, testString);
-  }
-
-  internal virtual void TestUncompressedStreamDecode() {
-    byte[] testString
-      = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
-      global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    global::DripSharp.PdfCarton.Cos.COSStream stream = this.CreateStream(testString,
-      (global::DripSharp.PdfCarton.Cos.COSBase)default!);
-    this.ValidateDecoded(stream, testString);
-  }
-
-  internal virtual void TestCompressedStream1Encode() {
-    byte[] testString
-      = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
-      global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    byte[] testStringEncoded = this.EncodeData(testString,
-      global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    global::DripSharp.PdfCarton.Cos.COSStream stream = this.CreateStream(testString,
-      global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    this.ValidateEncoded(stream, testStringEncoded);
-  }
-
-  internal virtual void TestCompressedStream1Decode() {
-    byte[] testString
-      = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
-      global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    byte[] testStringEncoded = this.EncodeData(testString,
-      global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    global::DripSharp.PdfCarton.Cos.COSStream stream
-      = new global::DripSharp.PdfCarton.Cos.COSStream(); {
-      global::System.IO.Stream output = stream.CreateRawOutputStream();
-      global::System.Exception __dripsharpPrimary_89_27_0 = null!;
-      try {
-        global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, testStringEncoded);
-      } catch (global::System.Exception __dripsharpCaught_89_27_0) {
-        __dripsharpPrimary_89_27_0 = __dripsharpCaught_89_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(output, __dripsharpPrimary_89_27_0);
-      }
+    internal virtual void TestUncompressedStreamEncode() {
+        var testString = JavaCompat.StringGetBytes(
+            "This is a test string to be used as input for TestCOSStream",
+            JavaStandardCharsets.USASCII
+        );
+        var stream = CreateStream(testString, (COSBase)null);
+        ValidateEncoded(stream, testString);
     }
-    stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Filter,
-      global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    this.ValidateDecoded(stream, testString);
-  }
 
-  internal virtual void TestCompressedStream2Encode() {
-    byte[] testString
-      = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
-      global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    byte[] testStringEncoded = this.EncodeData(testString,
-      global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    testStringEncoded = this.EncodeData(testStringEncoded,
-      global::DripSharp.PdfCarton.Cos.COSName.Ascii85Decode);
-    global::DripSharp.PdfCarton.Cos.COSArray filters
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    filters.Add(global::DripSharp.PdfCarton.Cos.COSName.Ascii85Decode);
-    filters.Add(global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    global::DripSharp.PdfCarton.Cos.COSStream stream = this.CreateStream(testString, filters);
-    this.ValidateEncoded(stream, testStringEncoded);
-  }
-
-  internal virtual void TestCompressedStream2Decode() {
-    byte[] testString
-      = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
-      global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    byte[] testStringEncoded = this.EncodeData(testString,
-      global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    testStringEncoded = this.EncodeData(testStringEncoded,
-      global::DripSharp.PdfCarton.Cos.COSName.Ascii85Decode);
-    global::DripSharp.PdfCarton.Cos.COSStream stream
-      = new global::DripSharp.PdfCarton.Cos.COSStream();
-    global::DripSharp.PdfCarton.Cos.COSArray filters
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    filters.Add(global::DripSharp.PdfCarton.Cos.COSName.Ascii85Decode);
-    filters.Add(global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    stream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Filter, filters); {
-      global::System.IO.Stream output = stream.CreateRawOutputStream();
-      global::System.Exception __dripsharpPrimary_136_27_0 = null!;
-      try {
-        global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, testStringEncoded);
-      } catch (global::System.Exception __dripsharpCaught_136_27_0) {
-        __dripsharpPrimary_136_27_0 = __dripsharpCaught_136_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(output, __dripsharpPrimary_136_27_0);
-      }
+    internal virtual void TestUncompressedStreamDecode() {
+        var testString = JavaCompat.StringGetBytes(
+            "This is a test string to be used as input for TestCOSStream",
+            JavaStandardCharsets.USASCII
+        );
+        var stream = CreateStream(testString, (COSBase)null);
+        ValidateDecoded(stream, testString);
     }
-    this.ValidateDecoded(stream, testString);
-  }
 
-  internal virtual void TestCompressedStreamDoubleClose() {
-    byte[] testString
-      = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
-      global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    byte[] testStringEncoded = this.EncodeData(testString,
-      global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    global::DripSharp.PdfCarton.Cos.COSStream stream
-      = new global::DripSharp.PdfCarton.Cos.COSStream();
-    global::System.IO.Stream output
-      = stream.CreateOutputStream(global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, testString);
-    output.Dispose();
-    output.Dispose();
-    this.ValidateEncoded(stream, testStringEncoded);
-  }
+    internal virtual void TestCompressedStream1Encode() {
+        var testString = JavaCompat.StringGetBytes(
+            "This is a test string to be used as input for TestCOSStream",
+            JavaStandardCharsets.USASCII
+        );
+        var testStringEncoded = EncodeData(testString, COSName.FlateDecode);
+        var stream = CreateStream(testString, COSName.FlateDecode);
+        ValidateEncoded(stream, testStringEncoded);
+    }
 
-  internal virtual void TestHasStreamData() { {
-      global::DripSharp.PdfCarton.Cos.COSStream stream
-        = new global::DripSharp.PdfCarton.Cos.COSStream();
-      global::System.Exception __dripsharpPrimary_167_24_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.False(stream.HasData, null);
-        global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-          => { stream.CreateInputStream(); },
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "createInputStream should have thrown an IOException"));
-        byte[] testString
-          = global::DripSharp.Runtime.JavaCompat.StringGetBytes("This is a test string to be used as input for TestCOSStream",
-          global::DripSharp.Runtime.JavaStandardCharsets.USASCII); {
-          global::System.IO.Stream output = stream.CreateOutputStream();
-          global::System.Exception __dripsharpPrimary_175_31_0 = null!;
-          try {
-            global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, testString);
-          } catch (global::System.Exception __dripsharpCaught_175_31_0) {
-            __dripsharpPrimary_175_31_0 = __dripsharpCaught_175_31_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(output, __dripsharpPrimary_175_31_0);
-          }
+    internal virtual void TestCompressedStream1Decode() {
+        var testString = JavaCompat.StringGetBytes(
+            "This is a test string to be used as input for TestCOSStream",
+            JavaStandardCharsets.USASCII
+        );
+        var testStringEncoded = EncodeData(testString, COSName.FlateDecode);
+        var stream = new COSStream();
+        using (var output = stream.CreateRawOutputStream()) {
+            output.Write(testStringEncoded, 0, testStringEncoded.Length);
         }
-        global::DripSharp.Testing.JavaAssertions.True(stream.HasData, null);
-      } catch (global::System.Exception __dripsharpCaught_167_24_0) {
-        __dripsharpPrimary_167_24_0 = __dripsharpCaught_167_24_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(stream, __dripsharpPrimary_167_24_0);
-      }
+        stream.SetItem(COSName.Filter, COSName.FlateDecode);
+        ValidateDecoded(stream, testString);
     }
-  }
 
-  private byte[] EncodeData(byte[] original, global::DripSharp.PdfCarton.Cos.COSName filter) {
-    global::DripSharp.PdfCarton.Filters.Filter encodingFilter
-      = global::DripSharp.PdfCarton.Filters.FilterFactory.Instance.GetFilter(filter);
-    global::DripSharp.Runtime.JavaByteArrayOutputStream encoded
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    encodingFilter.Encode(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(original), encoded,
-      new global::DripSharp.PdfCarton.Cos.COSDictionary(), 0);
-    return encoded.ToArray();
-  }
-
-  private global::DripSharp.PdfCarton.Cos.COSStream CreateStream(byte[] testString,
-    global::DripSharp.PdfCarton.Cos.COSBase filters) {
-    global::DripSharp.PdfCarton.Cos.COSStream stream
-      = new global::DripSharp.PdfCarton.Cos.COSStream(); {
-      global::System.IO.Stream output = stream.CreateOutputStream(filters);
-      global::System.Exception __dripsharpPrimary_194_27_0 = null!;
-      try {
-        global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, testString);
-      } catch (global::System.Exception __dripsharpCaught_194_27_0) {
-        __dripsharpPrimary_194_27_0 = __dripsharpCaught_194_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(output, __dripsharpPrimary_194_27_0);
-      }
+    internal virtual void TestCompressedStream2Encode() {
+        var testString = JavaCompat.StringGetBytes(
+            "This is a test string to be used as input for TestCOSStream",
+            JavaStandardCharsets.USASCII
+        );
+        var testStringEncoded = EncodeData(testString, COSName.FlateDecode);
+        testStringEncoded = EncodeData(testStringEncoded, COSName.Ascii85Decode);
+        var filters = new COSArray();
+        filters.Add(COSName.Ascii85Decode);
+        filters.Add(COSName.FlateDecode);
+        var stream = CreateStream(testString, filters);
+        ValidateEncoded(stream, testStringEncoded);
     }
-    return stream;
-  }
 
-  private void ValidateEncoded(global::DripSharp.PdfCarton.Cos.COSStream stream, byte[] expected) {
-    byte[] decoded
-      = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(stream.CreateRawInputStream());
-    stream.Dispose();
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ArrayEquals(expected,
-      decoded), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Encoded data doesn't match input"));
-  }
-
-  private void ValidateDecoded(global::DripSharp.PdfCarton.Cos.COSStream stream, byte[] expected) {
-    byte[] encoded
-      = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(stream.CreateInputStream());
-    stream.Dispose();
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ArrayEquals(expected,
-      encoded), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Decoded data doesn't match input"));
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_0498018060_2ccd3e62346c7ea7() {
-    try {
-      this.TestCompressedStream1Decode();
-    } finally {
+    internal virtual void TestCompressedStream2Decode() {
+        var testString = JavaCompat.StringGetBytes(
+            "This is a test string to be used as input for TestCOSStream",
+            JavaStandardCharsets.USASCII
+        );
+        var testStringEncoded = EncodeData(testString, COSName.FlateDecode);
+        testStringEncoded = EncodeData(testStringEncoded, COSName.Ascii85Decode);
+        var stream = new COSStream();
+        var filters = new COSArray();
+        filters.Add(COSName.Ascii85Decode);
+        filters.Add(COSName.FlateDecode);
+        stream.SetItem(COSName.Filter, filters);
+        using (var output = stream.CreateRawOutputStream()) {
+            output.Write(testStringEncoded, 0, testStringEncoded.Length);
+        }
+        ValidateDecoded(stream, testString);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0534958900_5b2f204acf282353() {
-    try {
-      this.TestCompressedStream1Encode();
-    } finally {
+    internal virtual void TestCompressedStreamDoubleClose() {
+        var testString = JavaCompat.StringGetBytes(
+            "This is a test string to be used as input for TestCOSStream",
+            JavaStandardCharsets.USASCII
+        );
+        var testStringEncoded = EncodeData(testString, COSName.FlateDecode);
+        var stream = new COSStream();
+        var output = stream.CreateOutputStream(COSName.FlateDecode);
+        output.Write(testString, 0, testString.Length);
+        output.Dispose();
+        output.Dispose();
+        ValidateEncoded(stream, testStringEncoded);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1385521741_4f970dfc7235e8a1() {
-    try {
-      this.TestCompressedStream2Decode();
-    } finally {
+    internal virtual void TestHasStreamData() {
+        using (var stream = new COSStream()) {
+            JavaAssertions.False(stream.HasData, null);
+            JavaAssertions.Throws<IOException>(
+                () => { stream.CreateInputStream(); },
+                "createInputStream should have thrown an IOException"
+            );
+            var testString = JavaCompat.StringGetBytes(
+                "This is a test string to be used as input for TestCOSStream",
+                JavaStandardCharsets.USASCII
+            );
+            using (var output = stream.CreateOutputStream()) {
+                output.Write(testString, 0, testString.Length);
+            }
+            JavaAssertions.True(stream.HasData, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1422462581_8fc9063e3e3270b8() {
-    try {
-      this.TestCompressedStream2Encode();
-    } finally {
+    byte[] EncodeData(byte[] original, COSName filter) {
+        var encodingFilter = FilterFactory.Instance.GetFilter(filter);
+        var encoded = new JavaByteArrayOutputStream();
+        encodingFilter.Encode(
+            JavaCompat.NewMemoryStream(original),
+            encoded,
+            new COSDictionary(),
+            0
+        );
+        return encoded.ToArray();
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0662149012_7f7e03ccb818d40d() {
-    try {
-      this.TestCompressedStreamDoubleClose();
-    } finally {
+    COSStream CreateStream(byte[] testString, COSBase filters) {
+        var stream = new COSStream();
+        using (var output = stream.CreateOutputStream(filters)) {
+            output.Write(testString, 0, testString.Length);
+        }
+        return stream;
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3540963858_30ccedcb7446139a() {
-    try {
-      this.TestHasStreamData();
-    } finally {
+    void ValidateEncoded(COSStream stream, byte[] expected) {
+        var decoded = IOUtils.ToByteArray(stream.CreateRawInputStream());
+        stream.Dispose();
+        JavaAssertions.True(
+            JavaCompat.ArrayEquals(expected, decoded),
+            "Encoded data doesn't match input"
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2320984122_a1e511bd3e47aeb6() {
-    try {
-      this.TestUncompressedStreamDecode();
-    } finally {
+    void ValidateDecoded(COSStream stream, byte[] expected) {
+        var encoded = IOUtils.ToByteArray(stream.CreateInputStream());
+        stream.Dispose();
+        JavaAssertions.True(
+            JavaCompat.ArrayEquals(expected, encoded),
+            "Decoded data doesn't match input"
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2357924962_6baf56f097182399() {
-    try {
-      this.TestUncompressedStreamEncode();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0498018060_2ccd3e62346c7ea7() {
+        try {
+            TestCompressedStream1Decode();
+        } finally { }
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_0534958900_5b2f204acf282353() {
+        try {
+            TestCompressedStream1Encode();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1385521741_4f970dfc7235e8a1() {
+        try {
+            TestCompressedStream2Decode();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1422462581_8fc9063e3e3270b8() {
+        try {
+            TestCompressedStream2Encode();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0662149012_7f7e03ccb818d40d() {
+        try {
+            TestCompressedStreamDoubleClose();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3540963858_30ccedcb7446139a() {
+        try {
+            TestHasStreamData();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2320984122_a1e511bd3e47aeb6() {
+        try {
+            TestUncompressedStreamDecode();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2357924962_6baf56f097182399() {
+        try {
+            TestUncompressedStreamEncode();
+        } finally { }
+    }
 }

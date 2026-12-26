@@ -2,348 +2,317 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Text;
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Util;
 
 public class MatrixTest {
-  internal virtual void TestConstructionAndCopy() {
-    global::DripSharp.PdfCarton.Util.Matrix m1 = new global::DripSharp.PdfCarton.Util.Matrix();
-    this.AssertMatrixIsPristine(m1);
-    global::DripSharp.PdfCarton.Util.Matrix m2 = m1.Clone();
-    global::DripSharp.Testing.JavaAssertions.NotSame(m1, m2, null);
-    this.AssertMatrixIsPristine(m2);
-  }
-
-  internal virtual void TestGetScalingFactor() {
-    global::DripSharp.PdfCarton.Util.Matrix m1 = new global::DripSharp.PdfCarton.Util.Matrix();
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), m1.ScalingFactorX, null,
-      (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), m1.ScalingFactorY, null,
-      (float)(0));
-    global::DripSharp.PdfCarton.Util.Matrix m2
-      = new global::DripSharp.PdfCarton.Util.Matrix((float)(2), (float)(4), (float)(4), (float)(2),
-      (float)(0), (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)((float)(global::System.Math.Sqrt((double)(20)))),
-      m2.ScalingFactorX, null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)((float)(global::System.Math.Sqrt((double)(20)))),
-      m2.ScalingFactorY, null, (float)(0));
-  }
-
-  internal virtual void TestCreateMatrixUsingInvalidInput() {
-    global::DripSharp.PdfCarton.Util.Matrix createMatrix
-      = global::DripSharp.PdfCarton.Util.Matrix.CreateMatrix(global::DripSharp.PdfCarton.Cos.COSName.A);
-    this.AssertMatrixIsPristine(createMatrix);
-    global::DripSharp.PdfCarton.Cos.COSArray cosArray
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    cosArray.Add(global::DripSharp.PdfCarton.Cos.COSName.A);
-    createMatrix = global::DripSharp.PdfCarton.Util.Matrix.CreateMatrix(cosArray);
-    this.AssertMatrixIsPristine(createMatrix);
-    cosArray = new global::DripSharp.PdfCarton.Cos.COSArray();
-    for (int i = 0; (i < 6); i++) {
-      cosArray.Add(global::DripSharp.PdfCarton.Cos.COSName.A);
+    internal virtual void TestConstructionAndCopy() {
+        var m1 = new Matrix();
+        AssertMatrixIsPristine(m1);
+        var m2 = m1.Clone();
+        JavaAssertions.NotSame(m1, m2, null);
+        AssertMatrixIsPristine(m2);
     }
-    createMatrix = global::DripSharp.PdfCarton.Util.Matrix.CreateMatrix(cosArray);
-    this.AssertMatrixIsPristine(createMatrix);
-  }
 
-  internal virtual void TestMultiplication() {
-    global::DripSharp.PdfCarton.Util.Matrix const1 = new global::DripSharp.PdfCarton.Util.Matrix();
-    global::DripSharp.PdfCarton.Util.Matrix const2 = new global::DripSharp.PdfCarton.Util.Matrix();
-    for (int x = 0; (x < 3); x++) {
-      for (int y = 0; (y < 3); y++) {
-        const1.SetValue(x, y, (float)(unchecked((x + y))));
-        const2.SetValue(x, y, (float)(unchecked((unchecked((8 + x)) + y))));
-      }
+    internal virtual void TestGetScalingFactor() {
+        var m1 = new Matrix();
+        JavaAssertions.Equal((float)1, m1.ScalingFactorX, null, (float)0);
+        JavaAssertions.Equal((float)1, m1.ScalingFactorY, null, (float)0);
+        var m2 = new Matrix(2, 4, 4, 2, 0, 0);
+        JavaAssertions.Equal((float)Math.Sqrt(20), m2.ScalingFactorX, null, (float)0);
+        JavaAssertions.Equal((float)Math.Sqrt(20), m2.ScalingFactorY, null, (float)0);
     }
-    float[] m1MultipliedByM1 = new float[] { 5, 8, 11, 8, 14, 20, 11, 20, 29 };
-    float[] m1MultipliedByM2 = new float[] { 29, 32, 35, 56, 62, 68, 83, 92, 101 };
-    float[] m2MultipliedByM1 = new float[] { 29, 56, 83, 32, 62, 92, 35, 68, 101 };
-    global::DripSharp.PdfCarton.Util.Matrix var1 = const1.Clone();
-    global::DripSharp.PdfCarton.Util.Matrix var2 = const2.Clone();
-    global::DripSharp.PdfCarton.Util.Matrix result = var1.Multiply(var2);
-    global::DripSharp.Testing.JavaAssertions.Equal(const1, var1, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(const2, var2, null);
-    this.AssertMatrixValuesEqualTo(m1MultipliedByM2, result);
-    result = var1.Multiply(var2);
-    global::DripSharp.Testing.JavaAssertions.Equal(const1, var1, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(const2, var2, null);
-    this.AssertMatrixValuesEqualTo(m1MultipliedByM2, result);
-    var1 = const1.Clone();
-    var2 = const2.Clone();
-    var1.Concatenate(var2);
-    global::DripSharp.Testing.JavaAssertions.Equal(const2, var2, null);
-    this.AssertMatrixValuesEqualTo(m2MultipliedByM1, var1);
-    var1 = const1.Clone();
-    var2 = const2.Clone();
-    result = global::DripSharp.PdfCarton.Util.Matrix.Concatenate(var1, var2);
-    global::DripSharp.Testing.JavaAssertions.Equal(const1, var1, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(const2, var2, null);
-    this.AssertMatrixValuesEqualTo(m2MultipliedByM1, result);
-    var1 = const1.Clone();
-    result = var1.Multiply(var1);
-    global::DripSharp.Testing.JavaAssertions.Equal(const1, var1, null);
-    this.AssertMatrixValuesEqualTo(m1MultipliedByM1, result);
-  }
 
-  internal virtual void TestOldMultiplication() {
-    global::DripSharp.PdfCarton.Util.Matrix testMatrix
-      = new global::DripSharp.PdfCarton.Util.Matrix();
-    for (int x = 0; (x < 3); x++) {
-      for (int y = 0; (y < 3); y++) {
-        testMatrix.SetValue(x, y, (float)(unchecked((x + y))));
-      }
+    internal virtual void TestCreateMatrixUsingInvalidInput() {
+        var createMatrix = Matrix.CreateMatrix(COSName.A);
+        AssertMatrixIsPristine(createMatrix);
+        var cosArray = new COSArray();
+        cosArray.Add(COSName.A);
+        createMatrix = Matrix.CreateMatrix(cosArray);
+        AssertMatrixIsPristine(createMatrix);
+        cosArray = new COSArray();
+        for (int i = 0; i < 6; i++) {
+            cosArray.Add(COSName.A);
+        }
+        createMatrix = Matrix.CreateMatrix(cosArray);
+        AssertMatrixIsPristine(createMatrix);
     }
-    global::DripSharp.PdfCarton.Util.Matrix m1 = testMatrix.Clone();
-    global::DripSharp.PdfCarton.Util.Matrix m2 = testMatrix.Clone();
-    global::DripSharp.PdfCarton.Util.Matrix product = m1.Multiply(m2);
-    global::DripSharp.Testing.JavaAssertions.NotSame(m1, product, null);
-    global::DripSharp.Testing.JavaAssertions.NotSame(m2, product, null);
-    this.AssertMatrixValuesEqualTo(new float[] { 0, 1, 2, 1, 2, 3, 2, 3, 4 }, m1);
-    this.AssertMatrixValuesEqualTo(new float[] { 0, 1, 2, 1, 2, 3, 2, 3, 4 }, m2);
-    this.AssertMatrixValuesEqualTo(new float[] { 5, 8, 11, 8, 14, 20, 11, 20, 29 }, product);
-    global::DripSharp.PdfCarton.Util.Matrix retVal = m1.Multiply(m2);
-    this.AssertMatrixValuesEqualTo(new float[] { 0, 1, 2, 1, 2, 3, 2, 3, 4 }, m1);
-    this.AssertMatrixValuesEqualTo(new float[] { 0, 1, 2, 1, 2, 3, 2, 3, 4 }, m2);
-    this.AssertMatrixValuesEqualTo(new float[] { 5, 8, 11, 8, 14, 20, 11, 20, 29 }, retVal);
-    m1 = testMatrix.Clone();
-    retVal = m1.Multiply(m1);
-    this.AssertMatrixValuesEqualTo(new float[] { 0, 1, 2, 1, 2, 3, 2, 3, 4 }, m1);
-    this.AssertMatrixValuesEqualTo(new float[] { 5, 8, 11, 8, 14, 20, 11, 20, 29 }, retVal);
-  }
 
-  internal virtual void TestIllegalValueNaN1() {
-    global::DripSharp.PdfCarton.Util.Matrix m = new global::DripSharp.PdfCarton.Util.Matrix();
-    m.SetValue(0, 0, float.MaxValue);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => m.Multiply(m), null);
-  }
-
-  internal virtual void TestIllegalValueNaN2() {
-    global::DripSharp.PdfCarton.Util.Matrix m = new global::DripSharp.PdfCarton.Util.Matrix();
-    m.SetValue(0, 0, float.NaN);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => m.Multiply(m), null);
-  }
-
-  internal virtual void TestIllegalValuePositiveInfinity() {
-    global::DripSharp.PdfCarton.Util.Matrix m = new global::DripSharp.PdfCarton.Util.Matrix();
-    m.SetValue(0, 0, float.PositiveInfinity);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => m.Multiply(m), null);
-  }
-
-  internal virtual void TestIllegalValueNegativeInfinity() {
-    global::DripSharp.PdfCarton.Util.Matrix m = new global::DripSharp.PdfCarton.Util.Matrix();
-    m.SetValue(0, 0, float.NegativeInfinity);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => m.Multiply(m), null);
-  }
-
-  internal virtual void TestPdfbox2872() {
-    global::DripSharp.PdfCarton.Util.Matrix m
-      = new global::DripSharp.PdfCarton.Util.Matrix((float)(2), (float)(4), (float)(5), (float)(8),
-      (float)(2), (float)(0));
-    global::DripSharp.PdfCarton.Cos.COSArray toCOSArray = m.ToCOSArray();
-    global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSFloat((float)(2)),
-      toCOSArray.Get(0), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSFloat((float)(4)),
-      toCOSArray.Get(1), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSFloat((float)(5)),
-      toCOSArray.Get(2), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSFloat((float)(8)),
-      toCOSArray.Get(3), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSFloat((float)(2)),
-      toCOSArray.Get(4), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSFloat.Zero,
-      toCOSArray.Get(5), null);
-  }
-
-  internal virtual void TestGetValues() {
-    global::DripSharp.PdfCarton.Util.Matrix m
-      = new global::DripSharp.PdfCarton.Util.Matrix((float)(2), (float)(4), (float)(4), (float)(2),
-      (float)(15), (float)(30));
-    float[][] values = m.Values;
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(2), values[0][0], null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), values[0][1], null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), values[0][2], null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), values[1][0], null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(2), values[1][1], null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), values[1][2], null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(15), values[2][0], null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(30), values[2][1], null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), values[2][2], null, (float)(0));
-  }
-
-  internal virtual void TestScaling() {
-    global::DripSharp.PdfCarton.Util.Matrix m
-      = new global::DripSharp.PdfCarton.Util.Matrix((float)(2), (float)(4), (float)(4), (float)(2),
-      (float)(15), (float)(30));
-    m.Scale((float)(2), (float)(3));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), m.GetValue(0, 0), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(8), m.GetValue(0, 1), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), m.GetValue(0, 2), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(12), m.GetValue(1, 0), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(6), m.GetValue(1, 1), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), m.GetValue(1, 2), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(15), m.GetValue(2, 0), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(30), m.GetValue(2, 1), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), m.GetValue(2, 2), null, (float)(0));
-  }
-
-  internal virtual void TestTranslation() {
-    global::DripSharp.PdfCarton.Util.Matrix m
-      = new global::DripSharp.PdfCarton.Util.Matrix((float)(2), (float)(4), (float)(4), (float)(2),
-      (float)(15), (float)(30));
-    m.Translate((float)(2), (float)(3));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(2), m.GetValue(0, 0), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), m.GetValue(0, 1), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), m.GetValue(0, 2), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), m.GetValue(1, 0), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(2), m.GetValue(1, 1), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), m.GetValue(1, 2), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(31), m.GetValue(2, 0), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(44), m.GetValue(2, 1), null, (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), m.GetValue(2, 2), null, (float)(0));
-  }
-
-  private void AssertMatrixIsPristine(global::DripSharp.PdfCarton.Util.Matrix m) {
-    this.AssertMatrixValuesEqualTo(new float[] { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, m);
-  }
-
-  private void AssertMatrixValuesEqualTo(float[] values,
-    global::DripSharp.PdfCarton.Util.Matrix m) {
-    float delta = 1.0E-5F;
-    for (int i = 0; (i < values.Length); i++) {
-      int row = global::DripSharp.Runtime.JavaCompat.IntegralDivide(i, 3);
-      int column = global::DripSharp.Runtime.JavaCompat.IntegralRemainder(i, 3);
-      global::System.Text.StringBuilder failureMsg = new global::System.Text.StringBuilder();
-      failureMsg.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        "Incorrect value for matrix[")).Append(row).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        ",")).Append(column).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        "]"));
-      global::DripSharp.Testing.JavaAssertions.Equal(values[i], m.GetValue(row, column),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", failureMsg.ToString()), delta);
+    internal virtual void TestMultiplication() {
+        var const1 = new Matrix();
+        var const2 = new Matrix();
+        for (int x = 0; x < 3; x++) {
+            for (int y = 0; y < 3; y++) {
+                const1.SetValue(x, y, x + y);
+                const2.SetValue(x, y, 8 + x + y);
+            }
+        }
+        var m1MultipliedByM1 = new float[] { 5, 8, 11, 8, 14, 20, 11, 20, 29 };
+        var m1MultipliedByM2 = new float[] { 29, 32, 35, 56, 62, 68, 83, 92, 101 };
+        var m2MultipliedByM1 = new float[] { 29, 56, 83, 32, 62, 92, 35, 68, 101 };
+        var var1 = const1.Clone();
+        var var2 = const2.Clone();
+        var result = var1.Multiply(var2);
+        JavaAssertions.Equal(const1, var1, null);
+        JavaAssertions.Equal(const2, var2, null);
+        AssertMatrixValuesEqualTo(m1MultipliedByM2, result);
+        result = var1.Multiply(var2);
+        JavaAssertions.Equal(const1, var1, null);
+        JavaAssertions.Equal(const2, var2, null);
+        AssertMatrixValuesEqualTo(m1MultipliedByM2, result);
+        var1 = const1.Clone();
+        var2 = const2.Clone();
+        var1.Concatenate(var2);
+        JavaAssertions.Equal(const2, var2, null);
+        AssertMatrixValuesEqualTo(m2MultipliedByM1, var1);
+        var1 = const1.Clone();
+        var2 = const2.Clone();
+        result = Matrix.Concatenate(var1, var2);
+        JavaAssertions.Equal(const1, var1, null);
+        JavaAssertions.Equal(const2, var2, null);
+        AssertMatrixValuesEqualTo(m2MultipliedByM1, result);
+        var1 = const1.Clone();
+        result = var1.Multiply(var1);
+        JavaAssertions.Equal(const1, var1, null);
+        AssertMatrixValuesEqualTo(m1MultipliedByM1, result);
     }
-  }
 
-  internal virtual void TestMultiplicationPerformance() {
-    long start = global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-    global::DripSharp.PdfCarton.Util.Matrix c;
-    global::DripSharp.PdfCarton.Util.Matrix d;
-    for (int i = 0; (i < 100000000); i++) {
-      c = new global::DripSharp.PdfCarton.Util.Matrix((float)(15), (float)(3), (float)(235),
-        (float)(55), (float)(422), (float)(1));
-      d = new global::DripSharp.PdfCarton.Util.Matrix((float)(45), (float)(345), (float)(23),
-        (float)(551), (float)(66), (float)(832));
-      c.Multiply(d);
-      c.Concatenate(d);
+    internal virtual void TestOldMultiplication() {
+        var testMatrix = new Matrix();
+        for (int x = 0; x < 3; x++) {
+            for (int y = 0; y < 3; y++) {
+                testMatrix.SetValue(x, y, x + y);
+            }
+        }
+        var m1 = testMatrix.Clone();
+        var m2 = testMatrix.Clone();
+        var product = m1.Multiply(m2);
+        JavaAssertions.NotSame(m1, product, null);
+        JavaAssertions.NotSame(m2, product, null);
+        AssertMatrixValuesEqualTo(new float[] { 0, 1, 2, 1, 2, 3, 2, 3, 4 }, m1);
+        AssertMatrixValuesEqualTo(new float[] { 0, 1, 2, 1, 2, 3, 2, 3, 4 }, m2);
+        AssertMatrixValuesEqualTo(new float[] { 5, 8, 11, 8, 14, 20, 11, 20, 29 }, product);
+        var retVal = m1.Multiply(m2);
+        AssertMatrixValuesEqualTo(new float[] { 0, 1, 2, 1, 2, 3, 2, 3, 4 }, m1);
+        AssertMatrixValuesEqualTo(new float[] { 0, 1, 2, 1, 2, 3, 2, 3, 4 }, m2);
+        AssertMatrixValuesEqualTo(new float[] { 5, 8, 11, 8, 14, 20, 11, 20, 29 }, retVal);
+        m1 = testMatrix.Clone();
+        retVal = m1.Multiply(m1);
+        AssertMatrixValuesEqualTo(new float[] { 0, 1, 2, 1, 2, 3, 2, 3, 4 }, m1);
+        AssertMatrixValuesEqualTo(new float[] { 5, 8, 11, 8, 14, 20, 11, 20, 29 }, retVal);
     }
-    long stop = global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-    global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Matrix multiplication took ",
-      unchecked((stop - start))), "ms.")));
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3915532777_b1d8c119ced35a85() {
-    try {
-      this.TestConstructionAndCopy();
-    } finally {
+    internal virtual void TestIllegalValueNaN1() {
+        var m = new Matrix();
+        m.SetValue(0, 0, float.MaxValue);
+        JavaAssertions.Throws<ArgumentException>(() => m.Multiply(m), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1805110504_2c34644839910972() {
-    try {
-      this.TestCreateMatrixUsingInvalidInput();
-    } finally {
+    internal virtual void TestIllegalValueNaN2() {
+        var m = new Matrix();
+        m.SetValue(0, 0, float.NaN);
+        JavaAssertions.Throws<ArgumentException>(() => m.Multiply(m), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3486695602_b11693fe84a78cf6() {
-    try {
-      this.TestGetScalingFactor();
-    } finally {
+    internal virtual void TestIllegalValuePositiveInfinity() {
+        var m = new Matrix();
+        m.SetValue(0, 0, float.PositiveInfinity);
+        JavaAssertions.Throws<ArgumentException>(() => m.Multiply(m), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3689389990_efdc12bf7a9c457f() {
-    try {
-      this.TestGetValues();
-    } finally {
+    internal virtual void TestIllegalValueNegativeInfinity() {
+        var m = new Matrix();
+        m.SetValue(0, 0, float.NegativeInfinity);
+        JavaAssertions.Throws<ArgumentException>(() => m.Multiply(m), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3999469955_e7533fcfe75f0479() {
-    try {
-      this.TestIllegalValueNaN1();
-    } finally {
+    internal virtual void TestPdfbox2872() {
+        var m = new Matrix(2, 4, 5, 8, 2, 0);
+        var toCOSArray = m.ToCOSArray();
+        JavaAssertions.Equal(new COSFloat(2), toCOSArray.Get(0), null);
+        JavaAssertions.Equal(new COSFloat(4), toCOSArray.Get(1), null);
+        JavaAssertions.Equal(new COSFloat(5), toCOSArray.Get(2), null);
+        JavaAssertions.Equal(new COSFloat(8), toCOSArray.Get(3), null);
+        JavaAssertions.Equal(new COSFloat(2), toCOSArray.Get(4), null);
+        JavaAssertions.Equal(COSFloat.Zero, toCOSArray.Get(5), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3999469956_ec534024ec9c8f46() {
-    try {
-      this.TestIllegalValueNaN2();
-    } finally {
+    internal virtual void TestGetValues() {
+        var m = new Matrix(2, 4, 4, 2, 15, 30);
+        var values = m.Values;
+        JavaAssertions.Equal((float)2, values[0][0], null, (float)0);
+        JavaAssertions.Equal((float)4, values[0][1], null, (float)0);
+        JavaAssertions.Equal((float)0, values[0][2], null, (float)0);
+        JavaAssertions.Equal((float)4, values[1][0], null, (float)0);
+        JavaAssertions.Equal((float)2, values[1][1], null, (float)0);
+        JavaAssertions.Equal((float)0, values[1][2], null, (float)0);
+        JavaAssertions.Equal((float)15, values[2][0], null, (float)0);
+        JavaAssertions.Equal((float)30, values[2][1], null, (float)0);
+        JavaAssertions.Equal((float)1, values[2][2], null, (float)0);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0374895850_e4eeef7141ae8d46() {
-    try {
-      this.TestIllegalValueNegativeInfinity();
-    } finally {
+    internal virtual void TestScaling() {
+        var m = new Matrix(2, 4, 4, 2, 15, 30);
+        m.Scale(2, 3);
+        JavaAssertions.Equal((float)4, m.GetValue(0, 0), null, (float)0);
+        JavaAssertions.Equal((float)8, m.GetValue(0, 1), null, (float)0);
+        JavaAssertions.Equal((float)0, m.GetValue(0, 2), null, (float)0);
+        JavaAssertions.Equal((float)12, m.GetValue(1, 0), null, (float)0);
+        JavaAssertions.Equal((float)6, m.GetValue(1, 1), null, (float)0);
+        JavaAssertions.Equal((float)0, m.GetValue(1, 2), null, (float)0);
+        JavaAssertions.Equal((float)15, m.GetValue(2, 0), null, (float)0);
+        JavaAssertions.Equal((float)30, m.GetValue(2, 1), null, (float)0);
+        JavaAssertions.Equal((float)1, m.GetValue(2, 2), null, (float)0);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1720450734_fbdca7c7df20725d() {
-    try {
-      this.TestIllegalValuePositiveInfinity();
-    } finally {
+    internal virtual void TestTranslation() {
+        var m = new Matrix(2, 4, 4, 2, 15, 30);
+        m.Translate(2, 3);
+        JavaAssertions.Equal((float)2, m.GetValue(0, 0), null, (float)0);
+        JavaAssertions.Equal((float)4, m.GetValue(0, 1), null, (float)0);
+        JavaAssertions.Equal((float)0, m.GetValue(0, 2), null, (float)0);
+        JavaAssertions.Equal((float)4, m.GetValue(1, 0), null, (float)0);
+        JavaAssertions.Equal((float)2, m.GetValue(1, 1), null, (float)0);
+        JavaAssertions.Equal((float)0, m.GetValue(1, 2), null, (float)0);
+        JavaAssertions.Equal((float)31, m.GetValue(2, 0), null, (float)0);
+        JavaAssertions.Equal((float)44, m.GetValue(2, 1), null, (float)0);
+        JavaAssertions.Equal((float)1, m.GetValue(2, 2), null, (float)0);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1563848888_fb00ad8e9542c452() {
-    try {
-      this.TestMultiplication();
-    } finally {
+    void AssertMatrixIsPristine(Matrix m) {
+        AssertMatrixValuesEqualTo(new float[] { 1, 0, 0, 0, 1, 0, 0, 0, 1 }, m);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0563897115_09dca67b54182ff9() {
-    try {
-      this.TestOldMultiplication();
-    } finally {
+    void AssertMatrixValuesEqualTo(float[] values, Matrix m) {
+        float delta = 1.0E-5F;
+        for (int i = 0; i < values.Length; i++) {
+            var row = i / 3;
+            var column = i % 3;
+            var failureMsg = new StringBuilder();
+            failureMsg
+                .Append("Incorrect value for matrix[")
+                .Append(row)
+                .Append(",")
+                .Append(column)
+                .Append("]");
+            JavaAssertions.Equal(
+                values[i],
+                m.GetValue(row, column),
+                Support.TestPath("pdfbox", failureMsg.ToString()),
+                delta
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2286223596_3ef06332adea044a() {
-    try {
-      this.TestPdfbox2872();
-    } finally {
+    internal virtual void TestMultiplicationPerformance() {
+        var start = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        Matrix c;
+        Matrix d;
+        for (int i = 0; i < 100000000; i++) {
+            c = new Matrix(15, 3, 235, 55, 422, 1);
+            d = new Matrix(45, 345, 23, 551, 66, 832);
+            c.Multiply(d);
+            c.Concatenate(d);
+        }
+        var stop = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        JavaCompat.@out.WriteLine(
+            Support.TestPath("pdfbox", $"Matrix multiplication took {stop - start}ms.")
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3665782421_30d1c24e4204aca4() {
-    try {
-      this.TestScaling();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3915532777_b1d8c119ced35a85() {
+        try {
+            TestConstructionAndCopy();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3942327999_1926a1c9765d87be() {
-    try {
-      this.TestTranslation();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1805110504_2c34644839910972() {
+        try {
+            TestCreateMatrixUsingInvalidInput();
+        } finally { }
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_3486695602_b11693fe84a78cf6() {
+        try {
+            TestGetScalingFactor();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3689389990_efdc12bf7a9c457f() {
+        try {
+            TestGetValues();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3999469955_e7533fcfe75f0479() {
+        try {
+            TestIllegalValueNaN1();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3999469956_ec534024ec9c8f46() {
+        try {
+            TestIllegalValueNaN2();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0374895850_e4eeef7141ae8d46() {
+        try {
+            TestIllegalValueNegativeInfinity();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1720450734_fbdca7c7df20725d() {
+        try {
+            TestIllegalValuePositiveInfinity();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1563848888_fb00ad8e9542c452() {
+        try {
+            TestMultiplication();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0563897115_09dca67b54182ff9() {
+        try {
+            TestOldMultiplication();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2286223596_3ef06332adea044a() {
+        try {
+            TestPdfbox2872();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3665782421_30d1c24e4204aca4() {
+        try {
+            TestScaling();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3942327999_1926a1c9765d87be() {
+        try {
+            TestTranslation();
+        } finally { }
+    }
 }

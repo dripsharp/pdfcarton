@@ -2,959 +2,952 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.Rendering;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+using SkiaSharp;
+
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
 public class LosslessFactoryTest {
-  private static readonly global::DripSharp.Runtime.JavaFile TESTRESULTSDIR;
+    static readonly JavaFile TESTRESULTSDIR;
 
-  internal static void SetUp() {
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR);
-  }
-
-  internal virtual void TestCreateLosslessFromImageRGB() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.Drawing.Bitmap image
-      = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage1
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      image);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage1, 8,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
-      ximage1.Image);
-    global::DripSharp.PdfCarton.Drawing.Bitmap grayImage
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
-    global::DripSharp.PdfCarton.Drawing.Graphics2D g
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(grayImage);
-    g.DrawImage(image, 0, 0, (object)default!);
-    g.Dispose();
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage2
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      grayImage);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage2, 8,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(grayImage),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(grayImage),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(grayImage,
-      ximage2.Image);
-    global::DripSharp.PdfCarton.Drawing.Bitmap bitonalImage
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(0,
-      global::DripSharp.Runtime.JavaCompat.IntegralRemainder(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bitonalImage),
-      8), null);
-    g = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(bitonalImage);
-    g.DrawImage(image, 0, 0, (object)default!);
-    g.Dispose();
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage3
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      bitonalImage);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage3, 1,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bitonalImage),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bitonalImage),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(bitonalImage,
-      ximage3.Image);
-    global::DripSharp.PdfCarton.PdModel.PDPage page
-      = new global::DripSharp.PdfCarton.PdModel.PDPage();
-    document.AddPage(page);
-    global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
-      = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document, page,
-      global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append, false);
-    contentStream.DrawImage(ximage1, (float)(200), (float)(300),
-      (float)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(ximage1.Width, 2)),
-      (float)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(ximage1.Height, 2)));
-    contentStream.DrawImage(ximage2, (float)(200), (float)(450),
-      (float)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(ximage2.Width, 2)),
-      (float)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(ximage2.Height, 2)));
-    contentStream.DrawImage(ximage3, (float)(200), (float)(600),
-      (float)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(ximage3.Width, 2)),
-      (float)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(ximage3.Height, 2)));
-    contentStream.Dispose();
-    global::DripSharp.Runtime.JavaFile pdfFile
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "misc.pdf"));
-    document.Save(pdfFile);
-    document.Dispose();
-    document
-      = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile, (string)default!);
-    new global::DripSharp.PdfCarton.Rendering.PDFRenderer(document).RenderImage(0);
-    document.Dispose();
-  }
-
-  internal virtual void TestCreateLosslessFromImageINT_ARGB() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.Drawing.Bitmap image
-      = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-    int w = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
-    int h = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
-    global::DripSharp.PdfCarton.Drawing.Bitmap argbImage
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(w, h,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
-    global::DripSharp.PdfCarton.Drawing.Graphics2D ag
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(argbImage);
-    ag.DrawImage(image, 0, 0, (object)default!);
-    ag.Dispose();
-    for (int x = 0; (x < global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(argbImage));
-      ++x) {
-      for (int y = 0; (y < global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(argbImage));
-        ++y) {
-        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(argbImage, x, y,
-          ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(argbImage, x,
-          y) & 16777215) | (unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(y, 10)
-          * 10)) << unchecked((int)(24)))));
-      }
+    internal static void SetUp() {
+        Support.Mkdirs(TESTRESULTSDIR);
     }
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      argbImage);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(argbImage),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(argbImage),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(argbImage,
-      ximage.Image);
-    this.CheckIdentRGB(argbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
-    global::DripSharp.Testing.JavaAssertions.NotNull(ximage.SoftMask, null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.SoftMask,
-      8, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(argbImage),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(argbImage),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.SoftMask.Image) > global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
-      10)), null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "intargb.pdf"));
-  }
 
-  internal virtual void TestCreateLosslessFromImageBITMASK_INT_ARGB() {
-    this.DoBitmaskTransparencyTest(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "bitmaskintargb.pdf"));
-  }
-
-  internal virtual void TestCreateLosslessFromImageBITMASK4BYTE_ABGR() {
-    this.DoBitmaskTransparencyTest(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "bitmask4babgr.pdf"));
-  }
-
-  internal virtual void TestCreateLosslessFromImage4BYTE_ABGR() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.Drawing.Bitmap image
-      = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-    int w = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
-    int h = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
-    global::DripSharp.PdfCarton.Drawing.Bitmap argbImage
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(w, h,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR);
-    global::DripSharp.PdfCarton.Drawing.Graphics2D ag
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(argbImage);
-    ag.DrawImage(image, 0, 0, (object)default!);
-    ag.Dispose();
-    for (int x = 0; (x < global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(argbImage));
-      ++x) {
-      for (int y = 0; (y < global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(argbImage));
-        ++y) {
-        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(argbImage, x, y,
-          ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(argbImage, x,
-          y) & 16777215) | (unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(y, 10)
-          * 10)) << unchecked((int)(24)))));
-      }
-    }
-    argbImage = global::DripSharp.PdfCarton.Tests.Support.Subimage(argbImage, 1, 1,
-      unchecked((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(argbImage) - 2)),
-      unchecked((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(argbImage) - 2)));
-    w -= 2;
-    h -= 2;
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      argbImage);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, w, h,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(argbImage,
-      ximage.Image);
-    this.CheckIdentRGB(argbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
-    global::DripSharp.Testing.JavaAssertions.NotNull(ximage.SoftMask, null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.SoftMask,
-      8, w, h, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.SoftMask.Image) > global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
-      10)), null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "4babgr.pdf"));
-  }
-
-  internal virtual void TestCreateLosslessFromImageUSHORT_555_RGB() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.Drawing.Bitmap image
-      = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-    int w = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
-    int h = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
-    global::DripSharp.PdfCarton.Drawing.Bitmap rgbImage
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(w, h,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
-    global::DripSharp.PdfCarton.Drawing.Graphics2D ag
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(rgbImage);
-    ag.DrawImage(image, 0, 0, (object)default!);
-    ag.Dispose();
-    for (int x = 0; (x < global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(rgbImage));
-      ++x) {
-      for (int y = 0; (y < global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(rgbImage));
-        ++y) {
-        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(rgbImage, x, y,
-          ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rgbImage, x,
-          y) & 16777215) | (unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(y, 10)
-          * 10)) << unchecked((int)(24)))));
-      }
-    }
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      rgbImage);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, w, h,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(rgbImage,
-      ximage.Image);
-    this.CheckIdentRGB(rgbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
-    global::DripSharp.Testing.JavaAssertions.Null(ximage.SoftMask, null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ushort555rgb.pdf"));
-  }
-
-  internal virtual void TestCreateLosslessFromTransparentGIF() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.Drawing.Bitmap image
-      = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "gif.gif")));
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.Transparency.BITMASK,
-      global::DripSharp.PdfCarton.Tests.Support.ColorModelTransparency(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image)),
-      null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      image);
-    int w = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
-    int h = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, w, h,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
-      ximage.Image);
-    this.CheckIdentRGB(image, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
-    global::DripSharp.Testing.JavaAssertions.NotNull(ximage.SoftMask, null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.SoftMask,
-      1, w, h, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
-    global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.SoftMask.Image),
-      null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "gif.pdf"));
-  }
-
-  internal virtual void TestCreateLosslessFromTransparent1BitGIF() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.Drawing.Bitmap image
-      = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "gif-1bit-transparent.gif")));
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.Transparency.BITMASK,
-      global::DripSharp.PdfCarton.Tests.Support.ColorModelTransparency(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image)),
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(image), null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      image);
-    int w = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
-    int h = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, w, h,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
-      ximage.Image);
-    this.CheckIdentRGB(image, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
-    global::DripSharp.Testing.JavaAssertions.NotNull(ximage.SoftMask, null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.SoftMask,
-      1, w, h, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
-    global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.SoftMask.Image),
-      null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "gif-1bit-transparent.pdf"));
-  }
-
-  internal virtual void TestCreateLosslessFromGovdocs032163() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.Drawing.Bitmap image
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/imgs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "PDFBOX-4184-032163.jpg")));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      image);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
-      ximage.Image);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4184-032163.pdf"));
-  }
-
-  private void CheckIdentRGB(global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage,
-    global::DripSharp.PdfCarton.Drawing.Bitmap actualImage) {
-    string errMsg = "";
-    int w = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(expectedImage);
-    int h = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(expectedImage);
-    global::DripSharp.Testing.JavaAssertions.Equal(w,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(actualImage), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(h,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(actualImage), null);
-    for (int y = 0; (y < h); ++y) {
-      for (int x = 0; (x < w); ++x) {
-        if (((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(expectedImage, x, y) & 16777215)
-          != (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(actualImage, x,
-          y) & 16777215))) {
-          errMsg
-            = global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "(%d,%d) %06X != %06X"), x, y,
-            (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(expectedImage, x, y) & 16777215),
-            (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(actualImage, x, y) & 16777215));
-        }
-        global::DripSharp.Testing.JavaAssertions.Equal((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(expectedImage,
-          x, y) & 16777215), (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(actualImage, x,
-          y) & 16777215), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", errMsg));
-      }
-    }
-  }
-
-  internal static void CheckIdentRaw(global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage,
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject actualImage) {
-    global::DripSharp.PdfCarton.Drawing.Raster expectedRaster
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(expectedImage);
-    global::DripSharp.PdfCarton.Drawing.Raster actualRaster = actualImage.RawRaster;
-    int w = expectedRaster.Width;
-    int h = expectedRaster.Height;
-    global::DripSharp.Testing.JavaAssertions.Equal(w, actualRaster.Width, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(h, actualRaster.Height, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(expectedRaster.DataBuffer.DataType,
-      actualRaster.DataBuffer.DataType, null);
-    int numDataElements = expectedRaster.NumberOfBands;
-    int numDataElementsToCompare;
-    if ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetAlphaRaster(expectedImage) != default!)) {
-      numDataElementsToCompare = unchecked((numDataElements - 1));
-      global::DripSharp.Testing.JavaAssertions.Equal(numDataElementsToCompare,
-        actualRaster.NumberOfBands, null);
-    } else {
-      numDataElementsToCompare = numDataElements;
-      global::DripSharp.Testing.JavaAssertions.Equal(numDataElements, actualRaster.NumberOfBands,
-        null);
-    }
-    int[] expectedData = new int[numDataElements];
-    int[] actualData = new int[numDataElements];
-    for (int y = 0; (y < h); ++y) {
-      for (int x = 0; (x < w); ++x) {
-        expectedRaster.GetPixel(x, y, expectedData);
-        actualRaster.GetPixel(x, y, actualData);
-        for (int i = 0; (i < numDataElementsToCompare); i++) {
-          int expectedValue = expectedData[i];
-          int actualValue = actualData[i];
-          if ((expectedValue != actualValue)) {
-            string errMsg
-              = global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              "(%d,%d) Channel %d %04X != %04X"), x, y, i, expectedValue, actualValue);
-            global::DripSharp.Testing.JavaAssertions.Equal(expectedValue, actualValue,
-              global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", errMsg));
-          }
-        }
-      }
-    }
-  }
-
-  private void DoBitmaskTransparencyTest(int imageType, string pdfFilename) {
-    global::DripSharp.Runtime.JavaFile pdfFile; {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__452_25
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_452_25_0 = null!;
-      try {
-        int width = 257;
-        int height = 256;
-        global::DripSharp.PdfCarton.Drawing.Bitmap argbImage
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height, imageType);
-        global::DripSharp.PdfCarton.Drawing.Graphics2D g
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(argbImage);
-        global::DripSharp.PdfCarton.Drawing.GraphicsConfiguration gc = g.DeviceConfiguration;
-        argbImage = global::DripSharp.PdfCarton.Tests.Support.CreateCompatibleImage(width, height,
-          global::DripSharp.PdfCarton.Drawing.Transparency.BITMASK);
+    internal virtual void TestCreateLosslessFromImageRGB() {
+        var document = new PDDocument();
+        var image = Support.ReadImage(
+            Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
+        );
+        var ximage1 = LosslessFactory.CreateFromImage(document, image);
+        ValidateXImage.Validate(
+            ximage1,
+            8,
+            DrawingHelpers.GetImageWidth(image),
+            DrawingHelpers.GetImageHeight(image),
+            "png",
+            Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(image, ximage1.Image);
+        var grayImage = DrawingHelpers.CreateBitmap(
+            DrawingHelpers.GetImageWidth(image),
+            DrawingHelpers.GetImageHeight(image),
+            DrawingHelpers.TYPE_BYTE_GRAY
+        );
+        var g = DrawingHelpers.CreateGraphics(grayImage);
+        g.DrawImage(image, 0, 0, (object)null);
         g.Dispose();
-        g = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(argbImage);
-        g.Color = (global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Red;
-        g.FillRect(0, 0, width, height);
+        var ximage2 = LosslessFactory.CreateFromImage(document, grayImage);
+        ValidateXImage.Validate(
+            ximage2,
+            8,
+            DrawingHelpers.GetImageWidth(grayImage),
+            DrawingHelpers.GetImageHeight(grayImage),
+            "png",
+            Support.TestPath("pdfbox", PDDeviceGray.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(grayImage, ximage2.Image);
+        var bitonalImage = DrawingHelpers.CreateBitmap(
+            DrawingHelpers.GetImageWidth(image),
+            DrawingHelpers.GetImageHeight(image),
+            DrawingHelpers.TYPE_BYTE_BINARY
+        );
+        JavaAssertions.NotEqual(0, DrawingHelpers.GetImageWidth(bitonalImage) % 8, null);
+        g = DrawingHelpers.CreateGraphics(bitonalImage);
+        g.DrawImage(image, 0, 0, (object)null);
         g.Dispose();
-        global::DripSharp.PdfCarton.Tests.JavaRandom random
-          = new global::DripSharp.PdfCarton.Tests.JavaRandom();
-        random.SetSeed((long)(12345));
-        int startX = unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(width, 2)
-          - global::DripSharp.Runtime.JavaCompat.IntegralDivide(width, 8)));
-        int endX = unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(width, 2)
-          + global::DripSharp.Runtime.JavaCompat.IntegralDivide(width, 8)));
-        int startY = unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(height, 2)
-          - global::DripSharp.Runtime.JavaCompat.IntegralDivide(height, 8)));
-        int endY = unchecked((global::DripSharp.Runtime.JavaCompat.IntegralDivide(height, 2)
-          + global::DripSharp.Runtime.JavaCompat.IntegralDivide(height, 8)));
-        for (int x__476_22 = 0; (x__476_22 < width); ++x__476_22) {
-          for (int y__478_26 = 0; (y__478_26 < height); ++y__478_26) {
-            int alpha;
-            if ((((x__476_22 >= startX) && (x__476_22 <= endX)) || ((y__478_26 >= startY)
-              && (y__478_26 <= endY)))) {
-              alpha = unchecked((128 + random.NextInt(128)));
-              global::DripSharp.Testing.JavaAssertions.True((alpha >= 128), null);
-              global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(argbImage, x__476_22, y__478_26,
-                ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(argbImage, x__476_22,
-                y__478_26) & 16777215) | (alpha << unchecked((int)(24)))));
-              global::DripSharp.Testing.JavaAssertions.Equal(255,
-                (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(argbImage, x__476_22,
-                y__478_26) >>> unchecked((int)(24))), null);
-            } else {
-              alpha = random.NextInt(128);
-              global::DripSharp.Testing.JavaAssertions.True((alpha < 128), null);
-              global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(argbImage, x__476_22, y__478_26,
-                ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(argbImage, x__476_22,
-                y__478_26) & 16777215) | (alpha << unchecked((int)(24)))));
-              global::DripSharp.Testing.JavaAssertions.Equal(0,
-                (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(argbImage, x__476_22,
-                y__478_26) >>> unchecked((int)(24))), null);
+        var ximage3 = LosslessFactory.CreateFromImage(document, bitonalImage);
+        ValidateXImage.Validate(
+            ximage3,
+            1,
+            DrawingHelpers.GetImageWidth(bitonalImage),
+            DrawingHelpers.GetImageHeight(bitonalImage),
+            "png",
+            Support.TestPath("pdfbox", PDDeviceGray.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(bitonalImage, ximage3.Image);
+        var page = new PDPage();
+        document.AddPage(page);
+        var contentStream =
+            new PDPageContentStream(document, page, PDPageContentStream.AppendMode.Append, false);
+        contentStream.DrawImage(ximage1, 200, 300, ximage1.Width / 2, ximage1.Height / 2);
+        contentStream.DrawImage(ximage2, 200, 450, ximage2.Width / 2, ximage2.Height / 2);
+        contentStream.DrawImage(ximage3, 200, 600, ximage3.Width / 2, ximage3.Height / 2);
+        contentStream.Dispose();
+        var pdfFile =
+            JavaCompat.NewJavaFile(TESTRESULTSDIR, Support.TestPath("pdfbox", "misc.pdf"));
+        document.Save(pdfFile);
+        document.Dispose();
+        document = Loader.LoadPDF(pdfFile, (string)null);
+        new PDFRenderer(document).RenderImage(0);
+        document.Dispose();
+    }
+
+    internal virtual void TestCreateLosslessFromImageINT_ARGB() {
+        var document = new PDDocument();
+        var image = Support.ReadImage(
+            Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
+        );
+        var w = DrawingHelpers.GetImageWidth(image);
+        var h = DrawingHelpers.GetImageHeight(image);
+        var argbImage = DrawingHelpers.CreateBitmap(w, h, DrawingHelpers.TYPE_INT_ARGB);
+        var ag = DrawingHelpers.CreateGraphics(argbImage);
+        ag.DrawImage(image, 0, 0, (object)null);
+        ag.Dispose();
+        for (int x = 0; x < DrawingHelpers.GetImageWidth(argbImage); ++x) {
+            for (int y = 0; y < DrawingHelpers.GetImageHeight(argbImage); ++y) {
+                DrawingHelpers.SetRgb(
+                    argbImage,
+                    x,
+                    y,
+                    (DrawingHelpers.GetRgb(argbImage, x, y) & 16777215) | (y / 10 * 10 << 24)
+                );
             }
-          }
         }
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document__452_25,
-          argbImage);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, width,
-          height, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(argbImage,
-          ximage.Image);
-        this.CheckIdentRGB(argbImage, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!,
-          1));
-        global::DripSharp.Testing.JavaAssertions.NotNull(ximage.SoftMask, null);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.SoftMask,
-          1, width, height, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
-        global::DripSharp.Testing.JavaAssertions.Equal(2,
-          global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.SoftMask.Image),
-          null);
-        global::DripSharp.PdfCarton.Drawing.Bitmap maskImage
-          = ximage.SoftMask.Image;
-        global::DripSharp.Testing.JavaAssertions.NotEqual(0,
-          global::DripSharp.Runtime.JavaCompat.IntegralRemainder(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(maskImage),
-          8), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE,
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(maskImage), null);
-        for (int x__511_22 = 0; (x__511_22 < width); ++x__511_22) {
-          for (int y__513_26 = 0; (y__513_26 < height); ++y__513_26) {
-            if ((((x__511_22 >= startX) && (x__511_22 <= endX)) || ((y__513_26 >= startY)
-              && (y__513_26 <= endY)))) {
-              global::DripSharp.Testing.JavaAssertions.Equal(16777215,
-                (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(maskImage, x__511_22,
-                y__513_26) & 16777215), null);
-            } else {
-              global::DripSharp.Testing.JavaAssertions.Equal(0,
-                (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(maskImage, x__511_22,
-                y__513_26) & 16777215), null);
+        var ximage = LosslessFactory.CreateFromImage(document, argbImage);
+        ValidateXImage.Validate(
+            ximage,
+            8,
+            DrawingHelpers.GetImageWidth(argbImage),
+            DrawingHelpers.GetImageHeight(argbImage),
+            "png",
+            Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(argbImage, ximage.Image);
+        CheckIdentRGB(argbImage, ximage.GetOpaqueImage(default, 1));
+        JavaAssertions.NotNull(ximage.SoftMask, null);
+        ValidateXImage.Validate(
+            ximage.SoftMask,
+            8,
+            DrawingHelpers.GetImageWidth(argbImage),
+            DrawingHelpers.GetImageHeight(argbImage),
+            "png",
+            Support.TestPath("pdfbox", PDDeviceGray.Instance.Name)
+        );
+        JavaAssertions.True(
+            ValidateXImage.ColorCount(ximage.SoftMask.Image)
+                > DrawingHelpers.GetImageHeight(image) / 10,
+            null
+        );
+        ValidateXImage.DoWritePDF(
+            document,
+            ximage,
+            TESTRESULTSDIR,
+            Support.TestPath("pdfbox", "intargb.pdf")
+        );
+    }
+
+    internal virtual void TestCreateLosslessFromImageBITMASK_INT_ARGB() {
+        DoBitmaskTransparencyTest(
+            DrawingHelpers.TYPE_INT_ARGB,
+            Support.TestPath("pdfbox", "bitmaskintargb.pdf")
+        );
+    }
+
+    internal virtual void TestCreateLosslessFromImageBITMASK4BYTE_ABGR() {
+        DoBitmaskTransparencyTest(
+            DrawingHelpers.TYPE_4BYTE_ABGR,
+            Support.TestPath("pdfbox", "bitmask4babgr.pdf")
+        );
+    }
+
+    internal virtual void TestCreateLosslessFromImage4BYTE_ABGR() {
+        var document = new PDDocument();
+        var image = Support.ReadImage(
+            Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
+        );
+        var w = DrawingHelpers.GetImageWidth(image);
+        var h = DrawingHelpers.GetImageHeight(image);
+        var argbImage = DrawingHelpers.CreateBitmap(w, h, DrawingHelpers.TYPE_4BYTE_ABGR);
+        var ag = DrawingHelpers.CreateGraphics(argbImage);
+        ag.DrawImage(image, 0, 0, (object)null);
+        ag.Dispose();
+        for (int x = 0; x < DrawingHelpers.GetImageWidth(argbImage); ++x) {
+            for (int y = 0; y < DrawingHelpers.GetImageHeight(argbImage); ++y) {
+                DrawingHelpers.SetRgb(
+                    argbImage,
+                    x,
+                    y,
+                    (DrawingHelpers.GetRgb(argbImage, x, y) & 16777215) | (y / 10 * 10 << 24)
+                );
             }
-          }
         }
-        global::DripSharp.PdfCarton.Drawing.Bitmap rectImage
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height,
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
-        g = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(rectImage);
-        g.Color = (global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Blue;
-        g.FillRect(0, 0, width, height);
-        g.Dispose();
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage2
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document__452_25,
-          rectImage);
-        global::DripSharp.PdfCarton.PdModel.PDPage page
-          = new global::DripSharp.PdfCarton.PdModel.PDPage();
-        document__452_25.AddPage(page); {
-          global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
-            = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document__452_25, page,
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append, false);
-          global::System.Exception __dripsharpPrimary_537_38_0 = null!;
-          try {
-            contentStream.DrawImage(ximage2, (float)(150), (float)(300),
-              (float)(ximage2.Width), (float)(ximage2.Height));
-            contentStream.DrawImage(ximage, (float)(150), (float)(300), (float)(ximage.Width),
-              (float)(ximage.Height));
-          } catch (global::System.Exception __dripsharpCaught_537_38_0) {
-            __dripsharpPrimary_537_38_0 = __dripsharpCaught_537_38_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(contentStream,
-              __dripsharpPrimary_537_38_0);
-          }
+        argbImage = Support.Subimage(
+            argbImage,
+            1,
+            1,
+            DrawingHelpers.GetImageWidth(argbImage) - 2,
+            DrawingHelpers.GetImageHeight(argbImage) - 2
+        );
+        w -= 2;
+        h -= 2;
+        var ximage = LosslessFactory.CreateFromImage(document, argbImage);
+        ValidateXImage.Validate(
+            ximage,
+            8,
+            w,
+            h,
+            "png",
+            Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(argbImage, ximage.Image);
+        CheckIdentRGB(argbImage, ximage.GetOpaqueImage(default, 1));
+        JavaAssertions.NotNull(ximage.SoftMask, null);
+        ValidateXImage.Validate(
+            ximage.SoftMask,
+            8,
+            w,
+            h,
+            "png",
+            Support.TestPath("pdfbox", PDDeviceGray.Instance.Name)
+        );
+        JavaAssertions.True(
+            ValidateXImage.ColorCount(ximage.SoftMask.Image)
+                > DrawingHelpers.GetImageHeight(image) / 10,
+            null
+        );
+        ValidateXImage.DoWritePDF(
+            document,
+            ximage,
+            TESTRESULTSDIR,
+            Support.TestPath("pdfbox", "4babgr.pdf")
+        );
+    }
+
+    internal virtual void TestCreateLosslessFromImageUSHORT_555_RGB() {
+        var document = new PDDocument();
+        var image = Support.ReadImage(
+            Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
+        );
+        var w = DrawingHelpers.GetImageWidth(image);
+        var h = DrawingHelpers.GetImageHeight(image);
+        var rgbImage = DrawingHelpers.CreateBitmap(w, h, DrawingHelpers.TYPE_INT_RGB);
+        var ag = DrawingHelpers.CreateGraphics(rgbImage);
+        ag.DrawImage(image, 0, 0, (object)null);
+        ag.Dispose();
+        for (int x = 0; x < DrawingHelpers.GetImageWidth(rgbImage); ++x) {
+            for (int y = 0; y < DrawingHelpers.GetImageHeight(rgbImage); ++y) {
+                DrawingHelpers.SetRgb(
+                    rgbImage,
+                    x,
+                    y,
+                    (DrawingHelpers.GetRgb(rgbImage, x, y) & 16777215) | (y / 10 * 10 << 24)
+                );
+            }
         }
-        pdfFile
-          = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", pdfFilename));
-        document__452_25.Save(pdfFile);
-      } catch (global::System.Exception __dripsharpCaught_452_25_0) {
-        __dripsharpPrimary_452_25_0 = __dripsharpCaught_452_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__452_25,
-          __dripsharpPrimary_452_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__545_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile, (string)default!);
-      global::System.Exception __dripsharpPrimary_545_25_0 = null!;
-      try {
-        new global::DripSharp.PdfCarton.Rendering.PDFRenderer(document__545_25).RenderImage(0);
-      } catch (global::System.Exception __dripsharpCaught_545_25_0) {
-        __dripsharpPrimary_545_25_0 = __dripsharpCaught_545_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__545_25,
-          __dripsharpPrimary_545_25_0);
-      }
+        var ximage = LosslessFactory.CreateFromImage(document, rgbImage);
+        ValidateXImage.Validate(
+            ximage,
+            8,
+            w,
+            h,
+            "png",
+            Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(rgbImage, ximage.Image);
+        CheckIdentRGB(rgbImage, ximage.GetOpaqueImage(default, 1));
+        JavaAssertions.Null(ximage.SoftMask, null);
+        ValidateXImage.DoWritePDF(
+            document,
+            ximage,
+            TESTRESULTSDIR,
+            Support.TestPath("pdfbox", "ushort555rgb.pdf")
+        );
     }
-  }
 
-  internal virtual void TestCreateLosslessFromImageCMYK() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.Drawing.Bitmap image
-      = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-    global::DripSharp.PdfCarton.Drawing.ColorSpace targetCS; {
-      global::System.IO.Stream @is
-        = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(((object)(this)).GetType(),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        "/org/apache/pdfbox/resources/icc/ISOcoated_v2_300_bas.icc"));
-      global::System.Exception __dripsharpPrimary_561_26_0 = null!;
-      try {
-        targetCS
-          = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(@is));
-      } catch (global::System.Exception __dripsharpCaught_561_26_0) {
-        __dripsharpPrimary_561_26_0 = __dripsharpCaught_561_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_561_26_0);
-      }
+    internal virtual void TestCreateLosslessFromTransparentGIF() {
+        var document = new PDDocument();
+        var image = Support.ReadImage(
+            Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "gif.gif"))
+        );
+        JavaAssertions.Equal(
+            Transparency.BITMASK,
+            Support.ColorModelTransparency(DrawingHelpers.GetColorModel(image)),
+            null
+        );
+        var ximage = LosslessFactory.CreateFromImage(document, image);
+        var w = DrawingHelpers.GetImageWidth(image);
+        var h = DrawingHelpers.GetImageHeight(image);
+        ValidateXImage.Validate(
+            ximage,
+            8,
+            w,
+            h,
+            "png",
+            Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(image, ximage.Image);
+        CheckIdentRGB(image, ximage.GetOpaqueImage(default, 1));
+        JavaAssertions.NotNull(ximage.SoftMask, null);
+        ValidateXImage.Validate(
+            ximage.SoftMask,
+            1,
+            w,
+            h,
+            "png",
+            Support.TestPath("pdfbox", PDDeviceGray.Instance.Name)
+        );
+        JavaAssertions.Equal(2, ValidateXImage.ColorCount(ximage.SoftMask.Image), null);
+        ValidateXImage.DoWritePDF(
+            document,
+            ximage,
+            TESTRESULTSDIR,
+            Support.TestPath("pdfbox", "gif.pdf")
+        );
     }
-    global::DripSharp.PdfCarton.Drawing.ColorConvertOp op
-      = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).ColorSpace,
-      targetCS);
-    global::DripSharp.PdfCarton.Drawing.Bitmap imageCMYK = op.Filter(image,
-      (global::DripSharp.PdfCarton.Drawing.Bitmap)default!);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      imageCMYK);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(imageCMYK),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(imageCMYK),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ICCBased"));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "cmyk.pdf"));
-  }
 
-  internal virtual void TestCreateLosslessFrom16Bit() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.Drawing.Bitmap image
-      = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-    global::DripSharp.PdfCarton.Drawing.ColorSpace targetCS
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB);
-    int dataBufferType = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_USHORT;
-    global::DripSharp.PdfCarton.Drawing.ColorModel colorModel
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ComponentColorModel(targetCS, false, false,
-      global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE, dataBufferType);
-    global::DripSharp.PdfCarton.Drawing.Raster targetRaster
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInterleavedRaster(dataBufferType,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
-      targetCS.NumberOfComponents, new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0));
-    global::DripSharp.PdfCarton.Drawing.Bitmap img16Bit
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(colorModel, targetRaster, false,
-      new global::DripSharp.Runtime.JavaHashtable<object, object>());
-    global::DripSharp.PdfCarton.Drawing.ColorConvertOp op
-      = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).ColorSpace,
-      targetCS);
-    op.Filter(image, img16Bit);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      img16Bit);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 16,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(img16Bit),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(img16Bit),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
-      ximage.Image);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "misc-16bit.pdf"));
-  }
-
-  internal virtual void TestCreateLosslessFromImageINT_BGR() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_603_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.Drawing.Bitmap image
-          = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-        global::DripSharp.PdfCarton.Drawing.Bitmap imgBgr
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR);
-        global::DripSharp.PdfCarton.Drawing.Graphics2D graphics
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(imgBgr);
-        graphics.DrawImage(image, 0, 0, (object)default!);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-          imgBgr);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8,
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(imgBgr),
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(imgBgr),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
-          ximage.Image);
-      } catch (global::System.Exception __dripsharpCaught_603_25_0) {
-        __dripsharpPrimary_603_25_0 = __dripsharpCaught_603_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_603_25_0);
-      }
+    internal virtual void TestCreateLosslessFromTransparent1BitGIF() {
+        var document = new PDDocument();
+        var image = Support.ReadImage(
+            Support.ResourceUri(
+                ((object)this).GetType(),
+                Support.TestPath("pdfbox", "gif-1bit-transparent.gif")
+            )
+        );
+        JavaAssertions.Equal(
+            Transparency.BITMASK,
+            Support.ColorModelTransparency(DrawingHelpers.GetColorModel(image)),
+            null
+        );
+        JavaAssertions.Equal(
+            DrawingHelpers.TYPE_BYTE_BINARY,
+            DrawingHelpers.GetImageType(image),
+            null
+        );
+        var ximage = LosslessFactory.CreateFromImage(document, image);
+        var w = DrawingHelpers.GetImageWidth(image);
+        var h = DrawingHelpers.GetImageHeight(image);
+        ValidateXImage.Validate(
+            ximage,
+            8,
+            w,
+            h,
+            "png",
+            Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(image, ximage.Image);
+        CheckIdentRGB(image, ximage.GetOpaqueImage(default, 1));
+        JavaAssertions.NotNull(ximage.SoftMask, null);
+        ValidateXImage.Validate(
+            ximage.SoftMask,
+            1,
+            w,
+            h,
+            "png",
+            Support.TestPath("pdfbox", PDDeviceGray.Instance.Name)
+        );
+        JavaAssertions.Equal(2, ValidateXImage.ColorCount(ximage.SoftMask.Image), null);
+        ValidateXImage.DoWritePDF(
+            document,
+            ximage,
+            TESTRESULTSDIR,
+            Support.TestPath("pdfbox", "gif-1bit-transparent.pdf")
+        );
     }
-  }
 
-  internal virtual void TestCreateLosslessFromImageINT_RGB() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_620_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.Drawing.Bitmap image
-          = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-        global::DripSharp.PdfCarton.Drawing.Bitmap imgRgb
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
-        global::DripSharp.PdfCarton.Drawing.Graphics2D graphics
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(imgRgb);
-        graphics.DrawImage(image, 0, 0, (object)default!);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-          imgRgb);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8,
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(imgRgb),
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(imgRgb),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
-          ximage.Image);
-      } catch (global::System.Exception __dripsharpCaught_620_25_0) {
-        __dripsharpPrimary_620_25_0 = __dripsharpCaught_620_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_620_25_0);
-      }
+    internal virtual void TestCreateLosslessFromGovdocs032163() {
+        var document = new PDDocument();
+        var image = DrawingHelpers.ReadImage(
+            JavaCompat.NewJavaFile(
+                Support.TestPath("pdfbox", "target/imgs"),
+                Support.TestPath("pdfbox", "PDFBOX-4184-032163.jpg")
+            )
+        );
+        var ximage = LosslessFactory.CreateFromImage(document, image);
+        ValidateXImage.Validate(
+            ximage,
+            8,
+            DrawingHelpers.GetImageWidth(image),
+            DrawingHelpers.GetImageHeight(image),
+            "png",
+            Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(image, ximage.Image);
+        ValidateXImage.DoWritePDF(
+            document,
+            ximage,
+            TESTRESULTSDIR,
+            Support.TestPath("pdfbox", "PDFBOX-4184-032163.pdf")
+        );
     }
-  }
 
-  internal virtual void TestCreateLosslessFromImageBYTE_3BGR() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_637_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.Drawing.Bitmap image
-          = global::DripSharp.PdfCarton.Tests.Support.ReadImage(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png")));
-        global::DripSharp.PdfCarton.Drawing.Bitmap imgRgb
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR);
-        global::DripSharp.PdfCarton.Drawing.Graphics2D graphics
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(imgRgb);
-        graphics.DrawImage(image, 0, 0, (object)default!);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-          imgRgb);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8,
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(imgRgb),
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(imgRgb),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
-          ximage.Image);
-      } catch (global::System.Exception __dripsharpCaught_637_25_0) {
-        __dripsharpPrimary_637_25_0 = __dripsharpCaught_637_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_637_25_0);
-      }
+    void CheckIdentRGB(Bitmap expectedImage, Bitmap actualImage) {
+        string errMsg = "";
+        var w = DrawingHelpers.GetImageWidth(expectedImage);
+        var h = DrawingHelpers.GetImageHeight(expectedImage);
+        JavaAssertions.Equal(w, DrawingHelpers.GetImageWidth(actualImage), null);
+        JavaAssertions.Equal(h, DrawingHelpers.GetImageHeight(actualImage), null);
+        for (int y = 0; y < h; ++y) {
+            for (int x = 0; x < w; ++x) {
+                if ((DrawingHelpers.GetRgb(expectedImage, x, y) & 16777215)
+                    != (DrawingHelpers.GetRgb(actualImage, x, y) & 16777215)
+                ) {
+                    errMsg = JavaCompat.JavaStringFormat(
+                        "(%d,%d) %06X != %06X",
+                        x,
+                        y,
+                        DrawingHelpers.GetRgb(expectedImage, x, y) & 16777215,
+                        DrawingHelpers.GetRgb(actualImage, x, y) & 16777215
+                    );
+                }
+                JavaAssertions.Equal(
+                    DrawingHelpers.GetRgb(expectedImage, x, y) & 16777215,
+                    DrawingHelpers.GetRgb(actualImage, x, y) & 16777215,
+                    Support.TestPath("pdfbox", errMsg)
+                );
+            }
+        }
     }
-  }
 
-  internal virtual void TestCreateLosslessFrom16BitPNG() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.Drawing.Bitmap image
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/imgs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "PDFBOX-4184-16bit.png")));
-    global::DripSharp.Testing.JavaAssertions.Equal(64,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).PixelSize, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT,
-      global::DripSharp.PdfCarton.Tests.Support.ColorModelTransparency(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image)),
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(4,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).NumberOfBands, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_USHORT,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).DataBuffer.DataType,
-      null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-      = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(document,
-      image);
-    int w = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
-    int h = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 16, w, h,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(image,
-      ximage.Image);
-    this.CheckIdentRGB(image, ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.CheckIdentRaw(image,
-      ximage);
-    global::DripSharp.Testing.JavaAssertions.NotNull(ximage.SoftMask, null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.SoftMask,
-      16, w, h, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
-    global::DripSharp.Testing.JavaAssertions.Equal(35,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.SoftMask.Image),
-      null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png16bit.pdf"));
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_3932773588_65c5cd0397443493() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFrom16Bit();
-    } finally {
+    internal static void CheckIdentRaw(Bitmap expectedImage, PDImageXObject actualImage) {
+        var expectedRaster = DrawingHelpers.GetRaster(expectedImage);
+        var actualRaster = actualImage.RawRaster;
+        var w = expectedRaster.Width;
+        var h = expectedRaster.Height;
+        JavaAssertions.Equal(w, actualRaster.Width, null);
+        JavaAssertions.Equal(h, actualRaster.Height, null);
+        JavaAssertions.Equal(
+            expectedRaster.DataBuffer.DataType,
+            actualRaster.DataBuffer.DataType,
+            null
+        );
+        var numDataElements = expectedRaster.NumberOfBands;
+        int numDataElementsToCompare;
+        if (DrawingHelpers.GetAlphaRaster(expectedImage) != null) {
+            numDataElementsToCompare = numDataElements - 1;
+            JavaAssertions.Equal(numDataElementsToCompare, actualRaster.NumberOfBands, null);
+        } else {
+            numDataElementsToCompare = numDataElements;
+            JavaAssertions.Equal(numDataElements, actualRaster.NumberOfBands, null);
+        }
+        var expectedData = new int[numDataElements];
+        var actualData = new int[numDataElements];
+        for (int y = 0; y < h; ++y) {
+            for (int x = 0; x < w; ++x) {
+                expectedRaster.GetPixel(x, y, expectedData);
+                actualRaster.GetPixel(x, y, actualData);
+                for (int i = 0; i < numDataElementsToCompare; i++) {
+                    var expectedValue = expectedData[i];
+                    var actualValue = actualData[i];
+                    if (expectedValue != actualValue) {
+                        var errMsg = JavaCompat.JavaStringFormat(
+                            "(%d,%d) Channel %d %04X != %04X",
+                            x,
+                            y,
+                            i,
+                            expectedValue,
+                            actualValue
+                        );
+                        JavaAssertions.Equal(
+                            expectedValue,
+                            actualValue,
+                            Support.TestPath("pdfbox", errMsg)
+                        );
+                    }
+                }
+            }
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3140139189_48e483f893889969() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFrom16BitPNG();
-    } finally {
+    void DoBitmaskTransparencyTest(int imageType, string pdfFilename) {
+        JavaFile pdfFile;
+        using (var document = new PDDocument()) {
+            int width = 257;
+            int height = 256;
+            var argbImage = DrawingHelpers.CreateBitmap(width, height, imageType);
+            var g = DrawingHelpers.CreateGraphics(argbImage);
+            var gc = g.DeviceConfiguration;
+            argbImage = Support.CreateCompatibleImage(width, height, Transparency.BITMASK);
+            g.Dispose();
+            g = DrawingHelpers.CreateGraphics(argbImage);
+            g.Color = (RgbColor)SKColors.Red;
+            g.FillRect(0, 0, width, height);
+            g.Dispose();
+            var random = new Tests.JavaRandom();
+            random.SetSeed(12345);
+            var startX = width / 2 - width / 8;
+            var endX = width / 2 + width / 8;
+            var startY = height / 2 - height / 8;
+            var endY = height / 2 + height / 8;
+            for (int x = 0; x < width; ++x) {
+                for (int y = 0; y < height; ++y) {
+                    int alpha;
+                    if ((x >= startX && x <= endX) || (y >= startY && y <= endY)) {
+                        alpha = 128 + random.NextInt(128);
+                        JavaAssertions.True(alpha >= 128, null);
+                        DrawingHelpers.SetRgb(
+                            argbImage,
+                            x,
+                            y,
+                            (DrawingHelpers.GetRgb(argbImage, x, y) & 16777215) | (alpha << 24)
+                        );
+                        JavaAssertions.Equal(
+                            255,
+                            DrawingHelpers.GetRgb(argbImage, x, y) >>> 24,
+                            null
+                        );
+                    } else {
+                        alpha = random.NextInt(128);
+                        JavaAssertions.True(alpha < 128, null);
+                        DrawingHelpers.SetRgb(
+                            argbImage,
+                            x,
+                            y,
+                            (DrawingHelpers.GetRgb(argbImage, x, y) & 16777215) | (alpha << 24)
+                        );
+                        JavaAssertions.Equal(
+                            0,
+                            DrawingHelpers.GetRgb(argbImage, x, y) >>> 24,
+                            null
+                        );
+                    }
+                }
+            }
+            var ximage = LosslessFactory.CreateFromImage(document, argbImage);
+            ValidateXImage.Validate(
+                ximage,
+                8,
+                width,
+                height,
+                "png",
+                Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+            );
+            ValidateXImage.CheckIdent(argbImage, ximage.Image);
+            CheckIdentRGB(argbImage, ximage.GetOpaqueImage(default, 1));
+            JavaAssertions.NotNull(ximage.SoftMask, null);
+            ValidateXImage.Validate(
+                ximage.SoftMask,
+                1,
+                width,
+                height,
+                "png",
+                Support.TestPath("pdfbox", PDDeviceGray.Instance.Name)
+            );
+            JavaAssertions.Equal(2, ValidateXImage.ColorCount(ximage.SoftMask.Image), null);
+            var maskImage = ximage.SoftMask.Image;
+            JavaAssertions.NotEqual(0, DrawingHelpers.GetImageWidth(maskImage) % 8, null);
+            JavaAssertions.Equal(
+                Transparency.OPAQUE,
+                DrawingHelpers.GetTransparency(maskImage),
+                null
+            );
+            for (int x = 0; x < width; ++x) {
+                for (int y = 0; y < height; ++y) {
+                    if ((x >= startX && x <= endX) || (y >= startY && y <= endY)) {
+                        JavaAssertions.Equal(
+                            16777215,
+                            DrawingHelpers.GetRgb(maskImage, x, y) & 16777215,
+                            null
+                        );
+                    } else {
+                        JavaAssertions.Equal(
+                            0,
+                            DrawingHelpers.GetRgb(maskImage, x, y) & 16777215,
+                            null
+                        );
+                    }
+                }
+            }
+            var rectImage = DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_INT_RGB);
+            g = DrawingHelpers.CreateGraphics(rectImage);
+            g.Color = (RgbColor)SKColors.Blue;
+            g.FillRect(0, 0, width, height);
+            g.Dispose();
+            var ximage2 = LosslessFactory.CreateFromImage(document, rectImage);
+            var page = new PDPage();
+            document.AddPage(page);
+            using (var contentStream = new PDPageContentStream(
+                document,
+                page,
+                PDPageContentStream.AppendMode.Append,
+                false
+            )) {
+                contentStream.DrawImage(ximage2, 150, 300, ximage2.Width, ximage2.Height);
+                contentStream.DrawImage(ximage, 150, 300, ximage.Width, ximage.Height);
+            }
+            pdfFile =
+                JavaCompat.NewJavaFile(TESTRESULTSDIR, Support.TestPath("pdfbox", pdfFilename));
+            document.Save(pdfFile);
+        }
+
+        using (var document = Loader.LoadPDF(pdfFile, (string)null)) {
+            new PDFRenderer(document).RenderImage(0);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3754448596_d5c45c022190d4fb() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromGovdocs032163();
-    } finally {
+    internal virtual void TestCreateLosslessFromImageCMYK() {
+        var document = new PDDocument();
+        var image = Support.ReadImage(
+            Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
+        );
+        ColorSpace targetCS;
+        using (var @is = Support.ResourceStream(
+            ((object)this).GetType(),
+            Support.TestPath(
+                "pdfbox",
+                "/org/apache/pdfbox/resources/icc/ISOcoated_v2_300_bas.icc"
+            )
+        )) {
+            targetCS = new IccColorSpace(DrawingHelpers.GetIccProfile(@is));
+        }
+        var op = new ColorConvertOp(DrawingHelpers.GetColorModel(image).ColorSpace, targetCS);
+        var imageCMYK = op.Filter(image, (Bitmap)null);
+        var ximage = LosslessFactory.CreateFromImage(document, imageCMYK);
+        ValidateXImage.Validate(
+            ximage,
+            8,
+            DrawingHelpers.GetImageWidth(imageCMYK),
+            DrawingHelpers.GetImageHeight(imageCMYK),
+            "png",
+            "ICCBased"
+        );
+        ValidateXImage.DoWritePDF(
+            document,
+            ximage,
+            TESTRESULTSDIR,
+            Support.TestPath("pdfbox", "cmyk.pdf")
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0294780054_e146743b4ad828cb() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromImage4BYTE_ABGR();
-    } finally {
+    internal virtual void TestCreateLosslessFrom16Bit() {
+        var document = new PDDocument();
+        var image = Support.ReadImage(
+            Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
+        );
+        var targetCS = DrawingHelpers.GetColorSpace(ColorSpace.CS_sRGB);
+        int dataBufferType = DrawingHelpers.DATA_BUFFER_TYPE_USHORT;
+        var colorModel = DrawingHelpers.ComponentColorModel(
+            targetCS,
+            false,
+            false,
+            Transparency.OPAQUE,
+            dataBufferType
+        );
+        var targetRaster = DrawingHelpers.CreateInterleavedRaster(
+            dataBufferType,
+            DrawingHelpers.GetImageWidth(image),
+            DrawingHelpers.GetImageHeight(image),
+            targetCS.NumberOfComponents,
+            new PixelPoint(0, 0)
+        );
+        var img16Bit = DrawingHelpers.CreateImage(
+            colorModel,
+            targetRaster,
+            false,
+            new JavaHashtable<object, object>()
+        );
+        var op = new ColorConvertOp(DrawingHelpers.GetColorModel(image).ColorSpace, targetCS);
+        op.Filter(image, img16Bit);
+        var ximage = LosslessFactory.CreateFromImage(document, img16Bit);
+        ValidateXImage.Validate(
+            ximage,
+            16,
+            DrawingHelpers.GetImageWidth(img16Bit),
+            DrawingHelpers.GetImageHeight(img16Bit),
+            "png",
+            Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(image, ximage.Image);
+        ValidateXImage.DoWritePDF(
+            document,
+            ximage,
+            TESTRESULTSDIR,
+            Support.TestPath("pdfbox", "misc-16bit.pdf")
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2354612097_0226ad34b297f38b() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromImageBITMASK4BYTE_ABGR();
-    } finally {
+    internal virtual void TestCreateLosslessFromImageINT_BGR() {
+        using (var document = new PDDocument()) {
+            var image = Support.ReadImage(
+                Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
+            );
+            var imgBgr = DrawingHelpers.CreateBitmap(
+                DrawingHelpers.GetImageWidth(image),
+                DrawingHelpers.GetImageHeight(image),
+                DrawingHelpers.TYPE_INT_BGR
+            );
+            var graphics = DrawingHelpers.CreateGraphics(imgBgr);
+            graphics.DrawImage(image, 0, 0, (object)null);
+            var ximage = LosslessFactory.CreateFromImage(document, imgBgr);
+            ValidateXImage.Validate(
+                ximage,
+                8,
+                DrawingHelpers.GetImageWidth(imgBgr),
+                DrawingHelpers.GetImageHeight(imgBgr),
+                "png",
+                Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+            );
+            ValidateXImage.CheckIdent(image, ximage.Image);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0739617481_55d0337256a064a0() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromImageBITMASK_INT_ARGB();
-    } finally {
+    internal virtual void TestCreateLosslessFromImageINT_RGB() {
+        using (var document = new PDDocument()) {
+            var image = Support.ReadImage(
+                Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
+            );
+            var imgRgb = DrawingHelpers.CreateBitmap(
+                DrawingHelpers.GetImageWidth(image),
+                DrawingHelpers.GetImageHeight(image),
+                DrawingHelpers.TYPE_INT_RGB
+            );
+            var graphics = DrawingHelpers.CreateGraphics(imgRgb);
+            graphics.DrawImage(image, 0, 0, (object)null);
+            var ximage = LosslessFactory.CreateFromImage(document, imgRgb);
+            ValidateXImage.Validate(
+                ximage,
+                8,
+                DrawingHelpers.GetImageWidth(imgRgb),
+                DrawingHelpers.GetImageHeight(imgRgb),
+                "png",
+                Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+            );
+            ValidateXImage.CheckIdent(image, ximage.Image);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2048332522_206d9bbc2da664a8() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromImageBYTE_3BGR();
-    } finally {
+    internal virtual void TestCreateLosslessFromImageBYTE_3BGR() {
+        using (var document = new PDDocument()) {
+            var image = Support.ReadImage(
+                Support.ResourceUri(((object)this).GetType(), Support.TestPath("pdfbox", "png.png"))
+            );
+            var imgRgb = DrawingHelpers.CreateBitmap(
+                DrawingHelpers.GetImageWidth(image),
+                DrawingHelpers.GetImageHeight(image),
+                DrawingHelpers.TYPE_3BYTE_BGR
+            );
+            var graphics = DrawingHelpers.CreateGraphics(imgRgb);
+            graphics.DrawImage(image, 0, 0, (object)null);
+            var ximage = LosslessFactory.CreateFromImage(document, imgRgb);
+            ValidateXImage.Validate(
+                ximage,
+                8,
+                DrawingHelpers.GetImageWidth(imgRgb),
+                DrawingHelpers.GetImageHeight(imgRgb),
+                "png",
+                Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+            );
+            ValidateXImage.CheckIdent(image, ximage.Image);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1167432419_bf96615ecbf96cf2() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromImageCMYK();
-    } finally {
+    internal virtual void TestCreateLosslessFrom16BitPNG() {
+        var document = new PDDocument();
+        var image = DrawingHelpers.ReadImage(
+            JavaCompat.NewJavaFile(
+                Support.TestPath("pdfbox", "target/imgs"),
+                Support.TestPath("pdfbox", "PDFBOX-4184-16bit.png")
+            )
+        );
+        JavaAssertions.Equal(64, DrawingHelpers.GetColorModel(image).PixelSize, null);
+        JavaAssertions.Equal(
+            Transparency.TRANSLUCENT,
+            Support.ColorModelTransparency(DrawingHelpers.GetColorModel(image)),
+            null
+        );
+        JavaAssertions.Equal(4, DrawingHelpers.GetRaster(image).NumberOfBands, null);
+        JavaAssertions.Equal(
+            DrawingHelpers.DATA_BUFFER_TYPE_USHORT,
+            DrawingHelpers.GetRaster(image).DataBuffer.DataType,
+            null
+        );
+        var ximage = LosslessFactory.CreateFromImage(document, image);
+        var w = DrawingHelpers.GetImageWidth(image);
+        var h = DrawingHelpers.GetImageHeight(image);
+        ValidateXImage.Validate(
+            ximage,
+            16,
+            w,
+            h,
+            "png",
+            Support.TestPath("pdfbox", PDDeviceRGB.Instance.Name)
+        );
+        ValidateXImage.CheckIdent(image, ximage.Image);
+        CheckIdentRGB(image, ximage.GetOpaqueImage(default, 1));
+        CheckIdentRaw(image, ximage);
+        JavaAssertions.NotNull(ximage.SoftMask, null);
+        ValidateXImage.Validate(
+            ximage.SoftMask,
+            16,
+            w,
+            h,
+            "png",
+            Support.TestPath("pdfbox", PDDeviceGray.Instance.Name)
+        );
+        JavaAssertions.Equal(35, ValidateXImage.ColorCount(ximage.SoftMask.Image), null);
+        ValidateXImage.DoWritePDF(
+            document,
+            ximage,
+            TESTRESULTSDIR,
+            Support.TestPath("pdfbox", "png16bit.pdf")
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2526354851_bc028f31cae2beb3() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromImageINT_ARGB();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3932773588_65c5cd0397443493() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFrom16Bit();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3683726582_4e98f32e797506c1() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromImageINT_BGR();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3140139189_48e483f893889969() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFrom16BitPNG();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3683741942_60caf46929579bac() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromImageINT_RGB();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3754448596_d5c45c022190d4fb() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromGovdocs032163();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0176220646_f9a944b75716b20a() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromImageRGB();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0294780054_e146743b4ad828cb() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromImage4BYTE_ABGR();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3067442450_3c58a0708254834d() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromImageUSHORT_555_RGB();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2354612097_0226ad34b297f38b() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromImageBITMASK4BYTE_ABGR();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0281058538_a9f175f491264ad9() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromTransparent1BitGIF();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0739617481_55d0337256a064a0() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromImageBITMASK_INT_ARGB();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2471448198_2b52e34291b5d239() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCreateLosslessFromTransparentGIF();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2048332522_206d9bbc2da664a8() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromImageBYTE_3BGR();
+        } finally { }
     }
-  }
 
-  private static readonly bool __UpstreamBeforeAll;
+    [Xunit.Fact]
+    public void __Upstream_1167432419_bf96615ecbf96cf2() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromImageCMYK();
+        } finally { }
+    }
 
-  private static bool __RunUpstreamBeforeAll() {
-    SetUp();
-    return true;
-  }
+    [Xunit.Fact]
+    public void __Upstream_2526354851_bc028f31cae2beb3() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromImageINT_ARGB();
+        } finally { }
+    }
 
-  static LosslessFactoryTest() {
-    TESTRESULTSDIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output/graphics"));
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
+    [Xunit.Fact]
+    public void __Upstream_3683726582_4e98f32e797506c1() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromImageINT_BGR();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3683741942_60caf46929579bac() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromImageINT_RGB();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0176220646_f9a944b75716b20a() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromImageRGB();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3067442450_3c58a0708254834d() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromImageUSHORT_555_RGB();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0281058538_a9f175f491264ad9() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromTransparent1BitGIF();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2471448198_2b52e34291b5d239() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCreateLosslessFromTransparentGIF();
+        } finally { }
+    }
+
+    static readonly bool __UpstreamBeforeAll;
+
+    static bool __RunUpstreamBeforeAll() {
+        SetUp();
+        return true;
+    }
+
+    static LosslessFactoryTest() {
+        TESTRESULTSDIR =
+            Support.TestFile(Support.TestPath("pdfbox", "target/test-output/graphics"));
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    }
 }

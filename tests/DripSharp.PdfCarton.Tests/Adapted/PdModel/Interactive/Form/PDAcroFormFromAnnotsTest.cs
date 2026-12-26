@@ -2,423 +2,337 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.PdModel.Fixup;
+using DripSharp.PdfCarton.PdModel.Fixup.Processor;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class PDAcroFormFromAnnotsTest {
-  internal virtual void TestFromAnnots4985DefaultMode() {
-    string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
-    string acrobatSourceUrl
-      = "https://issues.apache.org/jira/secure/attachment/13013384/POPPLER-806-acrobat.pdf";
-    int numFormFieldsByAcrobat; {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf__69_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        acrobatSourceUrl)))));
-      global::System.Exception __dripsharpPrimary_69_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__72_31
-          = testPdf__69_25.DocumentCatalog;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__73_24
-          = catalog__72_31.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
-        numFormFieldsByAcrobat
-          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__73_24.Fields);
-      } catch (global::System.Exception __dripsharpCaught_69_25_0) {
-        __dripsharpPrimary_69_25_0 = __dripsharpCaught_69_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf__69_25,
-          __dripsharpPrimary_69_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf__77_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        sourceUrl)))));
-      global::System.Exception __dripsharpPrimary_77_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__79_31
-          = testPdf__77_25.DocumentCatalog;
-        global::DripSharp.PdfCarton.Cos.COSDictionary cosAcroForm
-          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__79_31.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
-        global::DripSharp.PdfCarton.Cos.COSArray cosFields
-          = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Count,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Initially there shall be 0 fields"));
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__84_24
-          = catalog__79_31.AcroForm;
-        global::DripSharp.Testing.JavaAssertions.Equal(numFormFieldsByAcrobat,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__84_24.Fields),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("After rebuild there shall be ",
-          numFormFieldsByAcrobat), " fields")));
-      } catch (global::System.Exception __dripsharpCaught_77_25_0) {
-        __dripsharpPrimary_77_25_0 = __dripsharpCaught_77_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf__77_25,
-          __dripsharpPrimary_77_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestFromAnnots4985CorrectionMode() {
-    string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
-    string acrobatSourceUrl
-      = "https://issues.apache.org/jira/secure/attachment/13013384/POPPLER-806-acrobat.pdf";
-    int numFormFieldsByAcrobat; {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf__106_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        acrobatSourceUrl)))));
-      global::System.Exception __dripsharpPrimary_106_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__109_31
-          = testPdf__106_25.DocumentCatalog;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__110_24
-          = catalog__109_31.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
-        numFormFieldsByAcrobat
-          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__110_24.Fields);
-      } catch (global::System.Exception __dripsharpCaught_106_25_0) {
-        __dripsharpPrimary_106_25_0 = __dripsharpCaught_106_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf__106_25,
-          __dripsharpPrimary_106_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf__114_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        sourceUrl)))));
-      global::System.Exception __dripsharpPrimary_114_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__117_31
-          = testPdf__114_25.DocumentCatalog;
-        global::DripSharp.PdfCarton.Cos.COSDictionary cosAcroForm
-          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__117_31.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
-        global::DripSharp.PdfCarton.Cos.COSArray cosFields
-          = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Count,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Initially there shall be 0 fields"));
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__122_24
-          = catalog__117_31.GetAcroForm(new global::DripSharp.PdfCarton.PdModel.Fixup.AcroFormDefaultFixup(testPdf__114_25));
-        global::DripSharp.Testing.JavaAssertions.Equal(numFormFieldsByAcrobat,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__122_24.Fields),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("After rebuild there shall be ",
-          numFormFieldsByAcrobat), " fields")));
-      } catch (global::System.Exception __dripsharpCaught_114_25_0) {
-        __dripsharpPrimary_114_25_0 = __dripsharpCaught_114_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf__114_25,
-          __dripsharpPrimary_114_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestFromAnnots4985WithoutCorrectionMode() {
-    string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
-    int numCosFormFields; {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        sourceUrl)))));
-      global::System.Exception __dripsharpPrimary_143_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-          = testPdf.DocumentCatalog;
-        global::DripSharp.PdfCarton.Cos.COSDictionary cosAcroForm
-          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
-        global::DripSharp.PdfCarton.Cos.COSArray cosFields
-          = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
-        numCosFormFields = cosFields.Count;
-        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Count,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Initially there shall be 0 fields"));
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = catalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
-        global::DripSharp.Testing.JavaAssertions.Equal(numCosFormFields,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm.Fields),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("After call without correction there shall be ",
-          numCosFormFields), " fields")));
-      } catch (global::System.Exception __dripsharpCaught_143_25_0) {
-        __dripsharpPrimary_143_25_0 = __dripsharpCaught_143_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_143_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestFromAnnots3891DontCreateFields() {
-    string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf"; {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        sourceUrl)))));
-      global::System.Exception __dripsharpPrimary_171_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-          = testPdf.DocumentCatalog;
-        global::DripSharp.PdfCarton.Cos.COSDictionary cosAcroForm
-          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
-        global::DripSharp.PdfCarton.Cos.COSArray cosFields
-          = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Count,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Initially there shall be 0 fields"));
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = catalog.AcroForm;
-        global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm.Fields),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "After call with default correction there shall be 0 fields"));
-      } catch (global::System.Exception __dripsharpCaught_171_25_0) {
-        __dripsharpPrimary_171_25_0 = __dripsharpCaught_171_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_171_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestFromAnnots3891CreateFields() {
-    string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf";
-    string acrobatSourceUrl
-      = "https://issues.apache.org/jira/secure/attachment/13014447/merge-test-na-acrobat.pdf";
-    int numFormFieldsByAcrobat;
-    global::System.Collections.Generic.IDictionary<string,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fieldsByName
-      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>(); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf__204_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        acrobatSourceUrl)))));
-      global::System.Exception __dripsharpPrimary_204_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__207_31
-          = testPdf__204_25.DocumentCatalog;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__208_24
-          = catalog__207_31.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
-        numFormFieldsByAcrobat
-          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__208_24.Fields);
-        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field__210_26 in acroForm__208_24.FieldTree) {
-          global::DripSharp.Runtime.JavaCompat.MapPut(fieldsByName,
-            field__210_26.FullyQualifiedName, field__210_26);
+    internal virtual void TestFromAnnots4985DefaultMode() {
+        string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
+        string acrobatSourceUrl =
+            "https://issues.apache.org/jira/secure/attachment/13013384/POPPLER-806-acrobat.pdf";
+        int numFormFieldsByAcrobat;
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", acrobatSourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            numFormFieldsByAcrobat = acroForm.Fields.Count;
         }
-      } catch (global::System.Exception __dripsharpCaught_204_25_0) {
-        __dripsharpPrimary_204_25_0 = __dripsharpCaught_204_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf__204_25,
-          __dripsharpPrimary_204_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf__216_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        sourceUrl)))));
-      global::System.Exception __dripsharpPrimary_216_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__219_31
-          = testPdf__216_25.DocumentCatalog;
-        global::DripSharp.PdfCarton.Cos.COSDictionary cosAcroForm
-          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__219_31.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
-        global::DripSharp.PdfCarton.Cos.COSArray cosFields
-          = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Count,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Initially there shall be 0 fields"));
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__224_24
-          = catalog__219_31.GetAcroForm(new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFromAnnotsTest.CreateFieldsFixup(testPdf__216_25,
-          this));
-        global::DripSharp.Testing.JavaAssertions.Equal(numFormFieldsByAcrobat,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__224_24.Fields),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("After rebuild there shall be ",
-          numFormFieldsByAcrobat), " fields")));
-        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field__228_26 in acroForm__224_24.FieldTree) {
-          global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.Runtime.JavaCompat.MapGet(fieldsByName,
-            field__228_26.FullyQualifiedName), null);
+
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", sourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            var cosAcroForm = (COSDictionary)catalog.COSObject.GetDictionaryObject(COSName.AcroForm);
+            var cosFields = (COSArray)cosAcroForm.GetDictionaryObject(COSName.Fields);
+            JavaAssertions.Equal(0, cosFields.Count, "Initially there shall be 0 fields");
+            var acroForm = catalog.AcroForm;
+            JavaAssertions.Equal(
+                numFormFieldsByAcrobat,
+                acroForm.Fields.Count,
+                Support.TestPath(
+                    "pdfbox",
+                    $"After rebuild there shall be {numFormFieldsByAcrobat} fields"
+                )
+            );
         }
-        global::DripSharp.Runtime.JavaCompat.ForEach(global::DripSharp.Runtime.JavaCompat.MapKeySet(fieldsByName),
-          (fieldName)
-          => global::DripSharp.Testing.JavaAssertions.NotNull(acroForm__224_24.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          fieldName)), null));
-      } catch (global::System.Exception __dripsharpCaught_216_25_0) {
-        __dripsharpPrimary_216_25_0 = __dripsharpCaught_216_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf__216_25,
-          __dripsharpPrimary_216_25_0);
-      }
     }
-  }
 
-  internal virtual void TestFromAnnots3891ValidateFont() {
-    string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf";
-    string acrobatSourceUrl
-      = "https://issues.apache.org/jira/secure/attachment/13014447/merge-test-na-acrobat.pdf";
-    global::System.Collections.Generic.IDictionary<string, string> fontNames
-      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, string>(); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf__257_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        acrobatSourceUrl)))));
-      global::System.Exception __dripsharpPrimary_257_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__260_31
-          = testPdf__257_25.DocumentCatalog;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__261_24
-          = catalog__260_31.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
-        global::DripSharp.PdfCarton.PdModel.PDResources acroFormResources__262_25
-          = acroForm__261_24.DefaultResources;
-        if ((acroFormResources__262_25 != default!)) {
-          global::DripSharp.Runtime.JavaCompat.ForEach(acroFormResources__262_25.FontNames,
-            (fontName) => {
-              try {
-                global::DripSharp.PdfCarton.PdModel.Font.PDFont font
-                = acroFormResources__262_25.GetFont(fontName);
-                string pdfBoxFontName = font.FontDescriptor.FontName;
-                global::DripSharp.Runtime.JavaCompat.MapPut(fontNames, fontName.Value,
-                pdfBoxFontName);
-              } catch (global::System.IO.IOException) {}
-            });
+    internal virtual void TestFromAnnots4985CorrectionMode() {
+        string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
+        string acrobatSourceUrl =
+            "https://issues.apache.org/jira/secure/attachment/13013384/POPPLER-806-acrobat.pdf";
+        int numFormFieldsByAcrobat;
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", acrobatSourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            numFormFieldsByAcrobat = acroForm.Fields.Count;
         }
-      } catch (global::System.Exception __dripsharpCaught_257_25_0) {
-        __dripsharpPrimary_257_25_0 = __dripsharpCaught_257_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf__257_25,
-          __dripsharpPrimary_257_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf__280_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        sourceUrl)))));
-      global::System.Exception __dripsharpPrimary_280_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__283_31
-          = testPdf__280_25.DocumentCatalog;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__284_24
-          = catalog__283_31.GetAcroForm(new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFromAnnotsTest.CreateFieldsFixup(testPdf__280_25,
-          this));
-        global::DripSharp.PdfCarton.PdModel.PDResources acroFormResources__285_25
-          = acroForm__284_24.DefaultResources;
-        if ((acroFormResources__285_25 != default!)) {
-          global::DripSharp.Runtime.JavaCompat.ForEach(acroFormResources__285_25.FontNames,
-            (fontName) => {
-              try {
-                global::DripSharp.PdfCarton.PdModel.Font.PDFont font
-                = acroFormResources__285_25.GetFont(fontName);
-                string pdfBoxFontName = font.FontDescriptor.FontName;
-                global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.MapGet(fontNames,
-                fontName.Value), pdfBoxFontName,
-                global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                "font resource added by Acrobat shall match font resource added by PDFBox"));
-              } catch (global::System.IO.IOException) {}
-            });
+
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", sourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            var cosAcroForm = (COSDictionary)catalog.COSObject.GetDictionaryObject(COSName.AcroForm);
+            var cosFields = (COSArray)cosAcroForm.GetDictionaryObject(COSName.Fields);
+            JavaAssertions.Equal(0, cosFields.Count, "Initially there shall be 0 fields");
+            var acroForm = catalog.GetAcroForm(new AcroFormDefaultFixup(testPdf));
+            JavaAssertions.Equal(
+                numFormFieldsByAcrobat,
+                acroForm.Fields.Count,
+                Support.TestPath(
+                    "pdfbox",
+                    $"After rebuild there shall be {numFormFieldsByAcrobat} fields"
+                )
+            );
         }
-      } catch (global::System.Exception __dripsharpCaught_280_25_0) {
-        __dripsharpPrimary_280_25_0 = __dripsharpCaught_280_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf__280_25,
-          __dripsharpPrimary_280_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestFromAnnots3891NullField() {
-    string sourceUrl
-      = "https://issues.apache.org/jira/secure/attachment/13016993/poppler-14433-0.pdf"; {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        sourceUrl)))));
-      global::System.Exception __dripsharpPrimary_315_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-          = testPdf.DocumentCatalog;
-        global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-          => catalog.GetAcroForm(new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFromAnnotsTest.CreateFieldsFixup(testPdf,
-          this)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Getting the AcroForm shall not throw an exception"));
-      } catch (global::System.Exception __dripsharpCaught_315_25_0) {
-        __dripsharpPrimary_315_25_0 = __dripsharpCaught_315_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_315_25_0);
-      }
-    }
-  }
-
-  internal class CreateFieldsFixup : global::DripSharp.PdfCarton.PdModel.Fixup.AbstractFixup {
-    internal CreateFieldsFixup(global::DripSharp.PdfCarton.PdModel.PDDocument document,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFromAnnotsTest __outer)
-    : base(document) {
-      this.__outer = __outer;
     }
 
-    public override void Apply() {
-      new global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor(base.Document).Process();
+    internal virtual void TestFromAnnots4985WithoutCorrectionMode() {
+        string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13013354/POPPLER-806.pdf";
+        int numCosFormFields;
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", sourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            var cosAcroForm = (COSDictionary)catalog.COSObject.GetDictionaryObject(COSName.AcroForm);
+            var cosFields = (COSArray)cosAcroForm.GetDictionaryObject(COSName.Fields);
+            numCosFormFields = cosFields.Count;
+            JavaAssertions.Equal(0, cosFields.Count, "Initially there shall be 0 fields");
+            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            JavaAssertions.Equal(
+                numCosFormFields,
+                acroForm.Fields.Count,
+                Support.TestPath(
+                    "pdfbox",
+                    $"After call without correction there shall be {numCosFormFields} fields"
+                )
+            );
+        }
     }
 
-    static CreateFieldsFixup() {
-      global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Fixup.AbstractFixup).TypeHandle);
+    internal virtual void TestFromAnnots3891DontCreateFields() {
+        string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf";
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", sourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            var cosAcroForm = (COSDictionary)catalog.COSObject.GetDictionaryObject(COSName.AcroForm);
+            var cosFields = (COSArray)cosAcroForm.GetDictionaryObject(COSName.Fields);
+            JavaAssertions.Equal(0, cosFields.Count, "Initially there shall be 0 fields");
+            var acroForm = catalog.AcroForm;
+            JavaAssertions.Equal(
+                0,
+                acroForm.Fields.Count,
+                "After call with default correction there shall be 0 fields"
+            );
+        }
     }
 
-    private readonly global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFromAnnotsTest __outer;
-  }
+    internal virtual void TestFromAnnots3891CreateFields() {
+        string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf";
+        string acrobatSourceUrl =
+            "https://issues.apache.org/jira/secure/attachment/13014447/merge-test-na-acrobat.pdf";
+        int numFormFieldsByAcrobat;
+        IDictionary<string, PDField> fieldsByName = JavaCompat.NewJavaDictionary<string, PDField>();
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", acrobatSourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            numFormFieldsByAcrobat = acroForm.Fields.Count;
+            foreach (var field2 in acroForm.FieldTree) {
+                fieldsByName[field2.FullyQualifiedName] = field2;
+            }
+        }
 
-  [Xunit.Fact]
-  public void __Upstream_3903513051_91654bef70c8a2fd() {
-    try {
-      this.TestFromAnnots3891CreateFields();
-    } finally {
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", sourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            var cosAcroForm = (COSDictionary)catalog.COSObject.GetDictionaryObject(COSName.AcroForm);
+            var cosFields = (COSArray)cosAcroForm.GetDictionaryObject(COSName.Fields);
+            JavaAssertions.Equal(0, cosFields.Count, "Initially there shall be 0 fields");
+            var acroForm = catalog.GetAcroForm(new CreateFieldsFixup(testPdf, this));
+            JavaAssertions.Equal(
+                numFormFieldsByAcrobat,
+                acroForm.Fields.Count,
+                Support.TestPath(
+                    "pdfbox",
+                    $"After rebuild there shall be {numFormFieldsByAcrobat} fields"
+                )
+            );
+            foreach (var field2 in acroForm.FieldTree) {
+                JavaAssertions.NotNull(
+                    JavaCompat.MapGet(fieldsByName, field2.FullyQualifiedName),
+                    null
+                );
+            }
+            JavaCompat.ForEach(
+                JavaCompat.MapKeySet(fieldsByName),
+                (fieldName) => JavaAssertions.NotNull(
+                    acroForm.GetField(Support.TestPath("pdfbox", fieldName)),
+                    null
+                )
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3835335948_084003787f72d6c6() {
-    try {
-      this.TestFromAnnots3891DontCreateFields();
-    } finally {
-    }
-  }
+    internal virtual void TestFromAnnots3891ValidateFont() {
+        string sourceUrl = "https://issues.apache.org/jira/secure/attachment/12881055/merge-test.pdf";
+        string acrobatSourceUrl =
+            "https://issues.apache.org/jira/secure/attachment/13014447/merge-test-na-acrobat.pdf";
+        IDictionary<string, string> fontNames = JavaCompat.NewJavaDictionary<string, string>();
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", acrobatSourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroFormResources = acroForm.DefaultResources;
+            if (acroFormResources != null) {
+                JavaCompat.ForEach(
+                    acroFormResources.FontNames,
+                    (fontName) => {
+                        try {
+                            var font = acroFormResources.GetFont(fontName);
+                            var pdfBoxFontName = font.FontDescriptor.FontName;
+                            fontNames[fontName.Value] = pdfBoxFontName;
+                        } catch (IOException) { }
+                    }
+                );
+            }
+        }
 
-  [Xunit.Fact]
-  public void __Upstream_0832639597_d6adbeae9ee818cd() {
-    try {
-      this.TestFromAnnots3891NullField();
-    } finally {
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", sourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            var acroForm = catalog.GetAcroForm(new CreateFieldsFixup(testPdf, this));
+            var acroFormResources = acroForm.DefaultResources;
+            if (acroFormResources != null) {
+                JavaCompat.ForEach(
+                    acroFormResources.FontNames,
+                    (fontName) => {
+                        try {
+                            var font = acroFormResources.GetFont(fontName);
+                            var pdfBoxFontName = font.FontDescriptor.FontName;
+                            JavaAssertions.Equal(
+                                JavaCompat.MapGet(fontNames, fontName.Value),
+                                pdfBoxFontName,
+                                "font resource added by Acrobat shall match font resource added by PDFBox"
+                            );
+                        } catch (IOException) { }
+                    }
+                );
+            }
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3831275915_8bf269f44902bfc7() {
-    try {
-      this.TestFromAnnots3891ValidateFont();
-    } finally {
+    internal virtual void TestFromAnnots3891NullField() {
+        string sourceUrl = "https://issues.apache.org/jira/secure/attachment/13016993/poppler-14433-0.pdf";
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", sourceUrl))
+                )
+            )
+        )) {
+            var catalog = testPdf.DocumentCatalog;
+            JavaAssertions.DoesNotThrow(
+                () => catalog.GetAcroForm(new CreateFieldsFixup(testPdf, this)),
+                "Getting the AcroForm shall not throw an exception"
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3271512812_75874f0909751387() {
-    try {
-      this.TestFromAnnots4985CorrectionMode();
-    } finally {
-    }
-  }
+    internal class CreateFieldsFixup : AbstractFixup {
+        internal CreateFieldsFixup(PDDocument document, PDAcroFormFromAnnotsTest __outer)
+            : base(document) {
+            this.outer = __outer;
+        }
 
-  [Xunit.Fact]
-  public void __Upstream_1878934169_929f06d2f3273580() {
-    try {
-      this.TestFromAnnots4985DefaultMode();
-    } finally {
-    }
-  }
+        public override void Apply() {
+            new AcroFormOrphanWidgetsProcessor(base.Document).Process();
+        }
 
-  [Xunit.Fact]
-  public void __Upstream_2630249950_c196d5e11a159199() {
-    try {
-      this.TestFromAnnots4985WithoutCorrectionMode();
-    } finally {
+        readonly PDAcroFormFromAnnotsTest outer;
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_3903513051_91654bef70c8a2fd() {
+        try {
+            TestFromAnnots3891CreateFields();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3835335948_084003787f72d6c6() {
+        try {
+            TestFromAnnots3891DontCreateFields();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0832639597_d6adbeae9ee818cd() {
+        try {
+            TestFromAnnots3891NullField();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3831275915_8bf269f44902bfc7() {
+        try {
+            TestFromAnnots3891ValidateFont();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3271512812_75874f0909751387() {
+        try {
+            TestFromAnnots4985CorrectionMode();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1878934169_929f06d2f3273580() {
+        try {
+            TestFromAnnots4985DefaultMode();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2630249950_c196d5e11a159199() {
+        try {
+            TestFromAnnots4985WithoutCorrectionMode();
+        } finally { }
+    }
 }

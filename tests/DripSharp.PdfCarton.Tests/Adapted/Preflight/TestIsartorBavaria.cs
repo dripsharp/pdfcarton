@@ -2,240 +2,225 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Text;
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.Preflight.Parser;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Preflight;
 
 public class TestIsartorBavaria {
-  private const string FILTER_FILE = "isartor.filter";
+    const string FILTER_FILE = "isartor.filter";
 
-  private const string SKIP_BAVARIA = "skip-bavaria";
+    const string SKIP_BAVARIA = "skip-bavaria";
 
-  private static global::System.IO.Stream isartorResultFile = null!;
+    static Stream isartorResultFile = null;
 
-  public static global::System.Collections.Generic.ICollection<object[]> InitializeParameters() {
-    string filter
-      = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.TestIsartorBavaria.FILTER_FILE));
-    string skipBavaria
-      = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.TestIsartorBavaria.SKIP_BAVARIA));
-    global::DripSharp.Runtime.JavaFile f
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "src/test/resources/expected_errors.txt"));
-    global::System.IO.Stream expected = global::DripSharp.Runtime.JavaCompat.OpenFileInput(f);
-    global::DripSharp.Runtime.JavaProperties props = new global::DripSharp.Runtime.JavaProperties();
-    props.Load(expected);
-    global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly(expected);
-    global::System.Collections.Generic.IList<object[]> data
-      = new global::System.Collections.Generic.List<object[]>();
-    global::DripSharp.Runtime.JavaFile isartor
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "target/pdfs/Isartor"));
-    if (global::DripSharp.Runtime.JavaCompat.FileIsDirectory(isartor)) {
-      global::System.Collections.Generic.ICollection<object> pdfFiles__74_27
-        = global::DripSharp.PdfCarton.Tests.Support.ListFilesObjects(isartor, new string[] { "pdf",
-        "PDF" }, true);
-      foreach (object pdfFile__75_25 in pdfFiles__74_27) {
-        string fn__77_24 = (((global::DripSharp.Runtime.JavaFile)(pdfFile__75_25!))).Name;
-        if (((filter == default!) || global::DripSharp.Runtime.JavaCompat.StringContains(fn__77_24,
-          filter))) {
-          string path__80_28
-            = props.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-            fn__77_24));
-          string error__81_28
-            = global::DripSharp.Runtime.JavaCompat.StringTrim(new global::DripSharp.Runtime.JavaStringTokenizer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-            path__80_28), global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-            "//")).nextToken());
-          string[] errTab = global::DripSharp.Runtime.JavaCompat.StringSplit(error__81_28,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", ","), 0);
-          global::System.Collections.Generic.ISet<string> errorSet__83_33
-            = new global::System.Collections.Generic.HashSet<string>(global::DripSharp.Runtime.JavaCompat.AsList<string>(errTab));
-          global::DripSharp.Runtime.JavaCompat.Add(data, new object[] { pdfFile__75_25,
-              errorSet__83_33 });
-        }
-      }
-    } else {
-      global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
-    }
-    if (global::DripSharp.Runtime.JavaCompat.Equals("false", skipBavaria)) {
-      global::DripSharp.Runtime.JavaFile bavaria
-        = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        "target/pdfs/Bavaria testsuite"));
-      if (global::DripSharp.Runtime.JavaCompat.FileIsDirectory(bavaria)) {
-        global::System.Collections.Generic.ICollection<object> pdfFiles__98_31
-          = global::DripSharp.PdfCarton.Tests.Support.ListFilesObjects(bavaria,
-          new string[] { "pdf", "PDF" }, true);
-        foreach (object pdfFile__99_29 in pdfFiles__98_31) {
-          string fn__101_28 = (((global::DripSharp.Runtime.JavaFile)(pdfFile__99_29!))).Name;
-          if (((filter == default!)
-            || global::DripSharp.Runtime.JavaCompat.StringContains(fn__101_28, filter))) {
-            string path__104_32
-              = props.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-              fn__101_28));
-            global::System.Collections.Generic.ISet<string> errorSet__105_37
-              = new global::System.Collections.Generic.HashSet<string>();
-            if (!((path__104_32.Length == 0))) {
-              string error__108_36
-                = global::DripSharp.Runtime.JavaCompat.StringTrim(new global::DripSharp.Runtime.JavaStringTokenizer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-                path__104_32), global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-                "//")).nextToken());
-              global::DripSharp.Runtime.JavaCompat.AddAll(errorSet__105_37,
-                global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.Runtime.JavaCompat.StringSplit(error__108_36,
-                global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", ","), 0)));
+    public static ICollection<object[]> InitializeParameters() {
+        var filter = JavaCompat.GetProperty(Support.TestPath("preflight", FILTER_FILE));
+        var skipBavaria = JavaCompat.GetProperty(Support.TestPath("preflight", SKIP_BAVARIA));
+        var f = Support.TestFile(
+            Support.TestPath("preflight", "src/test/resources/expected_errors.txt")
+        );
+        var expected = JavaCompat.OpenFileInput(f);
+        var props = new JavaProperties();
+        props.Load(expected);
+        IOUtils.CloseQuietly(expected);
+        IList<object[]> data = new List<object[]>();
+        var isartor = Support.TestFile(Support.TestPath("preflight", "target/pdfs/Isartor"));
+        if (JavaCompat.FileIsDirectory(isartor)) {
+            var pdfFiles = Support.ListFilesObjects(isartor, new string[] { "pdf", "PDF" }, true);
+            foreach (var pdfFile in pdfFiles) {
+                var fn = ((JavaFile)pdfFile).Name;
+                if (filter == null || fn.Contains(filter)) {
+                    var path = props.GetProperty(Support.TestPath("preflight", fn));
+                    var error = JavaCompat.StringTrim(
+                        new JavaStringTokenizer(
+                            Support.TestPath("preflight", path),
+                            Support.TestPath("preflight", "//")
+                        ).nextToken()
+                    );
+                    var errTab = JavaCompat.StringSplit(error, ",", 0);
+                    ISet<string> errorSet = new HashSet<string>(JavaCompat.AsList(errTab));
+                    data.Add(new object[] { pdfFile, errorSet });
+                }
             }
-            global::DripSharp.Runtime.JavaCompat.Add(data, new object[] { pdfFile__99_29,
-                errorSet__105_37 });
-          }
-        }
-      } else {
-        global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
-      }
-    } else {
-      global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        "Bavaria tests are skipped. You can enable them in Maven with -Dskip-bavaria=false"));
-      global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        "About the tests: http://www.pdflib.com/knowledge-base/pdfa/validation-report/"));
-    }
-    return data;
-  }
-
-  internal static void BeforeClass() {
-    string irp
-      = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "isartor.results.path"));
-    if ((irp != default!)) {
-      global::DripSharp.Runtime.JavaFile f
-        = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        irp));
-      if ((global::System.IO.File.Exists(f.FullName)
-        && global::DripSharp.Runtime.JavaCompat.FileIsFile(f))) {
-        global::DripSharp.Runtime.JavaCompat.FileDelete(f);
-        global::DripSharp.PdfCarton.Preflight.TestIsartorBavaria.isartorResultFile
-          = global::DripSharp.Runtime.JavaCompat.OpenFileOutput(f);
-      } else {
-        if (!global::System.IO.File.Exists(f.FullName)) {
-          global::DripSharp.PdfCarton.Preflight.TestIsartorBavaria.isartorResultFile
-            = global::DripSharp.Runtime.JavaCompat.OpenFileOutput(f);
         } else {
-          throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-            global::DripSharp.Runtime.JavaCompat.Concat("Invalid result file : ", irp)));
+            JavaAssertions.Fail("Assertion failed.");
         }
-      }
-    }
-  }
-
-  internal static void AfterClass() {
-    if ((global::DripSharp.PdfCarton.Preflight.TestIsartorBavaria.isartorResultFile != default!)) {
-      global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly(global::DripSharp.PdfCarton.Preflight.TestIsartorBavaria.isartorResultFile);
-    }
-  }
-
-  internal virtual void Validate(global::DripSharp.Runtime.JavaFile file,
-    global::System.Collections.Generic.ISet<string> expectedErrorSet) {
-    global::DripSharp.PdfCarton.Preflight.ValidationResult result
-      = global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser.Validate(file);
-    if ((result != default!)) {
-      if (global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(expectedErrorSet)) {
-        global::System.Collections.Generic.ISet<string> errorSet__169_29
-          = new global::System.Collections.Generic.HashSet<string>();
-        foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error__170_38 in result.ErrorsList) {
-          errorSet__169_29.Add(error__170_38.ErrorCode);
-        }
-        global::System.Text.StringBuilder message__174_31 = new global::System.Text.StringBuilder();
-        message__174_31.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-          file.Name));
-        message__174_31.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-          " : PDF/A file should be valid, but has error"));
-        if ((errorSet__169_29.Count > 1)) {
-          message__174_31.Append('s');
-        }
-        message__174_31.Append(':');
-        foreach (string errMsg__182_29 in errorSet__169_29) {
-          message__174_31.Append(' ');
-          message__174_31.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-            errMsg__182_29));
-        }
-        global::DripSharp.Testing.JavaAssertions.True(result.IsValid,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-          message__174_31.ToString()));
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(result.ErrorsList),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-          message__174_31.ToString()));
-      } else {
-        global::DripSharp.Testing.JavaAssertions.False(result.IsValid,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-          global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(file.Name,
-          " : PDF/A file should be invalid (expected "), expectedErrorSet), ")")));
-        global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.Runtime.JavaCompat.CollectionCount(result.ErrorsList) > 0),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-          global::DripSharp.Runtime.JavaCompat.Concat(file.Name,
-          " : Should find at least one error")));
-        bool logged = false;
-        bool allFound = true;
-        foreach (string expectedError in expectedErrorSet) {
-          bool oneFound = false;
-          foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error__203_42 in result.ErrorsList) {
-            if (global::DripSharp.Runtime.JavaCompat.Equals(error__203_42.ErrorCode,
-              expectedError)) {
-              oneFound = true;
+        if ("false" == skipBavaria) {
+            var bavaria =
+                Support.TestFile(Support.TestPath("preflight", "target/pdfs/Bavaria testsuite"));
+            if (JavaCompat.FileIsDirectory(bavaria)) {
+                var pdfFiles =
+                    Support.ListFilesObjects(bavaria, new string[] { "pdf", "PDF" }, true);
+                foreach (var pdfFile in pdfFiles) {
+                    var fn = ((JavaFile)pdfFile).Name;
+                    if (filter == null || fn.Contains(filter)) {
+                        var path = props.GetProperty(Support.TestPath("preflight", fn));
+                        ISet<string> errorSet = new HashSet<string>();
+                        if (path.Length != 0) {
+                            var error = JavaCompat.StringTrim(
+                                new JavaStringTokenizer(
+                                    Support.TestPath("preflight", path),
+                                    Support.TestPath("preflight", "//")
+                                ).nextToken()
+                            );
+                            JavaCompat.AddAll(
+                                errorSet,
+                                JavaCompat.AsList(JavaCompat.StringSplit(error, ",", 0))
+                            );
+                        }
+                        data.Add(new object[] { pdfFile, errorSet });
+                    }
+                }
+            } else {
+                JavaAssertions.Fail("Assertion failed.");
             }
-            if (((global::DripSharp.PdfCarton.Preflight.TestIsartorBavaria.isartorResultFile
-              != default!) && !logged)) {
-              string log
-                = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ReplaceOrdinal(file.Name,
-                ".pdf", ""), "#"), error__203_42.ErrorCode), "#"), error__203_42.Details),
-                "\n");
-              global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(global::DripSharp.PdfCarton.Preflight.TestIsartorBavaria.isartorResultFile,
-                global::DripSharp.Runtime.JavaCompat.StringGetBytes(log,
-                global::System.Text.Encoding.UTF8));
-            }
-          }
-          if (!oneFound) {
-            allFound = false;
-            break;
-          }
-          logged = true;
+        } else {
+            JavaCompat.@out.WriteLine(
+                Support.TestPath(
+                    "preflight",
+                    "Bavaria tests are skipped. You can enable them in Maven with -Dskip-bavaria=false"
+                )
+            );
+            JavaCompat.@out.WriteLine(
+                Support.TestPath(
+                    "preflight",
+                    "About the tests: http://www.pdflib.com/knowledge-base/pdfa/validation-report/"
+                )
+            );
         }
-        if (!allFound) {
-          global::System.Collections.Generic.ISet<string> errorSet__227_33
-            = new global::System.Collections.Generic.HashSet<string>();
-          foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error__228_42 in result.ErrorsList) {
-            errorSet__227_33.Add(error__228_42.ErrorCode);
-          }
-          global::System.Text.StringBuilder message__232_35
-            = new global::System.Text.StringBuilder();
-          foreach (string errMsg__233_33 in errorSet__227_33) {
-            if ((message__232_35.Length > 0)) {
-              message__232_35.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-                ", "));
+        return data;
+    }
+
+    internal static void BeforeClass() {
+        var irp = JavaCompat.GetProperty(Support.TestPath("preflight", "isartor.results.path"));
+        if (irp != null) {
+            var f = Support.TestFile(Support.TestPath("preflight", irp));
+            if (File.Exists(f.FullName) && JavaCompat.FileIsFile(f)) {
+                JavaCompat.FileDelete(f);
+                isartorResultFile = JavaCompat.OpenFileOutput(f);
+            } else {
+                if (!File.Exists(f.FullName)) {
+                    isartorResultFile = JavaCompat.OpenFileOutput(f);
+                } else {
+                    throw new ArgumentException(
+                        Support.TestPath("preflight", $"Invalid result file : {irp}")
+                    );
+                }
             }
-            message__232_35.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-              errMsg__233_33));
-          }
-          global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
         }
-      }
     }
-  }
 
-  public static global::System.Collections.Generic.IEnumerable<object[]> __Data_9c788505e29ff02f() {
-    foreach (var value in InitializeParameters()) {
-      object[] row = ((object?)value is object[] values)
-        ? values : new object[] { value! };
-      yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<object>(row[0]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::System.Collections.Generic.ISet<string>>(row[1]) };
+    internal static void AfterClass() {
+        if (isartorResultFile != null) {
+            IOUtils.CloseQuietly(isartorResultFile);
+        }
     }
-  }
 
-  [Xunit.Theory]
-  [Xunit.MemberData(nameof(__Data_9c788505e29ff02f))]
-  public void __Upstream_0726210838_e963237d370e4404(object file,
-    global::System.Collections.Generic.ISet<string> expectedErrorSet) {
-    BeforeClass();
-    try {
-      this.Validate(global::DripSharp.PdfCarton.Tests.Support.ToJavaFile(file),
-        expectedErrorSet);
-    } finally {
-      AfterClass();
+    internal virtual void Validate(JavaFile file, ISet<string> expectedErrorSet) {
+        var result = PreflightParser.Validate(file);
+        if (result != null) {
+            if (expectedErrorSet.Count == 0) {
+                ISet<string> errorSet = new HashSet<string>();
+                foreach (var error in result.ErrorsList) {
+                    errorSet.Add(error.ErrorCode);
+                }
+                var message = new StringBuilder();
+                message.Append(Support.TestPath("preflight", file.Name));
+                message.Append(
+                    Support.TestPath("preflight", " : PDF/A file should be valid, but has error")
+                );
+                if (errorSet.Count > 1) {
+                    message.Append('s');
+                }
+                message.Append(':');
+                foreach (var errMsg in errorSet) {
+                    message.Append(' ');
+                    message.Append(Support.TestPath("preflight", errMsg));
+                }
+                JavaAssertions.True(
+                    result.IsValid,
+                    Support.TestPath("preflight", message.ToString())
+                );
+                JavaAssertions.True(
+                    result.ErrorsList.Count == 0,
+                    Support.TestPath("preflight", message.ToString())
+                );
+            } else {
+                JavaAssertions.False(
+                    result.IsValid,
+                    Support.TestPath(
+                        "preflight",
+                        $"{file.Name} : PDF/A file should be invalid (expected {JavaCompat.StringValueOf(expectedErrorSet)})"
+                    )
+                );
+                JavaAssertions.True(
+                    result.ErrorsList.Count > 0,
+                    Support.TestPath("preflight", $"{file.Name} : Should find at least one error")
+                );
+                bool logged = false;
+                bool allFound = true;
+                foreach (var expectedError in expectedErrorSet) {
+                    bool oneFound = false;
+                    foreach (var error in result.ErrorsList) {
+                        if (error.ErrorCode == expectedError) {
+                            oneFound = true;
+                        }
+                        if (isartorResultFile != null && !logged) {
+                            var log = $"{JavaCompat.ReplaceOrdinal(file.Name,
+                ".pdf", "")}#{error.ErrorCode}#{error.Details}\n";
+                            JavaCompat.OutputStreamWrite(
+                                isartorResultFile,
+                                JavaCompat.StringGetBytes(log, Encoding.UTF8)
+                            );
+                        }
+                    }
+                    if (!oneFound) {
+                        allFound = false;
+                        break;
+                    }
+                    logged = true;
+                }
+                if (!allFound) {
+                    ISet<string> errorSet = new HashSet<string>();
+                    foreach (var error in result.ErrorsList) {
+                        errorSet.Add(error.ErrorCode);
+                    }
+                    var message = new StringBuilder();
+                    foreach (var errMsg in errorSet) {
+                        if (message.Length > 0) {
+                            message.Append(", ");
+                        }
+                        message.Append(Support.TestPath("preflight", errMsg));
+                    }
+                    JavaAssertions.Fail("Assertion failed.");
+                }
+            }
+        }
     }
-  }
+
+    public static IEnumerable<object[]> __Data_9c788505e29ff02f() {
+        foreach (var value in InitializeParameters()) {
+            object[] row = (object?)value is object[] values ? values : new object[] { value };
+            yield return new object[] {
+                Support.TheoryArgument<object>(row[0]),
+                Support.TheoryArgument<ISet<string>>(row[1]),
+            };
+        }
+    }
+
+    [Xunit.Theory]
+    [Xunit.MemberData(nameof(__Data_9c788505e29ff02f))]
+    public void __Upstream_0726210838_e963237d370e4404(object file, ISet<string> expectedErrorSet) {
+        BeforeClass();
+        try {
+            Validate(Support.ToJavaFile(file), expectedErrorSet);
+        } finally {
+            AfterClass();
+        }
+    }
 }

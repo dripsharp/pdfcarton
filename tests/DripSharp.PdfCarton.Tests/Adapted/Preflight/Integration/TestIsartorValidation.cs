@@ -2,124 +2,116 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+
 namespace DripSharp.PdfCarton.Preflight.Integration;
 
 public class TestIsartorValidation {
-  private const string RESULTS_FILE = "results.file";
+    const string RESULTS_FILE = "results.file";
 
-  private const string EXPECTED_ERRORS = "isartor.errors";
+    const string EXPECTED_ERRORS = "isartor.errors";
 
-  private const string ISARTOR_FILES = "isartor.files";
+    const string ISARTOR_FILES = "isartor.files";
 
-  protected internal static readonly global::Microsoft.Extensions.Logging.ILogger Log;
+    protected internal static readonly ILogger Log = NullLogger.Instance;
 
-  private static global::DripSharp.PdfCarton.Preflight.Integration.InvalidFileTester tester = null!;
+    static InvalidFileTester tester = null;
 
-  internal static void Setup() {
-    global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.tester
-      = new global::DripSharp.PdfCarton.Preflight.Integration.InvalidFileTester(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.RESULTS_FILE));
-  }
-
-  internal static void CloseDown() {
-    global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.tester.After();
-  }
-
-  internal virtual void Validate(global::DripSharp.Runtime.JavaFile path, string expectedError) {
-    global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.tester.Validate(path, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", expectedError));
-  }
-
-  protected internal static global::System.Collections.Generic.ICollection<object[]> StopIfExpected() {
-    global::System.Collections.Generic.IList<object[]> ret
-      = new global::System.Collections.Generic.List<object[]>();
-    global::DripSharp.Runtime.JavaCompat.Add(ret, new object[] { (object[])default!,
-        (object[])default! });
-    return ret;
-  }
-
-  public static global::System.Collections.Generic.ICollection<object[]> InitializeParameters() {
-    string isartor
-      = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.ISARTOR_FILES));
-    if ((isartor == default!)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.Log,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.ISARTOR_FILES,
-        " (where are isartor pdf files) is not defined.")));
-      return global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.StopIfExpected();
+    internal static void Setup() {
+        tester = new InvalidFileTester(Support.TestPath("preflight", RESULTS_FILE));
     }
-    global::DripSharp.Runtime.JavaFile root
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      isartor));
-    string expectedPath
-      = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.EXPECTED_ERRORS));
-    if ((expectedPath == default!)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.Log,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("'expected.errors' not defined, so cannot execute tests"));
-      return global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.StopIfExpected();
-    }
-    global::DripSharp.Runtime.JavaFile expectedFile
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      expectedPath));
-    if ((!global::System.IO.File.Exists(expectedFile.FullName)
-      || !global::DripSharp.Runtime.JavaCompat.FileIsFile(expectedFile))) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.Log,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("'expected.errors' does not reference valid file, so cannot execute tests : ",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(expectedFile))));
-      return global::DripSharp.PdfCarton.Preflight.Integration.TestIsartorValidation.StopIfExpected();
-    }
-    global::System.IO.Stream expected
-      = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      expectedPath));
-    global::DripSharp.Runtime.JavaProperties props = new global::DripSharp.Runtime.JavaProperties();
-    props.Load(expected);
-    global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly(expected);
-    global::System.Collections.Generic.IList<object[]> data
-      = new global::System.Collections.Generic.List<object[]>();
-    global::System.Collections.Generic.ICollection<object> files
-      = global::DripSharp.PdfCarton.Tests.Support.ListFilesObjects(root, new string[] { "pdf" },
-      true);
-    foreach (object @object in files) {
-      global::DripSharp.Runtime.JavaFile file = (global::DripSharp.Runtime.JavaFile)(@object!);
-      string fn = file.Name;
-      if ((props.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", fn))
-        != default!)) {
-        string expectedError
-          = global::DripSharp.Runtime.JavaCompat.StringTrim(new global::DripSharp.Runtime.JavaStringTokenizer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-          props.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", fn))),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "//")).nextToken());
-        global::DripSharp.Runtime.JavaCompat.Add(data, new object[] { file, expectedError });
-      } else {
-        global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-          global::DripSharp.Runtime.JavaCompat.Concat("No expected result for this file, will not try to validate : ",
-          global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(file))));
-      }
-    }
-    return data;
-  }
 
-  public static global::System.Collections.Generic.IEnumerable<object[]> __Data_83b16b6db40c5f6b() {
-    foreach (var value in InitializeParameters()) {
-      object[] row = ((object?)value is object[] values)
-        ? values : new object[] { value! };
-      yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<object>(row[0]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[1]) };
+    internal static void CloseDown() {
+        tester.After();
     }
-  }
 
-  [Xunit.Theory]
-  [Xunit.MemberData(nameof(__Data_83b16b6db40c5f6b))]
-  public void __Upstream_0726210838_845c0eb0d722c338(object path, string expectedError) {
-    Setup();
-    try {
-      this.Validate(global::DripSharp.PdfCarton.Tests.Support.ToJavaFile(path),
-        expectedError);
-    } finally {
-      CloseDown();
+    internal virtual void Validate(JavaFile path, string expectedError) {
+        tester.Validate(path, Support.TestPath("preflight", expectedError));
     }
-  }
 
-  static TestIsartorValidation() {
-    Log = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
-  }
+    protected internal static ICollection<object[]> StopIfExpected() {
+        IList<object[]> ret = new List<object[]>();
+        ret.Add(new object[] { (object[])null, (object[])null });
+        return ret;
+    }
+
+    public static ICollection<object[]> InitializeParameters() {
+        var isartor = JavaCompat.GetProperty(Support.TestPath("preflight", ISARTOR_FILES));
+        if (isartor == null) {
+            Log.LogWarning(
+                "{ISARTORFILES} (where are isartor pdf files) is not defined.",
+                ISARTOR_FILES
+            );
+            return StopIfExpected();
+        }
+        var root = Support.TestFile(Support.TestPath("preflight", isartor));
+        var expectedPath = JavaCompat.GetProperty(Support.TestPath("preflight", EXPECTED_ERRORS));
+        if (expectedPath == null) {
+            Log.LogWarning("'expected.errors' not defined, so cannot execute tests");
+            return StopIfExpected();
+        }
+        var expectedFile = Support.TestFile(Support.TestPath("preflight", expectedPath));
+        if (!File.Exists(expectedFile.FullName) || !JavaCompat.FileIsFile(expectedFile)) {
+            Log.LogWarning(
+                "'expected.errors' does not reference valid file, so cannot execute tests : {ExpectedFile}",
+                JavaCompat.FileGetAbsolutePath(expectedFile)
+            );
+            return StopIfExpected();
+        }
+        var expected = JavaCompat.OpenFileInput(Support.TestPath("preflight", expectedPath));
+        var props = new JavaProperties();
+        props.Load(expected);
+        IOUtils.CloseQuietly(expected);
+        IList<object[]> data = new List<object[]>();
+        var files = Support.ListFilesObjects(root, new string[] { "pdf" }, true);
+        foreach (var @object in files) {
+            var file = (JavaFile)@object;
+            var fn = file.Name;
+            if (props.GetProperty(Support.TestPath("preflight", fn)) != null) {
+                var expectedError = JavaCompat.StringTrim(
+                    new JavaStringTokenizer(
+                        Support.TestPath(
+                            "preflight",
+                            props.GetProperty(Support.TestPath("preflight", fn))
+                        ),
+                        Support.TestPath("preflight", "//")
+                    ).nextToken()
+                );
+                data.Add(new object[] { file, expectedError });
+            } else {
+                Support.ErrorStream.WriteLine(
+                    Support.TestPath(
+                        "preflight",
+                        $"No expected result for this file, will not try to validate : {JavaCompat.FileGetAbsolutePath(file)}"
+                    )
+                );
+            }
+        }
+        return data;
+    }
+
+    public static IEnumerable<object[]> __Data_83b16b6db40c5f6b() {
+        foreach (var value in InitializeParameters()) {
+            object[] row = (object?)value is object[] values ? values : new object[] { value };
+            yield return new object[] {
+                Support.TheoryArgument<object>(row[0]),
+                Support.TheoryArgument<string>(row[1]),
+            };
+        }
+    }
+
+    [Xunit.Theory]
+    [Xunit.MemberData(nameof(__Data_83b16b6db40c5f6b))]
+    public void __Upstream_0726210838_845c0eb0d722c338(object path, string expectedError) {
+        Setup();
+        try {
+            Validate(Support.ToJavaFile(path), expectedError);
+        } finally {
+            CloseDown();
+        }
+    }
 }

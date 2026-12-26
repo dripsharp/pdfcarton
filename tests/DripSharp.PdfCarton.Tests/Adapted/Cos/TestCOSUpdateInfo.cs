@@ -2,45 +2,37 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Cos;
 
 public class TestCOSUpdateInfo {
-  internal virtual void TestIsSetNeedToBeUpdate() {
-    global::DripSharp.PdfCarton.Cos.COSDocumentState origin
-      = new global::DripSharp.PdfCarton.Cos.COSDocumentState();
-    origin.SetParsing(false);
-    global::DripSharp.PdfCarton.Cos.COSUpdateInfo testCOSDictionary
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSDictionary)).IsNeedToBeUpdated = true;
-    global::DripSharp.Testing.JavaAssertions.False(((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSDictionary)).IsNeedToBeUpdated,
-      null);
-    testCOSDictionary.UpdateState.OriginDocumentState = origin;
-    ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSDictionary)).IsNeedToBeUpdated = true;
-    global::DripSharp.Testing.JavaAssertions.True(((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSDictionary)).IsNeedToBeUpdated,
-      null);
-    ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSDictionary)).IsNeedToBeUpdated = false;
-    global::DripSharp.Testing.JavaAssertions.False(((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSDictionary)).IsNeedToBeUpdated,
-      null);
-    global::DripSharp.PdfCarton.Cos.COSUpdateInfo testCOSObject;
-    testCOSObject
-      = new global::DripSharp.PdfCarton.Cos.COSObject((global::DripSharp.PdfCarton.Cos.COSBase)default!);
-    ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSObject)).IsNeedToBeUpdated = true;
-    global::DripSharp.Testing.JavaAssertions.False(((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSObject)).IsNeedToBeUpdated,
-      null);
-    testCOSObject.UpdateState.OriginDocumentState = origin;
-    ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSObject)).IsNeedToBeUpdated = true;
-    global::DripSharp.Testing.JavaAssertions.True(((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSObject)).IsNeedToBeUpdated,
-      null);
-    ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSObject)).IsNeedToBeUpdated = false;
-    global::DripSharp.Testing.JavaAssertions.False(((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(testCOSObject)).IsNeedToBeUpdated,
-      null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_1831862979_adf12c40ece81a9a() {
-    try {
-      this.TestIsSetNeedToBeUpdate();
-    } finally {
+    internal virtual void TestIsSetNeedToBeUpdate() {
+        var origin = new COSDocumentState();
+        origin.SetParsing(false);
+        COSUpdateInfo testCOSDictionary = new COSDictionary();
+        testCOSDictionary.IsNeedToBeUpdated = true;
+        JavaAssertions.False(testCOSDictionary.IsNeedToBeUpdated, null);
+        testCOSDictionary.UpdateState.OriginDocumentState = origin;
+        testCOSDictionary.IsNeedToBeUpdated = true;
+        JavaAssertions.True(testCOSDictionary.IsNeedToBeUpdated, null);
+        testCOSDictionary.IsNeedToBeUpdated = false;
+        JavaAssertions.False(testCOSDictionary.IsNeedToBeUpdated, null);
+        COSUpdateInfo testCOSObject;
+        testCOSObject = new COSObject((COSBase)null);
+        testCOSObject.IsNeedToBeUpdated = true;
+        JavaAssertions.False(testCOSObject.IsNeedToBeUpdated, null);
+        testCOSObject.UpdateState.OriginDocumentState = origin;
+        testCOSObject.IsNeedToBeUpdated = true;
+        JavaAssertions.True(testCOSObject.IsNeedToBeUpdated, null);
+        testCOSObject.IsNeedToBeUpdated = false;
+        JavaAssertions.False(testCOSObject.IsNeedToBeUpdated, null);
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_1831862979_adf12c40ece81a9a() {
+        try {
+            TestIsSetNeedToBeUpdate();
+        } finally { }
+    }
 }

@@ -2,94 +2,76 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Common;
 
 public class PDImmutableRectangleTest {
-  private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
-    = global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A4;
+    PDRectangle rect = PDRectangle.A4;
 
-  public PDImmutableRectangleTest() {}
+    public PDImmutableRectangleTest() { }
 
-  internal virtual void TestClass() {
-    global::DripSharp.Testing.JavaAssertions.True((this.rect is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
-      null);
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A0 is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
-      null);
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A1 is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
-      null);
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A2 is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
-      null);
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A3 is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
-      null);
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A4 is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
-      null);
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A5 is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
-      null);
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A6 is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
-      null);
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.Legal is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
-      null);
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.Letter is global::DripSharp.PdfCarton.PdModel.Common.PDImmutableRectangle),
-      null);
-  }
-
-  internal virtual void TestSetUpperRightY() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => this.rect.UpperRightY = (float)(0), null);
-  }
-
-  internal virtual void TestSetUpperRightX() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => this.rect.UpperRightX = (float)(0), null);
-  }
-
-  internal virtual void TestSetLowerLeftY() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => this.rect.LowerLeftY = (float)(0), null);
-  }
-
-  internal virtual void TestSetLowerLeftX() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => this.rect.LowerLeftX = (float)(0), null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_0941260806_447f2e36f5f4a78b() {
-    try {
-      this.TestClass();
-    } finally {
+    internal virtual void TestClass() {
+        JavaAssertions.True(this.rect is PDImmutableRectangle, null);
+        JavaAssertions.True(PDRectangle.A0 is PDImmutableRectangle, null);
+        JavaAssertions.True(PDRectangle.A1 is PDImmutableRectangle, null);
+        JavaAssertions.True(PDRectangle.A2 is PDImmutableRectangle, null);
+        JavaAssertions.True(PDRectangle.A3 is PDImmutableRectangle, null);
+        JavaAssertions.True(PDRectangle.A4 is PDImmutableRectangle, null);
+        JavaAssertions.True(PDRectangle.A5 is PDImmutableRectangle, null);
+        JavaAssertions.True(PDRectangle.A6 is PDImmutableRectangle, null);
+        JavaAssertions.True(PDRectangle.Legal is PDImmutableRectangle, null);
+        JavaAssertions.True(PDRectangle.Letter is PDImmutableRectangle, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1437166912_793f4e9195418711() {
-    try {
-      this.TestSetLowerLeftX();
-    } finally {
+    internal virtual void TestSetUpperRightY() {
+        JavaAssertions.Throws<NotSupportedException>(() => this.rect.UpperRightY = 0, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1437166913_c79be7e11a955f41() {
-    try {
-      this.TestSetLowerLeftY();
-    } finally {
+    internal virtual void TestSetUpperRightX() {
+        JavaAssertions.Throws<NotSupportedException>(() => this.rect.UpperRightX = 0, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2356062318_3bc14bd967140e9a() {
-    try {
-      this.TestSetUpperRightX();
-    } finally {
+    internal virtual void TestSetLowerLeftY() {
+        JavaAssertions.Throws<NotSupportedException>(() => this.rect.LowerLeftY = 0, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2356062319_64a3276bfc72e802() {
-    try {
-      this.TestSetUpperRightY();
-    } finally {
+    internal virtual void TestSetLowerLeftX() {
+        JavaAssertions.Throws<NotSupportedException>(() => this.rect.LowerLeftX = 0, null);
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_0941260806_447f2e36f5f4a78b() {
+        try {
+            TestClass();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1437166912_793f4e9195418711() {
+        try {
+            TestSetLowerLeftX();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1437166913_c79be7e11a955f41() {
+        try {
+            TestSetLowerLeftY();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2356062318_3bc14bd967140e9a() {
+        try {
+            TestSetUpperRightX();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2356062319_64a3276bfc72e802() {
+        try {
+            TestSetUpperRightY();
+        } finally { }
+    }
 }

@@ -2,134 +2,91 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Cos;
 
 public class PDFDocEncodingTest {
-  internal static readonly global::System.Collections.Generic.IList<string> deviations;
+    internal static readonly IList<string> deviations;
 
-  static PDFDocEncodingTest() {
-    deviations = new global::System.Collections.Generic.List<string>(); {
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u02D8'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u02C7'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u02C6'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u02D9'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u02DD'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u02DB'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u02DA'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u02DC'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2022'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2020'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2021'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2026'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2014'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2013'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u0192'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2044'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2039'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u203A'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2212'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2030'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u201E'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u201C'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u201D'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2018'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2019'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u201A'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u2122'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\uFB01'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\uFB02'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u0141'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u0152'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u0160'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u0178'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u017D'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u0131'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u0142'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u0153'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u0161'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u017E'));
-      global::DripSharp.Runtime.JavaCompat.Add(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf('\u20AC'));
+    static PDFDocEncodingTest() {
+        deviations = new List<string>();
+        {
+            deviations.Add(JavaCompat.StringValueOf('\u02D8'));
+            deviations.Add(JavaCompat.StringValueOf('\u02C7'));
+            deviations.Add(JavaCompat.StringValueOf('\u02C6'));
+            deviations.Add(JavaCompat.StringValueOf('\u02D9'));
+            deviations.Add(JavaCompat.StringValueOf('\u02DD'));
+            deviations.Add(JavaCompat.StringValueOf('\u02DB'));
+            deviations.Add(JavaCompat.StringValueOf('\u02DA'));
+            deviations.Add(JavaCompat.StringValueOf('\u02DC'));
+            deviations.Add(JavaCompat.StringValueOf('\u2022'));
+            deviations.Add(JavaCompat.StringValueOf('\u2020'));
+            deviations.Add(JavaCompat.StringValueOf('\u2021'));
+            deviations.Add(JavaCompat.StringValueOf('\u2026'));
+            deviations.Add(JavaCompat.StringValueOf('\u2014'));
+            deviations.Add(JavaCompat.StringValueOf('\u2013'));
+            deviations.Add(JavaCompat.StringValueOf('\u0192'));
+            deviations.Add(JavaCompat.StringValueOf('\u2044'));
+            deviations.Add(JavaCompat.StringValueOf('\u2039'));
+            deviations.Add(JavaCompat.StringValueOf('\u203A'));
+            deviations.Add(JavaCompat.StringValueOf('\u2212'));
+            deviations.Add(JavaCompat.StringValueOf('\u2030'));
+            deviations.Add(JavaCompat.StringValueOf('\u201E'));
+            deviations.Add(JavaCompat.StringValueOf('\u201C'));
+            deviations.Add(JavaCompat.StringValueOf('\u201D'));
+            deviations.Add(JavaCompat.StringValueOf('\u2018'));
+            deviations.Add(JavaCompat.StringValueOf('\u2019'));
+            deviations.Add(JavaCompat.StringValueOf('\u201A'));
+            deviations.Add(JavaCompat.StringValueOf('\u2122'));
+            deviations.Add(JavaCompat.StringValueOf('\uFB01'));
+            deviations.Add(JavaCompat.StringValueOf('\uFB02'));
+            deviations.Add(JavaCompat.StringValueOf('\u0141'));
+            deviations.Add(JavaCompat.StringValueOf('\u0152'));
+            deviations.Add(JavaCompat.StringValueOf('\u0160'));
+            deviations.Add(JavaCompat.StringValueOf('\u0178'));
+            deviations.Add(JavaCompat.StringValueOf('\u017D'));
+            deviations.Add(JavaCompat.StringValueOf('\u0131'));
+            deviations.Add(JavaCompat.StringValueOf('\u0142'));
+            deviations.Add(JavaCompat.StringValueOf('\u0153'));
+            deviations.Add(JavaCompat.StringValueOf('\u0161'));
+            deviations.Add(JavaCompat.StringValueOf('\u017E'));
+            deviations.Add(JavaCompat.StringValueOf('\u20AC'));
+        }
     }
-  }
 
-  internal virtual void TestDeviations() {
-    global::DripSharp.Runtime.JavaCompat.ForEach(global::DripSharp.PdfCarton.Cos.PDFDocEncodingTest.deviations,
-      (deviation) => {
-        global::DripSharp.PdfCarton.Cos.COSString cosString
-        = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        deviation));
-        global::DripSharp.Testing.JavaAssertions.Equal(cosString.String, deviation, null);
-      });
-  }
-
-  internal virtual void TestPDFBox3864() {
-    for (int i = 0; (i < 256); i++) {
-      string hex
-        = global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        "FEFF%04X"), i);
-      global::DripSharp.PdfCarton.Cos.COSString cs1
-        = global::DripSharp.PdfCarton.Cos.COSString.ParseHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        hex));
-      global::DripSharp.PdfCarton.Cos.COSString cs2
-        = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        cs1.String));
-      global::DripSharp.Testing.JavaAssertions.Equal(cs1, cs2, null);
+    internal virtual void TestDeviations() {
+        JavaCompat.ForEach(
+            deviations,
+            (deviation) => {
+                var cosString = new COSString(Support.TestPath("pdfbox", deviation));
+                JavaAssertions.Equal(cosString.String, deviation, null);
+            }
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2171874884_e7819a5a296abd68() {
-    try {
-      this.TestDeviations();
-    } finally {
+    internal virtual void TestPDFBox3864() {
+        for (int i = 0; i < 256; i++) {
+            var hex = JavaCompat.JavaStringFormat("FEFF%04X", i);
+            var cs1 = COSString.ParseHex(Support.TestPath("pdfbox", hex));
+            var cs2 = new COSString(Support.TestPath("pdfbox", cs1.String));
+            JavaAssertions.Equal(cs1, cs2, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1724551438_4b0ff6401e41acb5() {
-    try {
-      this.TestPDFBox3864();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2171874884_e7819a5a296abd68() {
+        try {
+            TestDeviations();
+        } finally { }
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_1724551438_4b0ff6401e41acb5() {
+        try {
+            TestPDFBox3864();
+        } finally { }
+    }
 }

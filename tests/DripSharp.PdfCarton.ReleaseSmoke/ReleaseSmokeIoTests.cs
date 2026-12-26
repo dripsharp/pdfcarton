@@ -3,17 +3,13 @@ using Xunit;
 
 namespace DripSharp.PdfCarton.ReleaseSmoke;
 
-public sealed class ReleaseSmokeIoTests
-{
+public sealed class ReleaseSmokeIoTests {
     [Fact]
-    public void BufferedFileSupportsReadsSeekingViewsAndCloseState()
-    {
-        string root = Path.Combine(
-            Path.GetTempPath(), $"pdfcarton-release-io-{Guid.NewGuid():N}");
+    public void BufferedFileSupportsReadsSeekingViewsAndCloseState() {
+        var root = Path.Combine(Path.GetTempPath(), $"pdfcarton-release-io-{Guid.NewGuid():N}");
         Directory.CreateDirectory(root);
-        try
-        {
-            string file = Path.Combine(root, "bytes.bin");
+        try {
+            var file = Path.Combine(root, "bytes.bin");
             File.WriteAllBytes(file, new byte[] { 0, 1, 127, 128, 255 });
 
             var input = new RandomAccessReadBufferedFile(new FileInfo(file));
@@ -22,8 +18,7 @@ public sealed class ReleaseSmokeIoTests
             input.Seek(3);
             Assert.Equal(128, input.Read());
 
-            using (RandomAccessRead view = input.CreateView(1, 3))
-            {
+            using (RandomAccessRead view = input.CreateView(1, 3)) {
                 Assert.Equal(1, view.Read());
                 Assert.Equal(127, view.Read());
                 Assert.Equal(128, view.Read());
@@ -33,9 +28,7 @@ public sealed class ReleaseSmokeIoTests
             Assert.False(input.IsClosed);
             input.Dispose();
             Assert.True(input.IsClosed);
-        }
-        finally
-        {
+        } finally {
             Directory.Delete(root, recursive: true);
         }
     }

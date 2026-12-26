@@ -2,622 +2,443 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class TestRadioButtons {
-  internal static readonly global::DripSharp.Runtime.JavaFile TESTFILE3656;
+    internal static readonly JavaFile TESTFILE3656 = Support.TestFile(
+        Support.TestPath(
+            "pdfbox",
+            "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form/PDFBOX-3656-SF1199AEG (Complete).pdf"
+        )
+    );
 
-  internal virtual void TestRadioButtonPDModel() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_63_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm form
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(doc);
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton radioButton
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton(form);
-        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.DefaultValue, null);
-        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.GetSelectedExportValues(),
-          null);
-        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.ExportValues, null);
-        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.Value, null);
-        global::System.Collections.Generic.IList<string> options
-          = new global::System.Collections.Generic.List<string>();
-        global::DripSharp.Runtime.JavaCompat.Add(options, "Value01");
-        global::DripSharp.Runtime.JavaCompat.Add(options, "Value02");
-        radioButton.ExportValues = options;
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget>();
-        for (int i = 0; (i < global::DripSharp.Runtime.JavaCompat.CollectionCount(options)); i++) {
-          global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-            = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget();
-          global::DripSharp.PdfCarton.Cos.COSDictionary apNDict
-            = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-          apNDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Off,
-            new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream(doc));
-          apNDict.SetItem(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.ListGet(options, i)),
-            new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream(doc));
-          global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearance
-            = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary();
-          global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry appearanceNEntry
-            = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry(apNDict);
-          appearance.NormalAppearance = appearanceNEntry;
-          widget.Appearance = appearance;
-          widget.SetAppearanceState(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Off"));
-          global::DripSharp.Runtime.JavaCompat.Add(widgets, widget);
+    internal virtual void TestRadioButtonPDModel() {
+        using (var doc = new PDDocument()) {
+            var form = new PDAcroForm(doc);
+            var radioButton = new PDRadioButton(form);
+            JavaAssertions.NotNull(radioButton.DefaultValue, null);
+            JavaAssertions.NotNull(radioButton.GetSelectedExportValues(), null);
+            JavaAssertions.NotNull(radioButton.ExportValues, null);
+            JavaAssertions.NotNull(radioButton.Value, null);
+            IList<string> options = new List<string>();
+            options.Add("Value01");
+            options.Add("Value02");
+            radioButton.ExportValues = options;
+            IList<PDAnnotationWidget> widgets = new List<PDAnnotationWidget>();
+            for (int i = 0; i < options.Count; i++) {
+                var widget = new PDAnnotationWidget();
+                var apNDict = new COSDictionary();
+                apNDict.SetItem(COSName.Off, new PDAppearanceStream(doc));
+                apNDict.SetItem(
+                    Support.TestPath("pdfbox", options[i]),
+                    new PDAppearanceStream(doc)
+                );
+                var appearance = new PDAppearanceDictionary();
+                var appearanceNEntry = new PDAppearanceEntry(apNDict);
+                appearance.NormalAppearance = appearanceNEntry;
+                widget.Appearance = appearance;
+                widget.SetAppearanceState("Off");
+                widgets.Add(widget);
+            }
+            radioButton.SetWidgets(widgets);
+            radioButton.SetValue("Value01");
+            JavaAssertions.Equal("Value01", radioButton.Value, null);
+            JavaAssertions.Equal(1, radioButton.GetSelectedExportValues().Count, null);
+            JavaAssertions.Equal("Value01", radioButton.GetSelectedExportValues()[0], null);
+            JavaAssertions.Equal("Value01", widgets[0].AppearanceState.Value, null);
+            JavaAssertions.Equal("Off", widgets[1].AppearanceState.Value, null);
+            radioButton.SetValue("Value02");
+            JavaAssertions.Equal("Value02", radioButton.Value, null);
+            JavaAssertions.Equal(1, radioButton.GetSelectedExportValues().Count, null);
+            JavaAssertions.Equal("Value02", radioButton.GetSelectedExportValues()[0], null);
+            JavaAssertions.Equal("Off", widgets[0].AppearanceState.Value, null);
+            JavaAssertions.Equal("Value02", widgets[1].AppearanceState.Value, null);
+            radioButton.SetValue("Off");
+            JavaAssertions.Equal("Off", radioButton.Value, null);
+            JavaAssertions.Equal(0, radioButton.GetSelectedExportValues().Count, null);
+            JavaAssertions.Equal("Off", widgets[0].AppearanceState.Value, null);
+            JavaAssertions.Equal("Off", widgets[1].AppearanceState.Value, null);
+            var optItem = (COSArray)radioButton.COSObject.GetItem(COSName.Opt);
+            JavaAssertions.NotNull(radioButton.COSObject.GetItem(COSName.Opt), null);
+            JavaAssertions.Equal(2, optItem.Count, null);
+            JavaAssertions.Equal(options[0], optItem.GetString(0), null);
+            var retrievedOptions = radioButton.ExportValues;
+            JavaAssertions.Equal(2, retrievedOptions.Count, null);
+            JavaAssertions.Equal(retrievedOptions, options, null);
+            radioButton.ExportValues = (IList<string>)null;
+            JavaAssertions.Null(radioButton.COSObject.GetItem(COSName.Opt), null);
+            JavaAssertions.Equal(radioButton.ExportValues, new List<object>(), null);
         }
-        radioButton.SetWidgets(widgets);
-        radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Value01"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Value01", radioButton.Value, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(radioButton.GetSelectedExportValues()),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Value01",
-          global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetSelectedExportValues(), 0),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Value01",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 0).AppearanceState.Value,
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Off",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 1).AppearanceState.Value,
-          null);
-        radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Value02"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Value02", radioButton.Value, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(radioButton.GetSelectedExportValues()),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Value02",
-          global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetSelectedExportValues(), 0),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Off",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 0).AppearanceState.Value,
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Value02",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 1).AppearanceState.Value,
-          null);
-        radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Off"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", radioButton.Value, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(radioButton.GetSelectedExportValues()),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Off",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 0).AppearanceState.Value,
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Off",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 1).AppearanceState.Value,
-          null);
-        global::DripSharp.PdfCarton.Cos.COSArray optItem
-          = (global::DripSharp.PdfCarton.Cos.COSArray)(radioButton.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt)!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal(2, optItem.Count, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ListGet(options,
-          0), optItem.GetString(0), null);
-        global::System.Collections.Generic.IList<string> retrievedOptions
-          = radioButton.ExportValues;
-        global::DripSharp.Testing.JavaAssertions.Equal(2,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(retrievedOptions), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(retrievedOptions, options, null);
-        radioButton.ExportValues = (global::System.Collections.Generic.IList<string>)default!;
-        global::DripSharp.Testing.JavaAssertions.Null(radioButton.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal(radioButton.ExportValues,
-          new global::System.Collections.Generic.List<object>(), null);
-      } catch (global::System.Exception __dripsharpCaught_63_25_0) {
-        __dripsharpPrimary_63_25_0 = __dripsharpCaught_63_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_63_25_0);
-      }
     }
-  }
 
-  internal virtual void TestPDFBox3656NotInUnison() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
-      global::System.Exception __dripsharpPrimary_147_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "the radio buttons can be selected individually although having the same ON value"));
-      } catch (global::System.Exception __dripsharpCaught_147_25_0) {
-        __dripsharpPrimary_147_25_0 = __dripsharpCaught_147_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_147_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestPDFBox3656ByValidExportValue() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
-      global::System.Exception __dripsharpPrimary_167_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "the radio buttons can be selected individually although having the same ON value"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "initially no option shall be selected"));
-        field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Checking"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Checking", field.Value,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "setting by the export value should also return that"));
-      } catch (global::System.Exception __dripsharpCaught_167_25_0) {
-        __dripsharpPrimary_167_25_0 = __dripsharpCaught_167_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_167_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestPDFBox3656ByInvalidExportValue() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
-      global::System.Exception __dripsharpPrimary_190_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "the radio buttons can be selected individually although having the same ON value"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "initially no option shall be selected"));
-        global::System.Exception exception
-          = global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-          => {
-            field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Invalid"));
-          }, null);
-        string expectedMessage
-          = "value 'Invalid' is not a valid option for the field Checking/Savings, valid values are: [Checking, Savings] and Off";
-        string actualMessage = global::DripSharp.Runtime.JavaCompat.ExceptionMessage(exception);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.StringContains(actualMessage,
-          expectedMessage), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "no option shall be selected"));
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(field.GetSelectedExportValues()),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "no export values are selected"));
-      } catch (global::System.Exception __dripsharpCaught_190_25_0) {
-        __dripsharpPrimary_190_25_0 = __dripsharpCaught_190_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_190_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestPDFBox3656ByValidIndex() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
-      global::System.Exception __dripsharpPrimary_226_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "the radio buttons can be selected individually although having the same ON value"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "initially no option shall be selected"));
-        field.SetValue(4);
-        global::DripSharp.Testing.JavaAssertions.Equal("Checking", field.Value,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "setting by the index value should return the corresponding export"));
-      } catch (global::System.Exception __dripsharpCaught_226_25_0) {
-        __dripsharpPrimary_226_25_0 = __dripsharpCaught_226_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_226_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestPDFBox3656ByInvalidIndex() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
-      global::System.Exception __dripsharpPrimary_252_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "the radio buttons can be selected individually although having the same ON value"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "initially no option shall be selected"));
-        global::System.Exception exception
-          = global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-          => {
-            field.SetValue(6);
-          }, null);
-        string expectedMessage
-          = "index '6' is not a valid index for the field Checking/Savings, valid indices are from 0 to 5";
-        string actualMessage = global::DripSharp.Runtime.JavaCompat.ExceptionMessage(exception);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.StringContains(actualMessage,
-          expectedMessage), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "no option shall be selected"));
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(field.GetSelectedExportValues()),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "no export values are selected"));
-      } catch (global::System.Exception __dripsharpCaught_252_25_0) {
-        __dripsharpPrimary_252_25_0 = __dripsharpCaught_252_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_252_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestPDFBox4617IndexNoneSelected() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
-      global::System.Exception __dripsharpPrimary_285_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), field.SelectedIndex,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "if there is no value set the index shall be -1"));
-      } catch (global::System.Exception __dripsharpCaught_285_25_0) {
-        __dripsharpPrimary_285_25_0 = __dripsharpCaught_285_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_285_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestPDFBox4617IndexForSetByOption() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
-      global::System.Exception __dripsharpPrimary_302_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Checking/Savings"))!);
-        field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Checking"));
-        global::DripSharp.Testing.JavaAssertions.Equal(0, field.SelectedIndex,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "the index shall be equal with the first entry of Checking which is 0"));
-      } catch (global::System.Exception __dripsharpCaught_302_25_0) {
-        __dripsharpPrimary_302_25_0 = __dripsharpCaught_302_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_302_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestPDFBox4617IndexForSetByIndex() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
-      global::System.Exception __dripsharpPrimary_320_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Checking/Savings"))!);
-        field.SetValue(4);
-        global::DripSharp.Testing.JavaAssertions.Equal("Checking", field.Value,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "setting by the index value should return the corresponding export"));
-        global::DripSharp.Testing.JavaAssertions.Equal(4, field.SelectedIndex,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "the index shall be equals with the set value of 4"));
-      } catch (global::System.Exception __dripsharpCaught_320_25_0) {
-        __dripsharpPrimary_320_25_0 = __dripsharpCaught_320_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_320_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestPDFBox5831NumericValueForOpt() {
-    string sourceUrl
-      = "https://issues.apache.org/jira/secure/attachment/13069137/AU_Erklaerung_final.pdf"; {
-      global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        sourceUrl)))));
-      global::System.Exception __dripsharpPrimary_343_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Formular1[0].Seite1[0].TF_P[0].Optionsfeldliste[0]"))!);
-        field.SetValue(0);
-        global::DripSharp.Testing.JavaAssertions.Equal("1", field.Value, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "0")),
-          field.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, field.SelectedIndex, null);
-        field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "1"));
-        global::DripSharp.Testing.JavaAssertions.Equal("1", field.Value, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "0")),
-          field.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, field.SelectedIndex, null);
-        field.SetValue(1);
-        global::DripSharp.Testing.JavaAssertions.Equal("2", field.Value, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "1")),
-          field.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal(1, field.SelectedIndex, null);
-        field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "2"));
-        global::DripSharp.Testing.JavaAssertions.Equal("2", field.Value, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "1")),
-          field.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
-          null);
-        global::DripSharp.Testing.JavaAssertions.Equal(1, field.SelectedIndex, null);
-      } catch (global::System.Exception __dripsharpCaught_343_25_0) {
-        __dripsharpPrimary_343_25_0 = __dripsharpCaught_343_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_343_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestPDFBox6178NonAsciiRadioButtonValue() {
-    global::DripSharp.Runtime.JavaFile pdfFile
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/pdfs/PDFBOX-6178.pdf"));
-    if (!global::System.IO.File.Exists(pdfFile.FullName)) {
-      return;
-    }
-    global::DripSharp.Runtime.JavaByteArrayOutputStream baos
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__390_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
-      global::System.Exception __dripsharpPrimary_390_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__392_24
-          = document__390_25.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field__393_21
-          = acroForm__392_24.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Geschlecht"));
-        field__393_21.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "m\u00E4nnlich"));
-        global::DripSharp.PdfCarton.Cos.COSName vEntry__398_21
-          = (global::DripSharp.PdfCarton.Cos.COSName)(field__393_21.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V)!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(vEntry__398_21,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "V entry should not be null after setValue"));
-        byte[] vBytes__402_20 = vEntry__398_21.GetBytes();
-        global::DripSharp.Testing.JavaAssertions.False(this.ContainsSequence(vBytes__402_20,
-          new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "V entry should not contain UTF-8 encoded \u00E4 (0xC3 0xA4)"));
-        global::DripSharp.Testing.JavaAssertions.True(this.ContainsSequence(vBytes__402_20,
-          new byte[] { unchecked((byte)0xE4) }),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "V entry should contain ISO-8859-1 encoded \u00E4 (0xE4)"));
-        global::DripSharp.PdfCarton.Cos.COSName asEntry__410_21
-          = (global::DripSharp.PdfCarton.Cos.COSName)(global::DripSharp.Runtime.JavaCompat.ListGet(field__393_21.Widgets,
-          0).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As)!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(asEntry__410_21,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "AS entry should not be null after setValue"));
-        byte[] asBytes__415_20 = asEntry__410_21.GetBytes();
-        global::DripSharp.Testing.JavaAssertions.False(this.ContainsSequence(asBytes__415_20,
-          new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "AS entry should not contain UTF-8 encoded \u00E4 (0xC3 0xA4)"));
-        global::DripSharp.Testing.JavaAssertions.True(this.ContainsSequence(asBytes__415_20,
-          new byte[] { unchecked((byte)0xE4) }),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "AS entry should contain ISO-8859-1 encoded \u00E4 (0xE4)"));
-        document__390_25.Save(baos);
-      } catch (global::System.Exception __dripsharpCaught_390_25_0) {
-        __dripsharpPrimary_390_25_0 = __dripsharpCaught_390_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__390_25,
-          __dripsharpPrimary_390_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__426_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
-      global::System.Exception __dripsharpPrimary_426_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__428_24
-          = document__426_25.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field__429_21
-          = acroForm__428_24.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Geschlecht"));
-        global::DripSharp.PdfCarton.Cos.COSName vEntry__432_21
-          = (global::DripSharp.PdfCarton.Cos.COSName)(field__429_21.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V)!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(vEntry__432_21,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "V entry should not be null after reload"));
-        byte[] vBytes__435_20 = vEntry__432_21.GetBytes();
-        global::DripSharp.Testing.JavaAssertions.False(this.ContainsSequence(vBytes__435_20,
-          new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "V entry should still not contain UTF-8 \u00E4 after reload"));
-        global::DripSharp.Testing.JavaAssertions.True(this.ContainsSequence(vBytes__435_20,
-          new byte[] { unchecked((byte)0xE4) }),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "V entry should still contain ISO-8859-1 \u00E4 after reload"));
-        global::DripSharp.PdfCarton.Cos.COSName asEntry__442_21
-          = (global::DripSharp.PdfCarton.Cos.COSName)(global::DripSharp.Runtime.JavaCompat.ListGet(field__429_21.Widgets,
-          0).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As)!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(asEntry__442_21,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "AS entry should not be null after reload"));
-        byte[] asBytes__446_20 = asEntry__442_21.GetBytes();
-        global::DripSharp.Testing.JavaAssertions.False(this.ContainsSequence(asBytes__446_20,
-          new byte[] { unchecked((byte)0xC3), unchecked((byte)0xA4) }),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "AS entry should still not contain UTF-8 \u00E4 after reload"));
-        global::DripSharp.Testing.JavaAssertions.True(this.ContainsSequence(asBytes__446_20,
-          new byte[] { unchecked((byte)0xE4) }),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "AS entry should still contain ISO-8859-1 \u00E4 after reload"));
-      } catch (global::System.Exception __dripsharpCaught_426_25_0) {
-        __dripsharpPrimary_426_25_0 = __dripsharpCaught_426_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__426_25,
-          __dripsharpPrimary_426_25_0);
-      }
-    }
-  }
-
-  private bool ContainsSequence(byte[] haystack, byte[] needle) {
-    if ((needle.Length == 0)) {
-      return true;
-    }
-    if ((needle.Length > haystack.Length)) {
-      return false;
-    }
-    for (int i = 0; (i <= unchecked((haystack.Length - needle.Length))); i++) {
-      bool match = true;
-      for (int j = 0; (j < needle.Length); j++) {
-        if (((int)((sbyte)(haystack[unchecked((i + j))])) != (int)((sbyte)(needle[j])))) {
-          match = false;
-          break;
+    internal virtual void TestPDFBox3656NotInUnison() {
+        using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
+            var acroForm = testPdf.DocumentCatalog.AcroForm;
+            var field =
+                (PDRadioButton)acroForm.GetField(Support.TestPath("pdfbox", "Checking/Savings"));
+            JavaAssertions.False(
+                field.IsRadiosInUnison,
+                "the radio buttons can be selected individually although having the same ON value"
+            );
         }
-      }
-      if (match) {
-        return true;
-      }
     }
-    return false;
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0493884524_ff5bd98cb58440ad() {
-    try {
-      this.TestPDFBox3656ByInvalidExportValue();
-    } finally {
+    internal virtual void TestPDFBox3656ByValidExportValue() {
+        using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
+            var acroForm = testPdf.DocumentCatalog.AcroForm;
+            var field =
+                (PDRadioButton)acroForm.GetField(Support.TestPath("pdfbox", "Checking/Savings"));
+            JavaAssertions.False(
+                field.IsRadiosInUnison,
+                "the radio buttons can be selected individually although having the same ON value"
+            );
+            JavaAssertions.Equal("Off", field.Value, "initially no option shall be selected");
+            field.SetValue("Checking");
+            JavaAssertions.Equal(
+                "Checking",
+                field.Value,
+                "setting by the export value should also return that"
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1046816353_a898c4854f2a4da0() {
-    try {
-      this.TestPDFBox3656ByInvalidIndex();
-    } finally {
+    internal virtual void TestPDFBox3656ByInvalidExportValue() {
+        using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
+            var acroForm = testPdf.DocumentCatalog.AcroForm;
+            var field =
+                (PDRadioButton)acroForm.GetField(Support.TestPath("pdfbox", "Checking/Savings"));
+            JavaAssertions.False(
+                field.IsRadiosInUnison,
+                "the radio buttons can be selected individually although having the same ON value"
+            );
+            JavaAssertions.Equal("Off", field.Value, "initially no option shall be selected");
+            Exception exception = JavaAssertions.Throws<ArgumentException>(
+                () => {
+                    field.SetValue("Invalid");
+                },
+                null
+            );
+            string expectedMessage =
+                "value 'Invalid' is not a valid option for the field Checking/Savings, valid values are: [Checking, Savings] and Off";
+            var actualMessage = exception.Message;
+            JavaAssertions.True(actualMessage.Contains(expectedMessage), null);
+            JavaAssertions.Equal("Off", field.Value, "no option shall be selected");
+            JavaAssertions.True(
+                field.GetSelectedExportValues().Count == 0,
+                "no export values are selected"
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0155085511_1c9c1985e24833b7() {
-    try {
-      this.TestPDFBox3656ByValidExportValue();
-    } finally {
+    internal virtual void TestPDFBox3656ByValidIndex() {
+        using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
+            var acroForm = testPdf.DocumentCatalog.AcroForm;
+            var field =
+                (PDRadioButton)acroForm.GetField(Support.TestPath("pdfbox", "Checking/Savings"));
+            JavaAssertions.False(
+                field.IsRadiosInUnison,
+                "the radio buttons can be selected individually although having the same ON value"
+            );
+            JavaAssertions.Equal("Off", field.Value, "initially no option shall be selected");
+            field.SetValue(4);
+            JavaAssertions.Equal(
+                "Checking",
+                field.Value,
+                "setting by the index value should return the corresponding export"
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3755875580_a4c6b239851da2d8() {
-    try {
-      this.TestPDFBox3656ByValidIndex();
-    } finally {
+    internal virtual void TestPDFBox3656ByInvalidIndex() {
+        using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
+            var acroForm = testPdf.DocumentCatalog.AcroForm;
+            var field =
+                (PDRadioButton)acroForm.GetField(Support.TestPath("pdfbox", "Checking/Savings"));
+            JavaAssertions.False(
+                field.IsRadiosInUnison,
+                "the radio buttons can be selected individually although having the same ON value"
+            );
+            JavaAssertions.Equal("Off", field.Value, "initially no option shall be selected");
+            Exception exception = JavaAssertions.Throws<ArgumentException>(
+                () => {
+                    field.SetValue(6);
+                },
+                null
+            );
+            string expectedMessage =
+                "index '6' is not a valid index for the field Checking/Savings, valid indices are from 0 to 5";
+            var actualMessage = exception.Message;
+            JavaAssertions.True(actualMessage.Contains(expectedMessage), null);
+            JavaAssertions.Equal("Off", field.Value, "no option shall be selected");
+            JavaAssertions.True(
+                field.GetSelectedExportValues().Count == 0,
+                "no export values are selected"
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0678697771_31bb2a0be5c0cdac() {
-    try {
-      this.TestPDFBox3656NotInUnison();
-    } finally {
+    internal virtual void TestPDFBox4617IndexNoneSelected() {
+        using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
+            var acroForm = testPdf.DocumentCatalog.AcroForm;
+            var field =
+                (PDRadioButton)acroForm.GetField(Support.TestPath("pdfbox", "Checking/Savings"));
+            JavaAssertions.Equal(
+                -1,
+                field.SelectedIndex,
+                "if there is no value set the index shall be -1"
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1456745635_5812cd1d82dbfd9d() {
-    try {
-      this.TestPDFBox4617IndexForSetByIndex();
-    } finally {
+    internal virtual void TestPDFBox4617IndexForSetByOption() {
+        using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
+            var acroForm = testPdf.DocumentCatalog.AcroForm;
+            var field =
+                (PDRadioButton)acroForm.GetField(Support.TestPath("pdfbox", "Checking/Savings"));
+            field.SetValue("Checking");
+            JavaAssertions.Equal(
+                0,
+                field.SelectedIndex,
+                "the index shall be equal with the first entry of Checking which is 0"
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2383544004_11d481556295ee60() {
-    try {
-      this.TestPDFBox4617IndexForSetByOption();
-    } finally {
+    internal virtual void TestPDFBox4617IndexForSetByIndex() {
+        using (var testPdf = Loader.LoadPDF(TESTFILE3656)) {
+            var acroForm = testPdf.DocumentCatalog.AcroForm;
+            var field =
+                (PDRadioButton)acroForm.GetField(Support.TestPath("pdfbox", "Checking/Savings"));
+            field.SetValue(4);
+            JavaAssertions.Equal(
+                "Checking",
+                field.Value,
+                "setting by the index value should return the corresponding export"
+            );
+            JavaAssertions.Equal(
+                4,
+                field.SelectedIndex,
+                "the index shall be equals with the set value of 4"
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1202868946_82e0027eca3232c7() {
-    try {
-      this.TestPDFBox4617IndexNoneSelected();
-    } finally {
+    internal virtual void TestPDFBox5831NumericValueForOpt() {
+        string sourceUrl =
+            "https://issues.apache.org/jira/secure/attachment/13069137/AU_Erklaerung_final.pdf";
+        using (var testPdf = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                JavaCompat.OpenUrlStream(
+                    JavaCompat.NewUri(Support.TestPath("pdfbox", sourceUrl))
+                )
+            )
+        )) {
+            var acroForm = testPdf.DocumentCatalog.AcroForm;
+            var field = (PDRadioButton)
+                acroForm.GetField(
+                    Support.TestPath("pdfbox", "Formular1[0].Seite1[0].TF_P[0].Optionsfeldliste[0]")
+                );
+            field.SetValue(0);
+            JavaAssertions.Equal("1", field.Value, null);
+            JavaAssertions.Equal(
+                COSName.GetPDFName("0"),
+                field.COSObject.GetDictionaryObject(COSName.V),
+                null
+            );
+            JavaAssertions.Equal(0, field.SelectedIndex, null);
+            field.SetValue("1");
+            JavaAssertions.Equal("1", field.Value, null);
+            JavaAssertions.Equal(
+                COSName.GetPDFName("0"),
+                field.COSObject.GetDictionaryObject(COSName.V),
+                null
+            );
+            JavaAssertions.Equal(0, field.SelectedIndex, null);
+            field.SetValue(1);
+            JavaAssertions.Equal("2", field.Value, null);
+            JavaAssertions.Equal(
+                COSName.GetPDFName("1"),
+                field.COSObject.GetDictionaryObject(COSName.V),
+                null
+            );
+            JavaAssertions.Equal(1, field.SelectedIndex, null);
+            field.SetValue("2");
+            JavaAssertions.Equal("2", field.Value, null);
+            JavaAssertions.Equal(
+                COSName.GetPDFName("1"),
+                field.COSObject.GetDictionaryObject(COSName.V),
+                null
+            );
+            JavaAssertions.Equal(1, field.SelectedIndex, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1361097530_e81376033bb53d2f() {
-    try {
-      this.TestPDFBox5831NumericValueForOpt();
-    } finally {
+    internal virtual void TestPDFBox6178NonAsciiRadioButtonValue() {
+        var pdfFile = Support.TestFile(Support.TestPath("pdfbox", "target/pdfs/PDFBOX-6178.pdf"));
+        if (!File.Exists(pdfFile.FullName)) {
+            return;
+        }
+        var baos = new JavaByteArrayOutputStream();
+        using (var document = Loader.LoadPDF(pdfFile)) {
+            var acroForm = document.DocumentCatalog.AcroForm;
+            var field2 = acroForm.GetField("Geschlecht");
+            field2.SetValue("m\u00E4nnlich");
+            var vEntry = (COSName)field2.COSObject.GetDictionaryObject(COSName.V);
+            JavaAssertions.NotNull(vEntry, "V entry should not be null after setValue");
+            var vBytes = vEntry.GetBytes();
+            JavaAssertions.False(
+                ContainsSequence(vBytes, new byte[] { (byte)0xC3, (byte)0xA4 }),
+                "V entry should not contain UTF-8 encoded \u00E4 (0xC3 0xA4)"
+            );
+            JavaAssertions.True(
+                ContainsSequence(vBytes, new byte[] { (byte)0xE4 }),
+                "V entry should contain ISO-8859-1 encoded \u00E4 (0xE4)"
+            );
+            var asEntry = (COSName)field2.Widgets[0].COSObject.GetDictionaryObject(COSName.As);
+            JavaAssertions.NotNull(asEntry, "AS entry should not be null after setValue");
+            var asBytes = asEntry.GetBytes();
+            JavaAssertions.False(
+                ContainsSequence(asBytes, new byte[] { (byte)0xC3, (byte)0xA4 }),
+                "AS entry should not contain UTF-8 encoded \u00E4 (0xC3 0xA4)"
+            );
+            JavaAssertions.True(
+                ContainsSequence(asBytes, new byte[] { (byte)0xE4 }),
+                "AS entry should contain ISO-8859-1 encoded \u00E4 (0xE4)"
+            );
+            document.Save(baos);
+        }
+
+        using (var document = Loader.LoadPDF(baos.ToArray())) {
+            var acroForm = document.DocumentCatalog.AcroForm;
+            var field2 = acroForm.GetField("Geschlecht");
+            var vEntry = (COSName)field2.COSObject.GetDictionaryObject(COSName.V);
+            JavaAssertions.NotNull(vEntry, "V entry should not be null after reload");
+            var vBytes = vEntry.GetBytes();
+            JavaAssertions.False(
+                ContainsSequence(vBytes, new byte[] { (byte)0xC3, (byte)0xA4 }),
+                "V entry should still not contain UTF-8 \u00E4 after reload"
+            );
+            JavaAssertions.True(
+                ContainsSequence(vBytes, new byte[] { (byte)0xE4 }),
+                "V entry should still contain ISO-8859-1 \u00E4 after reload"
+            );
+            var asEntry = (COSName)field2.Widgets[0].COSObject.GetDictionaryObject(COSName.As);
+            JavaAssertions.NotNull(asEntry, "AS entry should not be null after reload");
+            var asBytes = asEntry.GetBytes();
+            JavaAssertions.False(
+                ContainsSequence(asBytes, new byte[] { (byte)0xC3, (byte)0xA4 }),
+                "AS entry should still not contain UTF-8 \u00E4 after reload"
+            );
+            JavaAssertions.True(
+                ContainsSequence(asBytes, new byte[] { (byte)0xE4 }),
+                "AS entry should still contain ISO-8859-1 \u00E4 after reload"
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4270431791_6b384de466bb11f0() {
-    try {
-      this.TestPDFBox6178NonAsciiRadioButtonValue();
-    } finally {
+    bool ContainsSequence(byte[] haystack, byte[] needle) {
+        if (needle.Length == 0) {
+            return true;
+        }
+        if (needle.Length > haystack.Length) {
+            return false;
+        }
+        for (int i = 0; i <= haystack.Length - needle.Length; i++) {
+            bool match = true;
+            for (int j = 0; j < needle.Length; j++) {
+                if ((sbyte)haystack[i + j] != (sbyte)needle[j]) {
+                    match = false;
+                    break;
+                }
+            }
+            if (match) {
+                return true;
+            }
+        }
+        return false;
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0835666458_f8f5b910bfda3331() {
-    try {
-      this.TestRadioButtonPDModel();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0493884524_ff5bd98cb58440ad() {
+        try {
+            TestPDFBox3656ByInvalidExportValue();
+        } finally { }
     }
-  }
 
-  static TestRadioButtons() {
-    TESTFILE3656
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form/PDFBOX-3656-SF1199AEG (Complete).pdf"));
-  }
+    [Xunit.Fact]
+    public void __Upstream_1046816353_a898c4854f2a4da0() {
+        try {
+            TestPDFBox3656ByInvalidIndex();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0155085511_1c9c1985e24833b7() {
+        try {
+            TestPDFBox3656ByValidExportValue();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3755875580_a4c6b239851da2d8() {
+        try {
+            TestPDFBox3656ByValidIndex();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0678697771_31bb2a0be5c0cdac() {
+        try {
+            TestPDFBox3656NotInUnison();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1456745635_5812cd1d82dbfd9d() {
+        try {
+            TestPDFBox4617IndexForSetByIndex();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2383544004_11d481556295ee60() {
+        try {
+            TestPDFBox4617IndexForSetByOption();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1202868946_82e0027eca3232c7() {
+        try {
+            TestPDFBox4617IndexNoneSelected();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1361097530_e81376033bb53d2f() {
+        try {
+            TestPDFBox5831NumericValueForOpt();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_4270431791_6b384de466bb11f0() {
+        try {
+            TestPDFBox6178NonAsciiRadioButtonValue();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0835666458_f8f5b910bfda3331() {
+        try {
+            TestRadioButtonPDModel();
+        } finally { }
+    }
 }

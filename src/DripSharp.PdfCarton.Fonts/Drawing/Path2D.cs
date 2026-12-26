@@ -4,10 +4,8 @@
 #nullable enable
 
 using System;
-using System.Runtime.InteropServices;
-using System.Threading;
-using SkiaSharp;
 using DripSharp.Runtime;
+using SkiaSharp;
 
 namespace DripSharp.PdfCarton.Drawing;
 
@@ -26,8 +24,7 @@ namespace DripSharp.PdfCarton.Drawing;
 // still appends in place (the shape reads only the segments it was made
 // from), but a change that would overwrite them (reset, transform, a moveTo
 // replacing a moveTo) gives the source new arrays first.
-public class Path2D
-{
+public class Path2D {
     public const int WIND_EVEN_ODD = 0;
     public const int WIND_NON_ZERO = 1;
     internal const byte MoveSegment = 0;
@@ -35,34 +32,37 @@ public class Path2D
     internal const byte QuadSegment = 2;
     internal const byte CubicSegment = 3;
     internal const byte CloseSegment = 4;
-    private const int DefaultCapacity = 20;
+    const int DefaultCapacity = 20;
 
-    [ThreadStatic] private static SKPoint[]? scratchPoints;
+    [ThreadStatic]
+    static SKPoint[]? scratchPoints;
 
-    private byte[] types;
-    private double[] coordinates;
-    private int typeCount;
-    private int coordinateCount;
-    private int windingRule;
+    byte[] types;
+    double[] coordinates;
+    int typeCount;
+    int coordinateCount;
+    int windingRule;
+
     // The arrays are another path's (a transformed shape's source).
-    private bool borrowed;
+    bool borrowed;
+
     // Transformed shapes read a prefix of the arrays.
-    private bool lent;
+    bool lent;
+
     // While set, the coordinates are the source's, mapped through mapping.
-    private bool mapped;
-    private SKMatrix mapping;
+    bool mapped;
+    SKMatrix mapping;
+
     // The coordinate index of the current subpath's moveTo (-1: none), to
     // which closePath returns the current point.
-    private int subpathStart = -1;
+    int subpathStart = -1;
 
-    public Path2D()
-        : this(WIND_NON_ZERO, DefaultCapacity, doublePrecision: false)
-    {
-    }
+    public Path2D() : this(WIND_NON_ZERO, DefaultCapacity, doublePrecision: false) { }
 
-    public Path2D(int windingRule, int initialCapacity, bool doublePrecision)
-    {
-        if (initialCapacity < 0) throw new ArgumentException("Initial capacity cannot be negative.");
+    public Path2D(int windingRule, int initialCapacity, bool doublePrecision) {
+        if (initialCapacity < 0) {
+            throw new ArgumentException("Initial capacity cannot be negative.");
+        }
         CheckWindingRule(windingRule);
         this.windingRule = windingRule;
         types = new byte[initialCapacity];
@@ -74,16 +74,14 @@ public class Path2D
     // clone, new Area(shape)). With share, a copy that would hold the same
     // values reads source's arrays until either path would overwrite them
     // (copy-on-write), so new Area(path) of a large path copies nothing.
-    internal Path2D(Path2D source, bool doublePrecision, bool share = false)
-    {
+    internal Path2D(Path2D source, bool doublePrecision, bool share = false) {
         ArgumentNullException.ThrowIfNull(source);
         IsDoublePrecision = doublePrecision;
         windingRule = source.windingRule;
         typeCount = source.typeCount;
         coordinateCount = source.coordinateCount;
         subpathStart = source.subpathStart;
-        if (share && !source.mapped && (doublePrecision || !source.IsDoublePrecision))
-        {
+        if (share && !source.mapped && (doublePrecision || !source.IsDoublePrecision)) {
             types = source.types;
             coordinates = source.coordinates;
             borrowed = true;
@@ -93,31 +91,27 @@ public class Path2D
         types = new byte[Math.Max(typeCount, DefaultCapacity)];
         coordinates = new double[Math.Max(coordinateCount, DefaultCapacity * 2)];
         Array.Copy(source.types, types, typeCount);
-        if (source.mapped)
-        {
+        if (source.mapped) {
             var points = source.MappedPoints();
-            for (var point = 0; point < coordinateCount / 2; point++)
-            {
+            for (var point = 0; point < coordinateCount / 2; point++) {
                 coordinates[point * 2] = points[point].X;
                 coordinates[point * 2 + 1] = points[point].Y;
             }
-        }
-        else if (doublePrecision || !source.IsDoublePrecision)
-        {
+        } else if (doublePrecision || !source.IsDoublePrecision) {
             Array.Copy(source.coordinates, coordinates, coordinateCount);
-        }
-        else
-        {
-            for (var index = 0; index < coordinateCount; index++)
+        } else {
+            for (var index = 0; index < coordinateCount; index++) {
                 coordinates[index] = (float)source.coordinates[index];
+            }
         }
     }
 
     // createTransformedShape: source's segments, read through transform.
-    internal Path2D(Path2D source, SKMatrix transform)
-    {
+    internal Path2D(Path2D source, SKMatrix transform) {
         ArgumentNullException.ThrowIfNull(source);
-        if (source.mapped) source = new Path2D(source, doublePrecision: true);
+        if (source.mapped) {
+            source = new Path2D(source, doublePrecision: true);
+        }
         IsDoublePrecision = true;
         windingRule = source.windingRule;
         types = source.types;
@@ -142,25 +136,37 @@ public class Path2D
 
     // getBounds2D: the bounds of every point, control points included, as
     // Skia bounds a path; empty when a coordinate is not finite.
-    public SKRect Bounds
-    {
-        get
-        {
+    public SKRect Bounds {
+        get {
             var count = coordinateCount / 2;
-            if (count == 0) return SKRect.Empty;
-            if (mapped) return PointBounds(MappedPoints(), count);
+            if (count == 0) {
+                return SKRect.Empty;
+            }
+            if (mapped) {
+                return PointBounds(MappedPoints(), count);
+            }
             float left = float.PositiveInfinity, top = float.PositiveInfinity;
             float right = float.NegativeInfinity, bottom = float.NegativeInfinity;
             var finite = true;
-            for (var point = 0; point < count; point++)
-            {
+            for (var point = 0; point < count; point++) {
                 var x = (float)coordinates[point * 2];
                 var y = (float)coordinates[point * 2 + 1];
-                finite &= !float.IsNaN(x) && !float.IsInfinity(x) && !float.IsNaN(y) && !float.IsInfinity(y);
-                if (x < left) left = x;
-                if (x > right) right = x;
-                if (y < top) top = y;
-                if (y > bottom) bottom = y;
+                finite &= !float.IsNaN(x)
+                    && !float.IsInfinity(x)
+                    && !float.IsNaN(y)
+                    && !float.IsInfinity(y);
+                if (x < left) {
+                    left = x;
+                }
+                if (x > right) {
+                    right = x;
+                }
+                if (y < top) {
+                    top = y;
+                }
+                if (y > bottom) {
+                    bottom = y;
+                }
             }
             return finite ? new SKRect(left, top, right, bottom) : SKRect.Empty;
         }
@@ -169,17 +175,14 @@ public class Path2D
     public PathIterator GetPathIterator(object? transform) => new(this, transform);
 
     // A new Skia path of these segments, which the caller owns.
-    public SKPath ToSKPath()
-    {
+    public SKPath ToSKPath() {
         var path = new SKPath();
         WriteTo(path);
         return path;
     }
 
-    public void MoveTo(double x, double y)
-    {
-        if (typeCount > 0 && types[typeCount - 1] == MoveSegment)
-        {
+    public void MoveTo(double x, double y) {
+        if (typeCount > 0 && types[typeCount - 1] == MoveSegment) {
             // Path2D replaces a moveTo that nothing followed.
             PrepareOverwrite();
             coordinates[coordinateCount - 2] = Round(x);
@@ -192,15 +195,13 @@ public class Path2D
         coordinates[coordinateCount++] = Round(y);
     }
 
-    public void LineTo(double x, double y)
-    {
+    public void LineTo(double x, double y) {
         Append(LineSegment, 2, allowEmpty: false);
         coordinates[coordinateCount++] = Round(x);
         coordinates[coordinateCount++] = Round(y);
     }
 
-    public void QuadTo(double x1, double y1, double x2, double y2)
-    {
+    public void QuadTo(double x1, double y1, double x2, double y2) {
         Append(QuadSegment, 4, allowEmpty: false);
         coordinates[coordinateCount++] = Round(x1);
         coordinates[coordinateCount++] = Round(y1);
@@ -208,8 +209,7 @@ public class Path2D
         coordinates[coordinateCount++] = Round(y2);
     }
 
-    public void CurveTo(double x1, double y1, double x2, double y2, double x3, double y3)
-    {
+    public void CurveTo(double x1, double y1, double x2, double y2, double x3, double y3) {
         Append(CubicSegment, 6, allowEmpty: false);
         coordinates[coordinateCount++] = Round(x1);
         coordinates[coordinateCount++] = Round(y1);
@@ -220,16 +220,15 @@ public class Path2D
     }
 
     // A close right after a close adds nothing, as in Path2D.
-    public void ClosePath()
-    {
-        if (typeCount > 0 && types[typeCount - 1] == CloseSegment) return;
+    public void ClosePath() {
+        if (typeCount > 0 && types[typeCount - 1] == CloseSegment) {
+            return;
+        }
         Append(CloseSegment, 0, allowEmpty: false);
     }
 
-    public void Reset()
-    {
-        if (borrowed || lent)
-        {
+    public void Reset() {
+        if (borrowed || lent) {
             types = new byte[lent ? types.Length : DefaultCapacity];
             coordinates = new double[lent ? coordinates.Length : DefaultCapacity * 2];
             borrowed = lent = false;
@@ -239,24 +238,22 @@ public class Path2D
         subpathStart = -1;
     }
 
-    public void SetWindingRule(int rule)
-    {
+    public void SetWindingRule(int rule) {
         CheckWindingRule(rule);
         windingRule = rule;
     }
 
     // Path2D.transform. A float path is mapped as Skia maps points (as when it
     // was a Skia path); a double one in double precision, as Path2D.Double is.
-    public void Transform(SKMatrix transform)
-    {
+    public void Transform(SKMatrix transform) {
         Detach();
         PrepareOverwrite();
         var count = coordinateCount / 2;
-        if (count == 0) return;
-        if (IsDoublePrecision)
-        {
-            for (var point = 0; point < count; point++)
-            {
+        if (count == 0) {
+            return;
+        }
+        if (IsDoublePrecision) {
+            for (var point = 0; point < count; point++) {
                 var x = coordinates[point * 2];
                 var y = coordinates[point * 2 + 1];
                 coordinates[point * 2] = transform.ScaleX * x + transform.SkewX * y + transform.TransX;
@@ -266,8 +263,7 @@ public class Path2D
         }
         var points = PointsAsSkia(out _);
         transform.MapPoints(points.AsSpan(0, count), points.AsSpan(0, count));
-        for (var point = 0; point < count; point++)
-        {
+        for (var point = 0; point < count; point++) {
             coordinates[point * 2] = points[point].X;
             coordinates[point * 2 + 1] = points[point].Y;
         }
@@ -276,22 +272,20 @@ public class Path2D
     // Path2D.append(PathIterator, connect): a leading moveTo becomes a
     // lineTo when connect is set and the path has a current point, and is
     // dropped when it is already there.
-    public void Append(PathIterator iterator, bool connect)
-    {
+    public void Append(PathIterator iterator, bool connect) {
         ArgumentNullException.ThrowIfNull(iterator);
         var segment = new double[6];
-        for (; !iterator.IsDone; iterator.Next())
-        {
-            switch (iterator.CurrentSegment(segment))
-            {
+        for (; !iterator.IsDone; iterator.Next()) {
+            switch (iterator.CurrentSegment(segment)) {
                 case PathIterator.SEG_MOVETO:
-                    if (connect && TryGetCurrentPoint(out var x, out var y))
-                    {
-                        if (types[typeCount - 1] == CloseSegment || x != Round(segment[0]) || y != Round(segment[1]))
+                    if (connect && TryGetCurrentPoint(out var x, out var y)) {
+                        if (types[typeCount - 1] == CloseSegment
+                            || x != Round(segment[0])
+                            || y != Round(segment[1])
+                        ) {
                             LineTo(segment[0], segment[1]);
-                    }
-                    else
-                    {
+                        }
+                    } else {
                         MoveTo(segment[0], segment[1]);
                     }
                     break;
@@ -314,16 +308,17 @@ public class Path2D
 
     // Path2D.getCurrentPoint: none for an empty path, else the last point,
     // or after a close the start of the closed subpath.
-    internal bool TryGetCurrentPoint(out double x, out double y)
-    {
+    internal bool TryGetCurrentPoint(out double x, out double y) {
         x = y = 0;
-        if (typeCount == 0 || coordinateCount == 0) return false;
+        if (typeCount == 0 || coordinateCount == 0) {
+            return false;
+        }
         var index = types[typeCount - 1] == CloseSegment && subpathStart >= 0
             ? subpathStart
             : coordinateCount - 2;
-        if (mapped)
-        {
-            var point = Map(mapping, new SKPoint((float)coordinates[index], (float)coordinates[index + 1]));
+        if (mapped) {
+            var point =
+                Map(mapping, new SKPoint((float)coordinates[index], (float)coordinates[index + 1]));
             x = point.X;
             y = point.Y;
             return true;
@@ -335,8 +330,7 @@ public class Path2D
 
     // Replaces the segments with those of a Skia path (an area operation's
     // result); a conic, which Java has not, is followed as quadratics.
-    internal void ReadFrom(SKPath path)
-    {
+    internal void ReadFrom(SKPath path) {
         Reset();
         windingRule = path.FillType is SKPathFillType.EvenOdd or SKPathFillType.InverseEvenOdd
             ? WIND_EVEN_ODD
@@ -344,10 +338,8 @@ public class Path2D
         Span<SKPoint> points = stackalloc SKPoint[4];
         using var iterator = path.CreateRawIterator();
         SKPathVerb verb;
-        while ((verb = iterator.Next(points)) != SKPathVerb.Done)
-        {
-            switch (verb)
-            {
+        while ((verb = iterator.Next(points)) != SKPathVerb.Done) {
+            switch (verb) {
                 case SKPathVerb.Move:
                     MoveTo(points[0].X, points[0].Y);
                     break;
@@ -358,12 +350,31 @@ public class Path2D
                     QuadTo(points[1].X, points[1].Y, points[2].X, points[2].Y);
                     break;
                 case SKPathVerb.Conic:
-                    var quads = SKPath.ConvertConicToQuads(points[0], points[1], points[2], iterator.ConicWeight(), 2);
-                    for (var index = 1; index + 1 < quads.Length; index += 2)
-                        QuadTo(quads[index].X, quads[index].Y, quads[index + 1].X, quads[index + 1].Y);
+                    var quads = SKPath.ConvertConicToQuads(
+                        points[0],
+                        points[1],
+                        points[2],
+                        iterator.ConicWeight(),
+                        2
+                    );
+                    for (var index = 1; index + 1 < quads.Length; index += 2) {
+                        QuadTo(
+                            quads[index].X,
+                            quads[index].Y,
+                            quads[index + 1].X,
+                            quads[index + 1].Y
+                        );
+                    }
                     break;
                 case SKPathVerb.Cubic:
-                    CurveTo(points[1].X, points[1].Y, points[2].X, points[2].Y, points[3].X, points[3].Y);
+                    CurveTo(
+                        points[1].X,
+                        points[1].Y,
+                        points[2].X,
+                        points[2].Y,
+                        points[3].X,
+                        points[3].Y
+                    );
                     break;
                 case SKPathVerb.Close:
                     ClosePath();
@@ -374,16 +385,13 @@ public class Path2D
 
     // Refills path with these segments (rewound first, so its storage is
     // reused), as the Skia path calls a Skia-backed GeneralPath once had.
-    internal void WriteTo(SKPath path)
-    {
+    internal void WriteTo(SKPath path) {
         path.Rewind();
         path.FillType = windingRule == WIND_EVEN_ODD ? SKPathFillType.EvenOdd : SKPathFillType.Winding;
         var points = PointsAsSkia(out var count);
         var point = 0;
-        for (var segment = 0; segment < typeCount && point <= count; segment++)
-        {
-            switch (types[segment])
-            {
+        for (var segment = 0; segment < typeCount && point <= count; segment++) {
+            switch (types[segment]) {
                 case MoveSegment:
                     path.MoveTo(points[point++]);
                     break;
@@ -410,37 +418,40 @@ public class Path2D
     // each as Skia maps points (as a Skia path transformed twice).
     // The points are in a per-thread scratch array, valid until the next
     // path is read on the thread; their bounds are as Skia bounds a path.
-    internal byte[] DeviceSegments(SKMatrix deviceTransform, out int segmentCount, out SKPoint[] points, out SKRect bounds)
-    {
+    internal byte[] DeviceSegments(
+        SKMatrix deviceTransform,
+        out int segmentCount,
+        out SKPoint[] points,
+        out SKRect bounds
+    ) {
         points = PointsAsSkia(out var pointCount);
-        if (pointCount > 0) deviceTransform.MapPoints(points.AsSpan(0, pointCount), points.AsSpan(0, pointCount));
+        if (pointCount > 0) {
+            deviceTransform.MapPoints(points.AsSpan(0, pointCount), points.AsSpan(0, pointCount));
+        }
         bounds = pointCount == 0 ? SKRect.Empty : PointBounds(points, pointCount);
         segmentCount = typeCount;
         return types;
     }
 
-    internal static int PointCount(byte type) => type switch
-    {
+    internal static int PointCount(byte type) => type switch {
         MoveSegment or LineSegment => 1,
         QuadSegment => 2,
         CubicSegment => 3,
-        _ => 0
+        _ => 0,
     };
 
     internal byte TypeAt(int segment) => types[segment];
 
     // The coordinates of point (an index into the points), mapped when this
     // is a transformed shape.
-    internal SKPoint PointAt(int point)
-    {
+    internal SKPoint PointAt(int point) {
         var value = new SKPoint((float)coordinates[point * 2], (float)coordinates[point * 2 + 1]);
         return mapped ? Map(mapping, value) : value;
     }
 
     // One point mapped as Skia maps a path's points (MapPoint may round
     // differently).
-    internal static SKPoint Map(SKMatrix matrix, SKPoint point)
-    {
+    internal static SKPoint Map(SKMatrix matrix, SKPoint point) {
         Span<SKPoint> points = stackalloc SKPoint[1];
         points[0] = point;
         matrix.MapPoints(points, points);
@@ -451,89 +462,100 @@ public class Path2D
 
     internal bool IsMapped => mapped;
 
-    private static SKRect PointBounds(SKPoint[] points, int count)
-    {
+    static SKRect PointBounds(SKPoint[] points, int count) {
         float left = float.PositiveInfinity, top = float.PositiveInfinity;
         float right = float.NegativeInfinity, bottom = float.NegativeInfinity;
         var finite = true;
-        for (var point = 0; point < count; point++)
-        {
+        for (var point = 0; point < count; point++) {
             var (x, y) = (points[point].X, points[point].Y);
-            finite &= !float.IsNaN(x) && !float.IsInfinity(x) && !float.IsNaN(y) && !float.IsInfinity(y);
-            if (x < left) left = x;
-            if (x > right) right = x;
-            if (y < top) top = y;
-            if (y > bottom) bottom = y;
+            finite &=
+                !float.IsNaN(x) && !float.IsInfinity(x) && !float.IsNaN(y) && !float.IsInfinity(y);
+            if (x < left) {
+                left = x;
+            }
+            if (x > right) {
+                right = x;
+            }
+            if (y < top) {
+                top = y;
+            }
+            if (y > bottom) {
+                bottom = y;
+            }
         }
         return finite ? new SKRect(left, top, right, bottom) : SKRect.Empty;
     }
 
     // The points as floats in a per-thread scratch array, mapped through
     // this shape's transform when it has one.
-    private SKPoint[] PointsAsSkia(out int count)
-    {
+    SKPoint[] PointsAsSkia(out int count) {
         count = coordinateCount / 2;
         var points = Points(count);
-        for (var point = 0; point < count; point++)
-            points[point] = new SKPoint((float)coordinates[point * 2], (float)coordinates[point * 2 + 1]);
-        if (mapped && count > 0) mapping.MapPoints(points.AsSpan(0, count), points.AsSpan(0, count));
-        return points;
-    }
-
-    private SKPoint[] MappedPoints() => PointsAsSkia(out _);
-
-    private static SKPoint[] Points(int count)
-    {
-        var points = scratchPoints;
-        if (points is null || points.Length < count)
-        {
-            points = new SKPoint[Math.Max(count, 64)];
-            // A large path's scratch does not outlive it.
-            if (count <= 1 << 16) scratchPoints = points;
+        for (var point = 0; point < count; point++) {
+            points[point] =
+                new SKPoint((float)coordinates[point * 2], (float)coordinates[point * 2 + 1]);
+        }
+        if (mapped && count > 0) {
+            mapping.MapPoints(points.AsSpan(0, count), points.AsSpan(0, count));
         }
         return points;
     }
 
-    private double Round(double value) => IsDoublePrecision ? value : (float)value;
+    SKPoint[] MappedPoints() => PointsAsSkia(out _);
 
-    private static void CheckWindingRule(int rule)
-    {
-        if (rule != WIND_EVEN_ODD && rule != WIND_NON_ZERO)
+    static SKPoint[] Points(int count) {
+        var points = scratchPoints;
+        if (points is null || points.Length < count) {
+            points = new SKPoint[Math.Max(count, 64)];
+            // A large path's scratch does not outlive it.
+            if (count <= 1 << 16) {
+                scratchPoints = points;
+            }
+        }
+        return points;
+    }
+
+    double Round(double value) => IsDoublePrecision ? value : (float)value;
+
+    static void CheckWindingRule(int rule) {
+        if (rule != WIND_EVEN_ODD && rule != WIND_NON_ZERO) {
             throw new ArgumentException("winding rule must be WIND_EVEN_ODD or WIND_NON_ZERO");
+        }
     }
 
     // Before a segment is added: a transformed shape takes arrays of its own,
     // and the arrays grow by doubling, where Path2D adds at most 10,000 at a time, which
     // is quadratic in the length of the path.
-    private void Append(byte type, int coordinateLength, bool allowEmpty)
-    {
-        if (!allowEmpty && typeCount == 0)
+    void Append(byte type, int coordinateLength, bool allowEmpty) {
+        if (!allowEmpty && typeCount == 0) {
             throw new InvalidOperationException("missing initial moveto in path definition");
+        }
         Detach();
-        if (typeCount == types.Length)
+        if (typeCount == types.Length) {
             Array.Resize(ref types, Math.Max(DefaultCapacity, types.Length * 2));
-        if (coordinateCount + coordinateLength > coordinates.Length)
-            Array.Resize(ref coordinates, Math.Max(coordinateCount + coordinateLength,
-                coordinates.Length * 2));
+        }
+        if (coordinateCount + coordinateLength > coordinates.Length) {
+            Array.Resize(
+                ref coordinates,
+                Math.Max(coordinateCount + coordinateLength, coordinates.Length * 2)
+            );
+        }
         types[typeCount++] = type;
     }
 
     // A transformed shape about to change becomes a plain path of its own.
-    private void Detach()
-    {
-        if (!borrowed && !mapped) return;
+    void Detach() {
+        if (!borrowed && !mapped) {
+            return;
+        }
         var points = mapped ? MappedPoints() : null;
         var ownTypes = new byte[Math.Max(typeCount, DefaultCapacity)];
         var ownCoordinates = new double[Math.Max(coordinateCount, DefaultCapacity * 2)];
         Array.Copy(types, ownTypes, typeCount);
-        if (points is null)
-        {
+        if (points is null) {
             Array.Copy(coordinates, ownCoordinates, coordinateCount);
-        }
-        else
-        {
-            for (var point = 0; point < coordinateCount / 2; point++)
-            {
+        } else {
+            for (var point = 0; point < coordinateCount / 2; point++) {
                 ownCoordinates[point * 2] = points[point].X;
                 ownCoordinates[point * 2 + 1] = points[point].Y;
             }
@@ -545,10 +567,11 @@ public class Path2D
 
     // Before segments already there are overwritten: shapes reading them
     // keep the old arrays.
-    private void PrepareOverwrite()
-    {
+    void PrepareOverwrite() {
         Detach();
-        if (!lent) return;
+        if (!lent) {
+            return;
+        }
         types = (byte[])types.Clone();
         coordinates = (double[])coordinates.Clone();
         lent = false;

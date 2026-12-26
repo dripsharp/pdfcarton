@@ -7,7 +7,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 using DripSharp.PdfCarton.ContentStream.Operators;
 using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.Fonts.Cmap;
+using DripSharp.PdfCarton.Imaging;
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdModel;
@@ -26,27 +28,26 @@ namespace DripSharp.PdfCarton.Tests;
 /// Code that takes a short cut, compared with the long way round: every short
 /// cut must give exactly the same result.
 /// </summary>
-public sealed class FastPathTests
-{
+public sealed class FastPathTests {
     [Theory]
     [InlineData(100, 0.5f)]
     [InlineData(3000, 0.5f)] // enough points to split chunks
     [InlineData(3000, 3f)]
     [InlineData(300, float.PositiveInfinity)]
     [InlineData(300, float.NaN)]
-    public void GlyphPositionsFindWhatALinearSearchFinds(int count, float tolerance)
-    {
+    public void GlyphPositionsFindWhatALinearSearchFinds(int count, float tolerance) {
         var random = new Random(count);
         var positions = new GlyphPositions();
         var all = new List<(float X, float Y)>();
-        for (var index = 0; index < count; index++)
-        {
+        for (var index = 0; index < count; index++) {
             // Few different values, so that points share x, y or both.
             var x = random.Next(40) == 0 ? float.NaN : random.Next(-80, 80) / 4f;
             var y = random.Next(40) == 0 ? float.NaN : random.Next(-400, 400) / 4f;
-            var expected = all.Any(point =>
-                point.X >= x - tolerance && point.X < x + tolerance &&
-                point.Y >= y - tolerance && point.Y < y + tolerance);
+            var expected = all.Any(point => point.X >= x - tolerance
+                && point.X < x + tolerance
+                && point.Y >= y - tolerance
+                && point.Y < y + tolerance
+            );
 
             Assert.Equal(expected, positions.HasNear(x, y, tolerance));
             positions.Add(x, y);
@@ -55,16 +56,15 @@ public sealed class FastPathTests
     }
 
     [Fact]
-    public void TextThatSkipsTheBidiAlgorithmIsLeftToRight()
-    {
+    public void TextThatSkipsTheBidiAlgorithmIsLeftToRight() {
         var skipped = 0;
-        for (var code = 0; code <= char.MaxValue; code++)
-        {
+        for (var code = 0; code <= char.MaxValue; code++) {
             var character = ((char)code).ToString();
-            if (!PDFTextStripper.IsLeftToRightOnly(character)) continue;
+            if (!PDFTextStripper.IsLeftToRightOnly(character)) {
+                continue;
+            }
             skipped++;
-            foreach (var text in new[] { character, "a" + character + "b", "1" + character + "2" })
-            {
+            foreach (var text in new[] { character, "a" + character + "b", "1" + character + "2" }) {
                 var bidi = new Compat.JavaBidi(text, Compat.JavaBidi.DirectionDefaultLeftToRight);
                 Assert.False(bidi.IsMixed(), $"U+{code:X4}");
                 Assert.Equal(Compat.JavaBidi.DirectionLeftToRight, bidi.GetBaseLevel());
@@ -75,14 +75,20 @@ public sealed class FastPathTests
     }
 
     [Fact]
-    public void ShortNumbersParseToTheClosestFloat()
-    {
+    public void ShortNumbersParseToTheClosestFloat() {
         var random = new Random(1);
-        for (var index = 0; index < 200_000; index++)
-        {
-            var text = random.Next(0, (int)Math.Pow(10, random.Next(1, 10))).ToString(CultureInfo.InvariantCulture);
-            if (random.Next(4) != 0) text = text.Insert(random.Next(text.Length + 1), ".");
-            text = random.Next(5) switch { 0 => "-" + text, 1 => "+" + text, _ => text };
+        for (var index = 0; index < 200_000; index++) {
+            var text = random
+                .Next(0, (int)Math.Pow(10, random.Next(1, 10)))
+                .ToString(CultureInfo.InvariantCulture);
+            if (random.Next(4) != 0) {
+                text = text.Insert(random.Next(text.Length + 1), ".");
+            }
+            text = random.Next(5) switch {
+                0 => "-" + text,
+                1 => "+" + text,
+                _ => text,
+            };
 
             var expected = float.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);
             Assert.Equal(expected, new COSFloat(text).FloatValue);
@@ -90,11 +96,9 @@ public sealed class FastPathTests
     }
 
     [Fact]
-    public void MatrixProductsMatchTheDefinition()
-    {
+    public void MatrixProductsMatchTheDefinition() {
         var random = new Random(1);
-        for (var index = 0; index < 1000; index++)
-        {
+        for (var index = 0; index < 1000; index++) {
             Matrix a = Any(), b = Any(), c = Any();
             var expected = Product(Product(a, b), c);
 
@@ -108,17 +112,15 @@ public sealed class FastPathTests
         Matrix Any() => new(Value(), Value(), Value(), Value(), Value(), Value());
         float Value() => (float)(random.NextDouble() * 200 - 100);
 
-        static Matrix Product(Matrix left, Matrix right)
-        {
+        static Matrix Product(Matrix left, Matrix right) {
             var product = new Matrix();
             for (var row = 0; row < 3; row++)
-                for (var column = 0; column < 3; column++)
-                {
-                    float sum = left.GetValue(row, 0) * right.GetValue(0, column);
-                    sum += left.GetValue(row, 1) * right.GetValue(1, column);
-                    sum += left.GetValue(row, 2) * right.GetValue(2, column);
-                    product.SetValue(row, column, sum);
-                }
+            for (var column = 0; column < 3; column++) {
+                var sum = left.GetValue(row, 0) * right.GetValue(0, column);
+                sum += left.GetValue(row, 1) * right.GetValue(1, column);
+                sum += left.GetValue(row, 2) * right.GetValue(2, column);
+                product.SetValue(row, column, sum);
+            }
             return product;
         }
     }
@@ -128,86 +130,125 @@ public sealed class FastPathTests
     [InlineData(0xffffff)]
     [InlineData(0x1b60d4)]
     [InlineData(0x80017f)]
-    public void MasksBlendAsSkiaBlendsThem(int rgb)
-    {
+    public void MasksBlendAsSkiaBlendsThem(int rgb) {
         // Every coverage (a row each) over every value of each channel.
         var color = 0xff000000 | (uint)rgb;
         var bounds = new SKRectI(0, 0, 256, 256);
         var mask = new byte[256 * 256];
-        using var expected = new SKBitmap(new SKImageInfo(256, 256, SKColorType.Bgra8888, SKAlphaType.Opaque));
+        using var expected =
+            new SKBitmap(new SKImageInfo(256, 256, SKColorType.Bgra8888, SKAlphaType.Opaque));
         for (var y = 0; y < 256; y++)
-            for (var x = 0; x < 256; x++)
-            {
-                mask[y * 256 + x] = (byte)y;
-                expected.SetPixel(x, y, new SKColor((byte)x, (byte)(x * 7 + 13), (byte)(255 - x)));
-            }
+        for (var x = 0; x < 256; x++) {
+            mask[y * 256 + x] = (byte)y;
+            expected.SetPixel(x, y, new SKColor((byte)x, (byte)(x * 7 + 13), (byte)(255 - x)));
+        }
         var actual = expected.GetPixelSpan().ToArray();
 
-        global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Blend(actual, 1024, mask, bounds, color);
+        AntialiasedFill.Blend(actual, 1024, mask, bounds, color);
         using (var canvas = new SKCanvas(expected))
         using (var paint = new SKPaint { Color = new SKColor(color), IsAntialias = true })
-            global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Draw(canvas, mask, bounds, paint);
+            AntialiasedFill.Draw(canvas, mask, bounds, paint);
 
         // Skia rounds differently on ARM, by one at most.
         var tolerance = RuntimeInformation.ProcessArchitecture == Architecture.X64 ? 0 : 1;
         var drawn = expected.GetPixelSpan();
-        for (var index = 0; index < actual.Length; index++)
+        for (var index = 0; index < actual.Length; index++) {
             Assert.InRange(actual[index] - drawn[index], -tolerance, tolerance);
-    }
-
-    [Fact]
-    public void RepeatedColorsConvertAsTheyDoAlone()
-    {
-        // 700 colours for 512 places to remember one, so some push others out.
-        var random = new Random(1);
-        var colors = Enumerable.Range(0, 700).Select(_ => Color()).ToArray();
-        var pixels = Enumerable.Range(0, 64 * 64).Select(_ => colors[random.Next(colors.Length)]).ToArray();
-
-        var together = Convert(pixels, 64, 64);
-
-        var alone = pixels.Distinct().ToDictionary(color => color, color => Convert([color], 1, 1)[0]);
-        Assert.Equal(pixels.Select(color => alone[color]), together);
-
-        (int, int, int, int) Color() => (random.Next(256), random.Next(256), random.Next(256), random.Next(256));
-
-        static (int, int, int, int)[] Convert((int R, int G, int B, int A)[] pixels, int width, int height)
-        {
-            var source = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
-            var input = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(source);
-            input.SetPixels(0, 0, width, height, pixels.SelectMany(p => new[] { p.R, p.G, p.B, p.A }).ToArray());
-            var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
-            var gray = new global::DripSharp.PdfCarton.Drawing.ColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY);
-            new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(gray).Filter(source, target);
-            var output = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(target).GetPixels(0, 0, width, height, null);
-            return Enumerable.Range(0, width * height)
-                .Select(i => (output[i * 4], output[i * 4 + 1], output[i * 4 + 2], output[i * 4 + 3])).ToArray();
         }
     }
 
     [Fact]
-    public void ShortNumbersReadAsTheirTextDoes()
-    {
+    public void RepeatedColorsConvertAsTheyDoAlone() {
+        // 700 colours for 512 places to remember one, so some push others out.
+        var random = new Random(1);
+        var colors = Enumerable.Range(0, 700).Select(_ => Color()).ToArray();
+        var pixels =
+            Enumerable.Range(0, 64 * 64).Select(_ => colors[random.Next(colors.Length)]).ToArray();
+
+        var together = Convert(pixels, 64, 64);
+
+        var alone =
+            pixels.Distinct().ToDictionary(color => color, color => Convert([color], 1, 1)[0]);
+        Assert.Equal(pixels.Select(color => alone[color]), together);
+
+        (int, int, int, int) Color() =>
+            (random.Next(256), random.Next(256), random.Next(256), random.Next(256));
+
+        static (int, int, int, int)[] Convert(
+            (int R, int G, int B, int A)[] pixels,
+            int width,
+            int height
+        ) {
+            var source = DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_INT_ARGB);
+            var input = DrawingHelpers.GetRaster(source);
+            input.SetPixels(
+                0,
+                0,
+                width,
+                height,
+                pixels.SelectMany(p => new[] { p.R, p.G, p.B, p.A }).ToArray()
+            );
+            var target = DrawingHelpers.CreateBitmap(width, height, DrawingHelpers.TYPE_INT_ARGB);
+            var gray = new ColorSpace(ColorSpace.CS_GRAY);
+            new ColorConvertOp(gray).Filter(source, target);
+            var output = DrawingHelpers.GetRaster(target).GetPixels(0, 0, width, height, null);
+            return Enumerable
+                .Range(0, width * height)
+                .Select(i => (output[i * 4], output[i * 4 + 1], output[i * 4 + 2], output[i * 4 + 3]))
+                .ToArray();
+        }
+    }
+
+    [Fact]
+    public void ShortNumbersReadAsTheirTextDoes() {
         var random = new Random(1);
         var recent = Array.Empty<COSFloat>();
         COSFloat[]? none = null;
-        var texts = new[] { "-0.0", "-.0", "+.5", "1.50", ".", "-", "+", "1.", "-1.", "00.10", "1.2.3", "--1", "1-2", "", "9999999", "99999999", ".9999999", "-9999999" }
-            .Concat(Enumerable.Range(0, 100_000).Select(_ => string.Concat(
-                Enumerable.Range(0, random.Next(1, 10)).Select(_ => "00123456789..+-"[random.Next(15)]))));
-        foreach (var text in texts)
-        {
+        var texts = new[] {
+            "-0.0",
+            "-.0",
+            "+.5",
+            "1.50",
+            ".",
+            "-",
+            "+",
+            "1.",
+            "-1.",
+            "00.10",
+            "1.2.3",
+            "--1",
+            "1-2",
+            "",
+            "9999999",
+            "99999999",
+            ".9999999",
+            "-9999999",
+        }.Concat(
+            Enumerable
+                .Range(0, 100_000)
+                .Select(_ => string.Concat(
+                    Enumerable
+                        .Range(0, random.Next(1, 10))
+                        .Select(_ => "00123456789..+-"[random.Next(15)])
+                ))
+        );
+        foreach (var text in texts) {
             var expected = Read(() => COSNumber.Get(text));
             Assert.Equal(expected, Read(() => COSNumber.Get(new StringBuilder(text), ref recent)));
             Assert.Equal(expected, Read(() => COSNumber.Get(new StringBuilder(text), ref none!)));
         }
 
-        static string Read(Func<COSNumber> read)
-        {
+        static string Read(Func<COSNumber> read) {
             COSNumber number;
-            try { number = read(); }
-            catch (Exception exception) { return exception.GetType().Name; }
+            try {
+                number = read();
+            } catch (Exception exception) { return exception.GetType().Name; }
             using var written = new MemoryStream();
-            if (number is COSFloat real) real.WritePDF(written);
-            else ((COSInteger)number).WritePDF(written);
+            if (number is COSFloat real) {
+                real.WritePDF(written);
+            } else {
+                ((COSInteger)number).WritePDF(written);
+            }
             return $"{number.GetType().Name} {BitConverter.SingleToInt32Bits(number.FloatValue)} {Encoding.ASCII.GetString(written.ToArray())}";
         }
     }
@@ -224,54 +265,59 @@ public sealed class FastPathTests
     [InlineData("x", null, 0)]
     [InlineData("-1", null, 0)]
     [InlineData("", null, 0)]
-    public void WholeNumbersEndWhereTheirDigitsDo(string text, long? expected, int end)
-    {
+    public void WholeNumbersEndWhereTheirDigitsDo(string text, long? expected, int end) {
         using var source = new RandomAccessReadBuffer(Encoding.ASCII.GetBytes(text));
         var parser = new COSParser(source);
-        if (expected is { } value)
-        {
+        if (expected is { } value) {
             Assert.Equal(value, parser.ReadLong());
             Assert.Equal(end, source.Position);
             source.Seek(0);
-        }
-        else
-        {
+        } else {
             Assert.Throws<IOException>(() => parser.ReadLong());
             Assert.Equal(end, source.Position);
         }
-        if (expected <= int.MaxValue) Assert.Equal(expected, parser.ReadInt());
-        else Assert.Throws<IOException>(() => parser.ReadInt());
+        if (expected <= int.MaxValue) {
+            Assert.Equal(expected, parser.ReadInt());
+        } else {
+            Assert.Throws<IOException>(() => parser.ReadInt());
+        }
         Assert.Equal(expected <= int.MaxValue ? end : 0, source.Position);
     }
 
     [Fact]
-    public void NamesReadFromBytesAreTheOnesReadFromText()
-    {
+    public void NamesReadFromBytesAreTheOnesReadFromText() {
         // Far more names than there are places to remember one.
         for (var round = 0; round < 2; round++)
-            for (var index = 0; index < 5000; index++)
-            {
-                var text = new string((char)('A' + index % 26), index % 90) + index;
-                var name = COSName.GetPDFName(Encoding.UTF8.GetBytes(text).AsSpan());
-                Assert.Equal(text, name.Value);
-                Assert.Same(COSName.GetPDFName(text), name);
-            }
-        Assert.Same(COSName.GetPDFName("é"), COSName.GetPDFName(Encoding.UTF8.GetBytes("é").AsSpan()));
+        for (var index = 0; index < 5000; index++) {
+            var text = new string((char)('A' + index % 26), index % 90) + index;
+            var name = COSName.GetPDFName(Encoding.UTF8.GetBytes(text).AsSpan());
+            Assert.Equal(text, name.Value);
+            Assert.Same(COSName.GetPDFName(text), name);
+        }
+        Assert.Same(
+            COSName.GetPDFName("é"),
+            COSName.GetPDFName(Encoding.UTF8.GetBytes("é").AsSpan())
+        );
         Assert.Same(COSName.Type, COSName.GetPDFName("Type"u8));
         Assert.Equal("", COSName.GetPDFName(ReadOnlySpan<byte>.Empty).Value);
     }
 
     [Fact]
-    public void TextSplitsOnSpaceAsWithTheRegularExpression()
-    {
+    public void TextSplitsOnSpaceAsWithTheRegularExpression() {
         var random = new Random(1);
-        for (var index = 0; index < 50_000; index++)
-        {
-            var text = string.Concat(Enumerable.Range(0, random.Next(9))
-                .Select(_ => "abc  \t\n\v\f\r\u001c\u0085\u00a0é"[random.Next(14)]));
+        for (var index = 0; index < 50_000; index++) {
+            var text = string.Concat(
+                Enumerable
+                    .Range(0, random.Next(9))
+                    .Select(_ => "abc  \t\n\v\f\r\u001c\u0085\u00a0é"[random.Next(14)])
+            );
             // String.split drops empty parts at the end, unless nothing was split.
             var expected = StringUtil.PatternSpace.IsMatch(text)
-                ? StringUtil.PatternSpace.Split(text).Reverse().SkipWhile(part => part.Length == 0).Reverse()
+                ? StringUtil.PatternSpace
+                    .Split(text)
+                    .Reverse()
+                    .SkipWhile(part => part.Length == 0)
+                    .Reverse()
                 : [text];
 
             Assert.Equal(expected, StringUtil.SplitOnSpace(text));
@@ -279,107 +325,164 @@ public sealed class FastPathTests
     }
 
     [Fact]
-    public void OperatorsAreFoundByTheirText()
-    {
-        var names = typeof(OperatorName).GetFields()
-            .Where(field => field.FieldType == typeof(string)).Select(field => (string)field.GetValue(null)!).ToArray();
+    public void OperatorsAreFoundByTheirText() {
+        var names = typeof(OperatorName)
+            .GetFields()
+            .Where(field => field.FieldType == typeof(string))
+            .Select(field => (string)field.GetValue(null)!)
+            .ToArray();
         Assert.True(names.Length > 70);
-        foreach (var name in names) Operator.GetOperator(name);
-        for (var round = 0; round < 2; round++)
-            foreach (var name in names)
-            {
+        foreach (var name in names) {
+            Operator.GetOperator(name);
+        }
+        for (var round = 0; round < 2; round++) {
+            foreach (var name in names) {
                 var found = Operator.FindKnown(new StringBuilder(name));
-                if (name.Length > 3 || name is "BI" or "ID") Assert.Null(found);
-                else Assert.Same(Operator.GetOperator(name), found);
-            }
-        foreach (var other in new[] { "", "zz", "zzz", "\u0142", "Q\0", "\0Q" })
-            Assert.Null(Operator.FindKnown(new StringBuilder(other)));
-    }
-
-    [Fact]
-    public void InflatersOfOneThreadDoNotShareBuffersInUse()
-    {
-        var random = new Random(1);
-        for (var round = 0; round < 20; round++)
-        {
-            // Text-like data, so that matches reach far back into the window.
-            var data = Enumerable.Range(0, 5).Select(_ =>
-                Enumerable.Range(0, random.Next(200_000)).Select(i => (byte)(random.Next(8) + i / 5000)).ToArray()).ToArray();
-            var engines = data.Select(bytes =>
-            {
-                using var compressed = new MemoryStream();
-                using (var zlib = new ZLibStream(compressed, CompressionLevel.Optimal, leaveOpen: true)) zlib.Write(bytes);
-                var engine = new Compat.JavaInflateEngine(nowrap: false);
-                engine.SetInput(compressed.ToArray());
-                return engine;
-            }).ToArray();
-            var results = data.Select(_ => new MemoryStream()).ToArray();
-            var output = new byte[5000];
-            while (engines.Any(engine => !engine.Finished))
-                for (var index = 0; index < engines.Length; index++)
-                {
-                    if (engines[index].Finished) continue;
-                    results[index].Write(output, 0, engines[index].Inflate(output));
-                    if (engines[index].Finished) engines[index].Release();
+                if (name.Length > 3 || name is "BI" or "ID") {
+                    Assert.Null(found);
+                } else {
+                    Assert.Same(Operator.GetOperator(name), found);
                 }
-
-            for (var index = 0; index < data.Length; index++) Assert.Equal(data[index], results[index].ToArray());
+            }
+        }
+        foreach (var other in new[] { "", "zz", "zzz", "\u0142", "Q\0", "\0Q" }) {
+            Assert.Null(Operator.FindKnown(new StringBuilder(other)));
         }
     }
 
     [Fact]
-    public void CharacterMapsAnswerAsPlainDictionariesDo()
-    {
-        for (var seed = 0; seed < 30; seed++)
-        {
+    public void InflatersOfOneThreadDoNotShareBuffersInUse() {
+        var random = new Random(1);
+        for (var round = 0; round < 20; round++) {
+            // Text-like data, so that matches reach far back into the window.
+            var data = Enumerable
+                .Range(0, 5)
+                .Select(_ => Enumerable
+                    .Range(0, random.Next(200_000))
+                    .Select(i => (byte)(random.Next(8) + i / 5000))
+                    .ToArray()
+                )
+                .ToArray();
+            var engines = data
+                .Select(bytes => {
+                    using var compressed = new MemoryStream();
+                    using (var zlib =
+                        new ZLibStream(compressed, CompressionLevel.Optimal, leaveOpen: true)
+                    )
+                        zlib.Write(bytes);
+                    var engine = new Compat.JavaInflateEngine(nowrap: false);
+                    engine.SetInput(compressed.ToArray());
+                    return engine;
+                })
+                .ToArray();
+            var results = data.Select(_ => new MemoryStream()).ToArray();
+            var output = new byte[5000];
+            while (engines.Any(engine => !engine.Finished)) {
+                for (var index = 0; index < engines.Length; index++) {
+                    if (engines[index].Finished) {
+                        continue;
+                    }
+                    results[index].Write(output, 0, engines[index].Inflate(output));
+                    if (engines[index].Finished) {
+                        engines[index].Release();
+                    }
+                }
+            }
+
+            for (var index = 0; index < data.Length; index++) {
+                Assert.Equal(data[index], results[index].ToArray());
+            }
+        }
+    }
+
+    [Fact]
+    public void CharacterMapsAnswerAsPlainDictionariesDo() {
+        for (var seed = 0; seed < 30; seed++) {
             var random = new Random(seed);
             var askEarly = seed % 3 == 0;
-            var (map, strings, codes) = (new CMap(), new Dictionary<(int, int), string>(), new Dictionary<string, byte[]>());
+            var (map, strings, codes) =
+                (
+                    new CMap(),
+                    new Dictionary<(int, int), string>(),
+                    new Dictionary<string, byte[]>()
+                );
             Fill(map, strings, codes, 3000);
             Check(map, strings, codes);
 
-            var (user, userStrings, userCodes) = (new CMap(), new Dictionary<(int, int), string>(), new Dictionary<string, byte[]>());
+            var (user, userStrings, userCodes) =
+                (
+                    new CMap(),
+                    new Dictionary<(int, int), string>(),
+                    new Dictionary<string, byte[]>()
+                );
             Fill(user, userStrings, userCodes, seed % 2 * 500);
             user.UseCmap(map);
-            foreach (var pair in strings) userStrings[pair.Key] = pair.Value;
-            foreach (var ((length, code), text) in userStrings) Assert.Equal(text, user.ToUnicode(code, length));
-            foreach (var text in strings.Values.Concat(userCodes.Keys)) Assert.NotNull(user.GetCodesFromUnicode(text));
+            foreach (var pair in strings) {
+                userStrings[pair.Key] = pair.Value;
+            }
+            foreach (var ((length, code), text) in userStrings) {
+                Assert.Equal(text, user.ToUnicode(code, length));
+            }
+            foreach (var text in strings.Values.Concat(userCodes.Keys)) {
+                Assert.NotNull(user.GetCodesFromUnicode(text));
+            }
 
-            void Fill(CMap target, Dictionary<(int, int), string> expected, Dictionary<string, byte[]> reverse, int count)
-            {
+            void Fill(
+                CMap target,
+                Dictionary<(int, int), string> expected,
+                Dictionary<string, byte[]> reverse,
+                int count
+            ) {
                 var (length, code) = (2, 0);
-                for (var index = 0; index < count; index++)
-                {
+                for (var index = 0; index < count; index++) {
                     // Mostly runs, some codes twice, and strings that several codes share.
-                    if (random.Next(20) == 0) (length, code) = (random.Next(1, 4), random.Next(65536));
-                    else code++;
+                    if (random.Next(20) == 0) {
+                        (length, code) = (random.Next(1, 4), random.Next(65536));
+                    } else {
+                        code++;
+                    }
                     code &= (1 << 8 * length) - 1;
-                    var bytes = Enumerable.Range(1, length).Select(n => (byte)(code >> 8 * (length - n))).ToArray();
+                    var bytes = Enumerable
+                        .Range(1, length)
+                        .Select(n => (byte)(code >> 8 * (length - n)))
+                        .ToArray();
                     var text = ((char)('a' + random.Next(2000))).ToString();
                     target.AddCharMapping(bytes, text);
                     expected[(length, code)] = text;
                     reverse[text] = bytes;
-                    if (askEarly && index == count / 2) Assert.NotNull(target.GetCodesFromUnicode(text));
+                    if (askEarly && index == count / 2) {
+                        Assert.NotNull(target.GetCodesFromUnicode(text));
+                    }
                 }
             }
         }
 
-        static void Check(CMap map, Dictionary<(int Length, int Code), string> strings, Dictionary<string, byte[]> codes)
-        {
+        static void Check(
+            CMap map,
+            Dictionary<(int Length, int Code), string> strings,
+            Dictionary<string, byte[]> codes
+        ) {
             Assert.True(map.HasUnicodeMappings);
             for (var length = 1; length <= 3; length++)
-                for (var code = 0; code < 66_000; code += length == 1 ? 1 : 7)
-                    Assert.Equal(strings.GetValueOrDefault((length, code)), map.ToUnicode(code, length));
-            foreach (var ((length, code), text) in strings) Assert.Equal(text, map.ToUnicode(code, length));
-            foreach (var (text, bytes) in codes) Assert.Equal(bytes, map.GetCodesFromUnicode(text));
+            for (var code = 0; code < 66_000; code += length == 1 ? 1 : 7) {
+                Assert.Equal(
+                    strings.GetValueOrDefault((length, code)),
+                    map.ToUnicode(code, length)
+                );
+            }
+            foreach (var ((length, code), text) in strings) {
+                Assert.Equal(text, map.ToUnicode(code, length));
+            }
+            foreach (var (text, bytes) in codes) {
+                Assert.Equal(bytes, map.GetCodesFromUnicode(text));
+            }
             Assert.Null(map.GetCodesFromUnicode("none"));
             Assert.Null(map.ToUnicode(-1, 2));
         }
     }
 
     [Fact]
-    public void PositionsOfARunKeepTheirOwnMatrices()
-    {
+    public void PositionsOfARunKeepTheirOwnMatrices() {
         var matrix = new Matrix(2, 0, 0, 3, 10, 20);
         var run = TextPosition.Run.For(null, 0, 600, 800, matrix, 5, 1, null, 12, 12);
         var first = new TextPosition(run, matrix, 15, 20, 5, "a", 97);
@@ -397,22 +500,26 @@ public sealed class FastPathTests
         Assert.Equal(20f, second.TextMatrix.TranslateX);
     }
 
-    private sealed class MatrixKeeper : PDFTextStripper
-    {
+    sealed class MatrixKeeper : PDFTextStripper {
         public List<Matrix> Matrices { get; } = [];
 
-        protected internal override void ShowGlyph(Matrix textRenderingMatrix, PdModel.Font.PDFont font, int code, Vector displacement)
-        {
+        protected internal override void ShowGlyph(
+            Matrix textRenderingMatrix,
+            PdModel.Font.PDFont font,
+            int code,
+            Vector displacement
+        ) {
             Matrices.Add(textRenderingMatrix);
             base.ShowGlyph(textRenderingMatrix, font, code, displacement);
         }
     }
 
     [Fact]
-    public void AnOverriddenShowGlyphMayKeepItsMatrices()
-    {
-        using var document = Draw("BT /F 10 Tf 10 10 Td (abcd) Tj ET",
-            "/Font<</F<</Type/Font/Subtype/Type1/BaseFont/Courier>>>>");
+    public void AnOverriddenShowGlyphMayKeepItsMatrices() {
+        using var document = Draw(
+            "BT /F 10 Tf 10 10 Td (abcd) Tj ET",
+            "/Font<</F<</Type/Font/Subtype/Type1/BaseFont/Courier>>>>"
+        );
         var stripper = new MatrixKeeper();
 
         Assert.Equal("abcd", stripper.GetText(document).Trim());
@@ -420,11 +527,15 @@ public sealed class FastPathTests
     }
 
     [Fact]
-    public void ImagesDrawnAgainLookAsTheyDoAlone()
-    {
+    public void ImagesDrawnAgainLookAsTheyDoAlone() {
         // The same size twice, another size and another image, all much smaller than the originals.
-        string[] places = ["20 0 0 20 5 5 cm /A Do", "20 0 0 20 35 5 cm /A Do", "30 0 0 10 65 5 cm /A Do",
-            "20 0 0 20 5 35 cm /B Do", "20 0 0 20 35 35 cm /A Do"];
+        string[] places = [
+            "20 0 0 20 5 5 cm /A Do",
+            "20 0 0 20 35 5 cm /A Do",
+            "30 0 0 10 65 5 cm /A Do",
+            "20 0 0 20 5 35 cm /B Do",
+            "20 0 0 20 35 35 cm /A Do",
+        ];
         var together = Render(string.Concat(places.Select(place => $"q {place} Q ")));
 
         // They do not overlap, and the page around them is white.
@@ -432,26 +543,27 @@ public sealed class FastPathTests
         Assert.Equal(separate, together);
         Assert.True(together.Distinct().Count() > 100);
 
-        static int[] Render(string content)
-        {
+        static int[] Render(string content) {
             using var document = Draw(content, "/XObject<</A 5 0 R/B 6 0 R>>");
             var image = new PDFRenderer(document).RenderImageWithDPI(0, 72);
-            return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetPixels(0, 0, 100, 100, null);
+            return DrawingHelpers.GetRaster(image).GetPixels(0, 0, 100, 100, null);
         }
     }
 
     /// <summary>A page of 100 by 100 units. Objects 5 and 6 are images of 200 by 200 pixels.</summary>
-    private static PDDocument Draw(string content, string resources)
-    {
+    static PDDocument Draw(string content, string resources) {
         var pdf = new StringBuilder("%PDF-1.4\n");
         var number = 0;
         Add("<</Type/Catalog/Pages 2 0 R>>");
         Add("<</Type/Pages/Kids[3 0 R]/Count 1>>");
         Add($"<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]/Contents 4 0 R/Resources<<{resources}>>>>");
         Add($"<</Length {content.Length}>>\nstream\n{content}\nendstream");
-        foreach (var step in new[] { 3, 5 })
-        {
-            var samples = string.Concat(Enumerable.Range(0, 200 * 200).Select(i => ((i % 200 * step + i / 200) % 256).ToString("x2")));
+        foreach (var step in new[] { 3, 5 }) {
+            var samples = string.Concat(
+                Enumerable
+                    .Range(0, 200 * 200)
+                    .Select(i => ((i % 200 * step + i / 200) % 256).ToString("x2"))
+            );
             Add($"<</Type/XObject/Subtype/Image/Width 200/Height 200/BitsPerComponent 8/ColorSpace/DeviceGray/Filter/ASCIIHexDecode/Length {samples.Length}>>\nstream\n{samples}\nendstream");
         }
         pdf.Append("trailer\n<</Size 7/Root 1 0 R>>\n%%EOF");
@@ -461,127 +573,180 @@ public sealed class FastPathTests
     }
 
     [Fact]
-    public void GammaCorrectedBytesAreThoseOfThePower()
-    {
+    public void GammaCorrectedBytesAreThoseOfThePower() {
         // A prime step through the bits of every float from 0 to beyond 1.
-        for (var bits = 0; bits < 0x3f900000; bits += 4999) Check(BitConverter.Int32BitsToSingle(bits));
-        // Both sides of the places where the byte changes.
-        for (var index = 1; index < 256; index++)
-        {
-            var encoded = (index - 0.5) / 255;
-            var linear = (float)(encoded <= 0.04045 ? encoded / 12.92 : Math.Pow((encoded + 0.055) / 1.055, 2.4));
-            for (var offset = -200; offset <= 200; offset++)
-                Check(BitConverter.Int32BitsToSingle(BitConverter.SingleToInt32Bits(linear) + offset));
+        for (var bits = 0; bits < 0x3f900000; bits += 4999) {
+            Check(BitConverter.Int32BitsToSingle(bits));
         }
-        foreach (var special in new[] { -1f, -0f, 1f, 2f, float.NegativeInfinity, float.PositiveInfinity }) Check(special);
+        // Both sides of the places where the byte changes.
+        for (var index = 1; index < 256; index++) {
+            var encoded = (index - 0.5) / 255;
+            var linear = (float)(
+                encoded <= 0.04045 ? encoded / 12.92 : Math.Pow((encoded + 0.055) / 1.055, 2.4)
+            );
+            for (var offset = -200; offset <= 200; offset++) {
+                Check(
+                    BitConverter.Int32BitsToSingle(BitConverter.SingleToInt32Bits(linear) + offset)
+                );
+            }
+        }
+        foreach (var special in new[] { -1f, -0f, 1f, 2f, float.NegativeInfinity, float.PositiveInfinity }) {
+            Check(special);
+        }
 
         static void Check(float value) => Assert.Equal(
-            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ComponentByte(global::DripSharp.PdfCarton.Imaging.IccProfileData.SrgbGamma(value)),
-            global::DripSharp.PdfCarton.Imaging.IccProfileData.SrgbGammaByte(value));
+            DrawingHelpers.ComponentByte(IccProfileData.SrgbGamma(value)),
+            IccProfileData.SrgbGammaByte(value)
+        );
     }
 
     [Theory]
-    [InlineData(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY)]
-    [InlineData(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB)]
-    public void ByteSamplesConvertAsPackedPixelsDo(int through)
-    {
+    [InlineData(ColorSpace.CS_GRAY)]
+    [InlineData(ColorSpace.CS_sRGB)]
+    public void ByteSamplesConvertAsPackedPixelsDo(int through) {
         // Packed pixels do not take the short cut for byte samples.
         var random = new Random(1);
         var colors = Enumerable.Range(0, 700).Select(_ => random.Next(1 << 24)).ToArray();
-        var pixels = Enumerable.Range(0, 64 * 64)
-            .Select(_ => colors[random.Next(colors.Length)]).SelectMany(c => new[] { c >> 16, c >> 8 & 255, c & 255 }).ToArray();
+        var pixels = Enumerable
+            .Range(0, 64 * 64)
+            .Select(_ => colors[random.Next(colors.Length)])
+            .SelectMany(c => new[] { c >> 16, c >> 8 & 255, c & 255 })
+            .ToArray();
 
-        Assert.Equal(
-            Convert(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB),
-            Convert(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR));
+        Assert.Equal(Convert(DrawingHelpers.TYPE_INT_RGB), Convert(DrawingHelpers.TYPE_3BYTE_BGR));
 
-        int[] Convert(int type)
-        {
-            var source = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(64, 64, type);
-            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(source).SetPixels(0, 0, 64, 64, pixels);
+        int[] Convert(int type) {
+            var source = DrawingHelpers.CreateBitmap(64, 64, type);
+            DrawingHelpers.GetRaster(source).SetPixels(0, 0, 64, 64, pixels);
             // What was there must be covered, also where it was transparent.
-            var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(64, 64, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
-            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(target).SetPixels(0, 0, 32, 64, Enumerable.Repeat(77, 32 * 64 * 4).ToArray());
-            new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(new global::DripSharp.PdfCarton.Drawing.ColorSpace(through)).Filter(source, target);
-            var result = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(target).GetPixels(0, 0, 64, 64, null);
-            Assert.All(Enumerable.Range(0, 64 * 64), index => Assert.Equal(255, result[index * 4 + 3]));
+            var target = DrawingHelpers.CreateBitmap(64, 64, DrawingHelpers.TYPE_INT_ARGB);
+            DrawingHelpers
+                .GetRaster(target)
+                .SetPixels(0, 0, 32, 64, Enumerable.Repeat(77, 32 * 64 * 4).ToArray());
+            new ColorConvertOp(new ColorSpace(through)).Filter(source, target);
+            var result = DrawingHelpers.GetRaster(target).GetPixels(0, 0, 64, 64, null);
+            Assert.All(
+                Enumerable.Range(0, 64 * 64),
+                index => Assert.Equal(255, result[index * 4 + 3])
+            );
             return result;
         }
     }
 
     [Fact]
-    public void PackedPixelsReadAndWriteAsTheirSamplesDo()
-    {
+    public void PackedPixelsReadAndWriteAsTheirSamplesDo() {
         var random = new Random(1);
-        var model = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(
-            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(1, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB));
-        var (together, apart) = (model.CreateCompatibleWritableRaster(9, 7), model.CreateCompatibleWritableRaster(9, 7));
+        var model = DrawingHelpers.GetColorModel(
+            DrawingHelpers.CreateBitmap(1, 1, DrawingHelpers.TYPE_INT_ARGB)
+        );
+        var (together, apart) =
+            (
+                model.CreateCompatibleWritableRaster(9, 7),
+                model.CreateCompatibleWritableRaster(9, 7)
+            );
         // Values with too many bits must not reach their neighbours.
         var pixels = Enumerable.Range(0, 5 * 4 * 4).Select(_ => random.Next(-50, 600)).ToArray();
         together.SetPixels(3, 2, 5, 4, pixels);
-        for (var band = 0; band < 4; band++)
-            apart.SetSamples(3, 2, 5, 4, band, pixels.Where((_, index) => index % 4 == band).ToArray());
+        for (var band = 0; band < 4; band++) {
+            apart.SetSamples(
+                3,
+                2,
+                5,
+                4,
+                band,
+                pixels.Where((_, index) => index % 4 == band).ToArray()
+            );
+        }
 
         var all = together.GetPixels(0, 0, 9, 7, null);
         Assert.Equal(all, apart.GetPixels(0, 0, 9, 7, null));
-        for (var band = 0; band < 4; band++)
-            Assert.Equal(all.Where((_, index) => index % 4 == band), apart.GetSamples(0, 0, 9, 7, band, null));
+        for (var band = 0; band < 4; band++) {
+            Assert.Equal(
+                all.Where((_, index) => index % 4 == band),
+                apart.GetSamples(0, 0, 9, 7, band, null)
+            );
+        }
     }
 
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void SoftMasksScaleTheAlphaOfEveryPixel(bool inverted)
-    {
-        var mask = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(16, 16, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
-        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(mask).SetPixels(0, 0, 16, 16, Enumerable.Range(0, 256).ToArray());
+    public void SoftMasksScaleTheAlphaOfEveryPixel(bool inverted) {
+        var mask = DrawingHelpers.CreateBitmap(16, 16, DrawingHelpers.TYPE_BYTE_GRAY);
+        DrawingHelpers.GetRaster(mask).SetPixels(0, 0, 16, 16, Enumerable.Range(0, 256).ToArray());
         var dictionary = new COSDictionary();
         dictionary.SetInt(COSName.FunctionType, 2);
         dictionary.SetItem(COSName.Domain, Numbers(0, 1));
         dictionary.SetItem(COSName.C0, Numbers(1));
         dictionary.SetItem(COSName.C1, Numbers(0));
         dictionary.SetInt(COSName.N, 1);
-        var softMask = new SoftMask(new global::DripSharp.PdfCarton.Drawing.RgbColor(new SKColor(10, 20, 30, 200)), mask, new SKRect(5, 3, 21, 19),
-            null, inverted ? PDFunction.Create(dictionary) : null);
-        var context = softMask.CreateContext(null, new SKRectI(0, 0, 30, 30), new SKRect(0, 0, 30, 30), SKMatrix.Identity, null);
+        var softMask = new SoftMask(
+            new RgbColor(new SKColor(10, 20, 30, 200)),
+            mask,
+            new SKRect(5, 3, 21, 19),
+            null,
+            inverted ? PDFunction.Create(dictionary) : null
+        );
+        var context = softMask.CreateContext(
+            null,
+            new SKRectI(0, 0, 30, 30),
+            new SKRect(0, 0, 30, 30),
+            SKMatrix.Identity,
+            null
+        );
 
         // Tiles of different sizes, some of them partly or wholly outside the mask.
-        foreach (var (left, top, width, height) in new[] { (0, 0, 30, 30), (7, 5, 3, 3), (18, 10, 12, 2), (0, 0, 4, 2), (25, 25, 2, 2) })
-        {
-            var pixels = context.GetRaster(left, top, width, height).GetPixels(0, 0, width, height, null);
-            for (var index = 0; index < width * height; index++)
-            {
+        foreach (var (left, top, width, height) in new[] {
+            (0, 0, 30, 30),
+            (7, 5, 3, 3),
+            (18, 10, 12, 2),
+            (0, 0, 4, 2),
+            (25, 25, 2, 2),
+        }) {
+            var pixels =
+                context.GetRaster(left, top, width, height).GetPixels(0, 0, width, height, null);
+            for (var index = 0; index < width * height; index++) {
                 var (x, y) = (left + index % width - 5, top + index / width - 3);
                 var gray = (y * 16 + x) / 255f;
-                var factor = x is < 0 or >= 16 || y is < 0 or >= 16 ? 0 : inverted ? 1 - gray : gray;
+                var factor = x is < 0 or >= 16 || y is < 0 or >= 16
+                    ? 0
+                    : inverted
+                        ? 1 - gray
+                        : gray;
                 Assert.Equal([10, 20, 30], pixels.AsSpan(index * 4, 3).ToArray());
                 Assert.Equal((int)Math.Floor(200 * factor + 0.5f), pixels[index * 4 + 3]);
             }
         }
 
-        static COSArray Numbers(params int[] values)
-        {
+        static COSArray Numbers(params int[] values) {
             var array = new COSArray();
-            foreach (var value in values) array.Add(COSInteger.Get(value));
+            foreach (var value in values) {
+                array.Add(COSInteger.Get(value));
+            }
             return array;
         }
     }
 
     [Fact]
-    public void LinesGoFromEndToEndInSingleSteps()
-    {
+    public void LinesGoFromEndToEndInSingleSteps() {
         var random = new Random(1);
         float[] from = [0, 1], to = [1, 0];
-        for (var index = 0; index < 2000; index++)
-        {
-            var (x0, y0, x1, y1) = (random.Next(-9, 9), random.Next(-9, 9), random.Next(-90, 90), random.Next(-90, 90));
+        for (var index = 0; index < 2000; index++) {
+            var (x0, y0, x1, y1) =
+                (
+                    random.Next(-9, 9),
+                    random.Next(-9, 9),
+                    random.Next(-90, 90),
+                    random.Next(-90, 90)
+                );
             var line = new Line(x0, y0, x1, y1, from, to);
             var points = Points(line);
 
             Assert.Equal(Math.Max(Math.Abs(x1 - x0), Math.Abs(y1 - y0)) + 1, points.Count);
             Assert.Equal(((x0, y0), (x1, y1)), (points[0], points[^1]));
-            foreach (var (a, b) in points.Zip(points.Skip(1)))
+            foreach (var (a, b) in points.Zip(points.Skip(1))) {
                 Assert.Equal(1, Math.Max(Math.Abs(a.X - b.X), Math.Abs(a.Y - b.Y)));
+            }
             Assert.Equal(from, line.CalcColor(x0, y0));
         }
         Assert.Equal(5001, Points(new Line(0, 0, 5000, -7, from, to)).Count);
@@ -589,10 +754,11 @@ public sealed class FastPathTests
         new Line(1, 1, 1, 1, from, to).CalcColor(1, 1)[0] = 5;
         Assert.Equal(0, from[0]);
 
-        static List<(int X, int Y)> Points(Line line)
-        {
+        static List<(int X, int Y)> Points(Line line) {
             var points = new List<(int X, int Y)>();
-            foreach (var point in line.Points) points.Add(point);
+            foreach (var point in line.Points) {
+                points.Add(point);
+            }
             return points;
         }
     }
@@ -603,14 +769,34 @@ public sealed class FastPathTests
     [InlineData(0, 0, 0, 0, 40, 20, 2)]
     [InlineData(0, 0, 40, 20, 0, 0, 2)]
     [InlineData(5, 5, 5, 5, 5, 5, 1)]
-    public void TrianglesContainTheirCornersAndNothingOutside(int x0, int y0, int x1, int y1, int x2, int y2, int degree)
-    {
-        var triangle = new ShadedTriangle([new(x0, y0), new(x1, y1), new(x2, y2)], [[1, 0, 0], [0, 1, 0], [0, 0, 1]]);
+    public void TrianglesContainTheirCornersAndNothingOutside(
+        int x0,
+        int y0,
+        int x1,
+        int y1,
+        int x2,
+        int y2,
+        int degree
+    ) {
+        var triangle = new ShadedTriangle(
+            [new(x0, y0), new(x1, y1), new(x2, y2)],
+            [
+                [1, 0, 0],
+                [0, 1, 0],
+                [0, 0, 1],
+            ]
+        );
 
         Assert.Equal(degree, triangle.Deg);
-        Assert.True(triangle.Contains(x0, y0) && triangle.Contains(x1, y1) && triangle.Contains(x2, y2));
-        Assert.False(triangle.Contains(-1, 3) || triangle.Contains(41, 3) || triangle.Contains(35, 25));
-        if (degree != 3) return;
+        Assert.True(
+            triangle.Contains(x0, y0) && triangle.Contains(x1, y1) && triangle.Contains(x2, y2)
+        );
+        Assert.False(
+            triangle.Contains(-1, 3) || triangle.Contains(41, 3) || triangle.Contains(35, 25)
+        );
+        if (degree != 3) {
+            return;
+        }
         Assert.Equal([1, 0, 0], triangle.CalcColor(x0, y0));
         Assert.Equal([0, 1, 0], triangle.CalcColor(x1, y1));
         Assert.Equal([0.25f, 0.25f, 0.5f], triangle.CalcColor(10, 15));

@@ -2,76 +2,66 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
 
 public class PDOutlineItemIteratorTest {
-  internal virtual void SingleItem() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem first
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
-    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator iterator
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator(first);
-    global::DripSharp.Testing.JavaAssertions.True(iterator.HasNext, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(first, iterator.Next(), null);
-    global::DripSharp.Testing.JavaAssertions.False(iterator.HasNext, null);
-  }
-
-  internal virtual void MultipleItem() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem first
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
-    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem second
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
-    first.SetNextSibling(second);
-    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator iterator
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator(first);
-    global::DripSharp.Testing.JavaAssertions.True(iterator.HasNext, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(first, iterator.Next(), null);
-    global::DripSharp.Testing.JavaAssertions.True(iterator.HasNext, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(second, iterator.Next(), null);
-    global::DripSharp.Testing.JavaAssertions.False(iterator.HasNext, null);
-  }
-
-  internal virtual void RemoveUnsupported() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator pdOutlineItemIterator
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(pdOutlineItemIterator.Remove,
-      null);
-  }
-
-  internal virtual void NoChildren() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator iterator
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItemIterator((global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem)default!);
-    global::DripSharp.Testing.JavaAssertions.False(iterator.HasNext, null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_2402946371_a23b5ecc557ca56a() {
-    try {
-      this.MultipleItem();
-    } finally {
+    internal virtual void SingleItem() {
+        var first = new PDOutlineItem();
+        var iterator = new PDOutlineItemIterator(first);
+        JavaAssertions.True(iterator.HasNext, null);
+        JavaAssertions.Equal(first, iterator.Next(), null);
+        JavaAssertions.False(iterator.HasNext, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0671055584_4ea007950a9cb485() {
-    try {
-      this.NoChildren();
-    } finally {
+    internal virtual void MultipleItem() {
+        var first = new PDOutlineItem();
+        var second = new PDOutlineItem();
+        first.SetNextSibling(second);
+        var iterator = new PDOutlineItemIterator(first);
+        JavaAssertions.True(iterator.HasNext, null);
+        JavaAssertions.Equal(first, iterator.Next(), null);
+        JavaAssertions.True(iterator.HasNext, null);
+        JavaAssertions.Equal(second, iterator.Next(), null);
+        JavaAssertions.False(iterator.HasNext, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4220720913_7c3f009233b88506() {
-    try {
-      this.RemoveUnsupported();
-    } finally {
+    internal virtual void RemoveUnsupported() {
+        var pdOutlineItemIterator = new PDOutlineItemIterator(new PDOutlineItem());
+        JavaAssertions.Throws<NotSupportedException>(pdOutlineItemIterator.Remove, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3060797307_f419d86face2c6b4() {
-    try {
-      this.SingleItem();
-    } finally {
+    internal virtual void NoChildren() {
+        var iterator = new PDOutlineItemIterator((PDOutlineItem)null);
+        JavaAssertions.False(iterator.HasNext, null);
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_2402946371_a23b5ecc557ca56a() {
+        try {
+            MultipleItem();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0671055584_4ea007950a9cb485() {
+        try {
+            NoChildren();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_4220720913_7c3f009233b88506() {
+        try {
+            RemoveUnsupported();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3060797307_f419d86face2c6b4() {
+        try {
+            SingleItem();
+        } finally { }
+    }
 }

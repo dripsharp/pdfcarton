@@ -5,30 +5,27 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Filters;
+using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton.PdfParser;
 using DripSharp.PdfCarton.PdfWriter.Compress;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Encryption;
 
-internal static class Program
-{
-    private static readonly List<string> Observations = new();
-    private static string resources = null!;
-    private static string exchange = null!;
+static class Program {
+    static readonly List<string> Observations = new();
+    static string resources = null!;
+    static string exchange = null!;
 
-    private sealed record CompressionPayload(string Id, byte[] Bytes, int Chunk);
+    sealed record CompressionPayload(string Id, byte[] Bytes, int Chunk);
 
-    private sealed class ChunkedInputStream : Stream
-    {
-        private readonly MemoryStream input;
-        private readonly int chunk;
+    sealed class ChunkedInputStream : Stream {
+        readonly MemoryStream input;
+        readonly int chunk;
 
-        internal ChunkedInputStream(byte[] bytes, int chunk)
-        {
+        internal ChunkedInputStream(byte[] bytes, int chunk) {
             input = new MemoryStream(bytes, writable: false);
             this.chunk = chunk;
         }
@@ -37,37 +34,45 @@ internal static class Program
         public override bool CanSeek => false;
         public override bool CanWrite => false;
         public override long Length => input.Length;
-        public override long Position
-        {
+        public override long Position {
             get => input.Position;
             set => throw new NotSupportedException();
         }
+
         public override void Flush() { }
+
         public override int Read(byte[] buffer, int offset, int count) =>
             input.Read(buffer, offset, Math.Min(chunk, count));
+
         public override int ReadByte() => input.ReadByte();
+
         public override long Seek(long offset, SeekOrigin origin) =>
             throw new NotSupportedException();
+
         public override void SetLength(long value) => throw new NotSupportedException();
+
         public override void Write(byte[] buffer, int offset, int count) =>
             throw new NotSupportedException();
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing) input.Dispose();
+
+        protected override void Dispose(bool disposing) {
+            if (disposing) {
+                input.Dispose();
+            }
             base.Dispose(disposing);
         }
     }
 
-    private static int Main(string[] args)
-    {
-        try
-        {
-            if (args.Length is < 3 or > 4)
+    static int Main(string[] args) {
+        try {
+            if (args.Length is < 3 or > 4) {
                 throw new ArgumentException(
-                    "Expected output trace, PdfBox test resources, exchange directory, " +
-                    "and optional --write-only.");
-            if (args.Length == 4 && args[3] != "--write-only")
+                    "Expected output trace, PdfBox test resources, exchange directory, "
+                        + "and optional --write-only."
+                );
+            }
+            if (args.Length == 4 && args[3] != "--write-only") {
                 throw new ArgumentException("The only supported probe mode is --write-only.");
+            }
 
             var output = args[0];
             resources = args[1];
@@ -82,23 +87,22 @@ internal static class Program
             WriteIncremental("dotnet", full);
             ObserveParsing(full);
             ObserveFixtures();
-            if (args.Length == 3)
+            if (args.Length == 3) {
                 ObserveCrossRuntime("java");
+            }
 
             File.WriteAllLines(output, Observations, new UTF8Encoding(false));
             Console.WriteLine(
-                $"DripSharp.PdfCarton low-level probe passed: {Observations.Count} observations.");
+                $"DripSharp.PdfCarton low-level probe passed: {Observations.Count} observations."
+            );
             return 0;
-        }
-        catch (Exception error)
-        {
+        } catch (Exception error) {
             Console.Error.WriteLine(error);
             return 1;
         }
     }
 
-    private static void ObserveCOS()
-    {
+    static void ObserveCOS() {
         Observe(
             "cos-identity",
             "singletons-and-caches",
@@ -106,9 +110,10 @@ internal static class Program
                 ReferenceEquals(COSBoolean.GetBoolean(true), COSBoolean.True),
                 ReferenceEquals(COSBoolean.GetBoolean(false), COSBoolean.False),
                 ReferenceEquals(COSInteger.Get(42), COSInteger.Get(42)),
-                ReferenceEquals(
-                    COSName.GetPDFName("Custom"), COSName.GetPDFName("Custom")),
-                ReferenceEquals(COSNull.Null, COSNull.Null)));
+                ReferenceEquals(COSName.GetPDFName("Custom"), COSName.GetPDFName("Custom")),
+                ReferenceEquals(COSNull.Null, COSNull.Null)
+            )
+        );
 
         var state = new COSDocumentState();
         state.SetParsing(false);
@@ -128,7 +133,9 @@ internal static class Program
                 array.Get(0) is COSObject,
                 ReferenceEquals(array.GetObject(0), indirect),
                 array.IndexOfObject(indirect),
-                ((COSUpdateInfo)array).IsNeedToBeUpdated));
+                ((COSUpdateInfo)array).IsNeedToBeUpdated
+            )
+        );
 
         var dictionary = new COSDictionary();
         dictionary.UpdateState.OriginDocumentState = state;
@@ -142,10 +149,11 @@ internal static class Program
             Join(
                 dictionary.ContainsKey(COSName.Title),
                 dictionary.ContainsKey(COSName.Count),
-                ReferenceEquals(
-                    (COSDictionary)dictionary.GetObjectFromPath("A/\\[0\\]"), indirect),
+                ReferenceEquals((COSDictionary)dictionary.GetObjectFromPath("A/\\[0\\]"), indirect),
                 dictionary.GetString(COSName.Title),
-                ((COSUpdateInfo)dictionary).IsNeedToBeUpdated));
+                ((COSUpdateInfo)dictionary).IsNeedToBeUpdated
+            )
+        );
 
         var key = new COSObjectKey(12, 4);
         var same = new COSObjectKey(12, 4, 8);
@@ -166,7 +174,9 @@ internal static class Program
                 key.CompareTo(new COSObjectKey(13, 0)) < 0,
                 first.Equals(second),
                 !first.Equals(stream),
-                !stream.Equals(first)));
+                !stream.Equals(first)
+            )
+        );
         stream.Dispose();
 
         var root = new COSDictionary();
@@ -198,13 +208,16 @@ internal static class Program
                 ReferenceEquals(pooled1, pooled2),
                 pooled1.ObjectNumber,
                 pooled1.GenerationNumber,
-                document.XrefTable.Count));
+                document.XrefTable.Count
+            )
+        );
         document.Dispose();
         document.Dispose();
         Observe(
             "cos-lifecycle",
             "document-and-owned-stream-close",
-            Join(document.IsClosed, FailureKind(() => owned.CreateInputStream())));
+            Join(document.IsClosed, FailureKind(() => owned.CreateInputStream()))
+        );
 
         using var regression = new COSDocument();
         regression.AddXRefTable(new Dictionary<COSObjectKey, long>());
@@ -213,38 +226,50 @@ internal static class Program
             "null-xref-regression",
             Join(
                 regression.GetObjectsByType(COSName.T).Count,
-                regression.GetLinearizedDictionary() is null));
+                regression.GetLinearizedDictionary() is null
+            )
+        );
     }
 
-    private static void ObserveFilters()
-    {
-        string[] names =
-        [
-            "FlateDecode", "Fl", "DCTDecode", "DCT", "CCITTFaxDecode", "CCF",
-            "LZWDecode", "LZW", "ASCIIHexDecode", "AHx", "ASCII85Decode", "A85",
-            "RunLengthDecode", "RL", "Crypt", "JPXDecode", "JBIG2Decode"
+    static void ObserveFilters() {
+        string[] names = [
+            "FlateDecode",
+            "Fl",
+            "DCTDecode",
+            "DCT",
+            "CCITTFaxDecode",
+            "CCF",
+            "LZWDecode",
+            "LZW",
+            "ASCIIHexDecode",
+            "AHx",
+            "ASCII85Decode",
+            "A85",
+            "RunLengthDecode",
+            "RL",
+            "Crypt",
+            "JPXDecode",
+            "JBIG2Decode",
         ];
-        var types = names
-            .Select(name => FilterFactory.Instance.GetFilter(name).GetType().Name)
-            .ToList();
+        var types =
+            names.Select(name => FilterFactory.Instance.GetFilter(name).GetType().Name).ToList();
         Observe("filter-factory", "production-names-and-aliases", Join(types));
 
         var sample = FilterSample();
-        COSName[] roundTripNames =
-        [
+        COSName[] roundTripNames = [
             COSName.Ascii85Decode,
             COSName.AsciiHexDecode,
             COSName.FlateDecode,
             COSName.LzwDecode,
             COSName.RunLengthDecode,
-            COSName.Crypt
+            COSName.Crypt,
         ];
-        foreach (var name in roundTripNames)
-        {
+        foreach (var name in roundTripNames) {
             var filter = FilterFactory.Instance.GetFilter(name);
             var parameters = new COSDictionary();
-            if (COSName.Crypt.Equals(name))
+            if (COSName.Crypt.Equals(name)) {
                 parameters.SetItem(COSName.Name, COSName.Identity);
+            }
             using var input = new MemoryStream(sample, writable: false);
             using var encoded = new MemoryStream();
             filter.Encode(input, encoded, parameters, 0);
@@ -261,18 +286,36 @@ internal static class Program
                         "runtime-zlib",
                         encodedBytes.Length > 2,
                         sample.SequenceEqual(decodedBytes),
-                        Sha256(decodedBytes))
+                        Sha256(decodedBytes)
+                    )
                     : Join(
                         encodedBytes.Length,
                         Sha256(encodedBytes),
                         sample.SequenceEqual(decodedBytes),
-                        Sha256(decodedBytes)));
+                        Sha256(decodedBytes)
+                    )
+            );
         }
 
         var ccitt = FilterFactory.Instance.GetFilter(COSName.CcittfaxDecode);
         var bitmap = Bytes(
-            0x00, 0xff, 0x55, 0xaa, 0x0f, 0xf0, 0x33, 0xcc,
-            0x81, 0x7e, 0x18, 0xe7, 0x42, 0xbd, 0x24, 0xdb);
+            0x00,
+            0xff,
+            0x55,
+            0xaa,
+            0x0f,
+            0xf0,
+            0x33,
+            0xcc,
+            0x81,
+            0x7e,
+            0x18,
+            0xe7,
+            0x42,
+            0xbd,
+            0x24,
+            0xdb
+        );
         var ccittParameters = new COSDictionary();
         ccittParameters.SetInt(COSName.Columns, 16);
         ccittParameters.SetInt(COSName.Rows, 8);
@@ -287,8 +330,7 @@ internal static class Program
         using var ccittEncoded = new MemoryStream();
         ccitt.Encode(ccittInput, ccittEncoded, ccittParameters, 0);
         var ccittEncodedBytes = ccittEncoded.ToArray();
-        using var ccittEncodedInput =
-            new MemoryStream(ccittEncodedBytes, writable: false);
+        using var ccittEncodedInput = new MemoryStream(ccittEncodedBytes, writable: false);
         using var ccittDecoded = new MemoryStream();
         ccitt.Decode(ccittEncodedInput, ccittDecoded, ccittParameters, 0);
         var ccittDecodedBytes = ccittDecoded.ToArray();
@@ -299,76 +341,72 @@ internal static class Program
                 ccittEncodedBytes.Length,
                 Sha256(ccittEncodedBytes),
                 bitmap.SequenceEqual(ccittDecodedBytes),
-                Sha256(ccittDecodedBytes)));
+                Sha256(ccittDecodedBytes)
+            )
+        );
 
         var jpeg = Path.Combine(
-            resources, "org", "apache", "pdfbox", "pdmodel", "graphics", "image",
-            "jpeg.jpg");
+            resources,
+            "org",
+            "apache",
+            "pdfbox",
+            "pdmodel",
+            "graphics",
+            "image",
+            "jpeg.jpg"
+        );
         var jpegBytes = File.ReadAllBytes(jpeg);
         using var jpegInput = new MemoryStream(jpegBytes, writable: false);
         using var dctDecoded = new MemoryStream();
-        FilterFactory.Instance.GetFilter(COSName.DctDecode).Decode(
-            jpegInput,
-            dctDecoded,
-            new COSDictionary(),
-            0,
-            DecodeOptions.Default);
+        FilterFactory.Instance
+            .GetFilter(COSName.DctDecode)
+            .Decode(jpegInput, dctDecoded, new COSDictionary(), 0, DecodeOptions.Default);
         Observe(
             "filter-roundtrip",
             "DCTDecode-fixture",
-            Join(jpegBytes.Length, dctDecoded.Length, Sha256(dctDecoded.ToArray())));
+            Join(jpegBytes.Length, dctDecoded.Length, Sha256(dctDecoded.ToArray()))
+        );
 
         Observe(
             "filter-error",
             "invalid-and-provider-dependent",
             Join(
                 FailureKind(() => FilterFactory.Instance.GetFilter("NoSuchFilter")),
-                FailureKind(
-                    () => FilterFactory.Instance.GetFilter(COSName.JpxDecode).Decode(
-                        new MemoryStream(),
-                        new MemoryStream(),
-                        new COSDictionary(),
-                        0)),
-                FailureKind(
-                    () => FilterFactory.Instance.GetFilter(COSName.Jbig2Decode).Decode(
-                        new MemoryStream(),
-                        new MemoryStream(),
-                        new COSDictionary(),
-                        0))));
+                FailureKind(() => FilterFactory.Instance
+                    .GetFilter(COSName.JpxDecode)
+                    .Decode(new MemoryStream(), new MemoryStream(), new COSDictionary(), 0)
+                ),
+                FailureKind(() => FilterFactory.Instance
+                    .GetFilter(COSName.Jbig2Decode)
+                    .Decode(new MemoryStream(), new MemoryStream(), new COSDictionary(), 0)
+                )
+            )
+        );
 
         WriteCompressionStreams("dotnet");
         ObserveMalformedFlate();
     }
 
-    private static void ObservePredictors()
-    {
+    static void ObservePredictors() {
         ObservePredictor(2, 1, 8, Bytes(0x5d), Bytes(0x69));
         ObservePredictor(2, 2, 4, Bytes(0x1b), Bytes(0x1e));
         ObservePredictor(2, 4, 2, Bytes(0x13), Bytes(0x14));
         ObservePredictor(2, 8, 5, Bytes(1, 1, 1, 1, 1), Bytes(1, 2, 3, 4, 5));
-        ObservePredictor(
-            2,
-            16,
-            3,
-            Bytes(0, 1, 0, 2, 0, 3),
-            Bytes(0, 1, 0, 3, 0, 6));
+        ObservePredictor(2, 16, 3, Bytes(0, 1, 0, 2, 0, 3), Bytes(0, 1, 0, 3, 0, 6));
 
         var first = Bytes(3, 5, 8, 13, 21);
         var second = Bytes(34, 55, 89, 144, 233);
-        for (var png = 0; png <= 4; png++)
-        {
+        for (var png = 0; png <= 4; png++) {
             var encoded = Concat(
                 [(byte)png],
                 EncodePngRow(first, null, png),
                 [(byte)png],
-                EncodePngRow(second, first, png));
+                EncodePngRow(second, first, png)
+            );
             ObservePredictor(10 + png, 8, 5, encoded, Concat(first, second));
         }
-        var adaptive = Concat(
-            [0],
-            EncodePngRow(first, null, 0),
-            [4],
-            EncodePngRow(second, first, 4));
+        var adaptive =
+            Concat([0], EncodePngRow(first, null, 0), [4], EncodePngRow(second, first, 4));
         ObservePredictor(15, 8, 5, adaptive, Concat(first, second));
 
         var boundaryFirst = GeneratedBytes(1025, 0x5eedu);
@@ -377,15 +415,18 @@ internal static class Program
             [0],
             EncodePngRow(boundaryFirst, null, 0),
             [4],
-            EncodePngRow(boundarySecond, boundaryFirst, 4));
-        ObservePredictor(
-            15, 8, 1025, boundaryAdaptive,
-            Concat(boundaryFirst, boundarySecond));
+            EncodePngRow(boundarySecond, boundaryFirst, 4)
+        );
+        ObservePredictor(15, 8, 1025, boundaryAdaptive, Concat(boundaryFirst, boundarySecond));
     }
 
-    private static void ObservePredictor(
-        int predictor, int bits, int columns, byte[] encodedRows, byte[] expected)
-    {
+    static void ObservePredictor(
+        int predictor,
+        int bits,
+        int columns,
+        byte[] encodedRows,
+        byte[] expected
+    ) {
         var flate = FilterFactory.Instance.GetFilter(COSName.FlateDecode);
         using var predictorInput = new MemoryStream(encodedRows, writable: false);
         using var compressed = new MemoryStream();
@@ -398,19 +439,18 @@ internal static class Program
         decode.SetInt(COSName.BitsPerComponent, bits);
         decode.SetInt(COSName.Columns, columns);
         parameters.SetItem(COSName.DecodeParms, decode);
-        using var compressedInput =
-            new MemoryStream(compressed.ToArray(), writable: false);
+        using var compressedInput = new MemoryStream(compressed.ToArray(), writable: false);
         using var actual = new MemoryStream();
         flate.Decode(compressedInput, actual, parameters, 0);
         var actualBytes = actual.ToArray();
         Observe(
             "filter-predictor",
             $"{predictor}-bpc-{bits}-columns-{columns}",
-            Join(Hex(expected), Hex(actualBytes), expected.SequenceEqual(actualBytes)));
+            Join(Hex(expected), Hex(actualBytes), expected.SequenceEqual(actualBytes))
+        );
     }
 
-    private static void ObserveObjectStreams()
-    {
+    static void ObserveObjectStreams() {
         using var stream = new COSStream();
         stream.SetItem(COSName.N, COSInteger.Two);
         stream.SetItem(COSName.First, COSInteger.Get(8));
@@ -428,50 +468,45 @@ internal static class Program
                 offsets[6],
                 objects.Count,
                 ReferenceEquals(objects[new COSObjectKey(4, 0)], COSBoolean.True),
-                ReferenceEquals(objects[new COSObjectKey(6, 0)], COSBoolean.False)));
+                ReferenceEquals(objects[new COSObjectKey(6, 0)], COSBoolean.False)
+            )
+        );
     }
 
-    private static string WriteFull(string implementation)
-    {
+    static string WriteFull(string implementation) {
         var full = Path.Combine(exchange, implementation + "-full.pdf");
         var compressed = Path.Combine(exchange, implementation + "-compressed.pdf");
-        using (var document = new PDDocument())
-        {
+        using (var document = new PDDocument()) {
             document.AddPage(new PDPage());
             document.DocumentInformation.Title = "baseline";
-            document.DocumentInformation.SetCustomMetadataValue(
-                "Probe", "low-level");
+            document.DocumentInformation.SetCustomMetadataValue("Probe", "low-level");
             document.Save(new FileInfo(full), CompressParameters.NoCompression);
         }
-        using (var document = new PDDocument())
-        {
+        using (var document = new PDDocument()) {
             document.AddPage(new PDPage());
             document.DocumentInformation.Title = "compressed";
-            document.Save(
-                new FileInfo(compressed), CompressParameters.DefaultCompression);
+            document.Save(new FileInfo(compressed), CompressParameters.DefaultCompression);
         }
         Observe("writer-full", "uncompressed", InspectPdf(full));
         Observe("writer-xref", "compressed-object-stream", InspectPdf(compressed));
         Observe(
             "byte-invariant",
             "full-save-markers",
-            InspectMarkers(File.ReadAllBytes(full), false));
+            InspectMarkers(File.ReadAllBytes(full), false)
+        );
         Observe(
             "byte-invariant",
             "compressed-save-markers",
-            InspectMarkers(File.ReadAllBytes(compressed), false));
+            InspectMarkers(File.ReadAllBytes(compressed), false)
+        );
         return full;
     }
 
-    private static void WriteIncremental(string implementation, string full)
-    {
-        var incremental =
-            Path.Combine(exchange, implementation + "-incremental.pdf");
-        using (var document = Loader.LoadPDF(new FileInfo(full)))
-        {
+    static void WriteIncremental(string implementation, string full) {
+        var incremental = Path.Combine(exchange, implementation + "-incremental.pdf");
+        using (var document = Loader.LoadPDF(new FileInfo(full))) {
             document.DocumentInformation.Title = "incremental";
-            ((COSUpdateInfo)document.DocumentInformation.COSObject)
-                .IsNeedToBeUpdated = true;
+            ((COSUpdateInfo)document.DocumentInformation.COSObject).IsNeedToBeUpdated = true;
             using var output = File.Create(incremental);
             document.SaveIncremental(output);
         }
@@ -481,52 +516,42 @@ internal static class Program
             Join(
                 new FileInfo(incremental).Length > new FileInfo(full).Length,
                 InspectPdf(incremental),
-                InspectMarkers(File.ReadAllBytes(incremental), true)));
+                InspectMarkers(File.ReadAllBytes(incremental), true)
+            )
+        );
     }
 
-    private static void ObserveParsing(string full)
-    {
+    static void ObserveParsing(string full) {
         var valid = File.ReadAllBytes(full);
         var damagedHeader = (byte[])valid.Clone();
         damagedHeader[1] = (byte)'X';
-        Observe(
-            "parser-strict",
-            "damaged-header",
-            FailureKind(() => Parse(damagedHeader, false)));
-        Observe(
-            "parser-lenient",
-            "damaged-header",
-            InspectDocument(Parse(damagedHeader, true)));
+        Observe("parser-strict", "damaged-header", FailureKind(() => Parse(damagedHeader, false)));
+        Observe("parser-lenient", "damaged-header", InspectDocument(Parse(damagedHeader, true)));
 
         var damagedXref = DamageStartXref(valid);
-        Observe(
-            "parser-strict",
-            "damaged-startxref",
-            FailureKind(() => Parse(damagedXref, false)));
-        Observe(
-            "parser-recovery",
-            "damaged-startxref",
-            InspectDocument(Parse(damagedXref, true)));
+        Observe("parser-strict", "damaged-startxref", FailureKind(() => Parse(damagedXref, false)));
+        Observe("parser-recovery", "damaged-startxref", InspectDocument(Parse(damagedXref, true)));
     }
 
-    private static void ObserveFixtures()
-    {
-        var parserResources =
-            Path.Combine(resources, "org", "apache", "pdfbox", "pdfparser");
+    static void ObserveFixtures() {
+        var parserResources = Path.Combine(resources, "org", "apache", "pdfbox", "pdfparser");
         Observe(
             "parser-fixture",
             "simple-form",
-            InspectPdf(Path.Combine(parserResources, "SimpleForm2Fields.pdf")));
+            InspectPdf(Path.Combine(parserResources, "SimpleForm2Fields.pdf"))
+        );
         Observe(
             "parser-fixture",
             "compressed-acroform",
-            InspectPdf(Path.Combine(resources, "input", "compression", "acroform.pdf")));
+            InspectPdf(Path.Combine(resources, "input", "compression", "acroform.pdf"))
+        );
         Observe(
             "parser-recovery",
             "missing-catalog",
-            FailureKind(
-                () => Loader.LoadPDF(
-                    new FileInfo(Path.Combine(parserResources, "MissingCatalog.pdf")))));
+            FailureKind(() =>
+                Loader.LoadPDF(new FileInfo(Path.Combine(parserResources, "MissingCatalog.pdf")))
+            )
+        );
 
         var encrypted = Path.Combine(
             resources,
@@ -534,7 +559,8 @@ internal static class Program
             "apache",
             "pdfbox",
             "encryption",
-            "PasswordSample-128bit.pdf");
+            "PasswordSample-128bit.pdf"
+        );
         using var user = Loader.LoadPDF(new FileInfo(encrypted), "user");
         using var owner = Loader.LoadPDF(new FileInfo(encrypted), "owner");
         Observe(
@@ -545,28 +571,27 @@ internal static class Program
                 user.IsEncrypted,
                 user.CurrentAccessPermission.IsOwnerPermission,
                 owner.CurrentAccessPermission.IsOwnerPermission,
-                FailureKind(
-                    () => Loader.LoadPDF(new FileInfo(encrypted), "wrong"))));
+                FailureKind(() => Loader.LoadPDF(new FileInfo(encrypted), "wrong"))
+            )
+        );
     }
 
-    private static void ObserveCrossRuntime(string implementation)
-    {
+    static void ObserveCrossRuntime(string implementation) {
         var full = Path.Combine(exchange, implementation + "-full.pdf");
         var compressed = Path.Combine(exchange, implementation + "-compressed.pdf");
-        var incremental =
-            Path.Combine(exchange, implementation + "-incremental.pdf");
-        if (!File.Exists(full) || !File.Exists(compressed) || !File.Exists(incremental))
+        var incremental = Path.Combine(exchange, implementation + "-incremental.pdf");
+        if (!File.Exists(full) || !File.Exists(compressed) || !File.Exists(incremental)) {
             throw new IOException("Missing cross-runtime PDFBox output");
+        }
         Observe("cross-reopen", "other-full", InspectPdf(full));
         Observe("cross-reopen", "other-compressed", InspectPdf(compressed));
         Observe("cross-reopen", "other-incremental", InspectPdf(incremental));
         var flate = FilterFactory.Instance.GetFilter(COSName.FlateDecode);
-        foreach (var payload in CompressionPayloads())
-        {
-            var encoded = Path.Combine(
-                exchange, implementation + "-flate-" + payload.Id + ".bin");
-            if (!File.Exists(encoded))
+        foreach (var payload in CompressionPayloads()) {
+            var encoded = Path.Combine(exchange, implementation + "-flate-" + payload.Id + ".bin");
+            if (!File.Exists(encoded)) {
                 throw new IOException("Missing cross-runtime Flate output " + encoded);
+            }
             using var input = File.OpenRead(encoded);
             using var decoded = new MemoryStream();
             flate.Decode(input, decoded, new COSDictionary(), 0);
@@ -578,18 +603,17 @@ internal static class Program
                     payload.Bytes.Length,
                     Sha256(payload.Bytes),
                     payload.Bytes.SequenceEqual(actual),
-                    Sha256(actual)));
+                    Sha256(actual)
+                )
+            );
         }
     }
 
-    private static void WriteCompressionStreams(string implementation)
-    {
+    static void WriteCompressionStreams(string implementation) {
         var flate = FilterFactory.Instance.GetFilter(COSName.FlateDecode);
         var payloads = CompressionPayloads();
-        foreach (var payload in payloads)
-        {
-            var encoded = Path.Combine(
-                exchange, implementation + "-flate-" + payload.Id + ".bin");
+        foreach (var payload in payloads) {
+            var encoded = Path.Combine(exchange, implementation + "-flate-" + payload.Id + ".bin");
             using var input = new ChunkedInputStream(payload.Bytes, payload.Chunk);
             using var output = File.Create(encoded);
             flate.Encode(input, output, new COSDictionary(), 0);
@@ -597,46 +621,46 @@ internal static class Program
         Observe(
             "filter-campaign",
             "compression-payloads",
-            Join("compression-v1", "seed-5eed", payloads.Count, 1025));
+            Join("compression-v1", "seed-5eed", payloads.Count, 1025)
+        );
     }
 
-    private static List<CompressionPayload> CompressionPayloads()
-    {
-        var payloads = new List<CompressionPayload>
-        {
+    static List<CompressionPayload> CompressionPayloads() {
+        var payloads = new List<CompressionPayload> {
             new("empty", [], 1),
             new("repeated-257", Enumerable.Repeat((byte)0xa5, 257).ToArray(), 7),
-            new("incompressible-511", GeneratedBytes(511, 0x5eedu), 64)
+            new("incompressible-511", GeneratedBytes(511, 0x5eedu), 64),
         };
         var highBit = new byte[128];
-        for (var index = 0; index < highBit.Length; index++)
-            highBit[index] = unchecked((byte)(0x80 + ((index * 73) & 0x7f)));
+        for (var index = 0; index < highBit.Length; index++) {
+            highBit[index] = (byte)(0x80 + ((index * 73) & 0x7f));
+        }
         payloads.Add(new CompressionPayload("high-bit-128", highBit, 13));
-        foreach (var length in new[] { 1023, 1024, 1025 })
-        {
-            payloads.Add(new CompressionPayload(
-                "boundary-" + length.ToString(CultureInfo.InvariantCulture),
-                GeneratedBytes(length, 0x5eedu), length == 1024 ? 1 : 257));
+        foreach (var length in new[] { 1023, 1024, 1025 }) {
+            payloads.Add(
+                new CompressionPayload(
+                    "boundary-" + length.ToString(CultureInfo.InvariantCulture),
+                    GeneratedBytes(length, 0x5eedu),
+                    length == 1024 ? 1 : 257
+                )
+            );
         }
         return payloads;
     }
 
-    private static byte[] GeneratedBytes(int length, uint seed)
-    {
+    static byte[] GeneratedBytes(int length, uint seed) {
         var bytes = new byte[length];
         var state = seed;
-        for (var index = 0; index < bytes.Length; index++)
-        {
-            state = unchecked(state * 1664525u + 1013904223u);
-            bytes[index] = unchecked((byte)(state >> 24));
+        for (var index = 0; index < bytes.Length; index++) {
+            state = state * 1664525u + 1013904223u;
+            bytes[index] = (byte)(state >> 24);
         }
         return bytes;
     }
 
-    private static void ObserveMalformedFlate()
-    {
-        var valid = Convert.FromHexString(
-            "789c4bcecf2d284a2d2ececccfd34dca2fcd4b492caa4c1ee462004c784a5c");
+    static void ObserveMalformedFlate() {
+        var valid =
+            Convert.FromHexString("789c4bcecf2d284a2d2ececccfd34dca2fcd4b492caa4c1ee462004c784a5c");
         var truncated = valid[..^1];
         var checksum = (byte[])valid.Clone();
         checksum[^1] ^= 1;
@@ -648,46 +672,38 @@ internal static class Program
         ObserveFlateFailure("corrupt-deflate", corrupted);
     }
 
-    private static void ObserveFlateFailure(string id, byte[] encoded)
-    {
+    static void ObserveFlateFailure(string id, byte[] encoded) {
         var flate = FilterFactory.Instance.GetFilter(COSName.FlateDecode);
         using var decoded = new MemoryStream();
-        var failure = FailureKind(() =>
-        {
+        var failure = FailureKind(() => {
             using var input = new MemoryStream(encoded, writable: false);
             flate.Decode(input, decoded, new COSDictionary(), 0);
         });
-        Observe(
-            "filter-malformed",
-            id,
-            Join(failure, decoded.Length, Sha256(decoded.ToArray())));
+        Observe("filter-malformed", id, Join(failure, decoded.Length, Sha256(decoded.ToArray())));
     }
 
-    private static PDDocument Parse(byte[] bytes, bool lenient)
-    {
-        var parser = new PDFParser(
-            new RandomAccessReadBuffer(new MemoryStream(bytes, writable: false)));
+    static PDDocument Parse(byte[] bytes, bool lenient) {
+        var parser =
+            new PDFParser(new RandomAccessReadBuffer(new MemoryStream(bytes, writable: false)));
         return parser.Parse(lenient);
     }
 
-    private static string InspectPdf(string path)
-    {
+    static string InspectPdf(string path) {
         return InspectDocument(Loader.LoadPDF(new FileInfo(path)));
     }
 
-    private static string InspectDocument(PDDocument document)
-    {
-        using (document)
-        {
+    static string InspectDocument(PDDocument document) {
+        using (document) {
             var cos = document.Document;
             long maximum = 0;
             var objectStreamEntries = 0;
-            foreach (var entry in cos.XrefTable)
-            {
-                if (entry.Key is not null)
+            foreach (var entry in cos.XrefTable) {
+                if (entry.Key is not null) {
                     maximum = Math.Max(maximum, entry.Key.Number);
-                if (entry.Value < 0)
+                }
+                if (entry.Value < 0) {
                     objectStreamEntries++;
+                }
             }
             var size = cos.Trailer.GetLong(COSName.Size);
             return Join(
@@ -697,12 +713,12 @@ internal static class Program
                 cos.XrefTable.Count,
                 size,
                 maximum + 1 == size,
-                objectStreamEntries);
+                objectStreamEntries
+            );
         }
     }
 
-    private static string InspectMarkers(byte[] bytes, bool incremental)
-    {
+    static string InspectMarkers(byte[] bytes, bool incremental) {
         var text = Encoding.Latin1.GetString(bytes);
         return Join(
             text.StartsWith("%PDF-", StringComparison.Ordinal),
@@ -710,188 +726,158 @@ internal static class Program
             Count(text, "%%EOF"),
             incremental ? Count(text, "%%EOF") >= 2 : Count(text, "%%EOF") == 1,
             text.LastIndexOf("startxref", StringComparison.Ordinal)
-                < text.LastIndexOf("%%EOF", StringComparison.Ordinal));
+                < text.LastIndexOf("%%EOF", StringComparison.Ordinal)
+        );
     }
 
-    private static byte[] DamageStartXref(byte[] source)
-    {
+    static byte[] DamageStartXref(byte[] source) {
         var damaged = (byte[])source.Clone();
         var marker = Encoding.ASCII.GetBytes("startxref\n");
         var start = LastIndexOf(damaged, marker) + marker.Length;
-        if (start < marker.Length)
+        if (start < marker.Length) {
             throw new ArgumentException("PDF has no startxref marker");
-        while (start < damaged.Length && damaged[start] is >= (byte)'0' and <= (byte)'9')
+        }
+        while (start < damaged.Length && damaged[start] is >= (byte)'0' and <= (byte)'9') {
             damaged[start++] = (byte)'9';
+        }
         return damaged;
     }
 
-    private static int LastIndexOf(byte[] source, byte[] marker)
-    {
-        for (var i = source.Length - marker.Length; i >= 0; i--)
-        {
+    static int LastIndexOf(byte[] source, byte[] marker) {
+        for (var i = source.Length - marker.Length; i >= 0; i--) {
             var found = true;
-            for (var j = 0; j < marker.Length; j++)
-            {
-                if (source[i + j] == marker[j])
+            for (var j = 0; j < marker.Length; j++) {
+                if (source[i + j] == marker[j]) {
                     continue;
+                }
                 found = false;
                 break;
             }
-            if (found)
+            if (found) {
                 return i;
+            }
         }
         return -1;
     }
 
-    private static byte[] EncodePngRow(byte[] row, byte[]? prior, int filter)
-    {
+    static byte[] EncodePngRow(byte[] row, byte[]? prior, int filter) {
         var encoded = new byte[row.Length];
-        for (var i = 0; i < row.Length; i++)
-        {
+        for (var i = 0; i < row.Length; i++) {
             var left = i == 0 ? 0 : row[i - 1];
             var up = prior is null ? 0 : prior[i];
             var upLeft = prior is null || i == 0 ? 0 : prior[i - 1];
-            var prediction = filter switch
-            {
+            var prediction = filter switch {
                 0 => 0,
                 1 => left,
                 2 => up,
                 3 => (left + up) / 2,
                 4 => Paeth(left, up, upLeft),
-                _ => throw new ArgumentException("Unknown PNG predictor")
+                _ => throw new ArgumentException("Unknown PNG predictor"),
             };
-            encoded[i] = unchecked((byte)(row[i] - prediction));
+            encoded[i] = (byte)(row[i] - prediction);
         }
         return encoded;
     }
 
-    private static int Paeth(int left, int up, int upLeft)
-    {
+    static int Paeth(int left, int up, int upLeft) {
         var value = left + up - upLeft;
         var leftDistance = Math.Abs(value - left);
         var upDistance = Math.Abs(value - up);
         var upLeftDistance = Math.Abs(value - upLeft);
-        if (leftDistance <= upDistance && leftDistance <= upLeftDistance)
+        if (leftDistance <= upDistance && leftDistance <= upLeftDistance) {
             return left;
+        }
         return upDistance <= upLeftDistance ? up : upLeft;
     }
 
-    private static byte[] FilterSample()
-    {
+    static byte[] FilterSample() {
         var sample = new byte[1024];
-        for (var i = 0; i < sample.Length; i++)
-            sample[i] = unchecked((byte)(i % 17 < 6 ? i % 4 : i * 37 + 11));
+        for (var i = 0; i < sample.Length; i++) {
+            sample[i] = (byte)(i % 17 < 6 ? i % 4 : i * 37 + 11);
+        }
         return sample;
     }
 
-    private static string FailureKind(Action action)
-    {
-        try
-        {
+    static string FailureKind(Action action) {
+        try {
             action();
             return "none";
-        }
-        catch (InvalidPasswordException)
-        {
+        } catch (InvalidPasswordException) {
             return "invalid-password";
-        }
-        catch (NotSupportedException)
-        {
+        } catch (NotSupportedException) {
             return "unsupported";
-        }
-        catch (ArgumentException)
-        {
+        } catch (ArgumentException) {
             return "invalid-argument";
-        }
-        catch (InvalidOperationException)
-        {
+        } catch (InvalidOperationException) {
             return "invalid-operation";
-        }
-        catch (EndOfStreamException)
-        {
+        } catch (EndOfStreamException) {
             return "eof";
-        }
-        catch (IOException)
-        {
+        } catch (IOException) {
             return "io";
-        }
-        catch (Exception error)
-        {
+        } catch (Exception error) {
             return error.GetType().Name;
         }
     }
 
-    private static void Observe(string family, string id, object value)
-    {
+    static void Observe(string family, string id, object value) {
         Observations.Add($"{family}\t{id}\t{Value(value)}");
     }
 
-    private static string Join(params object[] values)
-    {
+    static string Join(params object[] values) {
         return string.Join("|", values.Select(Value));
     }
 
-    private static string Join(IEnumerable<string> values)
-    {
+    static string Join(IEnumerable<string> values) {
         return string.Join(",", values.Select(Value));
     }
 
-    private static string JoinObjectKeys(IEnumerable<COSObjectKey> values)
-    {
+    static string JoinObjectKeys(IEnumerable<COSObjectKey> values) {
         return string.Join(
             ",",
-            values.Select(value =>
-                $"{value.Number.ToString(CultureInfo.InvariantCulture)}:" +
-                value.Generation.ToString(CultureInfo.InvariantCulture)));
+            values.Select(value => $"{value.Number.ToString(CultureInfo.InvariantCulture)}:"
+                + value.Generation.ToString(CultureInfo.InvariantCulture)
+            )
+        );
     }
 
-    private static string Value(object value)
-    {
-        return value switch
-        {
+    static string Value(object value) {
+        return value switch {
             null => "null",
             bool boolean => boolean ? "true" : "false",
-            IFormattable formattable =>
-                formattable.ToString(null, CultureInfo.InvariantCulture)
-                    .Replace('\t', ' ')
-                    .Replace('\n', ' '),
-            _ => value.ToString()!.Replace('\t', ' ').Replace('\n', ' ')
+            IFormattable formattable => formattable
+                .ToString(null, CultureInfo.InvariantCulture)
+                .Replace('\t', ' ')
+                .Replace('\n', ' '),
+            _ => value.ToString()!.Replace('\t', ' ').Replace('\n', ' '),
         };
     }
 
-    private static string Sha256(byte[] bytes)
-    {
+    static string Sha256(byte[] bytes) {
         return Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     }
 
-    private static string Hex(byte[] bytes)
-    {
+    static string Hex(byte[] bytes) {
         return Convert.ToHexString(bytes).ToLowerInvariant();
     }
 
-    private static int Count(string value, string needle)
-    {
+    static int Count(string value, string needle) {
         var count = 0;
         var offset = 0;
-        while ((offset = value.IndexOf(needle, offset, StringComparison.Ordinal)) >= 0)
-        {
+        while ((offset = value.IndexOf(needle, offset, StringComparison.Ordinal)) >= 0) {
             count++;
             offset += needle.Length;
         }
         return count;
     }
 
-    private static byte[] Bytes(params int[] values)
-    {
-        return values.Select(value => unchecked((byte)value)).ToArray();
+    static byte[] Bytes(params int[] values) {
+        return values.Select(value => (byte)value).ToArray();
     }
 
-    private static byte[] Concat(params byte[][] values)
-    {
+    static byte[] Concat(params byte[][] values) {
         var result = new byte[values.Sum(value => value.Length)];
         var offset = 0;
-        foreach (var value in values)
-        {
+        foreach (var value in values) {
             Buffer.BlockCopy(value, 0, result, offset, value.Length);
             offset += value.Length;
         }

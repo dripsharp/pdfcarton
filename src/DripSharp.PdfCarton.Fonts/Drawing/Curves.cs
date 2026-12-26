@@ -4,31 +4,42 @@
 #nullable enable
 
 using System;
-using System.Runtime.InteropServices;
-using System.Threading;
 using SkiaSharp;
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Drawing;
 
 #pragma warning disable CS0618 // SKPath stays mutable while a path is built.
 
 // Paths of Java 2D's curved shapes, as their PathIterators report them.
-internal static class Curves
-{
+static class Curves {
     // The distance of a quarter ellipse's control points from its ends, in radii.
     internal const double Control = 0.5522847498307933;
 
-    internal static void CubicTo(SKPath path, double x1, double y1, double x2, double y2, double x3, double y3) =>
-        path.CubicTo((float)x1, (float)y1, (float)x2, (float)y2, (float)x3, (float)y3);
+    internal static void CubicTo(
+        SKPath path,
+        double x1,
+        double y1,
+        double x2,
+        double y2,
+        double x3,
+        double y3
+    ) => path.CubicTo((float)x1, (float)y1, (float)x2, (float)y2, (float)x3, (float)y3);
 
     // RoundRectangle2D: arcs of min(width, |arcWidth|) by min(height,
     // |arcHeight|), from the top of the left side, downward first; a negative
     // size has no path.
-    internal static SKPath RoundRectangle(double x, double y, double width, double height, double arcWidth, double arcHeight)
-    {
+    internal static SKPath RoundRectangle(
+        double x,
+        double y,
+        double width,
+        double height,
+        double arcWidth,
+        double arcHeight
+    ) {
         var path = new SKPath();
-        if (width < 0 || height < 0) return path;
+        if (width < 0 || height < 0) {
+            return path;
+        }
         var rx = Math.Min(width, Math.Abs(arcWidth)) / 2;
         var ry = Math.Min(height, Math.Abs(arcHeight)) / 2;
         double right = x + width, bottom = y + height, kx = rx * Control, ky = ry * Control;

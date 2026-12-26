@@ -2,123 +2,145 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Globalization;
+using System.Text;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Util;
 
 public class TestHexUtil {
-  internal virtual void TestGetCharsFromShortWithoutPassingInABuffer() {
-    global::DripSharp.Testing.JavaAssertions.Equal(new char[] { '0', '0', '0', '0' },
-      global::DripSharp.PdfCarton.Util.Hex.GetChars(unchecked((short)(0))), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new char[] { '0', '0', '0', 'F' },
-      global::DripSharp.PdfCarton.Util.Hex.GetChars(unchecked((short)(15))), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new char[] { 'A', 'B', 'C', 'D' },
-      global::DripSharp.PdfCarton.Util.Hex.GetChars(unchecked((short)(43981))), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new char[] { 'B', 'A', 'B', 'E' },
-      global::DripSharp.PdfCarton.Util.Hex.GetChars(unchecked((short)(-889275714))), null);
-  }
+    internal virtual void TestGetCharsFromShortWithoutPassingInABuffer() {
+        JavaAssertions.Equal(new char[] { '0', '0', '0', '0' }, Hex.GetChars((short)0), null);
+        JavaAssertions.Equal(new char[] { '0', '0', '0', 'F' }, Hex.GetChars((short)15), null);
+        JavaAssertions.Equal(
+            new char[] { 'A', 'B', 'C', 'D' },
+            Hex.GetChars(unchecked((short)43981)),
+            null
+        );
+        JavaAssertions.Equal(
+            new char[] { 'B', 'A', 'B', 'E' },
+            Hex.GetChars(unchecked((short)-889275714)),
+            null
+        );
+    }
 
-  internal virtual void TestGetCharsUTF16BE() {
-    global::DripSharp.Testing.JavaAssertions.Equal(new char[] { '0', '0', '6', '1', '0', '0', '6',
-      '2' },
-      global::DripSharp.PdfCarton.Util.Hex.GetCharsUTF16BE(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "ab")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new char[] { '5', 'E', '2', 'E', '5', '2', 'A',
-      '9' },
-      global::DripSharp.PdfCarton.Util.Hex.GetCharsUTF16BE(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "\u5E2E\u52A9")), null);
-  }
+    internal virtual void TestGetCharsUTF16BE() {
+        JavaAssertions.Equal(
+            new char[] { '0', '0', '6', '1', '0', '0', '6', '2' },
+            Hex.GetCharsUTF16BE("ab"),
+            null
+        );
+        JavaAssertions.Equal(
+            new char[] { '5', 'E', '2', 'E', '5', '2', 'A', '9' },
+            Hex.GetCharsUTF16BE("\u5E2E\u52A9"),
+            null
+        );
+    }
 
-  internal virtual void TestMisc() {
-    byte[] byteSrcArray = new byte[256];
-    for (int i = 0; (i < 256); ++i) {
-      byteSrcArray[i] = unchecked((byte)(unchecked((byte)(i))));
-      byte[] bytes
-        = global::DripSharp.PdfCarton.Util.Hex.GetBytes(unchecked((byte)(unchecked((byte)(i)))));
-      global::DripSharp.Testing.JavaAssertions.Equal(2, bytes.Length, null);
-      string s2
-        = global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::System.Globalization.CultureInfo.GetCultureInfo("en-US"),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "%02X"), i);
-      global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s2,
-        global::DripSharp.Runtime.JavaStandardCharsets.USASCII), bytes, null);
-      s2
-        = global::DripSharp.PdfCarton.Util.Hex.GetString(unchecked((byte)(unchecked((byte)(i)))));
-      global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s2,
-        global::DripSharp.Runtime.JavaStandardCharsets.USASCII), bytes, null);
-      global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(unchecked((byte)(i)))) },
-        global::DripSharp.PdfCarton.Util.Hex.DecodeHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        s2)), null);
+    internal virtual void TestMisc() {
+        var byteSrcArray = new byte[256];
+        for (int i = 0; i < 256; ++i) {
+            byteSrcArray[i] = (byte)i;
+            var bytes = Hex.GetBytes((byte)i);
+            JavaAssertions.Equal(2, bytes.Length, null);
+            var s2 = JavaCompat.JavaStringFormat(CultureInfo.GetCultureInfo("en-US"), "%02X", i);
+            JavaAssertions.Equal(
+                JavaCompat.StringGetBytes(s2, JavaStandardCharsets.USASCII),
+                bytes,
+                null
+            );
+            s2 = Hex.GetString((byte)i);
+            JavaAssertions.Equal(
+                JavaCompat.StringGetBytes(s2, JavaStandardCharsets.USASCII),
+                bytes,
+                null
+            );
+            JavaAssertions.Equal(
+                new byte[] { (byte)i },
+                Hex.DecodeHex(Support.TestPath("pdfbox", s2)),
+                null
+            );
+        }
+        var byteDstArray = Hex.GetBytes(byteSrcArray);
+        JavaAssertions.Equal(byteDstArray.Length, byteSrcArray.Length * 2, null);
+        var dstString = Hex.GetString(byteSrcArray);
+        JavaAssertions.Equal(dstString.Length, byteSrcArray.Length * 2, null);
+        JavaAssertions.Equal(
+            JavaCompat.StringGetBytes(dstString, JavaStandardCharsets.USASCII),
+            byteDstArray,
+            null
+        );
+        JavaAssertions.Equal(
+            byteSrcArray,
+            Hex.DecodeHex(Support.TestPath("pdfbox", dstString)),
+            null
+        );
     }
-    byte[] byteDstArray = global::DripSharp.PdfCarton.Util.Hex.GetBytes(byteSrcArray);
-    global::DripSharp.Testing.JavaAssertions.Equal(byteDstArray.Length,
-      unchecked((byteSrcArray.Length * 2)), null);
-    string dstString = global::DripSharp.PdfCarton.Util.Hex.GetString(byteSrcArray);
-    global::DripSharp.Testing.JavaAssertions.Equal(dstString.Length, unchecked((byteSrcArray.Length
-      * 2)), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.StringGetBytes(dstString,
-      global::DripSharp.Runtime.JavaStandardCharsets.USASCII), byteDstArray, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(byteSrcArray,
-      global::DripSharp.PdfCarton.Util.Hex.DecodeHex(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      dstString)), null);
-  }
 
-  internal virtual void TestGetHexValue() {
-    global::System.Collections.Generic.ISet<char> validHexCharacters
-      = new global::System.Collections.Generic.HashSet<char>();
-    for (char c__94_19 = '0'; ((int)c__94_19 <= (int)'9'); ++c__94_19) {
-      validHexCharacters.Add(c__94_19);
-      string s__97_20 = new global::System.Text.StringBuilder().Append(c__94_19).ToString();
-      global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        s__97_20), 16), global::DripSharp.PdfCarton.Util.Hex.GetHexValue(c__94_19), null);
+    internal virtual void TestGetHexValue() {
+        ISet<char> validHexCharacters = new HashSet<char>();
+        for (char c = '0'; (int)c <= (int)'9'; ++c) {
+            validHexCharacters.Add(c);
+            var s = new StringBuilder().Append(c).ToString();
+            JavaAssertions.Equal(
+                JavaCompat.ParseInt(Support.TestPath("pdfbox", s), 16),
+                Hex.GetHexValue(c),
+                null
+            );
+        }
+        for (char c = 'a'; (int)c <= (int)'f'; ++c) {
+            validHexCharacters.Add(c);
+            var s = new StringBuilder().Append(c).ToString();
+            JavaAssertions.Equal(
+                JavaCompat.ParseInt(Support.TestPath("pdfbox", s), 16),
+                Hex.GetHexValue(c),
+                null
+            );
+        }
+        for (char c = 'A'; (int)c <= (int)'F'; ++c) {
+            validHexCharacters.Add(c);
+            var s = new StringBuilder().Append(c).ToString();
+            JavaAssertions.Equal(
+                JavaCompat.ParseInt(Support.TestPath("pdfbox", s), 16),
+                Hex.GetHexValue(c),
+                null
+            );
+        }
+        JavaAssertions.Equal(22, validHexCharacters.Count, null);
+        for (char c = (char)0; (int)c < 256; ++c) {
+            if (!validHexCharacters.Contains(c)) {
+                JavaAssertions.Equal(-256, Hex.GetHexValue(c), null);
+            }
+        }
     }
-    for (char c__100_19 = 'a'; ((int)c__100_19 <= (int)'f'); ++c__100_19) {
-      validHexCharacters.Add(c__100_19);
-      string s__103_20 = new global::System.Text.StringBuilder().Append(c__100_19).ToString();
-      global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        s__103_20), 16), global::DripSharp.PdfCarton.Util.Hex.GetHexValue(c__100_19), null);
-    }
-    for (char c__106_19 = 'A'; ((int)c__106_19 <= (int)'F'); ++c__106_19) {
-      validHexCharacters.Add(c__106_19);
-      string s__109_20 = new global::System.Text.StringBuilder().Append(c__106_19).ToString();
-      global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        s__109_20), 16), global::DripSharp.PdfCarton.Util.Hex.GetHexValue(c__106_19), null);
-    }
-    global::DripSharp.Testing.JavaAssertions.Equal(22, validHexCharacters.Count, null);
-    for (char c__113_19 = unchecked((char)(0)); ((int)c__113_19 < 256); ++c__113_19) {
-      if (!global::DripSharp.Runtime.JavaCompat.CollectionContains(validHexCharacters, c__113_19)) {
-        global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-256),
-          global::DripSharp.PdfCarton.Util.Hex.GetHexValue(c__113_19), null);
-      }
-    }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3270405754_cecfbd19ddb08ce0() {
-    try {
-      this.TestGetCharsFromShortWithoutPassingInABuffer();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3270405754_cecfbd19ddb08ce0() {
+        try {
+            TestGetCharsFromShortWithoutPassingInABuffer();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2977520694_1ef00148b81dd1dd() {
-    try {
-      this.TestGetCharsUTF16BE();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2977520694_1ef00148b81dd1dd() {
+        try {
+            TestGetCharsUTF16BE();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3096066202_59b437b04523c409() {
-    try {
-      this.TestGetHexValue();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3096066202_59b437b04523c409() {
+        try {
+            TestGetHexValue();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1000490142_152e37b3a3eaeb54() {
-    try {
-      this.TestMisc();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1000490142_152e37b3a3eaeb54() {
+        try {
+            TestMisc();
+        } finally { }
     }
-  }
 }

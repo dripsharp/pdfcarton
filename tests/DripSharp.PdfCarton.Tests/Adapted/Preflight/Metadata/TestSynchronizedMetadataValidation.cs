@@ -2,632 +2,541 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.Preflight.Exceptions;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.PdfCarton.Xmp;
+using DripSharp.PdfCarton.Xmp.Schema;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Preflight.Metadata;
 
 public class TestSynchronizedMetadataValidation {
-  protected internal global::DripSharp.PdfCarton.PdModel.PDDocument Doc = null!;
+    protected internal PDDocument Doc = null;
 
-  protected internal global::DripSharp.PdfCarton.PdModel.PDDocumentInformation Dico = null!;
+    protected internal PDDocumentInformation Dico = null;
 
-  protected internal global::DripSharp.PdfCarton.Xmp.XMPMetadata Metadata = null!;
+    protected internal XMPMetadata Metadata = null;
 
-  protected internal string Title = null!;
+    protected internal string Title = null;
 
-  protected internal string Author = null!;
+    protected internal string Author = null;
 
-  protected internal string Subject = null!;
+    protected internal string Subject = null;
 
-  protected internal string Keywords = null!;
+    protected internal string Keywords = null;
 
-  protected internal string Creator = null!;
+    protected internal string Creator = null;
 
-  protected internal string Producer = null!;
+    protected internal string Producer = null;
 
-  protected internal global::System.DateTimeOffset? CreationDate = default;
+    protected internal DateTimeOffset? CreationDate = null;
 
-  protected internal global::System.DateTimeOffset? ModifyDate = default;
+    protected internal DateTimeOffset? ModifyDate = null;
 
-  protected internal static global::DripSharp.PdfCarton.Preflight.Metadata.SynchronizedMetaDataValidation Sync
-    = null!;
+    protected internal static SynchronizedMetaDataValidation Sync = null;
 
-  protected internal global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> Ve
-    = null!;
+    protected internal IList<ValidationResult.ValidationError> Ve = null;
 
-  internal static void InitSynchronizedMetadataValidation() {
-    global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync
-      = new global::DripSharp.PdfCarton.Preflight.Metadata.SynchronizedMetaDataValidation();
-  }
-
-  internal virtual void InitNewDocumentInformation() {
-    this.Doc = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    this.Dico = this.Doc.DocumentInformation;
-    this.Metadata = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-  }
-
-  internal virtual void TestNullDocument() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException>(()
-      => {
-        global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization((global::DripSharp.PdfCarton.PdModel.PDDocument)default!,
-        this.Metadata);
-      }, null);
-  }
-
-  internal virtual void TestNullMetaData() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException>(()
-      => {
-        global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        (global::DripSharp.PdfCarton.Xmp.XMPMetadata)default!);
-      }, null);
-  }
-
-  internal virtual void TestDocumentWithoutInformation() {
-    try {
-      this.Ve
-        = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        this.Metadata);
-      global::DripSharp.Testing.JavaAssertions.Equal(0,
-        global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
+    internal static void InitSynchronizedMetadataValidation() {
+        Sync = new SynchronizedMetaDataValidation();
     }
-  }
 
-  internal virtual void TestEmptyXMP() {
-    this.InitValues();
-    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title);
-    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Author);
-    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Subject);
-    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Keywords);
-    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator);
-    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Producer);
-    this.Dico.CreationDate = this.CreationDate;
-    this.Dico.ModificationDate = this.ModifyDate;
-    try {
-      this.Ve
-        = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        this.Metadata);
-      foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError valid in this.Ve) {
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataMismatch,
-          valid.ErrorCode, null);
-      }
-    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
+    internal virtual void InitNewDocumentInformation() {
+        this.Doc = new PDDocument();
+        this.Dico = this.Doc.DocumentInformation;
+        this.Metadata = XMPMetadata.CreateXMPMetadata();
     }
-  }
 
-  internal virtual void TestEmptyXMPSchemas() {
-    this.InitValues();
-    this.Metadata.CreateAndAddDublinCoreSchema();
-    this.Metadata.CreateAndAddAdobePDFSchema();
-    this.Metadata.CreateAndAddXMPBasicSchema();
-    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title);
-    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Author);
-    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Subject);
-    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Keywords);
-    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator);
-    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Producer);
-    this.Dico.CreationDate = this.CreationDate;
-    this.Dico.ModificationDate = this.ModifyDate;
-    try {
-      this.Ve
-        = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        this.Metadata);
-      global::DripSharp.Testing.JavaAssertions.Equal(8,
-        global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
+    internal virtual void TestNullDocument() {
+        JavaAssertions.Throws<ValidationException>(
+            () => {
+                Sync.ValidateMetadataSynchronization((PDDocument)null, this.Metadata);
+            },
+            null
+        );
     }
-  }
 
-  internal virtual void TestNullArrayValue() {
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
-      = this.Metadata.CreateAndAddDublinCoreSchema();
-    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoAuthor");
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
-        dc.AddCreator((string)default!);
-      }, null);
-    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoSubj");
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
-        dc.AddSubject((string)default!);
-      }, null);
-    try {
-      this.Ve
-        = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        this.Metadata);
-      global::DripSharp.Testing.JavaAssertions.Equal(2,
-        global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
+    internal virtual void TestNullMetaData() {
+        JavaAssertions.Throws<ValidationException>(
+            () => {
+                Sync.ValidateMetadataSynchronization(this.Doc, (XMPMetadata)null);
+            },
+            null
+        );
     }
-  }
 
-  internal virtual void TestBadSizeOfArrays() {
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
-      = this.Metadata.CreateAndAddDublinCoreSchema();
-    global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf
-      = this.Metadata.CreateAndAddAdobePDFSchema();
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp
-      = this.Metadata.CreateAndAddXMPBasicSchema();
-    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoTitle");
-    dc.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPTitle"));
-    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoAuthor");
-    dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPAuthor"));
-    dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "2ndCreator"));
-    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoSubj");
-    dc.AddSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPSubj"));
-    dc.AddSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "2ndSubj"));
-    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoKeywords");
-    pdf.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPkeywords");
-    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoCreator");
-    xmp.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "XMPCreator");
-    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoProducer");
-    pdf.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPProducer");
-    this.Dico.CreationDate = global::System.DateTimeOffset.Now;
-    global::System.DateTimeOffset? XMPCreate
-      = global::DripSharp.PdfCarton.Tests.Support.GregorianCalendar(2008, 11, 5);
-    xmp.CreateDate = XMPCreate;
-    this.Dico.ModificationDate = global::System.DateTimeOffset.Now;
-    global::System.DateTimeOffset? XMPModify
-      = global::DripSharp.PdfCarton.Tests.Support.GregorianCalendar(2009, 10, 15);
-    xmp.ModifyDate = XMPModify;
-    try {
-      this.Ve
-        = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        this.Metadata);
-      global::DripSharp.Testing.JavaAssertions.Equal(8,
-        global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
+    internal virtual void TestDocumentWithoutInformation() {
+        try {
+            this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
+            JavaAssertions.Equal(0, this.Ve.Count, null);
+        } catch (ValidationException e) {
+            throw new Exception(Support.TestPath("preflight", e.Message));
+        }
     }
-  }
 
-  internal virtual void TestAllInfoUnsynchronized() {
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
-      = this.Metadata.CreateAndAddDublinCoreSchema();
-    global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf
-      = this.Metadata.CreateAndAddAdobePDFSchema();
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp
-      = this.Metadata.CreateAndAddXMPBasicSchema();
-    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoTitle");
-    dc.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPTitle"));
-    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoAuthor");
-    dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPAuthor"));
-    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoSubj");
-    dc.AddSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPSubj"));
-    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoKeywords");
-    pdf.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPkeywords");
-    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoCreator");
-    xmp.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "XMPCreator");
-    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoProducer");
-    pdf.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPProducer");
-    this.Dico.CreationDate = global::System.DateTimeOffset.Now;
-    global::System.DateTimeOffset? XMPCreate
-      = global::DripSharp.PdfCarton.Tests.Support.GregorianCalendar(2008, 11, 5);
-    xmp.CreateDate = XMPCreate;
-    this.Dico.ModificationDate = global::System.DateTimeOffset.Now;
-    global::System.DateTimeOffset? XMPModify
-      = global::DripSharp.PdfCarton.Tests.Support.GregorianCalendar(2009, 10, 15);
-    xmp.ModifyDate = XMPModify;
-    try {
-      this.Ve
-        = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        this.Metadata);
-      global::DripSharp.Testing.JavaAssertions.Equal(8,
-        global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
+    internal virtual void TestEmptyXMP() {
+        InitValues();
+        this.Dico.Title = Support.TestPath("preflight", this.Title);
+        this.Dico.Author = Support.TestPath("preflight", this.Author);
+        this.Dico.Subject = Support.TestPath("preflight", this.Subject);
+        this.Dico.Keywords = Support.TestPath("preflight", this.Keywords);
+        this.Dico.Creator = Support.TestPath("preflight", this.Creator);
+        this.Dico.Producer = Support.TestPath("preflight", this.Producer);
+        this.Dico.CreationDate = this.CreationDate;
+        this.Dico.ModificationDate = this.ModifyDate;
+        try {
+            this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
+            foreach (var valid in this.Ve) {
+                JavaAssertions.Equal(
+                    PreflightConstants.ErrorMetadataMismatch,
+                    valid.ErrorCode,
+                    null
+                );
+            }
+        } catch (ValidationException e) {
+            throw new Exception(Support.TestPath("preflight", e.Message));
+        }
     }
-  }
 
-  internal virtual void TestAllInfoSynchronized() {
-    this.InitValues();
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
-      = this.Metadata.CreateAndAddDublinCoreSchema();
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp
-      = this.Metadata.CreateAndAddXMPBasicSchema();
-    global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf
-      = this.Metadata.CreateAndAddAdobePDFSchema();
-    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title);
-    dc.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
-    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Author);
-    dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Author));
-    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Subject);
-    dc.AddDescription(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Subject));
-    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Keywords);
-    pdf.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Keywords);
-    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator);
-    xmp.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator);
-    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Producer);
-    pdf.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Producer);
-    this.Dico.CreationDate = this.CreationDate;
-    xmp.CreateDate = this.CreationDate;
-    this.Dico.ModificationDate = this.ModifyDate;
-    xmp.ModifyDate = this.ModifyDate;
-    try {
-      this.Ve
-        = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        this.Metadata);
-      global::DripSharp.Testing.JavaAssertions.Equal(0,
-        global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
+    internal virtual void TestEmptyXMPSchemas() {
+        InitValues();
+        this.Metadata.CreateAndAddDublinCoreSchema();
+        this.Metadata.CreateAndAddAdobePDFSchema();
+        this.Metadata.CreateAndAddXMPBasicSchema();
+        this.Dico.Title = Support.TestPath("preflight", this.Title);
+        this.Dico.Author = Support.TestPath("preflight", this.Author);
+        this.Dico.Subject = Support.TestPath("preflight", this.Subject);
+        this.Dico.Keywords = Support.TestPath("preflight", this.Keywords);
+        this.Dico.Creator = Support.TestPath("preflight", this.Creator);
+        this.Dico.Producer = Support.TestPath("preflight", this.Producer);
+        this.Dico.CreationDate = this.CreationDate;
+        this.Dico.ModificationDate = this.ModifyDate;
+        try {
+            this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
+            JavaAssertions.Equal(8, this.Ve.Count, null);
+        } catch (ValidationException e) {
+            throw new Exception(Support.TestPath("preflight", e.Message));
+        }
     }
-  }
 
-  internal virtual void CheckSchemaAccessException() {
-    global::System.Exception cause = global::DripSharp.Runtime.JavaCompat.NewThrowable();
-    global::DripSharp.Testing.JavaAssertions.Same(cause,
-      global::DripSharp.Runtime.JavaCompat.GetCause(global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.SchemaAccessException(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "test"), cause))!, null);
-  }
-
-  internal virtual void TestBadPrefixSchemas() {
-    this.InitValues();
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
-      = new global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema(this.Metadata,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "dctest"));
-    this.Metadata.AddSchema(dc);
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp
-      = new global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema(this.Metadata,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "xmptest"));
-    this.Metadata.AddSchema(xmp);
-    global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf
-      = new global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema(this.Metadata,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "pdftest"));
-    this.Metadata.AddSchema(pdf);
-    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title);
-    dc.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
-    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Author);
-    dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Author));
-    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Subject);
-    dc.AddDescription(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Subject));
-    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Keywords);
-    pdf.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Keywords);
-    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator);
-    xmp.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator);
-    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Producer);
-    pdf.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Producer);
-    this.Dico.CreationDate = this.CreationDate;
-    xmp.CreateDate = this.CreationDate;
-    this.Dico.ModificationDate = this.ModifyDate;
-    xmp.ModifyDate = this.ModifyDate;
-    try {
-      this.Ve
-        = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        this.Metadata);
-      foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError valid in this.Ve) {
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataWrongNsPrefix,
-          valid.ErrorCode, null);
-      }
-    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
+    internal virtual void TestNullArrayValue() {
+        var dc = this.Metadata.CreateAndAddDublinCoreSchema();
+        this.Dico.Author = "dicoAuthor";
+        JavaAssertions.Throws<ArgumentException>(
+            () => {
+                dc.AddCreator((string)null);
+            },
+            null
+        );
+        this.Dico.Subject = "dicoSubj";
+        JavaAssertions.Throws<ArgumentException>(
+            () => {
+                dc.AddSubject((string)null);
+            },
+            null
+        );
+        try {
+            this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
+            JavaAssertions.Equal(2, this.Ve.Count, null);
+        } catch (ValidationException e) {
+            throw new Exception(Support.TestPath("preflight", e.Message));
+        }
     }
-  }
 
-  internal virtual void TestdoublePrefixSchemas() {
-    this.InitValues();
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
-      = this.Metadata.CreateAndAddDublinCoreSchema();
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc2
-      = new global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema(this.Metadata,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "dctest"));
-    this.Metadata.AddSchema(dc2);
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp
-      = this.Metadata.CreateAndAddXMPBasicSchema();
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp2
-      = new global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema(this.Metadata,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "xmptest"));
-    this.Metadata.AddSchema(xmp2);
-    global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf
-      = this.Metadata.CreateAndAddAdobePDFSchema();
-    global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf2
-      = new global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema(this.Metadata,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "pdftest"));
-    this.Metadata.AddSchema(pdf2);
-    dc2.Coverage = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "tmpcover");
-    xmp2.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "tmpcreator");
-    pdf2.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "tmpkeys");
-    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title);
-    dc.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
-    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Author);
-    dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Author));
-    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Subject);
-    dc.AddDescription(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Subject));
-    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Keywords);
-    pdf.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Keywords);
-    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator);
-    xmp.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator);
-    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Producer);
-    pdf.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Producer);
-    this.Dico.CreationDate = this.CreationDate;
-    xmp.CreateDate = this.CreationDate;
-    this.Dico.ModificationDate = this.ModifyDate;
-    xmp.ModifyDate = this.ModifyDate;
-    try {
-      this.Ve
-        = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        this.Metadata);
-      global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.Ve),
-        null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
+    internal virtual void TestBadSizeOfArrays() {
+        var dc = this.Metadata.CreateAndAddDublinCoreSchema();
+        var pdf = this.Metadata.CreateAndAddAdobePDFSchema();
+        var xmp = this.Metadata.CreateAndAddXMPBasicSchema();
+        this.Dico.Title = "dicoTitle";
+        dc.SetTitle("x-default", "XMPTitle");
+        this.Dico.Author = "dicoAuthor";
+        dc.AddCreator("XMPAuthor");
+        dc.AddCreator("2ndCreator");
+        this.Dico.Subject = "dicoSubj";
+        dc.AddSubject("XMPSubj");
+        dc.AddSubject("2ndSubj");
+        this.Dico.Keywords = "DicoKeywords";
+        pdf.Keywords = "XMPkeywords";
+        this.Dico.Creator = "DicoCreator";
+        xmp.CreatorTool = "XMPCreator";
+        this.Dico.Producer = "DicoProducer";
+        pdf.Producer = "XMPProducer";
+        this.Dico.CreationDate = DateTimeOffset.Now;
+        DateTimeOffset? XMPCreate = Support.GregorianCalendar(2008, 11, 5);
+        xmp.CreateDate = XMPCreate;
+        this.Dico.ModificationDate = DateTimeOffset.Now;
+        DateTimeOffset? XMPModify = Support.GregorianCalendar(2009, 10, 15);
+        xmp.ModifyDate = XMPModify;
+        try {
+            this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
+            JavaAssertions.Equal(8, this.Ve.Count, null);
+        } catch (ValidationException e) {
+            throw new Exception(Support.TestPath("preflight", e.Message));
+        }
     }
-  }
 
-  internal virtual void TestPDFBox4292() {
-    this.InitValues();
-    global::System.DateTimeOffset? cal1
-      = global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "20180817115837+02'00'"));
-    global::System.DateTimeOffset? cal2
-      = global::DripSharp.PdfCarton.Xmp.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "2018-08-17T09:58:37Z"));
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp
-      = this.Metadata.CreateAndAddXMPBasicSchema();
-    this.Dico.CreationDate = cal1;
-    xmp.CreateDate = cal2;
-    this.Dico.ModificationDate = cal1;
-    xmp.ModifyDate = cal2;
-    try {
-      this.Ve
-        = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
-        this.Metadata);
-      global::DripSharp.Testing.JavaAssertions.Equal(0,
-        global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
+    internal virtual void TestAllInfoUnsynchronized() {
+        var dc = this.Metadata.CreateAndAddDublinCoreSchema();
+        var pdf = this.Metadata.CreateAndAddAdobePDFSchema();
+        var xmp = this.Metadata.CreateAndAddXMPBasicSchema();
+        this.Dico.Title = "dicoTitle";
+        dc.SetTitle("x-default", "XMPTitle");
+        this.Dico.Author = "dicoAuthor";
+        dc.AddCreator("XMPAuthor");
+        this.Dico.Subject = "dicoSubj";
+        dc.AddSubject("XMPSubj");
+        this.Dico.Keywords = "DicoKeywords";
+        pdf.Keywords = "XMPkeywords";
+        this.Dico.Creator = "DicoCreator";
+        xmp.CreatorTool = "XMPCreator";
+        this.Dico.Producer = "DicoProducer";
+        pdf.Producer = "XMPProducer";
+        this.Dico.CreationDate = DateTimeOffset.Now;
+        DateTimeOffset? XMPCreate = Support.GregorianCalendar(2008, 11, 5);
+        xmp.CreateDate = XMPCreate;
+        this.Dico.ModificationDate = DateTimeOffset.Now;
+        DateTimeOffset? XMPModify = Support.GregorianCalendar(2009, 10, 15);
+        xmp.ModifyDate = XMPModify;
+        try {
+            this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
+            JavaAssertions.Equal(8, this.Ve.Count, null);
+        } catch (ValidationException e) {
+            throw new Exception(Support.TestPath("preflight", e.Message));
+        }
     }
-  }
 
-  public virtual void CheckErrors() {
-    try {
-      this.Doc.Dispose();
-    } catch (global::System.IO.IOException) {
-      throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        "Error while closing PDF Document"));
+    internal virtual void TestAllInfoSynchronized() {
+        InitValues();
+        var dc = this.Metadata.CreateAndAddDublinCoreSchema();
+        var xmp = this.Metadata.CreateAndAddXMPBasicSchema();
+        var pdf = this.Metadata.CreateAndAddAdobePDFSchema();
+        this.Dico.Title = Support.TestPath("preflight", this.Title);
+        dc.SetTitle("x-default", Support.TestPath("preflight", this.Title));
+        this.Dico.Author = Support.TestPath("preflight", this.Author);
+        dc.AddCreator(Support.TestPath("preflight", this.Author));
+        this.Dico.Subject = Support.TestPath("preflight", this.Subject);
+        dc.AddDescription("x-default", Support.TestPath("preflight", this.Subject));
+        this.Dico.Keywords = Support.TestPath("preflight", this.Keywords);
+        pdf.Keywords = Support.TestPath("preflight", this.Keywords);
+        this.Dico.Creator = Support.TestPath("preflight", this.Creator);
+        xmp.CreatorTool = Support.TestPath("preflight", this.Creator);
+        this.Dico.Producer = Support.TestPath("preflight", this.Producer);
+        pdf.Producer = Support.TestPath("preflight", this.Producer);
+        this.Dico.CreationDate = this.CreationDate;
+        xmp.CreateDate = this.CreationDate;
+        this.Dico.ModificationDate = this.ModifyDate;
+        xmp.ModifyDate = this.ModifyDate;
+        try {
+            this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
+            JavaAssertions.Equal(0, this.Ve.Count, null);
+        } catch (ValidationException e) {
+            throw new Exception(Support.TestPath("preflight", e.Message));
+        }
     }
-  }
 
-  private void InitValues() {
-    this.Title = "TITLE";
-    this.Author = "AUTHOR(S)";
-    this.Subject = "SUBJECTS";
-    this.Keywords = "KEYWORD(S)";
-    this.Creator = "CREATOR";
-    this.Producer = "PRODUCER";
-    this.CreationDate = global::System.DateTimeOffset.Now;
-    this.ModifyDate = global::System.DateTimeOffset.Now;
-    this.CreationDate = global::DripSharp.Runtime.JavaCompat.CalendarSet(this.CreationDate, 14, 0);
-    this.ModifyDate = global::DripSharp.Runtime.JavaCompat.CalendarSet(this.ModifyDate, 14, 0);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_0814671377_0abecf11f7d17148() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestDocumentWithoutInformation();
-    } finally {
-      this.CheckErrors();
+    internal virtual void CheckSchemaAccessException() {
+        var cause = JavaCompat.NewThrowable();
+        JavaAssertions.Same(
+            cause,
+            JavaCompat.GetCause(Sync.SchemaAccessException("test", cause)),
+            null
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3106280852_d67cb7b3db767297() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestNullDocument();
-    } finally {
-      this.CheckErrors();
+    internal virtual void TestBadPrefixSchemas() {
+        InitValues();
+        var dc = new DublinCoreSchema(this.Metadata, "dctest");
+        this.Metadata.AddSchema(dc);
+        var xmp = new XMPBasicSchema(this.Metadata, "xmptest");
+        this.Metadata.AddSchema(xmp);
+        var pdf = new AdobePDFSchema(this.Metadata, "pdftest");
+        this.Metadata.AddSchema(pdf);
+        this.Dico.Title = Support.TestPath("preflight", this.Title);
+        dc.SetTitle("x-default", Support.TestPath("preflight", this.Title));
+        this.Dico.Author = Support.TestPath("preflight", this.Author);
+        dc.AddCreator(Support.TestPath("preflight", this.Author));
+        this.Dico.Subject = Support.TestPath("preflight", this.Subject);
+        dc.AddDescription("x-default", Support.TestPath("preflight", this.Subject));
+        this.Dico.Keywords = Support.TestPath("preflight", this.Keywords);
+        pdf.Keywords = Support.TestPath("preflight", this.Keywords);
+        this.Dico.Creator = Support.TestPath("preflight", this.Creator);
+        xmp.CreatorTool = Support.TestPath("preflight", this.Creator);
+        this.Dico.Producer = Support.TestPath("preflight", this.Producer);
+        pdf.Producer = Support.TestPath("preflight", this.Producer);
+        this.Dico.CreationDate = this.CreationDate;
+        xmp.CreateDate = this.CreationDate;
+        this.Dico.ModificationDate = this.ModifyDate;
+        xmp.ModifyDate = this.ModifyDate;
+        try {
+            this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
+            foreach (var valid in this.Ve) {
+                JavaAssertions.Equal(
+                    PreflightConstants.ErrorMetadataWrongNsPrefix,
+                    valid.ErrorCode,
+                    null
+                );
+            }
+        } catch (ValidationException e) {
+            throw new Exception(Support.TestPath("preflight", e.Message));
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1793602504_073472bbe0218745() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestNullMetaData();
-    } finally {
-      this.CheckErrors();
+    internal virtual void TestdoublePrefixSchemas() {
+        InitValues();
+        var dc = this.Metadata.CreateAndAddDublinCoreSchema();
+        var dc2 = new DublinCoreSchema(this.Metadata, "dctest");
+        this.Metadata.AddSchema(dc2);
+        var xmp = this.Metadata.CreateAndAddXMPBasicSchema();
+        var xmp2 = new XMPBasicSchema(this.Metadata, "xmptest");
+        this.Metadata.AddSchema(xmp2);
+        var pdf = this.Metadata.CreateAndAddAdobePDFSchema();
+        var pdf2 = new AdobePDFSchema(this.Metadata, "pdftest");
+        this.Metadata.AddSchema(pdf2);
+        dc2.Coverage = "tmpcover";
+        xmp2.CreatorTool = "tmpcreator";
+        pdf2.Keywords = "tmpkeys";
+        this.Dico.Title = Support.TestPath("preflight", this.Title);
+        dc.SetTitle("x-default", Support.TestPath("preflight", this.Title));
+        this.Dico.Author = Support.TestPath("preflight", this.Author);
+        dc.AddCreator(Support.TestPath("preflight", this.Author));
+        this.Dico.Subject = Support.TestPath("preflight", this.Subject);
+        dc.AddDescription("x-default", Support.TestPath("preflight", this.Subject));
+        this.Dico.Keywords = Support.TestPath("preflight", this.Keywords);
+        pdf.Keywords = Support.TestPath("preflight", this.Keywords);
+        this.Dico.Creator = Support.TestPath("preflight", this.Creator);
+        xmp.CreatorTool = Support.TestPath("preflight", this.Creator);
+        this.Dico.Producer = Support.TestPath("preflight", this.Producer);
+        pdf.Producer = Support.TestPath("preflight", this.Producer);
+        this.Dico.CreationDate = this.CreationDate;
+        xmp.CreateDate = this.CreationDate;
+        this.Dico.ModificationDate = this.ModifyDate;
+        xmp.ModifyDate = this.ModifyDate;
+        try {
+            this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
+            JavaAssertions.True(this.Ve.Count == 0, null);
+        } catch (ValidationException e) {
+            throw new Exception(Support.TestPath("preflight", e.Message));
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3047151426_77b534046a295a3c() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.CheckSchemaAccessException();
-    } finally {
-      this.CheckErrors();
+    internal virtual void TestPDFBox4292() {
+        InitValues();
+        var cal1 = Util.DateConverter.ToCalendar("20180817115837+02'00'");
+        var cal2 =
+            Xmp.DateConverter.ToCalendar(Support.TestPath("preflight", "2018-08-17T09:58:37Z"));
+        var xmp = this.Metadata.CreateAndAddXMPBasicSchema();
+        this.Dico.CreationDate = cal1;
+        xmp.CreateDate = cal2;
+        this.Dico.ModificationDate = cal1;
+        xmp.ModifyDate = cal2;
+        try {
+            this.Ve = Sync.ValidateMetadataSynchronization(this.Doc, this.Metadata);
+            JavaAssertions.Equal(0, this.Ve.Count, null);
+        } catch (ValidationException e) {
+            throw new Exception(Support.TestPath("preflight", e.Message));
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0120474289_822ccd43d6f58d7e() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestAllInfoSynchronized();
-    } finally {
-      this.CheckErrors();
+    public virtual void CheckErrors() {
+        try {
+            this.Doc.Dispose();
+        } catch (IOException) {
+            throw new Exception("Error while closing PDF Document");
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2059225226_eab772885d89ac2d() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestAllInfoUnsynchronized();
-    } finally {
-      this.CheckErrors();
+    void InitValues() {
+        this.Title = "TITLE";
+        this.Author = "AUTHOR(S)";
+        this.Subject = "SUBJECTS";
+        this.Keywords = "KEYWORD(S)";
+        this.Creator = "CREATOR";
+        this.Producer = "PRODUCER";
+        this.CreationDate = DateTimeOffset.Now;
+        this.ModifyDate = DateTimeOffset.Now;
+        this.CreationDate = JavaCompat.CalendarSet(this.CreationDate, 14, 0);
+        this.ModifyDate = JavaCompat.CalendarSet(this.ModifyDate, 14, 0);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1125647533_a1eae0447cf1459d() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestBadPrefixSchemas();
-    } finally {
-      this.CheckErrors();
+    [Xunit.Fact]
+    public void __Upstream_0814671377_0abecf11f7d17148() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestDocumentWithoutInformation();
+        } finally {
+            CheckErrors();
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2918708933_fcc7604c2e072fa3() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestBadSizeOfArrays();
-    } finally {
-      this.CheckErrors();
+    [Xunit.Fact]
+    public void __Upstream_3106280852_d67cb7b3db767297() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestNullDocument();
+        } finally {
+            CheckErrors();
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4062946880_b6e9d03765bec6e7() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestEmptyXMP();
-    } finally {
-      this.CheckErrors();
+    [Xunit.Fact]
+    public void __Upstream_1793602504_073472bbe0218745() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestNullMetaData();
+        } finally {
+            CheckErrors();
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0676784274_b7e4321a162425b4() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestEmptyXMPSchemas();
-    } finally {
-      this.CheckErrors();
+    [Xunit.Fact]
+    public void __Upstream_3047151426_77b534046a295a3c() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            CheckSchemaAccessException();
+        } finally {
+            CheckErrors();
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2180648113_a3e6ddc18d0a3a4f() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestNullArrayValue();
-    } finally {
-      this.CheckErrors();
+    [Xunit.Fact]
+    public void __Upstream_0120474289_822ccd43d6f58d7e() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestAllInfoSynchronized();
+        } finally {
+            CheckErrors();
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1724575554_732bd5748146ad33() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestPDFBox4292();
-    } finally {
-      this.CheckErrors();
+    [Xunit.Fact]
+    public void __Upstream_2059225226_eab772885d89ac2d() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestAllInfoUnsynchronized();
+        } finally {
+            CheckErrors();
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4266224093_3b64228c0eb1a80d() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    this.InitNewDocumentInformation();
-    try {
-      this.TestdoublePrefixSchemas();
-    } finally {
-      this.CheckErrors();
+    [Xunit.Fact]
+    public void __Upstream_1125647533_a1eae0447cf1459d() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestBadPrefixSchemas();
+        } finally {
+            CheckErrors();
+        }
     }
-  }
 
-  private static readonly bool __UpstreamBeforeAll;
+    [Xunit.Fact]
+    public void __Upstream_2918708933_fcc7604c2e072fa3() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestBadSizeOfArrays();
+        } finally {
+            CheckErrors();
+        }
+    }
 
-  private static bool __RunUpstreamBeforeAll() {
-    InitSynchronizedMetadataValidation();
-    return true;
-  }
+    [Xunit.Fact]
+    public void __Upstream_4062946880_b6e9d03765bec6e7() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestEmptyXMP();
+        } finally {
+            CheckErrors();
+        }
+    }
 
-  static TestSynchronizedMetadataValidation() {
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
+    [Xunit.Fact]
+    public void __Upstream_0676784274_b7e4321a162425b4() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestEmptyXMPSchemas();
+        } finally {
+            CheckErrors();
+        }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2180648113_a3e6ddc18d0a3a4f() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestNullArrayValue();
+        } finally {
+            CheckErrors();
+        }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1724575554_732bd5748146ad33() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestPDFBox4292();
+        } finally {
+            CheckErrors();
+        }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_4266224093_3b64228c0eb1a80d() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        InitNewDocumentInformation();
+        try {
+            TestdoublePrefixSchemas();
+        } finally {
+            CheckErrors();
+        }
+    }
+
+    static readonly bool __UpstreamBeforeAll;
+
+    static bool __RunUpstreamBeforeAll() {
+        InitSynchronizedMetadataValidation();
+        return true;
+    }
+
+    static TestSynchronizedMetadataValidation() {
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    }
 }

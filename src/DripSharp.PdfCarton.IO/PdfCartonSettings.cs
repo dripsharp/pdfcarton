@@ -12,8 +12,7 @@ namespace DripSharp.PdfCarton;
 /// Settings for the whole process. They can be changed at any time, from any
 /// thread, and apply to every document.
 /// </summary>
-public static class PdfCartonSettings
-{
+public static class PdfCartonSettings {
     /// <summary>
     /// The value <see cref="MaxImagePixels"/> starts with: 180 million, enough
     /// for a page of A4 scanned at 1200 dpi or of A0 at 300 dpi.
@@ -38,18 +37,18 @@ public static class PdfCartonSettings
     /// <summary>The value <see cref="MaxPageTime"/> starts with: 2 minutes.</summary>
     public static readonly TimeSpan DefaultMaxPageTime = TimeSpan.FromMinutes(2);
 
-    private const long NoLimit = long.MaxValue;
+    const long NoLimit = long.MaxValue;
 
     // Data that expands less than this is not taken for an attack.
-    private const int NormalExpansion = 20;
+    const int NormalExpansion = 20;
 
-    private static volatile ILoggerFactory? loggerFactory;
-    private static long maxImagePixels = DefaultMaxImagePixels;
-    private static long maxPagePixels = DefaultMaxPagePixels;
-    private static long maxDecodedStreamBytes = DefaultMaxDecodedStreamBytes;
-    private static long maxPageCharacters = DefaultMaxPageCharacters;
-    private static long maxPageTicks = DefaultMaxPageTime.Ticks;
-    private static long maxPages = DefaultMaxPages;
+    static volatile ILoggerFactory? loggerFactory;
+    static long maxImagePixels = DefaultMaxImagePixels;
+    static long maxPagePixels = DefaultMaxPagePixels;
+    static long maxDecodedStreamBytes = DefaultMaxDecodedStreamBytes;
+    static long maxPageCharacters = DefaultMaxPageCharacters;
+    static long maxPageTicks = DefaultMaxPageTime.Ticks;
+    static long maxPages = DefaultMaxPages;
 
     /// <summary>
     /// Where PdfCarton's log messages go, such as the reason an image or a font
@@ -57,8 +56,7 @@ public static class PdfCartonSettings
     /// category of a message is the full name of the class that logs it.
     /// Set this back to null before disposing the factory.
     /// </summary>
-    public static ILoggerFactory? LoggerFactory
-    {
+    public static ILoggerFactory? LoggerFactory {
         get => loggerFactory;
         set => loggerFactory = value;
     }
@@ -76,8 +74,7 @@ public static class PdfCartonSettings
     /// does not apply to the rendered page: see <see cref="MaxPagePixels"/>.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
-    public static long? MaxImagePixels
-    {
+    public static long? MaxImagePixels {
         get => Get(ref maxImagePixels);
         set => Set(ref maxImagePixels, value);
     }
@@ -89,8 +86,7 @@ public static class PdfCartonSettings
     /// file can ask for a huge picture. A pixel takes up to 4 bytes.
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
-    public static long? MaxPagePixels
-    {
+    public static long? MaxPagePixels {
         get => Get(ref maxPagePixels);
         set => Set(ref maxPagePixels, value);
     }
@@ -108,8 +104,7 @@ public static class PdfCartonSettings
     /// page leaves out what is over the limit, logs a warning and draws the rest.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
-    public static long? MaxDecodedStreamBytes
-    {
+    public static long? MaxDecodedStreamBytes {
         get => Get(ref maxDecodedStreamBytes);
         set => Set(ref maxDecodedStreamBytes, value);
     }
@@ -128,8 +123,7 @@ public static class PdfCartonSettings
     /// For a hard limit, run the work in a process you can end.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
-    public static TimeSpan? MaxPageTime
-    {
+    public static TimeSpan? MaxPageTime {
         get => Get(ref maxPageTicks) is { } ticks ? TimeSpan.FromTicks(ticks) : null;
         set => Set(ref maxPageTicks, value?.Ticks);
     }
@@ -141,8 +135,7 @@ public static class PdfCartonSettings
     /// small file can repeat the same text any number of times.
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
-    public static long? MaxPageCharacters
-    {
+    public static long? MaxPageCharacters {
         get => Get(ref maxPageCharacters);
         set => Set(ref maxPageCharacters, value);
     }
@@ -157,23 +150,24 @@ public static class PdfCartonSettings
     /// how many pages it has; going through them then throws, instead of loading.
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">The value is not positive.</exception>
-    public static int? MaxPages
-    {
+    public static int? MaxPages {
         get => (int?)Get(ref maxPages);
         set => Set(ref maxPages, value);
     }
 
-    private static long? Get(ref long setting)
-    {
+    static long? Get(ref long setting) {
         var value = Interlocked.Read(ref setting);
         return value == NoLimit ? null : value;
     }
 
-    private static void Set(ref long setting, long? value)
-    {
-        if (value <= 0)
+    static void Set(ref long setting, long? value) {
+        if (value <= 0) {
             throw new ArgumentOutOfRangeException(
-                nameof(value), value, "The limit must be positive, or null for no limit.");
+                nameof(value),
+                value,
+                "The limit must be positive, or null for no limit."
+            );
+        }
         Interlocked.Exchange(ref setting, value ?? NoLimit);
     }
 
@@ -183,78 +177,99 @@ public static class PdfCartonSettings
 
     /// <summary>What a page may take, in milliseconds; uint.MaxValue when there is no limit.</summary>
     internal static uint AllowedPageMilliseconds =>
-        (uint)Math.Min(uint.MaxValue, Interlocked.Read(ref maxPageTicks) / TimeSpan.TicksPerMillisecond);
+        (uint)
+            Math.Min(
+                uint.MaxValue,
+                Interlocked.Read(ref maxPageTicks) / TimeSpan.TicksPerMillisecond
+            );
 
     /// <summary>How many pages a file may have; long.MaxValue when there is no limit.</summary>
     internal static long AllowedPages => Interlocked.Read(ref maxPages);
 
     internal static IOException TooManyPages() =>
-        new LimitExceededException(FormattableString.Invariant(
-            $"PDF has more than {AllowedPages} pages; raise {nameof(PdfCartonSettings)}.{nameof(MaxPages)} to allow it."));
+        new LimitExceededException(
+            FormattableString.Invariant(
+                $"PDF has more than {AllowedPages} pages; raise {nameof(PdfCartonSettings)}.{nameof(MaxPages)} to allow it."
+            )
+        );
 
     /// <summary>Throws when a page has more characters than allowed.</summary>
-    internal static void CheckPageCharacters(long characters)
-    {
+    internal static void CheckPageCharacters(long characters) {
         var limit = Interlocked.Read(ref maxPageCharacters);
-        if (characters > limit)
-            throw new PageLimitException(FormattableString.Invariant(
-                $"Page has more than {limit} characters; raise {nameof(PdfCartonSettings)}.{nameof(MaxPageCharacters)} to allow it."));
+        if (characters > limit) {
+            throw new PageLimitException(
+                FormattableString.Invariant(
+                    $"Page has more than {limit} characters; raise {nameof(PdfCartonSettings)}.{nameof(MaxPageCharacters)} to allow it."
+                )
+            );
+        }
     }
 
     /// <summary>
     /// The most pixels that transparency groups drawn inside each other may take
     /// together. Three as large as the largest page is more than real files need.
     /// </summary>
-    internal static long AllowedOpenGroupPixels
-    {
-        get
-        {
+    internal static long AllowedOpenGroupPixels {
+        get {
             var limit = Interlocked.Read(ref maxPagePixels);
             return limit > NoLimit / 3 ? NoLimit : limit * 3;
         }
     }
 
     internal static IOException TooManyGroupPixels() =>
-        new LimitExceededException(FormattableString.Invariant(
-            $"Transparency groups inside each other take more than {AllowedOpenGroupPixels} pixels, three times {nameof(PdfCartonSettings)}.{nameof(MaxPagePixels)}; use a smaller scale, or raise it to allow them."));
+        new LimitExceededException(
+            FormattableString.Invariant(
+                $"Transparency groups inside each other take more than {AllowedOpenGroupPixels} pixels, three times {nameof(PdfCartonSettings)}.{nameof(MaxPagePixels)}; use a smaller scale, or raise it to allow them."
+            )
+        );
 
     internal static bool IsImageSizeAllowed(long width, long height) =>
         width <= Interlocked.Read(ref maxImagePixels) / height;
 
     /// <summary>Throws when a page of this size is over the limit.</summary>
-    internal static void CheckPageSize(long width, long height)
-    {
+    internal static void CheckPageSize(long width, long height) {
         var limit = Interlocked.Read(ref maxPagePixels);
-        if (width > limit / height)
-            throw new LimitExceededException(FormattableString.Invariant(
-                $"Page of {width}x{height} pixels is over the limit of {limit} pixels; use a smaller scale, or raise {nameof(PdfCartonSettings)}.{nameof(MaxPagePixels)} to allow it."));
+        if (width > limit / height) {
+            throw new LimitExceededException(
+                FormattableString.Invariant(
+                    $"Page of {width}x{height} pixels is over the limit of {limit} pixels; use a smaller scale, or raise {nameof(PdfCartonSettings)}.{nameof(MaxPagePixels)} to allow it."
+                )
+            );
+        }
     }
 
     // Progressive JPEGs normally have about ten scans.
-    private const int NormalScans = 20;
+    const int NormalScans = 20;
 
     /// <summary>
     /// Throws when the scans of an image go over more pixels than those of the largest image.
     /// </summary>
-    internal static void CheckImageScans(long width, long height, long scans)
-    {
+    internal static void CheckImageScans(long width, long height, long scans) {
         var limit = Interlocked.Read(ref maxImagePixels);
-        if (scans > NormalScans && width * height > limit / scans * NormalScans)
-            throw new LimitExceededException(FormattableString.Invariant(
-                $"Image of {width}x{height} pixels has {scans} scans, over the limit of {NormalScans} for an image of {limit} pixels; raise {nameof(PdfCartonSettings)}.{nameof(MaxImagePixels)} to allow it."));
+        if (scans > NormalScans && width * height > limit / scans * NormalScans) {
+            throw new LimitExceededException(
+                FormattableString.Invariant(
+                    $"Image of {width}x{height} pixels has {scans} scans, over the limit of {NormalScans} for an image of {limit} pixels; raise {nameof(PdfCartonSettings)}.{nameof(MaxImagePixels)} to allow it."
+                )
+            );
+        }
     }
 
     /// <summary>Throws when an image of this size is over the limit.</summary>
-    internal static void CheckImageSize(long width, long height)
-    {
-        if (width <= 0 || height <= 0)
+    internal static void CheckImageSize(long width, long height) {
+        if (width <= 0 || height <= 0) {
             return;
+        }
         var limit = Interlocked.Read(ref maxImagePixels);
-        if (width > limit / height)
-            throw new LimitExceededException(FormattableString.Invariant(
-                $"Image of {width}x{height} pixels is over the limit of {limit} pixels; raise {nameof(PdfCartonSettings)}.{nameof(MaxImagePixels)} to allow it."));
+        if (width > limit / height) {
+            throw new LimitExceededException(
+                FormattableString.Invariant(
+                    $"Image of {width}x{height} pixels is over the limit of {limit} pixels; raise {nameof(PdfCartonSettings)}.{nameof(MaxImagePixels)} to allow it."
+                )
+            );
+        }
     }
 }
 
 /// <summary>Tells going over a limit from other errors in a file.</summary>
-internal sealed class LimitExceededException(string message) : IOException(message);
+sealed class LimitExceededException(string message) : IOException(message);

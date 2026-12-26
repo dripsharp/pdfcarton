@@ -2,48 +2,47 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.PdModel.Interactive.Form;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
 public class PDAnnotationTest {
-  internal virtual void CreateDefaultWidgetAnnotation() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget();
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
-      annotation.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget.SubType,
-      annotation.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
-      null);
-  }
-
-  internal virtual void CreateWidgetAnnotationFromField() {
-    global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(document);
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textField
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(acroForm);
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
-      = global::DripSharp.Runtime.JavaCompat.ListGet(textField.Widgets, 0);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
-      annotation.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget.SubType,
-      annotation.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
-      null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_3022614616_0d50b8d6611245e9() {
-    try {
-      this.CreateDefaultWidgetAnnotation();
-    } finally {
+    internal virtual void CreateDefaultWidgetAnnotation() {
+        PDAnnotation annotation = new PDAnnotationWidget();
+        JavaAssertions.Equal(COSName.Annot, annotation.COSObject.GetItem(COSName.Type), null);
+        JavaAssertions.Equal(
+            PDAnnotationWidget.SubType,
+            annotation.COSObject.GetNameAsString(COSName.Subtype),
+            null
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0595189377_0324421b22c203ce() {
-    try {
-      this.CreateWidgetAnnotationFromField();
-    } finally {
+    internal virtual void CreateWidgetAnnotationFromField() {
+        var document = new PDDocument();
+        var acroForm = new PDAcroForm(document);
+        var textField = new PDTextField(acroForm);
+        PDAnnotation annotation = textField.Widgets[0];
+        JavaAssertions.Equal(COSName.Annot, annotation.COSObject.GetItem(COSName.Type), null);
+        JavaAssertions.Equal(
+            PDAnnotationWidget.SubType,
+            annotation.COSObject.GetNameAsString(COSName.Subtype),
+            null
+        );
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_3022614616_0d50b8d6611245e9() {
+        try {
+            CreateDefaultWidgetAnnotation();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0595189377_0324421b22c203ce() {
+        try {
+            CreateWidgetAnnotationFromField();
+        } finally { }
+    }
 }

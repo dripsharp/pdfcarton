@@ -2,594 +2,515 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Text;
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+using SkiaSharp;
+
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
 public class PNGConverterTest {
-  private static readonly global::DripSharp.Runtime.JavaFile PARENTDIR;
+    static readonly JavaFile PARENTDIR;
 
-  internal static void Setup() {
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverterTest.PARENTDIR);
-  }
-
-  public virtual void DumpChunkTypes() {
-    string[] chunkTypes = new string[] { "IHDR", "IDAT", "PLTE", "IEND", "tRNS", "cHRM", "gAMA",
-      "iCCP", "sBIT", "sRGB", "tEXt", "zTXt", "iTXt", "kBKG", "hIST", "pHYs", "sPLT", "tIME" };
-    foreach (string chunkType in chunkTypes) {
-      byte[] bytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(chunkType,
-        global::System.Text.Encoding.UTF8);
-      global::DripSharp.Testing.JavaAssertions.Equal(4, bytes.Length, null);
-      global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.JavaStringFormat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("\tprivate static final int CHUNK_",
-        chunkType), " = 0x%02X%02X%02X%02X; // %s: %d %d %d %d")), ((int)(bytes[0]) & 255),
-        ((int)(bytes[1]) & 255), ((int)(bytes[2]) & 255), ((int)(bytes[3]) & 255), chunkType,
-        ((int)(bytes[0]) & 255), ((int)(bytes[1]) & 255), ((int)(bytes[2]) & 255),
-        ((int)(bytes[3]) & 255))));
+    internal static void Setup() {
+        Support.Mkdirs(PARENTDIR);
     }
-  }
 
-  internal virtual void TestImageConversionRGB() {
-    this.CheckImageConvert(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png.png"));
-  }
-
-  internal virtual void TestImageConversionRGBGamma() {
-    this.CheckImageConvert(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_rgb_gamma.png"));
-  }
-
-  internal virtual void TestImageConversionRGB16BitICC() {
-    this.CheckImageConvert(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_rgb_romm_16bit.png"));
-  }
-
-  internal virtual void TestImageConversionRGBIndexed() {
-    this.CheckImageConvert(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_indexed.png"));
-  }
-
-  internal virtual void TestImageConversionRGBIndexedAlpha1Bit() {
-    this.CheckImageConvert(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_indexed_1bit_alpha.png"));
-  }
-
-  internal virtual void TestImageConversionRGBIndexedAlpha2Bit() {
-    this.CheckImageConvert(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_indexed_2bit_alpha.png"));
-  }
-
-  internal virtual void TestImageConversionRGBIndexedAlpha4Bit() {
-    this.CheckImageConvert(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_indexed_4bit_alpha.png"));
-  }
-
-  internal virtual void TestImageConversionRGBIndexedAlpha8Bit() {
-    this.CheckImageConvert(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_indexed_8bit_alpha.png"));
-  }
-
-  internal virtual void TestImageConversionRGBAlpha() {
-    this.CheckImageConvertFail(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_alpha_rgb.png"));
-  }
-
-  internal virtual void TestImageConversionGrayAlpha() {
-    this.CheckImageConvertFail(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_alpha_gray.png"));
-  }
-
-  internal virtual void TestImageConversionGray() {
-    this.CheckImageConvertFail(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_gray.png"));
-  }
-
-  internal virtual void TestImageConversionGrayGamma() {
-    this.CheckImageConvertFail(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "png_gray_with_gama.png"));
-  }
-
-  private void CheckImageConvertFail(string name) { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_170_25_0 = null!;
-      try {
-        global::System.IO.Stream @is
-          = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverterTest),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", name));
-        global::System.Exception __dripsharpPrimary_171_26_0 = null!;
-        try {
-          byte[] imageBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
-          global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject pdImageXObject
-            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ConvertPNGImage(doc,
-            imageBytes);
-          global::DripSharp.Testing.JavaAssertions.Null(pdImageXObject, null);
-        } catch (global::System.Exception __dripsharpCaught_171_26_0) {
-          __dripsharpPrimary_171_26_0 = __dripsharpCaught_171_26_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_171_26_0);
+    public virtual void DumpChunkTypes() {
+        var chunkTypes = new string[] {
+            "IHDR",
+            "IDAT",
+            "PLTE",
+            "IEND",
+            "tRNS",
+            "cHRM",
+            "gAMA",
+            "iCCP",
+            "sBIT",
+            "sRGB",
+            "tEXt",
+            "zTXt",
+            "iTXt",
+            "kBKG",
+            "hIST",
+            "pHYs",
+            "sPLT",
+            "tIME",
+        };
+        foreach (var chunkType in chunkTypes) {
+            var bytes = JavaCompat.StringGetBytes(chunkType, Encoding.UTF8);
+            JavaAssertions.Equal(4, bytes.Length, null);
+            JavaCompat.@out.WriteLine(
+                Support.TestPath(
+                    "pdfbox",
+                    JavaCompat.JavaStringFormat(
+                        Support.TestPath(
+                            "pdfbox",
+                            $"\tprivate static final int CHUNK_{chunkType} = 0x%02X%02X%02X%02X; // %s: %d %d %d %d"
+                        ),
+                        (int)bytes[0],
+                        (int)bytes[1],
+                        (int)bytes[2],
+                        (int)bytes[3],
+                        chunkType,
+                        (int)bytes[0],
+                        (int)bytes[1],
+                        (int)bytes[2],
+                        (int)bytes[3]
+                    )
+                )
+            );
         }
-      } catch (global::System.Exception __dripsharpCaught_170_25_0) {
-        __dripsharpPrimary_170_25_0 = __dripsharpCaught_170_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_170_25_0);
-      }
     }
-  }
 
-  private void CheckImageConvert(string name) { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_181_25_0 = null!;
-      try {
-        global::System.IO.Stream @is
-          = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverterTest),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", name));
-        global::System.Exception __dripsharpPrimary_182_26_0 = null!;
-        try {
-          byte[] imageBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
-          global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject pdImageXObject
-            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ConvertPNGImage(doc,
-            imageBytes);
-          global::DripSharp.Testing.JavaAssertions.NotNull(pdImageXObject, null);
-          global::DripSharp.PdfCarton.Drawing.IccProfile imageProfile = default!;
-          if ((pdImageXObject.ColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)) {
-            global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased iccColorSpace
-              = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(pdImageXObject.ColorSpace!);
-            imageProfile
-              = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(iccColorSpace.PDStream.ToByteArray());
-          }
-          global::DripSharp.PdfCarton.PdModel.PDPage page
-            = new global::DripSharp.PdfCarton.PdModel.PDPage();
-          doc.AddPage(page); {
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
-              = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(doc, page);
-            global::System.Exception __dripsharpPrimary_197_38_0 = null!;
-            try {
-              contentStream.SetNonStrokingColor((global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Pink);
-              contentStream.AddRect((float)(0), (float)(0), page.CropBox.Width,
-                page.CropBox.Height);
-              contentStream.Fill();
-              contentStream.DrawImage(pdImageXObject, (float)(0), (float)(0),
-                (float)(pdImageXObject.Width), (float)(pdImageXObject.Height));
-            } catch (global::System.Exception __dripsharpCaught_197_38_0) {
-              __dripsharpPrimary_197_38_0 = __dripsharpCaught_197_38_0;
-              throw;
-            } finally {
-              global::DripSharp.Runtime.JavaCompat.CloseResource(contentStream,
-                __dripsharpPrimary_197_38_0);
+    internal virtual void TestImageConversionRGB() {
+        CheckImageConvert(Support.TestPath("pdfbox", "png.png"));
+    }
+
+    internal virtual void TestImageConversionRGBGamma() {
+        CheckImageConvert(Support.TestPath("pdfbox", "png_rgb_gamma.png"));
+    }
+
+    internal virtual void TestImageConversionRGB16BitICC() {
+        CheckImageConvert(Support.TestPath("pdfbox", "png_rgb_romm_16bit.png"));
+    }
+
+    internal virtual void TestImageConversionRGBIndexed() {
+        CheckImageConvert(Support.TestPath("pdfbox", "png_indexed.png"));
+    }
+
+    internal virtual void TestImageConversionRGBIndexedAlpha1Bit() {
+        CheckImageConvert(Support.TestPath("pdfbox", "png_indexed_1bit_alpha.png"));
+    }
+
+    internal virtual void TestImageConversionRGBIndexedAlpha2Bit() {
+        CheckImageConvert(Support.TestPath("pdfbox", "png_indexed_2bit_alpha.png"));
+    }
+
+    internal virtual void TestImageConversionRGBIndexedAlpha4Bit() {
+        CheckImageConvert(Support.TestPath("pdfbox", "png_indexed_4bit_alpha.png"));
+    }
+
+    internal virtual void TestImageConversionRGBIndexedAlpha8Bit() {
+        CheckImageConvert(Support.TestPath("pdfbox", "png_indexed_8bit_alpha.png"));
+    }
+
+    internal virtual void TestImageConversionRGBAlpha() {
+        CheckImageConvertFail(Support.TestPath("pdfbox", "png_alpha_rgb.png"));
+    }
+
+    internal virtual void TestImageConversionGrayAlpha() {
+        CheckImageConvertFail(Support.TestPath("pdfbox", "png_alpha_gray.png"));
+    }
+
+    internal virtual void TestImageConversionGray() {
+        CheckImageConvertFail(Support.TestPath("pdfbox", "png_gray.png"));
+    }
+
+    internal virtual void TestImageConversionGrayGamma() {
+        CheckImageConvertFail(Support.TestPath("pdfbox", "png_gray_with_gama.png"));
+    }
+
+    void CheckImageConvertFail(string name) {
+        using (var doc = new PDDocument())
+        using (var @is =
+            Support.ResourceStream(typeof(PNGConverterTest), Support.TestPath("pdfbox", name))
+        ) {
+            var imageBytes = IOUtils.ToByteArray(@is);
+            var pdImageXObject = PNGConverter.ConvertPNGImage(doc, imageBytes);
+            JavaAssertions.Null(pdImageXObject, null);
+        }
+    }
+
+    void CheckImageConvert(string name) {
+        using (var doc = new PDDocument())
+        using (var @is =
+            Support.ResourceStream(typeof(PNGConverterTest), Support.TestPath("pdfbox", name))
+        ) {
+            var imageBytes = IOUtils.ToByteArray(@is);
+            var pdImageXObject = PNGConverter.ConvertPNGImage(doc, imageBytes);
+            JavaAssertions.NotNull(pdImageXObject, null);
+            IccProfile imageProfile = null;
+            if (pdImageXObject.ColorSpace is PDICCBased) {
+                var iccColorSpace = (PDICCBased)pdImageXObject.ColorSpace;
+                imageProfile = DrawingHelpers.GetIccProfile(iccColorSpace.PDStream.ToByteArray());
             }
-          }
-          doc.Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverterTest.PARENTDIR,
-              global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              global::DripSharp.Runtime.JavaCompat.Concat(name, ".pdf"))));
-          global::DripSharp.PdfCarton.Drawing.Bitmap image
-            = pdImageXObject.Image;
-          global::DripSharp.Testing.JavaAssertions.NotNull(pdImageXObject.RawRaster, null);
-          global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage
-            = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(imageBytes));
-          if (((imageProfile! != default!)
-            && global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(expectedImage).ColorSpace.IsSrgb)) {
-            expectedImage
-              = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverterTest.GetImageWithProfileData(expectedImage,
-              imageProfile!);
-          }
-          global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(expectedImage,
-            image);
-          global::DripSharp.PdfCarton.Drawing.Bitmap rawImage
-            = pdImageXObject.RawImage;
-          if ((rawImage != default!)) {
-            global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(rawImage),
-              pdImageXObject.Width, null);
-            global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(rawImage),
-              pdImageXObject.Height, null);
-            global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.CheckIdentRaw(expectedImage,
-              pdImageXObject);
-          }
-        } catch (global::System.Exception __dripsharpCaught_182_26_0) {
-          __dripsharpPrimary_182_26_0 = __dripsharpCaught_182_26_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_182_26_0);
+            var page = new PDPage();
+            doc.AddPage(page);
+            using (var contentStream = new PDPageContentStream(doc, page)) {
+                contentStream.SetNonStrokingColor((RgbColor)SKColors.Pink);
+                contentStream.AddRect(0, 0, page.CropBox.Width, page.CropBox.Height);
+                contentStream.Fill();
+                contentStream.DrawImage(
+                    pdImageXObject,
+                    0,
+                    0,
+                    pdImageXObject.Width,
+                    pdImageXObject.Height
+                );
+            }
+            doc.Save(JavaCompat.NewJavaFile(PARENTDIR, Support.TestPath("pdfbox", $"{name}.pdf")));
+            var image = pdImageXObject.Image;
+            JavaAssertions.NotNull(pdImageXObject.RawRaster, null);
+            var expectedImage = DrawingHelpers.ReadImage(JavaCompat.NewMemoryStream(imageBytes));
+            if (imageProfile != null && DrawingHelpers.GetColorModel(expectedImage).ColorSpace.IsSrgb) {
+                expectedImage = GetImageWithProfileData(expectedImage, imageProfile);
+            }
+            ValidateXImage.CheckIdent(expectedImage, image);
+            var rawImage = pdImageXObject.RawImage;
+            if (rawImage != null) {
+                JavaAssertions.Equal(
+                    DrawingHelpers.GetImageWidth(rawImage),
+                    pdImageXObject.Width,
+                    null
+                );
+                JavaAssertions.Equal(
+                    DrawingHelpers.GetImageHeight(rawImage),
+                    pdImageXObject.Height,
+                    null
+                );
+                LosslessFactoryTest.CheckIdentRaw(expectedImage, pdImageXObject);
+            }
         }
-      } catch (global::System.Exception __dripsharpCaught_181_25_0) {
-        __dripsharpPrimary_181_25_0 = __dripsharpCaught_181_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_181_25_0);
-      }
     }
-  }
 
-  public static global::DripSharp.PdfCarton.Drawing.Bitmap GetImageWithProfileData(global::DripSharp.PdfCarton.Drawing.Bitmap sourceImage,
-    global::DripSharp.PdfCarton.Drawing.IccProfile realProfile) {
-    global::DripSharp.Runtime.JavaHashtable<string, object> properties
-      = new global::DripSharp.Runtime.JavaHashtable<string, object>();
-    string[] propertyNames = global::System.Array.Empty<string>();
-    if ((propertyNames != default!)) {
-      foreach (string propertyName in propertyNames) {
-        global::DripSharp.Runtime.JavaCompat.MapPut(properties, propertyName, null);
-      }
+    public static Bitmap GetImageWithProfileData(Bitmap sourceImage, IccProfile realProfile) {
+        var properties = new JavaHashtable<string, object>();
+        var propertyNames = Array.Empty<string>();
+        if (propertyNames != null) {
+            foreach (var propertyName in propertyNames) {
+                properties[propertyName] = null;
+            }
+        }
+        var oldColorModel = DrawingHelpers.GetColorModel(sourceImage);
+        var hasAlpha = oldColorModel.HasAlpha;
+        var transparency = Support.ColorModelTransparency(oldColorModel);
+        bool alphaPremultiplied = false;
+        var raster = DrawingHelpers.GetRaster(sourceImage);
+        var dataType = raster.DataBuffer.DataType;
+        var componentSize = Support.ComponentSizes(oldColorModel);
+        var colorModel =
+            new ColorModel(new IccColorSpace(realProfile), hasAlpha, dataType, componentSize);
+        return DrawingHelpers.CreateImage(
+            colorModel,
+            raster,
+            Support.IsAlphaPremultiplied(sourceImage),
+            properties
+        );
     }
-    global::DripSharp.PdfCarton.Drawing.ColorModel oldColorModel
-      = (global::DripSharp.PdfCarton.Drawing.ColorModel)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(sourceImage)!);
-    bool hasAlpha = oldColorModel.HasAlpha;
-    int transparency
-      = global::DripSharp.PdfCarton.Tests.Support.ColorModelTransparency(oldColorModel);
-    bool alphaPremultiplied = false;
-    global::DripSharp.PdfCarton.Drawing.Raster raster
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(sourceImage);
-    int dataType = raster.DataBuffer.DataType;
-    int[] componentSize = global::DripSharp.PdfCarton.Tests.Support.ComponentSizes(oldColorModel);
-    global::DripSharp.PdfCarton.Drawing.ColorModel colorModel
-      = new global::DripSharp.PdfCarton.Drawing.ColorModel(new global::DripSharp.PdfCarton.Drawing.IccColorSpace(realProfile),
-      hasAlpha, dataType, componentSize);
-    return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(colorModel, raster,
-      global::DripSharp.PdfCarton.Tests.Support.IsAlphaPremultiplied(sourceImage), properties);
-  }
 
-  internal virtual void TestCheckConverterState() {
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState((global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState)default!),
-      null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState();
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk invalidChunk
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk();
-    invalidChunk.bytes = new byte[0];
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(invalidChunk),
-      null);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk validChunk
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk();
-    validChunk.bytes = new byte[16];
-    validChunk.start = 4;
-    validChunk.length = 8;
-    validChunk.crc = 2077607535;
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(validChunk),
-      null);
-    state.IHDR = invalidChunk;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.IDATs
-      = global::DripSharp.Runtime.JavaCompat.ListOf<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk>(validChunk);
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.IHDR = validChunk;
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.IDATs
-      = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk>();
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.IDATs
-      = global::DripSharp.Runtime.JavaCompat.ListOf<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk>(validChunk);
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.PLTE = invalidChunk;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.PLTE = validChunk;
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.cHRM = invalidChunk;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.cHRM = validChunk;
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.tRNS = invalidChunk;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.tRNS = validChunk;
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.iCCP = invalidChunk;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.iCCP = validChunk;
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.sRGB = invalidChunk;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.sRGB = validChunk;
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.gAMA = invalidChunk;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.gAMA = validChunk;
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-    state.IDATs
-      = global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk>(validChunk,
-      invalidChunk);
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckConverterState(state),
-      null);
-  }
+    internal virtual void TestCheckConverterState() {
+        JavaAssertions.False(
+            PNGConverter.CheckConverterState((PNGConverter.PNGConverterState)null),
+            null
+        );
+        var state = new PNGConverter.PNGConverterState();
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+        var invalidChunk = new PNGConverter.Chunk();
+        invalidChunk.bytes = new byte[0];
+        JavaAssertions.False(PNGConverter.CheckChunkSane(invalidChunk), null);
+        var validChunk = new PNGConverter.Chunk();
+        validChunk.bytes = new byte[16];
+        validChunk.start = 4;
+        validChunk.length = 8;
+        validChunk.crc = 2077607535;
+        JavaAssertions.True(PNGConverter.CheckChunkSane(validChunk), null);
+        state.IHDR = invalidChunk;
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+        state.IDATs = JavaCompat.ListOf(validChunk);
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+        state.IHDR = validChunk;
+        JavaAssertions.True(PNGConverter.CheckConverterState(state), null);
+        state.IDATs = new List<PNGConverter.Chunk>();
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+        state.IDATs = JavaCompat.ListOf(validChunk);
+        JavaAssertions.True(PNGConverter.CheckConverterState(state), null);
+        state.PLTE = invalidChunk;
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+        state.PLTE = validChunk;
+        JavaAssertions.True(PNGConverter.CheckConverterState(state), null);
+        state.cHRM = invalidChunk;
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+        state.cHRM = validChunk;
+        JavaAssertions.True(PNGConverter.CheckConverterState(state), null);
+        state.tRNS = invalidChunk;
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+        state.tRNS = validChunk;
+        JavaAssertions.True(PNGConverter.CheckConverterState(state), null);
+        state.iCCP = invalidChunk;
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+        state.iCCP = validChunk;
+        JavaAssertions.True(PNGConverter.CheckConverterState(state), null);
+        state.sRGB = invalidChunk;
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+        state.sRGB = validChunk;
+        JavaAssertions.True(PNGConverter.CheckConverterState(state), null);
+        state.gAMA = invalidChunk;
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+        state.gAMA = validChunk;
+        JavaAssertions.True(PNGConverter.CheckConverterState(state), null);
+        state.IDATs = JavaCompat.AsList(validChunk, invalidChunk);
+        JavaAssertions.False(PNGConverter.CheckConverterState(state), null);
+    }
 
-  internal virtual void TestChunkSane() {
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk chunk
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk();
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane((global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Chunk)default!),
-      null);
-    chunk.bytes
-      = global::DripSharp.Runtime.JavaCompat.StringGetBytes("IHDRsomedummyvaluesDummyValuesAtEnd",
-      global::System.Text.Encoding.UTF8);
-    chunk.length = 19;
-    global::DripSharp.Testing.JavaAssertions.Equal(35, chunk.bytes.Length, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("IHDRsomedummyvalues",
-      global::DripSharp.Runtime.JavaCompat.NewString(chunk.Data,
-      global::System.Text.Encoding.UTF8), null);
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(chunk),
-      null);
-    chunk.start = 4;
-    global::DripSharp.Testing.JavaAssertions.Equal("somedummyvaluesDumm",
-      global::DripSharp.Runtime.JavaCompat.NewString(chunk.Data,
-      global::System.Text.Encoding.UTF8), null);
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(chunk),
-      null);
-    chunk.crc = unchecked(-1729802258);
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(chunk),
-      null);
-    chunk.start = 6;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(chunk),
-      null);
-    chunk.length = 60;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(chunk),
-      null);
-  }
+    internal virtual void TestChunkSane() {
+        var chunk = new PNGConverter.Chunk();
+        JavaAssertions.True(PNGConverter.CheckChunkSane((PNGConverter.Chunk)null), null);
+        chunk.bytes =
+            JavaCompat.StringGetBytes("IHDRsomedummyvaluesDummyValuesAtEnd", Encoding.UTF8);
+        chunk.length = 19;
+        JavaAssertions.Equal(35, chunk.bytes.Length, null);
+        JavaAssertions.Equal(
+            "IHDRsomedummyvalues",
+            JavaCompat.NewString(chunk.Data, Encoding.UTF8),
+            null
+        );
+        JavaAssertions.False(PNGConverter.CheckChunkSane(chunk), null);
+        chunk.start = 4;
+        JavaAssertions.Equal(
+            "somedummyvaluesDumm",
+            JavaCompat.NewString(chunk.Data, Encoding.UTF8),
+            null
+        );
+        JavaAssertions.False(PNGConverter.CheckChunkSane(chunk), null);
+        chunk.crc = -1729802258;
+        JavaAssertions.True(PNGConverter.CheckChunkSane(chunk), null);
+        chunk.start = 6;
+        JavaAssertions.False(PNGConverter.CheckChunkSane(chunk), null);
+        chunk.length = 60;
+        JavaAssertions.False(PNGConverter.CheckChunkSane(chunk), null);
+    }
 
-  internal virtual void TestCRCImpl() {
-    byte[] b1 = global::DripSharp.Runtime.JavaCompat.StringGetBytes("Hello World!",
-      global::System.Text.Encoding.UTF8);
-    global::DripSharp.Testing.JavaAssertions.Equal(472456355,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Crc(b1, 0, b1.Length), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-632335482),
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.Crc(b1, 2,
-      unchecked((b1.Length - 4))), null);
-  }
+    internal virtual void TestCRCImpl() {
+        var b1 = JavaCompat.StringGetBytes("Hello World!", Encoding.UTF8);
+        JavaAssertions.Equal(472456355, PNGConverter.Crc(b1, 0, b1.Length), null);
+        JavaAssertions.Equal(-632335482, PNGConverter.Crc(b1, 2, b1.Length - 4), null);
+    }
 
-  internal virtual void TestMapPNGRenderIntent() {
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Perceptual,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MapPNGRenderIntent(0), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.RelativeColorimetric,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MapPNGRenderIntent(1), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Saturation,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MapPNGRenderIntent(2), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.AbsoluteColorimetric,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MapPNGRenderIntent(3), null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MapPNGRenderIntent(unchecked(-1)),
-      null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MapPNGRenderIntent(4),
-      null);
-  }
+    internal virtual void TestMapPNGRenderIntent() {
+        JavaAssertions.Equal(COSName.Perceptual, PNGConverter.MapPNGRenderIntent(0), null);
+        JavaAssertions.Equal(
+            COSName.RelativeColorimetric,
+            PNGConverter.MapPNGRenderIntent(1),
+            null
+        );
+        JavaAssertions.Equal(COSName.Saturation, PNGConverter.MapPNGRenderIntent(2), null);
+        JavaAssertions.Equal(
+            COSName.AbsoluteColorimetric,
+            PNGConverter.MapPNGRenderIntent(3),
+            null
+        );
+        JavaAssertions.Null(PNGConverter.MapPNGRenderIntent(-1), null);
+        JavaAssertions.Null(PNGConverter.MapPNGRenderIntent(4), null);
+    }
 
-  internal virtual void TestImageConversionIntentIndexed() {
-    this.CheckImageConvert(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "929316.png")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_373_25_0 = null!;
-      try {
-        global::System.IO.Stream @is
-          = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverterTest),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "929316.png"));
-        global::System.Exception __dripsharpPrimary_374_26_0 = null!;
+    internal virtual void TestImageConversionIntentIndexed() {
+        CheckImageConvert(Support.TestPath("pdfbox", "929316.png"));
+        using (var doc = new PDDocument())
+        using (var @is = Support.ResourceStream(
+            typeof(PNGConverterTest),
+            Support.TestPath("pdfbox", "929316.png")
+        )) {
+            var imageBytes = IOUtils.ToByteArray(@is);
+            var pdImageXObject = PNGConverter.ConvertPNGImage(doc, imageBytes);
+            JavaAssertions.Equal(
+                COSName.Perceptual,
+                pdImageXObject.COSObject.GetItem(COSName.Intent),
+                null
+            );
+            var indexedColorspace = (PDIndexed)pdImageXObject.ColorSpace;
+            var iccColorspace = (PDICCBased)indexedColorspace.BaseColorSpace;
+            var rgbProfile = DrawingHelpers.GetIccProfile(ColorSpace.CS_sRGB);
+            var sRGB_bytes = rgbProfile.GetData();
+            JavaAssertions.Equal(sRGB_bytes, iccColorspace.PDStream.ToByteArray(), null);
+        }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1835185442_a15c53644bb77887() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
         try {
-          byte[] imageBytes = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
-          global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject pdImageXObject
-            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ConvertPNGImage(doc,
-            imageBytes);
-          global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Perceptual,
-            pdImageXObject.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Intent),
-            null);
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed indexedColorspace
-            = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed)(pdImageXObject.ColorSpace!);
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased iccColorspace
-            = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(indexedColorspace.BaseColorSpace!);
-          global::DripSharp.PdfCarton.Drawing.IccProfile rgbProfile
-            = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB);
-          byte[] sRGB_bytes = rgbProfile.GetData();
-          global::DripSharp.Testing.JavaAssertions.Equal(sRGB_bytes,
-            iccColorspace.PDStream.ToByteArray(), null);
-        } catch (global::System.Exception __dripsharpCaught_374_26_0) {
-          __dripsharpPrimary_374_26_0 = __dripsharpCaught_374_26_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_374_26_0);
+            TestCRCImpl();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2994853895_fbd3bb1255bf0e7d() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
         }
-      } catch (global::System.Exception __dripsharpCaught_373_25_0) {
-        __dripsharpPrimary_373_25_0 = __dripsharpCaught_373_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_373_25_0);
-      }
+        try {
+            TestCheckConverterState();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1835185442_a15c53644bb77887() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCRCImpl();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0550844448_1188407c271f96a2() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestChunkSane();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2994853895_fbd3bb1255bf0e7d() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCheckConverterState();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3956705506_a97516ac8eaffc77() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionGray();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0550844448_1188407c271f96a2() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestChunkSane();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2725016988_ab936f493850d64e() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionGrayAlpha();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3956705506_a97516ac8eaffc77() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionGray();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2730227685_7bde87eab1695ddb() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionGrayGamma();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2725016988_ab936f493850d64e() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionGrayAlpha();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0097592086_8ecd9203c0b12e4a() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionIntentIndexed();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2730227685_7bde87eab1695ddb() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionGrayGamma();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1651665518_a8d69b17ac66565c() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionRGB();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0097592086_8ecd9203c0b12e4a() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionIntentIndexed();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1561822511_75f7fa8786ba43fa() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionRGB16BitICC();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1651665518_a8d69b17ac66565c() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionRGB();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_4126911376_b865066f2888b6ef() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionRGBAlpha();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1561822511_75f7fa8786ba43fa() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionRGB16BitICC();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_4132122073_6a7e6354e4f82e7f() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionRGBGamma();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4126911376_b865066f2888b6ef() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionRGBAlpha();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0263224995_d4f48d83befca5c9() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionRGBIndexed();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4132122073_6a7e6354e4f82e7f() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionRGBGamma();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2596242967_3d68d64d78fed7d9() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionRGBIndexedAlpha1Bit();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0263224995_d4f48d83befca5c9() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionRGBIndexed();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2596272758_b842b4f0c7074889() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionRGBIndexedAlpha2Bit();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2596242967_3d68d64d78fed7d9() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionRGBIndexedAlpha1Bit();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2596332340_19d1aa7915ec0ae2() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionRGBIndexedAlpha4Bit();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2596272758_b842b4f0c7074889() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionRGBIndexedAlpha2Bit();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2596451504_3b621d3db7129fe8() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestImageConversionRGBIndexedAlpha8Bit();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2596332340_19d1aa7915ec0ae2() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionRGBIndexedAlpha4Bit();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1023563729_986c378992c0ca3d() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestMapPNGRenderIntent();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2596451504_3b621d3db7129fe8() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestImageConversionRGBIndexedAlpha8Bit();
-    } finally {
+    static readonly bool __UpstreamBeforeAll;
+
+    static bool __RunUpstreamBeforeAll() {
+        Setup();
+        return true;
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1023563729_986c378992c0ca3d() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestMapPNGRenderIntent();
-    } finally {
+    static PNGConverterTest() {
+        PARENTDIR =
+            Support.TestFile(Support.TestPath("pdfbox", "target/test-output/graphics/graphics"));
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
     }
-  }
-
-  private static readonly bool __UpstreamBeforeAll;
-
-  private static bool __RunUpstreamBeforeAll() {
-    Setup();
-    return true;
-  }
-
-  static PNGConverterTest() {
-    PARENTDIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output/graphics/graphics"));
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
 }

@@ -4,19 +4,14 @@
 #nullable enable
 
 using System;
-using System.Runtime.InteropServices;
-using System.Threading;
-using SkiaSharp;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Drawing;
 
 #pragma warning disable CS0618 // SKPath stays mutable while a path is built.
 
-public class Point2D
-{
-    public Point2D(double x, double y)
-    {
+public class Point2D {
+    public Point2D(double x, double y) {
         X = x;
         Y = y;
     }
@@ -24,21 +19,18 @@ public class Point2D
     public virtual double X { get; protected set; }
     public virtual double Y { get; protected set; }
 
-    public virtual void SetLocation(Point2D point)
-    {
+    public virtual void SetLocation(Point2D point) {
         ArgumentNullException.ThrowIfNull(point);
         X = point.X;
         Y = point.Y;
     }
 
-    public virtual void SetLocation(double x, double y)
-    {
+    public virtual void SetLocation(double x, double y) {
         X = x;
         Y = y;
     }
 
-    public double Distance(Point2D point)
-    {
+    public double Distance(Point2D point) {
         ArgumentNullException.ThrowIfNull(point);
         var dx = X - point.X;
         var dy = Y - point.Y;
@@ -46,48 +38,38 @@ public class Point2D
     }
 }
 
-internal class PixelPoint : Point2D, IEquatable<PixelPoint>
-{
-    public PixelPoint(int x, int y)
-        : base(x, y)
-    {
+class PixelPoint : Point2D, IEquatable<PixelPoint> {
+    public PixelPoint(int x, int y) : base(x, y) {
         IntX = x;
         IntY = y;
     }
 
     public int IntX { get; set; }
     public int IntY { get; set; }
-    public override double X
-    {
+    public override double X {
         get => IntX;
         protected set => IntX = RoundCoordinate(value);
     }
-    public override double Y
-    {
+    public override double Y {
         get => IntY;
         protected set => IntY = RoundCoordinate(value);
     }
 
-    public override void SetLocation(Point2D point)
-    {
+    public override void SetLocation(Point2D point) {
         ArgumentNullException.ThrowIfNull(point);
         SetLocation(point.X, point.Y);
     }
 
-    public override void SetLocation(double x, double y)
-    {
+    public override void SetLocation(double x, double y) {
         IntX = RoundCoordinate(x);
         IntY = RoundCoordinate(y);
     }
 
-    public bool Equals(PixelPoint? other) =>
-        other is not null && IntX == other.IntX && IntY == other.IntY;
+    public bool Equals(PixelPoint? other) => other is not null && IntX == other.IntX && IntY == other.IntY;
 
-    public override bool Equals(object? other) =>
-        other is PixelPoint point && Equals(point);
+    public override bool Equals(object? other) => other is PixelPoint point && Equals(point);
 
-    public override int GetHashCode() => unchecked(IntX * 397 ^ IntY);
+    public override int GetHashCode() => IntX * 397 ^ IntY;
 
-    private static int RoundCoordinate(double value) =>
-        checked((int)Math.Floor(value + 0.5d));
+    static int RoundCoordinate(double value) => checked((int)Math.Floor(value + 0.5d));
 }

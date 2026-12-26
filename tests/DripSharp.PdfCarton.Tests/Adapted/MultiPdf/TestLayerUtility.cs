@@ -2,235 +2,176 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.PdfWriter.Compress;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Graphics.OptionalContent;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.PdfCarton.Util;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+using SkiaSharp;
+
 namespace DripSharp.PdfCarton.MultiPdf;
 
 public class TestLayerUtility {
-  private static readonly global::DripSharp.Runtime.JavaFile TESTRESULTSDIR;
+    static readonly JavaFile TESTRESULTSDIR;
 
-  internal static void SetUp() {
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.MultiPdf.TestLayerUtility.TESTRESULTSDIR);
-  }
-
-  internal virtual void TestLayerImport() {
-    global::DripSharp.Runtime.JavaFile mainPDF = this.CreateMainPDF();
-    global::DripSharp.Runtime.JavaFile overlay1 = this.CreateOverlay1();
-    global::DripSharp.Runtime.JavaFile targetFile
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.TestLayerUtility.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "text-with-form-overlay.pdf")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument targetDoc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(mainPDF);
-      global::System.Exception __dripsharpPrimary_73_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument overlay1Doc
-          = global::DripSharp.PdfCarton.Loader.LoadPDF(overlay1);
-        global::System.Exception __dripsharpPrimary_74_28_0 = null!;
-        try {
-          global::DripSharp.Testing.JavaAssertions.Equal(1.4F, targetDoc.Version, null);
-          global::DripSharp.PdfCarton.MultiPdf.LayerUtility layerUtil
-            = new global::DripSharp.PdfCarton.MultiPdf.LayerUtility(targetDoc);
-          global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject form
-            = layerUtil.ImportPageAsForm(overlay1Doc, 0);
-          global::DripSharp.PdfCarton.PdModel.PDPage targetPage = targetDoc.GetPage(0);
-          layerUtil.WrapInSaveRestore(targetPage);
-          global::SkiaSharp.SKMatrix at = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Identity();
-          layerUtil.AppendFormAsLayer(targetPage, form, at,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "overlay"));
-          global::DripSharp.Testing.JavaAssertions.Equal(1.5F, targetDoc.Version, null);
-          targetDoc.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(targetFile)),
-            global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.NoCompression);
-          global::DripSharp.Testing.JavaAssertions.Equal(1.5F, targetDoc.Version, null);
-        } catch (global::System.Exception __dripsharpCaught_74_28_0) {
-          __dripsharpPrimary_74_28_0 = __dripsharpCaught_74_28_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(overlay1Doc,
-            __dripsharpPrimary_74_28_0);
-        }
-      } catch (global::System.Exception __dripsharpCaught_73_25_0) {
-        __dripsharpPrimary_73_25_0 = __dripsharpCaught_73_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(targetDoc, __dripsharpPrimary_73_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(targetFile);
-      global::System.Exception __dripsharpPrimary_90_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.DocumentCatalog;
-        global::DripSharp.Testing.JavaAssertions.Equal(1.5F, doc.Version, null);
-        global::DripSharp.PdfCarton.PdModel.PDPage page = doc.GetPage(0);
-        global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup ocg
-          = (global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup)(page.Resources.GetProperties(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "oc1")))!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(ocg, null);
-        global::DripSharp.Testing.JavaAssertions.Equal("overlay", ocg.Name, null);
-        global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties ocgs
-          = catalog.OCProperties;
-        global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup overlay
-          = ocgs.GetGroup(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "overlay"));
-        global::DripSharp.Testing.JavaAssertions.Equal(ocg.Name, overlay.Name, null);
-        new global::DripSharp.PdfCarton.MultiPdf.LayerUtility(doc).ImportPageAsForm(doc, 0);
-      } catch (global::System.Exception __dripsharpCaught_90_25_0) {
-        __dripsharpPrimary_90_25_0 = __dripsharpCaught_90_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_90_25_0);
-      }
+    internal static void SetUp() {
+        Support.Mkdirs(TESTRESULTSDIR);
     }
-  }
 
-  private global::DripSharp.Runtime.JavaFile CreateMainPDF() {
-    global::DripSharp.Runtime.JavaFile targetFile
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.TestLayerUtility.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "text-doc.pdf")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_115_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page
-          = new global::DripSharp.PdfCarton.PdModel.PDPage();
-        doc.AddPage(page);
-        global::DripSharp.PdfCarton.PdModel.PDResources resources = page.Resources;
-        if ((resources == default!)) {
-          resources = new global::DripSharp.PdfCarton.PdModel.PDResources();
-          page.Resources = resources;
+    internal virtual void TestLayerImport() {
+        var mainPDF = CreateMainPDF();
+        var overlay1 = CreateOverlay1();
+        var targetFile = JavaCompat.NewJavaFile(
+            TESTRESULTSDIR,
+            Support.TestPath("pdfbox", "text-with-form-overlay.pdf")
+        );
+        using (var targetDoc = Loader.LoadPDF(mainPDF))
+        using (var overlay1Doc = Loader.LoadPDF(overlay1)) {
+            JavaAssertions.Equal(1.4F, targetDoc.Version, null);
+            var layerUtil = new LayerUtility(targetDoc);
+            var form = layerUtil.ImportPageAsForm(overlay1Doc, 0);
+            var targetPage = targetDoc.GetPage(0);
+            layerUtil.WrapInSaveRestore(targetPage);
+            var at = DrawingHelpers.Identity();
+            layerUtil.AppendFormAsLayer(targetPage, form, at, "overlay");
+            JavaAssertions.Equal(1.5F, targetDoc.Version, null);
+            targetDoc.Save(
+                Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(targetFile)),
+                CompressParameters.NoCompression
+            );
+            JavaAssertions.Equal(1.5F, targetDoc.Version, null);
         }
-        string[] text
-          = new string[] { "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer fermentum lacus in eros",
-          "condimentum eget tristique risus viverra. Sed ac sem et lectus ultrices placerat. Nam",
-          "fringilla tincidunt nulla id euismod. Vivamus eget mauris dui. Mauris luctus ullamcorper",
-          "leo, et laoreet diam suscipit et. Nulla viverra commodo sagittis. Integer vitae rhoncus velit.",
-          "Mauris porttitor ipsum in est sagittis non luctus purus molestie. Sed placerat aliquet",
-        "vulputate." }; {
-          global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
-            = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(doc, page,
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Overwrite, false);
-          global::System.Exception __dripsharpPrimary_136_38_0 = null!;
-          try {
-            global::DripSharp.PdfCarton.PdModel.Font.PDFont font
-              = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBold);
-            contentStream.BeginText();
-            contentStream.NewLineAtOffset((float)(50), (float)(720));
-            contentStream.SetFont(font, (float)(14));
-            contentStream.ShowText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              "Simple test document with text."));
-            contentStream.EndText();
-            font
-              = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica);
-            contentStream.BeginText();
-            int fontSize = 12;
-            contentStream.SetFont(font, (float)(fontSize));
-            contentStream.NewLineAtOffset((float)(50), (float)(700));
-            foreach (string line in text) {
-              contentStream.NewLineAtOffset((float)(0), (unchecked(-fontSize) * 1.2F));
-              contentStream.ShowText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                line));
+
+        using (var doc = Loader.LoadPDF(targetFile)) {
+            var catalog = doc.DocumentCatalog;
+            JavaAssertions.Equal(1.5F, doc.Version, null);
+            var page = doc.GetPage(0);
+            var ocg =
+                (PDOptionalContentGroup)page.Resources.GetProperties(COSName.GetPDFName("oc1"));
+            JavaAssertions.NotNull(ocg, null);
+            JavaAssertions.Equal("overlay", ocg.Name, null);
+            var ocgs = catalog.OCProperties;
+            var overlay = ocgs.GetGroup("overlay");
+            JavaAssertions.Equal(ocg.Name, overlay.Name, null);
+            new LayerUtility(doc).ImportPageAsForm(doc, 0);
+        }
+    }
+
+    JavaFile CreateMainPDF() {
+        var targetFile =
+            JavaCompat.NewJavaFile(TESTRESULTSDIR, Support.TestPath("pdfbox", "text-doc.pdf"));
+        using (var doc = new PDDocument()) {
+            var page = new PDPage();
+            doc.AddPage(page);
+            var resources = page.Resources;
+            if (resources == null) {
+                resources = new PDResources();
+                page.Resources = resources;
             }
-            contentStream.EndText();
-          } catch (global::System.Exception __dripsharpCaught_136_38_0) {
-            __dripsharpPrimary_136_38_0 = __dripsharpCaught_136_38_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(contentStream,
-              __dripsharpPrimary_136_38_0);
-          }
+            var text = new string[] {
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer fermentum lacus in eros",
+                "condimentum eget tristique risus viverra. Sed ac sem et lectus ultrices placerat. Nam",
+                "fringilla tincidunt nulla id euismod. Vivamus eget mauris dui. Mauris luctus ullamcorper",
+                "leo, et laoreet diam suscipit et. Nulla viverra commodo sagittis. Integer vitae rhoncus velit.",
+                "Mauris porttitor ipsum in est sagittis non luctus purus molestie. Sed placerat aliquet",
+                "vulputate.",
+            };
+            using (var contentStream = new PDPageContentStream(
+                doc,
+                page,
+                PDPageContentStream.AppendMode.Overwrite,
+                false
+            )) {
+                PDFont font = new PDType1Font(Standard14Fonts.FontName.HelveticaBold);
+                contentStream.BeginText();
+                contentStream.NewLineAtOffset(50, 720);
+                contentStream.SetFont(font, 14);
+                contentStream.ShowText(
+                    Support.TestPath("pdfbox", "Simple test document with text.")
+                );
+                contentStream.EndText();
+                font = new PDType1Font(Standard14Fonts.FontName.Helvetica);
+                contentStream.BeginText();
+                int fontSize = 12;
+                contentStream.SetFont(font, fontSize);
+                contentStream.NewLineAtOffset(50, 700);
+                foreach (var line in text) {
+                    contentStream.NewLineAtOffset(0, -fontSize * 1.2F);
+                    contentStream.ShowText(Support.TestPath("pdfbox", line));
+                }
+                contentStream.EndText();
+            }
+            doc.Save(
+                Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(targetFile)),
+                CompressParameters.NoCompression
+            );
         }
-        doc.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(targetFile)),
-          global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.NoCompression);
-      } catch (global::System.Exception __dripsharpCaught_115_25_0) {
-        __dripsharpPrimary_115_25_0 = __dripsharpCaught_115_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_115_25_0);
-      }
+        return targetFile;
     }
-    return targetFile;
-  }
 
-  private global::DripSharp.Runtime.JavaFile CreateOverlay1() {
-    global::DripSharp.Runtime.JavaFile targetFile
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.TestLayerUtility.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "overlay1.pdf")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_166_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page
-          = new global::DripSharp.PdfCarton.PdModel.PDPage();
-        doc.AddPage(page);
-        global::DripSharp.PdfCarton.PdModel.PDResources resources = page.Resources;
-        if ((resources == default!)) {
-          resources = new global::DripSharp.PdfCarton.PdModel.PDResources();
-          page.Resources = resources;
-        } {
-          global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
-            = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(doc, page,
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Overwrite, false);
-          global::System.Exception __dripsharpPrimary_178_38_0 = null!;
-          try {
-            global::DripSharp.PdfCarton.PdModel.Font.PDFont font
-              = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.HelveticaBold);
-            contentStream.SetNonStrokingColor((global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.LightGray);
-            contentStream.BeginText();
-            float fontSize = 96;
-            contentStream.SetFont(font, fontSize);
-            string text = "OVERLAY";
-            global::DripSharp.PdfCarton.PdModel.Common.PDRectangle crop = page.CropBox;
-            float cx = ((float)(crop.Width) / (float)2.0F);
-            float cy = ((float)(crop.Height) / (float)2.0F);
-            global::DripSharp.PdfCarton.Util.Matrix transform
-              = new global::DripSharp.PdfCarton.Util.Matrix();
-            transform.Translate(cx, cy);
-            transform.Rotate(global::DripSharp.Runtime.JavaCompat.ToRadians((double)(45)));
-            transform.Translate((float)(unchecked(-190)), (float)(0));
-            contentStream.SetTextMatrix(transform);
-            contentStream.ShowText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              text));
-            contentStream.EndText();
-          } catch (global::System.Exception __dripsharpCaught_178_38_0) {
-            __dripsharpPrimary_178_38_0 = __dripsharpCaught_178_38_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(contentStream,
-              __dripsharpPrimary_178_38_0);
-          }
+    JavaFile CreateOverlay1() {
+        var targetFile =
+            JavaCompat.NewJavaFile(TESTRESULTSDIR, Support.TestPath("pdfbox", "overlay1.pdf"));
+        using (var doc = new PDDocument()) {
+            var page = new PDPage();
+            doc.AddPage(page);
+            var resources = page.Resources;
+            if (resources == null) {
+                resources = new PDResources();
+                page.Resources = resources;
+            }
+            using (var contentStream = new PDPageContentStream(
+                doc,
+                page,
+                PDPageContentStream.AppendMode.Overwrite,
+                false
+            )) {
+                PDFont font = new PDType1Font(Standard14Fonts.FontName.HelveticaBold);
+                contentStream.SetNonStrokingColor((RgbColor)SKColors.LightGray);
+                contentStream.BeginText();
+                float fontSize = 96;
+                contentStream.SetFont(font, fontSize);
+                string text = "OVERLAY";
+                var crop = page.CropBox;
+                var cx = crop.Width / 2.0F;
+                var cy = crop.Height / 2.0F;
+                var transform = new Matrix();
+                transform.Translate(cx, cy);
+                transform.Rotate(JavaCompat.ToRadians(45));
+                transform.Translate(-190, 0);
+                contentStream.SetTextMatrix(transform);
+                contentStream.ShowText(Support.TestPath("pdfbox", text));
+                contentStream.EndText();
+            }
+            doc.Save(Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(targetFile)));
         }
-        doc.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(targetFile)));
-      } catch (global::System.Exception __dripsharpCaught_166_25_0) {
-        __dripsharpPrimary_166_25_0 = __dripsharpCaught_166_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_166_25_0);
-      }
+        return targetFile;
     }
-    return targetFile;
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3665586276_399ccdae18e81742() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestLayerImport();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3665586276_399ccdae18e81742() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestLayerImport();
+        } finally { }
     }
-  }
 
-  private static readonly bool __UpstreamBeforeAll;
+    static readonly bool __UpstreamBeforeAll;
 
-  private static bool __RunUpstreamBeforeAll() {
-    SetUp();
-    return true;
-  }
+    static bool __RunUpstreamBeforeAll() {
+        SetUp();
+        return true;
+    }
 
-  static TestLayerUtility() {
-    TESTRESULTSDIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output"));
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
+    static TestLayerUtility() {
+        TESTRESULTSDIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    }
 }

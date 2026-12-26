@@ -2,28 +2,25 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Cos;
 
 public class COSDocumentTest {
-  internal virtual void TestPDFBox6132() {
-    global::DripSharp.PdfCarton.Cos.COSDocument document
-      = new global::DripSharp.PdfCarton.Cos.COSDocument();
-    global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-      long> xrefTable
-      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-      long>();
-    global::DripSharp.Runtime.JavaCompat.MapPut(xrefTable, default!, 10L);
-    document.AddXRefTable(xrefTable);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::System.Array.Empty<object>(),
-      document.GetObjectsByType(global::DripSharp.PdfCarton.Cos.COSName.T), null);
-    global::DripSharp.Testing.JavaAssertions.Null(document.GetLinearizedDictionary(), null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_1724633989_28668cdca7cc80f9() {
-    try {
-      this.TestPDFBox6132();
-    } finally {
+    internal virtual void TestPDFBox6132() {
+        var document = new COSDocument();
+        IDictionary<COSObjectKey, long> xrefTable = JavaCompat.NewJavaDictionary<COSObjectKey, long>();
+        xrefTable[null] = 10L;
+        document.AddXRefTable(xrefTable);
+        JavaAssertions.Equal(Array.Empty<object>(), document.GetObjectsByType(COSName.T), null);
+        JavaAssertions.Null(document.GetLinearizedDictionary(), null);
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_1724633989_28668cdca7cc80f9() {
+        try {
+            TestPDFBox6132();
+        } finally { }
+    }
 }

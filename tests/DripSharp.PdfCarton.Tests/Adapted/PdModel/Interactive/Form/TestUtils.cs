@@ -2,20 +2,31 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.PdfParser;
+using DripSharp.Runtime;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class TestUtils {
-  public static global::System.Collections.Generic.IList<string> GetStringsFromStream(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field) {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-      = global::DripSharp.Runtime.JavaCompat.ListGet(field.Widgets, 0);
-    global::DripSharp.PdfCarton.PdfParser.PDFStreamParser parser
-      = new global::DripSharp.PdfCarton.PdfParser.PDFStreamParser(widget.GetNormalAppearanceStream());
-    global::System.Collections.Generic.IList<object> tokens = parser.Parse();
-    return global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(tokens),
-      (value0) => typeof(global::DripSharp.PdfCarton.Cos.COSString).IsInstanceOfType(value0)),
-      (value0)
-      => global::DripSharp.Runtime.JavaCompat.ClassCast<global::DripSharp.PdfCarton.Cos.COSString>(typeof(global::DripSharp.PdfCarton.Cos.COSString),
-      value0)), (value0) => value0.String), (value0)
-      => global::DripSharp.Runtime.JavaCompat.StringTrim(value0)));
-  }
+    public static IList<string> GetStringsFromStream(PDField field) {
+        var widget = field.Widgets[0];
+        var parser = new PDFStreamParser(widget.GetNormalAppearanceStream());
+        var tokens = parser.Parse();
+        return JavaCompat.ToListValues(
+            JavaCompat.Map(
+                JavaCompat.Map(
+                    JavaCompat.Map(
+                        JavaCompat.StreamFilter(
+                            JavaCompat.Stream(tokens),
+                            (value0) => typeof(COSString).IsInstanceOfType(value0)
+                        ),
+                        (value0) => JavaCompat.ClassCast<COSString>(typeof(COSString), value0)
+                    ),
+                    (value0) => value0.String
+                ),
+                (value0) => JavaCompat.StringTrim(value0)
+            )
+        );
+    }
 }

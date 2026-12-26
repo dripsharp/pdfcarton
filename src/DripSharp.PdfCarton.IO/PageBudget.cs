@@ -12,18 +12,16 @@ namespace DripSharp.PdfCarton;
 /// of what it returns; anything that can take long calls <see cref="Check"/> as it goes.
 /// Outside a page, <see cref="Check"/> does nothing.
 /// </summary>
-internal static class PageBudget
-{
-    [ThreadStatic] private static State? current;
+static class PageBudget {
+    [ThreadStatic]
+    static State? current;
 
     /// <summary>
     /// Starts the clock, or joins the page this thread is already working on.
     /// </summary>
-    internal static Scope Begin()
-    {
+    internal static Scope Begin() {
         var state = current ??= new State();
-        if (state.Depth++ == 0)
-        {
+        if (state.Depth++ == 0) {
             state.Start = Environment.TickCount;
             state.Allowed = PdfCartonSettings.AllowedPageMilliseconds;
             state.Exceeded = false;
@@ -32,17 +30,18 @@ internal static class PageBudget
     }
 
     /// <summary>Throws once the page has taken longer than allowed, and again on every later call.</summary>
-    internal static void Check()
-    {
+    internal static void Check() {
         var state = current;
-        if (state != null && state.Depth > 0
-            && unchecked((uint)(Environment.TickCount - state.Start)) > state.Allowed)
+        if (state != null
+            && state.Depth > 0
+            && (uint)(Environment.TickCount - state.Start) > state.Allowed
+        ) {
             throw state.Exceed();
+        }
     }
 
-    internal readonly struct Scope : IDisposable
-    {
-        private readonly State state;
+    internal readonly struct Scope : IDisposable {
+        readonly State state;
 
         internal Scope(State state) => this.state = state;
 
@@ -50,30 +49,31 @@ internal static class PageBudget
         /// Call when the work is done. A damaged font or image is often skipped by catching
         /// whatever it throws, which must not turn a page that ran out of time into a result.
         /// </summary>
-        internal void Complete()
-        {
-            if (state.Exceeded)
+        internal void Complete() {
+            if (state.Exceeded) {
                 throw state.Exceed();
+            }
         }
 
         public void Dispose() => state.Depth--;
     }
 
-    internal sealed class State
-    {
+    internal sealed class State {
         internal int Depth;
         internal int Start;
         internal uint Allowed;
         internal bool Exceeded;
 
-        internal IOException Exceed()
-        {
+        internal IOException Exceed() {
             Exceeded = true;
-            return new PageLimitException(FormattableString.Invariant(
-                $"Page took longer than the limit of {Allowed / 1000.0} seconds; raise {nameof(PdfCartonSettings)}.{nameof(PdfCartonSettings.MaxPageTime)} to allow it."));
+            return new PageLimitException(
+                FormattableString.Invariant(
+                    $"Page took longer than the limit of {Allowed / 1000.0} seconds; raise {nameof(PdfCartonSettings)}.{nameof(PdfCartonSettings.MaxPageTime)} to allow it."
+                )
+            );
         }
     }
 }
 
 /// <summary>Ends the page, unlike <see cref="LimitExceededException"/>, which leaves something out.</summary>
-internal sealed class PageLimitException(string message) : IOException(message);
+sealed class PageLimitException(string message) : IOException(message);

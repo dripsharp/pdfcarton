@@ -2,386 +2,396 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.Rendering;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
 public class PDInlineImageTest {
-  private static readonly global::DripSharp.Runtime.JavaFile TESTRESULTSDIR;
+    static readonly JavaFile TESTRESULTSDIR;
 
-  internal static void SetUp() {
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR);
-  }
+    internal static void SetUp() {
+        Support.Mkdirs(TESTRESULTSDIR);
+    }
 
-  internal virtual void TestInlineImage() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Im, true);
-    int width = 31;
-    int height = 27;
-    dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.W, width);
-    dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.H, height);
-    dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Bpc, 1);
-    int rowbytes = global::DripSharp.Runtime.JavaCompat.IntegralDivide(width, 8);
-    if ((unchecked((rowbytes * 8)) < width)) {
-      ++rowbytes;
-    }
-    int datalen = unchecked((rowbytes * height));
-    byte[] data = new byte[datalen];
-    for (int i = 0; (i < datalen); ++i) {
-      data[i]
-        = unchecked((byte)(((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(global::DripSharp.Runtime.JavaCompat.IntegralDivide(i,
-        4), 2) == 0)
-        ? ((sbyte)(unchecked((byte)(global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        "10101010"), 2))))) : 0)));
-    }
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage inlineImage1
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(dict, data,
-      (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
-    global::DripSharp.Testing.JavaAssertions.True(inlineImage1.IsStencil, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(width, inlineImage1.Width, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(height, inlineImage1.Height, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, inlineImage1.BitsPerComponent, null);
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict2
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    dict2.AddAll(dict);
-    global::DripSharp.PdfCarton.Cos.COSArray decodeArray
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    decodeArray.Add(global::DripSharp.PdfCarton.Cos.COSInteger.One);
-    decodeArray.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
-    dict2.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Decode, decodeArray);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage inlineImage2
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(dict2, data,
-      (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
-    global::DripSharp.PdfCarton.Drawing.IPaint paint
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ColorFromComponents(0, 0, 0);
-    global::DripSharp.PdfCarton.Drawing.Bitmap stencilImage
-      = inlineImage1.GetStencilImage(paint);
-    global::DripSharp.Testing.JavaAssertions.Equal(width,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(stencilImage), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(height,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(stencilImage), null);
-    global::DripSharp.PdfCarton.Drawing.Bitmap stencilImage2
-      = inlineImage2.GetStencilImage(paint);
-    global::DripSharp.Testing.JavaAssertions.Equal(width,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(stencilImage2), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(height,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(stencilImage2), null);
-    global::DripSharp.PdfCarton.Drawing.Bitmap image1 = inlineImage1.Image;
-    global::DripSharp.Testing.JavaAssertions.Equal(width,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image1), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(height,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image1), null);
-    global::DripSharp.PdfCarton.Drawing.Bitmap image2 = inlineImage2.Image;
-    global::DripSharp.Testing.JavaAssertions.Equal(width,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image2), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(height,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image2), null);
-    bool writeOk = global::DripSharp.PdfCarton.Tests.Support.WriteImage(image1,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR,
-      "/inline-grid1.png"))));
-    global::DripSharp.Testing.JavaAssertions.True(writeOk, null);
-    global::DripSharp.PdfCarton.Drawing.Bitmap bim1
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR,
-      "/inline-grid1.png"))));
-    global::DripSharp.Testing.JavaAssertions.NotNull(bim1, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(width,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim1), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(height,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim1), null);
-    writeOk = global::DripSharp.PdfCarton.Tests.Support.WriteImage(image2,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "png"),
-      global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR,
-      "/inline-grid2.png"))));
-    global::DripSharp.Testing.JavaAssertions.True(writeOk, null);
-    global::DripSharp.PdfCarton.Drawing.Bitmap bim2
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR,
-      "/inline-grid2.png"))));
-    global::DripSharp.Testing.JavaAssertions.NotNull(bim2, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(width,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim2), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(height,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim2), null);
-    for (int x__140_18 = 0; (x__140_18 < width); ++x__140_18) {
-      for (int y__142_22 = 0; (y__142_22 < height); ++y__142_22) {
-        if (((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(x__140_18, 2) == 0)
-          && (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(y__142_22, 2) == 0))) {
-          global::DripSharp.Testing.JavaAssertions.Equal(16777215,
-            (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(bim1, x__140_18,
-            y__142_22) & 16777215), null);
-        } else {
-          global::DripSharp.Testing.JavaAssertions.Equal(0,
-            (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(bim1, x__140_18,
-            y__142_22) & 16777215), null);
+    internal virtual void TestInlineImage() {
+        var dict = new COSDictionary();
+        dict.SetBoolean(COSName.Im, true);
+        int width = 31;
+        int height = 27;
+        dict.SetInt(COSName.W, width);
+        dict.SetInt(COSName.H, height);
+        dict.SetInt(COSName.Bpc, 1);
+        var rowbytes = width / 8;
+        if (rowbytes * 8 < width) {
+            ++rowbytes;
         }
-      }
-    }
-    for (int x__156_18 = 0; (x__156_18 < width); ++x__156_18) {
-      for (int y__158_22 = 0; (y__158_22 < height); ++y__158_22) {
-        if (((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(x__156_18, 2) == 0)
-          && (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(y__158_22, 2) == 0))) {
-          global::DripSharp.Testing.JavaAssertions.Equal(0,
-            (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(bim2, x__156_18,
-            y__158_22) & 16777215), null);
-        } else {
-          global::DripSharp.Testing.JavaAssertions.Equal(16777215,
-            (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(bim2, x__156_18,
-            y__158_22) & 16777215), null);
+        var datalen = rowbytes * height;
+        var data = new byte[datalen];
+        for (int i = 0; i < datalen; ++i) {
+            data[i] =
+                (byte)(((i / 4) % 2) == 0 ? (sbyte)(byte)JavaCompat.ParseInt("10101010", 2) : 0);
         }
-      }
-    }
-    global::DripSharp.Runtime.JavaFile pdfFile
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImageTest.TESTRESULTSDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "inline.pdf")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__173_25
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_173_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page
-          = new global::DripSharp.PdfCarton.PdModel.PDPage();
-        document__173_25.AddPage(page); {
-          global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
-            = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document__173_25, page,
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append, false);
-          global::System.Exception __dripsharpPrimary_177_38_0 = null!;
-          try {
-            contentStream.DrawImage(inlineImage1, (float)(150), (float)(400));
-            contentStream.DrawImage(inlineImage1, (float)(150), (float)(500),
-              (float)(unchecked((inlineImage1.Width * 2))),
-              (float)(unchecked((inlineImage1.Height * 2))));
-            contentStream.DrawImage(inlineImage1, (float)(150), (float)(600),
-              (float)(unchecked((inlineImage1.Width * 4))),
-              (float)(unchecked((inlineImage1.Height * 4))));
-            contentStream.DrawImage(inlineImage2, (float)(350), (float)(400));
-            contentStream.DrawImage(inlineImage2, (float)(350), (float)(500),
-              (float)(unchecked((inlineImage2.Width * 2))),
-              (float)(unchecked((inlineImage2.Height * 2))));
-            contentStream.DrawImage(inlineImage2, (float)(350), (float)(600),
-              (float)(unchecked((inlineImage2.Width * 4))),
-              (float)(unchecked((inlineImage2.Height * 4))));
-          } catch (global::System.Exception __dripsharpCaught_177_38_0) {
-            __dripsharpPrimary_177_38_0 = __dripsharpCaught_177_38_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(contentStream,
-              __dripsharpPrimary_177_38_0);
-          }
+        var inlineImage1 = new PDInlineImage(dict, data, (PDResources)null);
+        JavaAssertions.True(inlineImage1.IsStencil, null);
+        JavaAssertions.Equal(width, inlineImage1.Width, null);
+        JavaAssertions.Equal(height, inlineImage1.Height, null);
+        JavaAssertions.Equal(1, inlineImage1.BitsPerComponent, null);
+        var dict2 = new COSDictionary();
+        dict2.AddAll(dict);
+        var decodeArray = new COSArray();
+        decodeArray.Add(COSInteger.One);
+        decodeArray.Add(COSInteger.Zero);
+        dict2.SetItem(COSName.Decode, decodeArray);
+        var inlineImage2 = new PDInlineImage(dict2, data, (PDResources)null);
+        IPaint paint = DrawingHelpers.ColorFromComponents(0, 0, 0);
+        var stencilImage = inlineImage1.GetStencilImage(paint);
+        JavaAssertions.Equal(width, DrawingHelpers.GetImageWidth(stencilImage), null);
+        JavaAssertions.Equal(height, DrawingHelpers.GetImageHeight(stencilImage), null);
+        var stencilImage2 = inlineImage2.GetStencilImage(paint);
+        JavaAssertions.Equal(width, DrawingHelpers.GetImageWidth(stencilImage2), null);
+        JavaAssertions.Equal(height, DrawingHelpers.GetImageHeight(stencilImage2), null);
+        var image1 = inlineImage1.Image;
+        JavaAssertions.Equal(width, DrawingHelpers.GetImageWidth(image1), null);
+        JavaAssertions.Equal(height, DrawingHelpers.GetImageHeight(image1), null);
+        var image2 = inlineImage2.Image;
+        JavaAssertions.Equal(width, DrawingHelpers.GetImageWidth(image2), null);
+        JavaAssertions.Equal(height, DrawingHelpers.GetImageHeight(image2), null);
+        var writeOk = Support.WriteImage(
+            image1,
+            "png",
+            Support.TestFile(
+                Support.TestPath(
+                    "pdfbox",
+                    $"{JavaCompat.StringValueOf(TESTRESULTSDIR)}/inline-grid1.png"
+                )
+            )
+        );
+        JavaAssertions.True(writeOk, null);
+        var bim1 = DrawingHelpers.ReadImage(
+            Support.TestFile(
+                Support.TestPath(
+                    "pdfbox",
+                    $"{JavaCompat.StringValueOf(TESTRESULTSDIR)}/inline-grid1.png"
+                )
+            )
+        );
+        JavaAssertions.NotNull(bim1, null);
+        JavaAssertions.Equal(width, DrawingHelpers.GetImageWidth(bim1), null);
+        JavaAssertions.Equal(height, DrawingHelpers.GetImageHeight(bim1), null);
+        writeOk = Support.WriteImage(
+            image2,
+            "png",
+            Support.TestFile(
+                Support.TestPath(
+                    "pdfbox",
+                    $"{JavaCompat.StringValueOf(TESTRESULTSDIR)}/inline-grid2.png"
+                )
+            )
+        );
+        JavaAssertions.True(writeOk, null);
+        var bim2 = DrawingHelpers.ReadImage(
+            Support.TestFile(
+                Support.TestPath(
+                    "pdfbox",
+                    $"{JavaCompat.StringValueOf(TESTRESULTSDIR)}/inline-grid2.png"
+                )
+            )
+        );
+        JavaAssertions.NotNull(bim2, null);
+        JavaAssertions.Equal(width, DrawingHelpers.GetImageWidth(bim2), null);
+        JavaAssertions.Equal(height, DrawingHelpers.GetImageHeight(bim2), null);
+        for (int x = 0; x < width; ++x) {
+            for (int y = 0; y < height; ++y) {
+                if ((x % 2) == 0 && (y % 2) == 0) {
+                    JavaAssertions.Equal(
+                        16777215,
+                        DrawingHelpers.GetRgb(bim1, x, y) & 16777215,
+                        null
+                    );
+                } else {
+                    JavaAssertions.Equal(0, DrawingHelpers.GetRgb(bim1, x, y) & 16777215, null);
+                }
+            }
         }
-        document__173_25.Save(pdfFile);
-      } catch (global::System.Exception __dripsharpCaught_173_25_0) {
-        __dripsharpPrimary_173_25_0 = __dripsharpCaught_173_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__173_25,
-          __dripsharpPrimary_173_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__189_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
-      global::System.Exception __dripsharpPrimary_189_25_0 = null!;
-      try {
-        new global::DripSharp.PdfCarton.Rendering.PDFRenderer(document__189_25).RenderImage(0);
-      } catch (global::System.Exception __dripsharpCaught_189_25_0) {
-        __dripsharpPrimary_189_25_0 = __dripsharpCaught_189_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__189_25,
-          __dripsharpPrimary_189_25_0);
-      }
+        for (int x = 0; x < width; ++x) {
+            for (int y = 0; y < height; ++y) {
+                if ((x % 2) == 0 && (y % 2) == 0) {
+                    JavaAssertions.Equal(0, DrawingHelpers.GetRgb(bim2, x, y) & 16777215, null);
+                } else {
+                    JavaAssertions.Equal(
+                        16777215,
+                        DrawingHelpers.GetRgb(bim2, x, y) & 16777215,
+                        null
+                    );
+                }
+            }
+        }
+        var pdfFile =
+            JavaCompat.NewJavaFile(TESTRESULTSDIR, Support.TestPath("pdfbox", "inline.pdf"));
+        using (var document = new PDDocument()) {
+            var page = new PDPage();
+            document.AddPage(page);
+            using (var contentStream = new PDPageContentStream(
+                document,
+                page,
+                PDPageContentStream.AppendMode.Append,
+                false
+            )) {
+                contentStream.DrawImage(inlineImage1, 150, 400);
+                contentStream.DrawImage(
+                    inlineImage1,
+                    150,
+                    500,
+                    inlineImage1.Width * 2,
+                    inlineImage1.Height * 2
+                );
+                contentStream.DrawImage(
+                    inlineImage1,
+                    150,
+                    600,
+                    inlineImage1.Width * 4,
+                    inlineImage1.Height * 4
+                );
+                contentStream.DrawImage(inlineImage2, 350, 400);
+                contentStream.DrawImage(
+                    inlineImage2,
+                    350,
+                    500,
+                    inlineImage2.Width * 2,
+                    inlineImage2.Height * 2
+                );
+                contentStream.DrawImage(
+                    inlineImage2,
+                    350,
+                    600,
+                    inlineImage2.Width * 4,
+                    inlineImage2.Height * 4
+                );
+            }
+            document.Save(pdfFile);
+        }
+
+        using (var document = Loader.LoadPDF(pdfFile)) {
+            new PDFRenderer(document).RenderImage(0);
+        }
     }
-  }
 
-  internal virtual void TestShortCCITT1() {
-    byte[] ba = new byte[] { unchecked((byte)(8)), unchecked((byte)(16)),
-      unchecked((byte)(32)), unchecked((byte)(64)), unchecked((byte)0x81),
-      unchecked((byte)(2)), unchecked((byte)(4)), unchecked((byte)(8)), unchecked((byte)(16)),
-      unchecked((byte)(0)), unchecked((byte)(64)), unchecked((byte)(4)), unchecked((byte)(0)),
-      unchecked((byte)(64)), unchecked((byte)(4)), unchecked((byte)(0)), unchecked((byte)(64)),
-      unchecked((byte)(4)) };
-    this.DoInlineCcittImage(23, 10, ba);
-  }
-
-  internal virtual void TestShortCCITT2() {
-    byte[] ba = new byte[] { unchecked((byte)(8)), unchecked((byte)(16)),
-      unchecked((byte)(32)), unchecked((byte)(64)), unchecked((byte)0x81),
-      unchecked((byte)(2)), unchecked((byte)(0)), unchecked((byte)(8)), unchecked((byte)(0)),
-      unchecked((byte)0x80), unchecked((byte)(8)), unchecked((byte)(8)),
-      unchecked((byte)0x80), unchecked((byte)(8)), unchecked((byte)(0)),
-      unchecked((byte)0x80) };
-    this.DoInlineCcittImage(23, 7, ba);
-  }
-
-  internal virtual void TestShortCCITT3() {
-    byte[] ba = new byte[] { unchecked((byte)(103)), unchecked((byte)(44)),
-      unchecked((byte)(103)), unchecked((byte)(44)), unchecked((byte)(103)),
-      unchecked((byte)(44)), unchecked((byte)(103)), unchecked((byte)(44)),
-      unchecked((byte)(0)), unchecked((byte)(16)), unchecked((byte)(1)), unchecked((byte)(0)),
-      unchecked((byte)(16)), unchecked((byte)(1)), unchecked((byte)(0)), unchecked((byte)(16)),
-      unchecked((byte)(1)), unchecked((byte)(10)) };
-    this.DoInlineCcittImage(683, 4, ba);
-  }
-
-  private void DoInlineCcittImage(int width, int height, byte[] ba) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.W, width);
-    dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.H, height);
-    dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Bpc, 1);
-    global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
-    array.Add(global::DripSharp.PdfCarton.Cos.COSInteger.One);
-    array.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
-    dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, array);
-    dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Im, true);
-    dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F,
-      global::DripSharp.PdfCarton.Cos.COSName.CcittfaxDecodeAbbreviation);
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict2
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    dict2.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Columns,
-      dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.W));
-    dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dp, dict2);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage inlineImage
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(dict, ba,
-      (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
-    global::DripSharp.Testing.JavaAssertions.Equal(true, inlineImage.IsStencil, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(false, inlineImage.IsEmpty, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(false, inlineImage.Interpolate, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(dict, inlineImage.COSObject, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance,
-      inlineImage.ColorSpace, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, inlineImage.BitsPerComponent, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("tiff", inlineImage.Suffix, null);
-    global::DripSharp.PdfCarton.Drawing.Bitmap bim = inlineImage.Image;
-    global::DripSharp.Testing.JavaAssertions.Equal(width,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(height,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(inlineImage.Width,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(inlineImage.Height,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY,
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(bim), null);
-    global::DripSharp.PdfCarton.Drawing.DataBufferByte dbb
-      = (global::DripSharp.PdfCarton.Drawing.DataBufferByte)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bim).DataBuffer!);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim)
-      * global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim))), dbb.Size, null);
-    byte[] data = dbb.Data;
-    for (int i = 0; (i < data.Length); ++i) {
-      global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(data[i])), null);
+    internal virtual void TestShortCCITT1() {
+        var ba = new byte[] {
+            (byte)8,
+            (byte)16,
+            (byte)32,
+            (byte)64,
+            (byte)0x81,
+            (byte)2,
+            (byte)4,
+            (byte)8,
+            (byte)16,
+            (byte)0,
+            (byte)64,
+            (byte)4,
+            (byte)0,
+            (byte)64,
+            (byte)4,
+            (byte)0,
+            (byte)64,
+            (byte)4,
+        };
+        DoInlineCcittImage(23, 10, ba);
     }
-  }
 
-  internal virtual void TestGetDecodeWithInvalidType() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Im, true);
-    dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.W, 1);
-    dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.H, 1);
-    dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Bpc, 1);
-    dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.D, 123);
-    byte[] data = new byte[] { unchecked((byte)(0)) };
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage inlineImage
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(dict, data,
-      (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
-    global::DripSharp.Testing.JavaAssertions.Null(inlineImage.Decode,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "getDecode() should return null for non-array /D value"));
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict2
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    dict2.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Im, true);
-    dict2.SetInt(global::DripSharp.PdfCarton.Cos.COSName.W, 1);
-    dict2.SetInt(global::DripSharp.PdfCarton.Cos.COSName.H, 1);
-    dict2.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Bpc, 1);
-    global::DripSharp.PdfCarton.Cos.COSArray decodeArray
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    decodeArray.Add(global::DripSharp.PdfCarton.Cos.COSInteger.One);
-    decodeArray.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
-    dict2.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, decodeArray);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage inlineImage2
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(dict2, data,
-      (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
-    global::DripSharp.Testing.JavaAssertions.NotNull(inlineImage2.Decode,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "getDecode() should return array for valid /D value"));
-    global::DripSharp.Testing.JavaAssertions.Equal(2, inlineImage2.Decode.Count, null);
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict3
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    dict3.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Im, true);
-    dict3.SetInt(global::DripSharp.PdfCarton.Cos.COSName.W, 1);
-    dict3.SetInt(global::DripSharp.PdfCarton.Cos.COSName.H, 1);
-    dict3.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Bpc, 1);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage inlineImage3
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(dict3, data,
-      (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
-    global::DripSharp.Testing.JavaAssertions.Null(inlineImage3.Decode,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "getDecode() should return null when /D is not set"));
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_2701292121_2d1dba1ceccccd6c() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestGetDecodeWithInvalidType();
-    } finally {
+    internal virtual void TestShortCCITT2() {
+        var ba = new byte[] {
+            (byte)8,
+            (byte)16,
+            (byte)32,
+            (byte)64,
+            (byte)0x81,
+            (byte)2,
+            (byte)0,
+            (byte)8,
+            (byte)0,
+            (byte)0x80,
+            (byte)8,
+            (byte)8,
+            (byte)0x80,
+            (byte)8,
+            (byte)0,
+            (byte)0x80,
+        };
+        DoInlineCcittImage(23, 7, ba);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4123394640_d94a1c9e7d3f221a() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestInlineImage();
-    } finally {
+    internal virtual void TestShortCCITT3() {
+        var ba = new byte[] {
+            (byte)103,
+            (byte)44,
+            (byte)103,
+            (byte)44,
+            (byte)103,
+            (byte)44,
+            (byte)103,
+            (byte)44,
+            (byte)0,
+            (byte)16,
+            (byte)1,
+            (byte)0,
+            (byte)16,
+            (byte)1,
+            (byte)0,
+            (byte)16,
+            (byte)1,
+            (byte)10,
+        };
+        DoInlineCcittImage(683, 4, ba);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1940895922_4bcf937853fb99bc() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestShortCCITT1();
-    } finally {
+    void DoInlineCcittImage(int width, int height, byte[] ba) {
+        var dict = new COSDictionary();
+        dict.SetInt(COSName.W, width);
+        dict.SetInt(COSName.H, height);
+        dict.SetInt(COSName.Bpc, 1);
+        var array = new COSArray();
+        array.Add(COSInteger.One);
+        array.Add(COSInteger.Zero);
+        dict.SetItem(COSName.D, array);
+        dict.SetBoolean(COSName.Im, true);
+        dict.SetItem(COSName.F, COSName.CcittfaxDecodeAbbreviation);
+        var dict2 = new COSDictionary();
+        dict2.SetInt(COSName.Columns, dict.GetInt(COSName.W));
+        dict.SetItem(COSName.Dp, dict2);
+        var inlineImage = new PDInlineImage(dict, ba, (PDResources)null);
+        JavaAssertions.Equal(true, inlineImage.IsStencil, null);
+        JavaAssertions.Equal(false, inlineImage.IsEmpty, null);
+        JavaAssertions.Equal(false, inlineImage.Interpolate, null);
+        JavaAssertions.Equal(dict, inlineImage.COSObject, null);
+        JavaAssertions.Equal(PDDeviceGray.Instance, inlineImage.ColorSpace, null);
+        JavaAssertions.Equal(1, inlineImage.BitsPerComponent, null);
+        JavaAssertions.Equal("tiff", inlineImage.Suffix, null);
+        var bim = inlineImage.Image;
+        JavaAssertions.Equal(width, DrawingHelpers.GetImageWidth(bim), null);
+        JavaAssertions.Equal(height, DrawingHelpers.GetImageHeight(bim), null);
+        JavaAssertions.Equal(inlineImage.Width, DrawingHelpers.GetImageWidth(bim), null);
+        JavaAssertions.Equal(inlineImage.Height, DrawingHelpers.GetImageHeight(bim), null);
+        JavaAssertions.Equal(DrawingHelpers.TYPE_BYTE_GRAY, DrawingHelpers.GetImageType(bim), null);
+        var dbb = (DataBufferByte)DrawingHelpers.GetRaster(bim).DataBuffer;
+        JavaAssertions.Equal(
+            DrawingHelpers.GetImageWidth(bim) * DrawingHelpers.GetImageHeight(bim),
+            dbb.Size,
+            null
+        );
+        var data = dbb.Data;
+        for (int i = 0; i < data.Length; ++i) {
+            JavaAssertions.Equal(0, (int)(sbyte)data[i], null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1940895923_00255b1a3ffe4d7a() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestShortCCITT2();
-    } finally {
+    internal virtual void TestGetDecodeWithInvalidType() {
+        var dict = new COSDictionary();
+        dict.SetBoolean(COSName.Im, true);
+        dict.SetInt(COSName.W, 1);
+        dict.SetInt(COSName.H, 1);
+        dict.SetInt(COSName.Bpc, 1);
+        dict.SetInt(COSName.D, 123);
+        var data = new byte[] { (byte)0 };
+        var inlineImage = new PDInlineImage(dict, data, (PDResources)null);
+        JavaAssertions.Null(
+            inlineImage.Decode,
+            Support.TestPath("pdfbox", "getDecode() should return null for non-array /D value")
+        );
+        var dict2 = new COSDictionary();
+        dict2.SetBoolean(COSName.Im, true);
+        dict2.SetInt(COSName.W, 1);
+        dict2.SetInt(COSName.H, 1);
+        dict2.SetInt(COSName.Bpc, 1);
+        var decodeArray = new COSArray();
+        decodeArray.Add(COSInteger.One);
+        decodeArray.Add(COSInteger.Zero);
+        dict2.SetItem(COSName.D, decodeArray);
+        var inlineImage2 = new PDInlineImage(dict2, data, (PDResources)null);
+        JavaAssertions.NotNull(
+            inlineImage2.Decode,
+            Support.TestPath("pdfbox", "getDecode() should return array for valid /D value")
+        );
+        JavaAssertions.Equal(2, inlineImage2.Decode.Count, null);
+        var dict3 = new COSDictionary();
+        dict3.SetBoolean(COSName.Im, true);
+        dict3.SetInt(COSName.W, 1);
+        dict3.SetInt(COSName.H, 1);
+        dict3.SetInt(COSName.Bpc, 1);
+        var inlineImage3 = new PDInlineImage(dict3, data, (PDResources)null);
+        JavaAssertions.Null(
+            inlineImage3.Decode,
+            Support.TestPath("pdfbox", "getDecode() should return null when /D is not set")
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1940895924_7e96819c067b281b() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestShortCCITT3();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2701292121_2d1dba1ceccccd6c() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestGetDecodeWithInvalidType();
+        } finally { }
     }
-  }
 
-  private static readonly bool __UpstreamBeforeAll;
+    [Xunit.Fact]
+    public void __Upstream_4123394640_d94a1c9e7d3f221a() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestInlineImage();
+        } finally { }
+    }
 
-  private static bool __RunUpstreamBeforeAll() {
-    SetUp();
-    return true;
-  }
+    [Xunit.Fact]
+    public void __Upstream_1940895922_4bcf937853fb99bc() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestShortCCITT1();
+        } finally { }
+    }
 
-  static PDInlineImageTest() {
-    TESTRESULTSDIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output/graphics"));
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
+    [Xunit.Fact]
+    public void __Upstream_1940895923_00255b1a3ffe4d7a() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestShortCCITT2();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1940895924_7e96819c067b281b() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestShortCCITT3();
+        } finally { }
+    }
+
+    static readonly bool __UpstreamBeforeAll;
+
+    static bool __RunUpstreamBeforeAll() {
+        SetUp();
+        return true;
+    }
+
+    static PDInlineImageTest() {
+        TESTRESULTSDIR =
+            Support.TestFile(Support.TestPath("pdfbox", "target/test-output/graphics"));
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    }
 }

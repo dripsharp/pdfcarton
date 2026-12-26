@@ -2,130 +2,100 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Rendering;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class CombAlignmentTest {
-  private static readonly global::DripSharp.Runtime.JavaFile OUT_DIR;
+    static readonly JavaFile OUT_DIR =
+        Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
 
-  private static readonly global::DripSharp.Runtime.JavaFile IN_DIR;
+    static readonly JavaFile IN_DIR = Support.TestFile(
+        Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form")
+    );
 
-  private const string NAME_OF_PDF = "CombTest.pdf";
+    const string NAME_OF_PDF = "CombTest.pdf";
 
-  private const string TEST_VALUE = "1234567";
+    const string TEST_VALUE = "1234567";
 
-  internal virtual void SetUp() {
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.OUT_DIR);
-  }
+    internal virtual void SetUp() {
+        Support.Mkdirs(OUT_DIR);
+    }
 
-  internal virtual void TestCombFields() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.IN_DIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.NAME_OF_PDF)));
-      global::System.Exception __dripsharpPrimary_49_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = document.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
-          = acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBoxCombLeft"));
-        field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ""));
-        field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.TEST_VALUE));
-        field = acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBoxCombMiddle"));
-        field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ""));
-        field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.TEST_VALUE));
-        field = acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBoxCombRight"));
-        field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ""));
-        field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.TEST_VALUE));
-        global::DripSharp.Runtime.JavaFile file
-          = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.OUT_DIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.NAME_OF_PDF));
-        document.Save(file);
-        if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(file, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.OUT_DIR))))) {
-          global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
-            file), " failed or is not identical to expected rendering in "),
-            global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.IN_DIR),
-            " directory")));
+    internal virtual void TestCombFields() {
+        using (var document = Loader.LoadPDF(
+            JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF))
+        )) {
+            var acroForm = document.DocumentCatalog.AcroForm;
+            var field = acroForm.GetField("PDFBoxCombLeft");
+            field.SetValue("");
+            field.SetValue(Support.TestPath("pdfbox", TEST_VALUE));
+            field = acroForm.GetField("PDFBoxCombMiddle");
+            field.SetValue("");
+            field.SetValue(Support.TestPath("pdfbox", TEST_VALUE));
+            field = acroForm.GetField("PDFBoxCombRight");
+            field.SetValue("");
+            field.SetValue(Support.TestPath("pdfbox", TEST_VALUE));
+            var file = JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", NAME_OF_PDF));
+            document.Save(file);
+            if (!TestPDFToImage.DoTestFile(
+                file,
+                Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(IN_DIR)),
+                Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(OUT_DIR))
+            )) {
+                Support.ErrorStream.WriteLine(
+                    Support.TestPath(
+                        "pdfbox",
+                        $"Rendering of {JavaCompat.StringValueOf(file)} failed or is not identical to expected rendering in {JavaCompat.StringValueOf(IN_DIR)} directory"
+                    )
+                );
+            }
         }
-      } catch (global::System.Exception __dripsharpCaught_49_25_0) {
-        __dripsharpPrimary_49_25_0 = __dripsharpCaught_49_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_49_25_0);
-      }
     }
-  }
 
-  internal virtual void TestPDFBOX5784() {
-    string NAME_OF_PDF = "PDFBOX-5784.pdf"; {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.IN_DIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", NAME_OF_PDF)));
-      global::System.Exception __dripsharpPrimary_80_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = document.DocumentCatalog.AcroForm;
-        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in acroForm.FieldTree) {
-          if (!global::DripSharp.Runtime.JavaCompat.StringContains(field.PartialName,
-            "acrobat")) {
-            field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "WIaqg"));
-          }
+    internal virtual void TestPDFBOX5784() {
+        string NAME_OF_PDF = "PDFBOX-5784.pdf";
+        using (var document = Loader.LoadPDF(
+            JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF))
+        )) {
+            var acroForm = document.DocumentCatalog.AcroForm;
+            foreach (var field in acroForm.FieldTree) {
+                if (!field.PartialName.Contains("acrobat")) {
+                    field.SetValue("WIaqg");
+                }
+            }
+            var file = JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", NAME_OF_PDF));
+            document.Save(file);
+            if (!TestPDFToImage.DoTestFile(
+                file,
+                Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(IN_DIR)),
+                Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(OUT_DIR))
+            )) {
+                Support.ErrorStream.WriteLine(
+                    Support.TestPath(
+                        "pdfbox",
+                        $"Rendering of {JavaCompat.StringValueOf(file)} failed or is not identical to expected rendering in {JavaCompat.StringValueOf(IN_DIR)} directory"
+                    )
+                );
+            }
         }
-        global::DripSharp.Runtime.JavaFile file
-          = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.OUT_DIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", NAME_OF_PDF));
-        document.Save(file);
-        if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(file, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.OUT_DIR))))) {
-          global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
-            file), " failed or is not identical to expected rendering in "),
-            global::DripSharp.PdfCarton.PdModel.Interactive.Form.CombAlignmentTest.IN_DIR),
-            " directory")));
-        }
-      } catch (global::System.Exception __dripsharpCaught_80_25_0) {
-        __dripsharpPrimary_80_25_0 = __dripsharpCaught_80_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_80_25_0);
-      }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0267462476_dc347637ac2d4c68() {
-    this.SetUp();
-    try {
-      this.TestCombFields();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0267462476_dc347637ac2d4c68() {
+        SetUp();
+        try {
+            TestCombFields();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0778924617_ba5ae70f268a70c9() {
-    this.SetUp();
-    try {
-      this.TestPDFBOX5784();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0778924617_ba5ae70f268a70c9() {
+        SetUp();
+        try {
+            TestPDFBOX5784();
+        } finally { }
     }
-  }
-
-  static CombAlignmentTest() {
-    OUT_DIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output"));
-    IN_DIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form"));
-  }
 }

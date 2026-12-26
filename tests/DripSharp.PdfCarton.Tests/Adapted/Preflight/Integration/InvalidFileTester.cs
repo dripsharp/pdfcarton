@@ -2,102 +2,110 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Text;
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.Preflight.Parser;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+
 namespace DripSharp.PdfCarton.Preflight.Integration;
 
 public class InvalidFileTester {
-  private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
+    static readonly ILogger LOG = NullLogger.Instance;
 
-  protected internal global::System.IO.Stream OutputResult = default!;
+    protected internal Stream OutputResult = null;
 
-  internal global::DripSharp.Runtime.JavaFile path = null!;
+    internal JavaFile path = null;
 
-  public InvalidFileTester(string resultKeyFile) {
-    this.Before(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", resultKeyFile));
-  }
-
-  public void Validate(global::System.IO.FileInfo path, string expectedError) {
-    if ((path == default!)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Preflight.Integration.InvalidFileTester.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("This is an empty test"));
-      return;
+    public InvalidFileTester(string resultKeyFile) {
+        Before(Support.TestPath("preflight", resultKeyFile));
     }
-    global::DripSharp.PdfCarton.Preflight.ValidationResult result
-      = global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser.Validate(path);
-    global::DripSharp.Testing.JavaAssertions.False(result.IsValid,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(path,
-      " : Isartor file should be invalid ("), path), ")")));
-    global::DripSharp.Testing.JavaAssertions.True(!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(result.ErrorsList),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.Runtime.JavaCompat.Concat(path, " : Should find at least one error")));
-    bool found = false;
-    if ((expectedError != default!)) {
-      foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error__81_34 in result.ErrorsList) {
-        if (global::DripSharp.Runtime.JavaCompat.Equals(error__81_34.ErrorCode,
-          expectedError)) {
-          found = true;
-          if ((this.OutputResult == default!)) {
-            break;
-          }
+
+    public void Validate(FileInfo path, string expectedError) {
+        if (path == null) {
+            LOG.LogWarning("This is an empty test");
+            return;
         }
-        if ((this.OutputResult != default!)) {
-          string log
-            = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ReplaceOrdinal(path.Name,
-            ".pdf", ""), "#"), error__81_34.ErrorCode), "#"), error__81_34.Details),
-            "\n");
-          global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.OutputResult,
-            global::DripSharp.Runtime.JavaCompat.StringGetBytes(log,
-            global::System.Text.Encoding.UTF8));
+        var result = PreflightParser.Validate(path);
+        JavaAssertions.False(
+            result.IsValid,
+            Support.TestPath(
+                "preflight",
+                $"{JavaCompat.StringValueOf(path)} : Isartor file should be invalid ({JavaCompat.StringValueOf(path)})"
+            )
+        );
+        JavaAssertions.True(
+            result.ErrorsList.Count > 0,
+            Support.TestPath(
+                "preflight",
+                $"{JavaCompat.StringValueOf(path)} : Should find at least one error"
+            )
+        );
+        bool found = false;
+        if (expectedError != null) {
+            foreach (var error in result.ErrorsList) {
+                if (error.ErrorCode == expectedError) {
+                    found = true;
+                    if (this.OutputResult == null) {
+                        break;
+                    }
+                }
+                if (this.OutputResult != null) {
+                    var log = $"{JavaCompat.ReplaceOrdinal(path.Name,
+            ".pdf", "")}#{error.ErrorCode}#{error.Details}\n";
+                    JavaCompat.OutputStreamWrite(
+                        this.OutputResult,
+                        JavaCompat.StringGetBytes(log, Encoding.UTF8)
+                    );
+                }
+            }
         }
-      }
-    }
-    if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(result.ErrorsList)) {
-      if ((expectedError == default!)) {
-        global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Preflight.Integration.InvalidFileTester.LOG,
-          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("File invalid as expected (no expected code) :",
-          global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(this.path))));
-      } else {
-        if (!found) {
-          global::System.Text.StringBuilder message = new global::System.Text.StringBuilder(100);
-          message.Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(path)).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-            " : Invalid error code returned. Expected "));
-          message.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-            expectedError)).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-            ", found "));
-          foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error__112_38 in result.ErrorsList) {
-            message.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-              error__112_38.ErrorCode)).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-              " "));
-          }
-          global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
+        if (result.ErrorsList.Count > 0) {
+            if (expectedError == null) {
+                LOG.LogInformation(
+                    "File invalid as expected (no expected code) :{Path}",
+                    JavaCompat.FileGetAbsolutePath(this.path)
+                );
+            } else {
+                if (!found) {
+                    var message = new StringBuilder(100);
+                    message
+                        .Append(JavaCompat.StringValueOf(path))
+                        .Append(
+                            Support.TestPath(
+                                "preflight",
+                                " : Invalid error code returned. Expected "
+                            )
+                        );
+                    message.Append(Support.TestPath("preflight", expectedError)).Append(", found ");
+                    foreach (var error in result.ErrorsList) {
+                        message.Append(Support.TestPath("preflight", error.ErrorCode)).Append(" ");
+                    }
+                    JavaAssertions.Fail("Assertion failed.");
+                }
+            }
+        } else {
+            JavaAssertions.Equal(
+                $"{JavaCompat.StringValueOf(path)} : Invalid error code returned.",
+                expectedError,
+                Support.TestPath("preflight", result.ErrorsList[0].ErrorCode)
+            );
         }
-      }
-    } else {
-      global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat(path,
-        " : Invalid error code returned."), expectedError,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        global::DripSharp.Runtime.JavaCompat.ListGet(result.ErrorsList, 0).ErrorCode));
     }
-  }
 
-  public virtual void Before(string resultKeyFile) {
-    string irp
-      = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      resultKeyFile));
-    if ((irp == default!)) {
-      this.OutputResult = global::DripSharp.PdfCarton.Tests.Support.ErrorStream;
-    } else {
-      this.OutputResult
-        = global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        irp));
+    public virtual void Before(string resultKeyFile) {
+        var irp = JavaCompat.GetProperty(Support.TestPath("preflight", resultKeyFile));
+        if (irp == null) {
+            this.OutputResult = Support.ErrorStream;
+        } else {
+            this.OutputResult = JavaCompat.OpenFileOutput(Support.TestPath("preflight", irp));
+        }
     }
-  }
 
-  public virtual void After() {
-    global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly(this.OutputResult);
-  }
-
-  static InvalidFileTester() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
-  }
+    public virtual void After() {
+        IOUtils.CloseQuietly(this.OutputResult);
+    }
 }

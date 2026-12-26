@@ -2,211 +2,157 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDDocumentCatalog {
-  internal virtual void RetrievePageLabels() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentCatalog),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test_pagelabels.pdf"))));
-      global::System.Exception __dripsharpPrimary_55_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog cat = doc.DocumentCatalog;
-        string[] labels = cat.PageLabels.GetLabelsByPageIndices();
-        global::DripSharp.Testing.JavaAssertions.Equal(12, labels.Length, null);
-        global::DripSharp.Testing.JavaAssertions.Equal("A1", labels[0], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("A2", labels[1], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("A3", labels[2], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("i", labels[3], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("ii", labels[4], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("iii", labels[5], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("iv", labels[6], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("v", labels[7], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("vi", labels[8], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("vii", labels[9], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Appendix I", labels[10], null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Appendix II", labels[11], null);
-      } catch (global::System.Exception __dripsharpCaught_55_25_0) {
-        __dripsharpPrimary_55_25_0 = __dripsharpCaught_55_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_55_25_0);
-      }
-    }
-  }
-
-  internal virtual void RetrievePageLabelsOnMalformedPdf() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentCatalog),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "badpagelabels.pdf"))));
-      global::System.Exception __dripsharpPrimary_88_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog cat = doc.DocumentCatalog;
-        global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-          => cat.PageLabels.GetLabelsByPageIndices(), null);
-      } catch (global::System.Exception __dripsharpCaught_88_25_0) {
-        __dripsharpPrimary_88_25_0 = __dripsharpCaught_88_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_88_25_0);
-      }
-    }
-  }
-
-  internal virtual void RetrieveNumberOfPages() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentCatalog),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test.unc.pdf"))));
-      global::System.Exception __dripsharpPrimary_111_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(4, doc.NumberOfPages, null);
-      } catch (global::System.Exception __dripsharpCaught_111_25_0) {
-        __dripsharpPrimary_111_25_0 = __dripsharpCaught_111_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_111_25_0);
-      }
-    }
-  }
-
-  internal virtual void HandleOutputIntents() { {
-      global::System.IO.Stream colorProfile
-        = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentCatalog),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "sRGB.icc"));
-      global::System.Exception __dripsharpPrimary_130_26_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument doc
-          = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDDocumentCatalog),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test.unc.pdf"))));
-        global::System.Exception __dripsharpPrimary_131_28_0 = null!;
-        try {
-          global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.DocumentCatalog;
-          global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDOutputIntent> outputIntents
-            = catalog.OutputIntents;
-          global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(outputIntents),
-            null);
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDOutputIntent oi
-            = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDOutputIntent(doc,
-            colorProfile);
-          oi.Info = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "sRGB IEC61966-2.1");
-          oi.OutputCondition = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "sRGB IEC61966-2.1");
-          oi.OutputConditionIdentifier = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "sRGB IEC61966-2.1");
-          oi.RegistryName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "http://www.color.org");
-          doc.DocumentCatalog.AddOutputIntent(oi);
-          outputIntents = catalog.OutputIntents;
-          global::DripSharp.Testing.JavaAssertions.Equal(1,
-            global::DripSharp.Runtime.JavaCompat.CollectionCount(outputIntents), null);
-          catalog.OutputIntents = outputIntents;
-          outputIntents = catalog.OutputIntents;
-          global::DripSharp.Testing.JavaAssertions.Equal(1,
-            global::DripSharp.Runtime.JavaCompat.CollectionCount(outputIntents), null);
-        } catch (global::System.Exception __dripsharpCaught_131_28_0) {
-          __dripsharpPrimary_131_28_0 = __dripsharpCaught_131_28_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_131_28_0);
+    internal virtual void RetrievePageLabels() {
+        using (var doc = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                Support.ResourceStream(
+                    typeof(TestPDDocumentCatalog),
+                    Support.TestPath("pdfbox", "test_pagelabels.pdf")
+                )
+            )
+        )) {
+            var cat = doc.DocumentCatalog;
+            var labels = cat.PageLabels.GetLabelsByPageIndices();
+            JavaAssertions.Equal(12, labels.Length, null);
+            JavaAssertions.Equal("A1", labels[0], null);
+            JavaAssertions.Equal("A2", labels[1], null);
+            JavaAssertions.Equal("A3", labels[2], null);
+            JavaAssertions.Equal("i", labels[3], null);
+            JavaAssertions.Equal("ii", labels[4], null);
+            JavaAssertions.Equal("iii", labels[5], null);
+            JavaAssertions.Equal("iv", labels[6], null);
+            JavaAssertions.Equal("v", labels[7], null);
+            JavaAssertions.Equal("vi", labels[8], null);
+            JavaAssertions.Equal("vii", labels[9], null);
+            JavaAssertions.Equal("Appendix I", labels[10], null);
+            JavaAssertions.Equal("Appendix II", labels[11], null);
         }
-      } catch (global::System.Exception __dripsharpCaught_130_26_0) {
-        __dripsharpPrimary_130_26_0 = __dripsharpCaught_130_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(colorProfile,
-          __dripsharpPrimary_130_26_0);
-      }
     }
-  }
 
-  internal virtual void HandleBooleanInOpenAction() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_163_25_0 = null!;
-      try {
-        doc.DocumentCatalog.COSObject.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.OpenAction,
-          false);
-        global::DripSharp.Testing.JavaAssertions.Null(doc.DocumentCatalog.OpenAction,
-          null);
-      } catch (global::System.Exception __dripsharpCaught_163_25_0) {
-        __dripsharpPrimary_163_25_0 = __dripsharpCaught_163_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_163_25_0);
-      }
+    internal virtual void RetrievePageLabelsOnMalformedPdf() {
+        using (var doc = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                Support.ResourceStream(
+                    typeof(TestPDDocumentCatalog),
+                    Support.TestPath("pdfbox", "badpagelabels.pdf")
+                )
+            )
+        )) {
+            var cat = doc.DocumentCatalog;
+            JavaAssertions.DoesNotThrow(() => cat.PageLabels.GetLabelsByPageIndices(), null);
+        }
     }
-  }
 
-  internal virtual void TestNullThreads() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_174_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog documentCatalog
-          = doc.DocumentCatalog;
-        global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentCatalog.Threads), null);
-        documentCatalog.Threads = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThread>();
-        global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentCatalog.Threads), null);
-        documentCatalog.Threads = (global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThread>)default!;
-        global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentCatalog.Threads), null);
-      } catch (global::System.Exception __dripsharpCaught_174_25_0) {
-        __dripsharpPrimary_174_25_0 = __dripsharpCaught_174_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_174_25_0);
-      }
+    internal virtual void RetrieveNumberOfPages() {
+        using (var doc = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                Support.ResourceStream(
+                    typeof(TestPDDocumentCatalog),
+                    Support.TestPath("pdfbox", "test.unc.pdf")
+                )
+            )
+        )) {
+            JavaAssertions.Equal(4, doc.NumberOfPages, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1380617509_4c480be3457e13fb() {
-    try {
-      this.HandleBooleanInOpenAction();
-    } finally {
+    internal virtual void HandleOutputIntents() {
+        using (var colorProfile = Support.ResourceStream(
+            typeof(TestPDDocumentCatalog),
+            Support.TestPath("pdfbox", "sRGB.icc")
+        ))
+        using (var doc = Loader.LoadPDF(
+            RandomAccessReadBuffer.CreateBufferFromStream(
+                Support.ResourceStream(
+                    typeof(TestPDDocumentCatalog),
+                    Support.TestPath("pdfbox", "test.unc.pdf")
+                )
+            )
+        )) {
+            var catalog = doc.DocumentCatalog;
+            var outputIntents = catalog.OutputIntents;
+            JavaAssertions.True(outputIntents.Count == 0, null);
+            var oi = new PDOutputIntent(doc, colorProfile);
+            oi.Info = Support.TestPath("pdfbox", "sRGB IEC61966-2.1");
+            oi.OutputCondition = Support.TestPath("pdfbox", "sRGB IEC61966-2.1");
+            oi.OutputConditionIdentifier = Support.TestPath("pdfbox", "sRGB IEC61966-2.1");
+            oi.RegistryName = Support.TestPath("pdfbox", "http://www.color.org");
+            doc.DocumentCatalog.AddOutputIntent(oi);
+            outputIntents = catalog.OutputIntents;
+            JavaAssertions.Equal(1, outputIntents.Count, null);
+            catalog.OutputIntents = outputIntents;
+            outputIntents = catalog.OutputIntents;
+            JavaAssertions.Equal(1, outputIntents.Count, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1999055822_61992621ec4e5658() {
-    try {
-      this.HandleOutputIntents();
-    } finally {
+    internal virtual void HandleBooleanInOpenAction() {
+        using (var doc = new PDDocument()) {
+            doc.DocumentCatalog.COSObject.SetBoolean(COSName.OpenAction, false);
+            JavaAssertions.Null(doc.DocumentCatalog.OpenAction, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3045939656_8d2558d8a05080fc() {
-    try {
-      this.RetrieveNumberOfPages();
-    } finally {
+    internal virtual void TestNullThreads() {
+        using (var doc = new PDDocument()) {
+            var documentCatalog = doc.DocumentCatalog;
+            JavaAssertions.Equal(0, documentCatalog.Threads.Count, null);
+            documentCatalog.Threads = new List<PDThread>();
+            JavaAssertions.Equal(0, documentCatalog.Threads.Count, null);
+            documentCatalog.Threads = (IList<PDThread>)null;
+            JavaAssertions.Equal(0, documentCatalog.Threads.Count, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3558099146_bca7ccaa8ef588cd() {
-    try {
-      this.RetrievePageLabels();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1380617509_4c480be3457e13fb() {
+        try {
+            HandleBooleanInOpenAction();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0605263392_1e70b283f321a8a7() {
-    try {
-      this.RetrievePageLabelsOnMalformedPdf();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1999055822_61992621ec4e5658() {
+        try {
+            HandleOutputIntents();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1809695792_4282be6e8af24a2e() {
-    try {
-      this.TestNullThreads();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3045939656_8d2558d8a05080fc() {
+        try {
+            RetrieveNumberOfPages();
+        } finally { }
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_3558099146_bca7ccaa8ef588cd() {
+        try {
+            RetrievePageLabels();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0605263392_1e70b283f321a8a7() {
+        try {
+            RetrievePageLabelsOnMalformedPdf();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1809695792_4282be6e8af24a2e() {
+        try {
+            TestNullThreads();
+        } finally { }
+    }
 }

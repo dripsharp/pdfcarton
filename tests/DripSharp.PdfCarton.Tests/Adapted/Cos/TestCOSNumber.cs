@@ -2,107 +2,75 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Cos;
 
-public abstract class TestCOSNumber : global::DripSharp.PdfCarton.Cos.TestCOSBase {
-  internal abstract void TestFloatValue();
+public abstract class TestCOSNumber : TestCOSBase {
+    internal abstract void TestFloatValue();
 
-  internal abstract void TestIntValue();
+    internal abstract void TestIntValue();
 
-  internal abstract void TestLongValue();
+    internal abstract void TestLongValue();
 
-  internal virtual void TestGet() {
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Zero,
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "0")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Zero,
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Zero,
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      ".")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.One,
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Two,
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "2")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Three,
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "3")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(100)),
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "100")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(256)),
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "256")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(unchecked(-1000))),
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-1000")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(2000)),
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "+2000")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSFloat(1.1F),
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1.1")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSFloat(100.0F),
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "100.0")), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSFloat(-100.001F),
-      global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-100.001")), null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-2e-006")), null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-8e+05")), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.NullReferenceException>(()
-      => global::DripSharp.PdfCarton.Cos.COSNumber.Get((string)default!), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "a")), null);
-  }
+    internal virtual void TestGet() {
+        JavaAssertions.Equal(COSInteger.Zero, COSNumber.Get("0"), null);
+        JavaAssertions.Equal(COSInteger.Zero, COSNumber.Get("-"), null);
+        JavaAssertions.Equal(COSInteger.Zero, COSNumber.Get(Support.TestPath("pdfbox", ".")), null);
+        JavaAssertions.Equal(COSInteger.One, COSNumber.Get("1"), null);
+        JavaAssertions.Equal(COSInteger.Two, COSNumber.Get("2"), null);
+        JavaAssertions.Equal(COSInteger.Three, COSNumber.Get("3"), null);
+        JavaAssertions.Equal(COSInteger.Get(100), COSNumber.Get("100"), null);
+        JavaAssertions.Equal(COSInteger.Get(256), COSNumber.Get("256"), null);
+        JavaAssertions.Equal(COSInteger.Get(-1000), COSNumber.Get("-1000"), null);
+        JavaAssertions.Equal(COSInteger.Get(2000), COSNumber.Get("+2000"), null);
+        JavaAssertions.Equal(
+            new COSFloat(1.1F),
+            COSNumber.Get(Support.TestPath("pdfbox", "1.1")),
+            null
+        );
+        JavaAssertions.Equal(
+            new COSFloat(100.0F),
+            COSNumber.Get(Support.TestPath("pdfbox", "100.0")),
+            null
+        );
+        JavaAssertions.Equal(
+            new COSFloat(-100.001F),
+            COSNumber.Get(Support.TestPath("pdfbox", "-100.001")),
+            null
+        );
+        JavaAssertions.NotNull(COSNumber.Get("-2e-006"), null);
+        JavaAssertions.NotNull(COSNumber.Get("-8e+05"), null);
+        JavaAssertions.Throws<NullReferenceException>(() => COSNumber.Get((string)null), null);
+        JavaAssertions.Throws<IOException>(() => COSNumber.Get("a"), null);
+    }
 
-  internal virtual void TestLargeNumber() {
-    global::DripSharp.PdfCarton.Cos.COSNumber cosNumber
-      = global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(long.MaxValue)));
-    global::DripSharp.Testing.JavaAssertions.True((cosNumber is global::DripSharp.PdfCarton.Cos.COSInteger),
-      null);
-    global::DripSharp.PdfCarton.Cos.COSInteger cosInteger
-      = (global::DripSharp.PdfCarton.Cos.COSInteger)(cosNumber!);
-    global::DripSharp.Testing.JavaAssertions.True(cosInteger.IsValid, null);
-    cosNumber
-      = global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(long.MinValue)));
-    global::DripSharp.Testing.JavaAssertions.True((cosNumber is global::DripSharp.PdfCarton.Cos.COSInteger),
-      null);
-    cosInteger = (global::DripSharp.PdfCarton.Cos.COSInteger)(cosNumber!);
-    global::DripSharp.Testing.JavaAssertions.True(cosInteger.IsValid, null);
-    cosNumber
-      = global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "18446744073307448448"));
-    global::DripSharp.Testing.JavaAssertions.True((cosNumber is global::DripSharp.PdfCarton.Cos.COSInteger),
-      null);
-    cosInteger = (global::DripSharp.PdfCarton.Cos.COSInteger)(cosNumber!);
-    global::DripSharp.Testing.JavaAssertions.False(cosInteger.IsValid, null);
-    cosNumber
-      = global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-18446744073307448448"));
-    global::DripSharp.Testing.JavaAssertions.True((cosNumber is global::DripSharp.PdfCarton.Cos.COSInteger),
-      null);
-    cosInteger = (global::DripSharp.PdfCarton.Cos.COSInteger)(cosNumber!);
-    global::DripSharp.Testing.JavaAssertions.False(cosInteger.IsValid, null);
-  }
+    internal virtual void TestLargeNumber() {
+        var cosNumber =
+            COSNumber.Get(Support.TestPath("pdfbox", JavaCompat.StringValueOf(long.MaxValue)));
+        JavaAssertions.True(cosNumber is COSInteger, null);
+        var cosInteger = (COSInteger)cosNumber;
+        JavaAssertions.True(cosInteger.IsValid, null);
+        cosNumber =
+            COSNumber.Get(Support.TestPath("pdfbox", JavaCompat.StringValueOf(long.MinValue)));
+        JavaAssertions.True(cosNumber is COSInteger, null);
+        cosInteger = (COSInteger)cosNumber;
+        JavaAssertions.True(cosInteger.IsValid, null);
+        cosNumber = COSNumber.Get("18446744073307448448");
+        JavaAssertions.True(cosNumber is COSInteger, null);
+        cosInteger = (COSInteger)cosNumber;
+        JavaAssertions.False(cosInteger.IsValid, null);
+        cosNumber = COSNumber.Get("-18446744073307448448");
+        JavaAssertions.True(cosNumber is COSInteger, null);
+        cosInteger = (COSInteger)cosNumber;
+        JavaAssertions.False(cosInteger.IsValid, null);
+    }
 
-  internal virtual void TestInvalidNumber() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "18446744073307F448448")), null);
-  }
+    internal virtual void TestInvalidNumber() {
+        JavaAssertions.Throws<IOException>(() => COSNumber.Get("18446744073307F448448"), null);
+    }
 
-  static TestCOSNumber() {
-    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.TestCOSBase).TypeHandle);
-  }
-
-  internal TestCOSNumber() {}
+    internal TestCOSNumber() { }
 }

@@ -18,6 +18,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Resources/**/*" LogicalName="org.apache.fontbox.$([System.String]::Copy('%(RecursiveDir)').Replace('\', '.').Replace('/', '.'))%(Filename)%(Extension)" />
+    <EmbeddedResource
+      Include="Resources/**/*"
+      LogicalName="org.apache.fontbox.$([System.String]::Copy('%(RecursiveDir)').Replace('\', '.').Replace('/', '.'))%(Filename)%(Extension)"
+    />
   </ItemGroup>
 </Project>

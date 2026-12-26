@@ -2,135 +2,118 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.MultiPdf;
 
 public class MergeAnnotationsTest {
-  private static readonly global::DripSharp.Runtime.JavaFile OUT_DIR;
+    static readonly JavaFile OUT_DIR;
 
-  private static readonly global::DripSharp.Runtime.JavaFile TARGET_PDF_DIR;
+    static readonly JavaFile TARGET_PDF_DIR;
 
-  internal static void SetUp() {
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.MultiPdf.MergeAnnotationsTest.OUT_DIR);
-  }
-
-  internal virtual void TestLinkAnnotations() {
-    global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility merger
-      = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
-    global::DripSharp.Runtime.JavaFile file1
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAnnotationsTest.TARGET_PDF_DIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-1065-1.pdf"));
-    global::DripSharp.Runtime.JavaFile file2
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAnnotationsTest.TARGET_PDF_DIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-1065-2.pdf"));
-    global::DripSharp.Runtime.JavaFile pdfOutput
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAnnotationsTest.OUT_DIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-1065.pdf"));
-    merger.DestinationFileName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(pdfOutput));
-    merger.AddSource(file1);
-    merger.AddSource(file2);
-    merger.MergeDocuments((global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction)default!);
-    {
-      global::DripSharp.PdfCarton.PdModel.PDDocument mergedPDF
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfOutput);
-      global::System.Exception __dripsharpPrimary_69_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(6, mergedPDF.NumberOfPages,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "There shall be 6 pages"));
-        global::DripSharp.PdfCarton.PdModel.PDDocumentNameDestinationDictionary destinations
-          = mergedPDF.DocumentCatalog.Dests;
-        global::DripSharp.Testing.JavaAssertions.Equal(12,
-          destinations.COSObject.EntrySet().Count,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "There shall be 12 entries"));
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> sourceAnnotations01
-          = mergedPDF.GetPage(0).Annotations;
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> sourceAnnotations02
-          = mergedPDF.GetPage(3).Annotations;
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> targetAnnotations01
-          = mergedPDF.GetPage(2).Annotations;
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> targetAnnotations02
-          = mergedPDF.GetPage(5).Annotations;
-        global::DripSharp.Testing.JavaAssertions.Equal(3,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(sourceAnnotations01),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "There shall be 3 source annotations at the first page"));
-        global::DripSharp.Testing.JavaAssertions.Equal(3,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(targetAnnotations01),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "There shall be 3 source annotations at the third page"));
-        global::DripSharp.Testing.JavaAssertions.True(this.TestAnnotationsMatch(sourceAnnotations01,
-          targetAnnotations01), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The annotations shall match to each other"));
-        global::DripSharp.Testing.JavaAssertions.Equal(3,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(sourceAnnotations02),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "There shall be 3 source annotations at the first page"));
-        global::DripSharp.Testing.JavaAssertions.Equal(3,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(targetAnnotations02),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "There shall be 3 source annotations at the third page"));
-        global::DripSharp.Testing.JavaAssertions.True(this.TestAnnotationsMatch(sourceAnnotations02,
-          targetAnnotations02), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The annotations shall match to each other"));
-      } catch (global::System.Exception __dripsharpCaught_69_25_0) {
-        __dripsharpPrimary_69_25_0 = __dripsharpCaught_69_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(mergedPDF, __dripsharpPrimary_69_25_0);
-      }
+    internal static void SetUp() {
+        Support.Mkdirs(OUT_DIR);
     }
-  }
 
-  private bool TestAnnotationsMatch(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> sourceAnnots,
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> targetAnnots) {
-    global::System.Collections.Generic.IDictionary<string,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> targetAnnotsByName
-      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>();
-    global::DripSharp.PdfCarton.Cos.COSName destinationName;
-    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation targetAnnot in targetAnnots) {
-      destinationName
-        = (global::DripSharp.PdfCarton.Cos.COSName)(targetAnnot.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Dest)!);
-      global::DripSharp.Runtime.JavaCompat.MapPut(targetAnnotsByName, destinationName.Value,
-        targetAnnot);
+    internal virtual void TestLinkAnnotations() {
+        var merger = new PDFMergerUtility();
+        var file1 =
+            JavaCompat.NewJavaFile(TARGET_PDF_DIR, Support.TestPath("pdfbox", "PDFBOX-1065-1.pdf"));
+        var file2 =
+            JavaCompat.NewJavaFile(TARGET_PDF_DIR, Support.TestPath("pdfbox", "PDFBOX-1065-2.pdf"));
+        var pdfOutput =
+            JavaCompat.NewJavaFile(OUT_DIR, Support.TestPath("pdfbox", "PDFBOX-1065.pdf"));
+        merger.DestinationFileName =
+            Support.TestPath("pdfbox", JavaCompat.FileGetAbsolutePath(pdfOutput));
+        merger.AddSource(file1);
+        merger.AddSource(file2);
+        merger.MergeDocuments((StreamCacheCreateFunction)null);
+
+        using (var mergedPDF = Loader.LoadPDF(pdfOutput)) {
+            JavaAssertions.Equal(6, mergedPDF.NumberOfPages, "There shall be 6 pages");
+            var destinations = mergedPDF.DocumentCatalog.Dests;
+            JavaAssertions.Equal(
+                12,
+                destinations.COSObject.EntrySet().Count,
+                "There shall be 12 entries"
+            );
+            var sourceAnnotations01 = mergedPDF.GetPage(0).Annotations;
+            var sourceAnnotations02 = mergedPDF.GetPage(3).Annotations;
+            var targetAnnotations01 = mergedPDF.GetPage(2).Annotations;
+            var targetAnnotations02 = mergedPDF.GetPage(5).Annotations;
+            JavaAssertions.Equal(
+                3,
+                sourceAnnotations01.Count,
+                "There shall be 3 source annotations at the first page"
+            );
+            JavaAssertions.Equal(
+                3,
+                targetAnnotations01.Count,
+                "There shall be 3 source annotations at the third page"
+            );
+            JavaAssertions.True(
+                TestAnnotationsMatch(sourceAnnotations01, targetAnnotations01),
+                "The annotations shall match to each other"
+            );
+            JavaAssertions.Equal(
+                3,
+                sourceAnnotations02.Count,
+                "There shall be 3 source annotations at the first page"
+            );
+            JavaAssertions.Equal(
+                3,
+                targetAnnotations02.Count,
+                "There shall be 3 source annotations at the third page"
+            );
+            JavaAssertions.True(
+                TestAnnotationsMatch(sourceAnnotations02, targetAnnotations02),
+                "The annotations shall match to each other"
+            );
+        }
     }
-    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation sourceAnnot in sourceAnnots) {
-      destinationName
-        = (global::DripSharp.PdfCarton.Cos.COSName)(sourceAnnot.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Dest)!);
-      if ((global::DripSharp.Runtime.JavaCompat.MapGet(targetAnnotsByName,
-        global::DripSharp.Runtime.JavaCompat.Concat("annoRef_", destinationName.Value))
-        == default!)) {
-        return false;
-      }
+
+    bool TestAnnotationsMatch(IList<PDAnnotation> sourceAnnots, IList<PDAnnotation> targetAnnots) {
+        IDictionary<string, PDAnnotation> targetAnnotsByName =
+            JavaCompat.NewJavaDictionary<string, PDAnnotation>();
+        COSName destinationName;
+        foreach (var targetAnnot in targetAnnots) {
+            destinationName = (COSName)targetAnnot.COSObject.GetDictionaryObject(COSName.Dest);
+            targetAnnotsByName[destinationName.Value] = targetAnnot;
+        }
+        foreach (var sourceAnnot in sourceAnnots) {
+            destinationName = (COSName)sourceAnnot.COSObject.GetDictionaryObject(COSName.Dest);
+            if (JavaCompat.MapGet(targetAnnotsByName, $"annoRef_{destinationName.Value}") == null) {
+                return false;
+            }
+        }
+        return true;
     }
-    return true;
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3756593112_c8ee712833f1be08() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestLinkAnnotations();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3756593112_c8ee712833f1be08() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestLinkAnnotations();
+        } finally { }
     }
-  }
 
-  private static readonly bool __UpstreamBeforeAll;
+    static readonly bool __UpstreamBeforeAll;
 
-  private static bool __RunUpstreamBeforeAll() {
-    SetUp();
-    return true;
-  }
+    static bool __RunUpstreamBeforeAll() {
+        SetUp();
+        return true;
+    }
 
-  static MergeAnnotationsTest() {
-    OUT_DIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output/merge/"));
-    TARGET_PDF_DIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/pdfs"));
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
+    static MergeAnnotationsTest() {
+        OUT_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/merge/"));
+        TARGET_PDF_DIR = Support.TestFile(Support.TestPath("pdfbox", "target/pdfs"));
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    }
 }

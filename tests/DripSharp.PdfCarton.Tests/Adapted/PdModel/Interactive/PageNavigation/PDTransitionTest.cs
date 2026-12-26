@@ -2,185 +2,171 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 
 public class PDTransitionTest {
-  internal virtual void DefaultStyle() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Trans,
-      transition.COSObject.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.R),
-      transition.Style, null);
-  }
-
-  internal virtual void GetStyle() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.Fade);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Trans,
-      transition.COSObject.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.Fade),
-      transition.Style, null);
-  }
-
-  internal virtual void DefaultValues() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition(new global::DripSharp.PdfCarton.Cos.COSDictionary());
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.R),
-      transition.Style, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDimension.H),
-      transition.Dimension, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionMotion.I),
-      transition.Motion, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Zero,
-      transition.Direction, null);
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), transition.Duration, null,
-      (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), transition.FlyScale, null,
-      (float)(0));
-    global::DripSharp.Testing.JavaAssertions.False(transition.IsFlyAreaOpaque, null);
-  }
-
-  internal virtual void Dimension() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    transition.SetDimension(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDimension.H);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDimension.H),
-      transition.Dimension, null);
-  }
-
-  internal virtual void DirectionNone() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    transition.SetDirection(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.None);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ClassName(typeof(global::DripSharp.PdfCarton.Cos.COSName),
-      "DripSharp.PdfCarton", "org.apache.pdfbox"),
-      global::DripSharp.Runtime.JavaCompat.ClassName(((object)(transition.Direction)).GetType(),
-      "DripSharp.PdfCarton", "org.apache.pdfbox"), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.None,
-      transition.Direction, null);
-  }
-
-  internal virtual void DirectionNumber() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    transition.SetDirection(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.LeftToRight);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ClassName(typeof(global::DripSharp.PdfCarton.Cos.COSInteger),
-      "DripSharp.PdfCarton", "org.apache.pdfbox"),
-      global::DripSharp.Runtime.JavaCompat.ClassName(((object)(transition.Direction)).GetType(),
-      "DripSharp.PdfCarton", "org.apache.pdfbox"), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Zero,
-      transition.Direction, null);
-  }
-
-  internal virtual void Motion() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    transition.SetMotion(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionMotion.O);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionMotion.O),
-      transition.Motion, null);
-  }
-
-  internal virtual void Duration() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    transition.Duration = (float)(4);
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), transition.Duration, null,
-      (float)(0));
-  }
-
-  internal virtual void FlyScale() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    transition.FlyScale = (float)(4);
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), transition.FlyScale, null,
-      (float)(0));
-  }
-
-  internal virtual void FlyArea() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    transition.IsFlyAreaOpaque = true;
-    global::DripSharp.Testing.JavaAssertions.True(transition.IsFlyAreaOpaque, null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_1486166000_51b5d176fc03bf96() {
-    try {
-      this.DefaultStyle();
-    } finally {
+    internal virtual void DefaultStyle() {
+        var transition = new PDTransition();
+        JavaAssertions.Equal(COSName.Trans, transition.COSObject.GetCOSName(COSName.Type), null);
+        JavaAssertions.Equal(JavaCompat.EnumName(PDTransitionStyle.R), transition.Style, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3189435075_3d62201e5949b37a() {
-    try {
-      this.DefaultValues();
-    } finally {
+    internal virtual void GetStyle() {
+        var transition = new PDTransition(PDTransitionStyle.Fade);
+        JavaAssertions.Equal(COSName.Trans, transition.COSObject.GetCOSName(COSName.Type), null);
+        JavaAssertions.Equal(JavaCompat.EnumName(PDTransitionStyle.Fade), transition.Style, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1052470630_3e2c1b648eb3c40d() {
-    try {
-      this.Dimension();
-    } finally {
+    internal virtual void DefaultValues() {
+        var transition = new PDTransition(new COSDictionary());
+        JavaAssertions.Equal(JavaCompat.EnumName(PDTransitionStyle.R), transition.Style, null);
+        JavaAssertions.Equal(
+            JavaCompat.EnumName(PDTransitionDimension.H),
+            transition.Dimension,
+            null
+        );
+        JavaAssertions.Equal(JavaCompat.EnumName(PDTransitionMotion.I), transition.Motion, null);
+        JavaAssertions.Equal(COSInteger.Zero, transition.Direction, null);
+        JavaAssertions.Equal((float)1, transition.Duration, null, (float)0);
+        JavaAssertions.Equal((float)1, transition.FlyScale, null, (float)0);
+        JavaAssertions.False(transition.IsFlyAreaOpaque, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1617384279_94ff877800aa1e3f() {
-    try {
-      this.DirectionNone();
-    } finally {
+    internal virtual void Dimension() {
+        var transition = new PDTransition();
+        transition.SetDimension(PDTransitionDimension.H);
+        JavaAssertions.Equal(
+            JavaCompat.EnumName(PDTransitionDimension.H),
+            transition.Dimension,
+            null
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3828609960_ac22c8479b6ee517() {
-    try {
-      this.DirectionNumber();
-    } finally {
+    internal virtual void DirectionNone() {
+        var transition = new PDTransition();
+        transition.SetDirection(PDTransitionDirection.None);
+        JavaAssertions.Equal(
+            JavaCompat.ClassName(typeof(COSName), "DripSharp.PdfCarton", "org.apache.pdfbox"),
+            JavaCompat.ClassName(
+                ((object)transition.Direction).GetType(),
+                "DripSharp.PdfCarton",
+                "org.apache.pdfbox"
+            ),
+            null
+        );
+        JavaAssertions.Equal(COSName.None, transition.Direction, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0155471252_ed495eb8cb85f844() {
-    try {
-      this.Duration();
-    } finally {
+    internal virtual void DirectionNumber() {
+        var transition = new PDTransition();
+        transition.SetDirection(PDTransitionDirection.LeftToRight);
+        JavaAssertions.Equal(
+            JavaCompat.ClassName(typeof(COSInteger), "DripSharp.PdfCarton", "org.apache.pdfbox"),
+            JavaCompat.ClassName(
+                ((object)transition.Direction).GetType(),
+                "DripSharp.PdfCarton",
+                "org.apache.pdfbox"
+            ),
+            null
+        );
+        JavaAssertions.Equal(COSInteger.Zero, transition.Direction, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1389322144_d5bdcbf7db926b11() {
-    try {
-      this.FlyArea();
-    } finally {
+    internal virtual void Motion() {
+        var transition = new PDTransition();
+        transition.SetMotion(PDTransitionMotion.O);
+        JavaAssertions.Equal(JavaCompat.EnumName(PDTransitionMotion.O), transition.Motion, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0135486615_42d06c1237f1bf36() {
-    try {
-      this.FlyScale();
-    } finally {
+    internal virtual void Duration() {
+        var transition = new PDTransition();
+        transition.Duration = 4;
+        JavaAssertions.Equal((float)4, transition.Duration, null, (float)0);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4113089531_0d010d0d54a6fb53() {
-    try {
-      this.GetStyle();
-    } finally {
+    internal virtual void FlyScale() {
+        var transition = new PDTransition();
+        transition.FlyScale = 4;
+        JavaAssertions.Equal((float)4, transition.FlyScale, null, (float)0);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1079164854_336cdf0d66bc0941() {
-    try {
-      this.Motion();
-    } finally {
+    internal virtual void FlyArea() {
+        var transition = new PDTransition();
+        transition.IsFlyAreaOpaque = true;
+        JavaAssertions.True(transition.IsFlyAreaOpaque, null);
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_1486166000_51b5d176fc03bf96() {
+        try {
+            DefaultStyle();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3189435075_3d62201e5949b37a() {
+        try {
+            DefaultValues();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1052470630_3e2c1b648eb3c40d() {
+        try {
+            Dimension();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1617384279_94ff877800aa1e3f() {
+        try {
+            DirectionNone();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3828609960_ac22c8479b6ee517() {
+        try {
+            DirectionNumber();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0155471252_ed495eb8cb85f844() {
+        try {
+            Duration();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1389322144_d5bdcbf7db926b11() {
+        try {
+            FlyArea();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0135486615_42d06c1237f1bf36() {
+        try {
+            FlyScale();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_4113089531_0d010d0d54a6fb53() {
+        try {
+            GetStyle();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1079164854_336cdf0d66bc0941() {
+        try {
+            Motion();
+        } finally { }
+    }
 }

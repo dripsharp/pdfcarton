@@ -2,24 +2,26 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
 public class PDCircleAnnotationTest {
-  internal virtual void CreateDefaultCircleAnnotation() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCircle();
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
-      annotation.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCircle.SubType,
-      annotation.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
-      null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_0827200484_506479fc8b523d9e() {
-    try {
-      this.CreateDefaultCircleAnnotation();
-    } finally {
+    internal virtual void CreateDefaultCircleAnnotation() {
+        PDAnnotation annotation = new PDAnnotationCircle();
+        JavaAssertions.Equal(COSName.Annot, annotation.COSObject.GetItem(COSName.Type), null);
+        JavaAssertions.Equal(
+            PDAnnotationCircle.SubType,
+            annotation.COSObject.GetNameAsString(COSName.Subtype),
+            null
+        );
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_0827200484_506479fc8b523d9e() {
+        try {
+            CreateDefaultCircleAnnotation();
+        } finally { }
+    }
 }

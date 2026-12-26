@@ -3,29 +3,11 @@
 
 #nullable enable
 
-using System;
-using System.Collections.Generic;
-using System.Formats.Asn1;
-using System.IO;
-using System.IO.Compression;
-using System.Linq;
-using System.Numerics;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography;
-using System.Security.Cryptography.Pkcs;
-using System.Security.Cryptography.X509Certificates;
-using System.Threading;
-using System.Xml;
-using SkiaSharp;
-using DripSharp.Runtime;
-
 namespace DripSharp.PdfCarton.Drawing;
 
 #pragma warning disable CS0618 // SKPath stays mutable while a path is built.
 
-public class DataBuffer
-{
+public class DataBuffer {
     protected internal readonly Raster Raster;
 
     protected internal DataBuffer(Raster raster) => Raster = raster;
@@ -38,35 +20,23 @@ public class DataBuffer
     public void SetElement(int index, int value) => Raster.SetStorageElement(index, value);
 }
 
-internal sealed class DataBufferByte : DataBuffer
-{
+sealed class DataBufferByte : DataBuffer {
     public DataBufferByte(int size)
-        : base(new Raster(DrawingHelpers.DATA_BUFFER_TYPE_BYTE, size, 1, 1))
-    {
-    }
+        : base(new Raster(DrawingHelpers.DATA_BUFFER_TYPE_BYTE, size, 1, 1)) { }
 
-    internal DataBufferByte(Raster raster) : base(raster)
-    {
-    }
+    internal DataBufferByte(Raster raster) : base(raster) { }
 
     public byte[] Data => Raster.ByteData;
 }
 
-internal sealed class DataBufferUShort : DataBuffer
-{
-
-    internal DataBufferUShort(Raster raster) : base(raster)
-    {
-    }
+sealed class DataBufferUShort : DataBuffer {
+    internal DataBufferUShort(Raster raster) : base(raster) { }
 
     public short[] Data => Raster.UShortData;
 }
 
-internal sealed class DataBufferInt : DataBuffer
-{
-    internal DataBufferInt(Raster raster) : base(raster)
-    {
-    }
+sealed class DataBufferInt : DataBuffer {
+    internal DataBufferInt(Raster raster) : base(raster) { }
 
     public int[] Data => Raster.GetIntData();
 }

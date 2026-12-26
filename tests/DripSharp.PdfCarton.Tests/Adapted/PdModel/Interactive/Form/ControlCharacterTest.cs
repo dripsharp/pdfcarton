@@ -2,113 +2,105 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 
 public class ControlCharacterTest {
-  private static readonly global::DripSharp.Runtime.JavaFile IN_DIR;
+    static readonly JavaFile IN_DIR = Support.TestFile(
+        Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form")
+    );
 
-  private const string NAME_OF_PDF = "ControlCharacters.pdf";
+    const string NAME_OF_PDF = "ControlCharacters.pdf";
 
-  private global::DripSharp.PdfCarton.PdModel.PDDocument document = null!;
+    PDDocument document = null;
 
-  private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm = null!;
+    PDAcroForm acroForm = null;
 
-  internal virtual void SetUp() {
-    this.document
-      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.ControlCharacterTest.IN_DIR,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.ControlCharacterTest.NAME_OF_PDF)));
-    this.acroForm = this.document.DocumentCatalog.AcroForm;
-  }
-
-  internal virtual void CharacterNUL() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
-      = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox-nul"));
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "NUL\u0000NUL")), null);
-  }
-
-  internal virtual void CharacterTAB() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
-      = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "pdfbox-tab"));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "TAB\tTAB"));
-    global::System.Collections.Generic.IList<string> pdfboxValues
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestUtils.GetStringsFromStream(field);
-    global::DripSharp.Runtime.JavaCompat.ForEach(pdfboxValues, (token)
-      => global::DripSharp.Testing.JavaAssertions.Equal("TAB", token, null));
-  }
-
-  private static global::System.Collections.Generic.IEnumerable<object[]> ProvideParameters() {
-    return global::DripSharp.Runtime.JavaCompat.StreamOf(new object[] { "space", "SPACE SPACE" },
-      new object[] { "cr", "CR\rCR" }, new object[] { "lf", "LF\nLF" }, new object[] { "crlf",
-      "CRLF\r\nCRLF" }, new object[] { "lfcr", "LFCR\n\rLFCR" }, new object[] { "linebreak",
-      "linebreak\u2028linebreak" }, new object[] { "paragraphbreak",
-      "paragraphbreak\u2029paragraphbreak" });
-  }
-
-  internal virtual void TestCharacter(string nameSuffix, string value) {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
-      = this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("pdfbox-", nameSuffix)));
-    field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", value));
-    global::System.Collections.Generic.IList<string> pdfboxValues
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestUtils.GetStringsFromStream(field);
-    global::System.Collections.Generic.IList<string> acrobatValues
-      = global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestUtils.GetStringsFromStream(this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("acrobat-", nameSuffix))));
-    global::DripSharp.Testing.JavaAssertions.Equal(pdfboxValues, acrobatValues, null);
-  }
-
-  internal virtual void TearDown() {
-    this.document.Dispose();
-  }
-
-  public static global::System.Collections.Generic.IEnumerable<object[]> __Data_8f5dc964ef4a6e4b() {
-    foreach (var value in ProvideParameters()) {
-      object[] row = ((object?)value is object[] values)
-        ? values : new object[] { value! };
-      yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[1]) };
+    internal virtual void SetUp() {
+        this.document =
+            Loader.LoadPDF(JavaCompat.NewJavaFile(IN_DIR, Support.TestPath("pdfbox", NAME_OF_PDF)));
+        this.acroForm = this.document.DocumentCatalog.AcroForm;
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0704264092_884f30feca53a082() {
-    this.SetUp();
-    try {
-      this.CharacterNUL();
-    } finally {
-      this.TearDown();
+    internal virtual void CharacterNUL() {
+        var field = this.acroForm.GetField("pdfbox-nul");
+        JavaAssertions.Throws<ArgumentException>(() => field.SetValue("NUL\u0000NUL"), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0704269228_e1fe5b9d0751e775() {
-    this.SetUp();
-    try {
-      this.CharacterTAB();
-    } finally {
-      this.TearDown();
+    internal virtual void CharacterTAB() {
+        var field = this.acroForm.GetField("pdfbox-tab");
+        field.SetValue("TAB\tTAB");
+        var pdfboxValues = TestUtils.GetStringsFromStream(field);
+        JavaCompat.ForEach(pdfboxValues, (token) => JavaAssertions.Equal("TAB", token, null));
     }
-  }
 
-  [Xunit.Theory]
-  [Xunit.MemberData(nameof(__Data_8f5dc964ef4a6e4b))]
-  public void __Upstream_0086416055_4f58d71ca02252d6(string nameSuffix, string value) {
-    this.SetUp();
-    try {
-      this.TestCharacter(nameSuffix, value);
-    } finally {
-      this.TearDown();
+    static IEnumerable<object[]> ProvideParameters() {
+        return JavaCompat.StreamOf(
+            new object[] { "space", "SPACE SPACE" },
+            new object[] { "cr", "CR\rCR" },
+            new object[] { "lf", "LF\nLF" },
+            new object[] { "crlf", "CRLF\r\nCRLF" },
+            new object[] { "lfcr", "LFCR\n\rLFCR" },
+            new object[] { "linebreak", "linebreak\u2028linebreak" },
+            new object[] { "paragraphbreak", "paragraphbreak\u2029paragraphbreak" }
+        );
     }
-  }
 
-  static ControlCharacterTest() {
-    IN_DIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "src/test/resources/org/apache/pdfbox/pdmodel/interactive/form"));
-  }
+    internal virtual void TestCharacter(string nameSuffix, string value) {
+        var field = this.acroForm.GetField(Support.TestPath("pdfbox", $"pdfbox-{nameSuffix}"));
+        field.SetValue(Support.TestPath("pdfbox", value));
+        var pdfboxValues = TestUtils.GetStringsFromStream(field);
+        var acrobatValues = TestUtils.GetStringsFromStream(
+            this.acroForm.GetField(Support.TestPath("pdfbox", $"acrobat-{nameSuffix}"))
+        );
+        JavaAssertions.Equal(pdfboxValues, acrobatValues, null);
+    }
+
+    internal virtual void TearDown() {
+        this.document.Dispose();
+    }
+
+    public static IEnumerable<object[]> __Data_8f5dc964ef4a6e4b() {
+        foreach (var value in ProvideParameters()) {
+            object[] row = (object?)value is object[] values ? values : new object[] { value };
+            yield return new object[] {
+                Support.TheoryArgument<string>(row[0]),
+                Support.TheoryArgument<string>(row[1]),
+            };
+        }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0704264092_884f30feca53a082() {
+        SetUp();
+        try {
+            CharacterNUL();
+        } finally {
+            TearDown();
+        }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0704269228_e1fe5b9d0751e775() {
+        SetUp();
+        try {
+            CharacterTAB();
+        } finally {
+            TearDown();
+        }
+    }
+
+    [Xunit.Theory]
+    [Xunit.MemberData(nameof(__Data_8f5dc964ef4a6e4b))]
+    public void __Upstream_0086416055_4f58d71ca02252d6(string nameSuffix, string value) {
+        SetUp();
+        try {
+            TestCharacter(nameSuffix, value);
+        } finally {
+            TearDown();
+        }
+    }
 }

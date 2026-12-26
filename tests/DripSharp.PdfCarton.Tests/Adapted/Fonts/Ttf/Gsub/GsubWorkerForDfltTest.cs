@@ -2,130 +2,126 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GsubWorkerForDfltTest {
-  private const string JOSEFIN_SANS_TTF = "src/test/resources/ttf/JosefinSans-Italic.ttf";
+    const string JOSEFIN_SANS_TTF = "src/test/resources/ttf/JosefinSans-Italic.ttf";
 
-  private static global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmapLookup = null!;
+    static CmapLookup cmapLookup = null;
 
-  private static global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorkerForDflt = null!;
+    static GsubWorker gsubWorkerForDflt = null;
 
-  internal static void Init() { {
-      global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
-        = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-        global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.JOSEFIN_SANS_TTF)));
-      global::System.Exception __dripsharpPrimary_64_27_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.cmapLookup
-          = ttf.UnicodeCmapLookup;
-        global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.gsubWorkerForDflt
-          = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerFactory().GetGsubWorker(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.cmapLookup,
-          ttf.GsubData);
-      } catch (global::System.Exception __dripsharpCaught_64_27_0) {
-        __dripsharpPrimary_64_27_0 = __dripsharpCaught_64_27_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(ttf, __dripsharpPrimary_64_27_0);
-      }
+    internal static void Init() {
+        using (var ttf = new TTFParser().Parse(
+            new RandomAccessReadBufferedFile(Support.TestPath("fontbox", JOSEFIN_SANS_TTF))
+        )) {
+            cmapLookup = ttf.UnicodeCmapLookup;
+            gsubWorkerForDflt = new GsubWorkerFactory().GetGsubWorker(cmapLookup, ttf.GsubData);
+        }
     }
-  }
 
-  internal virtual void TestCorrectWorkerType() {
-    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDflt>(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.gsubWorkerForDflt,
-      null);
-  }
-
-  internal static global::System.Collections.Generic.IEnumerable<object[]> ProvideTransformTestCases() {
-    return global::DripSharp.Runtime.JavaCompat.StreamOf(new object[] { "code",
-        global::DripSharp.Runtime.JavaCompat.AsList<int>(229, 293, 235, 237),
-      "no ligature sequences" }, new object[] { "fi",
-        global::DripSharp.Runtime.JavaCompat.ListOf<int>(407), "fi -> ligature" },
-      new object[] { "office", global::DripSharp.Runtime.JavaCompat.AsList<int>(293, 257, 407, 229,
-        237), "ffi -> f + fi-ligature" }, new object[] { "ffl",
-        global::DripSharp.Runtime.JavaCompat.AsList<int>(257, 408), "ffl -> f + fl-ligature" });
-  }
-
-  internal virtual void TestApplyTransforms(string input,
-    global::System.Collections.Generic.IList<int> expectedGlyphs, string description) {
-    global::System.Collections.Generic.IList<int> result
-      = global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.gsubWorkerForDflt.ApplyTransforms(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      input)));
-    global::DripSharp.Testing.JavaAssertions.Equal(expectedGlyphs, result, null);
-  }
-
-  internal virtual void TestApplyTransforms_immutableResult() {
-    global::System.Collections.Generic.IList<int> result
-      = global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.gsubWorkerForDflt.ApplyTransforms(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.GetGlyphIds(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      "abc")));
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => global::DripSharp.Runtime.JavaCompat.Add(result, 999), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => global::DripSharp.Runtime.JavaCompat.ListRemove(result, 0), null);
-  }
-
-  private static global::System.Collections.Generic.IList<int> GetGlyphIds(string word) {
-    global::System.Collections.Generic.IList<int> originalGlyphIds
-      = new global::System.Collections.Generic.List<int>();
-    foreach (char unicodeChar in word.ToCharArray()) {
-      int glyphId
-        = global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.cmapLookup.GetGlyphId((int)(unicodeChar));
-      global::DripSharp.Testing.JavaAssertions.True((glyphId > 0), null);
-      global::DripSharp.Runtime.JavaCompat.Add(originalGlyphIds, glyphId);
+    internal virtual void TestCorrectWorkerType() {
+        JavaAssertions.InstanceOf<GsubWorkerForDflt>(gsubWorkerForDflt, null);
     }
-    return originalGlyphIds;
-  }
 
-  public static global::System.Collections.Generic.IEnumerable<object[]> __Data_17172efc8d986a19() {
-    foreach (var value in ProvideTransformTestCases()) {
-      object[] row = ((object?)value is object[] values)
-        ? values : new object[] { value! };
-      yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::System.Collections.Generic.IList<int>>(row[1]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[2]) };
+    internal static IEnumerable<object[]> ProvideTransformTestCases() {
+        return JavaCompat.StreamOf(
+            new object[] { "code", JavaCompat.AsList(229, 293, 235, 237), "no ligature sequences" },
+            new object[] { "fi", JavaCompat.ListOf(407), "fi -> ligature" },
+            new object[] {
+                "office",
+                JavaCompat.AsList(293, 257, 407, 229, 237),
+                "ffi -> f + fi-ligature",
+            },
+            new object[] { "ffl", JavaCompat.AsList(257, 408), "ffl -> f + fl-ligature" }
+        );
     }
-  }
 
-  [Xunit.Theory]
-  [Xunit.MemberData(nameof(__Data_17172efc8d986a19))]
-  public void __Upstream_1529212323_fc2a9684e4629306(string input,
-    global::System.Collections.Generic.IList<int> expectedGlyphs, string description) {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestApplyTransforms(input, expectedGlyphs, description);
-    } finally {
+    internal virtual void TestApplyTransforms(
+        string input,
+        IList<int> expectedGlyphs,
+        string description
+    ) {
+        var result =
+            gsubWorkerForDflt.ApplyTransforms(GetGlyphIds(Support.TestPath("fontbox", input)));
+        JavaAssertions.Equal(expectedGlyphs, result, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3935027619_8da1e13420b64b21() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestApplyTransforms_immutableResult();
-    } finally {
+    internal virtual void TestApplyTransforms_immutableResult() {
+        var result = gsubWorkerForDflt.ApplyTransforms(GetGlyphIds("abc"));
+        JavaAssertions.Throws<NotSupportedException>(() => JavaCompat.Add(result, 999), null);
+        JavaAssertions.Throws<NotSupportedException>(() => JavaCompat.ListRemove(result, 0), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2078957936_945eef91d467cdb7() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCorrectWorkerType();
-    } finally {
+    static IList<int> GetGlyphIds(string word) {
+        IList<int> originalGlyphIds = new List<int>();
+        foreach (var unicodeChar in word.ToCharArray()) {
+            var glyphId = cmapLookup.GetGlyphId((int)unicodeChar);
+            JavaAssertions.True(glyphId > 0, null);
+            originalGlyphIds.Add(glyphId);
+        }
+        return originalGlyphIds;
     }
-  }
 
-  private static readonly bool __UpstreamBeforeAll;
+    public static IEnumerable<object[]> __Data_17172efc8d986a19() {
+        foreach (var value in ProvideTransformTestCases()) {
+            object[] row = (object?)value is object[] values ? values : new object[] { value };
+            yield return new object[] {
+                Support.TheoryArgument<string>(row[0]),
+                Support.TheoryArgument<IList<int>>(row[1]),
+                Support.TheoryArgument<string>(row[2]),
+            };
+        }
+    }
 
-  private static bool __RunUpstreamBeforeAll() {
-    Init();
-    return true;
-  }
+    [Xunit.Theory]
+    [Xunit.MemberData(nameof(__Data_17172efc8d986a19))]
+    public void __Upstream_1529212323_fc2a9684e4629306(
+        string input,
+        IList<int> expectedGlyphs,
+        string description
+    ) {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestApplyTransforms(input, expectedGlyphs, description);
+        } finally { }
+    }
 
-  static GsubWorkerForDfltTest() {
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
+    [Xunit.Fact]
+    public void __Upstream_3935027619_8da1e13420b64b21() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestApplyTransforms_immutableResult();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2078957936_945eef91d467cdb7() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCorrectWorkerType();
+        } finally { }
+    }
+
+    static readonly bool __UpstreamBeforeAll;
+
+    static bool __RunUpstreamBeforeAll() {
+        Init();
+        return true;
+    }
+
+    static GsubWorkerForDfltTest() {
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    }
 }

@@ -2,252 +2,214 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Testing;
+using SkiaSharp;
+
 namespace DripSharp.PdfCarton.Printing;
 
 public class TestPDFPrintable {
-  private const int IMAGE_WIDTH = 100;
+    const int IMAGE_WIDTH = 100;
 
-  private const int IMAGE_HEIGHT = 100;
+    const int IMAGE_HEIGHT = 100;
 
-  internal virtual void TestShowPageBorderIsGrayWithoutRasterization() {
-    this.TestShowPageBorderIsGray(global::DripSharp.PdfCarton.Printing.PDFPrintable.RasterizeOff);
-  }
-
-  internal virtual void TestShowPageBorderIsGrayWithRasterization() {
-    this.TestShowPageBorderIsGray(150.0F);
-  }
-
-  internal virtual void TestPrinterGraphicsStateIsUnchangedAfterPrint() {
-    this.AssertPrinterGraphicsStateUnchanged(global::DripSharp.PdfCarton.Printing.PDFPrintable.RasterizeOff);
-  }
-
-  internal virtual void TestPrinterGraphicsStateIsUnchangedAfterPrintWhenRasterizing() {
-    this.AssertPrinterGraphicsStateUnchanged(150.0F);
-  }
-
-  private void AssertPrinterGraphicsStateUnchanged(float dpi) { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_102_25_0 = null!;
-      try {
-        doc.AddPage(new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH),
-          (float)(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT))));
-        global::DripSharp.PdfCarton.Printing.PDFPrintable printable
-          = new global::DripSharp.PdfCarton.Printing.PDFPrintable(doc,
-          global::DripSharp.PdfCarton.Printing.Scaling.ActualSize, true, dpi);
-        global::DripSharp.PdfCarton.Drawing.Bitmap output
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH,
-          global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT,
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
-        global::DripSharp.PdfCarton.Drawing.Graphics2D g2d
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(output);
-        g2d.Translate(7.0D, 11.0D);
-        g2d.Scale(1.3D, 1.3D);
-        global::DripSharp.PdfCarton.Drawing.RgbColor originalColor
-          = (global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Red;
-        global::DripSharp.PdfCarton.Drawing.RgbColor originalBackground
-          = (global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Blue;
-        global::DripSharp.PdfCarton.Drawing.IStroke originalStroke
-          = new global::DripSharp.PdfCarton.Drawing.BasicStroke(3.7F);
-        g2d.Color = originalColor;
-        g2d.Background = originalBackground;
-        g2d.Stroke = originalStroke;
-        global::SkiaSharp.SKMatrix originalTransform = g2d.Transform;
-        global::SkiaSharp.SKRect originalClipDeviceBounds
-          = global::DripSharp.PdfCarton.Printing.TestPDFPrintable.DeviceClipBounds(g2d);
-        global::DripSharp.PdfCarton.Printing.PageFormat pf
-          = global::DripSharp.PdfCarton.Printing.TestPDFPrintable.CreatePageFormat((double)(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH),
-          (double)(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT));
-        int result = printable.Print(g2d, pf, 0);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Printing.PrintConstants.PAGE_EXISTS,
-          result, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(originalColor, g2d.Color,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "color should be unchanged after print()"));
-        global::DripSharp.Testing.JavaAssertions.Equal(originalBackground, g2d.Background,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "background should be unchanged after print()"));
-        global::DripSharp.Testing.JavaAssertions.Equal(originalStroke, g2d.Stroke,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "stroke should be unchanged after print()"));
-        global::DripSharp.Testing.JavaAssertions.Equal(originalTransform, g2d.Transform,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "transform should be unchanged after print() (translate/scale inside print() must not leak)"));
-        global::DripSharp.Testing.JavaAssertions.Equal(originalClipDeviceBounds,
-          global::DripSharp.PdfCarton.Printing.TestPDFPrintable.DeviceClipBounds(g2d),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "clip should be unchanged after print()"));
-        g2d.Dispose();
-      } catch (global::System.Exception __dripsharpCaught_102_25_0) {
-        __dripsharpPrimary_102_25_0 = __dripsharpCaught_102_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_102_25_0);
-      }
+    internal virtual void TestShowPageBorderIsGrayWithoutRasterization() {
+        TestShowPageBorderIsGray(PDFPrintable.RasterizeOff);
     }
-  }
 
-  private static global::SkiaSharp.SKRect DeviceClipBounds(global::DripSharp.PdfCarton.Drawing.Graphics2D g2d) {
-    object clip = g2d.Clip;
-    if ((clip == default!)) {
-      return default!;
+    internal virtual void TestShowPageBorderIsGrayWithRasterization() {
+        TestShowPageBorderIsGray(150.0F);
     }
-    return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformedShapeBounds(g2d.Transform,
-      clip);
-  }
 
-  internal virtual void TestPrintReturnsNoSuchPageForInvalidIndex() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_162_25_0 = null!;
-      try {
-        doc.AddPage(new global::DripSharp.PdfCarton.PdModel.PDPage());
-        global::DripSharp.PdfCarton.Printing.PDFPrintable printable
-          = new global::DripSharp.PdfCarton.Printing.PDFPrintable(doc);
-        global::DripSharp.PdfCarton.Drawing.Bitmap output
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH,
-          global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT,
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
-        global::DripSharp.PdfCarton.Drawing.Graphics2D g2d
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(output);
-        global::DripSharp.PdfCarton.Printing.PageFormat pf
-          = global::DripSharp.PdfCarton.Printing.TestPDFPrintable.CreatePageFormat((double)(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH),
-          (double)(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT));
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Printing.PrintConstants.NO_SUCH_PAGE,
-          printable.Print(g2d, pf, unchecked(-1)), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Printing.PrintConstants.NO_SUCH_PAGE,
-          printable.Print(g2d, pf, 1), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Printing.PrintConstants.PAGE_EXISTS,
-          printable.Print(g2d, pf, 0), null);
-        g2d.Dispose();
-      } catch (global::System.Exception __dripsharpCaught_162_25_0) {
-        __dripsharpPrimary_162_25_0 = __dripsharpCaught_162_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_162_25_0);
-      }
+    internal virtual void TestPrinterGraphicsStateIsUnchangedAfterPrint() {
+        AssertPrinterGraphicsStateUnchanged(PDFPrintable.RasterizeOff);
     }
-  }
 
-  private void TestShowPageBorderIsGray(float dpi) { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_182_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page
-          = new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH),
-          (float)(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT)));
-        doc.AddPage(page);
-        global::DripSharp.PdfCarton.Printing.PDFPrintable printable
-          = new global::DripSharp.PdfCarton.Printing.PDFPrintable(doc,
-          global::DripSharp.PdfCarton.Printing.Scaling.ActualSize, true, dpi);
-        global::DripSharp.PdfCarton.Drawing.Bitmap output
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH,
-          global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT,
-          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
-        global::DripSharp.PdfCarton.Drawing.Graphics2D g2d
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(output);
-        g2d.Color = global::DripSharp.PdfCarton.Drawing.RgbColor.White;
-        g2d.FillRect(0, 0, global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH,
-          global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT);
-        global::DripSharp.PdfCarton.Printing.PageFormat pf
-          = global::DripSharp.PdfCarton.Printing.TestPDFPrintable.CreatePageFormat((double)(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH),
-          (double)(global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT));
-        int result = printable.Print(g2d, pf, 0);
-        g2d.Dispose();
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Printing.PrintConstants.PAGE_EXISTS,
-          result, null);
-        global::DripSharp.PdfCarton.Printing.TestPDFPrintable.AssertBorderPixelIsGray(output);
-      } catch (global::System.Exception __dripsharpCaught_182_25_0) {
-        __dripsharpPrimary_182_25_0 = __dripsharpCaught_182_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_182_25_0);
-      }
+    internal virtual void TestPrinterGraphicsStateIsUnchangedAfterPrintWhenRasterizing() {
+        AssertPrinterGraphicsStateUnchanged(150.0F);
     }
-  }
 
-  private static void AssertBorderPixelIsGray(global::DripSharp.PdfCarton.Drawing.Bitmap image) {
-    bool foundGray = false;
-    int width = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
-    for (int x = 0; (x < width); x++) {
-      if (global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IsGray(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image,
-        x, 0))) {
-        foundGray = true;
-        break;
-      }
-    }
-    if (!foundGray) {
-      int height = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
-      for (int y = 0; (y < height); y++) {
-        if (global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IsGray(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image,
-          0, y))) {
-          foundGray = true;
-          break;
+    void AssertPrinterGraphicsStateUnchanged(float dpi) {
+        using (var doc = new PDDocument()) {
+            doc.AddPage(new PDPage(new PDRectangle(IMAGE_WIDTH, IMAGE_HEIGHT)));
+            var printable = new PDFPrintable(doc, Scaling.ActualSize, true, dpi);
+            var output = DrawingHelpers.CreateBitmap(
+                IMAGE_WIDTH,
+                IMAGE_HEIGHT,
+                DrawingHelpers.TYPE_INT_ARGB
+            );
+            var g2d = DrawingHelpers.CreateGraphics(output);
+            g2d.Translate(7.0D, 11.0D);
+            g2d.Scale(1.3D, 1.3D);
+            var originalColor = (RgbColor)SKColors.Red;
+            var originalBackground = (RgbColor)SKColors.Blue;
+            IStroke originalStroke = new BasicStroke(3.7F);
+            g2d.Color = originalColor;
+            g2d.Background = originalBackground;
+            g2d.Stroke = originalStroke;
+            var originalTransform = g2d.Transform;
+            var originalClipDeviceBounds = DeviceClipBounds(g2d);
+            var pf = CreatePageFormat(IMAGE_WIDTH, IMAGE_HEIGHT);
+            var result = printable.Print(g2d, pf, 0);
+            JavaAssertions.Equal(PrintConstants.PAGE_EXISTS, result, null);
+            JavaAssertions.Equal(
+                originalColor,
+                g2d.Color,
+                "color should be unchanged after print()"
+            );
+            JavaAssertions.Equal(
+                originalBackground,
+                g2d.Background,
+                "background should be unchanged after print()"
+            );
+            JavaAssertions.Equal(
+                originalStroke,
+                g2d.Stroke,
+                "stroke should be unchanged after print()"
+            );
+            JavaAssertions.Equal(
+                originalTransform,
+                g2d.Transform,
+                Support.TestPath(
+                    "pdfbox",
+                    "transform should be unchanged after print() (translate/scale inside print() must not leak)"
+                )
+            );
+            JavaAssertions.Equal(
+                originalClipDeviceBounds,
+                DeviceClipBounds(g2d),
+                "clip should be unchanged after print()"
+            );
+            g2d.Dispose();
         }
-      }
     }
-    global::DripSharp.Testing.JavaAssertions.True(foundGray,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("Expected a gray border pixel in the top-left corner. ",
-      "If this fails, drawRect may be called on the wrong Graphics object.")));
-  }
 
-  private static bool IsGray(int argb) {
-    int a = ((argb >> unchecked((int)(24))) & 255);
-    int r = ((argb >> unchecked((int)(16))) & 255);
-    int g = ((argb >> unchecked((int)(8))) & 255);
-    int b = (argb & 255);
-    return (((((a > 0) && (r == g)) && (g == b)) && (r > 50)) && (r < 200));
-  }
-
-  private static global::DripSharp.PdfCarton.Printing.PageFormat CreatePageFormat(double width,
-    double height) {
-    global::DripSharp.PdfCarton.Printing.Paper paper = new global::DripSharp.PdfCarton.Printing.Paper();
-    paper.SetSize(width, height);
-    paper.SetImageableArea((double)(0), (double)(0), width, height);
-    global::DripSharp.PdfCarton.Printing.PageFormat pf = new global::DripSharp.PdfCarton.Printing.PageFormat();
-    pf.Paper = paper;
-    return pf;
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_1059681925_3beff5472479a80c() {
-    try {
-      this.TestPrintReturnsNoSuchPageForInvalidIndex();
-    } finally {
+    static SKRect DeviceClipBounds(Graphics2D g2d) {
+        var clip = g2d.Clip;
+        if (clip == null) {
+            return default;
+        }
+        return DrawingHelpers.TransformedShapeBounds(g2d.Transform, clip);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0847680804_6abdc0e884a4e94e() {
-    try {
-      this.TestPrinterGraphicsStateIsUnchangedAfterPrint();
-    } finally {
+    internal virtual void TestPrintReturnsNoSuchPageForInvalidIndex() {
+        using (var doc = new PDDocument()) {
+            doc.AddPage(new PDPage());
+            var printable = new PDFPrintable(doc);
+            var output = DrawingHelpers.CreateBitmap(
+                IMAGE_WIDTH,
+                IMAGE_HEIGHT,
+                DrawingHelpers.TYPE_INT_ARGB
+            );
+            var g2d = DrawingHelpers.CreateGraphics(output);
+            var pf = CreatePageFormat(IMAGE_WIDTH, IMAGE_HEIGHT);
+            JavaAssertions.Equal(PrintConstants.NO_SUCH_PAGE, printable.Print(g2d, pf, -1), null);
+            JavaAssertions.Equal(PrintConstants.NO_SUCH_PAGE, printable.Print(g2d, pf, 1), null);
+            JavaAssertions.Equal(PrintConstants.PAGE_EXISTS, printable.Print(g2d, pf, 0), null);
+            g2d.Dispose();
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2555083862_94a571ba2fae2543() {
-    try {
-      this.TestPrinterGraphicsStateIsUnchangedAfterPrintWhenRasterizing();
-    } finally {
+    void TestShowPageBorderIsGray(float dpi) {
+        using (var doc = new PDDocument()) {
+            var page = new PDPage(new PDRectangle(IMAGE_WIDTH, IMAGE_HEIGHT));
+            doc.AddPage(page);
+            var printable = new PDFPrintable(doc, Scaling.ActualSize, true, dpi);
+            var output = DrawingHelpers.CreateBitmap(
+                IMAGE_WIDTH,
+                IMAGE_HEIGHT,
+                DrawingHelpers.TYPE_INT_ARGB
+            );
+            var g2d = DrawingHelpers.CreateGraphics(output);
+            g2d.Color = RgbColor.White;
+            g2d.FillRect(0, 0, IMAGE_WIDTH, IMAGE_HEIGHT);
+            var pf = CreatePageFormat(IMAGE_WIDTH, IMAGE_HEIGHT);
+            var result = printable.Print(g2d, pf, 0);
+            g2d.Dispose();
+            JavaAssertions.Equal(PrintConstants.PAGE_EXISTS, result, null);
+            AssertBorderPixelIsGray(output);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2308306666_aa2f12b1bad597ff() {
-    try {
-      this.TestShowPageBorderIsGrayWithRasterization();
-    } finally {
+    static void AssertBorderPixelIsGray(Bitmap image) {
+        bool foundGray = false;
+        var width = DrawingHelpers.GetImageWidth(image);
+        for (int x = 0; x < width; x++) {
+            if (IsGray(DrawingHelpers.GetRgb(image, x, 0))) {
+                foundGray = true;
+                break;
+            }
+        }
+        if (!foundGray) {
+            var height = DrawingHelpers.GetImageHeight(image);
+            for (int y = 0; y < height; y++) {
+                if (IsGray(DrawingHelpers.GetRgb(image, 0, y))) {
+                    foundGray = true;
+                    break;
+                }
+            }
+        }
+        JavaAssertions.True(
+            foundGray,
+            Support.TestPath(
+                "pdfbox",
+                "Expected a gray border pixel in the top-left corner. If this fails, drawRect may be called on the wrong Graphics object."
+            )
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1369685494_420bd09b6cfde1be() {
-    try {
-      this.TestShowPageBorderIsGrayWithoutRasterization();
-    } finally {
+    static bool IsGray(int argb) {
+        var a = (argb >> 24) & 255;
+        var r = (argb >> 16) & 255;
+        var g = (argb >> 8) & 255;
+        var b = argb & 255;
+        return a > 0 && r == g && g == b && r > 50 && r < 200;
     }
-  }
+
+    static PageFormat CreatePageFormat(double width, double height) {
+        var paper = new Paper();
+        paper.SetSize(width, height);
+        paper.SetImageableArea(0, 0, width, height);
+        var pf = new PageFormat();
+        pf.Paper = paper;
+        return pf;
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1059681925_3beff5472479a80c() {
+        try {
+            TestPrintReturnsNoSuchPageForInvalidIndex();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0847680804_6abdc0e884a4e94e() {
+        try {
+            TestPrinterGraphicsStateIsUnchangedAfterPrint();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2555083862_94a571ba2fae2543() {
+        try {
+            TestPrinterGraphicsStateIsUnchangedAfterPrintWhenRasterizing();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2308306666_aa2f12b1bad597ff() {
+        try {
+            TestShowPageBorderIsGrayWithRasterization();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1369685494_420bd09b6cfde1be() {
+        try {
+            TestShowPageBorderIsGrayWithoutRasterization();
+        } finally { }
+    }
 }

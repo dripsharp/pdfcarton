@@ -2,71 +2,66 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Fonts.Ttf.Model;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
-public class GsubWorkerForAalt : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker {
-  private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
+public class GsubWorkerForAalt : GsubWorker {
+    static readonly ILogger LOG = NullLogger.Instance;
 
-  private static readonly global::System.Collections.Generic.IList<string> FEATURES_IN_ORDER;
+    static readonly IList<string> FEATURES_IN_ORDER = JavaCompat.AsList("aalt");
 
-  private readonly global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData = null!;
+    readonly GsubData gsubData = null;
 
-  internal GsubWorkerForAalt(global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData) {
-    this.gsubData = gsubData;
-  }
-
-  public virtual global::System.Collections.Generic.IList<int> ApplyTransforms(global::System.Collections.Generic.IList<int> originalGlyphIds) {
-    global::System.Collections.Generic.IList<int> intermediateGlyphsFromGsub = originalGlyphIds;
-    foreach (string feature in global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForAalt.FEATURES_IN_ORDER) {
-      if (!(this.gsubData.IsFeatureSupported(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-        feature)))) {
-        global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForAalt.LOG,
-          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("the feature ",
-          feature), " was not found")));
-        continue;
-      }
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForAalt.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("applying the feature ",
-        feature)));
-      global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature
-        = this.gsubData.GetFeature(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-        feature));
-      intermediateGlyphsFromGsub = this.ApplyGsubFeature(scriptFeature, intermediateGlyphsFromGsub);
+    internal GsubWorkerForAalt(GsubData gsubData) {
+        this.gsubData = gsubData;
     }
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(intermediateGlyphsFromGsub);
-  }
 
-  private global::System.Collections.Generic.IList<int> ApplyGsubFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature,
-    global::System.Collections.Generic.IList<int> originalGlyphs) {
-    if (global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(scriptFeature.AllGlyphIdsForSubstitution)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForAalt.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("getAllGlyphIdsForSubstitution() for ",
-        scriptFeature.Name), " is empty")));
-      return originalGlyphs;
+    public virtual IList<int> ApplyTransforms(IList<int> originalGlyphIds) {
+        var intermediateGlyphsFromGsub = originalGlyphIds;
+        foreach (var feature in FEATURES_IN_ORDER) {
+            if (!this.gsubData.IsFeatureSupported(Support.TestPath("fontbox", feature))) {
+                LOG.LogDebug("the feature {Feature} was not found", feature);
+                continue;
+            }
+            LOG.LogDebug("applying the feature {Feature}", feature);
+            var scriptFeature = this.gsubData.GetFeature(Support.TestPath("fontbox", feature));
+            intermediateGlyphsFromGsub =
+                ApplyGsubFeature(scriptFeature, intermediateGlyphsFromGsub);
+        }
+        return JavaCompat.UnmodifiableList(intermediateGlyphsFromGsub);
     }
-    global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphArraySplitter glyphArraySplitter
-      = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphArraySplitterRegexImpl(scriptFeature.AllGlyphIdsForSubstitution);
-    global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<int>> tokens
-      = glyphArraySplitter.Split(originalGlyphs);
-    global::System.Collections.Generic.IList<int> gsubProcessedGlyphs
-      = new global::System.Collections.Generic.List<int>();
-    foreach (global::System.Collections.Generic.IList<int> chunk in tokens) {
-      if (scriptFeature.CanReplaceGlyphs(chunk)) {
-        int glyphId
-          = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(scriptFeature.GetReplacementForGlyphs(chunk));
-        global::DripSharp.Runtime.JavaCompat.Add(gsubProcessedGlyphs, glyphId);
-      } else {
-        global::DripSharp.Runtime.JavaCompat.AddAll(gsubProcessedGlyphs, chunk);
-      }
-    }
-    global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForAalt.LOG,
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("originalGlyphs: ",
-      originalGlyphs), ", gsubProcessedGlyphs: "), gsubProcessedGlyphs)));
-    return gsubProcessedGlyphs;
-  }
 
-  static GsubWorkerForAalt() {
-    LOG = global::Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance;
-    FEATURES_IN_ORDER = global::DripSharp.Runtime.JavaCompat.AsList<string>("aalt");
-  }
+    IList<int> ApplyGsubFeature(ScriptFeature scriptFeature, IList<int> originalGlyphs) {
+        if (scriptFeature.AllGlyphIdsForSubstitution.Count == 0) {
+            LOG.LogDebug(
+                "getAllGlyphIdsForSubstitution() for {ScriptFeatureName} is empty",
+                scriptFeature.Name
+            );
+            return originalGlyphs;
+        }
+        GlyphArraySplitter glyphArraySplitter =
+            new GlyphArraySplitterRegexImpl(scriptFeature.AllGlyphIdsForSubstitution);
+        var tokens = glyphArraySplitter.Split(originalGlyphs);
+        IList<int> gsubProcessedGlyphs = new List<int>();
+        foreach (var chunk in tokens) {
+            if (scriptFeature.CanReplaceGlyphs(chunk)) {
+                var glyphId =
+                    JavaCompat.UnboxObject<int>(scriptFeature.GetReplacementForGlyphs(chunk));
+                gsubProcessedGlyphs.Add(glyphId);
+            } else {
+                JavaCompat.AddAll(gsubProcessedGlyphs, chunk);
+            }
+        }
+        LOG.LogDebug(
+            "originalGlyphs: {OriginalGlyphs}, gsubProcessedGlyphs: {GsubProcessedGlyphs}",
+            originalGlyphs,
+            gsubProcessedGlyphs
+        );
+        return gsubProcessedGlyphs;
+    }
 }

@@ -2,394 +2,312 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Common.FileSpecification;
+using DripSharp.PdfCarton.PdModel.Encryption;
+using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Interactive.Form;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdfWriter;
 
 public class COSDocumentCompressionTest {
-  private static readonly global::DripSharp.Runtime.JavaFile INDIR;
+    static readonly JavaFile INDIR;
 
-  private static readonly global::DripSharp.Runtime.JavaFile OUTDIR;
+    static readonly JavaFile OUTDIR;
 
-  internal static void Init() {
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.OUTDIR);
-  }
-
-  internal virtual void TestCompressAcroformDoc() {
-    global::DripSharp.Runtime.JavaFile source
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.INDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "acroform.pdf"));
-    global::DripSharp.Runtime.JavaFile target
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.OUTDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "acroform.pdf")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__75_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(source);
-      global::System.Exception __dripsharpPrimary_75_25_0 = null!;
-      try {
-        document__75_25.Save(target);
-      } catch (global::System.Exception __dripsharpCaught_75_25_0) {
-        __dripsharpPrimary_75_25_0 = __dripsharpCaught_75_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__75_25,
-          __dripsharpPrimary_75_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__80_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(target);
-      global::System.Exception __dripsharpPrimary_80_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, document__80_25.NumberOfPages,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The number of pages should not have changed, during compression."));
-        global::DripSharp.PdfCarton.PdModel.PDPage page = document__80_25.GetPage(0);
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
-          = page.Annotations;
-        global::DripSharp.Testing.JavaAssertions.Equal(13,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(annotations),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The number of annotations should not have changed"));
-        global::DripSharp.Testing.JavaAssertions.Equal("TextField",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          0).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 1. annotation should have been a text field."));
-        global::DripSharp.Testing.JavaAssertions.Equal("Button",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          1).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 2. annotation should have been a button."));
-        global::DripSharp.Testing.JavaAssertions.Equal("CheckBox1",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          2).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 3. annotation should have been a checkbox."));
-        global::DripSharp.Testing.JavaAssertions.Equal("CheckBox2",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          3).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 4. annotation should have been a checkbox."));
-        global::DripSharp.Testing.JavaAssertions.Equal("TextFieldMultiLine",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          4).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 5. annotation should have been a multiline textfield."));
-        global::DripSharp.Testing.JavaAssertions.Equal("TextFieldMultiLineRT",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          5).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 6. annotation should have been a multiline textfield."));
-        global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          6).COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 7. annotation should have had a parent entry."));
-        global::DripSharp.Testing.JavaAssertions.Equal("GroupOption",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          6).COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Parent).GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 7. annotation's parent should have been a GroupOption."));
-        global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          7).COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 8. annotation should have had a parent entry."));
-        global::DripSharp.Testing.JavaAssertions.Equal("GroupOption",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          7).COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Parent).GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 8. annotation's parent should have been a GroupOption."));
-        global::DripSharp.Testing.JavaAssertions.Equal("ListBox",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          8).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 9. annotation should have been a ListBox."));
-        global::DripSharp.Testing.JavaAssertions.Equal("ListBoxMultiSelect",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          9).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 10. annotation should have been a ListBox Multiselect."));
-        global::DripSharp.Testing.JavaAssertions.Equal("ComboBox",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          10).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 11. annotation should have been a ComboBox."));
-        global::DripSharp.Testing.JavaAssertions.Equal("ComboBoxEditable",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          11).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 12. annotation should have been a EditableComboBox."));
-        global::DripSharp.Testing.JavaAssertions.Equal("Signature",
-          global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
-          12).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.T),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The 13. annotation should have been a Signature."));
-      } catch (global::System.Exception __dripsharpCaught_80_25_0) {
-        __dripsharpPrimary_80_25_0 = __dripsharpCaught_80_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__80_25,
-          __dripsharpPrimary_80_25_0);
-      }
+    internal static void Init() {
+        Support.Mkdirs(OUTDIR);
     }
-  }
 
-  internal virtual void TestCompressAttachmentsDoc() {
-    global::DripSharp.Runtime.JavaFile source
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.INDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "attachment.pdf"));
-    global::DripSharp.Runtime.JavaFile target
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.OUTDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "attachment.pdf")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__140_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(source);
-      global::System.Exception __dripsharpPrimary_140_25_0 = null!;
-      try {
-        document__140_25.Save(target);
-      } catch (global::System.Exception __dripsharpCaught_140_25_0) {
-        __dripsharpPrimary_140_25_0 = __dripsharpCaught_140_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__140_25,
-          __dripsharpPrimary_140_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__145_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(target);
-      global::System.Exception __dripsharpPrimary_145_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(2, document__145_25.NumberOfPages,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The number of pages should not have changed, during compression."));
-        global::System.Collections.Generic.IDictionary<string,
-          global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification> embeddedFiles
-          = document__145_25.DocumentCatalog.Names.EmbeddedFiles.Names;
-        global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.MapCount(embeddedFiles),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The document should have contained an attachment"));
-        global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification attachment;
-        global::DripSharp.Testing.JavaAssertions.NotNull((attachment
-          = global::DripSharp.Runtime.JavaCompat.MapGet(embeddedFiles, "A4Unicode.pdf")),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The document should have contained 'A4Unicode.pdf'."));
-        global::DripSharp.Testing.JavaAssertions.Equal(14997,
-          attachment.EmbeddedFile.Length,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The attachments length is not as expected."));
-      } catch (global::System.Exception __dripsharpCaught_145_25_0) {
-        __dripsharpPrimary_145_25_0 = __dripsharpCaught_145_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__145_25,
-          __dripsharpPrimary_145_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestCompressEncryptedDoc() {
-    global::DripSharp.Runtime.JavaFile source
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.INDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "unencrypted.pdf"));
-    global::DripSharp.Runtime.JavaFile target
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.OUTDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "encrypted.pdf")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__172_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(source, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "user"));
-      global::System.Exception __dripsharpPrimary_172_25_0 = null!;
-      try {
-        document__172_25.Protect(new global::DripSharp.PdfCarton.PdModel.Encryption.StandardProtectionPolicy(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "owner"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "user"),
-          new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission(0)));
-        document__172_25.Save(target);
-      } catch (global::System.Exception __dripsharpCaught_172_25_0) {
-        __dripsharpPrimary_172_25_0 = __dripsharpCaught_172_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__172_25,
-          __dripsharpPrimary_172_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__179_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(target, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "user"));
-      global::System.Exception __dripsharpPrimary_179_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(2, document__179_25.NumberOfPages,
-          null);
-      } catch (global::System.Exception __dripsharpCaught_179_25_0) {
-        __dripsharpPrimary_179_25_0 = __dripsharpCaught_179_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__179_25,
-          __dripsharpPrimary_179_25_0);
-      }
-    }
-  }
-
-  internal virtual void TestAlteredDoc() {
-    global::DripSharp.Runtime.JavaFile source
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.INDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "unencrypted.pdf"));
-    global::DripSharp.Runtime.JavaFile target
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.COSDocumentCompressionTest.OUTDIR,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "altered.pdf")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__197_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(source);
-      global::System.Exception __dripsharpPrimary_197_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page__199_20
-          = new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(100),
-          (float)(100)));
-        document__197_25.AddPage(page__199_20); {
-          global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
-            = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document__197_25,
-            page__199_20);
-          global::System.Exception __dripsharpPrimary_202_38_0 = null!;
-          try {
-            contentStream.BeginText();
-            contentStream.NewLineAtOffset((float)(20), (float)(80));
-            contentStream.SetFont(new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica),
-              (float)(12));
-            contentStream.ShowText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              "Test"));
-            contentStream.EndText();
-          } catch (global::System.Exception __dripsharpCaught_202_38_0) {
-            __dripsharpPrimary_202_38_0 = __dripsharpCaught_202_38_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(contentStream,
-              __dripsharpPrimary_202_38_0);
-          }
+    internal virtual void TestCompressAcroformDoc() {
+        var source = JavaCompat.NewJavaFile(INDIR, Support.TestPath("pdfbox", "acroform.pdf"));
+        var target = JavaCompat.NewJavaFile(OUTDIR, Support.TestPath("pdfbox", "acroform.pdf"));
+        using (var document = Loader.LoadPDF(source)) {
+            document.Save(target);
         }
-        document__197_25.Save(target);
-      } catch (global::System.Exception __dripsharpCaught_197_25_0) {
-        __dripsharpPrimary_197_25_0 = __dripsharpCaught_197_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__197_25,
-          __dripsharpPrimary_197_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document__214_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(target);
-      global::System.Exception __dripsharpPrimary_214_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(3, document__214_25.NumberOfPages,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The number of pages should not have changed, during compression."));
-        global::DripSharp.PdfCarton.PdModel.PDPage page__218_20 = document__214_25.GetPage(2);
-        global::DripSharp.Testing.JavaAssertions.Equal(43,
-          page__218_20.GetContentStreams()[0].Length,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "The stream length of the new page is not as expected."));
-      } catch (global::System.Exception __dripsharpCaught_214_25_0) {
-        __dripsharpPrimary_214_25_0 = __dripsharpCaught_214_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document__214_25,
-          __dripsharpPrimary_214_25_0);
-      }
+
+        using (var document = Loader.LoadPDF(target)) {
+            JavaAssertions.Equal(
+                1,
+                document.NumberOfPages,
+                Support.TestPath(
+                    "pdfbox",
+                    "The number of pages should not have changed, during compression."
+                )
+            );
+            var page = document.GetPage(0);
+            var annotations = page.Annotations;
+            JavaAssertions.Equal(
+                13,
+                annotations.Count,
+                "The number of annotations should not have changed"
+            );
+            JavaAssertions.Equal(
+                "TextField",
+                annotations[0].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath("pdfbox", "The 1. annotation should have been a text field.")
+            );
+            JavaAssertions.Equal(
+                "Button",
+                annotations[1].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath("pdfbox", "The 2. annotation should have been a button.")
+            );
+            JavaAssertions.Equal(
+                "CheckBox1",
+                annotations[2].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath("pdfbox", "The 3. annotation should have been a checkbox.")
+            );
+            JavaAssertions.Equal(
+                "CheckBox2",
+                annotations[3].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath("pdfbox", "The 4. annotation should have been a checkbox.")
+            );
+            JavaAssertions.Equal(
+                "TextFieldMultiLine",
+                annotations[4].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath(
+                    "pdfbox",
+                    "The 5. annotation should have been a multiline textfield."
+                )
+            );
+            JavaAssertions.Equal(
+                "TextFieldMultiLineRT",
+                annotations[5].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath(
+                    "pdfbox",
+                    "The 6. annotation should have been a multiline textfield."
+                )
+            );
+            JavaAssertions.NotNull(
+                annotations[6].COSObject.GetItem(COSName.Parent),
+                Support.TestPath("pdfbox", "The 7. annotation should have had a parent entry.")
+            );
+            JavaAssertions.Equal(
+                "GroupOption",
+                annotations[6].COSObject
+                    .GetCOSDictionary(COSName.Parent)
+                    .GetNameAsString(COSName.T),
+                Support.TestPath(
+                    "pdfbox",
+                    "The 7. annotation's parent should have been a GroupOption."
+                )
+            );
+            JavaAssertions.NotNull(
+                annotations[7].COSObject.GetItem(COSName.Parent),
+                Support.TestPath("pdfbox", "The 8. annotation should have had a parent entry.")
+            );
+            JavaAssertions.Equal(
+                "GroupOption",
+                annotations[7].COSObject
+                    .GetCOSDictionary(COSName.Parent)
+                    .GetNameAsString(COSName.T),
+                Support.TestPath(
+                    "pdfbox",
+                    "The 8. annotation's parent should have been a GroupOption."
+                )
+            );
+            JavaAssertions.Equal(
+                "ListBox",
+                annotations[8].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath("pdfbox", "The 9. annotation should have been a ListBox.")
+            );
+            JavaAssertions.Equal(
+                "ListBoxMultiSelect",
+                annotations[9].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath(
+                    "pdfbox",
+                    "The 10. annotation should have been a ListBox Multiselect."
+                )
+            );
+            JavaAssertions.Equal(
+                "ComboBox",
+                annotations[10].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath("pdfbox", "The 11. annotation should have been a ComboBox.")
+            );
+            JavaAssertions.Equal(
+                "ComboBoxEditable",
+                annotations[11].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath(
+                    "pdfbox",
+                    "The 12. annotation should have been a EditableComboBox."
+                )
+            );
+            JavaAssertions.Equal(
+                "Signature",
+                annotations[12].COSObject.GetNameAsString(COSName.T),
+                Support.TestPath("pdfbox", "The 13. annotation should have been a Signature.")
+            );
+        }
     }
-  }
 
-  internal virtual void TestPDFBox5927() {
-    global::DripSharp.Runtime.JavaByteArrayOutputStream baos
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc__234_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "target/pdfs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-5927.pdf")));
-      global::System.Exception __dripsharpPrimary_234_25_0 = null!;
-      try {
-        doc__234_25.Save(baos);
-      } catch (global::System.Exception __dripsharpCaught_234_25_0) {
-        __dripsharpPrimary_234_25_0 = __dripsharpCaught_234_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc__234_25,
-          __dripsharpPrimary_234_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc__238_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
-      global::System.Exception __dripsharpPrimary_238_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = doc__238_25.DocumentCatalog.AcroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox cb
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "chkPrivacy1"))!);
-        global::DripSharp.Testing.JavaAssertions.True(cb.IsChecked, null);
-      } catch (global::System.Exception __dripsharpCaught_238_25_0) {
-        __dripsharpPrimary_238_25_0 = __dripsharpCaught_238_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc__238_25,
-          __dripsharpPrimary_238_25_0);
-      }
+    internal virtual void TestCompressAttachmentsDoc() {
+        var source = JavaCompat.NewJavaFile(INDIR, Support.TestPath("pdfbox", "attachment.pdf"));
+        var target = JavaCompat.NewJavaFile(OUTDIR, Support.TestPath("pdfbox", "attachment.pdf"));
+        using (var document = Loader.LoadPDF(source)) {
+            document.Save(target);
+        }
+
+        using (var document = Loader.LoadPDF(target)) {
+            JavaAssertions.Equal(
+                2,
+                document.NumberOfPages,
+                Support.TestPath(
+                    "pdfbox",
+                    "The number of pages should not have changed, during compression."
+                )
+            );
+            var embeddedFiles = document.DocumentCatalog.Names.EmbeddedFiles.Names;
+            JavaAssertions.Equal(
+                1,
+                embeddedFiles.Count,
+                "The document should have contained an attachment"
+            );
+            PDComplexFileSpecification attachment;
+            JavaAssertions.NotNull(
+                attachment = JavaCompat.MapGet(embeddedFiles, "A4Unicode.pdf"),
+                Support.TestPath("pdfbox", "The document should have contained 'A4Unicode.pdf'.")
+            );
+            JavaAssertions.Equal(
+                14997,
+                attachment.EmbeddedFile.Length,
+                Support.TestPath("pdfbox", "The attachments length is not as expected.")
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0726120437_ed8b8771c1b74948() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestAlteredDoc();
-    } finally {
+    internal virtual void TestCompressEncryptedDoc() {
+        var source = JavaCompat.NewJavaFile(INDIR, Support.TestPath("pdfbox", "unencrypted.pdf"));
+        var target = JavaCompat.NewJavaFile(OUTDIR, Support.TestPath("pdfbox", "encrypted.pdf"));
+        using (var document = Loader.LoadPDF(source, "user")) {
+            document.Protect(
+                new StandardProtectionPolicy("owner", "user", new AccessPermission(0))
+            );
+            document.Save(target);
+        }
+
+        using (var document = Loader.LoadPDF(target, "user")) {
+            JavaAssertions.Equal(2, document.NumberOfPages, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3478546529_c51987dfa3675c89() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCompressAcroformDoc();
-    } finally {
+    internal virtual void TestAlteredDoc() {
+        var source = JavaCompat.NewJavaFile(INDIR, Support.TestPath("pdfbox", "unencrypted.pdf"));
+        var target = JavaCompat.NewJavaFile(OUTDIR, Support.TestPath("pdfbox", "altered.pdf"));
+        using (var document = Loader.LoadPDF(source)) {
+            var page = new PDPage(new PDRectangle(100, 100));
+            document.AddPage(page);
+            using (var contentStream = new PDPageContentStream(document, page)) {
+                contentStream.BeginText();
+                contentStream.NewLineAtOffset(20, 80);
+                contentStream.SetFont(new PDType1Font(Standard14Fonts.FontName.Helvetica), 12);
+                contentStream.ShowText("Test");
+                contentStream.EndText();
+            }
+            document.Save(target);
+        }
+
+        using (var document = Loader.LoadPDF(target)) {
+            JavaAssertions.Equal(
+                3,
+                document.NumberOfPages,
+                Support.TestPath(
+                    "pdfbox",
+                    "The number of pages should not have changed, during compression."
+                )
+            );
+            var page = document.GetPage(2);
+            JavaAssertions.Equal(
+                43,
+                page.GetContentStreams()[0].Length,
+                Support.TestPath("pdfbox", "The stream length of the new page is not as expected.")
+            );
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2291719836_18e4187e1b8afa4a() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCompressAttachmentsDoc();
-    } finally {
+    internal virtual void TestPDFBox5927() {
+        var baos = new JavaByteArrayOutputStream();
+        using (var doc = Loader.LoadPDF(
+            JavaCompat.NewJavaFile(
+                Support.TestPath("pdfbox", "target/pdfs"),
+                Support.TestPath("pdfbox", "PDFBOX-5927.pdf")
+            )
+        )) {
+            doc.Save(baos);
+        }
+
+        using (var doc = Loader.LoadPDF(baos.ToArray())) {
+            var acroForm = doc.DocumentCatalog.AcroForm;
+            var cb = (PDCheckBox)acroForm.GetField("chkPrivacy1");
+            JavaAssertions.True(cb.IsChecked, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4197713160_ff63bba101d9b94d() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestCompressEncryptedDoc();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0726120437_ed8b8771c1b74948() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestAlteredDoc();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1724611860_d67e073d100289a6() {
-    if (!__UpstreamBeforeAll)
-    throw new global::System.InvalidOperationException("Upstream @BeforeAll initialization failed.");
-    try {
-      this.TestPDFBox5927();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3478546529_c51987dfa3675c89() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCompressAcroformDoc();
+        } finally { }
     }
-  }
 
-  private static readonly bool __UpstreamBeforeAll;
+    [Xunit.Fact]
+    public void __Upstream_2291719836_18e4187e1b8afa4a() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCompressAttachmentsDoc();
+        } finally { }
+    }
 
-  private static bool __RunUpstreamBeforeAll() {
-    Init();
-    return true;
-  }
+    [Xunit.Fact]
+    public void __Upstream_4197713160_ff63bba101d9b94d() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestCompressEncryptedDoc();
+        } finally { }
+    }
 
-  static COSDocumentCompressionTest() {
-    INDIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "src/test/resources/input/compression/"));
-    OUTDIR
-      = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "target/test-output/compression/"));
-    __UpstreamBeforeAll = __RunUpstreamBeforeAll();
-  }
+    [Xunit.Fact]
+    public void __Upstream_1724611860_d67e073d100289a6() {
+        if (!__UpstreamBeforeAll) {
+            throw new InvalidOperationException("Upstream @BeforeAll initialization failed.");
+        }
+        try {
+            TestPDFBox5927();
+        } finally { }
+    }
+
+    static readonly bool __UpstreamBeforeAll;
+
+    static bool __RunUpstreamBeforeAll() {
+        Init();
+        return true;
+    }
+
+    static COSDocumentCompressionTest() {
+        INDIR =
+            Support.TestFile(Support.TestPath("pdfbox", "src/test/resources/input/compression/"));
+        OUTDIR = Support.TestFile(Support.TestPath("pdfbox", "target/test-output/compression/"));
+        __UpstreamBeforeAll = __RunUpstreamBeforeAll();
+    }
 }

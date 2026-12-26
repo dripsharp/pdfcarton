@@ -2,104 +2,88 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class Type1FontUtilTest {
-  internal const long DEFAULTSEED = 12345;
+    internal const long DEFAULTSEED = 12345;
 
-  internal const long LOOPS = 1000;
+    internal const long LOOPS = 1000;
 
-  internal virtual void TestHexEncoding() {
-    long seed = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.DEFAULTSEED;
-    this.TryHexEncoding(seed);
-    for (int i = 0; (i < global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.LOOPS); ++i) {
-      this.TryHexEncoding(global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+    internal virtual void TestHexEncoding() {
+        long seed = DEFAULTSEED;
+        TryHexEncoding(seed);
+        for (int i = 0; i < LOOPS; ++i) {
+            TryHexEncoding(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        }
     }
-  }
 
-  private void TryHexEncoding(long seed) {
-    byte[] bytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.CreateRandomByteArray(128, seed);
-    string encodedBytes = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.HexEncode(bytes);
-    byte[] decodedBytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.HexDecode(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      encodedBytes));
-    global::DripSharp.Testing.JavaAssertions.Equal(bytes, decodedBytes,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("Seed: ", seed)));
-  }
-
-  internal virtual void TestEexecEncryption() {
-    long seed = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.DEFAULTSEED;
-    this.TryEexecEncryption(seed);
-    for (int i = 0; (i < global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.LOOPS); ++i) {
-      this.TryEexecEncryption(global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+    void TryHexEncoding(long seed) {
+        var bytes = CreateRandomByteArray(128, seed);
+        var encodedBytes = Type1FontUtil.HexEncode(bytes);
+        var decodedBytes = Type1FontUtil.HexDecode(Support.TestPath("fontbox", encodedBytes));
+        JavaAssertions.Equal(bytes, decodedBytes, Support.TestPath("fontbox", $"Seed: {seed}"));
     }
-  }
 
-  private void TryEexecEncryption(long seed) {
-    byte[] bytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.CreateRandomByteArray(128, seed);
-    byte[] encryptedBytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.EexecEncrypt(bytes);
-    byte[] decryptedBytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.EexecDecrypt(encryptedBytes);
-    global::DripSharp.Testing.JavaAssertions.Equal(bytes, decryptedBytes,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("Seed: ", seed)));
-  }
-
-  internal virtual void TestCharstringEncryption() {
-    long seed = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.DEFAULTSEED;
-    this.TryCharstringEncryption(seed);
-    for (int i = 0; (i < global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.LOOPS); ++i) {
-      this.TryCharstringEncryption(global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+    internal virtual void TestEexecEncryption() {
+        long seed = DEFAULTSEED;
+        TryEexecEncryption(seed);
+        for (int i = 0; i < LOOPS; ++i) {
+            TryEexecEncryption(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        }
     }
-  }
 
-  private void TryCharstringEncryption(long seed) {
-    byte[] bytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtilTest.CreateRandomByteArray(128, seed);
-    byte[] encryptedBytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.CharstringEncrypt(bytes, 4);
-    byte[] decryptedBytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.Type1FontUtil.CharstringDecrypt(encryptedBytes, 4);
-    global::DripSharp.Testing.JavaAssertions.Equal(bytes, decryptedBytes,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-      global::DripSharp.Runtime.JavaCompat.Concat("Seed: ", seed)));
-  }
-
-  private static byte[] CreateRandomByteArray(int arrayLength, long seed) {
-    byte[] bytes = new byte[arrayLength];
-    global::DripSharp.PdfCarton.Tests.JavaRandom ramdom
-      = new global::DripSharp.PdfCarton.Tests.JavaRandom(seed);
-    for (int i = 0; (i < arrayLength); i++) {
-      bytes[i] = unchecked((byte)(unchecked((byte)(ramdom.NextInt(256)))));
+    void TryEexecEncryption(long seed) {
+        var bytes = CreateRandomByteArray(128, seed);
+        var encryptedBytes = Type1FontUtil.EexecEncrypt(bytes);
+        var decryptedBytes = Type1FontUtil.EexecDecrypt(encryptedBytes);
+        JavaAssertions.Equal(bytes, decryptedBytes, Support.TestPath("fontbox", $"Seed: {seed}"));
     }
-    return bytes;
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1956433276_6d46af53181277be() {
-    try {
-      this.TestCharstringEncryption();
-    } finally {
+    internal virtual void TestCharstringEncryption() {
+        long seed = DEFAULTSEED;
+        TryCharstringEncryption(seed);
+        for (int i = 0; i < LOOPS; ++i) {
+            TryCharstringEncryption(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2372488103_cee4c784bbf28df4() {
-    try {
-      this.TestEexecEncryption();
-    } finally {
+    void TryCharstringEncryption(long seed) {
+        var bytes = CreateRandomByteArray(128, seed);
+        var encryptedBytes = Type1FontUtil.CharstringEncrypt(bytes, 4);
+        var decryptedBytes = Type1FontUtil.CharstringDecrypt(encryptedBytes, 4);
+        JavaAssertions.Equal(bytes, decryptedBytes, Support.TestPath("fontbox", $"Seed: {seed}"));
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0545328540_60fdeb501038b359() {
-    try {
-      this.TestHexEncoding();
-    } finally {
+    static byte[] CreateRandomByteArray(int arrayLength, long seed) {
+        var bytes = new byte[arrayLength];
+        var ramdom = new JavaRandom(seed);
+        for (int i = 0; i < arrayLength; i++) {
+            bytes[i] = (byte)ramdom.NextInt(256);
+        }
+        return bytes;
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_1956433276_6d46af53181277be() {
+        try {
+            TestCharstringEncryption();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2372488103_cee4c784bbf28df4() {
+        try {
+            TestEexecEncryption();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0545328540_60fdeb501038b359() {
+        try {
+            TestHexEncoding();
+        } finally { }
+    }
 }

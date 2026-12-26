@@ -2,93 +2,78 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.PdfCarton.Xmp.Types;
+using DripSharp.PdfCarton.Xmp.Xml;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
 public class PDFAIdentificationOthersTest {
-  internal virtual void TestPDFAIdentification() {
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
-      = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
-      = metadata.CreateAndAddPDFAIdentificationSchema();
-    int versionId = 1;
-    string amdId = "2005";
-    string conformance = "B";
-    pdfaid.SetPartValueWithInt((int)(versionId));
-    pdfaid.Amd = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", amdId);
-    pdfaid.Conformance = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      conformance);
-    global::DripSharp.Testing.JavaAssertions.Equal(versionId, pdfaid.Part, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.Amendment, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(conformance, pdfaid.Conformance, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat("",
-      versionId), pdfaid.PartProperty.StringValue, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.AmdProperty.StringValue,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(conformance,
-      pdfaid.ConformanceProperty.StringValue, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(pdfaid, metadata.PDFAIdentificationSchema,
-      null);
-    global::DripSharp.Runtime.JavaByteArrayOutputStream bos
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer().Serialize(metadata, bos, true);
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp
-      = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser().Parse(bos.ToArray());
-    pdfaid = rxmp.PDFAIdentificationSchema;
-    global::DripSharp.Testing.JavaAssertions.Equal(versionId, pdfaid.Part, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.Amendment, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(conformance, pdfaid.Conformance, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat("",
-      versionId), pdfaid.PartProperty.StringValue, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.AmdProperty.StringValue,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(conformance,
-      pdfaid.ConformanceProperty.StringValue, null);
-  }
-
-  internal virtual void TestBadPDFAConformanceId() {
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
-      = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
-      = metadata.CreateAndAddPDFAIdentificationSchema();
-    string conformance = "kiohiohiohiohio";
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException>(()
-      => pdfaid.Conformance = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      conformance), null);
-  }
-
-  internal virtual void TestBadVersionIdValueType() {
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
-      = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
-      = metadata.CreateAndAddPDFAIdentificationSchema();
-    pdfaid.SetPartValueWithString(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "1"));
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => pdfaid.SetPartValueWithString(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "ojoj")), null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_1655032942_590950f3ca9e271e() {
-    try {
-      this.TestBadPDFAConformanceId();
-    } finally {
+    internal virtual void TestPDFAIdentification() {
+        var metadata = XMPMetadata.CreateXMPMetadata();
+        var pdfaid = metadata.CreateAndAddPDFAIdentificationSchema();
+        int versionId = 1;
+        string amdId = "2005";
+        string conformance = "B";
+        pdfaid.SetPartValueWithInt(versionId);
+        pdfaid.Amd = Support.TestPath("xmpbox", amdId);
+        pdfaid.Conformance = Support.TestPath("xmpbox", conformance);
+        JavaAssertions.Equal(versionId, pdfaid.Part, null);
+        JavaAssertions.Equal(amdId, pdfaid.Amendment, null);
+        JavaAssertions.Equal(conformance, pdfaid.Conformance, null);
+        JavaAssertions.Equal($"{versionId}", pdfaid.PartProperty.StringValue, null);
+        JavaAssertions.Equal(amdId, pdfaid.AmdProperty.StringValue, null);
+        JavaAssertions.Equal(conformance, pdfaid.ConformanceProperty.StringValue, null);
+        JavaAssertions.Equal(pdfaid, metadata.PDFAIdentificationSchema, null);
+        var bos = new JavaByteArrayOutputStream();
+        new XmpSerializer().Serialize(metadata, bos, true);
+        var rxmp = new DomXmpParser().Parse(bos.ToArray());
+        pdfaid = rxmp.PDFAIdentificationSchema;
+        JavaAssertions.Equal(versionId, pdfaid.Part, null);
+        JavaAssertions.Equal(amdId, pdfaid.Amendment, null);
+        JavaAssertions.Equal(conformance, pdfaid.Conformance, null);
+        JavaAssertions.Equal($"{versionId}", pdfaid.PartProperty.StringValue, null);
+        JavaAssertions.Equal(amdId, pdfaid.AmdProperty.StringValue, null);
+        JavaAssertions.Equal(conformance, pdfaid.ConformanceProperty.StringValue, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2869871851_403dd2ee07b7e42d() {
-    try {
-      this.TestBadVersionIdValueType();
-    } finally {
+    internal virtual void TestBadPDFAConformanceId() {
+        var metadata = XMPMetadata.CreateXMPMetadata();
+        var pdfaid = metadata.CreateAndAddPDFAIdentificationSchema();
+        string conformance = "kiohiohiohiohio";
+        JavaAssertions.Throws<BadFieldValueException>(
+            () => pdfaid.Conformance = Support.TestPath("xmpbox", conformance),
+            null
+        );
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3790297615_5c2050b2df64bdef() {
-    try {
-      this.TestPDFAIdentification();
-    } finally {
+    internal virtual void TestBadVersionIdValueType() {
+        var metadata = XMPMetadata.CreateXMPMetadata();
+        var pdfaid = metadata.CreateAndAddPDFAIdentificationSchema();
+        pdfaid.SetPartValueWithString("1");
+        JavaAssertions.Throws<ArgumentException>(() => pdfaid.SetPartValueWithString("ojoj"), null);
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_1655032942_590950f3ca9e271e() {
+        try {
+            TestBadPDFAConformanceId();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2869871851_403dd2ee07b7e42d() {
+        try {
+            TestBadVersionIdValueType();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3790297615_5c2050b2df64bdef() {
+        try {
+            TestPDFAIdentification();
+        } finally { }
+    }
 }

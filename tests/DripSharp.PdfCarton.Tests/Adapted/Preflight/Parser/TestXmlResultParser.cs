@@ -2,145 +2,154 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Xml;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Preflight.Parser;
 
 public class TestXmlResultParser {
-  public const string ErrorCode = "000";
+    public const string ErrorCode = "000";
 
-  protected internal readonly global::DripSharp.PdfCarton.Preflight.Parser.XmlResultParser Parser
-    = new global::DripSharp.PdfCarton.Preflight.Parser.XmlResultParser();
+    protected internal readonly XmlResultParser Parser = new XmlResultParser();
 
-  protected internal global::System.Xml.XmlDocument Document = null!;
+    protected internal XmlDocument Document = null;
 
-  protected internal global::System.Xml.XmlElement Preflight = null!;
+    protected internal XmlElement Preflight = null;
 
-  protected internal global::DripSharp.PdfCarton.Tests.JavaTestXPath Xpath = null!;
+    protected internal JavaTestXPath Xpath = null;
 
-  public virtual void Before() {
-    this.Document = new global::System.Xml.XmlDocument();
-    this.Preflight = this.Parser.GenerateResponseSkeleton(this.Document,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "myname"), (long)(14));
-    this.Xpath = global::DripSharp.PdfCarton.Tests.JavaTestXPathFactory.Instance.NewXPath();
-  }
-
-  internal virtual void TestOneError() {
-    global::DripSharp.PdfCarton.Preflight.ValidationResult result
-      = new global::DripSharp.PdfCarton.Preflight.ValidationResult(false);
-    result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "7")));
-    this.Parser.CreateResponseWithError(this.Document,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "pdftype"), result,
-      this.Preflight);
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.Xpath.Evaluate(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "errors[@count='1']"), this.Preflight,
-      global::DripSharp.PdfCarton.Tests.JavaTestXPathConstants.NODE), null);
-    global::System.Xml.XmlNodeList nl
-      = (global::System.Xml.XmlNodeList)(this.Xpath.Evaluate(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "errors/error[@count='1']"), this.Preflight,
-      global::DripSharp.PdfCarton.Tests.JavaTestXPathConstants.NODESET)!);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, nl.Count, null);
-  }
-
-  internal virtual void TestTwoError() {
-    global::DripSharp.PdfCarton.Preflight.ValidationResult result
-      = new global::DripSharp.PdfCarton.Preflight.ValidationResult(false);
-    result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "7")));
-    result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.Parser.TestXmlResultParser.ErrorCode)));
-    this.Parser.CreateResponseWithError(this.Document,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "pdftype"), result,
-      this.Preflight);
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.Xpath.Evaluate(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "errors[@count='2']"), this.Preflight,
-      global::DripSharp.PdfCarton.Tests.JavaTestXPathConstants.NODE), null);
-    global::System.Xml.XmlNodeList nl
-      = (global::System.Xml.XmlNodeList)(this.Xpath.Evaluate(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "errors/error[@count='1']"), this.Preflight,
-      global::DripSharp.PdfCarton.Tests.JavaTestXPathConstants.NODESET)!);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, nl.Count, null);
-  }
-
-  internal virtual void TestSameErrorTwice() {
-    global::DripSharp.PdfCarton.Preflight.ValidationResult result
-      = new global::DripSharp.PdfCarton.Preflight.ValidationResult(false);
-    result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.Parser.TestXmlResultParser.ErrorCode)));
-    result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.Parser.TestXmlResultParser.ErrorCode)));
-    this.Parser.CreateResponseWithError(this.Document,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "pdftype"), result,
-      this.Preflight);
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.Xpath.Evaluate(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "errors[@count='2']"), this.Preflight,
-      global::DripSharp.PdfCarton.Tests.JavaTestXPathConstants.NODE), null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.Xpath.Evaluate(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "errors/error[@count='2']"), this.Preflight,
-      global::DripSharp.PdfCarton.Tests.JavaTestXPathConstants.NODE), null);
-    global::System.Xml.XmlElement code
-      = (global::System.Xml.XmlElement)(this.Xpath.Evaluate(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "errors/error[@count='2']/code"), this.Preflight,
-      global::DripSharp.PdfCarton.Tests.JavaTestXPathConstants.NODE)!);
-    global::DripSharp.Testing.JavaAssertions.NotNull(code, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Preflight.Parser.TestXmlResultParser.ErrorCode,
-      code.InnerText, null);
-  }
-
-  internal virtual void TestSameCodeWithDifferentMessages() {
-    global::DripSharp.PdfCarton.Preflight.ValidationResult result
-      = new global::DripSharp.PdfCarton.Preflight.ValidationResult(false);
-    result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.Parser.TestXmlResultParser.ErrorCode),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "message 1")));
-    result.AddError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      global::DripSharp.PdfCarton.Preflight.Parser.TestXmlResultParser.ErrorCode),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "message 2")));
-    this.Parser.CreateResponseWithError(this.Document,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "pdftype"), result,
-      this.Preflight);
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.Xpath.Evaluate(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "errors[@count='2']"), this.Preflight,
-      global::DripSharp.PdfCarton.Tests.JavaTestXPathConstants.NODE), null);
-    global::System.Xml.XmlNodeList nl
-      = (global::System.Xml.XmlNodeList)(this.Xpath.Evaluate(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "errors/error[@count='1']"), this.Preflight,
-      global::DripSharp.PdfCarton.Tests.JavaTestXPathConstants.NODESET)!);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, nl.Count, null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_0545208820_85a052d553baad60() {
-    this.Before();
-    try {
-      this.TestOneError();
-    } finally {
+    public virtual void Before() {
+        this.Document = new XmlDocument();
+        this.Preflight = this.Parser.GenerateResponseSkeleton(this.Document, "myname", 14);
+        this.Xpath = JavaTestXPathFactory.Instance.NewXPath();
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0216314714_6b7d89195abeab06() {
-    this.Before();
-    try {
-      this.TestSameCodeWithDifferentMessages();
-    } finally {
+    internal virtual void TestOneError() {
+        var result = new ValidationResult(false);
+        result.AddError(new ValidationResult.ValidationError("7"));
+        this.Parser.CreateResponseWithError(this.Document, "pdftype", result, this.Preflight);
+        JavaAssertions.NotNull(
+            this.Xpath.Evaluate("errors[@count='1']", this.Preflight, JavaTestXPathConstants.NODE),
+            null
+        );
+        var nl = (XmlNodeList)
+            this.Xpath.Evaluate(
+                Support.TestPath("preflight", "errors/error[@count='1']"),
+                this.Preflight,
+                JavaTestXPathConstants.NODESET
+            );
+        JavaAssertions.Equal(1, nl.Count, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3896251960_2625dc07c4180c9b() {
-    this.Before();
-    try {
-      this.TestSameErrorTwice();
-    } finally {
+    internal virtual void TestTwoError() {
+        var result = new ValidationResult(false);
+        result.AddError(new ValidationResult.ValidationError("7"));
+        result.AddError(
+            new ValidationResult.ValidationError(Support.TestPath("preflight", ErrorCode))
+        );
+        this.Parser.CreateResponseWithError(this.Document, "pdftype", result, this.Preflight);
+        JavaAssertions.NotNull(
+            this.Xpath.Evaluate("errors[@count='2']", this.Preflight, JavaTestXPathConstants.NODE),
+            null
+        );
+        var nl = (XmlNodeList)
+            this.Xpath.Evaluate(
+                Support.TestPath("preflight", "errors/error[@count='1']"),
+                this.Preflight,
+                JavaTestXPathConstants.NODESET
+            );
+        JavaAssertions.Equal(2, nl.Count, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0353215950_b37bdf9806cf14fc() {
-    this.Before();
-    try {
-      this.TestTwoError();
-    } finally {
+    internal virtual void TestSameErrorTwice() {
+        var result = new ValidationResult(false);
+        result.AddError(
+            new ValidationResult.ValidationError(Support.TestPath("preflight", ErrorCode))
+        );
+        result.AddError(
+            new ValidationResult.ValidationError(Support.TestPath("preflight", ErrorCode))
+        );
+        this.Parser.CreateResponseWithError(this.Document, "pdftype", result, this.Preflight);
+        JavaAssertions.NotNull(
+            this.Xpath.Evaluate("errors[@count='2']", this.Preflight, JavaTestXPathConstants.NODE),
+            null
+        );
+        JavaAssertions.NotNull(
+            this.Xpath.Evaluate(
+                Support.TestPath("preflight", "errors/error[@count='2']"),
+                this.Preflight,
+                JavaTestXPathConstants.NODE
+            ),
+            null
+        );
+        var code = (XmlElement)
+            this.Xpath.Evaluate(
+                Support.TestPath("preflight", "errors/error[@count='2']/code"),
+                this.Preflight,
+                JavaTestXPathConstants.NODE
+            );
+        JavaAssertions.NotNull(code, null);
+        JavaAssertions.Equal(ErrorCode, code.InnerText, null);
     }
-  }
+
+    internal virtual void TestSameCodeWithDifferentMessages() {
+        var result = new ValidationResult(false);
+        result.AddError(
+            new ValidationResult.ValidationError(
+                Support.TestPath("preflight", ErrorCode),
+                "message 1"
+            )
+        );
+        result.AddError(
+            new ValidationResult.ValidationError(
+                Support.TestPath("preflight", ErrorCode),
+                "message 2"
+            )
+        );
+        this.Parser.CreateResponseWithError(this.Document, "pdftype", result, this.Preflight);
+        JavaAssertions.NotNull(
+            this.Xpath.Evaluate("errors[@count='2']", this.Preflight, JavaTestXPathConstants.NODE),
+            null
+        );
+        var nl = (XmlNodeList)
+            this.Xpath.Evaluate(
+                Support.TestPath("preflight", "errors/error[@count='1']"),
+                this.Preflight,
+                JavaTestXPathConstants.NODESET
+            );
+        JavaAssertions.Equal(2, nl.Count, null);
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0545208820_85a052d553baad60() {
+        Before();
+        try {
+            TestOneError();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0216314714_6b7d89195abeab06() {
+        Before();
+        try {
+            TestSameCodeWithDifferentMessages();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3896251960_2625dc07c4180c9b() {
+        Before();
+        try {
+            TestSameErrorTwice();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_0353215950_b37bdf9806cf14fc() {
+        Before();
+        try {
+            TestTwoError();
+        } finally { }
+    }
 }

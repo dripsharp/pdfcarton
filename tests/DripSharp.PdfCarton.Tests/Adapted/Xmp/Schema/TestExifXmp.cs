@@ -2,70 +2,62 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Tests;
+using DripSharp.PdfCarton.Xmp.Types;
+using DripSharp.PdfCarton.Xmp.Xml;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
 public class TestExifXmp {
-  internal virtual void TestNonStrict() { {
-      global::System.IO.Stream @is
-        = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(((object)(this)).GetType(),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "/validxmp/exif.xmp"));
-      global::System.Exception __dripsharpPrimary_45_26_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser builder
-          = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-        builder.IsStrictParsing = false;
-        global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp = builder.Parse(@is);
-        global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema schema
-          = (global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema)(rxmp.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema))!);
-        global::DripSharp.PdfCarton.Xmp.Types.TextType ss
-          = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(schema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-          global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.SpectralSensitivityKey))!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(ss, null);
-        global::DripSharp.Testing.JavaAssertions.Equal("spectral sens value", ss.Value, null);
-      } catch (global::System.Exception __dripsharpCaught_45_26_0) {
-        __dripsharpPrimary_45_26_0 = __dripsharpCaught_45_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_45_26_0);
-      }
+    internal virtual void TestNonStrict() {
+        using (var @is = Support.ResourceStream(
+            ((object)this).GetType(),
+            Support.TestPath("xmpbox", "/validxmp/exif.xmp")
+        )) {
+            var builder = new DomXmpParser();
+            builder.IsStrictParsing = false;
+            var rxmp = builder.Parse(@is);
+            var schema = (ExifSchema)rxmp.GetSchema(typeof(ExifSchema));
+            var ss = (TextType)
+                schema.GetProperty(Support.TestPath("xmpbox", ExifSchema.SpectralSensitivityKey));
+            JavaAssertions.NotNull(ss, null);
+            JavaAssertions.Equal("spectral sens value", ss.Value, null);
+        }
     }
-  }
 
-  internal virtual void TestGenerate() {
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
-      = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tmapping = metadata.TypeMapping;
-    global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema exif
-      = new global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema(metadata);
-    metadata.AddSchema(exif);
-    global::DripSharp.PdfCarton.Xmp.Types.OECFType oecf
-      = new global::DripSharp.PdfCarton.Xmp.Types.OECFType(metadata);
-    oecf.AddProperty(tmapping.CreateInteger(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      oecf.Namespace), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      oecf.Prefix), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.OECFType.ColumnsKey), 14));
-    oecf.PropertyName = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.OecfKey);
-    exif.AddProperty(oecf);
-    global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
-      = new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer();
-    serializer.Serialize(metadata, new global::DripSharp.Runtime.JavaByteArrayOutputStream(),
-      false);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_0377228327_b911c7410e1853e7() {
-    try {
-      this.TestGenerate();
-    } finally {
+    internal virtual void TestGenerate() {
+        var metadata = XMPMetadata.CreateXMPMetadata();
+        var tmapping = metadata.TypeMapping;
+        var exif = new ExifSchema(metadata);
+        metadata.AddSchema(exif);
+        var oecf = new OECFType(metadata);
+        oecf.AddProperty(
+            tmapping.CreateInteger(
+                Support.TestPath("xmpbox", oecf.Namespace),
+                Support.TestPath("xmpbox", oecf.Prefix),
+                Support.TestPath("xmpbox", OECFType.ColumnsKey),
+                14
+            )
+        );
+        oecf.PropertyName = Support.TestPath("xmpbox", ExifSchema.OecfKey);
+        exif.AddProperty(oecf);
+        var serializer = new XmpSerializer();
+        serializer.Serialize(metadata, new JavaByteArrayOutputStream(), false);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3072116612_a34f3c8ef4a4fcac() {
-    try {
-      this.TestNonStrict();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0377228327_b911c7410e1853e7() {
+        try {
+            TestGenerate();
+        } finally { }
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_3072116612_a34f3c8ef4a4fcac() {
+        try {
+            TestNonStrict();
+        } finally { }
+    }
 }

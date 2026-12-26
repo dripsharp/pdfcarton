@@ -2,120 +2,95 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel.Common;
 
 public class TestPDNameTreeNode {
-  private global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger> node1
-    = null!;
+    PDNameTreeNode<COSInteger> node1 = null;
 
-  private global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger> node2
-    = null!;
+    PDNameTreeNode<COSInteger> node2 = null;
 
-  private global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger> node4
-    = null!;
+    PDNameTreeNode<COSInteger> node4 = null;
 
-  private global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger> node5
-    = null!;
+    PDNameTreeNode<COSInteger> node5 = null;
 
-  private global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger> node24
-    = null!;
+    PDNameTreeNode<COSInteger> node24 = null;
 
-  internal virtual void SetUp() {
-    this.node5 = new global::DripSharp.PdfCarton.PdModel.Common.PDIntegerNameTreeNode();
-    global::System.Collections.Generic.IDictionary<string,
-      global::DripSharp.PdfCarton.Cos.COSInteger> names
-      = new global::DripSharp.Runtime.JavaTreeMap<string,
-      global::DripSharp.PdfCarton.Cos.COSInteger>();
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Actinium",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(89)));
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Aluminum",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(13)));
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Americium",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(95)));
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Antimony",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(51)));
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Argon",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(18)));
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Arsenic",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(33)));
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Astatine",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(85)));
-    this.node5.Names = names;
-    this.node24 = new global::DripSharp.PdfCarton.PdModel.Common.PDIntegerNameTreeNode();
-    names = new global::DripSharp.Runtime.JavaTreeMap<string,
-      global::DripSharp.PdfCarton.Cos.COSInteger>();
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Xenon",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(54)));
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Ytterbium",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(70)));
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Yttrium",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(39)));
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Zinc",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(30)));
-    global::DripSharp.Runtime.JavaCompat.MapPut(names, "Zirconium",
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(40)));
-    this.node24.Names = names;
-    this.node2 = new global::DripSharp.PdfCarton.PdModel.Common.PDIntegerNameTreeNode();
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger>> kids
-      = this.node2.Kids;
-    if ((kids == default!)) {
-      kids
-        = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger>>();
+    internal virtual void SetUp() {
+        this.node5 = new PDIntegerNameTreeNode();
+        IDictionary<string, COSInteger> names = new JavaTreeMap<string, COSInteger>();
+        names["Actinium"] = COSInteger.Get(89);
+        names["Aluminum"] = COSInteger.Get(13);
+        names["Americium"] = COSInteger.Get(95);
+        names["Antimony"] = COSInteger.Get(51);
+        names["Argon"] = COSInteger.Get(18);
+        names["Arsenic"] = COSInteger.Get(33);
+        names["Astatine"] = COSInteger.Get(85);
+        this.node5.Names = names;
+        this.node24 = new PDIntegerNameTreeNode();
+        names = new JavaTreeMap<string, COSInteger>();
+        names["Xenon"] = COSInteger.Get(54);
+        names["Ytterbium"] = COSInteger.Get(70);
+        names["Yttrium"] = COSInteger.Get(39);
+        names["Zinc"] = COSInteger.Get(30);
+        names["Zirconium"] = COSInteger.Get(40);
+        this.node24.Names = names;
+        this.node2 = new PDIntegerNameTreeNode();
+        var kids = this.node2.Kids;
+        if (kids == null) {
+            kids = new COSArrayList<PDNameTreeNode<COSInteger>>();
+        }
+        kids.Add(this.node5);
+        this.node2.SetKids(kids);
+        this.node4 = new PDIntegerNameTreeNode();
+        kids = this.node4.Kids;
+        if (kids == null) {
+            kids = new COSArrayList<PDNameTreeNode<COSInteger>>();
+        }
+        kids.Add(this.node24);
+        this.node4.SetKids(kids);
+        this.node1 = new PDIntegerNameTreeNode();
+        kids = this.node1.Kids;
+        if (kids == null) {
+            kids = new COSArrayList<PDNameTreeNode<COSInteger>>();
+        }
+        kids.Add(this.node2);
+        kids.Add(this.node4);
+        this.node1.SetKids(kids);
     }
-    global::DripSharp.Runtime.JavaCompat.Add(kids, this.node5);
-    this.node2.SetKids(kids);
-    this.node4 = new global::DripSharp.PdfCarton.PdModel.Common.PDIntegerNameTreeNode();
-    kids = this.node4.Kids;
-    if ((kids == default!)) {
-      kids
-        = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger>>();
-    }
-    global::DripSharp.Runtime.JavaCompat.Add(kids, this.node24);
-    this.node4.SetKids(kids);
-    this.node1 = new global::DripSharp.PdfCarton.PdModel.Common.PDIntegerNameTreeNode();
-    kids = this.node1.Kids;
-    if ((kids == default!)) {
-      kids
-        = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger>>();
-    }
-    global::DripSharp.Runtime.JavaCompat.Add(kids, this.node2);
-    global::DripSharp.Runtime.JavaCompat.Add(kids, this.node4);
-    this.node1.SetKids(kids);
-  }
 
-  internal virtual void TestUpperLimit() {
-    global::DripSharp.Testing.JavaAssertions.Equal("Astatine", this.node5.UpperLimit, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Astatine", this.node2.UpperLimit, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Zirconium", this.node24.UpperLimit, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Zirconium", this.node4.UpperLimit, null);
-    global::DripSharp.Testing.JavaAssertions.Equal((object)default!, this.node1.UpperLimit,
-      null);
-  }
-
-  internal virtual void TestLowerLimit() {
-    global::DripSharp.Testing.JavaAssertions.Equal("Actinium", this.node5.LowerLimit, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Actinium", this.node2.LowerLimit, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Xenon", this.node24.LowerLimit, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Xenon", this.node4.LowerLimit, null);
-    global::DripSharp.Testing.JavaAssertions.Equal((object)default!, this.node1.LowerLimit,
-      null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_2642606956_258420b60ecb9c3d() {
-    this.SetUp();
-    try {
-      this.TestLowerLimit();
-    } finally {
+    internal virtual void TestUpperLimit() {
+        JavaAssertions.Equal("Astatine", this.node5.UpperLimit, null);
+        JavaAssertions.Equal("Astatine", this.node2.UpperLimit, null);
+        JavaAssertions.Equal("Zirconium", this.node24.UpperLimit, null);
+        JavaAssertions.Equal("Zirconium", this.node4.UpperLimit, null);
+        JavaAssertions.Equal((object)null, this.node1.UpperLimit, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4046727787_1ec2cd4b630712f2() {
-    this.SetUp();
-    try {
-      this.TestUpperLimit();
-    } finally {
+    internal virtual void TestLowerLimit() {
+        JavaAssertions.Equal("Actinium", this.node5.LowerLimit, null);
+        JavaAssertions.Equal("Actinium", this.node2.LowerLimit, null);
+        JavaAssertions.Equal("Xenon", this.node24.LowerLimit, null);
+        JavaAssertions.Equal("Xenon", this.node4.LowerLimit, null);
+        JavaAssertions.Equal((object)null, this.node1.LowerLimit, null);
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_2642606956_258420b60ecb9c3d() {
+        SetUp();
+        try {
+            TestLowerLimit();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_4046727787_1ec2cd4b630712f2() {
+        SetUp();
+        try {
+            TestUpperLimit();
+        } finally { }
+    }
 }

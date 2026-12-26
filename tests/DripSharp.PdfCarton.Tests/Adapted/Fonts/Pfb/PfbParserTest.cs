@@ -2,129 +2,124 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Fonts.Encodings;
+using DripSharp.PdfCarton.Fonts.Type1;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Fonts.Pfb;
 
 public class PfbParserTest {
-  internal virtual void TestPfb() {
-    global::DripSharp.PdfCarton.Fonts.Type1.Type1Font font; {
-      global::System.IO.Stream @is
-        = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-        "target/fonts/OpenSans-Regular.pfb"));
-      global::System.Exception __dripsharpPrimary_44_26_0 = null!;
-      try {
-        font = global::DripSharp.PdfCarton.Fonts.Type1.Type1Font.CreateWithPFB(@is);
-      } catch (global::System.Exception __dripsharpCaught_44_26_0) {
-        __dripsharpPrimary_44_26_0 = __dripsharpCaught_44_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_44_26_0);
-      }
+    internal virtual void TestPfb() {
+        Type1Font font;
+        using (var @is = JavaCompat.OpenFileInput(
+            Support.TestPath("fontbox", "target/fonts/OpenSans-Regular.pfb")
+        )) {
+            font = Type1Font.CreateWithPFB(@is);
+        }
+        JavaAssertions.Equal("1.10", font.Version, null);
+        JavaAssertions.Equal("OpenSans-Regular", font.FontName, null);
+        JavaAssertions.Equal("Open Sans Regular", font.FullName, null);
+        JavaAssertions.Equal("Open Sans", font.FamilyName, null);
+        JavaAssertions.Equal(
+            "Digitized data copyright (c) 2010-2011, Google Corporation.",
+            font.Notice,
+            null
+        );
+        JavaAssertions.False(font.IsFixedPitch, null);
+        JavaAssertions.False(font.IsForceBold, null);
+        JavaAssertions.Equal((float)0, font.ItalicAngle, null);
+        JavaAssertions.Equal("Book", font.Weight, null);
+        JavaAssertions.InstanceOf<BuiltInEncoding>(font.Encoding, null);
+        JavaAssertions.Equal(4498, font.ASCIISegment.Length, null);
+        JavaAssertions.Equal(95911, font.BinarySegment.Length, null);
+        JavaAssertions.Equal(938, font.CharStringsDict.Count, null);
+        foreach (var s in JavaCompat.MapKeySet(font.CharStringsDict)) {
+            JavaAssertions.NotNull(font.GetPath(Support.TestPath("fontbox", s)), null);
+            JavaAssertions.True(font.HasGlyph(Support.TestPath("fontbox", s)), null);
+        }
     }
-    global::DripSharp.Testing.JavaAssertions.Equal("1.10", font.Version, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("OpenSans-Regular", font.FontName, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Open Sans Regular", font.FullName, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Open Sans", font.FamilyName, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Digitized data copyright (c) 2010-2011, Google Corporation.",
-      font.Notice, null);
-    global::DripSharp.Testing.JavaAssertions.False(font.IsFixedPitch, null);
-    global::DripSharp.Testing.JavaAssertions.False(font.IsForceBold, null);
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), font.ItalicAngle, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Book", font.Weight, null);
-    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding>(font.Encoding,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(4498, font.ASCIISegment.Length, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(95911, font.BinarySegment.Length, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(938,
-      global::DripSharp.Runtime.JavaCompat.MapCount(font.CharStringsDict), null);
-    foreach (string s in global::DripSharp.Runtime.JavaCompat.MapKeySet(font.CharStringsDict)) {
-      global::DripSharp.Testing.JavaAssertions.NotNull(font.GetPath(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-        s)), null);
-      global::DripSharp.Testing.JavaAssertions.True(font.HasGlyph(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-        s)), null);
+
+    internal virtual void TestPfbPDFBox5713() {
+        Type1Font font;
+        using (var @is = JavaCompat.OpenFileInput(
+            Support.TestPath("fontbox", "target/fonts/DejaVuSerifCondensed.pfb")
+        )) {
+            font = Type1Font.CreateWithPFB(@is);
+        }
+        JavaAssertions.Equal("Version 2.33", font.Version, null);
+        JavaAssertions.Equal("DejaVuSerifCondensed", font.FontName, null);
+        JavaAssertions.Equal("DejaVu Serif Condensed", font.FullName, null);
+        JavaAssertions.Equal("DejaVu Serif Condensed", font.FamilyName, null);
+        JavaAssertions.Equal(
+            "Copyright [c] 2003 by Bitstream, Inc. All Rights Reserved.",
+            font.Notice,
+            null
+        );
+        JavaAssertions.False(font.IsFixedPitch, null);
+        JavaAssertions.False(font.IsForceBold, null);
+        JavaAssertions.Equal((float)0, font.ItalicAngle, null);
+        JavaAssertions.Equal("Book", font.Weight, null);
+        JavaAssertions.InstanceOf<BuiltInEncoding>(font.Encoding, null);
+        JavaAssertions.Equal(5959, font.ASCIISegment.Length, null);
+        JavaAssertions.Equal(1056090, font.BinarySegment.Length, null);
+        JavaAssertions.Equal(3399, font.CharStringsDict.Count, null);
     }
-  }
 
-  internal virtual void TestPfbPDFBox5713() {
-    global::DripSharp.PdfCarton.Fonts.Type1.Type1Font font; {
-      global::System.IO.Stream @is
-        = global::DripSharp.Runtime.JavaCompat.OpenFileInput(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
-        "target/fonts/DejaVuSerifCondensed.pfb"));
-      global::System.Exception __dripsharpPrimary_77_26_0 = null!;
-      try {
-        font = global::DripSharp.PdfCarton.Fonts.Type1.Type1Font.CreateWithPFB(@is);
-      } catch (global::System.Exception __dripsharpCaught_77_26_0) {
-        __dripsharpPrimary_77_26_0 = __dripsharpCaught_77_26_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_77_26_0);
-      }
+    internal virtual void TestEmpty() {
+        JavaAssertions.Throws<IOException>(() => Type1Font.CreateWithPFB(new byte[0]), null);
     }
-    global::DripSharp.Testing.JavaAssertions.Equal("Version 2.33", font.Version, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("DejaVuSerifCondensed", font.FontName,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal("DejaVu Serif Condensed", font.FullName,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal("DejaVu Serif Condensed", font.FamilyName,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Copyright [c] 2003 by Bitstream, Inc. All Rights Reserved.",
-      font.Notice, null);
-    global::DripSharp.Testing.JavaAssertions.False(font.IsFixedPitch, null);
-    global::DripSharp.Testing.JavaAssertions.False(font.IsForceBold, null);
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), font.ItalicAngle, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Book", font.Weight, null);
-    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding>(font.Encoding,
-      null);
-    global::DripSharp.Testing.JavaAssertions.Equal(5959, font.ASCIISegment.Length, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1056090, font.BinarySegment.Length, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(3399,
-      global::DripSharp.Runtime.JavaCompat.MapCount(font.CharStringsDict), null);
-  }
 
-  internal virtual void TestEmpty() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => global::DripSharp.PdfCarton.Fonts.Type1.Type1Font.CreateWithPFB(new byte[0]), null);
-  }
-
-  internal virtual void TestNegativeRecordSize() {
-    byte[] crashInput = new byte[] { unchecked((byte)0x80), unchecked((byte)(1)),
-      unchecked((byte)(1)), unchecked((byte)(0)), unchecked((byte)(0)), unchecked((byte)0xFF),
-      unchecked((byte)0xFF), unchecked((byte)0xFF), unchecked((byte)0xFF),
-      unchecked((byte)0xFF), unchecked((byte)0xFF), unchecked((byte)0xFF),
-      unchecked((byte)(39)), unchecked((byte)(5)), unchecked((byte)0xF8),
-      unchecked((byte)0xFF), unchecked((byte)0xD2), unchecked((byte)(64)) };
-    global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => new global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser(crashInput), null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_0943152091_3f578c7f862f2c60() {
-    try {
-      this.TestEmpty();
-    } finally {
+    internal virtual void TestNegativeRecordSize() {
+        var crashInput = new byte[] {
+            (byte)0x80,
+            (byte)1,
+            (byte)1,
+            (byte)0,
+            (byte)0,
+            (byte)0xFF,
+            (byte)0xFF,
+            (byte)0xFF,
+            (byte)0xFF,
+            (byte)0xFF,
+            (byte)0xFF,
+            (byte)0xFF,
+            (byte)39,
+            (byte)5,
+            (byte)0xF8,
+            (byte)0xFF,
+            (byte)0xD2,
+            (byte)64,
+        };
+        JavaAssertions.Throws<IOException>(() => new PfbParser(crashInput), null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1243404857_2dda0afbc33b6741() {
-    try {
-      this.TestNegativeRecordSize();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0943152091_3f578c7f862f2c60() {
+        try {
+            TestEmpty();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0725013306_d2be8d82c59e8ac4() {
-    try {
-      this.TestPfb();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_1243404857_2dda0afbc33b6741() {
+        try {
+            TestNegativeRecordSize();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3808940567_2f1f03db27154302() {
-    try {
-      this.TestPfbPDFBox5713();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0725013306_d2be8d82c59e8ac4() {
+        try {
+            TestPfb();
+        } finally { }
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_3808940567_2f1f03db27154302() {
+        try {
+            TestPfbPDFBox5713();
+        } finally { }
+    }
 }

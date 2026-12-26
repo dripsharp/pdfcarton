@@ -19,14 +19,12 @@ using Xunit;
 namespace DripSharp.PdfCarton.Tests;
 
 /// <summary>The settings are global, and no tests here run at the same time.</summary>
-public sealed class SettingsTests : IDisposable
-{
-    private readonly Messages messages = new();
+public sealed class SettingsTests : IDisposable {
+    readonly Messages messages = new();
 
     public SettingsTests() => PdfCartonSettings.LoggerFactory = messages;
 
-    public void Dispose()
-    {
+    public void Dispose() {
         PdfCartonSettings.LoggerFactory = null;
         PdfCartonSettings.MaxImagePixels = PdfCartonSettings.DefaultMaxImagePixels;
         PdfCartonSettings.MaxPagePixels = PdfCartonSettings.DefaultMaxPagePixels;
@@ -37,14 +35,16 @@ public sealed class SettingsTests : IDisposable
     }
 
     [Fact]
-    public void AFileWithTooManyPagesIsNotLoaded()
-    {
+    public void AFileWithTooManyPagesIsNotLoaded() {
         var pdf = PagesOfOne(4, claimed: 4);
 
         Assert.Equal(100_000, PdfCartonSettings.MaxPages);
         PdfCartonSettings.MaxPages = 3;
         var error = Assert.ThrowsAny<IOException>(() => Loader.LoadPDF(pdf));
-        Assert.Equal("PDF has more than 3 pages; raise PdfCartonSettings.MaxPages to allow it.", error.Message);
+        Assert.Equal(
+            "PDF has more than 3 pages; raise PdfCartonSettings.MaxPages to allow it.",
+            error.Message
+        );
         PdfCartonSettings.MaxPages = 4;
         Loader.LoadPDF(pdf).Dispose();
         PdfCartonSettings.MaxPages = null;
@@ -55,8 +55,7 @@ public sealed class SettingsTests : IDisposable
 
     // Some damaged files claim hundreds of millions.
     [Fact]
-    public void PagesThatDoNotExistAreNotCounted()
-    {
+    public void PagesThatDoNotExistAreNotCounted() {
         PdfCartonSettings.MaxPages = 4;
 
         using var document = Loader.LoadPDF(PagesOfOne(4, claimed: 213_804_087));
@@ -65,8 +64,7 @@ public sealed class SettingsTests : IDisposable
     }
 
     [Fact]
-    public void GoingThroughMorePagesThanTheFileClaimsEndsAtTheLimit()
-    {
+    public void GoingThroughMorePagesThanTheFileClaimsEndsAtTheLimit() {
         PdfCartonSettings.MaxPages = 3;
         using var document = Loader.LoadPDF(PagesOfOne(4, claimed: 1));
 
@@ -77,8 +75,7 @@ public sealed class SettingsTests : IDisposable
     }
 
     [Fact]
-    public void ADocumentYouMakeCanHaveAnyNumberOfPages()
-    {
+    public void ADocumentYouMakeCanHaveAnyNumberOfPages() {
         PdfCartonSettings.MaxPages = 3;
         using var document = Loader.LoadPDF(PagesOfOne(3, claimed: 3));
         document.AddPage(new PDPage());
@@ -88,14 +85,14 @@ public sealed class SettingsTests : IDisposable
     }
 
     /// <summary>A file that lists the same page over and over.</summary>
-    private static byte[] PagesOfOne(int count, int claimed)
-    {
+    static byte[] PagesOfOne(int count, int claimed) {
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(9, 9));
         document.AddPage(page);
         var pages = document.Pages.COSObject;
-        for (var i = 1; i < count; i++)
+        for (var i = 1; i < count; i++) {
             pages.GetCOSArray(COSName.Kids).Add(page.COSObject);
+        }
         pages.SetInt(COSName.Count, claimed);
         using var saved = new MemoryStream();
         document.Save(saved);
@@ -104,8 +101,7 @@ public sealed class SettingsTests : IDisposable
 
     // HostileFileTests covers what these two do.
     [Fact]
-    public void ThePageTimeAndCharactersHaveDefaultsAndCanBeUnlimited()
-    {
+    public void ThePageTimeAndCharactersHaveDefaultsAndCanBeUnlimited() {
         Assert.Equal(TimeSpan.FromMinutes(2), PdfCartonSettings.MaxPageTime);
         Assert.Equal(1_000_000, PdfCartonSettings.MaxPageCharacters);
         PdfCartonSettings.MaxPageTime = TimeSpan.MaxValue;
@@ -121,16 +117,16 @@ public sealed class SettingsTests : IDisposable
     [Theory]
     [InlineData(3, true)]
     [InlineData(4, false)]
-    public void GroupsInsideEachOtherAreLimitedTogether(int depth, bool drawn)
-    {
+    public void GroupsInsideEachOtherAreLimitedTogether(int depth, bool drawn) {
         PdfCartonSettings.MaxPagePixels = 10_000;
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(90, 90));
         document.AddPage(page);
         COSStream? inner = null;
-        for (var i = 0; i < depth; i++)
-        {
-            var group = Compressed(Encoding.ASCII.GetBytes(inner == null ? "1 0 0 rg 0 0 90 90 re f" : "/X Do"));
+        for (var i = 0; i < depth; i++) {
+            var group = Compressed(
+                Encoding.ASCII.GetBytes(inner == null ? "1 0 0 rg 0 0 90 90 re f" : "/X Do")
+            );
             group.SetItem(COSName.Type, COSName.Xobject);
             group.SetItem(COSName.Subtype, COSName.Form);
             group.SetItem(COSName.Bbox, new PDRectangle(90, 90));
@@ -144,13 +140,16 @@ public sealed class SettingsTests : IDisposable
         page.COSObject.SetItem(COSName.Contents, Compressed(Encoding.ASCII.GetBytes("/X Do")));
 
         // Twice, because what a group took is given back.
-        for (var i = 0; i < 2; i++)
+        for (var i = 0; i < 2; i++) {
             Assert.Equal(drawn ? SKColors.Red : SKColors.White, Render(document).GetPixel(45, 45));
+        }
 
-        Assert.Equal(drawn ? 0 : 2, messages.All.Count(message => message.Contains("Transparency groups inside each other")));
+        Assert.Equal(
+            drawn ? 0 : 2,
+            messages.All.Count(message => message.Contains("Transparency groups inside each other"))
+        );
 
-        static COSDictionary XObject(COSStream? stream)
-        {
+        static COSDictionary XObject(COSStream? stream) {
             var names = new COSDictionary();
             names.SetItem(COSName.GetPDFName("X"), stream);
             var resources = new COSDictionary();
@@ -163,40 +162,53 @@ public sealed class SettingsTests : IDisposable
     [Theory]
     [InlineData(20, true)]
     [InlineData(21, false)]
-    public void TheScansOfAJpegAreLimited(int scans, bool allowed)
-    {
-        var jpeg = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fixtures", "ycck-progressive.jpg"));
+    public void TheScansOfAJpegAreLimited(int scans, bool allowed) {
+        var jpeg = File.ReadAllBytes(
+            Path.Combine(AppContext.BaseDirectory, "Fixtures", "ycck-progressive.jpg")
+        );
         var size = 0;
         List<byte[]> before = [];
         byte[]? scan = null;
-        for (var at = 2; scan == null;)
-        {
+        for (var at = 2; scan == null; ) {
             var end = at + 2 + (jpeg[at + 2] << 8 | jpeg[at + 3]);
-            if (jpeg[at + 1] == 0xc2)
+            if (jpeg[at + 1] == 0xc2) {
                 size = (jpeg[at + 5] << 8 | jpeg[at + 6]) * (jpeg[at + 7] << 8 | jpeg[at + 8]);
-            if (jpeg[at + 1] == 0xda)
+            }
+            if (jpeg[at + 1] == 0xda) {
                 scan = jpeg[at..end];
-            else
+            } else {
                 before.Add(jpeg[at..end]);
+            }
             at = end;
         }
-        var data = new MemoryStream(
-            [0xff, 0xd8, .. before.SelectMany(part => part), .. Enumerable.Repeat(scan, scans).SelectMany(part => part), 0xff, 0xd9]);
+        var data = new MemoryStream([
+            0xff,
+            0xd8,
+            .. before.SelectMany(part => part),
+            .. Enumerable.Repeat(scan, scans).SelectMany(part => part),
+            0xff,
+            0xd9,
+        ]);
         using var parameters = new COSStream();
         parameters.SetItem(COSName.Filter, COSName.DctDecode);
         PdfCartonSettings.MaxImagePixels = size;
 
-        var error = Record.Exception(() => FilterFactory.Instance.GetFilter(COSName.DctDecode)
-            .Decode(data, new MemoryStream(), parameters, 0));
+        var error = Record.Exception(() => FilterFactory.Instance
+            .GetFilter(COSName.DctDecode)
+            .Decode(data, new MemoryStream(), parameters, 0)
+        );
 
-        Assert.Equal(!allowed, (error?.InnerException ?? error)?.Message.Contains($"has {scans} scans") ?? false);
-        if (!allowed)
+        Assert.Equal(
+            !allowed,
+            (error?.InnerException ?? error)?.Message.Contains($"has {scans} scans") ?? false
+        );
+        if (!allowed) {
             Assert.IsAssignableFrom<IOException>(error);
+        }
     }
 
     [Fact]
-    public void ALoggerCanBeAttachedChangedAndRemovedAtAnyTime()
-    {
+    public void ALoggerCanBeAttachedChangedAndRemovedAtAnyTime() {
         var log = DripSharp.Runtime.PdfCartonLogger.For(typeof(PDNameTreeNode<>));
         log.LogWarning("first");
         var second = new Messages();
@@ -206,13 +218,18 @@ public sealed class SettingsTests : IDisposable
         log.LogError("nobody");
 
         Assert.False(log.IsEnabled(LogLevel.Critical));
-        Assert.Equal(["Warning DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode: first"], messages.All);
-        Assert.Equal(["Error DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode: second"], second.All);
+        Assert.Equal(
+            ["Warning DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode: first"],
+            messages.All
+        );
+        Assert.Equal(
+            ["Error DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode: second"],
+            second.All
+        );
     }
 
     [Fact]
-    public void TheJpxDecoderLogsInsteadOfWritingToTheConsole()
-    {
+    public void TheJpxDecoderLogsInsteadOfWritingToTheConsole() {
         FacilityManager.GetMsgLogger().printmsg(MsgLogger_Fields.WARNING, "odd {marker}");
 
         Assert.Equal(["Warning CoreJ2K.J2kImage: odd {marker}"], messages.All);
@@ -220,8 +237,7 @@ public sealed class SettingsTests : IDisposable
 
     // The file is a few hundred bytes; the image would take 4.8 GB.
     [Fact]
-    public void RenderingLeavesOutAnImageOverTheDefaultLimitAndSaysSo()
-    {
+    public void RenderingLeavesOutAnImageOverTheDefaultLimitAndSaysSo() {
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(20, 20));
         document.AddPage(page);
@@ -229,20 +245,24 @@ public sealed class SettingsTests : IDisposable
         var name = page.Resources.Add(Image(document, 40_000, 40_000));
         var contents = new PDStream(document);
         using (var output = contents.CreateOutputStream())
-            output.Write(Encoding.ASCII.GetBytes($"q 20 0 0 20 0 0 cm /{name.Value} Do Q 1 0 0 rg 0 0 20 20 re f"));
+            output.Write(
+                Encoding.ASCII.GetBytes($"q 20 0 0 20 0 0 cm /{name.Value} Do Q 1 0 0 rg 0 0 20 20 re f")
+            );
         page.SetContents(contents);
 
         using var picture = new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
 
         Assert.Equal(SKColors.Red, picture.GetPixel(10, 10));
         var message = Assert.Single(messages.All);
-        Assert.StartsWith("Warning DripSharp.PdfCarton.ContentStream.PDFStreamEngine: Image of 40000x40000 pixels", message);
+        Assert.StartsWith(
+            "Warning DripSharp.PdfCarton.ContentStream.PDFStreamEngine: Image of 40000x40000 pixels",
+            message
+        );
         Assert.Contains("PdfCartonSettings.MaxImagePixels", message);
     }
 
     [Fact]
-    public void TheLimitCanBeChangedAndRemoved()
-    {
+    public void TheLimitCanBeChangedAndRemoved() {
         using var document = new PDDocument();
 
         Assert.Equal(PdfCartonSettings.DefaultMaxImagePixels, PdfCartonSettings.MaxImagePixels);
@@ -259,8 +279,7 @@ public sealed class SettingsTests : IDisposable
 
     // A mask is stretched to its image's size, and the other way around.
     [Fact]
-    public void AnImageAndItsMaskCountTogether()
-    {
+    public void AnImageAndItsMaskCountTogether() {
         using var document = new PDDocument();
         var image = Image(document, 100, 1);
         image.COSObject.SetItem(COSName.Smask, Image(document, 1, 100));
@@ -277,8 +296,7 @@ public sealed class SettingsTests : IDisposable
     [InlineData("DCTDecode with four components")]
     [InlineData("JPXDecode")]
     [InlineData("CCITTFaxDecode")]
-    public void DecodersCheckTheSizeInTheirOwnData(string name)
-    {
+    public void DecodersCheckTheSizeInTheirOwnData(string name) {
         PdfCartonSettings.MaxImagePixels = 1_023;
         using var parameters = new COSStream();
         var fax = new COSDictionary();
@@ -286,24 +304,51 @@ public sealed class SettingsTests : IDisposable
         fax.SetInt(COSName.Rows, 32);
         parameters.SetItem(COSName.DecodeParms, fax);
         parameters.SetItem(COSName.Filter, COSName.GetPDFName(name.Split(' ')[0]));
-        byte[] data = name switch
-        {
+        byte[] data = name switch {
             "DCTDecode" => Jpeg(),
             "JPXDecode" => Jpx(),
             "CCITTFaxDecode" => [0],
-            _ => [0xff, 0xd8, 0xff, 0xc0, 0, 20, 8, 0, 32, 0, 32, 4, 1, 17, 0, 2, 17, 0, 3, 17, 0, 4, 17, 0]
+            _ => [
+                0xff,
+                0xd8,
+                0xff,
+                0xc0,
+                0,
+                20,
+                8,
+                0,
+                32,
+                0,
+                32,
+                4,
+                1,
+                17,
+                0,
+                2,
+                17,
+                0,
+                3,
+                17,
+                0,
+                4,
+                17,
+                0,
+            ],
         };
         var filter = FilterFactory.Instance.GetFilter(COSName.GetPDFName(name.Split(' ')[0]));
 
-        var error = Assert.ThrowsAny<IOException>(
-            () => filter.Decode(new MemoryStream(data), new MemoryStream(), parameters, 0));
+        var error = Assert.ThrowsAny<IOException>(() =>
+            filter.Decode(new MemoryStream(data), new MemoryStream(), parameters, 0)
+        );
 
-        Assert.StartsWith("Image of 32x32 pixels is over the limit of 1023 pixels", (error.InnerException ?? error).Message);
+        Assert.StartsWith(
+            "Image of 32x32 pixels is over the limit of 1023 pixels",
+            (error.InnerException ?? error).Message
+        );
     }
 
     [Fact]
-    public void Jbig2BitmapsCheckTheirSize()
-    {
+    public void Jbig2BitmapsCheckTheirSize() {
         PdfCartonSettings.MaxImagePixels = 1_023;
 
         Assert.ThrowsAny<IOException>(() => new Jbig2Bitmap(32, 32));
@@ -311,8 +356,7 @@ public sealed class SettingsTests : IDisposable
     }
 
     [Fact]
-    public void RenderingAPageOverTheLimitIsRefused()
-    {
+    public void RenderingAPageOverTheLimitIsRefused() {
         using var document = new PDDocument();
         document.AddPage(new PDPage(new PDRectangle(100, 50)));
         var renderer = new PDFRenderer(document);
@@ -330,8 +374,7 @@ public sealed class SettingsTests : IDisposable
     [InlineData("FlateDecode")]
     [InlineData("RunLengthDecode")]
     [InlineData("LZWDecode")]
-    public void AStreamThatExpandsPastTheLimitIsNotDecoded(string filter)
-    {
+    public void AStreamThatExpandsPastTheLimitIsNotDecoded(string filter) {
         using var stream = Compressed(new byte[100_000], filter);
 
         PdfCartonSettings.MaxDecodedStreamBytes = 100_000;
@@ -346,8 +389,7 @@ public sealed class SettingsTests : IDisposable
     }
 
     [Fact]
-    public void DataThatHardlyCompressesIsNotLimited()
-    {
+    public void DataThatHardlyCompressesIsNotLimited() {
         var data = new byte[100_000];
         new Random(1).NextBytes(data);
         using var stream = Compressed(data);
@@ -359,20 +401,20 @@ public sealed class SettingsTests : IDisposable
 
     // A blank image compresses about 1000 times, and its size is limited already.
     [Fact]
-    public void AnImageMayDecodeToWhatItsSizeNeeds()
-    {
+    public void AnImageMayDecodeToWhatItsSizeNeeds() {
         using var document = new PDDocument();
         PdfCartonSettings.MaxDecodedStreamBytes = 1_000;
 
         Assert.Equal(300, CompressedImage(document, 300, 300, 90_000).Image.Width);
         Assert.ThrowsAny<IOException>(() => CompressedImage(document, 10, 10, 90_000).Image);
         PdfCartonSettings.MaxImagePixels = 89_999;
-        Assert.ThrowsAny<IOException>(() => CompressedImage(document, 300, 300, 90_000).CreateInputStream());
+        Assert.ThrowsAny<IOException>(() =>
+            CompressedImage(document, 300, 300, 90_000).CreateInputStream()
+        );
     }
 
     [Fact]
-    public void InlineImagesAreLimitedToo()
-    {
+    public void InlineImagesAreLimitedToo() {
         var parameters = new COSDictionary();
         parameters.SetInt(COSName.W, 1);
         parameters.SetInt(COSName.H, 1);
@@ -390,8 +432,7 @@ public sealed class SettingsTests : IDisposable
 
     // The predictor allocates two rows, here of 250 MB, before it reads anything.
     [Fact]
-    public void PredictorRowsAreLimited()
-    {
+    public void PredictorRowsAreLimited() {
         using var stream = Compressed(new byte[10]);
         var predictor = new COSDictionary();
         predictor.SetInt(COSName.Predictor, 12);
@@ -408,15 +449,13 @@ public sealed class SettingsTests : IDisposable
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void PageContentsEndAtTheLimit(bool several)
-    {
+    public void PageContentsEndAtTheLimit(bool several) {
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(20, 20));
         document.AddPage(page);
         var red = "1 0 0 rg 0 0 20 20 re f" + new string(' ', 60_000);
         var blue = "0 0 1 rg 0 0 20 20 re f" + new string(' ', 60_000);
-        if (several)
-        {
+        if (several) {
             var array = new COSArray();
             var spaces = Compressed(Encoding.ASCII.GetBytes(new string(' ', 30_000)));
             array.Add(Compressed(Encoding.ASCII.GetBytes(red)));
@@ -424,95 +463,115 @@ public sealed class SettingsTests : IDisposable
             array.Add(spaces);
             array.Add(Compressed(Encoding.ASCII.GetBytes(blue)));
             page.COSObject.SetItem(COSName.Contents, array);
-        }
-        else
-        {
-            page.COSObject.SetItem(COSName.Contents,
-                Compressed(Encoding.ASCII.GetBytes(red + new string(' ', 60_000) + blue)));
+        } else {
+            page.COSObject.SetItem(
+                COSName.Contents,
+                Compressed(Encoding.ASCII.GetBytes(red + new string(' ', 60_000) + blue))
+            );
         }
 
         Assert.Equal(SKColors.Blue, Render(document).GetPixel(10, 10));
         Assert.Empty(messages.All);
         PdfCartonSettings.MaxDecodedStreamBytes = 100_000;
         Assert.Equal(SKColors.Red, Render(document).GetPixel(10, 10));
-        Assert.StartsWith("Warning DripSharp.PdfCarton.PdModel.PDPage: Page contents cut off", Assert.Single(messages.All));
+        Assert.StartsWith(
+            "Warning DripSharp.PdfCarton.PdModel.PDPage: Page contents cut off",
+            Assert.Single(messages.All)
+        );
     }
 
     [Fact]
-    public void EndlessSavedGraphicsStatesAreIgnored()
-    {
+    public void EndlessSavedGraphicsStatesAreIgnored() {
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(20, 20));
         document.AddPage(page);
-        page.COSObject.SetItem(COSName.Contents, Compressed(Encoding.ASCII.GetBytes(
-            string.Concat(Enumerable.Repeat("q ", 100_010)) + "1 0 0 rg 0 0 20 20 re f")));
+        page.COSObject.SetItem(
+            COSName.Contents,
+            Compressed(
+                Encoding.ASCII.GetBytes(
+                    string.Concat(Enumerable.Repeat("q ", 100_010)) + "1 0 0 rg 0 0 20 20 re f"
+                )
+            )
+        );
 
         Assert.Equal(SKColors.Red, Render(document).GetPixel(10, 10));
         Assert.Contains("nested too deeply", Assert.Single(messages.All));
     }
 
-    private static SKBitmap Render(PDDocument document) =>
+    static SKBitmap Render(PDDocument document) =>
         new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
 
-    private static COSStream Compressed(byte[] data, string filter = "FlateDecode")
-    {
+    static COSStream Compressed(byte[] data, string filter = "FlateDecode") {
         var stream = new COSStream();
         using (var output = stream.CreateOutputStream(COSName.GetPDFName(filter)))
             output.Write(data);
         return stream;
     }
 
-    private static PDImageXObject CompressedImage(PDDocument document, int width, int height, int bytes)
-    {
+    static PDImageXObject CompressedImage(PDDocument document, int width, int height, int bytes) {
         using var stream = Compressed(new byte[bytes]);
-        return new PDImageXObject(document, stream.CreateRawInputStream(), COSName.FlateDecode, width, height, 8,
-            PDDeviceGray.Instance);
+        return new PDImageXObject(
+            document,
+            stream.CreateRawInputStream(),
+            COSName.FlateDecode,
+            width,
+            height,
+            8,
+            PDDeviceGray.Instance
+        );
     }
 
     // With data for 100 pixels, whatever the size.
-    private static PDImageXObject Image(PDDocument document, int width, int height)
-    {
-        var image = new PDImageXObject(document, new MemoryStream(new byte[100]), null!, width, height, 8,
-            PDDeviceGray.Instance);
+    static PDImageXObject Image(PDDocument document, int width, int height) {
+        var image = new PDImageXObject(
+            document,
+            new MemoryStream(new byte[100]),
+            null!,
+            width,
+            height,
+            8,
+            PDDeviceGray.Instance
+        );
         image.COSObject.RemoveItem(COSName.Filter);
         return image;
     }
 
-    private static byte[] Jpeg()
-    {
+    static byte[] Jpeg() {
         using var bitmap = new SKBitmap(32, 32);
         using var data = bitmap.Encode(SKEncodedImageFormat.Jpeg, 90);
         return data.ToArray();
     }
 
-    private static byte[] Jpx() =>
-        CoreJ2K.J2kImage.ToBytes(new CoreJ2K.Util.InterleavedImageSource(
-            32, 32, 1, 8, new bool[1], [new int[32 * 32]]));
+    static byte[] Jpx() => CoreJ2K.J2kImage.ToBytes(
+        new CoreJ2K.Util.InterleavedImageSource(32, 32, 1, 8, new bool[1], [new int[32 * 32]])
+    );
 
-    private sealed class Messages : ILoggerFactory
-    {
+    sealed class Messages : ILoggerFactory {
         internal List<string> All { get; } = [];
 
         public ILogger CreateLogger(string categoryName) => new Logger(categoryName, All);
 
         public void AddProvider(ILoggerProvider provider) => throw new NotSupportedException();
 
-        public void Dispose()
-        {
-        }
+        public void Dispose() { }
     }
 
-    private sealed class Logger(string category, List<string> all) : ILogger
-    {
-        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+    sealed class Logger(string category, List<string> all) : ILogger {
+        public IDisposable? BeginScope<TState>(TState state)
+            where TState : notnull => null;
 
         public bool IsEnabled(LogLevel logLevel) => logLevel >= LogLevel.Warning;
 
-        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
-            Func<TState, Exception?, string> formatter)
-        {
-            if (IsEnabled(logLevel))
+        public void Log<TState>(
+            LogLevel logLevel,
+            EventId eventId,
+            TState state,
+            Exception? exception,
+            Func<TState, Exception?, string> formatter
+        ) {
+            if (IsEnabled(logLevel)) {
                 all.Add($"{logLevel} {category}: {formatter(state, exception)}");
+            }
         }
     }
 }

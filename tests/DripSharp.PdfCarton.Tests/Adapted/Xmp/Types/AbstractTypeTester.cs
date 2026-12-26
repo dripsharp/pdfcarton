@@ -2,130 +2,128 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using System.Reflection;
+using System.Text;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public abstract class AbstractTypeTester {
-  private const long COUNTER_SEED = 0;
+    const long COUNTER_SEED = 0;
 
-  private static readonly long MAX_COUNTER;
+    static readonly long MAX_COUNTER = long.MaxValue;
 
-  public const int RandLoopCount = 50;
+    public const int RandLoopCount = 50;
 
-  private global::DripSharp.PdfCarton.Tests.JavaRandom counterRandom
-    = new global::DripSharp.PdfCarton.Tests.JavaRandom(global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.COUNTER_SEED);
+    Tests.JavaRandom counterRandom = new Tests.JavaRandom(COUNTER_SEED);
 
-  protected internal virtual void InitializeSeed(global::DripSharp.PdfCarton.Tests.JavaRandom rand) {
-    this.counterRandom = rand;
-  }
-
-  public virtual string CalculateSimpleGetter(string name) {
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(unchecked((3
-      + name.Length)));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "get")).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.CalculateFieldNameForMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      name))));
-    return sb.ToString();
-  }
-
-  public virtual string CalculateArrayGetter(string name) {
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(unchecked((4
-      + name.Length)));
-    string fn
-      = this.CalculateFieldNameForMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      name));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "get")).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", fn));
-    if (!global::DripSharp.Runtime.JavaCompat.StringEndsWith(fn,
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "s"))) {
-      sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "s"));
+    protected internal virtual void InitializeSeed(Tests.JavaRandom rand) {
+        this.counterRandom = rand;
     }
-    return sb.ToString();
-  }
 
-  public virtual string CalculateSimpleSetter(string name) {
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(unchecked((3
-      + name.Length)));
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      "set")).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      this.CalculateFieldNameForMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      name))));
-    return sb.ToString();
-  }
+    public virtual string CalculateSimpleGetter(string name) {
+        var sb = new StringBuilder(3 + name.Length);
+        sb.Append("get")
+            .Append(
+                Support.TestPath(
+                    "xmpbox",
+                    CalculateFieldNameForMethod(Support.TestPath("xmpbox", name))
+                )
+            );
+        return sb.ToString();
+    }
 
-  public virtual string CalculateFieldNameForMethod(string name) {
-    global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder(name.Length);
-    sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.Runtime.JavaCompat.StringSubstring(name, 0,
-      1).ToUpper())).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      name.Substring(1)));
-    return sb.ToString();
-  }
+    public virtual string CalculateArrayGetter(string name) {
+        var sb = new StringBuilder(4 + name.Length);
+        var fn = CalculateFieldNameForMethod(Support.TestPath("xmpbox", name));
+        sb.Append("get").Append(Support.TestPath("xmpbox", fn));
+        if (!fn.EndsWith("s", StringComparison.Ordinal)) {
+            sb.Append("s");
+        }
+        return sb.ToString();
+    }
 
-  public virtual global::System.Type GetJavaType(global::DripSharp.PdfCarton.Xmp.Types.Types type) {
-    if ((type.ImplementingClass == typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))) {
-      return typeof(string);
-    } else {
-      if ((type.ImplementingClass == typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType))) {
-        return typeof(global::System.DateTimeOffset?);
-      } else {
-        if ((type.ImplementingClass
-          == typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType))) {
-          return typeof(int);
-        } else {
-          if (typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType).IsAssignableFrom(type.ImplementingClass)) {
+    public virtual string CalculateSimpleSetter(string name) {
+        var sb = new StringBuilder(3 + name.Length);
+        sb.Append("set")
+            .Append(
+                Support.TestPath(
+                    "xmpbox",
+                    CalculateFieldNameForMethod(Support.TestPath("xmpbox", name))
+                )
+            );
+        return sb.ToString();
+    }
+
+    public virtual string CalculateFieldNameForMethod(string name) {
+        var sb = new StringBuilder(name.Length);
+        sb.Append(Support.TestPath("xmpbox", name.Substring(0, 1).ToUpper()))
+            .Append(Support.TestPath("xmpbox", name.Substring(1)));
+        return sb.ToString();
+    }
+
+    public virtual Type GetJavaType(Types type) {
+        if (type.ImplementingClass == typeof(TextType)) {
             return typeof(string);
-          } else {
-            throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-              global::DripSharp.Runtime.JavaCompat.Concat("Type not expected in test : ",
-              type.ImplementingClass)));
-          }
-        }
-      }
-    }
-  }
-
-  public virtual object GetJavaValue(global::DripSharp.PdfCarton.Xmp.Types.Types type) {
-    if (typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType).IsAssignableFrom(type.ImplementingClass)) {
-      return global::DripSharp.Runtime.JavaCompat.Concat("Text_String_",
-        global::DripSharp.Runtime.JavaCompat.IntegralRemainder(this.counterRandom.NextLong(),
-        global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.MAX_COUNTER));
-    } else {
-      if ((type.ImplementingClass == typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType))) {
-        global::System.DateTimeOffset? calendar = global::System.DateTimeOffset.Now;
-        calendar
-          = global::DripSharp.PdfCarton.Tests.Support.CalendarFromUnixTimeMilliseconds(global::DripSharp.Runtime.JavaCompat.IntegralRemainder(this.counterRandom.NextLong(),
-          global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.MAX_COUNTER));
-        return calendar;
-      } else {
-        if ((type.ImplementingClass
-          == typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType))) {
-          return this.counterRandom.NextInt();
         } else {
-          throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-            global::DripSharp.Runtime.JavaCompat.Concat("Type not expected in test : ",
-            type.ImplementingClass)));
+            if (type.ImplementingClass == typeof(DateType)) {
+                return typeof(DateTimeOffset?);
+            } else {
+                if (type.ImplementingClass == typeof(IntegerType)) {
+                    return typeof(int);
+                } else {
+                    if (typeof(TextType).IsAssignableFrom(type.ImplementingClass)) {
+                        return typeof(string);
+                    } else {
+                        throw new ArgumentException(
+                            Support.TestPath(
+                                "xmpbox",
+                                $"Type not expected in test : {JavaCompat.StringValueOf(type.ImplementingClass)}"
+                            )
+                        );
+                    }
+                }
+            }
         }
-      }
     }
-  }
 
-  public virtual global::System.Collections.Generic.IList<global::System.Reflection.FieldInfo> GetXmpFields(global::System.Type clz) {
-    global::System.Reflection.FieldInfo[] fields = clz.GetFields();
-    global::System.Collections.Generic.IList<global::System.Reflection.FieldInfo> result
-      = new global::System.Collections.Generic.List<global::System.Reflection.FieldInfo>(fields.Length);
-    foreach (global::System.Reflection.FieldInfo field in fields) {
-      if ((global::DripSharp.Runtime.JavaCompat.FieldGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.PropertyType>(field,
-        typeof(global::DripSharp.PdfCarton.Xmp.Types.PropertyType))! != default!)) {
-        global::DripSharp.Runtime.JavaCompat.Add(result, field);
-      }
+    public virtual object GetJavaValue(Types type) {
+        if (typeof(TextType).IsAssignableFrom(type.ImplementingClass)) {
+            return $"Text_String_{JavaCompat.IntegralRemainder(this.counterRandom.NextLong(),
+        MAX_COUNTER)}";
+        } else {
+            if (type.ImplementingClass == typeof(DateType)) {
+                DateTimeOffset? calendar = DateTimeOffset.Now;
+                calendar = Support.CalendarFromUnixTimeMilliseconds(
+                    JavaCompat.IntegralRemainder(this.counterRandom.NextLong(), MAX_COUNTER)
+                );
+                return calendar;
+            } else {
+                if (type.ImplementingClass == typeof(IntegerType)) {
+                    return this.counterRandom.NextInt();
+                } else {
+                    throw new ArgumentException(
+                        Support.TestPath(
+                            "xmpbox",
+                            $"Type not expected in test : {JavaCompat.StringValueOf(type.ImplementingClass)}"
+                        )
+                    );
+                }
+            }
+        }
     }
-    return result;
-  }
 
-  static AbstractTypeTester() {
-    MAX_COUNTER = long.MaxValue;
-  }
+    public virtual IList<FieldInfo> GetXmpFields(Type clz) {
+        var fields = clz.GetFields();
+        IList<FieldInfo> result = new List<FieldInfo>(fields.Length);
+        foreach (var field in fields) {
+            if (JavaCompat.FieldGetAnnotation<PropertyType>(field, typeof(PropertyType)) != null) {
+                result.Add(field);
+            }
+        }
+        return result;
+    }
 
-  public AbstractTypeTester() {}
+    public AbstractTypeTester() { }
 }

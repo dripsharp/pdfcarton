@@ -2,33 +2,32 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Cos;
 
 public abstract class TestCOSBase {
-  protected internal static global::DripSharp.PdfCarton.Cos.COSBase __field_TestCOSBase = null!;
+    protected internal static COSBase baseObject = null;
 
-  internal virtual void TestGetCOSObject() {
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase,
-      global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.COSObject, null);
-  }
-
-  internal abstract void TestAccept();
-
-  internal virtual void TestIsSetDirect() {
-    global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect = true;
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect,
-      null);
-    global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect = false;
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect,
-      null);
-  }
-
-  protected internal virtual void TestByteArrays(byte[] byteArr1, byte[] byteArr2) {
-    global::DripSharp.Testing.JavaAssertions.Equal(byteArr1.Length, byteArr1.Length, null);
-    for (int i = 0; (i < byteArr1.Length); i++) {
-      global::DripSharp.Testing.JavaAssertions.Equal(((sbyte)byteArr1[i]), ((sbyte)byteArr2[i]), null);
+    internal virtual void TestGetCOSObject() {
+        JavaAssertions.Equal(baseObject, baseObject.COSObject, null);
     }
-  }
 
-  internal TestCOSBase() {}
+    internal abstract void TestAccept();
+
+    internal virtual void TestIsSetDirect() {
+        baseObject.IsDirect = true;
+        JavaAssertions.True(baseObject.IsDirect, null);
+        baseObject.IsDirect = false;
+        JavaAssertions.False(baseObject.IsDirect, null);
+    }
+
+    protected internal virtual void TestByteArrays(byte[] byteArr1, byte[] byteArr2) {
+        JavaAssertions.Equal(byteArr1.Length, byteArr1.Length, null);
+        for (int i = 0; i < byteArr1.Length; i++) {
+            JavaAssertions.Equal((sbyte)byteArr1[i], (sbyte)byteArr2[i], null);
+        }
+    }
+
+    internal TestCOSBase() { }
 }

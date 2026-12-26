@@ -2,79 +2,55 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Interactive.Form;
+using DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdModel;
 
 public class TestPDPage {
-  internal virtual void TestAddingPageAfterCreatingAnnotation() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_38_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page
-          = new global::DripSharp.PdfCarton.PdModel.PDPage(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A4);
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(document);
-        document.DocumentCatalog.AcroForm = acroForm;
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textField
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(acroForm);
-        textField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "testField");
-        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-          = global::DripSharp.Runtime.JavaCompat.ListGet(textField.Widgets, 0);
-        widget.Rectangle = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(100),
-          (float)(700), (float)(200), (float)(20));
-        widget.Page = page;
-        global::DripSharp.Runtime.JavaCompat.Add(page.Annotations, widget);
-        global::DripSharp.Runtime.JavaCompat.Add(acroForm.Fields, textField);
-        global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => document.AddPage(page), null);
-        document.Save(new global::DripSharp.Runtime.JavaByteArrayOutputStream());
-        document.Dispose();
-      } catch (global::System.Exception __dripsharpCaught_38_25_0) {
-        __dripsharpPrimary_38_25_0 = __dripsharpCaught_38_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_38_25_0);
-      }
+    internal virtual void TestAddingPageAfterCreatingAnnotation() {
+        using (var document = new PDDocument()) {
+            var page = new PDPage(PDRectangle.A4);
+            var acroForm = new PDAcroForm(document);
+            document.DocumentCatalog.AcroForm = acroForm;
+            var textField = new PDTextField(acroForm);
+            textField.PartialName = "testField";
+            var widget = textField.Widgets[0];
+            widget.Rectangle = new PDRectangle(100, 700, 200, 20);
+            widget.Page = page;
+            page.Annotations.Add(widget);
+            acroForm.Fields.Add(textField);
+            JavaAssertions.DoesNotThrow(() => document.AddPage(page), null);
+            document.Save(new JavaByteArrayOutputStream());
+            document.Dispose();
+        }
     }
-  }
 
-  internal virtual void TestNullThreadBeads() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_66_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page
-          = new global::DripSharp.PdfCarton.PdModel.PDPage();
-        global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(page.ThreadBeads), null);
-        page.ThreadBeads = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead>();
-        global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(page.ThreadBeads), null);
-        page.ThreadBeads = (global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead>)default!;
-        global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(page.ThreadBeads), null);
-      } catch (global::System.Exception __dripsharpCaught_66_25_0) {
-        __dripsharpPrimary_66_25_0 = __dripsharpCaught_66_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_66_25_0);
-      }
+    internal virtual void TestNullThreadBeads() {
+        using (var document = new PDDocument()) {
+            var page = new PDPage();
+            JavaAssertions.Equal(0, page.ThreadBeads.Count, null);
+            page.ThreadBeads = new List<PDThreadBead>();
+            JavaAssertions.Equal(0, page.ThreadBeads.Count, null);
+            page.ThreadBeads = (IList<PDThreadBead>)null;
+            JavaAssertions.Equal(0, page.ThreadBeads.Count, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_2741754722_cce5ba33a3fb4bd3() {
-    try {
-      this.TestAddingPageAfterCreatingAnnotation();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_2741754722_cce5ba33a3fb4bd3() {
+        try {
+            TestAddingPageAfterCreatingAnnotation();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4286385834_fb3042ee298a6d3a() {
-    try {
-      this.TestNullThreadBeads();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_4286385834_fb3042ee298a6d3a() {
+        try {
+            TestNullThreadBeads();
+        } finally { }
     }
-  }
 }

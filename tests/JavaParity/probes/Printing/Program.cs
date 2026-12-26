@@ -1,35 +1,33 @@
 #nullable disable
-using DripSharp.PdfCarton.Drawing;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
-using DripSharp.Runtime;
+using DripSharp.PdfCarton.Drawing;
 using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.Printing;
 using DripSharp.PdfCarton.Rendering;
+using DripSharp.Runtime;
 using SkiaSharp;
-using PdfCartonImage = global::DripSharp.PdfCarton.Drawing.Bitmap;
+using PdfCartonImage = DripSharp.PdfCarton.Drawing.Bitmap;
 
-internal static class Program
-{
-    private static readonly List<string> Observations = new();
+static class Program {
+    static readonly List<string> Observations = new();
 
-    private static int Main(string[] args)
-    {
-        try
-        {
-            if (args.Length is not 1 and not 4)
+    static int Main(string[] args) {
+        try {
+            if (args.Length is not 1 and not 4) {
                 throw new ArgumentException(
-                    "Expected output trace or output trace, canonical trace, OS, and architecture.");
+                    "Expected output trace or output trace, canonical trace, OS, and architecture."
+                );
+            }
 
             ObservePaperAndPageFormat();
             ObserveBook();
-            using (var document = CreateDocument())
-            {
+            using (var document = CreateDocument()) {
                 ObservePageable(document);
                 ObserveScaling(document);
                 ObserveRasterization(document);
@@ -39,23 +37,18 @@ internal static class Program
             }
 
             File.WriteAllLines(args[0], Observations, new UTF8Encoding(false));
-            if (args.Length == 4)
-            {
+            if (args.Length == 4) {
                 VerifyCanonical(args[0], args[1]);
-                Console.WriteLine(
-                    $"DripSharp.PdfCarton printing host smoke passed: {args[2]}/{args[3]}");
+                Console.WriteLine($"DripSharp.PdfCarton printing host smoke passed: {args[2]}/{args[3]}");
             }
             return 0;
-        }
-        catch (Exception error)
-        {
+        } catch (Exception error) {
             Console.Error.WriteLine(error);
             return 1;
         }
     }
 
-    private static void ObservePaperAndPageFormat()
-    {
+    static void ObservePaperAndPageFormat() {
         var paper = new Paper();
         Observe(
             "paper",
@@ -65,14 +58,11 @@ internal static class Program
             paper.ImageableX,
             paper.ImageableY,
             paper.ImageableWidth,
-            paper.ImageableHeight);
+            paper.ImageableHeight
+        );
 
         paper.SetSize(-10, double.NaN);
-        paper.SetImageableArea(
-            double.NegativeInfinity,
-            3,
-            -4,
-            double.PositiveInfinity);
+        paper.SetImageableArea(double.NegativeInfinity, 3, -4, double.PositiveInfinity);
         Observe(
             "paper",
             "arbitrary-double-contract",
@@ -81,7 +71,8 @@ internal static class Program
             paper.ImageableX,
             paper.ImageableY,
             paper.ImageableWidth,
-            paper.ImageableHeight);
+            paper.ImageableHeight
+        );
 
         var sourcePaper = new Paper();
         sourcePaper.SetSize(200, 300);
@@ -95,15 +86,14 @@ internal static class Program
             sourcePaper.Width,
             sourcePaper.ImageableX,
             clonedPaper.Width,
-            clonedPaper.ImageableX);
+            clonedPaper.ImageableX
+        );
 
-        foreach (var orientation in new[]
-                 {
-                     PageFormat.PORTRAIT,
-                     PageFormat.LANDSCAPE,
-                     PageFormat.REVERSE_LANDSCAPE
-                 })
-        {
+        foreach (var orientation in new[] {
+            PageFormat.PORTRAIT,
+            PageFormat.LANDSCAPE,
+            PageFormat.REVERSE_LANDSCAPE,
+        }) {
             var format = Format(sourcePaper, orientation);
             Observe(
                 "page-format",
@@ -115,7 +105,8 @@ internal static class Program
                 format.ImageableWidth,
                 format.ImageableHeight,
                 format.Orientation,
-                Numbers(format.Matrix));
+                Numbers(format.Matrix)
+            );
         }
 
         var defensive = Format(sourcePaper, PageFormat.PORTRAIT);
@@ -133,16 +124,17 @@ internal static class Program
             returned.Width,
             clonedFormat.Width,
             defensive.Orientation,
-            clonedFormat.Orientation);
+            clonedFormat.Orientation
+        );
         Observe(
             "failure",
             "invalid-orientation",
             Failure(() => defensive.Orientation = -1),
-            Failure(() => defensive.Orientation = 3));
+            Failure(() => defensive.Orientation = 3)
+        );
     }
 
-    private static void ObserveBook()
-    {
+    static void ObserveBook() {
         var book = new Book();
         var first = new NamedPrintable("first");
         var second = new NamedPrintable("second");
@@ -156,7 +148,8 @@ internal static class Program
             book.NumberOfPages,
             ReferenceEquals(book.GetPrintable(0), first),
             ReferenceEquals(book.GetPrintable(2), first),
-            ReferenceEquals(book.GetPageFormat(1), firstFormat));
+            ReferenceEquals(book.GetPageFormat(1), firstFormat)
+        );
 
         firstFormat.Orientation = PageFormat.LANDSCAPE;
         book.SetPage(1, second, secondFormat);
@@ -167,7 +160,8 @@ internal static class Program
             book.NumberOfPages,
             book.GetPageFormat(0).Orientation,
             ReferenceEquals(book.GetPrintable(1), second),
-            ReferenceEquals(book.GetPageFormat(1), secondFormat));
+            ReferenceEquals(book.GetPageFormat(1), secondFormat)
+        );
 
         book.Append(first, firstFormat, -1);
         Observe(
@@ -175,30 +169,31 @@ internal static class Program
             "negative-count-shrinks",
             book.NumberOfPages,
             ReferenceEquals(book.GetPrintable(0), first),
-            ReferenceEquals(book.GetPrintable(1), second));
+            ReferenceEquals(book.GetPrintable(1), second)
+        );
         Observe(
             "failure",
             "book-indexes",
             Failure(() => book.GetPageFormat(-1)),
             Failure(() => book.GetPrintable(2)),
-            Failure(() => new Book().Append(first, firstFormat, -1)));
+            Failure(() => new Book().Append(first, firstFormat, -1))
+        );
         Observe(
             "failure",
             "book-null-order",
             Failure(() => book.SetPage(99, null, firstFormat)),
             Failure(() => book.SetPage(99, first, null)),
-            Failure(() => book.Append(null, firstFormat)));
+            Failure(() => book.Append(null, firstFormat))
+        );
     }
 
-    private static PDDocument CreateDocument()
-    {
+    static PDDocument CreateDocument() {
         var document = new PDDocument();
 
         var landscape = new PDPage(new PDRectangle(200, 100));
         landscape.CropBox = new PDRectangle(10, 20, 160, 60);
         document.AddPage(landscape);
-        using (var content = new PDPageContentStream(document, landscape))
-        {
+        using (var content = new PDPageContentStream(document, landscape)) {
             content.SetNonStrokingColor(1f, 0f, 0f);
             content.AddRect(30, 35, 40, 20);
             content.Fill();
@@ -215,8 +210,7 @@ internal static class Program
         return document;
     }
 
-    private static void ObservePageable(PDDocument document)
-    {
+    static void ObservePageable(PDDocument document) {
         var automatic = new PDFPageable(document);
         Observe(
             "pageable",
@@ -224,25 +218,24 @@ internal static class Program
             automatic.NumberOfPages,
             DescribePageFormat(automatic.GetPageFormat(0)),
             DescribePageFormat(automatic.GetPageFormat(1)),
-            DescribePageFormat(automatic.GetPageFormat(2)));
+            DescribePageFormat(automatic.GetPageFormat(2))
+        );
 
-        foreach (var pair in new[]
-                 {
-                     ("auto", Orientation.Auto),
-                     ("landscape", Orientation.Landscape),
-                     ("portrait", Orientation.Portrait),
-                     ("reverse_landscape", Orientation.ReverseLandscape)
-                 })
-        {
-            var pageable =
-                new PDFPageable(document, pair.Item2, true, 144, false);
+        foreach (var pair in new[] {
+            ("auto", Orientation.Auto),
+            ("landscape", Orientation.Landscape),
+            ("portrait", Orientation.Portrait),
+            ("reverse_landscape", Orientation.ReverseLandscape),
+        }) {
+            var pageable = new PDFPageable(document, pair.Item2, true, 144, false);
             pageable.IsSubsamplingAllowed = true;
             Observe(
                 "orientation",
                 pair.Item1,
                 DescribePageFormat(pageable.GetPageFormat(0)),
                 pageable.IsSubsamplingAllowed,
-                pageable.GetPrintable(0) is PDFPrintable);
+                pageable.GetPrintable(0) is PDFPrintable
+            );
         }
 
         var negative = automatic.GetPrintable(-1);
@@ -252,38 +245,34 @@ internal static class Program
             negative is PDFPrintable,
             Failure(() => automatic.GetPrintable(automatic.NumberOfPages)),
             Failure(() => automatic.GetPageFormat(-1)),
-            Failure(() =>
-                automatic.GetPageFormat(automatic.NumberOfPages)));
+            Failure(() => automatic.GetPageFormat(automatic.NumberOfPages))
+        );
     }
 
-    private static void ObserveScaling(PDDocument document)
-    {
+    static void ObserveScaling(PDDocument document) {
         var paper = new Paper();
         paper.SetSize(120, 120);
         paper.SetImageableArea(5, 7, 100, 100);
         var pageFormat = new PageFormat();
         pageFormat.Paper = paper;
 
-        foreach (var pair in new[]
-                 {
-                     ("actual_size", Scaling.ActualSize),
-                     ("shrink_to_fit", Scaling.ShrinkToFit),
-                     ("stretch_to_fit", Scaling.StretchToFit),
-                     ("scale_to_fit", Scaling.ScaleToFit)
-                 })
-        {
+        foreach (var pair in new[] {
+            ("actual_size", Scaling.ActualSize),
+            ("shrink_to_fit", Scaling.ShrinkToFit),
+            ("stretch_to_fit", Scaling.StretchToFit),
+            ("scale_to_fit", Scaling.ScaleToFit),
+        }) {
             var renderer = new CaptureRenderer(document, false);
-            var printable =
-                new PDFPrintable(
-                    document,
-                    pair.Item2,
-                    false,
-                    PDFPrintable.RasterizeOff,
-                    true,
-                    renderer);
+            var printable = new PDFPrintable(
+                document,
+                pair.Item2,
+                false,
+                PDFPrintable.RasterizeOff,
+                true,
+                renderer
+            );
             var output = White(140, 140);
-            using (var graphics = new Graphics2D(output))
-            {
+            using (var graphics = new Graphics2D(output)) {
                 var result = printable.Print(graphics, pageFormat, 0);
                 Observe(
                     "scaling",
@@ -292,30 +281,22 @@ internal static class Program
                     renderer.ScaleX,
                     renderer.ScaleY,
                     Matrix(renderer.Transform),
-                    Bounds(output));
+                    Bounds(output)
+                );
             }
         }
     }
 
-    private static void ObserveRasterization(PDDocument document)
-    {
+    static void ObserveRasterization(PDDocument document) {
         var pageFormat = FullPageFormat(100, 100);
 
         var fixedRenderer = new CaptureRenderer(document, false);
         var fixedPrintable =
-            new PDFPrintable(
-                document,
-                Scaling.ShrinkToFit,
-                false,
-                144,
-                true,
-                fixedRenderer);
+            new PDFPrintable(document, Scaling.ShrinkToFit, false, 144, true, fixedRenderer);
         var fixedOutput = White(120, 120);
         int fixedResult;
-        using (var fixedGraphics = new Graphics2D(fixedOutput))
-        {
-            fixedResult =
-                fixedPrintable.Print(fixedGraphics, pageFormat, 0);
+        using (var fixedGraphics = new Graphics2D(fixedOutput)) {
+            fixedResult = fixedPrintable.Print(fixedGraphics, pageFormat, 0);
         }
         Observe(
             "rasterization",
@@ -324,42 +305,31 @@ internal static class Program
             fixedRenderer.ScaleX,
             fixedRenderer.ScaleY,
             Bounds(fixedOutput),
-            Color(fixedOutput, 0, 0));
+            Color(fixedOutput, 0, 0)
+        );
 
         var borderRenderer = new CaptureRenderer(document, false);
         var border =
-            new PDFPrintable(
-                document,
-                Scaling.ShrinkToFit,
-                true,
-                144,
-                true,
-                borderRenderer);
+            new PDFPrintable(document, Scaling.ShrinkToFit, true, 144, true, borderRenderer);
         var borderOutput = White(120, 120);
         int borderResult;
-        using (var borderGraphics = new Graphics2D(borderOutput))
-        {
+        using (var borderGraphics = new Graphics2D(borderOutput)) {
             borderResult = border.Print(borderGraphics, pageFormat, 0);
         }
-        Observe(
-            "rasterization",
-            "page-border",
-            borderResult,
-            HasGrayPixel(borderOutput));
+        Observe("rasterization", "page-border", borderResult, HasGrayPixel(borderOutput));
 
         var autoRenderer = new CaptureRenderer(document, false);
-        var automatic =
-            new PDFPrintable(
-                document,
-                Scaling.ActualSize,
-                false,
-                PDFPrintable.RasterizeDpiAuto,
-                false,
-                autoRenderer);
+        var automatic = new PDFPrintable(
+            document,
+            Scaling.ActualSize,
+            false,
+            PDFPrintable.RasterizeDpiAuto,
+            false,
+            autoRenderer
+        );
         var autoOutput = White(240, 240);
         int autoResult;
-        using (var autoGraphics = new Graphics2D(autoOutput))
-        {
+        using (var autoGraphics = new Graphics2D(autoOutput)) {
             autoGraphics.Scale(2, 2);
             autoResult = automatic.Print(autoGraphics, pageFormat, 0);
         }
@@ -369,24 +339,17 @@ internal static class Program
             autoResult,
             autoRenderer.ScaleX,
             autoRenderer.ScaleY,
-            Bounds(autoOutput));
+            Bounds(autoOutput)
+        );
     }
 
-    private static void ObserveRenderedOutput(PDDocument document)
-    {
+    static void ObserveRenderedOutput(PDDocument document) {
         var output = White(200, 100);
         var printable =
-            new PDFPrintable(
-                document,
-                Scaling.ActualSize,
-                false,
-                PDFPrintable.RasterizeOff,
-                false);
+            new PDFPrintable(document, Scaling.ActualSize, false, PDFPrintable.RasterizeOff, false);
         int result;
-        using (var graphics = new Graphics2D(output))
-        {
-            result =
-                printable.Print(graphics, FullPageFormat(200, 100), 0);
+        using (var graphics = new Graphics2D(output)) {
+            result = printable.Print(graphics, FullPageFormat(200, 100), 0);
         }
         Observe(
             "rendering",
@@ -395,75 +358,44 @@ internal static class Program
             Color(output, 40, 35),
             Color(output, 25, 45),
             Color(output, 100, 50),
-            Bounds(output));
+            Bounds(output)
+        );
     }
 
-    private static void ObserveFailuresAndLifecycle(PDDocument document)
-    {
+    static void ObserveFailuresAndLifecycle(PDDocument document) {
         var pageFormat = FullPageFormat(100, 100);
         var invalidRenderer = new CaptureRenderer(document, false);
         var invalid =
-            new PDFPrintable(
-                document,
-                Scaling.ActualSize,
-                false,
-                0,
-                false,
-                invalidRenderer);
-        var invalidImage =
-            new PdfCartonImage(new SKImageInfo(100, 100, SKColorType.Bgra8888));
-        using (var invalidGraphics = new Graphics2D(invalidImage))
-        {
+            new PDFPrintable(document, Scaling.ActualSize, false, 0, false, invalidRenderer);
+        var invalidImage = new PdfCartonImage(new SKImageInfo(100, 100, SKColorType.Bgra8888));
+        using (var invalidGraphics = new Graphics2D(invalidImage)) {
             Observe(
                 "failure",
                 "printable-indexes",
                 invalid.Print(invalidGraphics, pageFormat, -1),
-                invalid.Print(
-                    invalidGraphics,
-                    pageFormat,
-                    document.NumberOfPages),
-                invalidRenderer.Calls);
+                invalid.Print(invalidGraphics, pageFormat, document.NumberOfPages),
+                invalidRenderer.Calls
+            );
         }
 
         var throwingRenderer = new CaptureRenderer(document, true);
         var throwing =
-            new PDFPrintable(
-                document,
-                Scaling.ActualSize,
-                false,
-                0,
-                false,
-                throwingRenderer);
-        var throwingImage =
-            new PdfCartonImage(new SKImageInfo(100, 100, SKColorType.Bgra8888));
+            new PDFPrintable(document, Scaling.ActualSize, false, 0, false, throwingRenderer);
+        var throwingImage = new PdfCartonImage(new SKImageInfo(100, 100, SKColorType.Bgra8888));
         var throwingFailure = "none";
-        using (var throwingGraphics = new Graphics2D(throwingImage))
-        {
-            try
-            {
+        using (var throwingGraphics = new Graphics2D(throwingImage)) {
+            try {
                 throwing.Print(throwingGraphics, pageFormat, 0);
-            }
-            catch (IOException error)
-            {
-                throwingFailure =
-                    $"printer-io:{error.InnerException is IOException}"
-                        .ToLowerInvariant();
+            } catch (IOException error) {
+                throwingFailure = $"printer-io:{error.InnerException is IOException}".ToLowerInvariant();
             }
         }
         Observe("failure", "renderer-io", throwingFailure);
 
         var renderer = new CaptureRenderer(document, false);
-        var printable =
-            new PDFPrintable(
-                document,
-                Scaling.ActualSize,
-                true,
-                144,
-                false,
-                renderer);
+        var printable = new PDFPrintable(document, Scaling.ActualSize, true, 144, false, renderer);
         var output = White(160, 160);
-        using (var graphics = new Graphics2D(output))
-        {
+        using (var graphics = new Graphics2D(output)) {
             graphics.Translate(7, 11);
             graphics.Scale(1.3, 1.3);
             graphics.SetColor(SKColors.Red);
@@ -485,70 +417,50 @@ internal static class Program
                 ReferenceEquals(originalColor, graphics.Color),
                 ReferenceEquals(originalBackground, graphics.Background),
                 ReferenceEquals(originalStroke, graphics.Stroke),
-                originalClip == graphics.ClipBounds);
+                originalClip == graphics.ClipBounds
+            );
             graphics.Clip = null;
             graphics.Transform = SKMatrix.CreateIdentity();
             graphics.SetColor(SKColors.Black);
             graphics.FillRect(120, 120, 5, 5);
         }
-        Observe(
-            "lifecycle",
-            "caller-remains-usable",
-            Color(output, 122, 122));
+        Observe("lifecycle", "caller-remains-usable", Color(output, 122, 122));
     }
 
-    private static void ObserveCallerProvidedSurfaces(PDDocument document)
-    {
-        using var surface =
-            SKSurface.Create(new SKImageInfo(200, 100, SKColorType.Bgra8888));
+    static void ObserveCallerProvidedSurfaces(PDDocument document) {
+        using var surface = SKSurface.Create(new SKImageInfo(200, 100, SKColorType.Bgra8888));
         surface.Canvas.Clear(SKColors.White);
-        var printable =
-            new PDFPrintable(
-                document,
-                Scaling.ActualSize,
-                false,
-                0,
-                false);
+        var printable = new PDFPrintable(document, Scaling.ActualSize, false, 0, false);
         int canvasResult;
-        using (var graphics = new Graphics2D(surface.Canvas))
-        {
-            canvasResult =
-                printable.Print(
-                    graphics,
-                    FullPageFormat(200, 100),
-                    0);
+        using (var graphics = new Graphics2D(surface.Canvas)) {
+            canvasResult = printable.Print(graphics, FullPageFormat(200, 100), 0);
         }
         surface.Canvas.DrawPoint(199, 99, SKColors.Black);
         using var firstSnapshot = surface.Snapshot();
-        using var firstPixels =
-            new SKBitmap(new SKImageInfo(200, 100, SKColorType.Bgra8888));
+        using var firstPixels = new SKBitmap(new SKImageInfo(200, 100, SKColorType.Bgra8888));
         firstSnapshot.ReadPixels(
             firstPixels.Info,
             firstPixels.GetPixels(),
             firstPixels.RowBytes,
             0,
-            0);
+            0
+        );
 
         surface.Canvas.Clear(SKColors.White);
         int surfaceResult;
-        using (var graphics = new Graphics2D(surface))
-        {
-            surfaceResult =
-                printable.Print(
-                    graphics,
-                    FullPageFormat(200, 100),
-                    0);
+        using (var graphics = new Graphics2D(surface)) {
+            surfaceResult = printable.Print(graphics, FullPageFormat(200, 100), 0);
         }
         surface.Canvas.DrawPoint(198, 99, SKColors.Black);
         using var secondSnapshot = surface.Snapshot();
-        using var secondPixels =
-            new SKBitmap(new SKImageInfo(200, 100, SKColorType.Bgra8888));
+        using var secondPixels = new SKBitmap(new SKImageInfo(200, 100, SKColorType.Bgra8888));
         secondSnapshot.ReadPixels(
             secondPixels.Info,
             secondPixels.GetPixels(),
             secondPixels.RowBytes,
             0,
-            0);
+            0
+        );
 
         Observe(
             "host-surface",
@@ -558,23 +470,18 @@ internal static class Program
             Color(firstPixels, 199, 99),
             Color(secondPixels, 198, 99),
             Color(firstPixels, 40, 35),
-            Color(secondPixels, 40, 35));
+            Color(secondPixels, 40, 35)
+        );
     }
 
-    private static PageFormat Format(
-        Paper paper,
-        int orientation)
-    {
+    static PageFormat Format(Paper paper, int orientation) {
         var format = new PageFormat();
         format.Paper = paper;
         format.Orientation = orientation;
         return format;
     }
 
-    private static PageFormat FullPageFormat(
-        double width,
-        double height)
-    {
+    static PageFormat FullPageFormat(double width, double height) {
         var paper = new Paper();
         paper.SetSize(width, height);
         paper.SetImageableArea(0, 0, width, height);
@@ -583,8 +490,7 @@ internal static class Program
         return format;
     }
 
-    private static string DescribePageFormat(PageFormat format)
-    {
+    static string DescribePageFormat(PageFormat format) {
         var paper = format.Paper;
         return Value(
             format.Orientation,
@@ -600,31 +506,26 @@ internal static class Program
             paper.ImageableY,
             paper.ImageableWidth,
             paper.ImageableHeight,
-            Numbers(format.Matrix));
+            Numbers(format.Matrix)
+        );
     }
 
-    private static string OrientationName(int orientation) =>
-        orientation switch
-        {
-            PageFormat.LANDSCAPE => "landscape",
-            PageFormat.REVERSE_LANDSCAPE => "reverse-landscape",
-            _ => "portrait"
-        };
+    static string OrientationName(int orientation) => orientation switch {
+        PageFormat.LANDSCAPE => "landscape",
+        PageFormat.REVERSE_LANDSCAPE => "reverse-landscape",
+        _ => "portrait",
+    };
 
-    private static string Bounds(PdfCartonImage rendered)
-    {
+    static string Bounds(PdfCartonImage rendered) {
         using var image = rendered.ToSKBitmap();
         var left = image.Width;
         var top = image.Height;
         var right = -1;
         var bottom = -1;
         var count = 0;
-        for (var y = 0; y < image.Height; y++)
-        {
-            for (var x = 0; x < image.Width; x++)
-            {
-                if (IsSolidInk(image.GetPixel(x, y)))
-                {
+        for (var y = 0; y < image.Height; y++) {
+            for (var x = 0; x < image.Width; x++) {
+                if (IsSolidInk(image.GetPixel(x, y))) {
                     left = Math.Min(left, x);
                     top = Math.Min(top, y);
                     right = Math.Max(right, x);
@@ -636,187 +537,153 @@ internal static class Program
         return Value(left, top, right, bottom, count);
     }
 
-    private static string Color(PdfCartonImage rendered, int x, int y)
-    {
+    static string Color(PdfCartonImage rendered, int x, int y) {
         using var image = rendered.ToSKBitmap();
         return Color(image, x, y);
     }
 
-    private static string Color(SKBitmap image, int x, int y)
-    {
+    static string Color(SKBitmap image, int x, int y) {
         var color = image.GetPixel(x, y);
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"{color.Alpha:X2}{color.Red:X2}{color.Green:X2}{color.Blue:X2}");
+            $"{color.Alpha:X2}{color.Red:X2}{color.Green:X2}{color.Blue:X2}"
+        );
     }
 
     // A white page as a graphics target.
-    private static PdfCartonImage White(int width, int height)
-    {
+    static PdfCartonImage White(int width, int height) {
         using var page = new SKBitmap(new SKImageInfo(width, height, SKColorType.Bgra8888));
         page.Erase(SKColors.White);
         return PdfCartonImage.FromSKBitmap(page);
     }
 
-    private static bool IsSolidInk(SKColor color) =>
+    static bool IsSolidInk(SKColor color) =>
         Math.Min(color.Red, Math.Min(color.Green, color.Blue)) < 64;
 
-    private static bool HasGrayPixel(PdfCartonImage rendered)
-    {
+    static bool HasGrayPixel(PdfCartonImage rendered) {
         using var image = rendered.ToSKBitmap();
-        for (var y = 0; y < image.Height; y++)
-        {
-            for (var x = 0; x < image.Width; x++)
-            {
+        for (var y = 0; y < image.Height; y++) {
+            for (var x = 0; x < image.Width; x++) {
                 var color = image.GetPixel(x, y);
-                if (color.Red == color.Green &&
-                    color.Green == color.Blue &&
-                    color.Red > 50 &&
-                    color.Red < 200)
+                if (color.Red == color.Green
+                    && color.Green == color.Blue
+                    && color.Red > 50
+                    && color.Red < 200
+                ) {
                     return true;
+                }
             }
         }
         return false;
     }
 
-    private static string Matrix(SKMatrix transform) =>
-        Numbers(
-            new double[]
-            {
-                transform.ScaleX,
-                transform.SkewY,
-                transform.SkewX,
-                transform.ScaleY,
-                transform.TransX,
-                transform.TransY
-            });
+    static string Matrix(SKMatrix transform) => Numbers(new double[] {
+        transform.ScaleX,
+        transform.SkewY,
+        transform.SkewX,
+        transform.ScaleY,
+        transform.TransX,
+        transform.TransY,
+    });
 
-    private static string Numbers(double[] values) =>
-        Value(values.Cast<object>().ToArray());
+    static string Numbers(double[] values) => Value(values.Cast<object>().ToArray());
 
-    private static string Failure(Action action)
-    {
-        try
-        {
+    static string Failure(Action action) {
+        try {
             action();
             return "none";
-        }
-        catch (NullReferenceException)
-        {
+        } catch (NullReferenceException) {
             return "null";
-        }
-        catch (ArgumentOutOfRangeException)
-        {
+        } catch (ArgumentOutOfRangeException) {
             return "range";
-        }
-        catch (IndexOutOfRangeException)
-        {
+        } catch (IndexOutOfRangeException) {
             return "range";
-        }
-        catch (ArgumentException)
-        {
+        } catch (ArgumentException) {
             return "argument";
-        }
-        catch (Exception error)
-        {
+        } catch (Exception error) {
             return error.GetType().Name;
         }
     }
 
-    private static void Observe(
-        string family,
-        string id,
-        params object[] parts) =>
+    static void Observe(string family, string id, params object[] parts) =>
         Observations.Add($"{family}\t{id}\t{Value(parts)}");
 
-    private static string Value(params object[] parts) =>
-        string.Join("|", parts.Select(FormatValue));
+    static string Value(params object[] parts) => string.Join("|", parts.Select(FormatValue));
 
-    private static string FormatValue(object value)
-    {
-        switch (value)
-        {
+    static string FormatValue(object value) {
+        switch (value) {
             case double number:
                 return FormatNumber(number);
             case float number:
                 return FormatNumber(number);
             default:
-                return Convert.ToString(value, CultureInfo.InvariantCulture)
-                    .ToLowerInvariant();
+                return Convert.ToString(value, CultureInfo.InvariantCulture).ToLowerInvariant();
         }
     }
 
-    private static string FormatNumber(double number)
-    {
-        if (double.IsNaN(number))
+    static string FormatNumber(double number) {
+        if (double.IsNaN(number)) {
             return "NaN";
-        if (double.IsPositiveInfinity(number))
+        }
+        if (double.IsPositiveInfinity(number)) {
             return "Infinity";
-        if (double.IsNegativeInfinity(number))
+        }
+        if (double.IsNegativeInfinity(number)) {
             return "-Infinity";
+        }
         return number.ToString("0.0000", CultureInfo.InvariantCulture);
     }
 
-    private static void VerifyCanonical(string actual, string canonical)
-    {
+    static void VerifyCanonical(string actual, string canonical) {
         var actualLines = File.ReadAllLines(actual);
         var canonicalLines = File.ReadAllLines(canonical);
-        if (!actualLines.SequenceEqual(canonicalLines))
-        {
+        if (!actualLines.SequenceEqual(canonicalLines)) {
             var mismatch = Enumerable
                 .Range(0, Math.Max(actualLines.Length, canonicalLines.Length))
-                .First(index =>
-                    index >= actualLines.Length ||
-                    index >= canonicalLines.Length ||
-                    actualLines[index] != canonicalLines[index]);
-            throw new InvalidOperationException(
-                $"Printing host trace differs at line {mismatch + 1}.");
+                .First(index => index >= actualLines.Length
+                    || index >= canonicalLines.Length
+                    || actualLines[index] != canonicalLines[index]
+                );
+            throw new InvalidOperationException($"Printing host trace differs at line {mismatch + 1}.");
         }
     }
 
-    private sealed class NamedPrintable : IPrintable
-    {
-        private readonly string name;
+    sealed class NamedPrintable : IPrintable {
+        readonly string name;
 
         internal NamedPrintable(string name) => this.name = name;
 
-        public int Print(
-            Graphics2D graphics,
-            PageFormat pageFormat,
-            int pageIndex) =>
+        public int Print(Graphics2D graphics, PageFormat pageFormat, int pageIndex) =>
             PrintConstants.PAGE_EXISTS;
 
         public override string ToString() => name;
     }
 
-    private sealed class CaptureRenderer : PDFRenderer
-    {
-        private readonly bool fail;
+    sealed class CaptureRenderer : PDFRenderer {
+        readonly bool fail;
 
-        internal CaptureRenderer(PDDocument document, bool fail)
-            : base(document) =>
+        internal CaptureRenderer(PDDocument document, bool fail) : base(document) =>
             this.fail = fail;
 
         internal int Calls { get; private set; }
         internal float ScaleX { get; private set; }
         internal float ScaleY { get; private set; }
-        internal SKMatrix Transform { get; private set; } =
-            SKMatrix.CreateIdentity();
+        internal SKMatrix Transform { get; private set; } = SKMatrix.CreateIdentity();
 
         public override void RenderPageToGraphics(
             int pageIndex,
             Graphics2D graphics,
             float scaleX,
             float scaleY,
-            RenderDestination destination)
-        {
+            RenderDestination destination
+        ) {
             Calls++;
             ScaleX = scaleX;
             ScaleY = scaleY;
             Transform = graphics.Transform;
-            if (fail)
-                throw new IOException(
-                    "deliberate printing probe failure");
+            if (fail) {
+                throw new IOException("deliberate printing probe failure");
+            }
             graphics.Scale(scaleX, scaleY);
             graphics.SetColor(SKColors.Black);
             graphics.FillRect(0, 0, 10, 10);

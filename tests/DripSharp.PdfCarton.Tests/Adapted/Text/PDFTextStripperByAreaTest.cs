@@ -2,67 +2,52 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Text;
 
 public class PDFTextStripperByAreaTest {
-  internal virtual void TestSomeMethod() {
-    global::DripSharp.Runtime.JavaFile pdfFile
-      = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "src/test/resources/input"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "eu-001.pdf")); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
-      global::System.Exception __dripsharpPrimary_38_25_0 = null!;
-      try {
-        string regionName = "region";
-        global::DripSharp.PdfCarton.Text.PDFTextStripperByArea textAreaStripper
-          = new global::DripSharp.PdfCarton.Text.PDFTextStripperByArea();
-        textAreaStripper.SetShouldSeparateByBeads(false);
-        textAreaStripper.SortByPosition = true;
-        global::SkiaSharp.SKRect rect
-          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((double)(65), (double)(227),
-          (double)(472), (double)(34));
-        textAreaStripper.AddRegion(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          regionName), rect);
-        textAreaStripper.LineSeparator = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "");
-        textAreaStripper.ExtractRegions(doc.GetPage(0));
-        string textForRegion
-          = textAreaStripper.GetTextForRegion(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          regionName));
-        textForRegion = global::DripSharp.Runtime.JavaCompat.StringTrim(textForRegion);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("In the following tables you will find the 91 E-PRTR ",
-          "pollutants and their thresholds broken down by the 7 groups used in all "),
-          "the searches of the E-PRTR website."), textForRegion, null);
-        textAreaStripper.RemoveRegion(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          regionName));
-        rect = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((double)(230), (double)(370),
-          (double)(369), (double)(10));
-        textAreaStripper.AddRegion(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          regionName), rect);
-        textAreaStripper.ExtractRegions(doc.GetPage(2));
-        textForRegion
-          = textAreaStripper.GetTextForRegion(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          regionName));
-        textForRegion = global::DripSharp.Runtime.JavaCompat.StringTrim(textForRegion);
-        global::DripSharp.Testing.JavaAssertions.Equal("Inorganic substances", textForRegion, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(textAreaStripper.Regions),
-          null);
-      } catch (global::System.Exception __dripsharpCaught_38_25_0) {
-        __dripsharpPrimary_38_25_0 = __dripsharpCaught_38_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_38_25_0);
-      }
+    internal virtual void TestSomeMethod() {
+        var pdfFile = JavaCompat.NewJavaFile(
+            Support.TestPath("pdfbox", "src/test/resources/input"),
+            Support.TestPath("pdfbox", "eu-001.pdf")
+        );
+        using (var doc = Loader.LoadPDF(pdfFile)) {
+            string regionName = "region";
+            var textAreaStripper = new PDFTextStripperByArea();
+            textAreaStripper.SetShouldSeparateByBeads(false);
+            textAreaStripper.SortByPosition = true;
+            var rect = DrawingHelpers.Rectangle(65, 227, 472, 34);
+            textAreaStripper.AddRegion(Support.TestPath("pdfbox", regionName), rect);
+            textAreaStripper.LineSeparator = "";
+            textAreaStripper.ExtractRegions(doc.GetPage(0));
+            var textForRegion =
+                textAreaStripper.GetTextForRegion(Support.TestPath("pdfbox", regionName));
+            textForRegion = JavaCompat.StringTrim(textForRegion);
+            JavaAssertions.Equal(
+                "In the following tables you will find the 91 E-PRTR pollutants and their thresholds broken down by the 7 groups used in all the searches of the E-PRTR website.",
+                textForRegion,
+                null
+            );
+            textAreaStripper.RemoveRegion(Support.TestPath("pdfbox", regionName));
+            rect = DrawingHelpers.Rectangle(230, 370, 369, 10);
+            textAreaStripper.AddRegion(Support.TestPath("pdfbox", regionName), rect);
+            textAreaStripper.ExtractRegions(doc.GetPage(2));
+            textForRegion =
+                textAreaStripper.GetTextForRegion(Support.TestPath("pdfbox", regionName));
+            textForRegion = JavaCompat.StringTrim(textForRegion);
+            JavaAssertions.Equal("Inorganic substances", textForRegion, null);
+            JavaAssertions.Equal(1, textAreaStripper.Regions.Count, null);
+        }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_4277878055_5b0f17632c6ea298() {
-    try {
-      this.TestSomeMethod();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_4277878055_5b0f17632c6ea298() {
+        try {
+            TestSomeMethod();
+        } finally { }
     }
-  }
 }

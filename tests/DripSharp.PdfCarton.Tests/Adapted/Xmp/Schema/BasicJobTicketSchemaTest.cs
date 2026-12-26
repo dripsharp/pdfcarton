@@ -2,132 +2,94 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Xmp.Types;
+using DripSharp.PdfCarton.Xmp.Xml;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
 public class BasicJobTicketSchemaTest {
-  internal virtual void TestAddTwoJobs() {
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
-      = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
-      = new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer();
-    global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser builder
-      = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema basic
-      = metadata.CreateAndAddBasicJobTicketSchema();
-    basic.AddJob(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zeid1"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zename1"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zeurl1"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "aaa"));
-    basic.AddJob(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zeid2"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zename2"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zeurl2"));
-    global::DripSharp.Runtime.JavaByteArrayOutputStream bos
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    serializer.Serialize(metadata, bos, true);
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp
-      = builder.Parse(bos.ToArray());
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema jt
-      = rxmp.BasicJobTicketSchema;
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.JobType> jobs
-      = jt.GetJobs();
-    global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(jobs), null);
-    global::DripSharp.PdfCarton.Xmp.Types.JobType jt0
-      = global::DripSharp.Runtime.JavaCompat.ListGet(jobs, 0);
-    global::DripSharp.Testing.JavaAssertions.Equal("zeid1", jt0.Id, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("zename1", jt0.Name, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("zeurl1", jt0.Url, null);
-    global::DripSharp.PdfCarton.Xmp.Types.JobType jt1
-      = global::DripSharp.Runtime.JavaCompat.ListGet(jobs, 1);
-    global::DripSharp.Testing.JavaAssertions.Equal("zeid2", jt1.Id, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("zename2", jt1.Name, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("zeurl2", jt1.Url, null);
-  }
-
-  internal virtual void TestAddWithDefaultPrefix() {
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
-      = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
-      = new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer();
-    global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser builder
-      = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema basic
-      = metadata.CreateAndAddBasicJobTicketSchema();
-    basic.AddJob(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zeid2"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zename2"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zeurl2"));
-    global::DripSharp.Runtime.JavaByteArrayOutputStream bos
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    serializer.Serialize(metadata, bos, true);
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp
-      = builder.Parse(bos.ToArray());
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema jt
-      = rxmp.BasicJobTicketSchema;
-    global::DripSharp.Testing.JavaAssertions.NotNull(jt, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(jt.GetJobs()), null);
-    global::DripSharp.PdfCarton.Xmp.Types.JobType job
-      = global::DripSharp.Runtime.JavaCompat.ListGet(jt.GetJobs(), 0);
-    global::DripSharp.Testing.JavaAssertions.Equal("zeid2", job.Id, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("zename2", job.Name, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("zeurl2", job.Url, null);
-  }
-
-  internal virtual void TestAddWithDefinedPrefix() {
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
-      = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
-      = new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer();
-    global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser builder
-      = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema basic
-      = metadata.CreateAndAddBasicJobTicketSchema();
-    basic.AddJob(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zeid2"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zename2"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "zeurl2"),
-      global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "aaa"));
-    global::DripSharp.Runtime.JavaByteArrayOutputStream bos
-      = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    serializer.Serialize(metadata, bos, true);
-    global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp
-      = builder.Parse(bos.ToArray());
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema jt
-      = rxmp.BasicJobTicketSchema;
-    global::DripSharp.Testing.JavaAssertions.Equal(1,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(jt.GetJobs()), null);
-    global::DripSharp.PdfCarton.Xmp.Types.JobType job
-      = global::DripSharp.Runtime.JavaCompat.ListGet(jt.GetJobs(), 0);
-    global::DripSharp.PdfCarton.Xmp.Types.StructuredType stjob
-      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Types.JobType),
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
-    global::DripSharp.Testing.JavaAssertions.Equal("zeid2", job.Id, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("zename2", job.Name, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("zeurl2", job.Url, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(stjob.@Namespace(), job.Namespace, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("aaa", job.Prefix, null);
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_2429646611_c0027c3ae454b3d7() {
-    try {
-      this.TestAddTwoJobs();
-    } finally {
+    internal virtual void TestAddTwoJobs() {
+        var metadata = XMPMetadata.CreateXMPMetadata();
+        var serializer = new XmpSerializer();
+        var builder = new DomXmpParser();
+        var basic = metadata.CreateAndAddBasicJobTicketSchema();
+        basic.AddJob("zeid1", "zename1", "zeurl1", "aaa");
+        basic.AddJob("zeid2", "zename2", "zeurl2");
+        var bos = new JavaByteArrayOutputStream();
+        serializer.Serialize(metadata, bos, true);
+        var rxmp = builder.Parse(bos.ToArray());
+        var jt = rxmp.BasicJobTicketSchema;
+        var jobs = jt.GetJobs();
+        JavaAssertions.Equal(2, jobs.Count, null);
+        var jt0 = jobs[0];
+        JavaAssertions.Equal("zeid1", jt0.Id, null);
+        JavaAssertions.Equal("zename1", jt0.Name, null);
+        JavaAssertions.Equal("zeurl1", jt0.Url, null);
+        var jt1 = jobs[1];
+        JavaAssertions.Equal("zeid2", jt1.Id, null);
+        JavaAssertions.Equal("zename2", jt1.Name, null);
+        JavaAssertions.Equal("zeurl2", jt1.Url, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3586648606_06dbb9106989f62c() {
-    try {
-      this.TestAddWithDefaultPrefix();
-    } finally {
+    internal virtual void TestAddWithDefaultPrefix() {
+        var metadata = XMPMetadata.CreateXMPMetadata();
+        var serializer = new XmpSerializer();
+        var builder = new DomXmpParser();
+        var basic = metadata.CreateAndAddBasicJobTicketSchema();
+        basic.AddJob("zeid2", "zename2", "zeurl2");
+        var bos = new JavaByteArrayOutputStream();
+        serializer.Serialize(metadata, bos, true);
+        var rxmp = builder.Parse(bos.ToArray());
+        var jt = rxmp.BasicJobTicketSchema;
+        JavaAssertions.NotNull(jt, null);
+        JavaAssertions.Equal(1, jt.GetJobs().Count, null);
+        var job = jt.GetJobs()[0];
+        JavaAssertions.Equal("zeid2", job.Id, null);
+        JavaAssertions.Equal("zename2", job.Name, null);
+        JavaAssertions.Equal("zeurl2", job.Url, null);
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_1151892454_8b84746f6b82acd7() {
-    try {
-      this.TestAddWithDefinedPrefix();
-    } finally {
+    internal virtual void TestAddWithDefinedPrefix() {
+        var metadata = XMPMetadata.CreateXMPMetadata();
+        var serializer = new XmpSerializer();
+        var builder = new DomXmpParser();
+        var basic = metadata.CreateAndAddBasicJobTicketSchema();
+        basic.AddJob("zeid2", "zename2", "zeurl2", "aaa");
+        var bos = new JavaByteArrayOutputStream();
+        serializer.Serialize(metadata, bos, true);
+        var rxmp = builder.Parse(bos.ToArray());
+        var jt = rxmp.BasicJobTicketSchema;
+        JavaAssertions.Equal(1, jt.GetJobs().Count, null);
+        var job = jt.GetJobs()[0];
+        var stjob =
+            JavaCompat.ClassGetAnnotation<StructuredType>(typeof(JobType), typeof(StructuredType));
+        JavaAssertions.Equal("zeid2", job.Id, null);
+        JavaAssertions.Equal("zename2", job.Name, null);
+        JavaAssertions.Equal("zeurl2", job.Url, null);
+        JavaAssertions.Equal(stjob.@Namespace(), job.Namespace, null);
+        JavaAssertions.Equal("aaa", job.Prefix, null);
     }
-  }
+
+    [Xunit.Fact]
+    public void __Upstream_2429646611_c0027c3ae454b3d7() {
+        try {
+            TestAddTwoJobs();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_3586648606_06dbb9106989f62c() {
+        try {
+            TestAddWithDefaultPrefix();
+        } finally { }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_1151892454_8b84746f6b82acd7() {
+        try {
+            TestAddWithDefinedPrefix();
+        } finally { }
+    }
 }

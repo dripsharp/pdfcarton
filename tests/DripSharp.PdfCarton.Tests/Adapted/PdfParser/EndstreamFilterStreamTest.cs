@@ -2,160 +2,191 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.IO;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class EndstreamFilterStreamTest {
-  internal virtual void TestEndstreamFilterStream() {
-    global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream feos
-      = new global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream();
-    byte[] tab1 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-      unchecked((byte)(3)), unchecked((byte)(4)) };
-    byte[] tab2 = new byte[] { unchecked((byte)(5)), unchecked((byte)(6)),
-      unchecked((byte)(7)), unchecked((byte)('\r')), unchecked((byte)('\n')) };
-    byte[] tab3 = new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)('\r')), unchecked((byte)('\n')) };
-    feos.Filter(tab1, 0, tab1.Length);
-    feos.Filter(tab2, 0, tab2.Length);
-    feos.Filter(tab3, 0, tab3.Length);
-    byte[] expectedResult1 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)), unchecked((byte)(6)),
-      unchecked((byte)(7)), unchecked((byte)('\r')), unchecked((byte)('\n')),
-      unchecked((byte)(8)), unchecked((byte)(9)) };
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(expectedResult1.Length),
-      feos.CalculateLength(), null);
-    feos = new global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream();
-    byte[] tab4 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-      unchecked((byte)(3)), unchecked((byte)(4)) };
-    byte[] tab5 = new byte[] { unchecked((byte)(5)), unchecked((byte)(6)),
-      unchecked((byte)(7)), unchecked((byte)('\r')) };
-    byte[] tab6 = new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)('\n')) };
-    feos.Filter(tab4, 0, tab4.Length);
-    feos.Filter(tab5, 0, tab5.Length);
-    feos.Filter(tab6, 0, tab6.Length);
-    byte[] expectedResult2 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)(5)), unchecked((byte)(6)),
-      unchecked((byte)(7)), unchecked((byte)('\r')), unchecked((byte)(8)),
-      unchecked((byte)(9)) };
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(expectedResult2.Length),
-      feos.CalculateLength(), null);
-    feos = new global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream();
-    byte[] tab7 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')) };
-    byte[] tab8 = new byte[] { unchecked((byte)('\n')), unchecked((byte)(5)),
-      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)('\n')) };
-    byte[] tab9 = new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)('\r')) };
-    feos.Filter(tab7, 0, tab7.Length);
-    feos.Filter(tab8, 0, tab8.Length);
-    feos.Filter(tab9, 0, tab9.Length);
-    byte[] expectedResult3 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')),
-      unchecked((byte)('\n')), unchecked((byte)(5)), unchecked((byte)(6)), unchecked((byte)(7)),
-      unchecked((byte)('\n')), unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)('\r')) };
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(expectedResult3.Length),
-      feos.CalculateLength(), null);
-    feos = new global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream();
-    byte[] tab10 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')) };
-    byte[] tab11 = new byte[] { unchecked((byte)('\n')), unchecked((byte)(5)),
-      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)('\r')) };
-    byte[] tab12 = new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)('\r')) };
-    byte[] tab13 = new byte[] { unchecked((byte)('\n')) };
-    feos.Filter(tab10, 0, tab10.Length);
-    feos.Filter(tab11, 0, tab11.Length);
-    feos.Filter(tab12, 0, tab12.Length);
-    feos.Filter(tab13, 0, tab13.Length);
-    byte[] expectedResult4 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')),
-      unchecked((byte)('\n')), unchecked((byte)(5)), unchecked((byte)(6)), unchecked((byte)(7)),
-      unchecked((byte)('\r')), unchecked((byte)(8)), unchecked((byte)(9)) };
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(expectedResult4.Length),
-      feos.CalculateLength(), null);
-    feos = new global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream();
-    byte[] tab14 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')) };
-    byte[] tab15 = new byte[] { unchecked((byte)('\n')), unchecked((byte)(5)),
-      unchecked((byte)(6)), unchecked((byte)(7)), unchecked((byte)('\r')) };
-    byte[] tab16 = new byte[] { unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)('\n')) };
-    byte[] tab17 = new byte[] { unchecked((byte)('\r')) };
-    feos.Filter(tab14, 0, tab14.Length);
-    feos.Filter(tab15, 0, tab15.Length);
-    feos.Filter(tab16, 0, tab16.Length);
-    feos.Filter(tab17, 0, tab17.Length);
-    byte[] expectedResult5 = new byte[] { unchecked((byte)(1)), unchecked((byte)(2)),
-      unchecked((byte)(3)), unchecked((byte)(4)), unchecked((byte)('\r')),
-      unchecked((byte)('\n')), unchecked((byte)(5)), unchecked((byte)(6)), unchecked((byte)(7)),
-      unchecked((byte)('\r')), unchecked((byte)(8)), unchecked((byte)(9)),
-      unchecked((byte)('\n')), unchecked((byte)('\r')) };
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(expectedResult5.Length),
-      feos.CalculateLength(), null);
-  }
+    internal virtual void TestEndstreamFilterStream() {
+        var feos = new EndstreamFilterStream();
+        var tab1 = new byte[] { (byte)1, (byte)2, (byte)3, (byte)4 };
+        var tab2 = new byte[] {
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            unchecked((byte)'\r'),
+            unchecked((byte)'\n'),
+        };
+        var tab3 = new byte[] { (byte)8, (byte)9, unchecked((byte)'\r'), unchecked((byte)'\n') };
+        feos.Filter(tab1, 0, tab1.Length);
+        feos.Filter(tab2, 0, tab2.Length);
+        feos.Filter(tab3, 0, tab3.Length);
+        var expectedResult1 = new byte[] {
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            unchecked((byte)'\r'),
+            unchecked((byte)'\n'),
+            (byte)8,
+            (byte)9,
+        };
+        JavaAssertions.Equal((long)expectedResult1.Length, feos.CalculateLength(), null);
+        feos = new EndstreamFilterStream();
+        var tab4 = new byte[] { (byte)1, (byte)2, (byte)3, (byte)4 };
+        var tab5 = new byte[] { (byte)5, (byte)6, (byte)7, unchecked((byte)'\r') };
+        var tab6 = new byte[] { (byte)8, (byte)9, unchecked((byte)'\n') };
+        feos.Filter(tab4, 0, tab4.Length);
+        feos.Filter(tab5, 0, tab5.Length);
+        feos.Filter(tab6, 0, tab6.Length);
+        var expectedResult2 = new byte[] {
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            unchecked((byte)'\r'),
+            (byte)8,
+            (byte)9,
+        };
+        JavaAssertions.Equal((long)expectedResult2.Length, feos.CalculateLength(), null);
+        feos = new EndstreamFilterStream();
+        var tab7 = new byte[] { (byte)1, (byte)2, (byte)3, (byte)4, unchecked((byte)'\r') };
+        var tab8 = new byte[] {
+            unchecked((byte)'\n'),
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            unchecked((byte)'\n'),
+        };
+        var tab9 = new byte[] { (byte)8, (byte)9, unchecked((byte)'\r') };
+        feos.Filter(tab7, 0, tab7.Length);
+        feos.Filter(tab8, 0, tab8.Length);
+        feos.Filter(tab9, 0, tab9.Length);
+        var expectedResult3 = new byte[] {
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            unchecked((byte)'\r'),
+            unchecked((byte)'\n'),
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            unchecked((byte)'\n'),
+            (byte)8,
+            (byte)9,
+            unchecked((byte)'\r'),
+        };
+        JavaAssertions.Equal((long)expectedResult3.Length, feos.CalculateLength(), null);
+        feos = new EndstreamFilterStream();
+        var tab10 = new byte[] { (byte)1, (byte)2, (byte)3, (byte)4, unchecked((byte)'\r') };
+        var tab11 = new byte[] {
+            unchecked((byte)'\n'),
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            unchecked((byte)'\r'),
+        };
+        var tab12 = new byte[] { (byte)8, (byte)9, unchecked((byte)'\r') };
+        var tab13 = new byte[] { unchecked((byte)'\n') };
+        feos.Filter(tab10, 0, tab10.Length);
+        feos.Filter(tab11, 0, tab11.Length);
+        feos.Filter(tab12, 0, tab12.Length);
+        feos.Filter(tab13, 0, tab13.Length);
+        var expectedResult4 = new byte[] {
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            unchecked((byte)'\r'),
+            unchecked((byte)'\n'),
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            unchecked((byte)'\r'),
+            (byte)8,
+            (byte)9,
+        };
+        JavaAssertions.Equal((long)expectedResult4.Length, feos.CalculateLength(), null);
+        feos = new EndstreamFilterStream();
+        var tab14 = new byte[] { (byte)1, (byte)2, (byte)3, (byte)4, unchecked((byte)'\r') };
+        var tab15 = new byte[] {
+            unchecked((byte)'\n'),
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            unchecked((byte)'\r'),
+        };
+        var tab16 = new byte[] { (byte)8, (byte)9, unchecked((byte)'\n') };
+        var tab17 = new byte[] { unchecked((byte)'\r') };
+        feos.Filter(tab14, 0, tab14.Length);
+        feos.Filter(tab15, 0, tab15.Length);
+        feos.Filter(tab16, 0, tab16.Length);
+        feos.Filter(tab17, 0, tab17.Length);
+        var expectedResult5 = new byte[] {
+            (byte)1,
+            (byte)2,
+            (byte)3,
+            (byte)4,
+            unchecked((byte)'\r'),
+            unchecked((byte)'\n'),
+            (byte)5,
+            (byte)6,
+            (byte)7,
+            unchecked((byte)'\r'),
+            (byte)8,
+            (byte)9,
+            unchecked((byte)'\n'),
+            unchecked((byte)'\r'),
+        };
+        JavaAssertions.Equal((long)expectedResult5.Length, feos.CalculateLength(), null);
+    }
 
-  internal virtual void TestPDFBox2079EmbeddedFile() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "src/test/resources/org/apache/pdfbox/pdfparser"),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "embedded_zip.pdf")));
-      global::System.Exception __dripsharpPrimary_111_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.DocumentCatalog;
-        global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = catalog.Names;
-        global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode node
-          = names.EmbeddedFiles;
-        global::System.Collections.Generic.IDictionary<string,
-          global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification> map
-          = node.Names;
-        global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.MapCount(map), null);
-        global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification spec
-          = global::DripSharp.Runtime.JavaCompat.MapGet(map, "My first attachment");
-        global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile file
-          = spec.EmbeddedFile;
-        global::System.IO.Stream input = file.CreateInputStream();
-        global::DripSharp.Runtime.JavaFile d
-          = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "target/test-output"));
-        global::DripSharp.PdfCarton.Tests.Support.Mkdirs(d);
-        global::DripSharp.Runtime.JavaFile f = global::DripSharp.Runtime.JavaCompat.NewJavaFile(d,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", spec.File)); {
-          global::System.IO.Stream os = global::DripSharp.Runtime.JavaCompat.OpenFileOutput(f);
-          global::System.Exception __dripsharpPrimary_125_31_0 = null!;
-          try {
-            global::DripSharp.PdfCarton.IO.IOUtils.Copy(input, os);
-          } catch (global::System.Exception __dripsharpCaught_125_31_0) {
-            __dripsharpPrimary_125_31_0 = __dripsharpCaught_125_31_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(os, __dripsharpPrimary_125_31_0);
-          }
+    internal virtual void TestPDFBox2079EmbeddedFile() {
+        using (var doc = Loader.LoadPDF(
+            JavaCompat.NewJavaFile(
+                Support.TestPath("pdfbox", "src/test/resources/org/apache/pdfbox/pdfparser"),
+                Support.TestPath("pdfbox", "embedded_zip.pdf")
+            )
+        )) {
+            var catalog = doc.DocumentCatalog;
+            var names = catalog.Names;
+            var node = names.EmbeddedFiles;
+            var map = node.Names;
+            JavaAssertions.Equal(1, map.Count, null);
+            var spec = JavaCompat.MapGet(map, "My first attachment");
+            var file = spec.EmbeddedFile;
+            Stream input = file.CreateInputStream();
+            var d = Support.TestFile(Support.TestPath("pdfbox", "target/test-output"));
+            Support.Mkdirs(d);
+            var f = JavaCompat.NewJavaFile(d, Support.TestPath("pdfbox", spec.File));
+            using (var os = JavaCompat.OpenFileOutput(f)) {
+                IOUtils.Copy(input, os);
+            }
+            JavaAssertions.Equal((long)17660, f.Length, null);
         }
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(17660), f.Length, null);
-      } catch (global::System.Exception __dripsharpCaught_111_25_0) {
-        __dripsharpPrimary_111_25_0 = __dripsharpCaught_111_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_111_25_0);
-      }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_3414365025_6f7e1572ca709527() {
-    try {
-      this.TestEndstreamFilterStream();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_3414365025_6f7e1572ca709527() {
+        try {
+            TestEndstreamFilterStream();
+        } finally { }
     }
-  }
 
-  [Xunit.Fact]
-  public void __Upstream_0249735569_9bbaa4ee5f9e2a89() {
-    try {
-      this.TestPDFBox2079EmbeddedFile();
-    } finally {
+    [Xunit.Fact]
+    public void __Upstream_0249735569_9bbaa4ee5f9e2a89() {
+        try {
+            TestPDFBox2079EmbeddedFile();
+        } finally { }
     }
-  }
 }

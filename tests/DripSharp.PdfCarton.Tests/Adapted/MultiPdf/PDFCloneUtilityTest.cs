@@ -2,255 +2,159 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #nullable disable
+using DripSharp.PdfCarton.Cos;
+using DripSharp.PdfCarton.Drawing;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Graphics.OptionalContent;
+using DripSharp.PdfCarton.Tests;
+using DripSharp.Runtime;
+using DripSharp.Testing;
+using SkiaSharp;
+
 namespace DripSharp.PdfCarton.MultiPdf;
 
 public class PDFCloneUtilityTest {
-  internal virtual void TestClonePDFWithCosArrayStream() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument srcDoc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_57_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDDocument dstDoc
-          = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-        global::System.Exception __dripsharpPrimary_58_25_0 = null!;
+    internal virtual void TestClonePDFWithCosArrayStream() {
+        using (var srcDoc = new PDDocument())
+        using (var dstDoc = new PDDocument()) {
+            var pdPage = new PDPage();
+            srcDoc.AddPage(pdPage);
+            new PDPageContentStream(
+                srcDoc,
+                pdPage,
+                PDPageContentStream.AppendMode.Append,
+                true
+            ).Dispose();
+            new PDPageContentStream(
+                srcDoc,
+                pdPage,
+                PDPageContentStream.AppendMode.Append,
+                true
+            ).Dispose();
+            var cloner = new PDFCloneUtility(dstDoc);
+            JavaAssertions.Equal(dstDoc, cloner.Destination, null);
+            var clonedPageDictionary = cloner.CloneForNewDocument(pdPage.COSObject);
+            var clonedPage = new PDPage(clonedPageDictionary);
+            var contentStreams = clonedPage.GetContentStreams();
+            JavaAssertions.Equal(2, contentStreams.Count, null);
+        }
+    }
+
+    internal virtual void TestClonePDFWithCosArrayStream2() {
+        string TESTDIR = "target/test-output/clone/";
+        string CLONESRC = "clone-src.pdf";
+        string CLONEDST = "clone-dst.pdf";
+        Support.Mkdirs(Support.TestFile(Support.TestPath("pdfbox", TESTDIR)));
+        using (var srcDoc = new PDDocument()) {
+            var pdPage = new PDPage();
+            srcDoc.AddPage(pdPage);
+            using (var pdPageContentStream1 = new PDPageContentStream(
+                srcDoc,
+                pdPage,
+                PDPageContentStream.AppendMode.Append,
+                false
+            )) {
+                pdPageContentStream1.SetNonStrokingColor((RgbColor)SKColors.Black);
+                pdPageContentStream1.AddRect(100, 600, 300, 100);
+                pdPageContentStream1.Fill();
+            }
+
+            using (var pdPageContentStream2 = new PDPageContentStream(
+                srcDoc,
+                pdPage,
+                PDPageContentStream.AppendMode.Append,
+                false
+            )) {
+                pdPageContentStream2.SetNonStrokingColor((RgbColor)SKColors.Red);
+                pdPageContentStream2.AddRect(100, 500, 300, 100);
+                pdPageContentStream2.Fill();
+            }
+
+            using (var pdPageContentStream3 = new PDPageContentStream(
+                srcDoc,
+                pdPage,
+                PDPageContentStream.AppendMode.Append,
+                false
+            )) {
+                pdPageContentStream3.SetNonStrokingColor((RgbColor)SKColors.Yellow);
+                pdPageContentStream3.AddRect(100, 400, 300, 100);
+                pdPageContentStream3.Fill();
+            }
+            srcDoc.Save(Support.TestPath("pdfbox", $"{TESTDIR}{CLONESRC}"));
+            var merger = new PDFMergerUtility();
+            using (var dstDoc = new PDDocument()) {
+                merger.AppendDocument(dstDoc, srcDoc);
+                dstDoc.Save(Support.TestPath("pdfbox", $"{TESTDIR}{CLONEDST}"));
+            }
+        }
+
+        using (var doc = Loader.LoadPDF(
+            Support.TestFile(Support.TestPath("pdfbox", $"{TESTDIR}{CLONESRC}"))
+        )) {
+            JavaAssertions.Equal(1, doc.NumberOfPages, null);
+        }
+
+        using (var doc = Loader.LoadPDF(
+            Support.TestFile(Support.TestPath("pdfbox", $"{TESTDIR}{CLONESRC}")),
+            (string)null
+        )) {
+            JavaAssertions.Equal(1, doc.NumberOfPages, null);
+        }
+
+        using (var doc = Loader.LoadPDF(
+            Support.TestFile(Support.TestPath("pdfbox", $"{TESTDIR}{CLONEDST}"))
+        )) {
+            JavaAssertions.Equal(1, doc.NumberOfPages, null);
+        }
+
+        using (var doc = Loader.LoadPDF(
+            Support.TestFile(Support.TestPath("pdfbox", $"{TESTDIR}{CLONEDST}")),
+            (string)null
+        )) {
+            JavaAssertions.Equal(1, doc.NumberOfPages, null);
+        }
+    }
+
+    internal virtual void TestDirectIndirect() {
+        using (var doc1 = new PDDocument()) {
+            doc1.AddPage(new PDPage());
+            doc1.DocumentCatalog.OCProperties = new PDOptionalContentProperties();
+            var baos = new JavaByteArrayOutputStream();
+            doc1.Save(baos);
+            using (var doc2 = Loader.LoadPDF(baos.ToArray())) {
+                var merger = new PDFMergerUtility();
+                JavaAssertions.InstanceOf<COSDictionary>(
+                    doc1.DocumentCatalog.COSObject.GetItem(COSName.Ocproperties),
+                    null
+                );
+                JavaAssertions.InstanceOf<COSObject>(
+                    doc2.DocumentCatalog.COSObject.GetItem(COSName.Ocproperties),
+                    null
+                );
+                merger.AppendDocument(doc2, doc1);
+                JavaAssertions.Equal(2, doc2.NumberOfPages, null);
+            }
+        }
+    }
+
+    [Xunit.Fact]
+    public void __Upstream_2475150079_4c619884d9c6175a() {
         try {
-          global::DripSharp.PdfCarton.PdModel.PDPage pdPage
-            = new global::DripSharp.PdfCarton.PdModel.PDPage();
-          srcDoc.AddPage(pdPage);
-          new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(srcDoc, pdPage,
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append,
-            true).Dispose();
-          new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(srcDoc, pdPage,
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append,
-            true).Dispose();
-          global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility cloner
-            = new global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility(dstDoc);
-          global::DripSharp.Testing.JavaAssertions.Equal(dstDoc, cloner.Destination, null);
-          global::DripSharp.PdfCarton.Cos.COSDictionary clonedPageDictionary
-            = cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSDictionary>(pdPage.COSObject);
-          global::DripSharp.PdfCarton.PdModel.PDPage clonedPage
-            = new global::DripSharp.PdfCarton.PdModel.PDPage(clonedPageDictionary);
-          global::System.Collections.Generic.IReadOnlyList<global::DripSharp.PdfCarton.PdModel.Common.PDStream> contentStreams
-            = clonedPage.GetContentStreams();
-          global::DripSharp.Testing.JavaAssertions.Equal(2, contentStreams.Count, null);
-        } catch (global::System.Exception __dripsharpCaught_58_25_0) {
-          __dripsharpPrimary_58_25_0 = __dripsharpCaught_58_25_0;
-          throw;
-        } finally {
-          global::DripSharp.Runtime.JavaCompat.CloseResource(dstDoc, __dripsharpPrimary_58_25_0);
-        }
-      } catch (global::System.Exception __dripsharpCaught_57_25_0) {
-        __dripsharpPrimary_57_25_0 = __dripsharpCaught_57_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(srcDoc, __dripsharpPrimary_57_25_0);
-      }
+            TestClonePDFWithCosArrayStream();
+        } finally { }
     }
-  }
 
-  internal virtual void TestClonePDFWithCosArrayStream2() {
-    string TESTDIR = "target/test-output/clone/";
-    string CLONESRC = "clone-src.pdf";
-    string CLONEDST = "clone-dst.pdf";
-    global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      TESTDIR))); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument srcDoc
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_89_25_0 = null!;
-      try {
-        global::DripSharp.PdfCarton.PdModel.PDPage pdPage
-          = new global::DripSharp.PdfCarton.PdModel.PDPage();
-        srcDoc.AddPage(pdPage); {
-          global::DripSharp.PdfCarton.PdModel.PDPageContentStream pdPageContentStream1
-            = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(srcDoc, pdPage,
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append, false);
-          global::System.Exception __dripsharpPrimary_93_38_0 = null!;
-          try {
-            pdPageContentStream1.SetNonStrokingColor((global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Black);
-            pdPageContentStream1.AddRect((float)(100), (float)(600), (float)(300), (float)(100));
-            pdPageContentStream1.Fill();
-          } catch (global::System.Exception __dripsharpCaught_93_38_0) {
-            __dripsharpPrimary_93_38_0 = __dripsharpCaught_93_38_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(pdPageContentStream1,
-              __dripsharpPrimary_93_38_0);
-          }
-        } {
-          global::DripSharp.PdfCarton.PdModel.PDPageContentStream pdPageContentStream2
-            = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(srcDoc, pdPage,
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append, false);
-          global::System.Exception __dripsharpPrimary_99_38_0 = null!;
-          try {
-            pdPageContentStream2.SetNonStrokingColor((global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Red);
-            pdPageContentStream2.AddRect((float)(100), (float)(500), (float)(300), (float)(100));
-            pdPageContentStream2.Fill();
-          } catch (global::System.Exception __dripsharpCaught_99_38_0) {
-            __dripsharpPrimary_99_38_0 = __dripsharpCaught_99_38_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(pdPageContentStream2,
-              __dripsharpPrimary_99_38_0);
-          }
-        } {
-          global::DripSharp.PdfCarton.PdModel.PDPageContentStream pdPageContentStream3
-            = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(srcDoc, pdPage,
-            global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append, false);
-          global::System.Exception __dripsharpPrimary_105_38_0 = null!;
-          try {
-            pdPageContentStream3.SetNonStrokingColor((global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Yellow);
-            pdPageContentStream3.AddRect((float)(100), (float)(400), (float)(300), (float)(100));
-            pdPageContentStream3.Fill();
-          } catch (global::System.Exception __dripsharpCaught_105_38_0) {
-            __dripsharpPrimary_105_38_0 = __dripsharpCaught_105_38_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(pdPageContentStream3,
-              __dripsharpPrimary_105_38_0);
-          }
-        }
-        srcDoc.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONESRC)));
-        global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility merger
-          = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility(); {
-          global::DripSharp.PdfCarton.PdModel.PDDocument dstDoc
-            = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-          global::System.Exception __dripsharpPrimary_113_29_0 = null!;
-          try {
-            merger.AppendDocument(dstDoc, srcDoc);
-            dstDoc.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONEDST)));
-          } catch (global::System.Exception __dripsharpCaught_113_29_0) {
-            __dripsharpPrimary_113_29_0 = __dripsharpCaught_113_29_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(dstDoc, __dripsharpPrimary_113_29_0);
-          }
-        }
-      } catch (global::System.Exception __dripsharpCaught_89_25_0) {
-        __dripsharpPrimary_89_25_0 = __dripsharpCaught_89_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(srcDoc, __dripsharpPrimary_89_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc__123_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONESRC))));
-      global::System.Exception __dripsharpPrimary_123_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__123_25.NumberOfPages, null);
-      } catch (global::System.Exception __dripsharpCaught_123_25_0) {
-        __dripsharpPrimary_123_25_0 = __dripsharpCaught_123_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc__123_25,
-          __dripsharpPrimary_123_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc__127_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONESRC))), (string)default!);
-      global::System.Exception __dripsharpPrimary_127_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__127_25.NumberOfPages, null);
-      } catch (global::System.Exception __dripsharpCaught_127_25_0) {
-        __dripsharpPrimary_127_25_0 = __dripsharpCaught_127_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc__127_25,
-          __dripsharpPrimary_127_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc__131_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONEDST))));
-      global::System.Exception __dripsharpPrimary_131_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__131_25.NumberOfPages, null);
-      } catch (global::System.Exception __dripsharpCaught_131_25_0) {
-        __dripsharpPrimary_131_25_0 = __dripsharpCaught_131_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc__131_25,
-          __dripsharpPrimary_131_25_0);
-      }
-    } {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc__135_25
-        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONEDST))), (string)default!);
-      global::System.Exception __dripsharpPrimary_135_25_0 = null!;
-      try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__135_25.NumberOfPages, null);
-      } catch (global::System.Exception __dripsharpCaught_135_25_0) {
-        __dripsharpPrimary_135_25_0 = __dripsharpCaught_135_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc__135_25,
-          __dripsharpPrimary_135_25_0);
-      }
+    [Xunit.Fact]
+    public void __Upstream_3715208467_568a90fefd3031e2() {
+        try {
+            TestClonePDFWithCosArrayStream2();
+        } finally { }
     }
-  }
 
-  internal virtual void TestDirectIndirect() { {
-      global::DripSharp.PdfCarton.PdModel.PDDocument doc1
-        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-      global::System.Exception __dripsharpPrimary_150_25_0 = null!;
-      try {
-        doc1.AddPage(new global::DripSharp.PdfCarton.PdModel.PDPage());
-        doc1.DocumentCatalog.OCProperties = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties();
-        global::DripSharp.Runtime.JavaByteArrayOutputStream baos
-          = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-        doc1.Save(baos); {
-          global::DripSharp.PdfCarton.PdModel.PDDocument doc2
-            = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
-          global::System.Exception __dripsharpPrimary_156_29_0 = null!;
-          try {
-            global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility merger
-              = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
-            global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Cos.COSDictionary>(doc1.DocumentCatalog.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Ocproperties),
-              null);
-            global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Cos.COSObject>(doc2.DocumentCatalog.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Ocproperties),
-              null);
-            merger.AppendDocument(doc2, doc1);
-            global::DripSharp.Testing.JavaAssertions.Equal(2, doc2.NumberOfPages, null);
-          } catch (global::System.Exception __dripsharpCaught_156_29_0) {
-            __dripsharpPrimary_156_29_0 = __dripsharpCaught_156_29_0;
-            throw;
-          } finally {
-            global::DripSharp.Runtime.JavaCompat.CloseResource(doc2, __dripsharpPrimary_156_29_0);
-          }
-        }
-      } catch (global::System.Exception __dripsharpCaught_150_25_0) {
-        __dripsharpPrimary_150_25_0 = __dripsharpCaught_150_25_0;
-        throw;
-      } finally {
-        global::DripSharp.Runtime.JavaCompat.CloseResource(doc1, __dripsharpPrimary_150_25_0);
-      }
+    [Xunit.Fact]
+    public void __Upstream_0557656457_0d8f7c102aa8232e() {
+        try {
+            TestDirectIndirect();
+        } finally { }
     }
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_2475150079_4c619884d9c6175a() {
-    try {
-      this.TestClonePDFWithCosArrayStream();
-    } finally {
-    }
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_3715208467_568a90fefd3031e2() {
-    try {
-      this.TestClonePDFWithCosArrayStream2();
-    } finally {
-    }
-  }
-
-  [Xunit.Fact]
-  public void __Upstream_0557656457_0d8f7c102aa8232e() {
-    try {
-      this.TestDirectIndirect();
-    } finally {
-    }
-  }
 }
