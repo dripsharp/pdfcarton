@@ -41,8 +41,8 @@ public class TestRendering {
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", fileName)); {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+      global::DripSharp.PdfCarton.PdModel.PDDocument document
+        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
         new object[] { (global::DripSharp.Runtime.JavaFile)file });
       global::System.Exception __dripsharpPrimary_71_25_0 = null!;

@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Preflight.Font.Descriptor;
 public class Type1DescriptorHelper
 : global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.Type1Container> {
   public Type1DescriptorHelper(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont font,
+    global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont font,
     global::DripSharp.PdfCarton.Preflight.Font.Container.Type1Container fontContainer)
   : base(context, font, fontContainer) {
 
@@ -31,9 +31,9 @@ public class Type1DescriptorHelper
     return result;
   }
 
-  public override global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor) {
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ff1 = fontDescriptor.GetFontFile();
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ff3 = fontDescriptor.GetFontFile3();
+  public override global::DripSharp.PdfCarton.PdModel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor) {
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff1 = fontDescriptor.GetFontFile();
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff3 = fontDescriptor.GetFontFile3();
     if ((ff1 != default!)) {
       global::DripSharp.PdfCarton.Cos.COSStream stream = ff1.GetCOSObject();
       if ((stream == default!)) {
@@ -58,8 +58,8 @@ public class Type1DescriptorHelper
     }
   }
 
-  protected internal override void ProcessFontFile(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor,
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream fontFile) {
+  protected internal override void ProcessFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor,
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile) {
     if (base.Font.IsDamaged()) {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType1Damaged,
         global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),

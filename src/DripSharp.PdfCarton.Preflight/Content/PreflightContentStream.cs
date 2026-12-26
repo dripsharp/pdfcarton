@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Preflight.Content;
 public class PreflightContentStream
 : global::DripSharp.PdfCarton.Preflight.Content.PreflightStreamEngine {
   public PreflightContentStream(global::DripSharp.PdfCarton.Preflight.PreflightContext _context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage _page) : base(_context, _page) {
+    global::DripSharp.PdfCarton.PdModel.PDPage _page) : base(_context, _page) {
 
   }
 
@@ -24,15 +24,15 @@ public class PreflightContentStream
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(e.GetErrorCode(),
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     } catch (global::System.IO.IOException e) {
-      throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat("Unable to check the Page ContentStream : ",
+      throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat("Unable to check the Page ContentStream : ",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), e);
     }
   }
 
-  public virtual void ValidateXObjContentStream(global::DripSharp.PdfCarton.Pdmodel.Graphics.Form.PDFormXObject form) {
+  public virtual void ValidateXObjContentStream(global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject form) {
     try {
       if ((base.ProcessedPage == default!)) {
-        this.ProcessChildStream(form, new global::DripSharp.PdfCarton.Pdmodel.PDPage());
+        this.ProcessChildStream(form, new global::DripSharp.PdfCarton.PdModel.PDPage());
       } else {
         this.ProcessChildStream(form, base.ProcessedPage);
       }
@@ -40,27 +40,27 @@ public class PreflightContentStream
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(e.GetErrorCode(),
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     } catch (global::System.IO.IOException e) {
-      throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat("Unable to check the XObject ContentStream : ",
+      throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat("Unable to check the XObject ContentStream : ",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), e);
     }
   }
 
-  public virtual void ValidatePatternContentStream(global::DripSharp.PdfCarton.Pdmodel.Graphics.Pattern.PDTilingPattern pattern) {
+  public virtual void ValidatePatternContentStream(global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern) {
     try {
       this.ProcessChildStream(pattern, base.ProcessedPage);
     } catch (global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException e) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(e.GetErrorCode(),
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     } catch (global::System.IO.IOException e) {
-      throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat("Unable to check the Pattern ContentStream : ",
+      throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat("Unable to check the Pattern ContentStream : ",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), e);
     }
   }
 
-  protected internal override void ProcessOperator(global::DripSharp.PdfCarton.Contentstream.@Operator.Operator @operator,
+  protected internal override void ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
     base.ProcessOperator(@operator, operands);
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.BeginInlineImage,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImage,
       @operator.GetName())) {
       this.ValidateInlineImageFilter(@operator);
       this.ValidateInlineImageColorSpace(@operator);
@@ -74,35 +74,35 @@ public class PreflightContentStream
     this.validateDefaultColorSpace(@operator);
   }
 
-  protected internal override void UnsupportedOperator(global::DripSharp.PdfCarton.Contentstream.@Operator.Operator @operator,
+  protected internal override void UnsupportedOperator(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
     this.RegisterError(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The operator \"",
       @operator.GetName()), "\" isn't supported."),
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxContentStreamUnsupportedOp);
   }
 
-  protected internal virtual void CheckShowTextOperators(global::DripSharp.PdfCarton.Contentstream.@Operator.Operator @operator,
+  protected internal virtual void CheckShowTextOperators(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IEnumerable<object> arguments) {
     string op = @operator.GetName();
-    if (((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ShowText,
+    if (((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowText,
       op)
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ShowTextLine,
+      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLine,
       op))
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ShowTextLineAndSpace,
+      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLineAndSpace,
       op))) {
       this.validateStringDefinition(@operator,
         global::DripSharp.Runtime.JavaCompat.CastObjects(arguments));
     }
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ShowTextAdjusted,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextAdjusted,
       op)) {
       this.validateStringArray(@operator,
         global::DripSharp.Runtime.JavaCompat.CastObjects(arguments));
     }
   }
 
-  private void validateStringDefinition(global::DripSharp.PdfCarton.Contentstream.@Operator.Operator @operator,
+  private void validateStringDefinition(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IEnumerable<object> arguments) {
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ShowTextLineAndSpace,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLineAndSpace,
       @operator.GetName())) {
       if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(arguments) != 3)) {
         this.RegisterError(global::DripSharp.Runtime.JavaCompat.Concat("Invalid argument for the operator : ",
@@ -143,7 +143,7 @@ public class PreflightContentStream
     }
   }
 
-  private void validateStringArray(global::DripSharp.PdfCarton.Contentstream.@Operator.Operator @operator,
+  private void validateStringArray(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IEnumerable<object> arguments) {
     foreach (object @object in arguments) {
       if ((@object is global::DripSharp.PdfCarton.Cos.COSArray)) {
@@ -166,18 +166,18 @@ public class PreflightContentStream
   }
 
   public virtual void ValidateText(byte[] @string) {
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDTextState textState
+    global::DripSharp.PdfCarton.PdModel.Graphics.State.PDTextState textState
       = this.GetGraphicsState().GetTextState();
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.State.RenderingMode renderingMode
+    global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode renderingMode
       = textState.GetRenderingMode();
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font = textState.GetFont();
+    global::DripSharp.PdfCarton.PdModel.Font.PDFont font = textState.GetFont();
     if ((font == default!)) {
       this.RegisterError("Text operator can't be processed without a Font",
         global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsUnknownFontRef);
       return;
     }
     var fontContainer = base.Context.GetFontContainer(font.GetCOSObject());
-    if (((renderingMode == global::DripSharp.PdfCarton.Pdmodel.Graphics.State.RenderingMode.Neither)
+    if (((renderingMode == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Neither)
       && ((fontContainer == default!) || !(fontContainer.IsEmbeddedFont())))) {
       return;
     } else {
@@ -213,7 +213,7 @@ public class PreflightContentStream
         return;
       } catch (global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphException e) {
         if ((renderingMode
-          != global::DripSharp.PdfCarton.Pdmodel.Graphics.State.RenderingMode.Neither)) {
+          != global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Neither)) {
           this.RegisterError(global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e),
             e.GetErrorCode(), e);
           return;

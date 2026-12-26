@@ -59,10 +59,10 @@ public class PreflightConfiguration {
     global::System.Type> innerProcesses = new global::DripSharp.Runtime.JavaLinkedHashMap<string,
     global::System.Type>();
 
-  private global::DripSharp.PdfCarton.Preflight.Annotation.AnnotationValidatorFactory annotFact
+  private global::DripSharp.PdfCarton.Preflight.Annotations.AnnotationValidatorFactory annotFact
     = null!;
 
-  private global::DripSharp.PdfCarton.Preflight.Action.ActionManagerFactory actionFact = null!;
+  private global::DripSharp.PdfCarton.Preflight.Actions.ActionManagerFactory actionFact = null!;
 
   private global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory colorSpaceHelperFact
     = null!;
@@ -111,9 +111,9 @@ public class PreflightConfiguration {
     configuration.ReplacePageProcess(global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.DestinationProcess,
       typeof(global::DripSharp.PdfCarton.Preflight.Process.Reflect.DestinationValidationProcess));
     configuration.actionFact
-      = new global::DripSharp.PdfCarton.Preflight.Action.ActionManagerFactory();
+      = new global::DripSharp.PdfCarton.Preflight.Actions.ActionManagerFactory();
     configuration.annotFact
-      = new global::DripSharp.PdfCarton.Preflight.Annotation.Pdfa.PDFAbAnnotationFactory();
+      = new global::DripSharp.PdfCarton.Preflight.Annotations.PdfA.PDFAbAnnotationFactory();
     configuration.colorSpaceHelperFact
       = new global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory();
     return configuration;
@@ -132,7 +132,7 @@ public class PreflightConfiguration {
         clazz = global::DripSharp.Runtime.JavaCompat.MapGet(this.innerProcesses, processName);
       } else {
         if (this.errorOnMissingProcess) {
-          throw new global::DripSharp.PdfCarton.Preflight.Exception.MissingValidationProcessException(processName);
+          throw new global::DripSharp.PdfCarton.Preflight.Exceptions.MissingValidationProcessException(processName);
         } else {
           return new global::DripSharp.PdfCarton.Preflight.Process.EmptyValidationProcess();
         }
@@ -141,7 +141,7 @@ public class PreflightConfiguration {
     try {
       return global::DripSharp.Runtime.JavaCompat.ConstructorInvoke<global::DripSharp.PdfCarton.Preflight.Process.ValidationProcess>(global::DripSharp.Runtime.JavaCompat.ClassGetDeclaredConstructor(clazz!));
     } catch (global::System.Exception e) when (e is global::System.MemberAccessException or global::System.MissingMethodException or global::System.Security.SecurityException or global::System.ArgumentException or global::System.Reflection.TargetInvocationException) {
-      throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat(processName,
+      throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat(processName,
         " can't be created"), e);
     }
   }
@@ -190,19 +190,19 @@ public class PreflightConfiguration {
     this.lazyValidation = lazyValidation;
   }
 
-  public virtual global::DripSharp.PdfCarton.Preflight.Annotation.AnnotationValidatorFactory GetAnnotFact() {
+  public virtual global::DripSharp.PdfCarton.Preflight.Annotations.AnnotationValidatorFactory GetAnnotFact() {
     return this.annotFact;
   }
 
-  public virtual void SetAnnotFact(global::DripSharp.PdfCarton.Preflight.Annotation.AnnotationValidatorFactory annotFact) {
+  public virtual void SetAnnotFact(global::DripSharp.PdfCarton.Preflight.Annotations.AnnotationValidatorFactory annotFact) {
     this.annotFact = annotFact;
   }
 
-  public virtual global::DripSharp.PdfCarton.Preflight.Action.ActionManagerFactory GetActionFact() {
+  public virtual global::DripSharp.PdfCarton.Preflight.Actions.ActionManagerFactory GetActionFact() {
     return this.actionFact;
   }
 
-  public virtual void SetActionFact(global::DripSharp.PdfCarton.Preflight.Action.ActionManagerFactory actionFact) {
+  public virtual void SetActionFact(global::DripSharp.PdfCarton.Preflight.Actions.ActionManagerFactory actionFact) {
     this.actionFact = actionFact;
   }
 

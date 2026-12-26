@@ -46,7 +46,7 @@ public class DestinationValidationProcess
       this.validateExplicitDestination(ctx, ar);
     }
     try {
-      global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Destination.PDDestination.Create(dest);
+      global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination.Create(dest);
     } catch (global::System.IO.IOException e) {
       ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxDictInvalid,
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e), e));
@@ -61,7 +61,7 @@ public class DestinationValidationProcess
         = ((global::DripSharp.PdfCarton.Cos.COSDictionary)(cosObject!)).GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Type);
       if (global::DripSharp.PdfCarton.Cos.COSName.Page.Equals(type)) {
         try {
-          global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Destination.PDDestination.Create(ar);
+          global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination.Create(ar);
         } catch (global::System.IO.IOException e) {
           ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxDictInvalid,
             global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e), e));

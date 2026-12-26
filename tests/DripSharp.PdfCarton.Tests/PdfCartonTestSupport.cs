@@ -376,20 +376,20 @@ internal static class Support
         long count) =>
         values.Take(checked((int)count));
 
-    internal static int ColorRgb(global::DripSharp.Runtime.JavaColor color) =>
+    internal static int ColorRgb(global::DripSharp.PdfCarton.Drawing.RgbColor color) =>
         unchecked((int)(uint)(global::SkiaSharp.SKColor)color);
 
-    internal static global::DripSharp.Runtime.PdfCartonImage CreateCompatibleImage(
+    internal static global::DripSharp.PdfCarton.Drawing.Bitmap CreateCompatibleImage(
         int width, int height, int transparency) =>
-        global::DripSharp.Runtime.PdfCartonFontCompat.CreateCompatibleImage(
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateCompatibleImage(
             width, height, transparency);
 
-    internal static bool IsAlphaPremultiplied(global::DripSharp.Runtime.PdfCartonImage image) =>
+    internal static bool IsAlphaPremultiplied(global::DripSharp.PdfCarton.Drawing.Bitmap image) =>
         image.AlphaType == global::SkiaSharp.SKAlphaType.Premul;
 
     // A copy of the region (the tests only read subimages).
-    internal static global::DripSharp.Runtime.PdfCartonImage Subimage(
-        global::DripSharp.Runtime.PdfCartonImage source,
+    internal static global::DripSharp.PdfCarton.Drawing.Bitmap Subimage(
+        global::DripSharp.PdfCarton.Drawing.Bitmap source,
         int x,
         int y,
         int width,
@@ -399,25 +399,25 @@ internal static class Support
             (long)x + width > source.Width || (long)y + height > source.Height)
             throw new global::System.ArgumentException(
                 "Requested subimage is outside the source image.");
-        var result = new global::DripSharp.Runtime.PdfCartonImage(source.Info.WithSize(width, height));
+        var result = new global::DripSharp.PdfCarton.Drawing.Bitmap(source.Info.WithSize(width, height));
         var from = source.GetPixelSpan();
         var to = result.GetPixelSpan();
         var rowLength = width * source.BytesPerPixel;
         for (int row = 0; row < height; row++)
             from.Slice((y + row) * source.RowBytes + x * source.BytesPerPixel, rowLength)
                 .CopyTo(to.Slice(row * result.RowBytes, rowLength));
-        global::DripSharp.Runtime.PdfCartonFontCompat.RegisterImageType(
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.RegisterImageType(
             result,
-            global::DripSharp.Runtime.PdfCartonFontCompat.GetImageType(source));
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(source));
         return result;
     }
 
-    internal static global::DripSharp.Runtime.JavaRaster CopyImageData(
-        global::DripSharp.Runtime.PdfCartonImage source,
-        global::DripSharp.Runtime.JavaRaster? destination)
+    internal static global::DripSharp.PdfCarton.Drawing.Raster CopyImageData(
+        global::DripSharp.PdfCarton.Drawing.Bitmap source,
+        global::DripSharp.PdfCarton.Drawing.Raster? destination)
     {
-        global::DripSharp.Runtime.JavaRaster sourceRaster =
-            global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(source);
+        global::DripSharp.PdfCarton.Drawing.Raster sourceRaster =
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(source);
         if (destination is null) return sourceRaster.DeepCopy();
         for (int y = 0; y < sourceRaster.Height; y++)
         {
@@ -431,11 +431,11 @@ internal static class Support
     }
 
     internal static int ColorModelTransparency(
-        global::DripSharp.Runtime.JavaColorModel model) =>
+        global::DripSharp.PdfCarton.Drawing.ColorModel model) =>
         model.Transparency;
 
     internal static int[] ComponentSizes(
-        global::DripSharp.Runtime.JavaColorModel model)
+        global::DripSharp.PdfCarton.Drawing.ColorModel model)
     {
         int components = model.NumberOfComponents;
         int componentBits = model.PixelSize / components;
@@ -444,7 +444,7 @@ internal static class Support
     }
 
     internal static void SetDataElements(
-        global::DripSharp.Runtime.JavaRaster raster,
+        global::DripSharp.PdfCarton.Drawing.Raster raster,
         int x,
         int y,
         int width,
@@ -463,16 +463,16 @@ internal static class Support
             "Unsupported rectangular raster data layout.", nameof(values));
     }
 
-    internal static global::DripSharp.Runtime.PdfCartonImage ReadImage(global::System.Uri uri)
+    internal static global::DripSharp.PdfCarton.Drawing.Bitmap ReadImage(global::System.Uri uri)
     {
         using global::System.IO.Stream input = uri.IsFile
             ? global::System.IO.File.OpenRead(uri.LocalPath)
             : new global::System.Net.Http.HttpClient().GetStreamAsync(uri).GetAwaiter().GetResult();
-        return global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(input);
+        return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(input);
     }
 
     internal static bool WriteImage(
-        global::DripSharp.Runtime.PdfCartonImage image,
+        global::DripSharp.PdfCarton.Drawing.Bitmap image,
         string format,
         global::DripSharp.Runtime.JavaFile destination)
     {
@@ -493,7 +493,7 @@ internal static class Support
     }
 
     internal static bool WriteImage(
-        global::DripSharp.Runtime.PdfCartonImage image,
+        global::DripSharp.PdfCarton.Drawing.Bitmap image,
         string format,
         global::System.IO.Stream output)
     {
@@ -508,18 +508,18 @@ internal static class Support
     }
 
     internal static global::DripSharp.Runtime.JavaIterator<
-        global::DripSharp.Runtime.JavaImageReader> GetImageReaders(object _) =>
+        global::DripSharp.PdfCarton.Imaging.ImageReader> GetImageReaders(object _) =>
         global::DripSharp.Runtime.JavaCompat.Iterator(
-            new[] { new global::DripSharp.Runtime.JavaImageReader("TIFF") });
+            new[] { new global::DripSharp.PdfCarton.Imaging.ImageReader("TIFF") });
 
     internal static int ImageCount(
-        global::DripSharp.Runtime.JavaImageReader reader)
+        global::DripSharp.PdfCarton.Imaging.ImageReader reader)
     {
-        var inputField = typeof(global::DripSharp.Runtime.JavaImageReader).GetField(
+        var inputField = typeof(global::DripSharp.PdfCarton.Imaging.ImageReader).GetField(
             "input",
             global::System.Reflection.BindingFlags.Instance |
             global::System.Reflection.BindingFlags.NonPublic);
-        var input = (global::DripSharp.Runtime.JavaImageInputStream?)
+        var input = (global::DripSharp.PdfCarton.Imaging.ImageInputStream?)
             inputField?.GetValue(reader);
         if (input is null) return 0;
         byte[] bytes = input.Bytes;
@@ -553,15 +553,15 @@ internal static class Support
         return global::System.Math.Max(1, count);
     }
 
-    internal static global::DripSharp.Runtime.JavaRaster CreatePackedRaster(
+    internal static global::DripSharp.PdfCarton.Drawing.Raster CreatePackedRaster(
         int dataType,
         int width,
         int height,
         int[] masks,
-        global::DripSharp.Runtime.JavaPoint _)
+        global::DripSharp.PdfCarton.Drawing.PixelPoint _)
     {
         global::System.ArgumentNullException.ThrowIfNull(masks);
-        return new global::DripSharp.Runtime.JavaRaster(
+        return new global::DripSharp.PdfCarton.Drawing.Raster(
             dataType, width, height, 1);
     }
 
@@ -814,7 +814,7 @@ internal static class Support
                     : sourcePackage + "/" + string.Join(
                         '/',
                         global::System.Linq.Enumerable.Select(
-                            suffix.Split('.'), segment => segment.ToLowerInvariant()));
+                            suffix.Split('.'), global::DripSharp.Runtime.JavaCompat.PackageSegment));
                 break;
             }
             relative = string.IsNullOrEmpty(package)
@@ -1165,12 +1165,12 @@ internal sealed class JavaLocaleBuilder
     }
 }
 
-internal sealed class JavaDirectColorModel : global::DripSharp.Runtime.JavaColorModel
+internal sealed class JavaDirectColorModel : global::DripSharp.PdfCarton.Drawing.ColorModel
 {
     private readonly int[] Masks;
 
     internal JavaDirectColorModel(
-        global::DripSharp.Runtime.JavaColorSpace colorSpace,
+        global::DripSharp.PdfCarton.Drawing.ColorSpace colorSpace,
         int bits,
         int redMask,
         int greenMask,

@@ -38,7 +38,7 @@ public sealed class TextPosition {
 
     internal float WidthOfSpace;
 
-    internal global::DripSharp.PdfCarton.Pdmodel.Font.PDFont Font;
+    internal global::DripSharp.PdfCarton.PdModel.Font.PDFont Font;
 
     internal float FontSize;
 
@@ -49,7 +49,7 @@ public sealed class TextPosition {
     /// <summary>The run itself if it has these values, or a new one.</summary>
     internal static Run For(Run run, int pageRotation, float pageWidth, float pageHeight,
       global::DripSharp.PdfCarton.Util.Matrix textMatrix, float maxHeight, float spaceWidth,
-      global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font, float fontSize, int fontSizeInPt) {
+      global::DripSharp.PdfCarton.PdModel.Font.PDFont font, float fontSize, int fontSizeInPt) {
       if (((run != null) && same(run.ScaleX, textMatrix.GetScaleX())
         && same(run.ShearY, textMatrix.GetShearY()) && same(run.ShearX, textMatrix.GetShearX())
         && same(run.ScaleY, textMatrix.GetScaleY()) && (run.Rotation == pageRotation)
@@ -128,7 +128,7 @@ public sealed class TextPosition {
 
   private float widthOfSpace => this.run.WidthOfSpace;
 
-  private global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font => this.run.Font;
+  private global::DripSharp.PdfCarton.PdModel.Font.PDFont font => this.run.Font;
 
   private float fontSize => this.run.FontSize;
 
@@ -137,7 +137,7 @@ public sealed class TextPosition {
   public TextPosition(int pageRotation, float pageWidth, float pageHeight,
     global::DripSharp.PdfCarton.Util.Matrix textMatrix, float endX, float endY, float maxHeight,
     float individualWidth, float spaceWidth, string unicode, int[] charCodes,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font, float fontSize, int fontSizeInPt)
+    global::DripSharp.PdfCarton.PdModel.Font.PDFont font, float fontSize, int fontSizeInPt)
   : this(Run.For(null, pageRotation, pageWidth, pageHeight, textMatrix, maxHeight, spaceWidth, font,
     fontSize, fontSizeInPt), textMatrix, endX, endY, individualWidth, unicode, 0) {
     this.extras = new Extras { Matrix = textMatrix, CharCodes = charCodes, HasCharCodes = true };
@@ -222,7 +222,7 @@ public sealed class TextPosition {
       nextIndex = unchecked((index
         + global::DripSharp.Runtime.JavaCompat.CharacterCharCount(codePoint)));
       byte directionality
-        = global::DripSharp.Runtime.PdfCartonFontCompat.CharacterDirectionality(codePoint);
+        = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CharacterDirectionality(codePoint);
       if (((((int)directionality == (int)2) || ((int)directionality == (int)1)) && ((index != 0)
         || (nextIndex < length)))) {
         return global::DripSharp.Runtime.JavaCompat.Reverse(new global::System.Text.StringBuilder(text)).ToString();
@@ -368,7 +368,7 @@ public sealed class TextPosition {
     return this.fontSizePt;
   }
 
-  public global::DripSharp.PdfCarton.Pdmodel.Font.PDFont GetFont() {
+  public global::DripSharp.PdfCarton.PdModel.Font.PDFont GetFont() {
     return this.font;
   }
 

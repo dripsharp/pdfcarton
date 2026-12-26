@@ -26,8 +26,8 @@ public abstract class NativeFontDirFinder
         global::DripSharp.Runtime.JavaFile fontDir
           = global::DripSharp.Runtime.JavaCompat.NewJavaFile(searchableDirectorie);
         try {
-          if ((global::DripSharp.Runtime.PdfCartonFontDiscovery.FileExists(fontDir)
-            && global::DripSharp.Runtime.PdfCartonFontDiscovery.FileCanRead(fontDir))) {
+          if ((global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileExists(fontDir)
+            && global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileCanRead(fontDir))) {
             global::DripSharp.Runtime.JavaCompat.Add(fontDirList, fontDir);
           }
         } catch (global::System.Security.SecurityException e) {

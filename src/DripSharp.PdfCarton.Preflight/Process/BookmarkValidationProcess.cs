@@ -11,10 +11,10 @@ namespace DripSharp.PdfCarton.Preflight.Process;
 public class BookmarkValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.Pdmodel.PDDocumentCatalog catalog
+    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
       = ctx.GetDocument().GetDocumentCatalog();
     if ((catalog != default!)) {
-      global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDDocumentOutline outlineHierarchy
+      global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline outlineHierarchy
         = catalog.GetDocumentOutline();
       if ((outlineHierarchy != default!)) {
         global::DripSharp.PdfCarton.Cos.COSDictionary dict = outlineHierarchy.GetCOSObject();
@@ -59,11 +59,11 @@ public class BookmarkValidationProcess
   }
 
   protected internal virtual bool ExploreOutlineLevel(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
-    global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem inputItem,
+    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem inputItem,
     global::DripSharp.PdfCarton.Cos.COSObject firstObj,
     global::DripSharp.PdfCarton.Cos.COSObject lastObj) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem currentItem
+    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem currentItem
       = inputItem;
     global::DripSharp.PdfCarton.Cos.COSObject currentObj = firstObj;
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSObject> levelObjects
@@ -127,7 +127,7 @@ public class BookmarkValidationProcess
   }
 
   protected internal virtual bool ValidateItem(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
-    global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem inputItem) {
+    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem inputItem) {
     bool isValid = true;
     global::DripSharp.PdfCarton.Cos.COSDictionary dictionary = inputItem.GetCOSObject();
     global::DripSharp.PdfCarton.Cos.COSBase dest
@@ -153,7 +153,7 @@ public class BookmarkValidationProcess
         }
       }
     }
-    global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem fChild
+    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem fChild
       = inputItem.GetFirstChild();
     if ((fChild != default!)) {
       if (!(this.isCountEntryPresent(inputItem.GetCOSObject()))) {

@@ -11,19 +11,19 @@ namespace DripSharp.PdfCarton.Rendering;
 internal sealed class GlyphCache {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  private readonly global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont font = null!;
+  private readonly global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont font = null!;
 
   private readonly global::System.Collections.Generic.IDictionary<int,
-    global::DripSharp.Runtime.JavaPath2D> cache
+    global::DripSharp.PdfCarton.Drawing.Path2D> cache
     = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
-    global::DripSharp.Runtime.JavaPath2D>();
+    global::DripSharp.PdfCarton.Drawing.Path2D>();
 
-  internal GlyphCache(global::DripSharp.PdfCarton.Pdmodel.Font.PDVectorFont font) {
+  internal GlyphCache(global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont font) {
     this.font = font;
   }
 
-  public global::DripSharp.Runtime.JavaPath2D GetPathForCharacterCode(int code) {
-    global::DripSharp.Runtime.JavaPath2D path
+  public global::DripSharp.PdfCarton.Drawing.Path2D GetPathForCharacterCode(int code) {
+    global::DripSharp.PdfCarton.Drawing.Path2D path
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.cache, code);
     if ((path != default!)) {
       return path;
@@ -31,24 +31,24 @@ internal sealed class GlyphCache {
     try {
       if (!(this.font.HasGlyph(code))) {
         string fontName__59_24
-          = ((global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike)(this.font!)).GetName();
-        if ((this.font is global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font)) {
+          = ((global::DripSharp.PdfCarton.PdModel.Font.PDFontLike)(this.font!)).GetName();
+        if ((this.font is global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)) {
           int cid
-            = ((global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font)(this.font!)).CodeToCID(code);
+            = ((global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)(this.font!)).CodeToCID(code);
           string cidHex = global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%04x", cid);
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Rendering.GlyphCache.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("No glyph for code ",
             code), " (CID "), cidHex), ") in font "), fontName__59_24)));
         } else {
-          if ((this.font is global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont)) {
-            global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont simpleFont
-              = (global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont)(this.font!);
+          if ((this.font is global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont)) {
+            global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont simpleFont
+              = (global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont)(this.font!);
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Rendering.GlyphCache.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("No glyph for code ",
               code), " in "), ((object)(this.font)).GetType().Name), " "), fontName__59_24),
               " (embedded or system font used: "), simpleFont.GetFontBoxFont().GetName()), ")")));
             if (((code == 10) && simpleFont.IsStandard14())) {
-              path = global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
+              path = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
               global::DripSharp.Runtime.JavaCompat.MapPut(this.cache, code, path);
               return path;
             }
@@ -64,12 +64,12 @@ internal sealed class GlyphCache {
       return path;
     } catch (global::System.IO.IOException e) {
       string fontName__93_20
-        = ((global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike)(this.font!)).GetName();
+        = ((global::DripSharp.PdfCarton.PdModel.Font.PDFontLike)(this.font!)).GetName();
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Rendering.GlyphCache.LOG,
         (global::System.Exception)e,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Glyph rendering failed for code ",
         code), " in font "), fontName__93_20)));
-      return global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
+      return global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
     }
   }
 

@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Cos;
 
-public abstract class COSBase : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
+public abstract class COSBase : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
   private bool direct = default;
 
   private int hash;

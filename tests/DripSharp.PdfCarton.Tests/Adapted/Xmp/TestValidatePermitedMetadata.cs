@@ -36,8 +36,8 @@ public class TestValidatePermitedMetadata {
   internal virtual void checkExistence(string @namespace, string preferred, string fieldname) {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmpmd
       = new global::DripSharp.PdfCarton.Xmp.XMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Type.TypeMapping mapping
-      = new global::DripSharp.PdfCarton.Xmp.Type.TypeMapping(xmpmd);
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping mapping
+      = new global::DripSharp.PdfCarton.Xmp.Types.TypeMapping(xmpmd);
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaFactory factory
       = mapping.GetSchemaFactory(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       @namespace));
@@ -50,9 +50,9 @@ public class TestValidatePermitedMetadata {
     bool found = false;
     global::System.Type clz = ((object)(schema)).GetType();
     foreach (global::System.Reflection.FieldInfo dfield in clz.GetFields(global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.Static | global::System.Reflection.BindingFlags.Public | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.DeclaredOnly)) {
-      global::DripSharp.PdfCarton.Xmp.Type.PropertyType ptype
-        = global::DripSharp.Runtime.JavaCompat.FieldGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.PropertyType>(dfield,
-        typeof(global::DripSharp.PdfCarton.Xmp.Type.PropertyType))!;
+      global::DripSharp.PdfCarton.Xmp.Types.PropertyType ptype
+        = global::DripSharp.Runtime.JavaCompat.FieldGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.PropertyType>(dfield,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.PropertyType))!;
       if ((ptype != default!)) {
         if (global::DripSharp.Runtime.JavaCompat.Equals(typeof(string), dfield.FieldType)) {
           string value = (string)(dfield.GetValue(clz)!);

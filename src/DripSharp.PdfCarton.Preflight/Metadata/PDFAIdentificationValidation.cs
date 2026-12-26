@@ -18,17 +18,17 @@ public class PDFAIdentificationValidation {
       global::DripSharp.Runtime.JavaCompat.Add(ve,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataPdfaIdMissing,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("PDF/A identification schema ",
-        global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema),
-        typeof(global::DripSharp.PdfCarton.Xmp.Type.StructuredType))!.@Namespace()),
+        global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema),
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!.@Namespace()),
         " is missing")));
       return ve;
     }
-    global::DripSharp.PdfCarton.Xmp.Type.StructuredType stBasic
-      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema),
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.StructuredType))!;
-    global::DripSharp.PdfCarton.Xmp.Type.StructuredType stPdfaIdent
-      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema),
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.StructuredType))!;
+    global::DripSharp.PdfCarton.Xmp.Types.StructuredType stBasic
+      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema),
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
+    global::DripSharp.PdfCarton.Xmp.Types.StructuredType stPdfaIdent
+      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema),
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
     if (!global::DripSharp.Runtime.JavaCompat.Equals(id.GetPrefix(),
       stPdfaIdent.PreferedPrefix())) {
       if ((metadata.GetSchema(stPdfaIdent.PreferedPrefix(), stBasic.@Namespace()) == default!)) {

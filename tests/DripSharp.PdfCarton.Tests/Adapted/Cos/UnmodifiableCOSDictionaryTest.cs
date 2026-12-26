@@ -30,8 +30,8 @@ public class UnmodifiableCOSDictionaryTest {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
       => unmodifiableCOSDictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.A,
       global::DripSharp.PdfCarton.Cos.COSName.A), null);
-    global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.Encoding standardEncoding
-      = global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.Encoding.GetInstance(global::DripSharp.PdfCarton.Cos.COSName.StandardEncoding);
+    global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding standardEncoding
+      = global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding.GetInstance(global::DripSharp.PdfCarton.Cos.COSName.StandardEncoding);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
       => unmodifiableCOSDictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.A,
       standardEncoding), null);

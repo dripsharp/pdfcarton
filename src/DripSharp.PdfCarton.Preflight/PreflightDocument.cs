@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Preflight;
 
-public class PreflightDocument : global::DripSharp.PdfCarton.Pdmodel.PDDocument {
+public class PreflightDocument : global::DripSharp.PdfCarton.PdModel.PDDocument {
   private readonly global::DripSharp.PdfCarton.Preflight.ValidationResult result;
 
   private readonly global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = null!;

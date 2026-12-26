@@ -35,7 +35,7 @@ public class ExtGStateValidationProcess
       foreach (global::DripSharp.PdfCarton.Cos.COSName key in extGStates.KeySet()) {
         global::DripSharp.PdfCarton.Cos.COSDictionary gsDict = extGStates.GetCOSDictionary(key);
         if ((gsDict == default!)) {
-          throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException("The Extended Graphics State dictionary is invalid");
+          throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException("The Extended Graphics State dictionary is invalid");
         }
         global::DripSharp.Runtime.JavaCompat.Add(listOfExtGState, gsDict);
       }
@@ -100,8 +100,8 @@ public class ExtGStateValidationProcess
       global::DripSharp.PdfCarton.Cos.COSDictionary fontDict
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(ar.GetObject(0)!);
       try {
-        global::DripSharp.PdfCarton.Pdmodel.Font.PDFont newFont
-          = global::DripSharp.PdfCarton.Pdmodel.Font.PDFontFactory.CreateFont(fontDict);
+        global::DripSharp.PdfCarton.PdModel.Font.PDFont newFont
+          = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.CreateFont(fontDict);
         global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context, newFont,
           global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.FontProcess);
       } catch (global::System.IO.IOException e) {

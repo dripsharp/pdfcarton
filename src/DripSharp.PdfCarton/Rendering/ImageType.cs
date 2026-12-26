@@ -42,7 +42,7 @@ public abstract class ImageType {
     public Anonymous_27__867() {}
 
     internal override int toBufferedImageType() {
-      return global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_BYTE_BINARY;
+      return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY;
     }
   }
 
@@ -50,7 +50,7 @@ public abstract class ImageType {
     public Anonymous_37__695() {}
 
     internal override int toBufferedImageType() {
-      return global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_BYTE_GRAY;
+      return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY;
     }
   }
 
@@ -58,7 +58,7 @@ public abstract class ImageType {
     public Anonymous_47__524() {}
 
     internal override int toBufferedImageType() {
-      return global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB;
+      return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB;
     }
   }
 
@@ -66,7 +66,7 @@ public abstract class ImageType {
     public Anonymous_57__347() {}
 
     internal override int toBufferedImageType() {
-      return global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB;
+      return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB;
     }
   }
 
@@ -74,7 +74,7 @@ public abstract class ImageType {
     public Anonymous_67__177() {}
 
     internal override int toBufferedImageType() {
-      return global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_3BYTE_BGR;
+      return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR;
     }
   }
 

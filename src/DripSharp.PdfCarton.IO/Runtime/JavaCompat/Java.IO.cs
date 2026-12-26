@@ -6,6 +6,7 @@
 // are not a second AST and contain no destination-product behavior.
 #nullable enable
 
+using DripSharp.PdfCarton.IO;
 using System;
 using System.Buffers;
 using System.Collections;
@@ -684,209 +685,6 @@ internal sealed class JavaRandomAccessFile : IDisposable
     }
 }
 
-public abstract class JavaInputStream : Stream, IDisposable
-{
-    private bool disposeDispatching;
-
-    internal abstract int Read();
-
-    internal virtual int ReadBytes(byte[] buffer) => ReadBytes(buffer, 0, buffer.Length);
-
-    internal virtual int ReadBytes(byte[] buffer, int offset, int count)
-    {
-        ArgumentNullException.ThrowIfNull(buffer);
-        if (offset < 0 || count < 0 || offset > buffer.Length - count)
-            throw new IndexOutOfRangeException();
-        if (count == 0) return 0;
-        var first = Read();
-        if (first < 0) return -1;
-        buffer[offset] = unchecked((byte)first);
-        var copied = 1;
-        while (copied < count)
-        {
-            int next;
-            // InputStream's default bulk read treats an IOException after the
-            // first byte as a short read; failure on the first byte propagates.
-            try { next = Read(); }
-            catch (IOException) { break; }
-            if (next < 0) break;
-            buffer[offset + copied++] = unchecked((byte)next);
-        }
-        return copied;
-    }
-
-    internal virtual int Available() => 0;
-    internal virtual long Skip(long count)
-    {
-        if (count <= 0) return 0;
-        var skipped = 0L;
-        while (skipped < count && Read() >= 0) skipped++;
-        return skipped;
-    }
-    internal virtual void Mark(int readLimit) => _ = readLimit;
-    internal virtual void Reset() =>
-        throw new IOException("mark/reset is not supported by this input stream.");
-    internal virtual bool MarkSupported() => false;
-    public override bool CanRead => true;
-    public override bool CanSeek => false;
-    public override bool CanWrite => false;
-    public override long Length => throw new NotSupportedException();
-    public override long Position
-    {
-        get => throw new NotSupportedException();
-        set => throw new NotSupportedException();
-    }
-
-    public override int Read(byte[] buffer, int offset, int count)
-    {
-        JavaCompat.CheckStreamRange(buffer, offset, count);
-        return Math.Max(0, ReadBytes(buffer, offset, count));
-    }
-
-    public override int ReadByte() => Read();
-    public override void Flush() { }
-    public new virtual void Dispose()
-    {
-        if (disposeDispatching)
-        {
-            base.Dispose();
-            return;
-        }
-        disposeDispatching = true;
-        try
-        {
-            base.Dispose();
-        }
-        finally
-        {
-            disposeDispatching = false;
-        }
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing && !disposeDispatching)
-        {
-            disposeDispatching = true;
-            try
-            {
-                Dispose();
-            }
-            finally
-            {
-                disposeDispatching = false;
-            }
-        }
-        base.Dispose(disposing);
-    }
-
-    void IDisposable.Dispose() => Dispose();
-    public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
-    public override void SetLength(long value) => throw new NotSupportedException();
-    public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
-}
-
-public class JavaFilterInputStream : JavaInputStream
-{
-    protected readonly Stream @in;
-
-    protected JavaFilterInputStream(Stream input) =>
-        @in = input ?? throw new ArgumentNullException(nameof(input));
-
-    internal override int Read() => @in.ReadByte();
-
-    internal override int ReadBytes(byte[] buffer, int offset, int count) =>
-        JavaCompat.InputStreamRead(@in, buffer, offset, count);
-
-    internal override int Available() =>
-        @in.CanSeek ? checked((int)Math.Min(int.MaxValue, @in.Length - @in.Position)) : 0;
-
-    internal override long Skip(long count)
-    {
-        if (count <= 0) return 0;
-        if (@in.CanSeek)
-        {
-            var original = @in.Position;
-            @in.Position = Math.Min(@in.Length, original + count);
-            return @in.Position - original;
-        }
-        return base.Skip(count);
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing) ((IDisposable)@in).Dispose();
-        base.Dispose(disposing);
-    }
-}
-
-public abstract class JavaOutputStream : Stream, IDisposable
-{
-    private bool disposeDispatching;
-
-    internal abstract void Write(int value);
-
-    internal virtual void Write(byte[] buffer) => Write(buffer, 0, buffer.Length);
-
-    public override bool CanRead => false;
-    public override bool CanSeek => false;
-    public override bool CanWrite => true;
-    public override long Length => throw new NotSupportedException();
-    public override long Position
-    {
-        get => throw new NotSupportedException();
-        set => throw new NotSupportedException();
-    }
-
-    public override void Write(byte[] buffer, int offset, int count)
-    {
-        JavaCompat.CheckStreamRange(buffer, offset, count);
-        for (var index = 0; index < count; index++) Write(buffer[offset + index]);
-    }
-
-    public override void WriteByte(byte value) => Write(value);
-    public override void Flush() { }
-    public new virtual void Dispose()
-    {
-        if (disposeDispatching)
-        {
-            base.Dispose();
-            return;
-        }
-        disposeDispatching = true;
-        try
-        {
-            base.Dispose();
-        }
-        finally
-        {
-            disposeDispatching = false;
-        }
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing && !disposeDispatching)
-        {
-            disposeDispatching = true;
-            try
-            {
-                Dispose();
-            }
-            finally
-            {
-                disposeDispatching = false;
-            }
-        }
-        base.Dispose(disposing);
-    }
-
-    void IDisposable.Dispose() => Dispose();
-    public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
-    public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
-    public override void SetLength(long value) => throw new NotSupportedException();
-}
-
 internal class JavaByteArrayOutputStream : MemoryStream, IDisposable
 {
     private bool disposeDispatching;
@@ -1046,48 +844,6 @@ internal sealed class JavaSequenceInputStream : Stream
             }
         }
         base.Dispose(disposing);
-    }
-}
-
-public class JavaFilterOutputStream : JavaOutputStream
-{
-    protected readonly Stream @out;
-    private bool closed;
-
-    public JavaFilterOutputStream(Stream output) => @out = output;
-    public override bool CanWrite => @out.CanWrite;
-    internal override void Write(int value) => @out.WriteByte(unchecked((byte)value));
-    public override void Write(byte[] buffer, int offset, int count) =>
-        base.Write(buffer, offset, count);
-    public override void Flush() => @out.Flush();
-
-    public override void Dispose()
-    {
-        if (closed) return;
-        closed = true;
-        Exception? flushFailure = null;
-        try
-        {
-            Flush();
-        }
-        catch (Exception failure)
-        {
-            flushFailure = failure;
-            throw;
-        }
-        finally
-        {
-            try { ((IDisposable)@out).Dispose(); }
-            catch (Exception closeFailure)
-            {
-                // FilterOutputStream gives the close failure precedence over
-                // a flush failure, retaining the latter as suppressed.
-                if (flushFailure is not null && !ReferenceEquals(closeFailure, flushFailure))
-                    JavaCompat.AddSuppressed(closeFailure, flushFailure);
-                throw;
-            }
-            base.Dispose();
-        }
     }
 }
 
@@ -1305,12 +1061,12 @@ internal static partial class JavaCompat
 
     internal static void OutputStreamWrite(Stream stream, byte[] values)
     {
-        if (stream is JavaOutputStream java) java.Write(values);
+        if (stream is OutputStream java) java.Write(values);
         else OutputStreamWrite(stream, values, 0, values.Length);
     }
     internal static void OutputStreamWrite(Stream stream, byte[] values, int offset, int count)
     {
-        if (stream is JavaOutputStream java)
+        if (stream is OutputStream java)
         {
             java.Write(values, offset, count);
             return;
@@ -1361,11 +1117,11 @@ internal static partial class JavaCompat
     }
     internal static int InputStreamRead(Stream stream) => stream.ReadByte();
     internal static int InputStreamRead(Stream stream, byte[] values) =>
-        stream is JavaInputStream java ? java.ReadBytes(values) : InputStreamRead(stream, values, 0, values.Length);
+        stream is InputStream java ? java.ReadBytes(values) : InputStreamRead(stream, values, 0, values.Length);
     internal static int InputStreamRead(Stream stream, byte[] values, int offset, int count)
     {
         ArgumentNullException.ThrowIfNull(stream);
-        if (stream is JavaInputStream java) return java.ReadBytes(values, offset, count);
+        if (stream is InputStream java) return java.ReadBytes(values, offset, count);
         ArgumentNullException.ThrowIfNull(values);
         if (offset < 0 || count < 0 || offset > values.Length - count)
             throw new IndexOutOfRangeException();

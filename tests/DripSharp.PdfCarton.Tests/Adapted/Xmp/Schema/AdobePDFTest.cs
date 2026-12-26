@@ -18,7 +18,7 @@ public class AdobePDFTest {
   }
 
   internal virtual void testElementValue(string property,
-    global::DripSharp.PdfCarton.Xmp.Type.PropertyType type, string value) {
+    global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, string value) {
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester xmpSchemaTester
       = new global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester(this.metadata, this.schema,
       this.schemaClass, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", property),
@@ -27,7 +27,7 @@ public class AdobePDFTest {
   }
 
   internal virtual void testElementProperty(string property,
-    global::DripSharp.PdfCarton.Xmp.Type.PropertyType type, string value) {
+    global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, string value) {
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester xmpSchemaTester
       = new global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester(this.metadata, this.schema,
       this.schemaClass, global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", property),
@@ -37,11 +37,11 @@ public class AdobePDFTest {
 
   internal static global::System.Collections.Generic.IEnumerable<object[]> initializeParameters() {
     return global::DripSharp.Runtime.JavaCompat.StreamOf(new object[] { "Keywords",
-        global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Type.Types.Text),
+        global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text),
       "kw1 kw2 kw3" }, new object[] { "PDFVersion",
-        global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Type.Types.Text),
+        global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text),
       "1.4" }, new object[] { "Producer",
-        global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Type.Types.Text),
+        global::DripSharp.PdfCarton.Xmp.Schema.XMPSchemaTester.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text),
       "testcase" });
   }
 
@@ -80,7 +80,7 @@ public class AdobePDFTest {
     global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
       = metadata2.CreateAndAddPDFAIdentificationSchema();
     string conformance = "kiohiohiohiohio";
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException>(()
+    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException>(()
       => {
         pdfaid.SetConformance(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
         conformance));
@@ -92,7 +92,7 @@ public class AdobePDFTest {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Type.PropertyType>(row[1]),
+        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.PropertyType>(row[1]),
         global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[2]) };
     }
   }
@@ -102,7 +102,7 @@ public class AdobePDFTest {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[0]),
-        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Type.PropertyType>(row[1]),
+        global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<global::DripSharp.PdfCarton.Xmp.Types.PropertyType>(row[1]),
         global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<string>(row[2]) };
     }
   }
@@ -119,7 +119,7 @@ public class AdobePDFTest {
   [Xunit.Theory]
   [Xunit.MemberData(nameof(__Data_72360d4ff6f4ddb2))]
   public void __Upstream_1084695039_d73afb776a94e59c(string property,
-    global::DripSharp.PdfCarton.Xmp.Type.PropertyType type, string value) {
+    global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, string value) {
     this.initMetadata();
     try {
       this.testElementProperty(property, type, value);
@@ -130,7 +130,7 @@ public class AdobePDFTest {
   [Xunit.Theory]
   [Xunit.MemberData(nameof(__Data_7a27442fa6395e6e))]
   public void __Upstream_2596523399_347caddb44c68241(string property,
-    global::DripSharp.PdfCarton.Xmp.Type.PropertyType type, string value) {
+    global::DripSharp.PdfCarton.Xmp.Types.PropertyType type, string value) {
     this.initMetadata();
     try {
       this.testElementValue(property, type, value);

@@ -14,12 +14,12 @@ public class FontValidationProcess : global::DripSharp.PdfCarton.Preflight.Proce
     if (vPath.IsEmpty()) {
       return;
     }
-    if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.PDFont)))) {
+    if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.Font.PDFont)))) {
       context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsInvalidData,
         "Font validation process needs at least one PDFont object"));
     } else {
-      global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font
-        = (global::DripSharp.PdfCarton.Pdmodel.Font.PDFont)(vPath.Peek()!);
+      global::DripSharp.PdfCarton.PdModel.Font.PDFont font
+        = (global::DripSharp.PdfCarton.PdModel.Font.PDFont)(vPath.Peek()!);
       var fontContainer = context.GetFontContainer(font.GetCOSObject());
       if ((fontContainer == default!)) {
         var validator = this.GetFontValidator(context, font);
@@ -31,24 +31,24 @@ public class FontValidationProcess : global::DripSharp.PdfCarton.Preflight.Proce
   }
 
   protected internal virtual global::DripSharp.PdfCarton.Preflight.Font.IFontValidator GetFontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font) {
+    global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
     string subtype = font.GetSubType();
     if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConstants.FontDictionaryValueTruetype,
       subtype)) {
       return new global::DripSharp.PdfCarton.Preflight.Font.TrueTypeFontValidator(context,
-        (global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont)(font!));
+        (global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont)(font!));
     }
     if ((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConstants.FontDictionaryValueMmtype,
       subtype)
       || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConstants.FontDictionaryValueType1,
       subtype))) {
       return new global::DripSharp.PdfCarton.Preflight.Font.Type1FontValidator(context,
-        (global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont)(font!));
+        (global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont)(font!));
     }
     if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConstants.FontDictionaryValueType3,
       subtype)) {
       return new global::DripSharp.PdfCarton.Preflight.Font.Type3FontValidator(context,
-        (global::DripSharp.PdfCarton.Pdmodel.Font.PDType3Font)(font!));
+        (global::DripSharp.PdfCarton.PdModel.Font.PDType3Font)(font!));
     }
     if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConstants.FontDictionaryValueComposite,
       subtype)) {

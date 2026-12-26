@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.IO;
 
-public class RandomAccessInputStream : global::DripSharp.Runtime.JavaInputStream {
+public class RandomAccessInputStream : global::DripSharp.PdfCarton.IO.InputStream {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
   private readonly global::DripSharp.PdfCarton.IO.RandomAccessRead input = null!;

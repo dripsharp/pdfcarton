@@ -113,13 +113,13 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
 
   private int __field_endPage;
 
-  private global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem startBookmark;
+  private global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem startBookmark;
 
   private int startBookmarkPageNumber;
 
   private int endBookmarkPageNumber;
 
-  private global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem endBookmark;
+  private global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem endBookmark;
 
   private bool suppressDuplicateOverlappingText;
 
@@ -139,9 +139,9 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
 
   private float averageCharTolerance;
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle> beadRectangles;
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDRectangle> beadRectangles;
 
-  private readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent> currentMarkedContents;
+  private readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent> currentMarkedContents;
 
   private bool firstActualTextPosition;
 
@@ -156,7 +156,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
   private readonly global::System.Collections.Generic.Stack<global::DripSharp.PdfCarton.Text.GlyphPositions> spareGlyphPositions
     = new global::System.Collections.Generic.Stack<global::DripSharp.PdfCarton.Text.GlyphPositions>();
 
-  protected internal global::DripSharp.PdfCarton.Pdmodel.PDDocument Document = null!;
+  protected internal global::DripSharp.PdfCarton.PdModel.PDDocument Document = null!;
 
   protected internal global::System.IO.TextWriter Output = null!;
 
@@ -189,7 +189,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     this.averageCharTolerance = 0.3F;
     this.beadRectangles = default!;
     this.currentMarkedContents
-      = new global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent>();
+      = new global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent>();
     this.firstActualTextPosition = false;
     this.actualText = default!;
     this.CharactersByArticle
@@ -198,12 +198,12 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       global::DripSharp.PdfCarton.Text.GlyphPositions>();
     this.listOfPatterns = default!;
 
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Markedcontent.BeginMarkedContentSequenceWithProperties(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Markedcontent.BeginMarkedContentSequence(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Markedcontent.EndMarkedContentSequence(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.BeginMarkedContentSequenceWithProperties(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.BeginMarkedContentSequence(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.EndMarkedContentSequence(this));
   }
 
-  public virtual string GetText(global::DripSharp.PdfCarton.Pdmodel.PDDocument doc) {
+  public virtual string GetText(global::DripSharp.PdfCarton.PdModel.PDDocument doc) {
     global::System.IO.StringWriter outputStream = new global::System.IO.StringWriter();
     this.WriteText(doc, outputStream);
     return outputStream.ToString();
@@ -216,7 +216,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     this.characterListMapping.Clear();
   }
 
-  public virtual void WriteText(global::DripSharp.PdfCarton.Pdmodel.PDDocument doc,
+  public virtual void WriteText(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::System.IO.TextWriter outputStream) {
     this.resetEngine();
     this.Document = doc;
@@ -232,17 +232,17 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     this.EndDocument(this.Document);
   }
 
-  protected internal virtual void ProcessPages(global::DripSharp.PdfCarton.Pdmodel.PDPageTree pages) {
-    global::DripSharp.PdfCarton.Pdmodel.PDPage startBookmarkPage = ((this.startBookmark == default!)
-      ? (global::DripSharp.PdfCarton.Pdmodel.PDPage)(default!)
+  protected internal virtual void ProcessPages(global::DripSharp.PdfCarton.PdModel.PDPageTree pages) {
+    global::DripSharp.PdfCarton.PdModel.PDPage startBookmarkPage = ((this.startBookmark == default!)
+      ? (global::DripSharp.PdfCarton.PdModel.PDPage)(default!)
       : this.startBookmark.FindDestinationPage(this.Document));
     if ((startBookmarkPage != default!)) {
       this.startBookmarkPageNumber = unchecked((pages.IndexOf(startBookmarkPage) + 1));
     } else {
       this.startBookmarkPageNumber = unchecked(-1);
     }
-    global::DripSharp.PdfCarton.Pdmodel.PDPage endBookmarkPage = ((this.endBookmark == default!)
-      ? (global::DripSharp.PdfCarton.Pdmodel.PDPage)(default!)
+    global::DripSharp.PdfCarton.PdModel.PDPage endBookmarkPage = ((this.endBookmark == default!)
+      ? (global::DripSharp.PdfCarton.PdModel.PDPage)(default!)
       : this.endBookmark.FindDestinationPage(this.Document));
     if ((endBookmarkPage != default!)) {
       this.endBookmarkPageNumber = unchecked((pages.IndexOf(endBookmarkPage) + 1));
@@ -255,7 +255,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       this.startBookmarkPageNumber = 0;
       this.endBookmarkPageNumber = 0;
     }
-    foreach (global::DripSharp.PdfCarton.Pdmodel.PDPage page in pages) {
+    foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in pages) {
       if (page.HasContents()) {
         this.ProcessPage(page);
       }
@@ -263,11 +263,11 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     }
   }
 
-  protected internal virtual void StartDocument(global::DripSharp.PdfCarton.Pdmodel.PDDocument document) {}
+  protected internal virtual void StartDocument(global::DripSharp.PdfCarton.PdModel.PDDocument document) {}
 
-  protected internal virtual void EndDocument(global::DripSharp.PdfCarton.Pdmodel.PDDocument document) {}
+  protected internal virtual void EndDocument(global::DripSharp.PdfCarton.PdModel.PDDocument document) {}
 
-  public override void ProcessPage(global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+  public override void ProcessPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
     using global::DripSharp.PdfCarton.PageBudget.Scope budget
       = global::DripSharp.PdfCarton.PageBudget.Begin();
     if (((((this.currentPageNo >= this.__field_startPage) && (this.currentPageNo
@@ -314,23 +314,23 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     }
   }
 
-  private void fillBeadRectangles(global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Interactive.Pagenavigation.PDThreadBead> threadBeads
+  private void fillBeadRectangles(global::DripSharp.PdfCarton.PdModel.PDPage page) {
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead> threadBeads
       = page.GetThreadBeads();
     this.beadRectangles
-      = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle>(global::DripSharp.Runtime.JavaCompat.CollectionCount(threadBeads));
-    foreach (global::DripSharp.PdfCarton.Pdmodel.Interactive.Pagenavigation.PDThreadBead bead in threadBeads) {
+      = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDRectangle>(global::DripSharp.Runtime.JavaCompat.CollectionCount(threadBeads));
+    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead bead in threadBeads) {
       if (((bead == default!) || (bead.GetRectangle() == default!))) {
         global::DripSharp.Runtime.JavaCompat.Add(this.beadRectangles, default!);
         continue;
       }
-      global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle rect = bead.GetRectangle();
-      global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle mediaBox = page.GetMediaBox();
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = bead.GetRectangle();
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = page.GetMediaBox();
       float upperRightY = (mediaBox.GetUpperRightY() - rect.GetLowerLeftY());
       float lowerLeftY = (mediaBox.GetUpperRightY() - rect.GetUpperRightY());
       rect.SetLowerLeftY(lowerLeftY);
       rect.SetUpperRightY(upperRightY);
-      global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle cropBox = page.GetCropBox();
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox = page.GetCropBox();
       if (((global::DripSharp.Runtime.JavaCompat.CompareFloat(cropBox.GetLowerLeftX(), (float)(0))
         != 0) || (global::DripSharp.Runtime.JavaCompat.CompareFloat(cropBox.GetLowerLeftY(),
         (float)(0)) != 0))) {
@@ -355,9 +355,9 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     (this.Output).Write(this.GetArticleEnd());
   }
 
-  protected internal virtual void StartPage(global::DripSharp.PdfCarton.Pdmodel.PDPage page) {}
+  protected internal virtual void StartPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {}
 
-  protected internal virtual void EndPage(global::DripSharp.PdfCarton.Pdmodel.PDPage page) {}
+  protected internal virtual void EndPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {}
 
   private const float END_OF_LAST_TEXT_X_RESET_VALUE = unchecked(-1);
 
@@ -616,8 +616,8 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
 
   public override void BeginMarkedContentSequence(global::DripSharp.PdfCarton.Cos.COSName tag,
     global::DripSharp.PdfCarton.Cos.COSDictionary properties) {
-    global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent markedContent
-      = global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent.Create(tag,
+    global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent markedContent
+      = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent.Create(tag,
       properties);
     global::DripSharp.Runtime.JavaCompat.DequePush(this.currentMarkedContents, markedContent);
     this.actualText = markedContent.GetActualText();
@@ -630,7 +630,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
   }
 
   public override void EndMarkedContentSequence() {
-    global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent markedContent
+    global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent markedContent
       = global::DripSharp.Runtime.JavaCompat.DequePeek(this.currentMarkedContents);
     if ((markedContent != default!)) {
       if ((markedContent.GetActualText() != default!)) {
@@ -680,7 +680,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
         for (int i = 0;
           ((i < global::DripSharp.Runtime.JavaCompat.CollectionCount(this.beadRectangles))
           && (foundArticleDivisionIndex == unchecked(-1))); i++) {
-          global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle rect
+          global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
             = global::DripSharp.Runtime.JavaCompat.ListGet(this.beadRectangles, i);
           if ((rect != default!)) {
             if (rect.Contains(x, y)) {
@@ -823,19 +823,19 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     this.shouldSeparateByBeads = aShouldSeparateByBeads;
   }
 
-  public virtual global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem GetEndBookmark() {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem GetEndBookmark() {
     return this.endBookmark;
   }
 
-  public virtual void SetEndBookmark(global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem aEndBookmark) {
+  public virtual void SetEndBookmark(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem aEndBookmark) {
     this.endBookmark = aEndBookmark;
   }
 
-  public virtual global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem GetStartBookmark() {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem GetStartBookmark() {
     return this.startBookmark;
   }
 
-  public virtual void SetStartBookmark(global::DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline.PDOutlineItem aStartBookmark) {
+  public virtual void SetStartBookmark(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem aStartBookmark) {
     this.startBookmark = aStartBookmark;
   }
 

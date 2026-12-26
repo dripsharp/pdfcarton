@@ -16,7 +16,7 @@ public class PreflightContext : global::System.IDisposable {
 
   private global::DripSharp.PdfCarton.Preflight.PreflightDocument document = default!;
 
-  private global::DripSharp.PdfCarton.Pdfparser.XrefTrailerResolver xrefTrailerResolver = null!;
+  private global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver xrefTrailerResolver = null!;
 
   private global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper iccProfileWrapper
     = default!;
@@ -30,8 +30,8 @@ public class PreflightContext : global::System.IDisposable {
   private global::DripSharp.PdfCarton.Preflight.PreflightPath validationPath
     = new global::DripSharp.PdfCarton.Preflight.PreflightPath();
 
-  private readonly global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> processedSet
-    = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable>();
+  private readonly global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> processedSet
+    = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>();
 
   private int? currentPageNumber = default!;
 
@@ -57,11 +57,11 @@ public class PreflightContext : global::System.IDisposable {
     return this.document;
   }
 
-  public virtual global::DripSharp.PdfCarton.Pdfparser.XrefTrailerResolver GetXrefTrailerResolver() {
+  public virtual global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver GetXrefTrailerResolver() {
     return this.xrefTrailerResolver;
   }
 
-  public virtual void SetXrefTrailerResolver(global::DripSharp.PdfCarton.Pdfparser.XrefTrailerResolver xrefTrailerResolver) {
+  public virtual void SetXrefTrailerResolver(global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver xrefTrailerResolver) {
     this.xrefTrailerResolver = xrefTrailerResolver;
   }
 
@@ -140,11 +140,11 @@ public class PreflightContext : global::System.IDisposable {
     return this.fileLen;
   }
 
-  public virtual void AddToProcessedSet(global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable cos) {
+  public virtual void AddToProcessedSet(global::DripSharp.PdfCarton.PdModel.Common.COSObjectable cos) {
     this.processedSet.Add(cos);
   }
 
-  public virtual bool IsInProcessedSet(global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable cos) {
+  public virtual bool IsInProcessedSet(global::DripSharp.PdfCarton.PdModel.Common.COSObjectable cos) {
     return global::DripSharp.Runtime.JavaCompat.CollectionContains(this.processedSet, cos);
   }
 }

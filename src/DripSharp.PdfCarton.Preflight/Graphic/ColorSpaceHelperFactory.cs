@@ -10,7 +10,7 @@ namespace DripSharp.PdfCarton.Preflight.Graphic;
 
 public class ColorSpaceHelperFactory {
   public virtual global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelper GetColorSpaceHelper(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace cs,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace cs,
     global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory.ColorSpaceRestriction csr) {
     switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(csr)) {
       case 1:

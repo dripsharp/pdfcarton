@@ -72,7 +72,7 @@ internal class RandomAccessReadUnbufferedDataStream
   }
 
   internal sealed class RandomAccessReadNonClosingInputStream
-  : global::DripSharp.Runtime.JavaInputStream {
+  : global::DripSharp.PdfCarton.IO.InputStream {
     internal readonly global::DripSharp.PdfCarton.IO.RandomAccessReadView randomAccessRead = null!;
 
     internal RandomAccessReadNonClosingInputStream(global::DripSharp.PdfCarton.IO.RandomAccessReadView randomAccessRead) {

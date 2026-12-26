@@ -5,14 +5,14 @@ using System.Globalization;
 using System.IO.Compression;
 using System.Runtime.InteropServices;
 using System.Text;
-using DripSharp.PdfCarton.Contentstream.Operator;
+using DripSharp.PdfCarton.ContentStream.Operators;
 using DripSharp.PdfCarton.Cos;
 using DripSharp.PdfCarton.Fonts.Cmap;
 using DripSharp.PdfCarton.IO;
-using DripSharp.PdfCarton.Pdfparser;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Common.Function;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Shading;
+using DripSharp.PdfCarton.PdfParser;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common.Function;
+using DripSharp.PdfCarton.PdModel.Graphics.Shading;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using DripSharp.PdfCarton.Util;
@@ -143,10 +143,10 @@ public sealed class FastPathTests
             }
         var actual = expected.GetPixelSpan().ToArray();
 
-        Compat.PdfCartonAntialiasedFill.Blend(actual, 1024, mask, bounds, color);
+        global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Blend(actual, 1024, mask, bounds, color);
         using (var canvas = new SKCanvas(expected))
         using (var paint = new SKPaint { Color = new SKColor(color), IsAntialias = true })
-            Compat.PdfCartonAntialiasedFill.Draw(canvas, mask, bounds, paint);
+            global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Draw(canvas, mask, bounds, paint);
 
         // Skia rounds differently on ARM, by one at most.
         var tolerance = RuntimeInformation.ProcessArchitecture == Architecture.X64 ? 0 : 1;
@@ -172,13 +172,13 @@ public sealed class FastPathTests
 
         static (int, int, int, int)[] Convert((int R, int G, int B, int A)[] pixels, int width, int height)
         {
-            var source = Compat.PdfCartonFontCompat.CreateBitmap(width, height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            var input = Compat.PdfCartonFontCompat.GetRaster(source);
+            var source = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            var input = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(source);
             input.SetPixels(0, 0, width, height, pixels.SelectMany(p => new[] { p.R, p.G, p.B, p.A }).ToArray());
-            var target = Compat.PdfCartonFontCompat.CreateBitmap(width, height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            var gray = new Compat.JavaColorSpace(Compat.JavaColorSpace.CS_GRAY);
-            new Compat.JavaColorConvertOp(gray).Filter(source, target);
-            var output = Compat.PdfCartonFontCompat.GetRaster(target).GetPixels(0, 0, width, height, null);
+            var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            var gray = new global::DripSharp.PdfCarton.Drawing.ColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY);
+            new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(gray).Filter(source, target);
+            var output = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(target).GetPixels(0, 0, width, height, null);
             return Enumerable.Range(0, width * height)
                 .Select(i => (output[i * 4], output[i * 4 + 1], output[i * 4 + 2], output[i * 4 + 3])).ToArray();
         }
@@ -401,7 +401,7 @@ public sealed class FastPathTests
     {
         public List<Matrix> Matrices { get; } = [];
 
-        protected internal override void ShowGlyph(Matrix textRenderingMatrix, Pdmodel.Font.PDFont font, int code, Vector displacement)
+        protected internal override void ShowGlyph(Matrix textRenderingMatrix, PdModel.Font.PDFont font, int code, Vector displacement)
         {
             Matrices.Add(textRenderingMatrix);
             base.ShowGlyph(textRenderingMatrix, font, code, displacement);
@@ -436,7 +436,7 @@ public sealed class FastPathTests
         {
             using var document = Draw(content, "/XObject<</A 5 0 R/B 6 0 R>>");
             var image = new PDFRenderer(document).RenderImageWithDPI(0, 72);
-            return Compat.PdfCartonFontCompat.GetRaster(image).GetPixels(0, 0, 100, 100, null);
+            return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetPixels(0, 0, 100, 100, null);
         }
     }
 
@@ -476,13 +476,13 @@ public sealed class FastPathTests
         foreach (var special in new[] { -1f, -0f, 1f, 2f, float.NegativeInfinity, float.PositiveInfinity }) Check(special);
 
         static void Check(float value) => Assert.Equal(
-            Compat.PdfCartonFontCompat.ComponentByte(Compat.PdfCartonIccProfileData.SrgbGamma(value)),
-            Compat.PdfCartonIccProfileData.SrgbGammaByte(value));
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ComponentByte(global::DripSharp.PdfCarton.Imaging.IccProfileData.SrgbGamma(value)),
+            global::DripSharp.PdfCarton.Imaging.IccProfileData.SrgbGammaByte(value));
     }
 
     [Theory]
-    [InlineData(Compat.JavaColorSpace.CS_GRAY)]
-    [InlineData(Compat.JavaColorSpace.CS_sRGB)]
+    [InlineData(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY)]
+    [InlineData(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB)]
     public void ByteSamplesConvertAsPackedPixelsDo(int through)
     {
         // Packed pixels do not take the short cut for byte samples.
@@ -492,18 +492,18 @@ public sealed class FastPathTests
             .Select(_ => colors[random.Next(colors.Length)]).SelectMany(c => new[] { c >> 16, c >> 8 & 255, c & 255 }).ToArray();
 
         Assert.Equal(
-            Convert(Compat.PdfCartonFontCompat.TYPE_INT_RGB),
-            Convert(Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR));
+            Convert(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB),
+            Convert(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR));
 
         int[] Convert(int type)
         {
-            var source = Compat.PdfCartonFontCompat.CreateBitmap(64, 64, type);
-            Compat.PdfCartonFontCompat.GetRaster(source).SetPixels(0, 0, 64, 64, pixels);
+            var source = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(64, 64, type);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(source).SetPixels(0, 0, 64, 64, pixels);
             // What was there must be covered, also where it was transparent.
-            var target = Compat.PdfCartonFontCompat.CreateBitmap(64, 64, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            Compat.PdfCartonFontCompat.GetRaster(target).SetPixels(0, 0, 32, 64, Enumerable.Repeat(77, 32 * 64 * 4).ToArray());
-            new Compat.JavaColorConvertOp(new Compat.JavaColorSpace(through)).Filter(source, target);
-            var result = Compat.PdfCartonFontCompat.GetRaster(target).GetPixels(0, 0, 64, 64, null);
+            var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(64, 64, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(target).SetPixels(0, 0, 32, 64, Enumerable.Repeat(77, 32 * 64 * 4).ToArray());
+            new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(new global::DripSharp.PdfCarton.Drawing.ColorSpace(through)).Filter(source, target);
+            var result = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(target).GetPixels(0, 0, 64, 64, null);
             Assert.All(Enumerable.Range(0, 64 * 64), index => Assert.Equal(255, result[index * 4 + 3]));
             return result;
         }
@@ -513,8 +513,8 @@ public sealed class FastPathTests
     public void PackedPixelsReadAndWriteAsTheirSamplesDo()
     {
         var random = new Random(1);
-        var model = Compat.PdfCartonFontCompat.GetColorModel(
-            Compat.PdfCartonFontCompat.CreateBitmap(1, 1, Compat.PdfCartonFontCompat.TYPE_INT_ARGB));
+        var model = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(1, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB));
         var (together, apart) = (model.CreateCompatibleWritableRaster(9, 7), model.CreateCompatibleWritableRaster(9, 7));
         // Values with too many bits must not reach their neighbours.
         var pixels = Enumerable.Range(0, 5 * 4 * 4).Select(_ => random.Next(-50, 600)).ToArray();
@@ -533,15 +533,15 @@ public sealed class FastPathTests
     [InlineData(true)]
     public void SoftMasksScaleTheAlphaOfEveryPixel(bool inverted)
     {
-        var mask = Compat.PdfCartonFontCompat.CreateBitmap(16, 16, Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY);
-        Compat.PdfCartonFontCompat.GetRaster(mask).SetPixels(0, 0, 16, 16, Enumerable.Range(0, 256).ToArray());
+        var mask = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(16, 16, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(mask).SetPixels(0, 0, 16, 16, Enumerable.Range(0, 256).ToArray());
         var dictionary = new COSDictionary();
         dictionary.SetInt(COSName.FunctionType, 2);
         dictionary.SetItem(COSName.Domain, Numbers(0, 1));
         dictionary.SetItem(COSName.C0, Numbers(1));
         dictionary.SetItem(COSName.C1, Numbers(0));
         dictionary.SetInt(COSName.N, 1);
-        var softMask = new SoftMask(new Compat.JavaColor(new SKColor(10, 20, 30, 200)), mask, new SKRect(5, 3, 21, 19),
+        var softMask = new SoftMask(new global::DripSharp.PdfCarton.Drawing.RgbColor(new SKColor(10, 20, 30, 200)), mask, new SKRect(5, 3, 21, 19),
             null, inverted ? PDFunction.Create(dictionary) : null);
         var context = softMask.CreateContext(null, new SKRectI(0, 0, 30, 30), new SKRect(0, 0, 30, 30), SKMatrix.Identity, null);
 

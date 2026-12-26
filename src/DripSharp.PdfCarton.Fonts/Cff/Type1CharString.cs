@@ -17,18 +17,18 @@ public class Type1CharString {
 
   private readonly string glyphName = null!;
 
-  private global::DripSharp.Runtime.JavaPath2D path = default!;
+  private global::DripSharp.PdfCarton.Drawing.Path2D path = default!;
 
   private int width = 0;
 
-  private global::DripSharp.Runtime.JavaPoint2D leftSideBearing = default!;
+  private global::DripSharp.PdfCarton.Drawing.Point2D leftSideBearing = default!;
 
-  private global::DripSharp.Runtime.JavaPoint2D current = default!;
+  private global::DripSharp.PdfCarton.Drawing.Point2D current = default!;
 
   private bool isFlex = false;
 
-  private readonly global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaPoint2D> flexPoints
-    = new global::System.Collections.Generic.List<global::DripSharp.Runtime.JavaPoint2D>();
+  private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Drawing.Point2D> flexPoints
+    = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D>();
 
   private readonly global::System.Collections.Generic.IList<object> type1Sequence
     = new global::System.Collections.Generic.List<object>();
@@ -46,7 +46,7 @@ public class Type1CharString {
     this.font = font;
     this.fontName = fontName;
     this.glyphName = glyphName;
-    this.current = new global::DripSharp.Runtime.JavaPoint2D((float)(0),
+    this.current = new global::DripSharp.PdfCarton.Drawing.Point2D((float)(0),
       (float)(0));
   }
 
@@ -72,7 +72,7 @@ public class Type1CharString {
     return this.width;
   }
 
-  public virtual global::DripSharp.Runtime.JavaPath2D GetPath() {
+  public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetPath() {
     lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
       if ((this.path == default!)) {
         this.render();
@@ -82,8 +82,8 @@ public class Type1CharString {
   }
 
   private void render() {
-    this.path = global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
-    this.leftSideBearing = new global::DripSharp.Runtime.JavaPoint2D((float)(0),
+    this.path = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
+    this.leftSideBearing = new global::DripSharp.PdfCarton.Drawing.Point2D((float)(0),
       (float)(0));
     this.width = 0;
     global::System.Collections.Generic.IList<global::System.IConvertible> numbers
@@ -116,7 +116,7 @@ public class Type1CharString {
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
           if (this.isFlex) {
             global::DripSharp.Runtime.JavaCompat.Add(this.flexPoints,
-              new global::DripSharp.Runtime.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+              new global::DripSharp.PdfCarton.Drawing.Point2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               0), global::System.Globalization.CultureInfo.InvariantCulture),
               global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               1), global::System.Globalization.CultureInfo.InvariantCulture)));
@@ -130,7 +130,7 @@ public class Type1CharString {
         if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
           if (this.isFlex) {
             global::DripSharp.Runtime.JavaCompat.Add(this.flexPoints,
-              new global::DripSharp.Runtime.JavaPoint2D(0.0F,
+              new global::DripSharp.PdfCarton.Drawing.Point2D(0.0F,
               global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               0), global::System.Globalization.CultureInfo.InvariantCulture)));
           } else {
@@ -143,7 +143,7 @@ public class Type1CharString {
         if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(numbers)) {
           if (this.isFlex) {
             global::DripSharp.Runtime.JavaCompat.Add(this.flexPoints,
-              new global::DripSharp.Runtime.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+              new global::DripSharp.PdfCarton.Drawing.Point2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
               0), global::System.Globalization.CultureInfo.InvariantCulture), 0.0F));
           } else {
             this.rmoveTo(global::DripSharp.Runtime.JavaCompat.ListGet(numbers, 0),
@@ -183,7 +183,7 @@ public class Type1CharString {
       case 15:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 3)) {
           this.leftSideBearing
-            = new global::DripSharp.Runtime.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            = new global::DripSharp.PdfCarton.Drawing.Point2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             0), global::System.Globalization.CultureInfo.InvariantCulture),
             global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             1), global::System.Globalization.CultureInfo.InvariantCulture));
@@ -196,7 +196,7 @@ public class Type1CharString {
       case 20:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 2)) {
           this.leftSideBearing
-            = new global::DripSharp.Runtime.JavaPoint2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
+            = new global::DripSharp.PdfCarton.Drawing.Point2D(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
             0), global::System.Globalization.CultureInfo.InvariantCulture), (float)(0));
           this.width
             = global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
@@ -298,25 +298,25 @@ public class Type1CharString {
           this.fontName), ", glyph "), this.glyphName), ", command "), this.commandCount)));
         return;
       }
-      global::DripSharp.Runtime.JavaPoint2D reference
+      global::DripSharp.PdfCarton.Drawing.Point2D reference
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 0);
       reference.SetLocation((this.current.X + reference.X), (this.current.Y + reference.Y));
-      global::DripSharp.Runtime.JavaPoint2D first
+      global::DripSharp.PdfCarton.Drawing.Point2D first
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 1);
       first.SetLocation((reference.X + first.X), (reference.Y + first.Y));
       first.SetLocation((first.X - this.current.X), (first.Y - this.current.Y));
-      global::DripSharp.Runtime.JavaPoint2D p1
+      global::DripSharp.PdfCarton.Drawing.Point2D p1
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 1);
-      global::DripSharp.Runtime.JavaPoint2D p2
+      global::DripSharp.PdfCarton.Drawing.Point2D p2
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 2);
-      global::DripSharp.Runtime.JavaPoint2D p3
+      global::DripSharp.PdfCarton.Drawing.Point2D p3
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 3);
       this.rrcurveTo(p1.X, p1.Y, p2.X, p2.Y, p3.X, p3.Y);
-      global::DripSharp.Runtime.JavaPoint2D p4
+      global::DripSharp.PdfCarton.Drawing.Point2D p4
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 4);
-      global::DripSharp.Runtime.JavaPoint2D p5
+      global::DripSharp.PdfCarton.Drawing.Point2D p5
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 5);
-      global::DripSharp.Runtime.JavaPoint2D p6
+      global::DripSharp.PdfCarton.Drawing.Point2D p6
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.flexPoints, 6);
       this.rrcurveTo(p4.X, p4.Y, p5.X, p5.Y, p6.X, p6.Y);
       (this.flexPoints).Clear();
@@ -336,7 +336,7 @@ public class Type1CharString {
       global::System.Globalization.CultureInfo.InvariantCulture));
     float y = ((float)(this.current.Y) + global::System.Convert.ToSingle(dy,
       global::System.Globalization.CultureInfo.InvariantCulture));
-    global::DripSharp.Runtime.PdfCartonPaths.MoveTo(this.path, x, y);
+    global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(this.path, x, y);
     this.current.SetLocation(x, y);
   }
 
@@ -345,14 +345,14 @@ public class Type1CharString {
       global::System.Globalization.CultureInfo.InvariantCulture));
     float y = ((float)(this.current.Y) + global::System.Convert.ToSingle(dy,
       global::System.Globalization.CultureInfo.InvariantCulture));
-    if ((global::DripSharp.Runtime.PdfCartonPaths.CurrentPoint(this.path)
+    if ((global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(this.path)
       == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("rlineTo without initial moveTo in font ",
         this.fontName), ", glyph "), this.glyphName)));
-      global::DripSharp.Runtime.PdfCartonPaths.MoveTo(this.path, x, y);
+      global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(this.path, x, y);
     } else {
-      global::DripSharp.Runtime.PdfCartonPaths.LineTo(this.path, x, y);
+      global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(this.path, x, y);
     }
     this.current.SetLocation(x, y);
   }
@@ -372,29 +372,29 @@ public class Type1CharString {
       global::System.Globalization.CultureInfo.InvariantCulture));
     float y3 = (y2 + global::System.Convert.ToSingle(dy3,
       global::System.Globalization.CultureInfo.InvariantCulture));
-    if ((global::DripSharp.Runtime.PdfCartonPaths.CurrentPoint(this.path)
+    if ((global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(this.path)
       == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("rrcurveTo without initial moveTo in font ",
         this.fontName), ", glyph "), this.glyphName)));
-      global::DripSharp.Runtime.PdfCartonPaths.MoveTo(this.path, x3, y3);
+      global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(this.path, x3, y3);
     } else {
-      global::DripSharp.Runtime.PdfCartonPaths.CurveTo(this.path, x1, y1, x2,
+      global::DripSharp.PdfCarton.Drawing.PathHelpers.CurveTo(this.path, x1, y1, x2,
         y2, x3, y3);
     }
     this.current.SetLocation(x3, y3);
   }
 
   private void closeCharString1Path() {
-    if ((global::DripSharp.Runtime.PdfCartonPaths.CurrentPoint(this.path)
+    if ((global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(this.path)
       == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("closepath without initial moveTo in font ",
         this.fontName), ", glyph "), this.glyphName)));
     } else {
-      global::DripSharp.Runtime.PdfCartonPaths.Close(this.path);
+      global::DripSharp.PdfCarton.Drawing.PathHelpers.Close(this.path);
     }
-    global::DripSharp.Runtime.PdfCartonPaths.MoveTo(this.path, this.current.X,
+    global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(this.path, this.current.X,
       this.current.Y);
   }
 
@@ -402,12 +402,12 @@ public class Type1CharString {
     global::System.IConvertible ady, global::System.IConvertible bchar,
     global::System.IConvertible achar) {
     string baseName
-      = global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.Instance.GetName(global::DripSharp.Runtime.JavaCompat.NumberIntValue(bchar));
+      = global::DripSharp.PdfCarton.Fonts.Encodings.StandardEncoding.Instance.GetName(global::DripSharp.Runtime.JavaCompat.NumberIntValue(bchar));
     try {
       global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString @base
         = this.font.GetType1CharString(baseName);
-      global::DripSharp.Runtime.PdfCartonPaths.AppendPath(this.path,
-        global::DripSharp.Runtime.PdfCartonPaths.PathIterator(@base.GetPath(),
+      global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(this.path,
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(@base.GetPath(),
         (global::SkiaSharp.SKMatrix)default!), false);
     } catch (global::System.IO.IOException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
@@ -416,11 +416,11 @@ public class Type1CharString {
         this.glyphName), " of font "), this.fontName)));
     }
     string accentName
-      = global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.Instance.GetName(global::DripSharp.Runtime.JavaCompat.NumberIntValue(achar));
+      = global::DripSharp.PdfCarton.Fonts.Encodings.StandardEncoding.Instance.GetName(global::DripSharp.Runtime.JavaCompat.NumberIntValue(achar));
     try {
       global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString accent
         = this.font.GetType1CharString(accentName);
-      global::DripSharp.Runtime.JavaPath2D accentPath = accent.GetPath();
+      global::DripSharp.PdfCarton.Drawing.Path2D accentPath = accent.GetPath();
       if ((this.path == accentPath)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Path for ",
@@ -428,15 +428,15 @@ public class Type1CharString {
         return;
       }
       global::SkiaSharp.SKMatrix at
-        = global::DripSharp.Runtime.PdfCartonPaths.Translation(((this.leftSideBearing.X
+        = global::DripSharp.PdfCarton.Drawing.PathHelpers.Translation(((this.leftSideBearing.X
         + global::System.Convert.ToSingle(adx,
         global::System.Globalization.CultureInfo.InvariantCulture))
         - global::System.Convert.ToSingle(asb,
         global::System.Globalization.CultureInfo.InvariantCulture)), (this.leftSideBearing.Y
         + global::System.Convert.ToSingle(ady,
         global::System.Globalization.CultureInfo.InvariantCulture)));
-      global::DripSharp.Runtime.PdfCartonPaths.AppendPath(this.path,
-        global::DripSharp.Runtime.PdfCartonPaths.PathIterator(accentPath, at),
+      global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(this.path,
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(accentPath, at),
         false);
     } catch (global::System.IO.IOException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,

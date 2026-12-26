@@ -15,14 +15,14 @@ public class BidiTest {
 
   private const string ENCODING = "UTF-8";
 
-  private global::DripSharp.PdfCarton.Pdmodel.PDDocument document = null!;
+  private global::DripSharp.PdfCarton.PdModel.PDDocument document = null!;
 
   private global::DripSharp.PdfCarton.Text.PDFTextStripper stripper = null!;
 
   internal virtual void setUp() {
     global::DripSharp.Runtime.JavaCompat.CreateDirectories(global::DripSharp.Runtime.JavaCompat.FileToPath(global::DripSharp.PdfCarton.Text.BidiTest.OUT_DIR));
     this.document
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
       new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Text.BidiTest.IN_DIR,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",

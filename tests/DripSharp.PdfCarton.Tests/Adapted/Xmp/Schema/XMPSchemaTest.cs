@@ -42,24 +42,24 @@ public class XMPSchemaTest {
   internal virtual void testArrayList() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata meta
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty newSeq
+    global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty newSeq
       = meta.GetTypeMapping().CreateArrayProperty((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "nsSchem"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "seqType"),
-      global::DripSharp.PdfCarton.Xmp.Type.Cardinality.Seq);
-    global::DripSharp.PdfCarton.Xmp.Type.TypeMapping tm = meta.GetTypeMapping();
-    global::DripSharp.PdfCarton.Xmp.Type.TextType li1 = tm.CreateText((string)default!,
+      global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Seq);
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = meta.GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TextType li1 = tm.CreateText((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "rdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "li"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "valeur1"));
-    global::DripSharp.PdfCarton.Xmp.Type.TextType li2 = tm.CreateText((string)default!,
+    global::DripSharp.PdfCarton.Xmp.Types.TextType li2 = tm.CreateText((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "rdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "li"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "valeur2"));
     newSeq.GetContainer().AddProperty(li1);
     newSeq.GetContainer().AddProperty(li2);
     this.schem.AddProperty(newSeq);
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> list
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> list
       = this.schem.GetUnqualifiedArrayList(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "seqType"));
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(list,
@@ -70,7 +70,7 @@ public class XMPSchemaTest {
 
   internal virtual void testSeqManagement() {
     global::System.DateTimeOffset? date = global::System.DateTimeOffset.Now;
-    global::DripSharp.PdfCarton.Xmp.Type.BooleanType @bool
+    global::DripSharp.PdfCarton.Xmp.Types.BooleanType @bool
       = this.parent.GetTypeMapping().CreateBoolean((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "rdf"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "li"), true);
@@ -127,9 +127,9 @@ public class XMPSchemaTest {
   }
 
   internal virtual void testBadRdfAbout() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException>(()
+    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException>(()
       => {
-        this.schem.SetAbout(new global::DripSharp.PdfCarton.Xmp.Type.Attribute((string)default!,
+        this.schem.SetAbout(new global::DripSharp.PdfCarton.Xmp.Types.Attribute((string)default!,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "about"),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "")));
       }, null);
@@ -161,7 +161,7 @@ public class XMPSchemaTest {
     string val2 = "value2";
     this.schem.SetTextPropertyValueAsSimple(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       prop), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", val));
-    global::DripSharp.PdfCarton.Xmp.Type.TextType text
+    global::DripSharp.PdfCarton.Xmp.Types.TextType text
       = this.schem.GetMetadata().GetTypeMapping().CreateText((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.schem.GetPrefix()),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", prop),
@@ -257,8 +257,8 @@ public class XMPSchemaTest {
     this.schem.SetAboutAsSimple(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       aboutVal));
     global::DripSharp.Testing.JavaAssertions.Equal(aboutVal, this.schem.GetAboutValue(), null);
-    global::DripSharp.PdfCarton.Xmp.Type.Attribute about
-      = new global::DripSharp.PdfCarton.Xmp.Type.Attribute(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+    global::DripSharp.PdfCarton.Xmp.Types.Attribute about
+      = new global::DripSharp.PdfCarton.Xmp.Types.Attribute(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "about"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "YEP"));
@@ -271,7 +271,7 @@ public class XMPSchemaTest {
     global::DripSharp.Testing.JavaAssertions.Equal(textPropVal,
       this.schem.GetUnqualifiedTextPropertyValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       textProp)), null);
-    global::DripSharp.PdfCarton.Xmp.Type.TextType text
+    global::DripSharp.PdfCarton.Xmp.Types.TextType text
       = this.parent.GetTypeMapping().CreateText((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "nsSchem"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "textType"),
@@ -287,7 +287,7 @@ public class XMPSchemaTest {
     global::DripSharp.Testing.JavaAssertions.Equal(dateVal,
       this.schem.GetDatePropertyValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       date)), null);
-    global::DripSharp.PdfCarton.Xmp.Type.DateType dateType
+    global::DripSharp.PdfCarton.Xmp.Types.DateType dateType
       = this.parent.GetTypeMapping().CreateDate((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "nsSchem"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "dateType"),
@@ -303,7 +303,7 @@ public class XMPSchemaTest {
     global::DripSharp.Testing.JavaAssertions.Equal(boolVal,
       this.schem.GetBooleanPropertyValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       @bool)), null);
-    global::DripSharp.PdfCarton.Xmp.Type.BooleanType boolType
+    global::DripSharp.PdfCarton.Xmp.Types.BooleanType boolType
       = this.parent.GetTypeMapping().CreateBoolean((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "nsSchem"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "boolType"), false);
@@ -318,7 +318,7 @@ public class XMPSchemaTest {
     global::DripSharp.Testing.JavaAssertions.Equal(intPropVal,
       this.schem.GetIntegerPropertyValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       intProp)), null);
-    global::DripSharp.PdfCarton.Xmp.Type.IntegerType intType
+    global::DripSharp.PdfCarton.Xmp.Types.IntegerType intType
       = this.parent.GetTypeMapping().CreateInteger((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "nsSchem"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "intType"), 5);
@@ -326,13 +326,13 @@ public class XMPSchemaTest {
     global::DripSharp.Testing.JavaAssertions.Equal(intType,
       this.schem.GetIntegerProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "intType")), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException>(()
+    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException>(()
       => this.schem.GetIntegerProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "boolType")), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException>(()
+    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException>(()
       => this.schem.GetDateProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "textType")), null);
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException>(()
+    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException>(()
       => this.schem.GetBooleanProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "dateType")), null);
   }
@@ -452,12 +452,12 @@ public class XMPSchemaTest {
   internal virtual void testListAndContainerAccessor() {
     string boolname = "bool";
     bool boolVal = true;
-    global::DripSharp.PdfCarton.Xmp.Type.BooleanType @bool
+    global::DripSharp.PdfCarton.Xmp.Types.BooleanType @bool
       = this.parent.GetTypeMapping().CreateBoolean((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", this.schem.GetPrefix()),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", boolname), boolVal);
-    global::DripSharp.PdfCarton.Xmp.Type.Attribute att
-      = new global::DripSharp.PdfCarton.Xmp.Type.Attribute(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+    global::DripSharp.PdfCarton.Xmp.Types.Attribute att
+      = new global::DripSharp.PdfCarton.Xmp.Types.Attribute(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "test"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "vgh"));

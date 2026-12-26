@@ -12,7 +12,7 @@ public abstract class DescendantFontValidator<T>
 : global::DripSharp.PdfCarton.Preflight.Font.SimpleFontValidator<T> where T
 : global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer {
   public DescendantFontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont font, T fContainer) : base(context, font,
+    global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont font, T fContainer) : base(context, font,
     font.GetCOSObject(), fContainer) {
 
   }

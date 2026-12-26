@@ -22,9 +22,9 @@ public class AnnotationValidationProcess
         global::DripSharp.PdfCarton.Cos.COSDictionary annotDict
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(vPath.Peek()!);
         global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.GetConfig();
-        global::DripSharp.PdfCarton.Preflight.Annotation.AnnotationValidatorFactory factory
+        global::DripSharp.PdfCarton.Preflight.Annotations.AnnotationValidatorFactory factory
           = config.GetAnnotFact();
-        global::DripSharp.PdfCarton.Preflight.Annotation.AnnotationValidator annotValidator
+        global::DripSharp.PdfCarton.Preflight.Annotations.AnnotationValidator annotValidator
           = factory.GetAnnotationValidator(context, annotDict);
         if ((annotValidator != default!)) {
           annotValidator.Validate();

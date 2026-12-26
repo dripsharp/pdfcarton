@@ -86,10 +86,10 @@ public class COSObjectKeyTest {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos2
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    global::DripSharp.Runtime.PdfCartonImage bim1orig;
-    global::DripSharp.Runtime.PdfCartonImage bim2orig; {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+    global::DripSharp.PdfCarton.Drawing.Bitmap bim1orig;
+    global::DripSharp.PdfCarton.Drawing.Bitmap bim2orig; {
+      global::DripSharp.PdfCarton.PdModel.PDDocument doc
+        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
         new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "target/pdfs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -100,17 +100,17 @@ public class COSObjectKeyTest {
           = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc);
         bim1orig = renderer.RenderImage(0);
         bim2orig = renderer.RenderImage(1);
-        global::DripSharp.PdfCarton.Multipdf.Splitter splitter
-          = new global::DripSharp.PdfCarton.Multipdf.Splitter();
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.PDDocument> splits
+        global::DripSharp.PdfCarton.MultiPdf.Splitter splitter
+          = new global::DripSharp.PdfCarton.MultiPdf.Splitter();
+        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.PDDocument> splits
           = splitter.Split(doc);
         global::DripSharp.Testing.JavaAssertions.Equal(2,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(splits), null); {
-          global::DripSharp.PdfCarton.Pdmodel.PDDocument doc1__153_29
+          global::DripSharp.PdfCarton.PdModel.PDDocument doc1__153_29
             = global::DripSharp.Runtime.JavaCompat.ListGet(splits, 0);
           global::System.Exception __dripsharpPrimary_153_29_0 = null!;
           try {
-            global::DripSharp.PdfCarton.Pdmodel.PDDocument doc2__154_29
+            global::DripSharp.PdfCarton.PdModel.PDDocument doc2__154_29
               = global::DripSharp.Runtime.JavaCompat.ListGet(splits, 1);
             global::System.Exception __dripsharpPrimary_154_29_0 = null!;
             try {
@@ -138,11 +138,11 @@ public class COSObjectKeyTest {
         global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_145_25_0);
       }
     } {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument doc1__160_25
+      global::DripSharp.PdfCarton.PdModel.PDDocument doc1__160_25
         = global::DripSharp.PdfCarton.Loader.LoadPDF(baos1.ToArray());
       global::System.Exception __dripsharpPrimary_160_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.PDDocument doc2__161_25
+        global::DripSharp.PdfCarton.PdModel.PDDocument doc2__161_25
           = global::DripSharp.PdfCarton.Loader.LoadPDF(baos2.ToArray());
         global::System.Exception __dripsharpPrimary_161_25_0 = null!;
         try {
@@ -152,13 +152,13 @@ public class COSObjectKeyTest {
             = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc1__160_25);
           global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer2
             = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc2__161_25);
-          global::DripSharp.Runtime.PdfCartonImage bim1new
+          global::DripSharp.PdfCarton.Drawing.Bitmap bim1new
             = renderer1.RenderImage(0);
-          global::DripSharp.Runtime.PdfCartonImage bim2new
+          global::DripSharp.PdfCarton.Drawing.Bitmap bim2new
             = renderer2.RenderImage(0);
-          global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.CheckIdent(bim1orig,
+          global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(bim1orig,
             bim1new);
-          global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.ValidateXImage.CheckIdent(bim2orig,
+          global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(bim2orig,
             bim2new);
         } catch (global::System.Exception __dripsharpCaught_161_25_0) {
           __dripsharpPrimary_161_25_0 = __dripsharpCaught_161_25_0;

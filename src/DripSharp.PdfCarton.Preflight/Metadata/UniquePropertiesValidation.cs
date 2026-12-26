@@ -9,10 +9,10 @@
 namespace DripSharp.PdfCarton.Preflight.Metadata;
 
 public class UniquePropertiesValidation {
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ValidatePropertiesUniqueness(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ValidatePropertiesUniqueness(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) {
     if ((document == default!)) {
-      throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException("Document provided is null");
+      throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException("Document provided is null");
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError>();

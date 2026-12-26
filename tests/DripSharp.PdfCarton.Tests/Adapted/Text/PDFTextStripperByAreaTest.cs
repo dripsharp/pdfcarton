@@ -10,8 +10,8 @@ public class PDFTextStripperByAreaTest {
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "src/test/resources/input"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "eu-001.pdf")); {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+      global::DripSharp.PdfCarton.PdModel.PDDocument doc
+        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
         new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
       global::System.Exception __dripsharpPrimary_38_25_0 = null!;
@@ -22,7 +22,7 @@ public class PDFTextStripperByAreaTest {
         textAreaStripper.SetShouldSeparateByBeads(false);
         textAreaStripper.SetSortByPosition(true);
         global::SkiaSharp.SKRect rect
-          = global::DripSharp.Runtime.PdfCartonFontCompat.Rectangle((double)(65), (double)(227),
+          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((double)(65), (double)(227),
           (double)(472), (double)(34));
         textAreaStripper.AddRegion(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           regionName), rect);
@@ -38,7 +38,7 @@ public class PDFTextStripperByAreaTest {
           "the searches of the E-PRTR website."), textForRegion, null);
         textAreaStripper.RemoveRegion(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           regionName));
-        rect = global::DripSharp.Runtime.PdfCartonFontCompat.Rectangle((double)(230), (double)(370),
+        rect = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((double)(230), (double)(370),
           (double)(369), (double)(10));
         textAreaStripper.AddRegion(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           regionName), rect);

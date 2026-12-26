@@ -9,38 +9,38 @@
 namespace DripSharp.PdfCarton.Preflight.Graphic;
 
 public class ICCProfileWrapper {
-  private readonly global::DripSharp.Runtime.JavaIccProfile profile = null!;
+  private readonly global::DripSharp.PdfCarton.Drawing.IccProfile profile = null!;
 
-  private readonly global::DripSharp.Runtime.JavaIccColorSpace colorSpace = null!;
+  private readonly global::DripSharp.PdfCarton.Drawing.IccColorSpace colorSpace = null!;
 
-  public ICCProfileWrapper(global::DripSharp.Runtime.JavaIccProfile _profile) {
+  public ICCProfileWrapper(global::DripSharp.PdfCarton.Drawing.IccProfile _profile) {
     this.profile = _profile;
-    this.colorSpace = new global::DripSharp.Runtime.JavaIccColorSpace(_profile);
+    this.colorSpace = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(_profile);
   }
 
   public virtual int GetColorSpaceType() {
     return this.colorSpace.Type;
   }
 
-  public virtual global::DripSharp.Runtime.JavaIccProfile GetProfile() {
+  public virtual global::DripSharp.PdfCarton.Drawing.IccProfile GetProfile() {
     return this.profile;
   }
 
   public virtual bool IsRGBColorSpace() {
-    return (global::DripSharp.Runtime.JavaColorSpace.TYPE_RGB == this.colorSpace.Type);
+    return (global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_RGB == this.colorSpace.Type);
   }
 
   public virtual bool IsCMYKColorSpace() {
-    return (global::DripSharp.Runtime.JavaColorSpace.TYPE_CMYK == this.colorSpace.Type);
+    return (global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_CMYK == this.colorSpace.Type);
   }
 
   public virtual bool IsGrayColorSpace() {
-    return (global::DripSharp.Runtime.JavaColorSpace.TYPE_GRAY == this.colorSpace.Type);
+    return (global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_GRAY == this.colorSpace.Type);
   }
 
   private static global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper searchFirstICCProfile(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
     global::DripSharp.PdfCarton.Preflight.PreflightDocument document = context.GetDocument();
-    global::DripSharp.PdfCarton.Pdmodel.PDDocumentCatalog catalog = document.GetDocumentCatalog();
+    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = document.GetDocumentCatalog();
     global::DripSharp.PdfCarton.Cos.COSArray outputIntents
       = catalog.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.OutputIntents);
     if ((outputIntents == default!)) {
@@ -57,7 +57,7 @@ public class ICCProfileWrapper {
               = ((global::DripSharp.PdfCarton.Cos.COSStream)(destOutputProfile!)).CreateInputStream();
             global::System.Exception __dripsharpPrimary_137_34_0 = null!;
             try {
-              return new global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper(global::DripSharp.Runtime.PdfCartonFontCompat.GetIccProfile(@is));
+              return new global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(@is));
             } catch (global::System.Exception __dripsharpCaught_137_34_0) {
               __dripsharpPrimary_137_34_0 = __dripsharpCaught_137_34_0;
               throw;

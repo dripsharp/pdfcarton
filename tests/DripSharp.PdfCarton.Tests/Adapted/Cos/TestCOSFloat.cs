@@ -231,7 +231,7 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
   internal class AcceptTester : global::DripSharp.PdfCarton.Cos.TestCOSFloat.BaseTester {
     internal readonly global::DripSharp.Runtime.JavaByteArrayOutputStream outStream;
 
-    internal readonly global::DripSharp.PdfCarton.Pdfwriter.COSWriter visitor;
+    internal readonly global::DripSharp.PdfCarton.PdfWriter.COSWriter visitor;
 
     internal override void runTest(float num) {
       try {
@@ -267,7 +267,7 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     internal AcceptTester(global::DripSharp.PdfCarton.Cos.TestCOSFloat __outer) : base(__outer) {
       this.__outer = __outer;
       this.outStream = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-      this.visitor = new global::DripSharp.PdfCarton.Pdfwriter.COSWriter(this.outStream);
+      this.visitor = new global::DripSharp.PdfCarton.PdfWriter.COSWriter(this.outStream);
     }
   }
 

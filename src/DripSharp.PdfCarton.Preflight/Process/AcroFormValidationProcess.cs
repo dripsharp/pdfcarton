@@ -11,17 +11,17 @@ namespace DripSharp.PdfCarton.Preflight.Process;
 public class AcroFormValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.Pdmodel.PDDocumentCatalog catalog
+    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
       = ctx.GetDocument().GetDocumentCatalog();
     if ((catalog != default!)) {
-      global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDAcroForm acroForm
-        = catalog.GetAcroForm((global::DripSharp.PdfCarton.Pdmodel.Fixup.PDDocumentFixup)default!);
+      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
+        = catalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
       if ((acroForm != default!)) {
         this.CheckNeedAppearences(ctx, acroForm);
         try {
           this.ExploreFields(ctx, acroForm.GetFields());
         } catch (global::System.IO.IOException e) {
-          throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat("Unable to get the list of fields : ",
+          throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat("Unable to get the list of fields : ",
             global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), e);
         }
       }
@@ -32,7 +32,7 @@ public class AcroFormValidationProcess
   }
 
   protected internal virtual void CheckNeedAppearences(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
-    global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDAcroForm acroForm) {
+    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm) {
     if (acroForm.GetNeedAppearances()) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxDictInvalid,
@@ -41,8 +41,8 @@ public class AcroFormValidationProcess
   }
 
   protected internal virtual bool ExploreFields(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField> fields) {
-    foreach (global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField field in fields) {
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields) {
+    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in fields) {
       if (!(this.ValidateField(ctx, field))) {
         return false;
       }
@@ -51,8 +51,8 @@ public class AcroFormValidationProcess
   }
 
   protected internal virtual bool ExploreWidgets(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAnnotationWidget> widgets) {
-    foreach (global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAnnotationWidget widget in widgets) {
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets) {
+    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in widgets) {
       global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(ctx,
         widget.GetCOSObject(),
         global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.AnnotationsProcess);
@@ -61,10 +61,10 @@ public class AcroFormValidationProcess
   }
 
   protected internal virtual bool ValidateField(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
-    global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField field) {
+    global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     bool res = true;
-    global::DripSharp.PdfCarton.Pdmodel.Interactive.Action.PDFormFieldAdditionalActions aa
+    global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDFormFieldAdditionalActions aa
       = field.GetActions();
     if ((aa != default!)) {
       this.AddValidationError(ctx,
@@ -72,11 +72,11 @@ public class AcroFormValidationProcess
         "\"AA\" must not be used in a Field dictionary"));
       res = false;
     }
-    if ((field is global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDTerminalField)) {
-      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAnnotationWidget> widgets
+    if ((field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTerminalField)) {
+      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets
         = field.GetWidgets();
       if ((res && (widgets != default!))) {
-        foreach (global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAnnotationWidget widget in widgets) {
+        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in widgets) {
           global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(ctx,
             widget.GetCOSObject(),
             global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.AnnotationsProcess);
@@ -93,7 +93,7 @@ public class AcroFormValidationProcess
       return this.ExploreWidgets(ctx, field.GetWidgets());
     } else {
       return (res && this.ExploreFields(ctx,
-        ((global::DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDNonTerminalField)(field!)).GetChildren()));
+        ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField)(field!)).GetChildren()));
     }
   }
 

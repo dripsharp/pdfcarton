@@ -8,10 +8,10 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
-[global::DripSharp.PdfCarton.Xmp.Type.StructuredTypeAttribute("http://www.aiim.org/pdfa/ns/extension/",
+[global::DripSharp.PdfCarton.Xmp.Types.StructuredTypeAttribute("http://www.aiim.org/pdfa/ns/extension/",
   "pdfaExtension")]
 public class PDFAExtensionSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("PDFASchema", "Bag")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("PDFASchema", "Bag")]
   public const string Schemas = "schemas";
 
   public PDFAExtensionSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata)
@@ -24,9 +24,9 @@ public class PDFAExtensionSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSch
 
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty GetSchemasProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema.Schemas,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetSchemasProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema.Schemas,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
   static PDFAExtensionSchema() {

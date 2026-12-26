@@ -9,8 +9,8 @@
 namespace DripSharp.PdfCarton.Preflight.Font.Container;
 
 public class Type1Container
-: global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont> {
-  public Type1Container(global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont font) : base(font) {
+: global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont> {
+  public Type1Container(global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont font) : base(font) {
 
   }
 
@@ -23,6 +23,6 @@ public class Type1Container
   }
 
   static Type1Container() {
-    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont>).TypeHandle);
+    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont>).TypeHandle);
   }
 }

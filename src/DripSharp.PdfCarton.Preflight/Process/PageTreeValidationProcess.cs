@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Preflight.Process;
 public class PageTreeValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
-    global::DripSharp.PdfCarton.Pdmodel.PDDocumentCatalog catalog
+    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
       = context.GetDocument().GetDocumentCatalog();
     if ((catalog != default!)) {
       global::DripSharp.PdfCarton.Cos.COSDictionary catalogDict = catalog.GetCOSObject();
@@ -22,7 +22,7 @@ public class PageTreeValidationProcess
         return;
       }
       int p = 0;
-      foreach (global::DripSharp.PdfCarton.Pdmodel.PDPage page in context.GetDocument().GetPages()) {
+      foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in context.GetDocument().GetPages()) {
         context.SetCurrentPageNumber((int?)(p));
         this.validatePage(context, page);
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(context.GetDocument().GetValidationErrors()) > context.GetConfig().GetMaxErrors())) {
@@ -41,7 +41,7 @@ public class PageTreeValidationProcess
   }
 
   private void validatePage(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context, page,
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.PageProcess);
   }

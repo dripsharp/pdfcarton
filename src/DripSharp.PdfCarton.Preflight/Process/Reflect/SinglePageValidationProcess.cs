@@ -17,13 +17,13 @@ public class SinglePageValidationProcess
     if (vPath.IsEmpty()) {
       return;
     }
-    if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.Pdmodel.PDPage)))) {
+    if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.PDPage)))) {
       this.AddValidationError(context,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorPdfProcessingMissing,
         "Page validation required at least a PDPage"));
     } else {
-      global::DripSharp.PdfCarton.Pdmodel.PDPage page
-        = (global::DripSharp.PdfCarton.Pdmodel.PDPage)(vPath.Peek()!);
+      global::DripSharp.PdfCarton.PdModel.PDPage page
+        = (global::DripSharp.PdfCarton.PdModel.PDPage)(vPath.Peek()!);
       this.ValidateActions(context, page);
       this.ValidateAnnotation(context, page);
       this.ValidateColorSpaces(context, page);
@@ -35,22 +35,22 @@ public class SinglePageValidationProcess
   }
 
   protected internal virtual void ValidateActions(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context,
       page.GetCOSObject(),
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.ActionsProcess);
   }
 
   protected internal virtual void ValidateColorSpaces(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
-    global::DripSharp.PdfCarton.Pdmodel.PDResources resources = page.GetResources();
+    global::DripSharp.PdfCarton.PdModel.PDPage page) {
+    global::DripSharp.PdfCarton.PdModel.PDResources resources = page.GetResources();
     if ((resources != default!)) {
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.GetConfig();
       global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory colorSpaceFactory
         = config.GetColorSpaceHelperFact();
       foreach (global::DripSharp.PdfCarton.Cos.COSName name in resources.GetColorSpaceNames()) {
         try {
-          global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace pdCS
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace pdCS
             = resources.GetColorSpace(name);
           global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelper csHelper
             = colorSpaceFactory.GetColorSpaceHelper(context, pdCS,
@@ -66,7 +66,7 @@ public class SinglePageValidationProcess
   }
 
   protected internal virtual void ValidateGraphicObjects(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Cos.COSBase thumbBase
       = page.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Thumb);
     if ((thumbBase != default!)) {
@@ -79,8 +79,8 @@ public class SinglePageValidationProcess
             "Thumb image must be a stream"));
           return;
         }
-        global::DripSharp.PdfCarton.Pdmodel.Graphics.PDXObject thumbImg
-          = global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject.CreateThumbnail((global::DripSharp.PdfCarton.Cos.COSStream)(thumbBase!));
+        global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject thumbImg
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateThumbnail((global::DripSharp.PdfCarton.Cos.COSStream)(thumbBase!));
         global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context, thumbImg,
           global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.GraphicProcess);
       } catch (global::System.IO.IOException e) {
@@ -95,14 +95,14 @@ public class SinglePageValidationProcess
   }
 
   protected internal virtual void ValidateResources(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context,
       page.GetResources(),
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.ResourcesProcess);
   }
 
   protected internal virtual void ValidateContent(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page) {
     try {
       global::DripSharp.PdfCarton.Preflight.Content.PreflightContentStream csWrapper
         = new global::DripSharp.PdfCarton.Preflight.Content.PreflightContentStream(context, page);
@@ -117,28 +117,28 @@ public class SinglePageValidationProcess
   }
 
   protected internal virtual void ValidateAnnotation(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page) {
     try {
       global::System.Collections.Generic.IEnumerable<object> lAnnots = page.GetAnnotations();
       foreach (object @object in lAnnots) {
-        if ((@object is global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAnnotation)) {
+        if ((@object is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation)) {
           global::DripSharp.PdfCarton.Cos.COSDictionary cosAnnot
-            = ((global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAnnotation)(@object!)).GetCOSObject();
+            = ((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation)(@object!)).GetCOSObject();
           global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context,
             cosAnnot,
             global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.AnnotationsProcess);
         }
       }
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException) {
       throw;
     } catch (global::System.IO.IOException e) {
-      throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException("Unable to access Annotation",
+      throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException("Unable to access Annotation",
         e);
     }
   }
 
   protected internal virtual void ValidateGroupTransparency(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Cos.COSDictionary groupDictionary
       = page.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Group);
     if ((groupDictionary != default!)) {

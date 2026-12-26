@@ -146,12 +146,12 @@ public class DeserializationTest {
           "2008-01-18T16:59:54+01:00")), metadata.GetXMPBasicSchema().GetModifyDate(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Xmp.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "2008-01-18T16:59:54+01:00")), metadata.GetXMPBasicSchema().GetMetadataDate(), null);
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType> thumbs
+        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType> thumbs
           = metadata.GetXMPBasicSchema().GetThumbnailsProperty();
         global::DripSharp.Testing.JavaAssertions.NotNull(thumbs, null);
         global::DripSharp.Testing.JavaAssertions.Equal(2,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(thumbs), null);
-        global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType thumb
+        global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType thumb
           = global::DripSharp.Runtime.JavaCompat.ListGet(thumbs, 0);
         global::DripSharp.Testing.JavaAssertions.Equal(162, thumb.GetHeight(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(216, thumb.GetWidth(), null);
@@ -167,13 +167,13 @@ public class DeserializationTest {
         global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema acmeMailSchema
           = metadata.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "http://www.acme.com/ns/email/1/"));
-        global::DripSharp.PdfCarton.Xmp.Type.DateType deliveryDate
-          = (global::DripSharp.PdfCarton.Xmp.Type.DateType)(acmeMailSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        global::DripSharp.PdfCarton.Xmp.Types.DateType deliveryDate
+          = (global::DripSharp.PdfCarton.Xmp.Types.DateType)(acmeMailSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "Delivery-Date"))!);
         global::DripSharp.Testing.JavaAssertions.Equal("2007-11-09T09:55:36+01:00",
           deliveryDate.GetStringValue(), null);
-        global::DripSharp.PdfCarton.Xmp.Type.DefinedStructuredType dst
-          = (global::DripSharp.PdfCarton.Xmp.Type.DefinedStructuredType)(acmeMailSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType dst
+          = (global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType)(acmeMailSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "From"))!);
         global::DripSharp.Testing.JavaAssertions.Equal("[name=TextType:John Doe]",
           global::DripSharp.Runtime.JavaCompat.StringValueOf(dst.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",

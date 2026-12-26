@@ -10,7 +10,7 @@ using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using System.Threading;
 using DripSharp.PdfCarton;
-using DripSharp.PdfCarton.Pdmodel;
+using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using SkiaSharp;

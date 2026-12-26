@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Preflight.Content;
 
-public class StubOperator : global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorProcessor {
+public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor {
   private readonly string name = null!;
 
   private static readonly global::System.Collections.Generic.IList<string> CHECK_NO_OPERANDS;
@@ -27,12 +27,12 @@ public class StubOperator : global::DripSharp.PdfCarton.Contentstream.@Operator.
 
   private static readonly global::System.Collections.Generic.IList<string> CHECK_ARRAY_OPERANDS;
 
-  public StubOperator(global::DripSharp.PdfCarton.Contentstream.PDFStreamEngine context,
+  public StubOperator(global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context,
     string name) : base(context) {
     this.name = name;
   }
 
-  public override void Process(global::DripSharp.PdfCarton.Contentstream.@Operator.Operator @operator,
+  public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
     string opName = @operator.GetName();
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Preflight.Content.StubOperator.CHECK_NO_OPERANDS,
@@ -67,7 +67,7 @@ public class StubOperator : global::DripSharp.PdfCarton.Contentstream.@Operator.
                     opName)) {
                     this.checkArrayOperands(arguments, 1);
                   } else {
-                    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ShowTextLineAndSpace,
+                    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLineAndSpace,
                       opName)) {
                       this.checkNumberOperands(global::DripSharp.Runtime.JavaCompat.SubList(arguments,
                         0, 2), 2);
@@ -232,48 +232,48 @@ public class StubOperator : global::DripSharp.PdfCarton.Contentstream.@Operator.
 
   static StubOperator() {
     CHECK_NO_OPERANDS
-      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.StrokePath,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.FillNonZero,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.LegacyFillNonZero,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.FillEvenOdd,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.FillNonZeroAndStroke,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.FillEvenOddAndStroke,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.CloseFillNonZeroAndStroke,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.CloseFillEvenOddAndStroke,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.CloseAndStroke,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.EndMarkedContent,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ClosePath,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ClipNonZero,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ClipEvenOdd,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.Endpath);
+      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokePath,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.FillNonZero,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.LegacyFillNonZero,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.FillEvenOdd,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.FillNonZeroAndStroke,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.FillEvenOddAndStroke,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CloseFillNonZeroAndStroke,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CloseFillEvenOddAndStroke,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CloseAndStroke,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.EndMarkedContent,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ClosePath,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ClipNonZero,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ClipEvenOdd,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Endpath);
     CHECK_STRING_OPERANDS
-      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.BeginMarkedContent,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.SetGraphicsStateParams,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.SetRenderingintent,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ShadingFill,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ShowText,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ShowTextLine,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.MarkedContentPoint);
+      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginMarkedContent,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetGraphicsStateParams,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetRenderingintent,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShadingFill,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowText,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLine,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MarkedContentPoint);
     CHECK_TAG_AND_PROPERTY_OPERANDS
-      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.BeginMarkedContentSeq,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.MarkedContentPointWithProps);
+      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginMarkedContentSeq,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MarkedContentPointWithProps);
     CHECK_NUMBER_OPERANDS_6
-      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.CurveTo,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.Type3D1);
+      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CurveTo,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Type3D1);
     CHECK_NUMBER_OPERANDS_4
-      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.CurveToReplicateFinalPoint,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.CurveToReplicateInitialPoint,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.AppendRect);
+      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CurveToReplicateFinalPoint,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CurveToReplicateInitialPoint,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.AppendRect);
     CHECK_NUMBER_OPERANDS_2
-      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.MoveTo,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.LineTo,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.Type3D0);
+      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MoveTo,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.LineTo,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Type3D0);
     CHECK_NUMBER_OPERANDS
-      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.NonStrokingGray,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.StrokingColorGray,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.SetFlatness,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.SetLineMiterlimit);
+      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingGray,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColorGray,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetFlatness,
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetLineMiterlimit);
     CHECK_ARRAY_OPERANDS
-      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.ShowTextAdjusted);
+      = global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextAdjusted);
   }
 }

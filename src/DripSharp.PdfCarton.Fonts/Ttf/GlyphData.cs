@@ -60,7 +60,7 @@ public class GlyphData {
     return this.glyphDescription;
   }
 
-  public virtual global::DripSharp.Runtime.JavaPath2D GetPath() {
+  public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetPath() {
     return new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer(this.glyphDescription).GetPath();
   }
 

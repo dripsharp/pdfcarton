@@ -6,6 +6,7 @@
 // are not a second AST and contain no destination-product behavior.
 #nullable enable
 
+using DripSharp.PdfCarton.IO;
 using System;
 using System.Collections;
 using System.Collections.Concurrent;
@@ -1411,7 +1412,7 @@ internal sealed class JavaDeflater
     }
 }
 
-internal sealed class JavaDeflaterOutputStream : JavaOutputStream
+internal sealed class JavaDeflaterOutputStream : OutputStream
 {
     private const int ScratchSize = 8192;
     private readonly JavaZlibOutputStream compressed;

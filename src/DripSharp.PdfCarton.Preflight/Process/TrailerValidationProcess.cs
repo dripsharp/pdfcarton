@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Preflight.Process;
 public class TrailerValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.Pdmodel.PDDocument pdfDoc = ctx.GetDocument();
+    global::DripSharp.PdfCarton.PdModel.PDDocument pdfDoc = ctx.GetDocument();
     global::DripSharp.PdfCarton.Cos.COSDictionary linearizedDict
       = pdfDoc.GetDocument().GetLinearizedDictionary();
     if ((((linearizedDict != default!) && (ctx.GetXrefTrailerResolver().GetTrailerCount() == 2))

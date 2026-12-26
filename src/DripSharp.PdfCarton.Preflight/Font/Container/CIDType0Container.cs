@@ -9,8 +9,8 @@
 namespace DripSharp.PdfCarton.Preflight.Font.Container;
 
 public class CIDType0Container
-: global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFontType0> {
-  public CIDType0Container(global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFontType0 font)
+: global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType0> {
+  public CIDType0Container(global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType0 font)
   : base(font) {
 
   }
@@ -20,6 +20,6 @@ public class CIDType0Container
   }
 
   static CIDType0Container() {
-    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFontType0>).TypeHandle);
+    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType0>).TypeHandle);
   }
 }

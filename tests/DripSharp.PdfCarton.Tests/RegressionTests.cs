@@ -3,11 +3,11 @@
 
 using System.Text;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.PdfCarton.Filter;
+using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.Fonts.Ttf;
 using DripSharp.PdfCarton.IO;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Common;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using DripSharp.Runtime.Codecs.Jbig2;

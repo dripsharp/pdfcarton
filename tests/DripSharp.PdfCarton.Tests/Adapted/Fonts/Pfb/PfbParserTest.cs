@@ -30,7 +30,7 @@ public class PfbParserTest {
     global::DripSharp.Testing.JavaAssertions.False(font.IsForceBold(), null);
     global::DripSharp.Testing.JavaAssertions.Equal((float)(0), font.GetItalicAngle(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Book", font.GetWeight(), null);
-    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Encoding.BuiltInEncoding>(font.GetEncoding(),
+    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding>(font.GetEncoding(),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(4498, font.GetASCIISegment().Length, null);
     global::DripSharp.Testing.JavaAssertions.Equal(95911, font.GetBinarySegment().Length, null);
@@ -72,7 +72,7 @@ public class PfbParserTest {
     global::DripSharp.Testing.JavaAssertions.False(font.IsForceBold(), null);
     global::DripSharp.Testing.JavaAssertions.Equal((float)(0), font.GetItalicAngle(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Book", font.GetWeight(), null);
-    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Encoding.BuiltInEncoding>(font.GetEncoding(),
+    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding>(font.GetEncoding(),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(5959, font.GetASCIISegment().Length, null);
     global::DripSharp.Testing.JavaAssertions.Equal(1056090, font.GetBinarySegment().Length, null);

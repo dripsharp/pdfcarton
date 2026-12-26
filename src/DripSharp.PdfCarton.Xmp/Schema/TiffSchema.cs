@@ -8,82 +8,82 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
-[global::DripSharp.PdfCarton.Xmp.Type.StructuredTypeAttribute("http://ns.adobe.com/tiff/1.0/",
+[global::DripSharp.PdfCarton.Xmp.Types.StructuredTypeAttribute("http://ns.adobe.com/tiff/1.0/",
   "tiff")]
 public class TiffSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("LangAlt", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("LangAlt", "Simple")]
   public const string ImageDescription = "ImageDescription";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("LangAlt", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("LangAlt", "Simple")]
   public const string Copyright = "Copyright";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("ProperName", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("ProperName", "Simple")]
   public const string Artist = "Artist";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string ImageWidth = "ImageWidth";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string ImageLength = "ImageLength";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Seq")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Seq")]
   public const string BitsPerSample = "BitsPerSample";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string Compression = "Compression";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string PhotometricInterpretation = "PhotometricInterpretation";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string Orientation = "Orientation";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string SamplesPerPixel = "SamplesPerPixel";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string PlanarConfiguration = "PlanarConfiguration";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Seq")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Seq")]
   public const string YcbCrSubSampling = "YCbCrSubSampling";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string YcbCrPositioning = "YCbCrPositioning";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Rational", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
   public const string Xresolution = "XResolution";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Rational", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
   public const string Yresolution = "YResolution";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string ResolutionUnit = "ResolutionUnit";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Seq")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Seq")]
   public const string TransferFunction = "TransferFunction";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Rational", "Seq")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Seq")]
   public const string WhitePoint = "WhitePoint";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Rational", "Seq")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Seq")]
   public const string PrimaryChromaticities = "PrimaryChromaticities";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Rational", "Seq")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Seq")]
   public const string YcbCrCoefficients = "YCbCrCoefficients";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Rational", "Seq")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Seq")]
   public const string ReferenceBlackWhite = "ReferenceBlackWhite";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Date", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
   public const string DateTime = "DateTime";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("AgentName", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("AgentName", "Simple")]
   public const string Software = "Software";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("ProperName", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("ProperName", "Simple")]
   public const string Make = "Make";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("ProperName", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("ProperName", "Simple")]
   public const string Model = "Model";
 
   public TiffSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
@@ -95,13 +95,13 @@ public class TiffSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
 
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.ProperNameType GetArtistProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.ProperNameType>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Artist,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.ProperNameType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ProperNameType GetArtistProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ProperNameType>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Artist,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.ProperNameType));
   }
 
   public virtual string GetArtist() {
-    global::DripSharp.PdfCarton.Xmp.Type.ProperNameType tt = this.GetArtistProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.ProperNameType tt = this.GetArtistProperty();
     return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
   }
 
@@ -110,9 +110,9 @@ public class TiffSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
       text));
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty GetImageDescriptionProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescription,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetImageDescriptionProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescription,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetImageDescriptionLanguages() {
@@ -133,9 +133,9 @@ public class TiffSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
       lang, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty GetCopyrightProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Copyright,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetCopyrightProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Copyright,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetCopyrightLanguages() {

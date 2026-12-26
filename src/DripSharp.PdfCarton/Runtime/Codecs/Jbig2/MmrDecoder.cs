@@ -3,7 +3,7 @@
 #nullable enable
 using System;
 using System.IO;
-using DripSharp.PdfCarton.Filter;
+using DripSharp.PdfCarton.Filters;
 
 namespace DripSharp.Runtime.Codecs.Jbig2;
 

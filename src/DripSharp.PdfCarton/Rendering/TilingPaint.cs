@@ -8,10 +8,10 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Rendering;
 
-internal class TilingPaint : global::DripSharp.Runtime.JavaPaint {
+internal class TilingPaint : global::DripSharp.PdfCarton.Drawing.IPaint {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  private readonly global::DripSharp.Runtime.JavaPaint paint = null!;
+  private readonly global::DripSharp.PdfCarton.Drawing.IPaint paint = null!;
 
   private readonly global::DripSharp.PdfCarton.Util.Matrix patternMatrix = null!;
 
@@ -40,43 +40,43 @@ internal class TilingPaint : global::DripSharp.Runtime.JavaPaint {
   }
 
   internal TilingPaint(global::DripSharp.PdfCarton.Rendering.PageDrawer drawer,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Pattern.PDTilingPattern pattern,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern,
     global::SkiaSharp.SKMatrix xform) : this(drawer, pattern,
-    (global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace)default!,
-    (global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColor)default!, xform) {
+    (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace)default!,
+    (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor)default!, xform) {
 
   }
 
   internal TilingPaint(global::DripSharp.PdfCarton.Rendering.PageDrawer drawer,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Pattern.PDTilingPattern pattern,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace colorSpace,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColor color,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color,
     global::SkiaSharp.SKMatrix xform) {
     this.patternMatrix
       = global::DripSharp.PdfCarton.Util.Matrix.Concatenate(drawer.GetInitialMatrix(),
       pattern.GetMatrix());
     global::SkiaSharp.SKRect anchorRect = this.getAnchorRect(pattern);
-    this.paint = new global::DripSharp.Runtime.JavaTexturePaint(this.getImage(drawer, pattern,
+    this.paint = new global::DripSharp.PdfCarton.Drawing.TexturePaint(this.getImage(drawer, pattern,
       colorSpace, color, xform, anchorRect), anchorRect);
   }
 
-  public virtual global::DripSharp.Runtime.JavaPaintContext CreateContext(global::DripSharp.Runtime.JavaColorModel cm,
+  public virtual global::DripSharp.PdfCarton.Drawing.IPaintContext CreateContext(global::DripSharp.PdfCarton.Drawing.ColorModel cm,
     global::SkiaSharp.SKRectI deviceBounds, global::SkiaSharp.SKRect userBounds,
-    global::SkiaSharp.SKMatrix xform, global::DripSharp.Runtime.PdfCartonRenderingHints hints) {
+    global::SkiaSharp.SKMatrix xform, global::DripSharp.PdfCarton.Drawing.RenderingHints hints) {
     global::SkiaSharp.SKMatrix xformPattern = (global::SkiaSharp.SKMatrix)(xform!);
     global::SkiaSharp.SKMatrix patternNoScale = this.patternMatrix.CreateAffineTransform();
-    global::DripSharp.Runtime.PdfCartonFontCompat.ScaleInPlace(ref patternNoScale, (double)((1
+    global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ScaleInPlace(ref patternNoScale, (double)((1
       / (float)(this.patternMatrix.GetScalingFactorX()))), (double)((1
       / (float)(this.patternMatrix.GetScalingFactorY()))));
-    global::DripSharp.Runtime.PdfCartonFontCompat.ConcatenateInPlace(ref xformPattern,
+    global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ConcatenateInPlace(ref xformPattern,
       patternNoScale);
     return this.paint.CreateContext(cm, deviceBounds, userBounds, xformPattern, hints);
   }
 
-  private global::DripSharp.Runtime.PdfCartonImage getImage(global::DripSharp.PdfCarton.Rendering.PageDrawer drawer,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Pattern.PDTilingPattern pattern,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace colorSpace,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColor color,
+  private global::DripSharp.PdfCarton.Drawing.Bitmap getImage(global::DripSharp.PdfCarton.Rendering.PageDrawer drawer,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color,
     global::SkiaSharp.SKMatrix xform, global::SkiaSharp.SKRect anchorRect) {
     float width = (float)(global::System.Math.Abs(anchorRect.Width));
     float height = (float)(global::System.Math.Abs(anchorRect.Height));
@@ -90,11 +90,11 @@ internal class TilingPaint : global::DripSharp.Runtime.JavaPaint {
       global::DripSharp.PdfCarton.Rendering.TilingPaint.ceiling((double)(width)));
     int rasterHeight = global::System.Math.Max(1,
       global::DripSharp.PdfCarton.Rendering.TilingPaint.ceiling((double)(height)));
-    global::DripSharp.Runtime.PdfCartonImage image
-      = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(rasterWidth, rasterHeight,
-      global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB);
-    global::DripSharp.Runtime.PdfCartonGraphics2D graphics
-      = global::DripSharp.Runtime.PdfCartonFontCompat.CreateGraphics(image);
+    global::DripSharp.PdfCarton.Drawing.Bitmap image
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(rasterWidth, rasterHeight,
+      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+    global::DripSharp.PdfCarton.Drawing.Graphics2D graphics
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(image);
     if ((pattern.GetYStep() < 0)) {
       graphics.Translate(0, rasterHeight);
       graphics.Scale((double)(1), (double)(unchecked(-1)));
@@ -107,7 +107,7 @@ internal class TilingPaint : global::DripSharp.Runtime.JavaPaint {
     global::DripSharp.PdfCarton.Util.Matrix newPatternMatrix
       = global::DripSharp.PdfCarton.Util.Matrix.GetScaleInstance(global::System.Math.Abs(this.patternMatrix.GetScalingFactorX()),
       global::System.Math.Abs(this.patternMatrix.GetScalingFactorY()));
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle bBox = pattern.GetBBox();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bBox = pattern.GetBBox();
     newPatternMatrix.Translate(-(bBox.GetLowerLeftX()), -(bBox.GetLowerLeftY()));
     try {
       drawer.drawTilingPattern(graphics, pattern, colorSpace, color, newPatternMatrix);
@@ -126,11 +126,11 @@ internal class TilingPaint : global::DripSharp.Runtime.JavaPaint {
   }
 
   public virtual int GetTransparency() {
-    return global::DripSharp.Runtime.PdfCartonTransparency.TRANSLUCENT;
+    return global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT;
   }
 
-  private global::SkiaSharp.SKRect getAnchorRect(global::DripSharp.PdfCarton.Pdmodel.Graphics.Pattern.PDTilingPattern pattern) {
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle bbox = pattern.GetBBox();
+  private global::SkiaSharp.SKRect getAnchorRect(global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern) {
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = pattern.GetBBox();
     if ((bbox == default!)) {
       throw new global::System.IO.IOException("Pattern /BBox is missing");
     }
@@ -182,7 +182,7 @@ internal class TilingPaint : global::DripSharp.Runtime.JavaPaint {
         global::System.Math.Abs(height))
         * global::DripSharp.Runtime.JavaCompat.SignumFloat(height));
     }
-    return global::DripSharp.Runtime.PdfCartonFontCompat.Rectangle((bbox.GetLowerLeftX() * xScale),
+    return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((bbox.GetLowerLeftX() * xScale),
       (bbox.GetLowerLeftY() * yScale), width, height);
   }
 }

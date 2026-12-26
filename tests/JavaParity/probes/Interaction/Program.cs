@@ -6,17 +6,17 @@ using System.Linq;
 using System.Text;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.PdfCarton.Pdfwriter.Compress;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Common;
-using DripSharp.PdfCarton.Pdmodel.Common.Filespecification;
-using DripSharp.PdfCarton.Pdmodel.Fdf;
-using DripSharp.PdfCarton.Pdmodel.Interactive.Action;
-using DripSharp.PdfCarton.Pdmodel.Interactive.Annotation;
-using DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Destination;
-using DripSharp.PdfCarton.Pdmodel.Interactive.Documentnavigation.Outline;
-using DripSharp.PdfCarton.Pdmodel.Interactive.Form;
-using DripSharp.PdfCarton.Pdmodel.Interactive.Pagenavigation;
+using DripSharp.PdfCarton.PdfWriter.Compress;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Common.FileSpecification;
+using DripSharp.PdfCarton.PdModel.Fdf;
+using DripSharp.PdfCarton.PdModel.Interactive.Actions;
+using DripSharp.PdfCarton.PdModel.Interactive.Annotations;
+using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination;
+using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
+using DripSharp.PdfCarton.PdModel.Interactive.Form;
+using DripSharp.PdfCarton.PdModel.Interactive.PageNavigation;
 
 internal static class Program
 {

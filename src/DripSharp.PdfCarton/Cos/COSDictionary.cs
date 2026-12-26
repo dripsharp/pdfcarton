@@ -114,7 +114,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   }
 
   public virtual void SetItem(global::DripSharp.PdfCarton.Cos.COSName key,
-    global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable value) {
+    global::DripSharp.PdfCarton.PdModel.Common.COSObjectable value) {
     global::DripSharp.PdfCarton.Cos.COSBase @base = default!;
     if ((value != default!)) {
       @base = value.GetCOSObject();
@@ -123,7 +123,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   }
 
   public virtual void SetItem(string key,
-    global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable value) {
+    global::DripSharp.PdfCarton.PdModel.Common.COSObjectable value) {
     this.SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(key), value);
   }
 

@@ -1,4 +1,5 @@
 #nullable disable
+using DripSharp.PdfCarton.Drawing;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -6,12 +7,12 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using DripSharp.Runtime;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Common;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.Printing;
 using DripSharp.PdfCarton.Rendering;
 using SkiaSharp;
-using PdfCartonImage = DripSharp.Runtime.PdfCartonImage;
+using PdfCartonImage = global::DripSharp.PdfCarton.Drawing.Bitmap;
 
 internal static class Program
 {
@@ -55,7 +56,7 @@ internal static class Program
 
     private static void ObservePaperAndPageFormat()
     {
-        var paper = new JavaPaper();
+        var paper = new Paper();
         Observe(
             "paper",
             "defaults",
@@ -82,10 +83,10 @@ internal static class Program
             paper.GetImageableWidth(),
             paper.GetImageableHeight());
 
-        var sourcePaper = new JavaPaper();
+        var sourcePaper = new Paper();
         sourcePaper.SetSize(200, 300);
         sourcePaper.SetImageableArea(10, 20, 150, 250);
-        var clonedPaper = (JavaPaper)sourcePaper.Clone();
+        var clonedPaper = (Paper)sourcePaper.Clone();
         clonedPaper.SetSize(400, 500);
         clonedPaper.SetImageableArea(1, 2, 3, 4);
         Observe(
@@ -98,9 +99,9 @@ internal static class Program
 
         foreach (var orientation in new[]
                  {
-                     JavaPageFormat.PORTRAIT,
-                     JavaPageFormat.LANDSCAPE,
-                     JavaPageFormat.REVERSE_LANDSCAPE
+                     PageFormat.PORTRAIT,
+                     PageFormat.LANDSCAPE,
+                     PageFormat.REVERSE_LANDSCAPE
                  })
         {
             var format = Format(sourcePaper, orientation);
@@ -117,11 +118,11 @@ internal static class Program
                 Numbers(format.GetMatrix()));
         }
 
-        var defensive = Format(sourcePaper, JavaPageFormat.PORTRAIT);
+        var defensive = Format(sourcePaper, PageFormat.PORTRAIT);
         var returned = defensive.GetPaper();
         returned.SetSize(1, 2);
-        var clonedFormat = (JavaPageFormat)defensive.Clone();
-        clonedFormat.SetOrientation(JavaPageFormat.LANDSCAPE);
+        var clonedFormat = (PageFormat)defensive.Clone();
+        clonedFormat.SetOrientation(PageFormat.LANDSCAPE);
         var changedClonePaper = clonedFormat.GetPaper();
         changedClonePaper.SetSize(8, 9);
         clonedFormat.SetPaper(changedClonePaper);
@@ -142,11 +143,11 @@ internal static class Program
 
     private static void ObserveBook()
     {
-        var book = new JavaBook();
+        var book = new Book();
         var first = new NamedPrintable("first");
         var second = new NamedPrintable("second");
-        var firstFormat = new JavaPageFormat();
-        var secondFormat = new JavaPageFormat();
+        var firstFormat = new PageFormat();
+        var secondFormat = new PageFormat();
 
         book.Append(first, firstFormat, 3);
         Observe(
@@ -157,7 +158,7 @@ internal static class Program
             ReferenceEquals(book.GetPrintable(2), first),
             ReferenceEquals(book.GetPageFormat(1), firstFormat));
 
-        firstFormat.SetOrientation(JavaPageFormat.LANDSCAPE);
+        firstFormat.SetOrientation(PageFormat.LANDSCAPE);
         book.SetPage(1, second, secondFormat);
         book.Append(first, firstFormat, 0);
         Observe(
@@ -180,7 +181,7 @@ internal static class Program
             "book-indexes",
             Failure(() => book.GetPageFormat(-1)),
             Failure(() => book.GetPrintable(2)),
-            Failure(() => new JavaBook().Append(first, firstFormat, -1)));
+            Failure(() => new Book().Append(first, firstFormat, -1)));
         Observe(
             "failure",
             "book-null-order",
@@ -221,9 +222,9 @@ internal static class Program
             "pageable",
             "page-count-and-auto-layout",
             automatic.GetNumberOfPages(),
-            PageFormat(automatic.GetPageFormat(0)),
-            PageFormat(automatic.GetPageFormat(1)),
-            PageFormat(automatic.GetPageFormat(2)));
+            DescribePageFormat(automatic.GetPageFormat(0)),
+            DescribePageFormat(automatic.GetPageFormat(1)),
+            DescribePageFormat(automatic.GetPageFormat(2)));
 
         foreach (var pair in new[]
                  {
@@ -239,7 +240,7 @@ internal static class Program
             Observe(
                 "orientation",
                 pair.Item1,
-                PageFormat(pageable.GetPageFormat(0)),
+                DescribePageFormat(pageable.GetPageFormat(0)),
                 pageable.IsSubsamplingAllowed(),
                 pageable.GetPrintable(0) is PDFPrintable);
         }
@@ -257,10 +258,10 @@ internal static class Program
 
     private static void ObserveScaling(PDDocument document)
     {
-        var paper = new JavaPaper();
+        var paper = new Paper();
         paper.SetSize(120, 120);
         paper.SetImageableArea(5, 7, 100, 100);
-        var pageFormat = new JavaPageFormat();
+        var pageFormat = new PageFormat();
         pageFormat.SetPaper(paper);
 
         foreach (var pair in new[]
@@ -281,7 +282,7 @@ internal static class Program
                     true,
                     renderer);
             var output = White(140, 140);
-            using (var graphics = new PdfCartonGraphics2D(output))
+            using (var graphics = new Graphics2D(output))
             {
                 var result = printable.Print(graphics, pageFormat, 0);
                 Observe(
@@ -311,7 +312,7 @@ internal static class Program
                 fixedRenderer);
         var fixedOutput = White(120, 120);
         int fixedResult;
-        using (var fixedGraphics = new PdfCartonGraphics2D(fixedOutput))
+        using (var fixedGraphics = new Graphics2D(fixedOutput))
         {
             fixedResult =
                 fixedPrintable.Print(fixedGraphics, pageFormat, 0);
@@ -336,7 +337,7 @@ internal static class Program
                 borderRenderer);
         var borderOutput = White(120, 120);
         int borderResult;
-        using (var borderGraphics = new PdfCartonGraphics2D(borderOutput))
+        using (var borderGraphics = new Graphics2D(borderOutput))
         {
             borderResult = border.Print(borderGraphics, pageFormat, 0);
         }
@@ -357,7 +358,7 @@ internal static class Program
                 autoRenderer);
         var autoOutput = White(240, 240);
         int autoResult;
-        using (var autoGraphics = new PdfCartonGraphics2D(autoOutput))
+        using (var autoGraphics = new Graphics2D(autoOutput))
         {
             autoGraphics.Scale(2, 2);
             autoResult = automatic.Print(autoGraphics, pageFormat, 0);
@@ -382,7 +383,7 @@ internal static class Program
                 PDFPrintable.RasterizeOff,
                 false);
         int result;
-        using (var graphics = new PdfCartonGraphics2D(output))
+        using (var graphics = new Graphics2D(output))
         {
             result =
                 printable.Print(graphics, FullPageFormat(200, 100), 0);
@@ -411,7 +412,7 @@ internal static class Program
                 invalidRenderer);
         var invalidImage =
             new PdfCartonImage(new SKImageInfo(100, 100, SKColorType.Bgra8888));
-        using (var invalidGraphics = new PdfCartonGraphics2D(invalidImage))
+        using (var invalidGraphics = new Graphics2D(invalidImage))
         {
             Observe(
                 "failure",
@@ -436,7 +437,7 @@ internal static class Program
         var throwingImage =
             new PdfCartonImage(new SKImageInfo(100, 100, SKColorType.Bgra8888));
         var throwingFailure = "none";
-        using (var throwingGraphics = new PdfCartonGraphics2D(throwingImage))
+        using (var throwingGraphics = new Graphics2D(throwingImage))
         {
             try
             {
@@ -461,13 +462,13 @@ internal static class Program
                 false,
                 renderer);
         var output = White(160, 160);
-        using (var graphics = new PdfCartonGraphics2D(output))
+        using (var graphics = new Graphics2D(output))
         {
             graphics.Translate(7, 11);
             graphics.Scale(1.3, 1.3);
             graphics.SetColor(SKColors.Red);
             graphics.SetBackground(SKColors.Blue);
-            var originalStroke = new JavaBasicStroke(3.7f);
+            var originalStroke = new BasicStroke(3.7f);
             graphics.SetStroke(originalStroke);
             graphics.SetClip(2, 3, 50, 60);
             var originalTransform = graphics.GetTransform();
@@ -509,7 +510,7 @@ internal static class Program
                 0,
                 false);
         int canvasResult;
-        using (var graphics = new PdfCartonGraphics2D(surface.Canvas))
+        using (var graphics = new Graphics2D(surface.Canvas))
         {
             canvasResult =
                 printable.Print(
@@ -530,7 +531,7 @@ internal static class Program
 
         surface.Canvas.Clear(SKColors.White);
         int surfaceResult;
-        using (var graphics = new PdfCartonGraphics2D(surface))
+        using (var graphics = new Graphics2D(surface))
         {
             surfaceResult =
                 printable.Print(
@@ -560,29 +561,29 @@ internal static class Program
             Color(secondPixels, 40, 35));
     }
 
-    private static JavaPageFormat Format(
-        JavaPaper paper,
+    private static PageFormat Format(
+        Paper paper,
         int orientation)
     {
-        var format = new JavaPageFormat();
+        var format = new PageFormat();
         format.SetPaper(paper);
         format.SetOrientation(orientation);
         return format;
     }
 
-    private static JavaPageFormat FullPageFormat(
+    private static PageFormat FullPageFormat(
         double width,
         double height)
     {
-        var paper = new JavaPaper();
+        var paper = new Paper();
         paper.SetSize(width, height);
         paper.SetImageableArea(0, 0, width, height);
-        var format = new JavaPageFormat();
+        var format = new PageFormat();
         format.SetPaper(paper);
         return format;
     }
 
-    private static string PageFormat(JavaPageFormat format)
+    private static string DescribePageFormat(PageFormat format)
     {
         var paper = format.GetPaper();
         return Value(
@@ -605,8 +606,8 @@ internal static class Program
     private static string OrientationName(int orientation) =>
         orientation switch
         {
-            JavaPageFormat.LANDSCAPE => "landscape",
-            JavaPageFormat.REVERSE_LANDSCAPE => "reverse-landscape",
+            PageFormat.LANDSCAPE => "landscape",
+            PageFormat.REVERSE_LANDSCAPE => "reverse-landscape",
             _ => "portrait"
         };
 
@@ -773,17 +774,17 @@ internal static class Program
         }
     }
 
-    private sealed class NamedPrintable : JavaPrintable
+    private sealed class NamedPrintable : IPrintable
     {
         private readonly string name;
 
         internal NamedPrintable(string name) => this.name = name;
 
         public int Print(
-            PdfCartonGraphics2D graphics,
-            JavaPageFormat pageFormat,
+            Graphics2D graphics,
+            PageFormat pageFormat,
             int pageIndex) =>
-            JavaPrintConstants.PAGE_EXISTS;
+            PrintConstants.PAGE_EXISTS;
 
         public override string ToString() => name;
     }
@@ -804,7 +805,7 @@ internal static class Program
 
         public override void RenderPageToGraphics(
             int pageIndex,
-            PdfCartonGraphics2D graphics,
+            Graphics2D graphics,
             float scaleX,
             float scaleY,
             RenderDestination destination)

@@ -8,8 +8,8 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Printing;
 
-public sealed class PDFPageable : global::DripSharp.Runtime.JavaBook {
-  private readonly global::DripSharp.PdfCarton.Pdmodel.PDDocument document = null!;
+public sealed class PDFPageable : global::DripSharp.PdfCarton.Printing.Book {
+  private readonly global::DripSharp.PdfCarton.PdModel.PDDocument document = null!;
 
   private readonly int numberOfPages = default;
 
@@ -23,32 +23,32 @@ public sealed class PDFPageable : global::DripSharp.Runtime.JavaBook {
 
   private bool subsamplingAllowed;
 
-  private global::DripSharp.Runtime.PdfCartonRenderingHints renderingHints;
+  private global::DripSharp.PdfCarton.Drawing.RenderingHints renderingHints;
 
-  public PDFPageable(global::DripSharp.PdfCarton.Pdmodel.PDDocument document) : this(document,
+  public PDFPageable(global::DripSharp.PdfCarton.PdModel.PDDocument document) : this(document,
     global::DripSharp.PdfCarton.Printing.Orientation.Auto, false, (float)(0), true) {
 
   }
 
-  public PDFPageable(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
+  public PDFPageable(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Printing.Orientation orientation) : this(document, orientation,
     false, (float)(0), true) {
 
   }
 
-  public PDFPageable(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
+  public PDFPageable(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Printing.Orientation orientation, bool showPageBorder)
   : this(document, orientation, showPageBorder, (float)(0), true) {
 
   }
 
-  public PDFPageable(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
+  public PDFPageable(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Printing.Orientation orientation, bool showPageBorder, float dpi)
   : this(document, orientation, showPageBorder, dpi, true) {
 
   }
 
-  public PDFPageable(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
+  public PDFPageable(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Printing.Orientation orientation, bool showPageBorder, float dpi,
     bool center) {
     this.subsamplingAllowed = false;
@@ -62,11 +62,11 @@ public sealed class PDFPageable : global::DripSharp.Runtime.JavaBook {
     this.numberOfPages = document.GetNumberOfPages();
   }
 
-  public global::DripSharp.Runtime.PdfCartonRenderingHints GetRenderingHints() {
+  public global::DripSharp.PdfCarton.Drawing.RenderingHints GetRenderingHints() {
     return this.renderingHints;
   }
 
-  public void SetRenderingHints(global::DripSharp.Runtime.PdfCartonRenderingHints renderingHints) {
+  public void SetRenderingHints(global::DripSharp.PdfCarton.Drawing.RenderingHints renderingHints) {
     this.renderingHints = renderingHints;
   }
 
@@ -82,13 +82,13 @@ public sealed class PDFPageable : global::DripSharp.Runtime.JavaBook {
     return this.numberOfPages;
   }
 
-  public override global::DripSharp.Runtime.JavaPageFormat GetPageFormat(int pageIndex) {
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page = this.document.GetPage(pageIndex);
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle mediaBox
+  public override global::DripSharp.PdfCarton.Printing.PageFormat GetPageFormat(int pageIndex) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page = this.document.GetPage(pageIndex);
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox
       = global::DripSharp.PdfCarton.Printing.PDFPrintable.getRotatedMediaBox(page);
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle cropBox
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox
       = global::DripSharp.PdfCarton.Printing.PDFPrintable.getRotatedCropBox(page);
-    global::DripSharp.Runtime.JavaPaper paper = new global::DripSharp.Runtime.JavaPaper();
+    global::DripSharp.PdfCarton.Printing.Paper paper = new global::DripSharp.PdfCarton.Printing.Paper();
     bool isLandscape;
     if ((mediaBox.GetWidth() > mediaBox.GetHeight())) {
       paper.SetSize((double)(mediaBox.GetHeight()), (double)(mediaBox.GetWidth()));
@@ -101,22 +101,22 @@ public sealed class PDFPageable : global::DripSharp.Runtime.JavaBook {
         (double)(cropBox.GetWidth()), (double)(cropBox.GetHeight()));
       isLandscape = false;
     }
-    global::DripSharp.Runtime.JavaPageFormat format
-      = new global::DripSharp.Runtime.JavaPageFormat();
+    global::DripSharp.PdfCarton.Printing.PageFormat format
+      = new global::DripSharp.PdfCarton.Printing.PageFormat();
     format.SetPaper(paper);
     switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(this.orientation)) {
       case 0:
-        format.SetOrientation((isLandscape ? global::DripSharp.Runtime.JavaPageFormat.LANDSCAPE
-          : global::DripSharp.Runtime.JavaPageFormat.PORTRAIT));
+        format.SetOrientation((isLandscape ? global::DripSharp.PdfCarton.Printing.PageFormat.LANDSCAPE
+          : global::DripSharp.PdfCarton.Printing.PageFormat.PORTRAIT));
         break;
       case 1:
-        format.SetOrientation(global::DripSharp.Runtime.JavaPageFormat.LANDSCAPE);
+        format.SetOrientation(global::DripSharp.PdfCarton.Printing.PageFormat.LANDSCAPE);
         break;
       case 3:
-        format.SetOrientation(global::DripSharp.Runtime.JavaPageFormat.REVERSE_LANDSCAPE);
+        format.SetOrientation(global::DripSharp.PdfCarton.Printing.PageFormat.REVERSE_LANDSCAPE);
         break;
       case 2:
-        format.SetOrientation(global::DripSharp.Runtime.JavaPageFormat.PORTRAIT);
+        format.SetOrientation(global::DripSharp.PdfCarton.Printing.PageFormat.PORTRAIT);
         break;
       default:
         break;
@@ -124,7 +124,7 @@ public sealed class PDFPageable : global::DripSharp.Runtime.JavaBook {
     return format;
   }
 
-  public override global::DripSharp.Runtime.JavaPrintable GetPrintable(int i) {
+  public override global::DripSharp.PdfCarton.Printing.IPrintable GetPrintable(int i) {
     if ((i >= this.numberOfPages)) {
       throw new global::System.ArgumentOutOfRangeException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(i,
         " >= "), this.numberOfPages));

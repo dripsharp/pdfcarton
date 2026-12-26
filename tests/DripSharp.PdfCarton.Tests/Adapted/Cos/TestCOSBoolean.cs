@@ -65,8 +65,8 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
   internal override void testAccept() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream outStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    global::DripSharp.PdfCarton.Pdfwriter.COSWriter visitor
-      = new global::DripSharp.PdfCarton.Pdfwriter.COSWriter(outStream);
+    global::DripSharp.PdfCarton.PdfWriter.COSWriter visitor
+      = new global::DripSharp.PdfCarton.PdfWriter.COSWriter(outStream);
     this.cosBooleanTrue.Accept(visitor);
     this.TestByteArrays(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.cosBooleanTrue),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591),

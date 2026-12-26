@@ -11,9 +11,9 @@ namespace DripSharp.PdfCarton.Text;
 public class PDFMarkedContentExtractor : global::DripSharp.PdfCarton.Text.LegacyPDFStreamEngine {
   private bool suppressDuplicateOverlappingText;
 
-  private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent> markedContents;
+  private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent> markedContents;
 
-  private readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent> currentMarkedContents;
+  private readonly global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent> currentMarkedContents;
 
   private readonly global::System.Collections.Generic.IDictionary<string,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition>> characterListMapping;
@@ -25,18 +25,18 @@ public class PDFMarkedContentExtractor : global::DripSharp.PdfCarton.Text.Legacy
   public PDFMarkedContentExtractor(string encoding) {
     this.suppressDuplicateOverlappingText = true;
     this.markedContents
-      = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent>();
+      = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent>();
     this.currentMarkedContents
-      = new global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent>();
+      = new global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent>();
     this.characterListMapping = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition>>();
 
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Markedcontent.BeginMarkedContentSequenceWithProperties(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Markedcontent.BeginMarkedContentSequence(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Markedcontent.EndMarkedContentSequence(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Markedcontent.DrawObject(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Markedcontent.MarkedContentPoint(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Markedcontent.MarkedContentPointWithProperties(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.BeginMarkedContentSequenceWithProperties(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.BeginMarkedContentSequence(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.EndMarkedContentSequence(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.DrawObject(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.MarkedContentPoint(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.MarkedContentPointWithProperties(this));
   }
 
   public virtual bool IsSuppressDuplicateOverlappingText() {
@@ -53,13 +53,13 @@ public class PDFMarkedContentExtractor : global::DripSharp.PdfCarton.Text.Legacy
 
   public override void BeginMarkedContentSequence(global::DripSharp.PdfCarton.Cos.COSName tag,
     global::DripSharp.PdfCarton.Cos.COSDictionary properties) {
-    global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent markedContent
-      = global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent.Create(tag,
+    global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent markedContent
+      = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent.Create(tag,
       properties);
     if (global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(this.currentMarkedContents)) {
       global::DripSharp.Runtime.JavaCompat.Add(this.markedContents, markedContent);
     } else {
-      global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent currentMarkedContent
+      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent currentMarkedContent
         = global::DripSharp.Runtime.JavaCompat.DequePeek(this.currentMarkedContents);
       if ((currentMarkedContent != default!)) {
         currentMarkedContent.AddMarkedContent(markedContent);
@@ -79,7 +79,7 @@ public class PDFMarkedContentExtractor : global::DripSharp.PdfCarton.Text.Legacy
     base.MarkedContentPoint(tag, properties);
   }
 
-  public virtual void Xobject(global::DripSharp.PdfCarton.Pdmodel.Graphics.PDXObject xobject) {
+  public virtual void Xobject(global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject) {
     if (!global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(this.currentMarkedContents)) {
       global::DripSharp.Runtime.JavaCompat.DequePeek(this.currentMarkedContents).AddXObject(xobject);
     }
@@ -119,7 +119,7 @@ public class PDFMarkedContentExtractor : global::DripSharp.PdfCarton.Text.Legacy
     }
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent.PDMarkedContent> GetMarkedContents() {
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent> GetMarkedContents() {
     return this.markedContents;
   }
 

@@ -8,31 +8,31 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Rendering;
 
-internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
-  private readonly global::DripSharp.Runtime.PdfCartonImage groupImage = null!;
+internal class GroupGraphics : global::DripSharp.PdfCarton.Drawing.Graphics2D {
+  private readonly global::DripSharp.PdfCarton.Drawing.Bitmap groupImage = null!;
 
-  private readonly global::DripSharp.Runtime.PdfCartonImage groupAlphaImage = null!;
+  private readonly global::DripSharp.PdfCarton.Drawing.Bitmap groupAlphaImage = null!;
 
-  private readonly global::DripSharp.Runtime.PdfCartonGraphics2D groupG2D = null!;
+  private readonly global::DripSharp.PdfCarton.Drawing.Graphics2D groupG2D = null!;
 
-  private readonly global::DripSharp.Runtime.PdfCartonGraphics2D alphaG2D = null!;
+  private readonly global::DripSharp.PdfCarton.Drawing.Graphics2D alphaG2D = null!;
 
-  internal GroupGraphics(global::DripSharp.Runtime.PdfCartonImage groupImage,
-    global::DripSharp.Runtime.PdfCartonGraphics2D groupGraphics) {
+  internal GroupGraphics(global::DripSharp.PdfCarton.Drawing.Bitmap groupImage,
+    global::DripSharp.PdfCarton.Drawing.Graphics2D groupGraphics) {
     this.groupImage = groupImage;
     this.groupG2D = groupGraphics;
     this.groupAlphaImage
-      = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(groupImage),
-      global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(groupImage),
-      global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB);
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(groupImage),
+      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(groupImage),
+      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
     this.alphaG2D
-      = global::DripSharp.Runtime.PdfCartonFontCompat.CreateGraphics(this.groupAlphaImage);
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(this.groupAlphaImage);
   }
 
-  private GroupGraphics(global::DripSharp.Runtime.PdfCartonImage groupImage,
-    global::DripSharp.Runtime.PdfCartonGraphics2D groupGraphics,
-    global::DripSharp.Runtime.PdfCartonImage groupAlphaImage,
-    global::DripSharp.Runtime.PdfCartonGraphics2D alphaGraphics) {
+  private GroupGraphics(global::DripSharp.PdfCarton.Drawing.Bitmap groupImage,
+    global::DripSharp.PdfCarton.Drawing.Graphics2D groupGraphics,
+    global::DripSharp.PdfCarton.Drawing.Bitmap groupAlphaImage,
+    global::DripSharp.PdfCarton.Drawing.Graphics2D alphaGraphics) {
     this.groupImage = groupImage;
     this.groupG2D = groupGraphics;
     this.groupAlphaImage = groupAlphaImage;
@@ -54,14 +54,14 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.CopyArea(x, y, width, height, dx, dy);
   }
 
-  public override global::DripSharp.Runtime.PdfCartonGraphics2D Create() {
-    global::DripSharp.Runtime.PdfCartonGraphics2D g = this.groupG2D.Create();
-    global::DripSharp.Runtime.PdfCartonGraphics2D a = this.alphaG2D.Create();
-    if (((g is global::DripSharp.Runtime.PdfCartonGraphics2D)
-      && (a is global::DripSharp.Runtime.PdfCartonGraphics2D))) {
+  public override global::DripSharp.PdfCarton.Drawing.Graphics2D Create() {
+    global::DripSharp.PdfCarton.Drawing.Graphics2D g = this.groupG2D.Create();
+    global::DripSharp.PdfCarton.Drawing.Graphics2D a = this.alphaG2D.Create();
+    if (((g is global::DripSharp.PdfCarton.Drawing.Graphics2D)
+      && (a is global::DripSharp.PdfCarton.Drawing.Graphics2D))) {
       return new global::DripSharp.PdfCarton.Rendering.GroupGraphics(this.groupImage,
-        (global::DripSharp.Runtime.PdfCartonGraphics2D)(g!), this.groupAlphaImage,
-        (global::DripSharp.Runtime.PdfCartonGraphics2D)(a!));
+        (global::DripSharp.PdfCarton.Drawing.Graphics2D)(g!), this.groupAlphaImage,
+        (global::DripSharp.PdfCarton.Drawing.Graphics2D)(a!));
     }
     g.Dispose();
     a.Dispose();
@@ -78,39 +78,39 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.DrawArc(x, y, width, height, startAngle, arcAngle);
   }
 
-  public override bool DrawImage(global::DripSharp.Runtime.PdfCartonImage img,
-    int x, int y, global::DripSharp.Runtime.JavaColor bgcolor, object observer) {
+  public override bool DrawImage(global::DripSharp.PdfCarton.Drawing.Bitmap img,
+    int x, int y, global::DripSharp.PdfCarton.Drawing.RgbColor bgcolor, object observer) {
     this.groupG2D.DrawImage(img, x, y, bgcolor, observer);
     return this.alphaG2D.DrawImage(img, x, y, bgcolor, observer);
   }
 
-  public override bool DrawImage(global::DripSharp.Runtime.PdfCartonImage img,
+  public override bool DrawImage(global::DripSharp.PdfCarton.Drawing.Bitmap img,
     int x, int y, object observer) {
     this.groupG2D.DrawImage(img, x, y, observer);
     return this.alphaG2D.DrawImage(img, x, y, observer);
   }
 
-  public override bool DrawImage(global::DripSharp.Runtime.PdfCartonImage img,
-    int x, int y, int width, int height, global::DripSharp.Runtime.JavaColor bgcolor,
+  public override bool DrawImage(global::DripSharp.PdfCarton.Drawing.Bitmap img,
+    int x, int y, int width, int height, global::DripSharp.PdfCarton.Drawing.RgbColor bgcolor,
     object observer) {
     this.groupG2D.DrawImage(img, x, y, width, height, bgcolor, observer);
     return this.alphaG2D.DrawImage(img, x, y, width, height, bgcolor, observer);
   }
 
-  public override bool DrawImage(global::DripSharp.Runtime.PdfCartonImage img,
+  public override bool DrawImage(global::DripSharp.PdfCarton.Drawing.Bitmap img,
     int x, int y, int width, int height, object observer) {
     this.groupG2D.DrawImage(img, x, y, width, height, observer);
     return this.alphaG2D.DrawImage(img, x, y, width, height, observer);
   }
 
-  public override bool DrawImage(global::DripSharp.Runtime.PdfCartonImage img,
+  public override bool DrawImage(global::DripSharp.PdfCarton.Drawing.Bitmap img,
     int dx1, int dy1, int dx2, int dy2, int sx1, int sy1, int sx2, int sy2,
-    global::DripSharp.Runtime.JavaColor bgcolor, object observer) {
+    global::DripSharp.PdfCarton.Drawing.RgbColor bgcolor, object observer) {
     this.groupG2D.DrawImage(img, dx1, dy1, dx2, dy2, sx1, sy1, sx2, sy2, bgcolor, observer);
     return this.alphaG2D.DrawImage(img, dx1, dy1, dx2, dy2, sx1, sy1, sx2, sy2, bgcolor, observer);
   }
 
-  public override bool DrawImage(global::DripSharp.Runtime.PdfCartonImage img,
+  public override bool DrawImage(global::DripSharp.PdfCarton.Drawing.Bitmap img,
     int dx1, int dy1, int dx2, int dy2, int sx1, int sy1, int sx2, int sy2, object observer) {
     this.groupG2D.DrawImage(img, dx1, dy1, dx2, dy2, sx1, sy1, sx2, sy2, observer);
     return this.alphaG2D.DrawImage(img, dx1, dy1, dx2, dy2, sx1, sy1, sx2, sy2, observer);
@@ -181,7 +181,7 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     return this.groupG2D.GetClipBounds();
   }
 
-  public override global::DripSharp.Runtime.JavaColor GetColor() {
+  public override global::DripSharp.PdfCarton.Drawing.RgbColor GetColor() {
     return this.groupG2D.GetColor();
   }
 
@@ -195,7 +195,7 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.SetClip(clip);
   }
 
-  public override void SetColor(global::DripSharp.Runtime.JavaColor c) {
+  public override void SetColor(global::DripSharp.PdfCarton.Drawing.RgbColor c) {
     this.groupG2D.SetColor(c);
     this.alphaG2D.SetColor(c);
   }
@@ -205,7 +205,7 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.SetPaintMode();
   }
 
-  public override void SetXORMode(global::DripSharp.Runtime.JavaColor c1) {
+  public override void SetXORMode(global::DripSharp.PdfCarton.Drawing.RgbColor c1) {
     this.groupG2D.SetXorMode(c1);
     this.alphaG2D.SetXorMode(c1);
   }
@@ -233,19 +233,19 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.Draw(s);
   }
 
-  public override bool DrawImage(global::DripSharp.Runtime.PdfCartonImage img,
+  public override bool DrawImage(global::DripSharp.PdfCarton.Drawing.Bitmap img,
     global::SkiaSharp.SKMatrix xform, object obs) {
     this.groupG2D.DrawImage(img, xform, obs);
     return this.alphaG2D.DrawImage(img, xform, obs);
   }
 
-  public override void DrawRenderableImage(global::DripSharp.Runtime.PdfCartonImage img,
+  public override void DrawRenderableImage(global::DripSharp.PdfCarton.Drawing.Bitmap img,
     global::SkiaSharp.SKMatrix xform) {
     this.groupG2D.DrawRenderableImage(img, xform);
     this.alphaG2D.DrawRenderableImage(img, xform);
   }
 
-  public override void DrawRenderedImage(global::DripSharp.Runtime.PdfCartonImage img,
+  public override void DrawRenderedImage(global::DripSharp.PdfCarton.Drawing.Bitmap img,
     global::SkiaSharp.SKMatrix xform) {
     this.groupG2D.DrawRenderedImage(img, xform);
     this.alphaG2D.DrawRenderedImage(img, xform);
@@ -261,15 +261,15 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.Fill(s);
   }
 
-  public override global::DripSharp.Runtime.JavaColor GetBackground() {
+  public override global::DripSharp.PdfCarton.Drawing.RgbColor GetBackground() {
     return this.groupG2D.GetBackground();
   }
 
-  internal override global::DripSharp.Runtime.JavaGraphicsConfiguration GetDeviceConfiguration() {
+  internal override global::DripSharp.PdfCarton.Drawing.GraphicsConfiguration GetDeviceConfiguration() {
     return this.groupG2D.GetDeviceConfiguration();
   }
 
-  public override global::DripSharp.Runtime.JavaPaint GetPaint() {
+  public override global::DripSharp.PdfCarton.Drawing.IPaint GetPaint() {
     return this.groupG2D.GetPaint();
   }
 
@@ -277,11 +277,11 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     return this.groupG2D.GetRenderingHint(hintKey);
   }
 
-  public override global::DripSharp.Runtime.PdfCartonRenderingHints GetRenderingHints() {
+  public override global::DripSharp.PdfCarton.Drawing.RenderingHints GetRenderingHints() {
     return this.groupG2D.GetRenderingHints();
   }
 
-  public override global::DripSharp.Runtime.JavaStroke GetStroke() {
+  public override global::DripSharp.PdfCarton.Drawing.IStroke GetStroke() {
     return this.groupG2D.GetStroke();
   }
 
@@ -308,17 +308,17 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.Scale(sx, sy);
   }
 
-  public override void SetBackground(global::DripSharp.Runtime.JavaColor color) {
+  public override void SetBackground(global::DripSharp.PdfCarton.Drawing.RgbColor color) {
     this.groupG2D.SetBackground(color);
     this.alphaG2D.SetBackground(color);
   }
 
-  public override void SetComposite(global::DripSharp.Runtime.JavaComposite comp) {
+  public override void SetComposite(global::DripSharp.PdfCarton.Drawing.IComposite comp) {
     this.groupG2D.SetComposite(comp);
     this.alphaG2D.SetComposite(comp);
   }
 
-  public override void SetPaint(global::DripSharp.Runtime.JavaPaint paint) {
+  public override void SetPaint(global::DripSharp.PdfCarton.Drawing.IPaint paint) {
     this.groupG2D.SetPaint(paint);
     this.alphaG2D.SetPaint(paint);
   }
@@ -336,7 +336,7 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
       object>(hints));
   }
 
-  public override void SetStroke(global::DripSharp.Runtime.JavaStroke s) {
+  public override void SetStroke(global::DripSharp.PdfCarton.Drawing.IStroke s) {
     this.groupG2D.SetStroke(s);
     this.alphaG2D.SetStroke(s);
   }
@@ -361,36 +361,36 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
     this.alphaG2D.Translate(tx, ty);
   }
 
-  internal virtual void removeBackdrop(global::DripSharp.Runtime.PdfCartonImage backdrop,
+  internal virtual void removeBackdrop(global::DripSharp.PdfCarton.Drawing.Bitmap backdrop,
     int offsetX, int offsetY) {
-    int groupWidth = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(this.groupImage);
-    int groupHeight = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(this.groupImage);
-    int backdropWidth = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(backdrop);
-    int backdropHeight = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(backdrop);
-    int groupType = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageType(this.groupImage);
+    int groupWidth = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(this.groupImage);
+    int groupHeight = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(this.groupImage);
+    int backdropWidth = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(backdrop);
+    int backdropHeight = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(backdrop);
+    int groupType = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(this.groupImage);
     int groupAlphaType
-      = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageType(this.groupAlphaImage);
-    int backdropType = global::DripSharp.Runtime.PdfCartonFontCompat.GetImageType(backdrop);
-    global::DripSharp.Runtime.JavaDataBuffer groupDataBuffer
-      = global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(this.groupImage).GetDataBuffer();
-    global::DripSharp.Runtime.JavaDataBuffer groupAlphaDataBuffer
-      = global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(this.groupAlphaImage).GetDataBuffer();
-    global::DripSharp.Runtime.JavaDataBuffer backdropDataBuffer
-      = global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(backdrop).GetDataBuffer();
-    if (((((((groupType == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB)
-      && (groupAlphaType == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB))
-      && ((backdropType == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB)
-      || (backdropType == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB)))
-      && (groupDataBuffer is global::DripSharp.Runtime.JavaDataBufferInt))
-      && (groupAlphaDataBuffer is global::DripSharp.Runtime.JavaDataBufferInt))
-      && (backdropDataBuffer is global::DripSharp.Runtime.JavaDataBufferInt))) {
-      int[] groupData = ((global::DripSharp.Runtime.JavaDataBufferInt)(groupDataBuffer!)).GetData();
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(this.groupAlphaImage);
+    int backdropType = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(backdrop);
+    global::DripSharp.PdfCarton.Drawing.DataBuffer groupDataBuffer
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(this.groupImage).GetDataBuffer();
+    global::DripSharp.PdfCarton.Drawing.DataBuffer groupAlphaDataBuffer
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(this.groupAlphaImage).GetDataBuffer();
+    global::DripSharp.PdfCarton.Drawing.DataBuffer backdropDataBuffer
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(backdrop).GetDataBuffer();
+    if (((((((groupType == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB)
+      && (groupAlphaType == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB))
+      && ((backdropType == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB)
+      || (backdropType == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB)))
+      && (groupDataBuffer is global::DripSharp.PdfCarton.Drawing.DataBufferInt))
+      && (groupAlphaDataBuffer is global::DripSharp.PdfCarton.Drawing.DataBufferInt))
+      && (backdropDataBuffer is global::DripSharp.PdfCarton.Drawing.DataBufferInt))) {
+      int[] groupData = ((global::DripSharp.PdfCarton.Drawing.DataBufferInt)(groupDataBuffer!)).GetData();
       int[] groupAlphaData
-        = ((global::DripSharp.Runtime.JavaDataBufferInt)(groupAlphaDataBuffer!)).GetData();
+        = ((global::DripSharp.PdfCarton.Drawing.DataBufferInt)(groupAlphaDataBuffer!)).GetData();
       int[] backdropData
-        = ((global::DripSharp.Runtime.JavaDataBufferInt)(backdropDataBuffer!)).GetData();
+        = ((global::DripSharp.PdfCarton.Drawing.DataBufferInt)(backdropDataBuffer!)).GetData();
       bool backdropHasAlpha = (backdropType
-        == global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB);
+        == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
       for (int y__627_22 = 0; (y__627_22 < groupHeight); y__627_22++) {
         for (int x__629_26 = 0; (x__629_26 < groupWidth); x__629_26++) {
           int index = unchecked((x__629_26 + unchecked((y__627_22 * groupWidth))));
@@ -430,10 +430,10 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
       for (int y__679_22 = 0; (y__679_22 < groupHeight); y__679_22++) {
         for (int x__681_26 = 0; (x__681_26 < groupWidth); x__681_26++) {
           int alphagn__683_25
-            = ((global::DripSharp.Runtime.PdfCartonFontCompat.GetRgb(this.groupAlphaImage,
+            = ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(this.groupAlphaImage,
             x__681_26, y__679_22) >> unchecked((int)(24))) & 255);
           if ((alphagn__683_25 == 0)) {
-            global::DripSharp.Runtime.PdfCartonFontCompat.SetRgb(this.groupImage, x__681_26,
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(this.groupImage, x__681_26,
               y__679_22, 0);
             continue;
           }
@@ -443,7 +443,7 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
           float alpha0__693_27;
           if (((((backdropX__690_25 >= 0) && (backdropX__690_25 < backdropWidth))
             && (backdropY__691_25 >= 0)) && (backdropY__691_25 < backdropHeight))) {
-            backdropRGB__692_25 = global::DripSharp.Runtime.PdfCartonFontCompat.GetRgb(backdrop,
+            backdropRGB__692_25 = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(backdrop,
               backdropX__690_25, backdropY__691_25);
             alpha0__693_27 = ((backdropRGB__692_25 >> unchecked((int)(24))) & 255);
           } else {
@@ -451,7 +451,7 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
             alpha0__693_27 = 0;
           }
           int groupRGB__706_25
-            = global::DripSharp.Runtime.PdfCartonFontCompat.GetRgb(this.groupImage, x__681_26,
+            = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(this.groupImage, x__681_26,
             y__679_22);
           float alphaFactor__707_27 = (((float)alpha0__693_27 / alphagn__683_25)
             - ((float)alpha0__693_27 / (float)255.0F));
@@ -461,7 +461,7 @@ internal class GroupGraphics : global::DripSharp.Runtime.PdfCartonGraphics2D {
             alphaFactor__707_27);
           int b__711_25 = this.backdropRemoval(groupRGB__706_25, backdropRGB__692_25, 0,
             alphaFactor__707_27);
-          global::DripSharp.Runtime.PdfCartonFontCompat.SetRgb(this.groupImage, x__681_26,
+          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(this.groupImage, x__681_26,
             y__679_22,
             ((((alphagn__683_25 << unchecked((int)(24))) | (r__709_25 << unchecked((int)(16)))) | (g__710_25 << unchecked((int)(8)))) | b__711_25));
         }

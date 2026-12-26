@@ -36,7 +36,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
 
   internal string fontName = "";
 
-  internal global::DripSharp.PdfCarton.Fonts.Encoding.Encoding encoding = default!;
+  internal global::DripSharp.PdfCarton.Fonts.Encodings.Encoding encoding = default!;
 
   internal int paintType = default;
 
@@ -141,7 +141,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     return this.fontName;
   }
 
-  public global::DripSharp.Runtime.JavaPath2D GetPath(string name) {
+  public global::DripSharp.PdfCarton.Drawing.Path2D GetPath(string name) {
     return this.GetType1CharString(name).GetPath();
   }
 
@@ -189,7 +189,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     return this.fontName;
   }
 
-  public global::DripSharp.PdfCarton.Fonts.Encoding.Encoding GetEncoding() {
+  public global::DripSharp.PdfCarton.Fonts.Encodings.Encoding GetEncoding() {
     return this.encoding;
   }
 

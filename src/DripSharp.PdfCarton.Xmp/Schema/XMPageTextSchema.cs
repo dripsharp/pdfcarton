@@ -8,22 +8,22 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
-[global::DripSharp.PdfCarton.Xmp.Type.StructuredTypeAttribute("http://ns.adobe.com/xap/1.0/t/pg/",
+[global::DripSharp.PdfCarton.Xmp.Types.StructuredTypeAttribute("http://ns.adobe.com/xap/1.0/t/pg/",
   "xmpTPg")]
 public class XMPageTextSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Dimensions", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Dimensions", "Simple")]
   public const string MaxPageSize = "MaxPageSize";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string NPages = "NPages";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Text", "Seq")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Seq")]
   public const string Platenames = "PlateNames";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Colorant", "Seq")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Colorant", "Seq")]
   public const string Colorants = "Colorants";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Font", "Bag")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Font", "Bag")]
   public const string Fonts = "Fonts";
 
   public XMPageTextSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {

@@ -10,17 +10,17 @@ namespace DripSharp.PdfCarton.Preflight.Font.Descriptor;
 
 public class TrueTypeDescriptorHelper
 : global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.TrueTypeContainer> {
-  private readonly global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont pdTrueTypeFont = null!;
+  private readonly global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont pdTrueTypeFont = null!;
 
   public TrueTypeDescriptorHelper(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont font,
+    global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont font,
     global::DripSharp.PdfCarton.Preflight.Font.Container.TrueTypeContainer fontContainer)
   : base(context, font, fontContainer) {
     this.pdTrueTypeFont = font;
   }
 
-  public override global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor) {
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream fontFile = fontDescriptor.GetFontFile2();
+  public override global::DripSharp.PdfCarton.PdModel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor) {
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile = fontDescriptor.GetFontFile2();
     global::DripSharp.PdfCarton.Cos.COSStream stream = ((fontFile == default!)
       ? (global::DripSharp.PdfCarton.Cos.COSStream)(default!) : fontFile.GetCOSObject());
     if ((stream == default!)) {
@@ -39,8 +39,8 @@ public class TrueTypeDescriptorHelper
     return fontFile;
   }
 
-  protected internal override void ProcessFontFile(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor,
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream fontFile) {
+  protected internal override void ProcessFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor,
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile) {
     if (base.Font.IsDamaged()) {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsTruetypeDamaged,
         global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),

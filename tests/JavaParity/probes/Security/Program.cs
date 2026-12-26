@@ -10,9 +10,9 @@ using System.Security.Cryptography.Pkcs;
 using System.Security.Cryptography.X509Certificates;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Encryption;
-using DripSharp.PdfCarton.Pdmodel.Interactive.Digitalsignature;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Encryption;
+using DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature;
 
 internal static class Program
 {
@@ -315,7 +315,7 @@ internal static class Program
         var signatures = signedDocument.GetSignatureDictionaries();
         var acroForm = signedDocument.GetDocumentCatalog().GetAcroForm(null);
         var fields = acroForm?.GetFields() ??
-            Array.Empty<DripSharp.PdfCarton.Pdmodel.Interactive.Form.PDField>();
+            Array.Empty<DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
         var rawFields = acroForm?.GetCOSObject().GetCOSArray(COSName.Fields);
         Add(rows, "external-signing", id + "-signature-discovery",
             "helpers=" + signatures.Count.ToString(CultureInfo.InvariantCulture) +

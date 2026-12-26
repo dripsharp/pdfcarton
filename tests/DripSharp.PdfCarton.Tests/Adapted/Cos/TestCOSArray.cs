@@ -10,7 +10,7 @@ public class TestCOSArray {
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     global::DripSharp.Testing.JavaAssertions.Equal(0, cosArray.Size(), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => new global::DripSharp.PdfCarton.Cos.COSArray((global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable>)default!),
+      => new global::DripSharp.PdfCarton.Cos.COSArray((global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>)default!),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Constructor should have thrown an exception"));
     cosArray

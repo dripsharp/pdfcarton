@@ -8,8 +8,8 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Cos;
 
-public sealed class COSOutputStream : global::DripSharp.Runtime.JavaFilterOutputStream {
-  private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filter.Filter> filters
+public sealed class COSOutputStream : global::DripSharp.PdfCarton.IO.FilterOutputStream {
+  private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filters.Filter> filters
     = null!;
 
   private readonly global::DripSharp.PdfCarton.Cos.COSDictionary parameters = null!;
@@ -18,7 +18,7 @@ public sealed class COSOutputStream : global::DripSharp.Runtime.JavaFilterOutput
 
   private global::DripSharp.PdfCarton.IO.RandomAccess buffer = null!;
 
-  internal COSOutputStream(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filter.Filter> filters,
+  internal COSOutputStream(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filters.Filter> filters,
     global::DripSharp.PdfCarton.Cos.COSDictionary parameters, global::System.IO.Stream output,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache streamCache) : base(output) {
     this.filters = filters;

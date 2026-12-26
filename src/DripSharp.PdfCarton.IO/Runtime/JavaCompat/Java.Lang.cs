@@ -580,10 +580,18 @@ internal static partial class JavaCompat
         var relative = fullName.Substring(destinationNamespace.Length).TrimStart('.');
         var typeSeparator = relative.LastIndexOf('.');
         if (typeSeparator < 0) return sourcePackage + "." + relative.Replace('+', '$');
-        var package = relative.Substring(0, typeSeparator).ToLowerInvariant();
+        var package = string.Join(".", relative.Substring(0, typeSeparator).Split('.').Select(PackageSegment));
         var className = relative.Substring(typeSeparator + 1).Replace('+', '$');
         return sourcePackage + "." + package + "." + className;
     }
+
+    internal static string PackageSegment(string segment) => segment switch
+    {
+        "FileTypes" => "filetypedetector",
+        "Filters" or "Operators" or "Exceptions" or "Actions" or "Annotations" or "Encodings" or "Types" =>
+            segment.Substring(0, segment.Length - 1).ToLowerInvariant(),
+        _ => segment.ToLowerInvariant()
+    };
 
     internal static string Concat(object? left, object? right) =>
         JavaString(left) + JavaString(right);

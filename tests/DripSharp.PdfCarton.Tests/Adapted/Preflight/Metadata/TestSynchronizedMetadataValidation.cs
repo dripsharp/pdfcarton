@@ -5,9 +5,9 @@
 namespace DripSharp.PdfCarton.Preflight.Metadata;
 
 public class TestSynchronizedMetadataValidation {
-  protected internal global::DripSharp.PdfCarton.Pdmodel.PDDocument Doc = null!;
+  protected internal global::DripSharp.PdfCarton.PdModel.PDDocument Doc = null!;
 
-  protected internal global::DripSharp.PdfCarton.Pdmodel.PDDocumentInformation Dico = null!;
+  protected internal global::DripSharp.PdfCarton.PdModel.PDDocumentInformation Dico = null!;
 
   protected internal global::DripSharp.PdfCarton.Xmp.XMPMetadata Metadata = null!;
 
@@ -39,21 +39,21 @@ public class TestSynchronizedMetadataValidation {
   }
 
   internal virtual void initNewDocumentInformation() {
-    this.Doc = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
+    this.Doc = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     this.Dico = this.Doc.GetDocumentInformation();
     this.Metadata = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
   }
 
   internal virtual void TestNullDocument() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Preflight.Exception.ValidationException>(()
+    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException>(()
       => {
-        global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization((global::DripSharp.PdfCarton.Pdmodel.PDDocument)default!,
+        global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization((global::DripSharp.PdfCarton.PdModel.PDDocument)default!,
         this.Metadata);
       }, null);
   }
 
   internal virtual void TestNullMetaData() {
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Preflight.Exception.ValidationException>(()
+    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException>(()
       => {
         global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
         (global::DripSharp.PdfCarton.Xmp.XMPMetadata)default!);
@@ -67,7 +67,7 @@ public class TestSynchronizedMetadataValidation {
         this.Metadata);
       global::DripSharp.Testing.JavaAssertions.Equal(0,
         global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException e) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     }
@@ -96,7 +96,7 @@ public class TestSynchronizedMetadataValidation {
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataMismatch,
           valid.GetErrorCode(), null);
       }
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException e) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     }
@@ -126,7 +126,7 @@ public class TestSynchronizedMetadataValidation {
         this.Metadata);
       global::DripSharp.Testing.JavaAssertions.Equal(8,
         global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException e) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     }
@@ -151,7 +151,7 @@ public class TestSynchronizedMetadataValidation {
         this.Metadata);
       global::DripSharp.Testing.JavaAssertions.Equal(2,
         global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException e) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     }
@@ -200,7 +200,7 @@ public class TestSynchronizedMetadataValidation {
         this.Metadata);
       global::DripSharp.Testing.JavaAssertions.Equal(8,
         global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException e) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     }
@@ -247,7 +247,7 @@ public class TestSynchronizedMetadataValidation {
         this.Metadata);
       global::DripSharp.Testing.JavaAssertions.Equal(8,
         global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException e) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     }
@@ -291,7 +291,7 @@ public class TestSynchronizedMetadataValidation {
         this.Metadata);
       global::DripSharp.Testing.JavaAssertions.Equal(0,
         global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException e) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     }
@@ -350,7 +350,7 @@ public class TestSynchronizedMetadataValidation {
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataWrongNsPrefix,
           valid.GetErrorCode(), null);
       }
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException e) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     }
@@ -410,7 +410,7 @@ public class TestSynchronizedMetadataValidation {
         this.Metadata);
       global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.Ve),
         null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException e) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     }
@@ -436,7 +436,7 @@ public class TestSynchronizedMetadataValidation {
         this.Metadata);
       global::DripSharp.Testing.JavaAssertions.Equal(0,
         global::DripSharp.Runtime.JavaCompat.CollectionCount(this.Ve), null);
-    } catch (global::DripSharp.PdfCarton.Preflight.Exception.ValidationException e) {
+    } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)));
     }

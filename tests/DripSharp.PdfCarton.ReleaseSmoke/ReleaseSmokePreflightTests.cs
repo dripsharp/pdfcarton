@@ -1,5 +1,5 @@
 using DripSharp.PdfCarton.IO;
-using DripSharp.PdfCarton.Pdmodel;
+using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.Preflight;
 using DripSharp.PdfCarton.Preflight.Parser;
 using Xunit;

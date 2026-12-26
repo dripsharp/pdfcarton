@@ -1,3 +1,4 @@
+using DripSharp.PdfCarton.Drawing;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -6,21 +7,21 @@ using System.Linq;
 using System.Text;
 using DripSharp.Runtime;
 using DripSharp.PdfCarton;
-using DripSharp.PdfCarton.Contentstream;
+using DripSharp.PdfCarton.ContentStream;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.PdfCarton.Pdfwriter.Compress;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Common;
-using DripSharp.PdfCarton.Pdmodel.Common.Function;
-using DripSharp.PdfCarton.Pdmodel.Graphics;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Blend;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Color;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Form;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Image;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Pattern;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Shading;
-using DripSharp.PdfCarton.Pdmodel.Graphics.State;
-using PdfOperator = DripSharp.PdfCarton.Contentstream.@Operator.Operator;
+using DripSharp.PdfCarton.PdfWriter.Compress;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Common.Function;
+using DripSharp.PdfCarton.PdModel.Graphics;
+using DripSharp.PdfCarton.PdModel.Graphics.Blend;
+using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.PdModel.Graphics.Form;
+using DripSharp.PdfCarton.PdModel.Graphics.Image;
+using DripSharp.PdfCarton.PdModel.Graphics.Pattern;
+using DripSharp.PdfCarton.PdModel.Graphics.Shading;
+using DripSharp.PdfCarton.PdModel.Graphics.State;
+using PdfOperator = DripSharp.PdfCarton.ContentStream.Operators.Operator;
 
 internal static class Program
 {
@@ -685,7 +686,7 @@ internal static class Program
         private readonly string prefix;
         private readonly string? familyOverride;
         private int eventIndex;
-        private JavaPoint2D? currentPoint;
+        private Point2D? currentPoint;
 
         internal TraceEngine(
             PDPage page,
@@ -767,10 +768,10 @@ internal static class Program
         }
 
         public override void AppendRectangle(
-            JavaPoint2D p0,
-            JavaPoint2D p1,
-            JavaPoint2D p2,
-            JavaPoint2D p3)
+            Point2D p0,
+            Point2D p1,
+            Point2D p2,
+            Point2D p3)
         {
             currentPoint = p0;
             Emit(
@@ -799,13 +800,13 @@ internal static class Program
 
         public override void MoveTo(float x, float y)
         {
-            currentPoint = new JavaPoint2D(x, y);
+            currentPoint = new Point2D(x, y);
             Emit("path", "move", x, y);
         }
 
         public override void LineTo(float x, float y)
         {
-            currentPoint = new JavaPoint2D(x, y);
+            currentPoint = new Point2D(x, y);
             Emit("path", "line", x, y);
         }
 
@@ -817,12 +818,12 @@ internal static class Program
             float x3,
             float y3)
         {
-            currentPoint = new JavaPoint2D(x3, y3);
+            currentPoint = new Point2D(x3, y3);
             Emit("path", "curve", x1, y1, x2, y2, x3, y3);
         }
 
-        public override JavaPoint2D GetCurrentPoint() =>
-            currentPoint ?? new JavaPoint2D(0, 0);
+        public override Point2D GetCurrentPoint() =>
+            currentPoint ?? new Point2D(0, 0);
 
         public override void ClosePath()
         {
@@ -914,7 +915,7 @@ internal static class Program
             return null;
         }
 
-        private static string Point(JavaPoint2D? point) =>
+        private static string Point(Point2D? point) =>
             point is null
                 ? "null"
                 : Number(point.X) + "," + Number(point.Y);

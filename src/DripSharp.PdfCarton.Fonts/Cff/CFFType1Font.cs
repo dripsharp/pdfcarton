@@ -40,7 +40,7 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
     }
   }
 
-  public override global::DripSharp.Runtime.JavaPath2D GetPath(string name) {
+  public override global::DripSharp.PdfCarton.Drawing.Path2D GetPath(string name) {
     return this.GetType1CharString(name).GetPath();
   }
 
@@ -160,8 +160,8 @@ global::DripSharp.PdfCarton.Fonts.EncodedFont {
     return this.GetType2CharString(gid);
   }
 
-  global::DripSharp.PdfCarton.Fonts.Encoding.Encoding global::DripSharp.PdfCarton.Fonts.EncodedFont.GetEncoding()
-    => (global::DripSharp.PdfCarton.Fonts.Encoding.Encoding)(this.GetEncoding());
+  global::DripSharp.PdfCarton.Fonts.Encodings.Encoding global::DripSharp.PdfCarton.Fonts.EncodedFont.GetEncoding()
+    => (global::DripSharp.PdfCarton.Fonts.Encodings.Encoding)(this.GetEncoding());
 
   public CFFType1Font() {
     this.privateDict = new global::DripSharp.Runtime.JavaLinkedHashMap<string,

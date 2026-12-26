@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Preflight.Font;
 public class Type1FontValidator
 : global::DripSharp.PdfCarton.Preflight.Font.SimpleFontValidator<global::DripSharp.PdfCarton.Preflight.Font.Container.Type1Container> {
   public Type1FontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont font) : base(context, font,
+    global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont font) : base(context, font,
     font.GetCOSObject(),
     new global::DripSharp.PdfCarton.Preflight.Font.Container.Type1Container(font)) {
 
@@ -20,7 +20,7 @@ public class Type1FontValidator
   protected internal override void CreateFontDescriptorHelper() {
     base.DescriptorHelper
       = new global::DripSharp.PdfCarton.Preflight.Font.Descriptor.Type1DescriptorHelper(base.Context,
-      (global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont)(base.Font!), base.FontContainer);
+      (global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont)(base.Font!), base.FontContainer);
   }
 
   protected internal override void CheckEncoding() {

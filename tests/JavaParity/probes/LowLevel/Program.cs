@@ -8,11 +8,11 @@ using System.Text;
 using DripSharp.PdfCarton.IO;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.PdfCarton.Filter;
-using DripSharp.PdfCarton.Pdfparser;
-using DripSharp.PdfCarton.Pdfwriter.Compress;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Encryption;
+using DripSharp.PdfCarton.Filters;
+using DripSharp.PdfCarton.PdfParser;
+using DripSharp.PdfCarton.PdfWriter.Compress;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Encryption;
 
 internal static class Program
 {

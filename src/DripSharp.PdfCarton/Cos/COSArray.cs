@@ -23,7 +23,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     this.SetDirect(true);
   }
 
-  public COSArray(global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable> cosObjectables) {
+  public COSArray(global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> cosObjectables) {
     this.objects
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSBase>();
 
@@ -43,7 +43,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     this.GetUpdateState().update(objectToAdd);
   }
 
-  public virtual void Add(global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable @object) {
+  public virtual void Add(global::DripSharp.PdfCarton.PdModel.Common.COSObjectable @object) {
     global::DripSharp.PdfCarton.Cos.COSBase @base = default!;
     if ((@object != default!)) {
       @base = @object.GetCOSObject();
@@ -110,7 +110,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   }
 
   public virtual void Set(int index,
-    global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable @object) {
+    global::DripSharp.PdfCarton.PdModel.Common.COSObjectable @object) {
     global::DripSharp.PdfCarton.Cos.COSBase @base = default!;
     if ((@object != default!)) {
       @base = @object.GetCOSObject();

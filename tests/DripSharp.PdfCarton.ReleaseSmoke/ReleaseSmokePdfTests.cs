@@ -1,13 +1,13 @@
 using DripSharp.PdfCarton;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Common;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
 using DripSharp.PdfCarton.Cos;
 #if !PDFCARTON_PACKAGE_PROBE
 using Xunit;
 #endif
 using System.Reflection;
 using System.Runtime.Loader;
-using DripSharp.PdfCarton.Pdmodel.Font;
+using DripSharp.PdfCarton.PdModel.Font;
 
 namespace DripSharp.PdfCarton.ReleaseSmoke;
 
@@ -190,7 +190,7 @@ internal static class FontCacheRegression
 
             // Observe the chosen directory even on hosts with no installed
             // fonts, where upstream legitimately does not create a cache.
-            var provider = typeof(PDDocument).Assembly.GetType("DripSharp.PdfCarton.Pdmodel.Font.FileSystemFontProvider", true)!;
+            var provider = typeof(PDDocument).Assembly.GetType("DripSharp.PdfCarton.PdModel.Font.FileSystemFontProvider", true)!;
             var instance = System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(provider);
             object selected = provider.GetMethod("getDiskCacheFile", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(instance, null)!;
             if (Path.GetFullPath(selected.ToString()!) != Path.Combine(expected, ".pdfbox.cache"))
@@ -250,7 +250,6 @@ internal static class RuntimeBoundaryRegression
         object restored = Call(ioCompat, "NewJavaFile", typeof(Uri), fileUri)!;
         Equal(filename, restored.ToString(), "FileToUri roundtrip");
 
-        VerifyExceptions(io, "DripSharp.Runtime");
     }
 
     private static object? Call(Type type, string method, Type argumentType, object argument)
@@ -268,38 +267,4 @@ internal static class RuntimeBoundaryRegression
         if (!Equals(expected, actual))
             throw new InvalidOperationException($"{operation}: expected <{expected}>, got <{actual}>.");
     }
-
-    // Test the netstandard2.0 legacy contract directly with trusted state. No
-    // BinaryFormatter or untrusted deserialization is used by these net10 tests.
-#pragma warning disable SYSLIB0050, SYSLIB0051
-    private static void VerifyExceptions(Assembly assembly, string ns)
-    {
-        foreach (string name in new[] { "ArgumentNullException", "ArgumentException", "ArgumentOutOfRangeException", "ObjectDisposedException" })
-        {
-            Type type = assembly.GetType(ns + "." + name, true)!;
-            Equal(true, type.IsDefined(typeof(SerializableAttribute), false), name + " Serializable");
-            Exception original = (Exception)Activator.CreateInstance(type, Instance, null, new object[] { "argument-or-object" }, null)!;
-            if (name == "ArgumentException")
-                original = (Exception)Activator.CreateInstance(type, Instance, null,
-                    new object[] { "message", "parameter", new InvalidOperationException("inner") }, null)!;
-            original.Data["context"] = "retained";
-            var info = new System.Runtime.Serialization.SerializationInfo(type, new System.Runtime.Serialization.FormatterConverter());
-            var context = new System.Runtime.Serialization.StreamingContext(System.Runtime.Serialization.StreamingContextStates.All);
-            original.GetObjectData(info, context);
-            var constructor = type.GetConstructor(Instance, null,
-                new[] { typeof(System.Runtime.Serialization.SerializationInfo), typeof(System.Runtime.Serialization.StreamingContext) }, null)
-                ?? throw new InvalidOperationException("Missing serialization constructor: " + type.FullName);
-            Equal(true, constructor.IsFamily, name + " protected constructor");
-            var restored = (Exception)constructor.Invoke(new object[] { info, context });
-            Equal(original.Message, restored.Message, name + " message");
-            Equal(original.HResult, restored.HResult, name + " HResult");
-            Equal(original.InnerException, restored.InnerException, name + " inner exception");
-            Equal(original.Data["context"], restored.Data["context"], name + " data");
-            if (original is ArgumentException argument)
-                Equal(argument.ParamName, ((ArgumentException)restored).ParamName, name + " parameter");
-            if (original is ObjectDisposedException disposed)
-                Equal(disposed.ObjectName, ((ObjectDisposedException)restored).ObjectName, name + " object name");
-        }
-    }
-#pragma warning restore SYSLIB0050, SYSLIB0051
 }

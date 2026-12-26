@@ -158,7 +158,7 @@ public sealed class IoConsumerTests
         return payload;
     }
 
-    private sealed class Filter(Stream input) : Compat.JavaFilterInputStream(input);
+    private sealed class Filter(Stream input) : global::DripSharp.PdfCarton.IO.FilterInputStream(input);
 
     private sealed class ScriptedStream(byte[] data, bool seekable, int failingRead) : Stream
     {
@@ -198,7 +198,7 @@ public sealed class IoConsumerTests
         public void Dispose() { }
     }
 
-    private sealed class RecordingOutput : Compat.JavaOutputStream
+    private sealed class RecordingOutput : global::DripSharp.PdfCarton.IO.OutputStream
     {
         internal readonly MemoryStream Bytes = new();
         internal readonly HashSet<byte[]> Arrays = new(ReferenceEqualityComparer.Instance);
@@ -212,7 +212,7 @@ public sealed class IoConsumerTests
 
     // Returns at most three bytes per bulk read, through System.arraycopy-like
     // Array.Copy into the caller's array.
-    private sealed class TrickleInput(byte[] bytes) : Compat.JavaInputStream
+    private sealed class TrickleInput(byte[] bytes) : global::DripSharp.PdfCarton.IO.InputStream
     {
         private readonly byte[] source = (byte[])bytes.Clone();
         private int position;

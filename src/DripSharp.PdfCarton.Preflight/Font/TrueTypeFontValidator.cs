@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Preflight.Font;
 public class TrueTypeFontValidator
 : global::DripSharp.PdfCarton.Preflight.Font.SimpleFontValidator<global::DripSharp.PdfCarton.Preflight.Font.Container.TrueTypeContainer> {
   public TrueTypeFontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont font) : base(context, font,
+    global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont font) : base(context, font,
     font.GetCOSObject(),
     new global::DripSharp.PdfCarton.Preflight.Font.Container.TrueTypeContainer(font)) {
 
@@ -20,19 +20,19 @@ public class TrueTypeFontValidator
   protected internal override void CreateFontDescriptorHelper() {
     this.DescriptorHelper
       = new global::DripSharp.PdfCarton.Preflight.Font.Descriptor.TrueTypeDescriptorHelper(base.Context,
-      (global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont)(base.Font!), base.FontContainer);
+      (global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont)(base.Font!), base.FontContainer);
   }
 
   protected internal override void CheckEncoding() {
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont ttFont
-      = (global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont)(base.Font!);
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fd = ttFont.GetFontDescriptor();
+    global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont ttFont
+      = (global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont)(base.Font!);
+    global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd = ttFont.GetFontDescriptor();
     if ((fd != default!)) {
       if (fd.IsNonSymbolic()) {
-        global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.Encoding encodingValue
+        global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding encodingValue
           = ttFont.GetEncoding();
-        if (!(((encodingValue is global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.MacRomanEncoding)
-          || (encodingValue is global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.WinAnsiEncoding)))) {
+        if (!(((encodingValue is global::DripSharp.PdfCarton.PdModel.Font.Encodings.MacRomanEncoding)
+          || (encodingValue is global::DripSharp.PdfCarton.PdModel.Font.Encodings.WinAnsiEncoding)))) {
           this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsEncoding,
             global::DripSharp.Runtime.JavaCompat.Concat(fd.GetFontName(),
             ": The Encoding is invalid for the NonSymbolic TTF")));

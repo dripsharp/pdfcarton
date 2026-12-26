@@ -17,24 +17,24 @@ public class ShadingPatternValidationProcess
     if (vPath.IsEmpty()) {
       return;
     }
-    if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShading)))) {
+    if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading)))) {
       context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicMissingObject,
         "ShadingPattern validation required at least a PDResources"));
     } else {
-      global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShading shadingResource
-        = (global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShading)(vPath.Peek()!);
-      global::DripSharp.PdfCarton.Pdmodel.PDPage page
-        = vPath.GetClosestPathElement<global::DripSharp.PdfCarton.Pdmodel.PDPage>(typeof(global::DripSharp.PdfCarton.Pdmodel.PDPage));
+      global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shadingResource
+        = (global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading)(vPath.Peek()!);
+      global::DripSharp.PdfCarton.PdModel.PDPage page
+        = vPath.GetClosestPathElement<global::DripSharp.PdfCarton.PdModel.PDPage>(typeof(global::DripSharp.PdfCarton.PdModel.PDPage));
       this.CheckColorSpace(context, page, shadingResource);
       this.CheckGraphicState(context, page, shadingResource);
     }
   }
 
   protected internal virtual void CheckColorSpace(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShading shadingRes) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shadingRes) {
     try {
-      global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace pColorSpace
+      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace pColorSpace
         = shadingRes.GetColorSpace();
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.GetConfig();
       global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory csFact
@@ -53,8 +53,8 @@ public class ShadingPatternValidationProcess
   }
 
   protected internal virtual void CheckGraphicState(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShading shadingRes) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shadingRes) {
     global::DripSharp.PdfCarton.Cos.COSDictionary resources
       = (global::DripSharp.PdfCarton.Cos.COSDictionary)(shadingRes.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.ExtGState)!);
     if ((resources != default!)) {

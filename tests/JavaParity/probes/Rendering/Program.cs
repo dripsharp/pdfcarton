@@ -1,4 +1,5 @@
 #nullable disable
+using DripSharp.PdfCarton.Drawing;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,7 +9,7 @@ using DripSharp.Runtime;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Rendering;
 using SkiaSharp;
-using PdfCartonImage = DripSharp.Runtime.PdfCartonImage;
+using PdfCartonImage = global::DripSharp.PdfCarton.Drawing.Bitmap;
 
 internal static class Program
 {
@@ -74,11 +75,11 @@ internal static class Program
                 64,
                 SKColorType.Bgra8888,
                 SKAlphaType.Unpremul));
-        using (var graphics = new PdfCartonGraphics2D(bitmap))
+        using (var graphics = new Graphics2D(bitmap))
         {
             graphics.SetRenderingHint(
-                PdfCartonRenderingHints.KEY_ANTIALIASING,
-                PdfCartonRenderingHints.VALUE_ANTIALIAS_ON);
+                RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON);
             graphics.SetColor(SKColors.White);
             graphics.FillRect(0, 0, 64, 64);
             graphics.SetColor(new SKColor(220, 30, 20, 255));
@@ -89,8 +90,8 @@ internal static class Program
                 child.SetClip(8, 8, 38, 34);
                 child.Translate(5, 3);
                 child.SetComposite(
-                    JavaAlphaComposite.GetInstance(
-                        JavaAlphaComposite.SRC_OVER,
+                    AlphaComposite.GetInstance(
+                        AlphaComposite.SRC_OVER,
                         0.5f));
                 child.SetColor(new SKColor(20, 190, 70, 230));
                 child.FillOval(4, 5, 31, 27);
@@ -107,10 +108,10 @@ internal static class Program
             tile.SetPixel(0, 1, new SKColor(240, 210, 20, 255));
             tile.SetPixel(1, 1, new SKColor(20, 40, 220, 255));
             graphics.SetComposite(
-                JavaAlphaComposite.GetInstance(
-                    JavaAlphaComposite.SRC_OVER,
+                AlphaComposite.GetInstance(
+                    AlphaComposite.SRC_OVER,
                     1f));
-            graphics.SetPaint(new JavaTexturePaint(PdfCartonImage.FromSKBitmap(tile), new SKRect(0, 0, 8, 8)));
+            graphics.SetPaint(new TexturePaint(PdfCartonImage.FromSKBitmap(tile), new SKRect(0, 0, 8, 8)));
             using (var triangleBuilder = new SKPathBuilder())
             {
                 triangleBuilder.MoveTo(4, 56);
@@ -123,10 +124,10 @@ internal static class Program
 
             graphics.SetColor(new SKColor(25, 25, 25, 255));
             graphics.SetStroke(
-                new JavaBasicStroke(
+                new BasicStroke(
                     2.5f,
-                    JavaBasicStroke.CAP_ROUND,
-                    JavaBasicStroke.JOIN_BEVEL,
+                    BasicStroke.CAP_ROUND,
+                    BasicStroke.JOIN_BEVEL,
                     10f,
                     new[] { 5f, 3f },
                     1f));

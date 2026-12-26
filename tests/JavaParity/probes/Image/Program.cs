@@ -1,3 +1,4 @@
+using DripSharp.PdfCarton.Drawing;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -6,9 +7,9 @@ using System.Text;
 using DripSharp.Runtime;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Color;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Image;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.PdModel.Graphics.Image;
 using SkiaSharp;
 
 internal static class Program
@@ -107,7 +108,7 @@ internal static class Program
             y + Math.Max(1, height / 2));
     }
 
-    private static string SampleSummary(JavaRaster raster)
+    private static string SampleSummary(Raster raster)
     {
         var minimum = Enumerable.Repeat(int.MaxValue, raster.NumberOfBands).ToArray();
         var maximum = Enumerable.Repeat(int.MinValue, raster.NumberOfBands).ToArray();

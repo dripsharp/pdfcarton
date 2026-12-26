@@ -86,7 +86,7 @@ public sealed class Matrix {
   }
 
   public global::SkiaSharp.SKMatrix CreateAffineTransform() {
-    return global::DripSharp.Runtime.PdfCartonFontCompat.AffineTransform(this.m0,
+    return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.AffineTransform(this.m0,
       this.m1, this.m3, this.m4, this.m6, this.m7);
   }
 
@@ -255,7 +255,7 @@ public sealed class Matrix {
     this.m8 = c8;
   }
 
-  public void Transform(global::DripSharp.Runtime.JavaPoint2D point) {
+  public void Transform(global::DripSharp.PdfCarton.Drawing.Point2D point) {
     float x = (float)(point.X);
     float y = (float)(point.Y);
     float a = this.m0;
@@ -267,14 +267,14 @@ public sealed class Matrix {
     point.SetLocation((double)((((x * a) + (y * c)) + e)), (double)((((x * b) + (y * d)) + f)));
   }
 
-  public global::DripSharp.Runtime.JavaPoint2D TransformPoint(float x, float y) {
+  public global::DripSharp.PdfCarton.Drawing.Point2D TransformPoint(float x, float y) {
     float a = this.m0;
     float b = this.m1;
     float c = this.m3;
     float d = this.m4;
     float e = this.m6;
     float f = this.m7;
-    return new global::DripSharp.Runtime.JavaPoint2D((((x * a) + (y * c)) + e), (((x * b) + (y * d))
+    return new global::DripSharp.PdfCarton.Drawing.Point2D((((x * a) + (y * c)) + e), (((x * b) + (y * d))
       + f));
   }
 

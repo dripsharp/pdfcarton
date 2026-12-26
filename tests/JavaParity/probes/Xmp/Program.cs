@@ -10,7 +10,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using DripSharp.PdfCarton.Xmp;
 using DripSharp.PdfCarton.Xmp.Schema;
-using DripSharp.PdfCarton.Xmp.Type;
+using DripSharp.PdfCarton.Xmp.Types;
 using DripSharp.PdfCarton.Xmp.Xml;
 using Architecture = System.Runtime.InteropServices.Architecture;
 using OSPlatform = System.Runtime.InteropServices.OSPlatform;

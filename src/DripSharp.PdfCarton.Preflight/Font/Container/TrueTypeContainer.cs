@@ -9,8 +9,8 @@
 namespace DripSharp.PdfCarton.Preflight.Font.Container;
 
 public class TrueTypeContainer
-: global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont> {
-  public TrueTypeContainer(global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont font)
+: global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont> {
+  public TrueTypeContainer(global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont font)
   : base(font) {
 
   }
@@ -24,6 +24,6 @@ public class TrueTypeContainer
   }
 
   static TrueTypeContainer() {
-    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont>).TypeHandle);
+    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Font.Container.FontContainer<global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont>).TypeHandle);
   }
 }

@@ -54,7 +54,7 @@ public class XmpSerializer {
       global::DripSharp.Runtime.JavaCompat.Concat("xmlns:", schema.GetPrefix()),
       schema.GetNamespace());
     this.fillElementWithAttributes(selem, schema);
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> fields
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> fields
       = schema.GetAllProperties();
     this.SerializeFields(doc, selem, fields, schema.GetPrefix(), (string)default!, true);
     return selem;
@@ -62,14 +62,14 @@ public class XmpSerializer {
 
   public virtual void SerializeFields(global::System.Xml.XmlDocument doc,
     global::System.Xml.XmlElement parent,
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> fields,
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> fields,
     string resourceNS, string prefix, bool wrapWithProperty) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     bool usePrefix = ((prefix != default!) && !((prefix.Length == 0)));
-    foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField field in fields) {
-      if ((field is global::DripSharp.PdfCarton.Xmp.Type.AbstractSimpleProperty)) {
-        global::DripSharp.PdfCarton.Xmp.Type.AbstractSimpleProperty simple
-          = (global::DripSharp.PdfCarton.Xmp.Type.AbstractSimpleProperty)(field!);
+    foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField field in fields) {
+      if ((field is global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)) {
+        global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty simple
+          = (global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)(field!);
         string localPrefix;
         if (usePrefix) {
           localPrefix = prefix;
@@ -80,9 +80,9 @@ public class XmpSerializer {
           = doc.CreateElement(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(localPrefix,
           ":"), simple.GetPropertyName()));
         esimple.InnerText = simple.GetStringValue();
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.Attribute> attributes
+        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Attribute> attributes
           = simple.GetAllAttributes();
-        foreach (global::DripSharp.PdfCarton.Xmp.Type.Attribute attribute in attributes) {
+        foreach (global::DripSharp.PdfCarton.Xmp.Types.Attribute attribute in attributes) {
           string name = attribute.GetName();
           if (((global::DripSharp.Runtime.JavaCompat.Equals("http://www.w3.org/XML/1998/namespace",
             attribute.GetNamespace()) && (name != default!))
@@ -105,9 +105,9 @@ public class XmpSerializer {
         }
         parent.AppendChild(esimple);
       } else {
-        if ((field is global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)) {
-          global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty array
-            = (global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty)(field!);
+        if ((field is global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)) {
+          global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty array
+            = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(field!);
           global::System.Xml.XmlElement asimple
             = doc.CreateElement(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(array.GetPrefix(),
             ":"), array.GetPropertyName()));
@@ -117,15 +117,15 @@ public class XmpSerializer {
             = doc.CreateElement(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultRdfPrefix,
             ":"), array.GetArrayType()));
           asimple.AppendChild(econtainer);
-          global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> innerFields__182_37
+          global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> innerFields__182_37
             = array.GetAllProperties();
           this.SerializeFields(doc, econtainer, innerFields__182_37, resourceNS,
             global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultRdfPrefix, false);
         } else {
-          if ((field is global::DripSharp.PdfCarton.Xmp.Type.AbstractStructuredType)) {
-            global::DripSharp.PdfCarton.Xmp.Type.AbstractStructuredType structured
-              = (global::DripSharp.PdfCarton.Xmp.Type.AbstractStructuredType)(field!);
-            global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> innerFields__188_37
+          if ((field is global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType)) {
+            global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType structured
+              = (global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType)(field!);
+            global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> innerFields__188_37
               = structured.GetAllProperties();
             global::System.Xml.XmlElement listParent = parent;
             if (wrapWithProperty) {
@@ -149,8 +149,8 @@ public class XmpSerializer {
   }
 
   private void fillElementWithAttributes(global::System.Xml.XmlElement target,
-    global::DripSharp.PdfCarton.Xmp.Type.AbstractComplexProperty property) {
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.Attribute> toSerialize
+    global::DripSharp.PdfCarton.Xmp.Types.AbstractComplexProperty property) {
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Attribute> toSerialize
       = this.normalizeAttributes(property);
     global::DripSharp.Runtime.JavaCompat.ForEach(toSerialize, (attribute) => {
         if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace,
@@ -167,16 +167,16 @@ public class XmpSerializer {
       ":"), value), key));
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.Attribute> normalizeAttributes(global::DripSharp.PdfCarton.Xmp.Type.AbstractComplexProperty property) {
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.Attribute> attributes
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Attribute> normalizeAttributes(global::DripSharp.PdfCarton.Xmp.Types.AbstractComplexProperty property) {
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Attribute> attributes
       = property.GetAllAttributes();
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.Attribute> toSerialize
-      = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Type.Attribute>();
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> fields
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Attribute> toSerialize
+      = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Types.Attribute>();
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> fields
       = property.GetAllProperties();
-    foreach (global::DripSharp.PdfCarton.Xmp.Type.Attribute attribute in attributes) {
+    foreach (global::DripSharp.PdfCarton.Xmp.Types.Attribute attribute in attributes) {
       bool matchesField = false;
-      foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField field in fields) {
+      foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField field in fields) {
         if ((global::DripSharp.Runtime.JavaCompat.StringCompareTo(attribute.GetName(),
           field.GetPropertyName()) == 0)) {
           matchesField = true;

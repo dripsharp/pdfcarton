@@ -8,46 +8,46 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
-[global::DripSharp.PdfCarton.Xmp.Type.StructuredTypeAttribute("http://ns.adobe.com/xap/1.0/",
+[global::DripSharp.PdfCarton.Xmp.Types.StructuredTypeAttribute("http://ns.adobe.com/xap/1.0/",
   "xmp")]
 public class XMPBasicSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("XPath", "Bag")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("XPath", "Bag")]
   public const string Advisory = "Advisory";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("URL", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URL", "Simple")]
   public const string Baseurl = "BaseURL";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Date", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
   public const string Createdate = "CreateDate";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("AgentName", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("AgentName", "Simple")]
   public const string Creatortool = "CreatorTool";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Text", "Bag")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Bag")]
   public const string Identifier = "Identifier";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Text", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
   public const string Label = "Label";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Date", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
   public const string Metadatadate = "MetadataDate";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Date", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
   public const string Modifydate = "ModifyDate";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Text", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
   public const string Nickname = "Nickname";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Integer", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
   public const string Rating = "Rating";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Thumbnail", "Alt")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Thumbnail", "Alt")]
   public const string Thumbnails = "Thumbnails";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Date", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
   public const string ModifierDate = "ModifierDate";
 
-  private global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty altThumbs = null!;
+  private global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty altThumbs = null!;
 
   public XMPBasicSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 
@@ -62,11 +62,11 @@ public class XMPBasicSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
     if ((this.altThumbs == default!)) {
       this.altThumbs
         = this.CreateArrayProperty(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Thumbnails,
-        global::DripSharp.PdfCarton.Xmp.Type.Cardinality.Alt);
+        global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Alt);
       this.AddProperty(this.altThumbs);
     }
-    global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType thumb
-      = new global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType(this.GetMetadata());
+    global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType thumb
+      = new global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType(this.GetMetadata());
     thumb.SetHeight((int?)(height));
     thumb.SetWidth((int?)(width));
     thumb.SetFormat(format);
@@ -85,35 +85,35 @@ public class XMPBasicSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   }
 
   public virtual void SetBaseURL(string url) {
-    global::DripSharp.PdfCarton.Xmp.Type.URLType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.URLType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Baseurl,
+    global::DripSharp.PdfCarton.Xmp.Types.URLType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.URLType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Baseurl,
       url)!);
     this.SetBaseURLProperty(tt);
   }
 
-  public virtual void SetBaseURLProperty(global::DripSharp.PdfCarton.Xmp.Type.URLType url) {
+  public virtual void SetBaseURLProperty(global::DripSharp.PdfCarton.Xmp.Types.URLType url) {
     this.AddProperty(url);
   }
 
   public virtual void SetCreateDate(global::System.DateTimeOffset? date) {
-    global::DripSharp.PdfCarton.Xmp.Type.DateType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.DateType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Createdate,
+    global::DripSharp.PdfCarton.Xmp.Types.DateType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.DateType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Createdate,
       date)!);
     this.SetCreateDateProperty(tt);
   }
 
-  public virtual void SetCreateDateProperty(global::DripSharp.PdfCarton.Xmp.Type.DateType date) {
+  public virtual void SetCreateDateProperty(global::DripSharp.PdfCarton.Xmp.Types.DateType date) {
     this.AddProperty(date);
   }
 
   public virtual void SetCreatorTool(string creatorTool) {
-    global::DripSharp.PdfCarton.Xmp.Type.AgentNameType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.AgentNameType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Creatortool,
+    global::DripSharp.PdfCarton.Xmp.Types.AgentNameType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.AgentNameType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Creatortool,
       creatorTool)!);
     this.SetCreatorToolProperty(tt);
   }
 
-  public virtual void SetCreatorToolProperty(global::DripSharp.PdfCarton.Xmp.Type.AgentNameType creatorTool) {
+  public virtual void SetCreatorToolProperty(global::DripSharp.PdfCarton.Xmp.Types.AgentNameType creatorTool) {
     this.AddProperty(creatorTool);
   }
 
@@ -128,154 +128,154 @@ public class XMPBasicSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   }
 
   public virtual void SetLabel(string text) {
-    global::DripSharp.PdfCarton.Xmp.Type.TextType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.TextType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Label,
+    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Label,
       text)!);
     this.SetLabelProperty(tt);
   }
 
-  public virtual void SetLabelProperty(global::DripSharp.PdfCarton.Xmp.Type.TextType text) {
+  public virtual void SetLabelProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType text) {
     this.AddProperty(text);
   }
 
   public virtual void SetMetadataDate(global::System.DateTimeOffset? date) {
-    global::DripSharp.PdfCarton.Xmp.Type.DateType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.DateType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Metadatadate,
+    global::DripSharp.PdfCarton.Xmp.Types.DateType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.DateType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Metadatadate,
       date)!);
     this.SetMetadataDateProperty(tt);
   }
 
-  public virtual void SetMetadataDateProperty(global::DripSharp.PdfCarton.Xmp.Type.DateType date) {
+  public virtual void SetMetadataDateProperty(global::DripSharp.PdfCarton.Xmp.Types.DateType date) {
     this.AddProperty(date);
   }
 
   public virtual void SetModifyDate(global::System.DateTimeOffset? date) {
-    global::DripSharp.PdfCarton.Xmp.Type.DateType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.DateType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Modifydate,
+    global::DripSharp.PdfCarton.Xmp.Types.DateType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.DateType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Modifydate,
       date)!);
     this.SetModifyDateProperty(tt);
   }
 
   public virtual void SetModifierDate(global::System.DateTimeOffset? date) {
-    global::DripSharp.PdfCarton.Xmp.Type.DateType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.DateType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.ModifierDate,
+    global::DripSharp.PdfCarton.Xmp.Types.DateType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.DateType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.ModifierDate,
       date)!);
     this.SetModifierDateProperty(tt);
   }
 
-  public virtual void SetModifyDateProperty(global::DripSharp.PdfCarton.Xmp.Type.DateType date) {
+  public virtual void SetModifyDateProperty(global::DripSharp.PdfCarton.Xmp.Types.DateType date) {
     this.AddProperty(date);
   }
 
-  public virtual void SetModifierDateProperty(global::DripSharp.PdfCarton.Xmp.Type.DateType date) {
+  public virtual void SetModifierDateProperty(global::DripSharp.PdfCarton.Xmp.Types.DateType date) {
     this.AddProperty(date);
   }
 
   public virtual void SetNickname(string text) {
-    global::DripSharp.PdfCarton.Xmp.Type.TextType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.TextType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Nickname,
+    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Nickname,
       text)!);
     this.SetNicknameProperty(tt);
   }
 
-  public virtual void SetNicknameProperty(global::DripSharp.PdfCarton.Xmp.Type.TextType text) {
+  public virtual void SetNicknameProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType text) {
     this.AddProperty(text);
   }
 
   public virtual void SetRating(int? rate) {
-    global::DripSharp.PdfCarton.Xmp.Type.IntegerType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.IntegerType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Rating,
+    global::DripSharp.PdfCarton.Xmp.Types.IntegerType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Rating,
       rate)!);
     this.SetRatingProperty(tt);
   }
 
-  public virtual void SetRatingProperty(global::DripSharp.PdfCarton.Xmp.Type.IntegerType rate) {
+  public virtual void SetRatingProperty(global::DripSharp.PdfCarton.Xmp.Types.IntegerType rate) {
     this.AddProperty(rate);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty GetAdvisoryProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Advisory,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetAdvisoryProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Advisory,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetAdvisory() {
     return this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Advisory);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.TextType GetBaseURLProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Baseurl,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.TextType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetBaseURLProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Baseurl,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
   public virtual string GetBaseURL() {
-    global::DripSharp.PdfCarton.Xmp.Type.TextType tt = this.GetBaseURLProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.TextType tt = this.GetBaseURLProperty();
     return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.DateType GetCreateDateProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.DateType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Createdate,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.DateType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.DateType GetCreateDateProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.DateType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Createdate,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType));
   }
 
   public virtual global::System.DateTimeOffset? GetCreateDate() {
-    global::DripSharp.PdfCarton.Xmp.Type.DateType createDate = this.GetCreateDateProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.DateType createDate = this.GetCreateDateProperty();
     if ((createDate != default!)) {
       return createDate.GetValue();
     }
     return default!;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.TextType GetCreatorToolProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Creatortool,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.TextType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetCreatorToolProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Creatortool,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
   public virtual string GetCreatorTool() {
-    global::DripSharp.PdfCarton.Xmp.Type.TextType tt = this.GetCreatorToolProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.TextType tt = this.GetCreatorToolProperty();
     return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty GetIdentifiersProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Identifier,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetIdentifiersProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Identifier,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetIdentifiers() {
     return this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Identifier);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.TextType GetLabelProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Label,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.TextType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetLabelProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Label,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
   public virtual string GetLabel() {
-    global::DripSharp.PdfCarton.Xmp.Type.TextType tt = this.GetLabelProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.TextType tt = this.GetLabelProperty();
     return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.DateType GetMetadataDateProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.DateType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Metadatadate,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.DateType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.DateType GetMetadataDateProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.DateType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Metadatadate,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType));
   }
 
   public virtual global::System.DateTimeOffset? GetMetadataDate() {
-    global::DripSharp.PdfCarton.Xmp.Type.DateType dt = this.GetMetadataDateProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.DateType dt = this.GetMetadataDateProperty();
     return ((dt == default!) ? (global::System.DateTimeOffset?)(default!) : dt.GetValue());
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.DateType GetModifyDateProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.DateType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Modifydate,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.DateType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.DateType GetModifyDateProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.DateType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Modifydate,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType));
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.DateType GetModifierDateProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.DateType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.ModifierDate,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.DateType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.DateType GetModifierDateProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.DateType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.ModifierDate,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType));
   }
 
   public virtual global::System.DateTimeOffset? GetModifyDate() {
-    global::DripSharp.PdfCarton.Xmp.Type.DateType modifyDate = this.GetModifyDateProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.DateType modifyDate = this.GetModifyDateProperty();
     if ((modifyDate != default!)) {
       return modifyDate.GetValue();
     }
@@ -283,45 +283,45 @@ public class XMPBasicSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   }
 
   public virtual global::System.DateTimeOffset? GetModifierDate() {
-    global::DripSharp.PdfCarton.Xmp.Type.DateType modifierDate = this.GetModifierDateProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.DateType modifierDate = this.GetModifierDateProperty();
     if ((modifierDate != default!)) {
       return modifierDate.GetValue();
     }
     return default!;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.TextType GetNicknameProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Nickname,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.TextType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetNicknameProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Nickname,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
   public virtual string GetNickname() {
-    global::DripSharp.PdfCarton.Xmp.Type.TextType tt = this.GetNicknameProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.TextType tt = this.GetNicknameProperty();
     return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.IntegerType GetRatingProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.IntegerType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Rating,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.IntegerType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.IntegerType GetRatingProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.IntegerType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Rating,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType));
   }
 
   public virtual int? GetRating() {
-    global::DripSharp.PdfCarton.Xmp.Type.IntegerType it = this.GetRatingProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.IntegerType it = this.GetRatingProperty();
     return ((it == default!) ? (int?)(default!) : (int?)(it.GetValue()));
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType> GetThumbnailsProperty() {
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.AbstractField> tmp
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType> GetThumbnailsProperty() {
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> tmp
       = this.GetUnqualifiedArrayList(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Thumbnails);
     if ((tmp != default!)) {
-      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType> thumbs
-        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType>();
-      foreach (global::DripSharp.PdfCarton.Xmp.Type.AbstractField abstractField in tmp) {
-        if ((abstractField is global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType)) {
+      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType> thumbs
+        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType>();
+      foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField abstractField in tmp) {
+        if ((abstractField is global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType)) {
           global::DripSharp.Runtime.JavaCompat.Add(thumbs,
-            (global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType)(abstractField!));
+            (global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType)(abstractField!));
         } else {
-          throw new global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Thumbnail expected and ",
+          throw new global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Thumbnail expected and ",
             global::DripSharp.Runtime.JavaCompat.ClassName(((object)(abstractField)).GetType(),
             "DripSharp.PdfCarton.Xmp", "org.apache.xmpbox")), " found."));
         }

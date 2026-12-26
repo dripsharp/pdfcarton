@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Preflight.Content;
 
 public class ContentStreamException
-: global::DripSharp.PdfCarton.Preflight.Exception.ValidationException {
+: global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException {
   private string errorCode;
 
   public ContentStreamException(string arg0, global::System.Exception arg1) : base(arg0) {
@@ -34,6 +34,6 @@ public class ContentStreamException
   }
 
   static ContentStreamException() {
-    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Exception.ValidationException).TypeHandle);
+    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException).TypeHandle);
   }
 }

@@ -10,7 +10,7 @@ using System.Text;
 using DripSharp.PdfCarton.Fonts.Afm;
 using DripSharp.PdfCarton.Fonts.Cff;
 using DripSharp.PdfCarton.Fonts.Cmap;
-using DripSharp.PdfCarton.Fonts.Encoding;
+using DripSharp.PdfCarton.Fonts.Encodings;
 using DripSharp.PdfCarton.Fonts.Pfb;
 using DripSharp.PdfCarton.Fonts.Ttf;
 using DripSharp.PdfCarton.Fonts.Ttf.Gsub;
@@ -926,7 +926,7 @@ internal static class Program
     private static void VerifyInaccessibleAdapter(string directory)
     {
         var adapter = typeof(FontFileFinder).Assembly.GetType(
-            "DripSharp.Runtime.PdfCartonFontDiscovery",
+            "DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery",
             throwOnError: true)!;
         var javaFile = typeof(DripSharp.PdfCarton.IO.RandomAccessReadBuffer).Assembly
             .GetType("DripSharp.Runtime.JavaFile", throwOnError: true)!;

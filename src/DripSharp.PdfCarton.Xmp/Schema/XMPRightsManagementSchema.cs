@@ -8,22 +8,22 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Xmp.Schema;
 
-[global::DripSharp.PdfCarton.Xmp.Type.StructuredTypeAttribute("http://ns.adobe.com/xap/1.0/rights/",
+[global::DripSharp.PdfCarton.Xmp.Types.StructuredTypeAttribute("http://ns.adobe.com/xap/1.0/rights/",
   "xmpRights")]
 public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("URL", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URL", "Simple")]
   public const string Certificate = "Certificate";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("Boolean", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Boolean", "Simple")]
   public const string Marked = "Marked";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("ProperName", "Bag")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("ProperName", "Bag")]
   public const string Owner = "Owner";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("LangAlt", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("LangAlt", "Simple")]
   public const string Usageterms = "UsageTerms";
 
-  [global::DripSharp.PdfCarton.Xmp.Type.PropertyTypeAttribute("URL", "Simple")]
+  [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URL", "Simple")]
   public const string Webstatement = "WebStatement";
 
   public XMPRightsManagementSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata)
@@ -46,9 +46,9 @@ public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.
       value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty GetOwnersProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Owner,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetOwnersProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Owner,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetOwners() {
@@ -56,25 +56,25 @@ public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.
   }
 
   public virtual void SetMarked(bool? marked) {
-    global::DripSharp.PdfCarton.Xmp.Type.BooleanType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.BooleanType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Marked,
+    global::DripSharp.PdfCarton.Xmp.Types.BooleanType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.BooleanType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Marked,
       (((marked != default!) && global::DripSharp.Runtime.JavaCompat.Unbox(marked))
-      ? (object)(global::DripSharp.PdfCarton.Xmp.Type.BooleanType.True)
-      : (object)(global::DripSharp.PdfCarton.Xmp.Type.BooleanType.False)))!);
+      ? (object)(global::DripSharp.PdfCarton.Xmp.Types.BooleanType.True)
+      : (object)(global::DripSharp.PdfCarton.Xmp.Types.BooleanType.False)))!);
     this.SetMarkedProperty(tt);
   }
 
-  public virtual void SetMarkedProperty(global::DripSharp.PdfCarton.Xmp.Type.BooleanType marked) {
+  public virtual void SetMarkedProperty(global::DripSharp.PdfCarton.Xmp.Types.BooleanType marked) {
     this.AddProperty(marked);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.BooleanType GetMarkedProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.BooleanType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Marked,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.BooleanType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.BooleanType GetMarkedProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.BooleanType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Marked,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.BooleanType));
   }
 
   public virtual bool? GetMarked() {
-    global::DripSharp.PdfCarton.Xmp.Type.BooleanType bt = this.GetMarkedProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.BooleanType bt = this.GetMarkedProperty();
     return ((bt == default!) ? (bool?)(default!) : (bool?)(bt.GetValue()));
   }
 
@@ -87,9 +87,9 @@ public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.
     this.AddUsageTerms((string)default!, terms);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty GetUsageTermsProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Usageterms,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.ArrayProperty));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetUsageTermsProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Usageterms,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetUsageTermsLanguages() {
@@ -105,45 +105,45 @@ public class XMPRightsManagementSchema : global::DripSharp.PdfCarton.Xmp.Schema.
     return this.GetUsageTerms((string)default!);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.TextType GetWebStatementProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Webstatement,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.TextType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetWebStatementProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Webstatement,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
   public virtual string GetWebStatement() {
-    global::DripSharp.PdfCarton.Xmp.Type.TextType tt = this.GetWebStatementProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.TextType tt = this.GetWebStatementProperty();
     return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
   }
 
   public virtual void SetWebStatement(string url) {
-    global::DripSharp.PdfCarton.Xmp.Type.URLType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.URLType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Webstatement,
+    global::DripSharp.PdfCarton.Xmp.Types.URLType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.URLType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Webstatement,
       url)!);
     this.SetWebStatementProperty(tt);
   }
 
-  public virtual void SetWebStatementProperty(global::DripSharp.PdfCarton.Xmp.Type.URLType url) {
+  public virtual void SetWebStatementProperty(global::DripSharp.PdfCarton.Xmp.Types.URLType url) {
     this.AddProperty(url);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.TextType GetCertificateProperty() {
-    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Type.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Certificate,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.TextType));
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetCertificateProperty() {
+    return this.getPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Certificate,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
   }
 
   public virtual string GetCertificate() {
-    global::DripSharp.PdfCarton.Xmp.Type.TextType tt = this.GetCertificateProperty();
+    global::DripSharp.PdfCarton.Xmp.Types.TextType tt = this.GetCertificateProperty();
     return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
   }
 
   public virtual void SetCertificate(string url) {
-    global::DripSharp.PdfCarton.Xmp.Type.URLType tt
-      = (global::DripSharp.PdfCarton.Xmp.Type.URLType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Certificate,
+    global::DripSharp.PdfCarton.Xmp.Types.URLType tt
+      = (global::DripSharp.PdfCarton.Xmp.Types.URLType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema.Certificate,
       url)!);
     this.SetCertificateProperty(tt);
   }
 
-  public virtual void SetCertificateProperty(global::DripSharp.PdfCarton.Xmp.Type.URLType url) {
+  public virtual void SetCertificateProperty(global::DripSharp.PdfCarton.Xmp.Types.URLType url) {
     this.AddProperty(url);
   }
 

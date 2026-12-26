@@ -132,7 +132,7 @@ internal sealed class Type1Parser {
       string name__196_20 = this.lexer.NextToken().GetText();
       if (global::DripSharp.Runtime.JavaCompat.Equals(name__196_20,
         "StandardEncoding")) {
-        this.font.encoding = global::DripSharp.PdfCarton.Fonts.Encoding.StandardEncoding.Instance;
+        this.font.encoding = global::DripSharp.PdfCarton.Fonts.Encodings.StandardEncoding.Instance;
       } else {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unknown encoding: ",
           name__196_20));
@@ -166,7 +166,7 @@ internal sealed class Type1Parser {
         global::DripSharp.Runtime.JavaCompat.MapPut(codeToName, code, name__234_24);
       }
       this.font.encoding
-        = new global::DripSharp.PdfCarton.Fonts.Encoding.BuiltInEncoding(codeToName);
+        = new global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding(codeToName);
       this.readMaybe(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "readonly");
       this.read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "def");
     }

@@ -12,7 +12,7 @@ public class CatalogValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   private static readonly global::System.Collections.Generic.IList<string> listICC;
 
-  private global::DripSharp.PdfCarton.Pdmodel.PDDocumentCatalog catalog = null!;
+  private global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = null!;
 
   public CatalogValidationProcess() {}
 
@@ -22,7 +22,7 @@ public class CatalogValidationProcess
   }
 
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.Pdmodel.PDDocument pdfbox = ctx.GetDocument();
+    global::DripSharp.PdfCarton.PdModel.PDDocument pdfbox = ctx.GetDocument();
     this.catalog = pdfbox.GetDocumentCatalog();
     if ((this.catalog == default!)) {
       ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNocatalog,
@@ -58,7 +58,7 @@ public class CatalogValidationProcess
   }
 
   private void validateNames(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.Pdmodel.PDDocumentNameDictionary names = this.catalog.GetNames();
+    global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = this.catalog.GetNames();
     if ((names != default!)) {
       if ((names.GetEmbeddedFiles() != default!)) {
         this.AddValidationError(ctx,
@@ -173,9 +173,9 @@ public class CatalogValidationProcess
         = new global::DripSharp.PdfCarton.Cos.COSArray();
       array.Add(global::DripSharp.PdfCarton.Cos.COSName.Iccbased);
       array.Add(stream);
-      global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDICCBased iccBased
-        = global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDICCBased.Create(array,
-        (global::DripSharp.PdfCarton.Pdmodel.PDResources)default!);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased iccBased
+        = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.Create(array,
+        (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration cfg = ctx.GetConfig();
       global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory csFact
         = cfg.GetColorSpaceHelperFact();
@@ -187,7 +187,7 @@ public class CatalogValidationProcess
           global::System.IO.Stream @is = stream.CreateInputStream();
           global::System.Exception __dripsharpPrimary_328_34_0 = null!;
           try {
-            ctx.SetIccProfileWrapper(new global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper(global::DripSharp.Runtime.PdfCartonFontCompat.GetIccProfile(@is)));
+            ctx.SetIccProfileWrapper(new global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(@is)));
           } catch (global::System.Exception __dripsharpCaught_328_34_0) {
             __dripsharpPrimary_328_34_0 = __dripsharpCaught_328_34_0;
             throw;
@@ -202,7 +202,7 @@ public class CatalogValidationProcess
         global::DripSharp.Runtime.JavaCompat.Concat("DestOutputProfile isn't a valid ICCProfile: ",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), e));
     } catch (global::System.IO.IOException e) {
-      throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException("Unable to parse the ICC Profile.",
+      throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException("Unable to parse the ICC Profile.",
         e);
     }
   }

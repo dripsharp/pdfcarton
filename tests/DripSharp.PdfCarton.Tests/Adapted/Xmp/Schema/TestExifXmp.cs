@@ -17,8 +17,8 @@ public class TestExifXmp {
         global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp = builder.Parse(@is);
         global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema schema
           = (global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema)(rxmp.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema))!);
-        global::DripSharp.PdfCarton.Xmp.Type.TextType ss
-          = (global::DripSharp.PdfCarton.Xmp.Type.TextType)(schema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        global::DripSharp.PdfCarton.Xmp.Types.TextType ss
+          = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(schema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.SpectralSensitivity))!);
         global::DripSharp.Testing.JavaAssertions.NotNull(ss, null);
         global::DripSharp.Testing.JavaAssertions.Equal("spectral sens value", ss.GetValue(), null);
@@ -34,16 +34,16 @@ public class TestExifXmp {
   internal virtual void testGenerate() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Type.TypeMapping tmapping = metadata.GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tmapping = metadata.GetTypeMapping();
     global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema exif
       = new global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema(metadata);
     metadata.AddSchema(exif);
-    global::DripSharp.PdfCarton.Xmp.Type.OECFType oecf
-      = new global::DripSharp.PdfCarton.Xmp.Type.OECFType(metadata);
+    global::DripSharp.PdfCarton.Xmp.Types.OECFType oecf
+      = new global::DripSharp.PdfCarton.Xmp.Types.OECFType(metadata);
     oecf.AddProperty(tmapping.CreateInteger(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       oecf.GetNamespace()), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       oecf.GetPrefix()), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Type.OECFType.Columns), 14));
+      global::DripSharp.PdfCarton.Xmp.Types.OECFType.Columns), 14));
     oecf.SetPropertyName(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.Oecf));
     exif.AddProperty(oecf);

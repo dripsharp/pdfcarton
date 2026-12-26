@@ -13,10 +13,10 @@ public class XMPSchemaFactory {
 
   private readonly global::System.Type schemaClass = null!;
 
-  private readonly global::DripSharp.PdfCarton.Xmp.Type.PropertiesDescription propDef = null!;
+  private readonly global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription propDef = null!;
 
   public XMPSchemaFactory(string @namespace, global::System.Type schemaClass,
-    global::DripSharp.PdfCarton.Xmp.Type.PropertiesDescription propDef) {
+    global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription propDef) {
     this.@namespace = @namespace;
     this.schemaClass = schemaClass;
     this.propDef = propDef;
@@ -26,7 +26,7 @@ public class XMPSchemaFactory {
     return this.@namespace;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.PropertyType GetPropertyType(string name) {
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.PropertyType GetPropertyType(string name) {
     return this.propDef.GetPropertyType(name);
   }
 
@@ -63,7 +63,7 @@ public class XMPSchemaFactory {
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.PropertiesDescription GetPropertyDefinition() {
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription GetPropertyDefinition() {
     return this.propDef;
   }
 }

@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Preflight.Font;
 public class CIDType2FontValidator
 : global::DripSharp.PdfCarton.Preflight.Font.DescendantFontValidator<global::DripSharp.PdfCarton.Preflight.Font.Container.CIDType2Container> {
   public CIDType2FontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFontType2 font) : base(context, font,
+    global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2 font) : base(context, font,
     new global::DripSharp.PdfCarton.Preflight.Font.Container.CIDType2Container(font)) {
 
   }

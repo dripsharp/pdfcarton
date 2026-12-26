@@ -9,46 +9,46 @@ public class TestPDFToImage {
 
   public TestPDFToImage() {}
 
-  private static global::DripSharp.Runtime.PdfCartonImage createEmptyDiffImage(int minWidth,
+  private static global::DripSharp.PdfCarton.Drawing.Bitmap createEmptyDiffImage(int minWidth,
     int minHeight, int maxWidth, int maxHeight) {
-    global::DripSharp.Runtime.PdfCartonImage bim3
-      = global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(maxWidth, maxHeight,
-      global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_RGB);
-    global::DripSharp.Runtime.PdfCartonGraphics2D graphics
-      = global::DripSharp.Runtime.PdfCartonFontCompat.CreateGraphics(bim3);
+    global::DripSharp.PdfCarton.Drawing.Bitmap bim3
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(maxWidth, maxHeight,
+      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
+    global::DripSharp.PdfCarton.Drawing.Graphics2D graphics
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(bim3);
     if (((minWidth != maxWidth) || (minHeight != maxHeight))) {
-      graphics.SetColor((global::DripSharp.Runtime.JavaColor)global::SkiaSharp.SKColors.Black);
+      graphics.SetColor((global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Black);
       graphics.FillRect(0, 0, maxWidth, maxHeight);
     }
-    graphics.SetColor(global::DripSharp.Runtime.JavaColor.White);
+    graphics.SetColor(global::DripSharp.PdfCarton.Drawing.RgbColor.White);
     graphics.FillRect(0, 0, minWidth, minHeight);
     graphics.Dispose();
     return bim3;
   }
 
-  private static global::DripSharp.Runtime.PdfCartonImage diffImages(global::DripSharp.Runtime.PdfCartonImage bim1,
-    global::DripSharp.Runtime.PdfCartonImage bim2) {
+  private static global::DripSharp.PdfCarton.Drawing.Bitmap diffImages(global::DripSharp.PdfCarton.Drawing.Bitmap bim1,
+    global::DripSharp.PdfCarton.Drawing.Bitmap bim2) {
     int minWidth
-      = global::System.Math.Min(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim1),
-      global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim2));
+      = global::System.Math.Min(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim1),
+      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim2));
     int minHeight
-      = global::System.Math.Min(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(bim1),
-      global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(bim2));
+      = global::System.Math.Min(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim1),
+      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim2));
     int maxWidth
-      = global::System.Math.Max(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim1),
-      global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim2));
+      = global::System.Math.Max(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim1),
+      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim2));
     int maxHeight
-      = global::System.Math.Max(global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(bim1),
-      global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(bim2));
-    global::DripSharp.Runtime.PdfCartonImage bim3 = default!;
+      = global::System.Math.Max(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim1),
+      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim2));
+    global::DripSharp.PdfCarton.Drawing.Bitmap bim3 = default!;
     if (((minWidth != maxWidth) || (minHeight != maxHeight))) {
       bim3 = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.createEmptyDiffImage(minWidth,
         minHeight, maxWidth, maxHeight);
     }
     for (int x = 0; (x < minWidth); ++x) {
       for (int y = 0; (y < minHeight); ++y) {
-        int rgb1 = global::DripSharp.Runtime.PdfCartonFontCompat.GetRgb(bim1, x, y);
-        int rgb2 = global::DripSharp.Runtime.PdfCartonFontCompat.GetRgb(bim2, x, y);
+        int rgb1 = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(bim1, x, y);
+        int rgb2 = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(bim2, x, y);
         if (((rgb1 != rgb2) && (((global::System.Math.Abs(unchecked(((rgb1 & 255)
           - (rgb2 & 255)))) > 3)
           || (global::System.Math.Abs(unchecked((((rgb1 >> unchecked((int)(8))) & 255)
@@ -63,12 +63,12 @@ public class TestPDFToImage {
           int r = global::System.Math.Abs(unchecked(((rgb1 & 255) - (rgb2 & 255))));
           int g = global::System.Math.Abs(unchecked(((rgb1 & 65280) - (rgb2 & 65280))));
           int b = global::System.Math.Abs(unchecked(((rgb1 & 16711680) - (rgb2 & 16711680))));
-          global::DripSharp.Runtime.PdfCartonFontCompat.SetRgb(bim3!, x, y, unchecked((16777215
+          global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(bim3!, x, y, unchecked((16777215
             - ((r | g) | b))));
         } else {
           if ((bim3! != default!)) {
-            global::DripSharp.Runtime.PdfCartonFontCompat.SetRgb(bim3!, x, y,
-              global::DripSharp.PdfCarton.Tests.Support.ColorRgb(global::DripSharp.Runtime.JavaColor.White));
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(bim3!, x, y,
+              global::DripSharp.PdfCarton.Tests.Support.ColorRgb(global::DripSharp.PdfCarton.Drawing.RgbColor.White));
           }
         }
       }
@@ -92,8 +92,8 @@ public class TestPDFToImage {
       outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".parseerror")))).Dispose();
     try { {
-        global::DripSharp.PdfCarton.Pdmodel.PDDocument document
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+        global::DripSharp.PdfCarton.PdModel.PDDocument document
+          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
           "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
           new object[] { (global::DripSharp.Runtime.JavaFile)file });
         global::System.Exception __dripsharpPrimary_171_25_0 = null!;
@@ -124,7 +124,7 @@ public class TestPDFToImage {
             global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               global::DripSharp.Runtime.JavaCompat.Concat(fileName, ".rendererror")))).Dispose();
-            global::DripSharp.Runtime.PdfCartonImage image
+            global::DripSharp.PdfCarton.Drawing.Bitmap image
               = renderer.RenderImageWithDPI(i, (float)(96));
             global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -170,7 +170,7 @@ public class TestPDFToImage {
           global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".reloaderror")))).Dispose();
-          global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+          global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
             "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
             new object[] { (global::DripSharp.Runtime.JavaFile)tmpFile }).Dispose();
           global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -234,9 +234,9 @@ public class TestPDFToImage {
         } else {
           if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.filesAreIdentical(outFile,
             inFile))) {
-            global::DripSharp.Runtime.PdfCartonImage bim3
-              = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.diffImages(global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(inFile),
-              global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(outFile));
+            global::DripSharp.PdfCarton.Drawing.Bitmap bim3
+              = global::DripSharp.PdfCarton.Rendering.TestPDFToImage.diffImages(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(inFile),
+              global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(outFile));
             if ((bim3 != default!)) {
               failed = true;
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,

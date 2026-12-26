@@ -16,14 +16,14 @@ public class TestCOSIncrement {
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_77_35_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.PDDocument document__78_24
+        global::DripSharp.PdfCarton.PdModel.PDDocument document__78_24
           = global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-          => new global::DripSharp.PdfCarton.Pdmodel.PDDocument(),
+          => new global::DripSharp.PdfCarton.PdModel.PDDocument(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Creating the document failed."));
         global::System.Exception __dripsharpPrimary_78_24_0 = null!;
         try {
-          document__78_24.AddPage(new global::DripSharp.PdfCarton.Pdmodel.PDPage(new global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle((float)(100),
+          document__78_24.AddPage(new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(100),
             (float)(100))));
           document__78_24.Save(documentOutput__77_35);
           documentData = documentOutput__77_35.ToArray();
@@ -46,16 +46,16 @@ public class TestCOSIncrement {
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_89_35_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.PDDocument document__90_24
+        global::DripSharp.PdfCarton.PdModel.PDDocument document__90_24
           = this.loadDocument(documentData);
         global::System.Exception __dripsharpPrimary_90_24_0 = null!;
         try {
           global::DripSharp.Testing.JavaAssertions.Equal(1, document__90_24.GetNumberOfPages(),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "Document should have contained 1 page."));
-          document__90_24.AddPage(new global::DripSharp.PdfCarton.Pdmodel.PDPage(new global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle((float)(200),
+          document__90_24.AddPage(new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(200),
             (float)(200))));
-          document__90_24.AddPage(new global::DripSharp.PdfCarton.Pdmodel.PDPage(new global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle((float)(100),
+          document__90_24.AddPage(new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(100),
             (float)(100))));
           document__90_24.SaveIncremental(documentOutput__89_35);
           documentData = documentOutput__89_35.ToArray();
@@ -78,7 +78,7 @@ public class TestCOSIncrement {
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_102_35_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.PDDocument document__103_24
+        global::DripSharp.PdfCarton.PdModel.PDDocument document__103_24
           = this.loadDocument(documentData);
         global::System.Exception __dripsharpPrimary_103_24_0 = null!;
         try {
@@ -107,7 +107,7 @@ public class TestCOSIncrement {
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_114_35_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.PDDocument document__115_24
+        global::DripSharp.PdfCarton.PdModel.PDDocument document__115_24
           = this.loadDocument(documentData);
         global::System.Exception __dripsharpPrimary_115_24_0 = null!;
         try {
@@ -129,8 +129,8 @@ public class TestCOSIncrement {
           global::DripSharp.Testing.JavaAssertions.Null(document__115_24.GetPage(1).GetResources(),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "Page 2 should not have contained resources")); {
-            global::DripSharp.PdfCarton.Pdmodel.PDPageContentStream contentStream__124_38
-              = new global::DripSharp.PdfCarton.Pdmodel.PDPageContentStream(document__115_24,
+            global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream__124_38
+              = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document__115_24,
               document__115_24.GetPage(0));
             global::System.Exception __dripsharpPrimary_124_38_0 = null!;
             try {
@@ -145,12 +145,12 @@ public class TestCOSIncrement {
                 => global::DripSharp.Runtime.JavaCompat.NewJavaFile(imageResource),
                 global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
                 "Image file could not be loaded"));
-              contentStream__124_38.DrawImage(global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDImageXObject),
+              contentStream__124_38.DrawImage(global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject),
                 "CreateFromFileByExtension",
                 new global::System.Type[] { typeof(global::System.IO.FileInfo),
-                  typeof(global::DripSharp.PdfCarton.Pdmodel.PDDocument) },
+                  typeof(global::DripSharp.PdfCarton.PdModel.PDDocument) },
                 new object[] { (global::DripSharp.Runtime.JavaFile)image,
-                  (global::DripSharp.PdfCarton.Pdmodel.PDDocument)document__115_24 }), (float)(15),
+                  (global::DripSharp.PdfCarton.PdModel.PDDocument)document__115_24 }), (float)(15),
                 (float)(20));
             } catch (global::System.Exception __dripsharpCaught_124_38_0) {
               __dripsharpPrimary_124_38_0 = __dripsharpCaught_124_38_0;
@@ -181,7 +181,7 @@ public class TestCOSIncrement {
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_138_35_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.PDDocument document__139_24
+        global::DripSharp.PdfCarton.PdModel.PDDocument document__139_24
           = this.loadDocument(documentData);
         global::System.Exception __dripsharpPrimary_139_24_0 = null!;
         try {
@@ -203,13 +203,13 @@ public class TestCOSIncrement {
           global::DripSharp.Testing.JavaAssertions.Null(document__139_24.GetPage(1).GetResources(),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "Page 2 should not have contained resources")); {
-            global::DripSharp.PdfCarton.Pdmodel.PDPageContentStream contentStream__150_38
-              = new global::DripSharp.PdfCarton.Pdmodel.PDPageContentStream(document__139_24,
+            global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream__150_38
+              = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document__139_24,
               document__139_24.GetPage(1));
             global::System.Exception __dripsharpPrimary_150_38_0 = null!;
             try {
               contentStream__150_38.BeginText();
-              contentStream__150_38.SetFont(new global::DripSharp.PdfCarton.Pdmodel.Font.PDType1Font(global::DripSharp.PdfCarton.Pdmodel.Font.Standard14Fonts.FontName.Helvetica),
+              contentStream__150_38.SetFont(new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica),
                 (float)(20));
               contentStream__150_38.NewLineAtOffset((float)(20), (float)(50));
               contentStream__150_38.ShowText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -244,7 +244,7 @@ public class TestCOSIncrement {
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_164_35_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.PDDocument document__165_24
+        global::DripSharp.PdfCarton.PdModel.PDDocument document__165_24
           = this.loadDocument(documentData);
         global::System.Exception __dripsharpPrimary_165_24_0 = null!;
         try {
@@ -269,16 +269,16 @@ public class TestCOSIncrement {
           global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.Iterator(document__165_24.GetPage(1).GetResources().GetXObjectNames()).HasNext(),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "Page 1 should not have contained an XObject"));
-          global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAnnotationText textAnnotation
-            = new global::DripSharp.PdfCarton.Pdmodel.Interactive.Annotation.PDAnnotationText();
+          global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText textAnnotation
+            = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText();
           textAnnotation.SetName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "text annotation"));
           textAnnotation.SetContents(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "text annotation"));
           textAnnotation.SetOpen(true);
-          textAnnotation.SetColor(new global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColor(new float[] { 1,
-              0, 0 }, global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDDeviceRGB.Instance));
-          textAnnotation.SetRectangle(new global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle((float)(4),
+          textAnnotation.SetColor(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[] { 1,
+              0, 0 }, global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance));
+          textAnnotation.SetRectangle(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(4),
             (float)(5), (float)(10), (float)(10)));
           textAnnotation.ConstructAppearances(document__165_24);
           global::DripSharp.Runtime.JavaCompat.Add(document__165_24.GetPage(1).GetAnnotations(),
@@ -304,7 +304,7 @@ public class TestCOSIncrement {
         = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
       global::System.Exception __dripsharpPrimary_192_35_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.PDDocument document__193_24
+        global::DripSharp.PdfCarton.PdModel.PDDocument document__193_24
           = this.loadDocument(documentData);
         global::System.Exception __dripsharpPrimary_193_24_0 = null!;
         try {
@@ -329,7 +329,7 @@ public class TestCOSIncrement {
           __dripsharpPrimary_192_35_0);
       }
     } {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument document__204_24
+      global::DripSharp.PdfCarton.PdModel.PDDocument document__204_24
         = this.loadDocument(documentData);
       global::System.Exception __dripsharpPrimary_204_24_0 = null!;
       try {
@@ -376,7 +376,7 @@ public class TestCOSIncrement {
       = global::DripSharp.Runtime.JavaCompat.NewUri(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "https://issues.apache.org/jira/secure/attachment/12891316/YTW2VWJQTDAE67PGJT6GS7QSKW3GNUQR.pdf"));
     {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument document
+      global::DripSharp.PdfCarton.PdModel.PDDocument document
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.Runtime.JavaCompat.OpenUrlStream(pdfLocation)));
       global::System.Exception __dripsharpPrimary_246_25_0 = null!;
       try {
@@ -392,7 +392,7 @@ public class TestCOSIncrement {
     }
   }
 
-  private global::DripSharp.PdfCarton.Pdmodel.PDDocument loadDocument(byte[] documentData) {
+  private global::DripSharp.PdfCarton.PdModel.PDDocument loadDocument(byte[] documentData) {
     return global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
       => global::DripSharp.PdfCarton.Loader.LoadPDF(documentData),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Loading the document failed."));
@@ -401,12 +401,12 @@ public class TestCOSIncrement {
   internal virtual void testSubsetting() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument document__267_25
-        = new global::DripSharp.PdfCarton.Pdmodel.PDDocument();
+      global::DripSharp.PdfCarton.PdModel.PDDocument document__267_25
+        = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_267_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.PDPage page__269_20
-          = new global::DripSharp.PdfCarton.Pdmodel.PDPage(global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle.A4);
+        global::DripSharp.PdfCarton.PdModel.PDPage page__269_20
+          = new global::DripSharp.PdfCarton.PdModel.PDPage(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A4);
         document__267_25.AddPage(page__269_20);
         document__267_25.Save(baos);
       } catch (global::System.Exception __dripsharpCaught_267_25_0) {
@@ -417,7 +417,7 @@ public class TestCOSIncrement {
           __dripsharpPrimary_267_25_0);
       }
     } {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument document__274_25
+      global::DripSharp.PdfCarton.PdModel.PDDocument document__274_25
         = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_274_25_0 = null!;
       try {
@@ -426,14 +426,14 @@ public class TestCOSIncrement {
           "target/test-output/PDFBOX-5627.pdf"));
         global::System.Exception __dripsharpPrimary_275_27_0 = null!;
         try {
-          global::DripSharp.PdfCarton.Pdmodel.PDPage page__277_20 = document__274_25.GetPage(0);
-          global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font__279_20
-            = global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font.Load(document__274_25,
+          global::DripSharp.PdfCarton.PdModel.PDPage page__277_20 = document__274_25.GetPage(0);
+          global::DripSharp.PdfCarton.PdModel.Font.PDFont font__279_20
+            = global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.Load(document__274_25,
             global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Cos.TestCOSIncrement),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "/org/apache/pdfbox/resources/ttf/LiberationSans-Regular.ttf"))); {
-            global::DripSharp.PdfCarton.Pdmodel.PDPageContentStream contentStream
-              = new global::DripSharp.PdfCarton.Pdmodel.PDPageContentStream(document__274_25,
+            global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
+              = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document__274_25,
               page__277_20);
             global::System.Exception __dripsharpPrimary_282_38_0 = null!;
             try {
@@ -473,17 +473,17 @@ public class TestCOSIncrement {
           __dripsharpPrimary_274_25_0);
       }
     } {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument document__300_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+      global::DripSharp.PdfCarton.PdModel.PDDocument document__300_25
+        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
         "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
         new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "target/test-output/PDFBOX-5627.pdf")) });
       global::System.Exception __dripsharpPrimary_300_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.PDPage page__302_20 = document__300_25.GetPage(0);
+        global::DripSharp.PdfCarton.PdModel.PDPage page__302_20 = document__300_25.GetPage(0);
         global::DripSharp.PdfCarton.Cos.COSName fontName
           = global::DripSharp.Runtime.JavaCompat.Iterator(page__302_20.GetResources().GetFontNames()).Next()!;
-        global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font__304_20
+        global::DripSharp.PdfCarton.PdModel.Font.PDFont font__304_20
           = page__302_20.GetResources().GetFont(fontName);
         global::DripSharp.Testing.JavaAssertions.True(font__304_20.IsEmbedded(), null);
       } catch (global::System.Exception __dripsharpCaught_300_25_0) {

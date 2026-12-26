@@ -10,19 +10,19 @@ namespace DripSharp.PdfCarton.Preflight.Font.Util;
 
 public class PreflightType3Stream
 : global::DripSharp.PdfCarton.Preflight.Content.PreflightStreamEngine {
-  private readonly global::DripSharp.PdfCarton.Pdmodel.Font.PDType3CharProc charProc = null!;
+  private readonly global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc = null!;
 
   private bool firstOperator;
 
   private float width;
 
-  private global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImage image;
+  private global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage image;
 
   private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox box;
 
   public PreflightType3Stream(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDType3CharProc charProc) : base(context, page) {
+    global::DripSharp.PdfCarton.PdModel.PDPage page,
+    global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc) : base(context, page) {
     this.firstOperator = true;
     this.width = 0;
     this.image = default!;
@@ -31,33 +31,33 @@ public class PreflightType3Stream
     this.charProc = charProc;
   }
 
-  public virtual void ShowType3Character(global::DripSharp.PdfCarton.Pdmodel.Font.PDType3CharProc charProc) {
-    this.ProcessChildStream(charProc, new global::DripSharp.PdfCarton.Pdmodel.PDPage());
+  public virtual void ShowType3Character(global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc) {
+    this.ProcessChildStream(charProc, new global::DripSharp.PdfCarton.PdModel.PDPage());
   }
 
-  public virtual global::DripSharp.Runtime.PdfCartonImage CreateImage() {
+  public virtual global::DripSharp.PdfCarton.Drawing.Bitmap CreateImage() {
     this.ShowType3Character(this.charProc);
     return this.image.GetImage();
   }
 
-  protected internal override void ProcessOperator(global::DripSharp.PdfCarton.Contentstream.@Operator.Operator @operator,
+  protected internal override void ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
     base.ProcessOperator(@operator, operands);
     string operation = @operator.GetName();
     if (global::DripSharp.Runtime.JavaCompat.Equals(operation,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.BeginInlineImage)) {
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImage)) {
       this.image
-        = new global::DripSharp.PdfCarton.Pdmodel.Graphics.Image.PDInlineImage(@operator.GetImageParameters(),
+        = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(@operator.GetImageParameters(),
         @operator.GetImageData(), this.GetResources());
       this.ValidateInlineImageFilter(@operator);
       this.ValidateInlineImageColorSpace(@operator);
     }
     if (global::DripSharp.Runtime.JavaCompat.Equals(operation,
-      global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.Type3D0)) {
+      global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Type3D0)) {
       this.checkType3FirstOperator(operands);
     } else {
       if (global::DripSharp.Runtime.JavaCompat.Equals(operation,
-        global::DripSharp.PdfCarton.Contentstream.@Operator.OperatorName.Type3D1)) {
+        global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Type3D1)) {
         global::DripSharp.PdfCarton.Cos.COSNumber llx
           = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(operands,
           2)!);

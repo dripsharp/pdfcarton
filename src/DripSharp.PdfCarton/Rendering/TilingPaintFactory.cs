@@ -14,23 +14,23 @@ internal class TilingPaintFactory {
   private readonly global::DripSharp.PdfCarton.Rendering.PageDrawer drawer = null!;
 
   private readonly global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Rendering.TilingPaintFactory.TilingPaintParameter,
-    global::DripSharp.Runtime.JavaWeakReference<global::DripSharp.Runtime.JavaPaint>> weakCache
+    global::DripSharp.Runtime.JavaWeakReference<global::DripSharp.PdfCarton.Drawing.IPaint>> weakCache
     = new global::DripSharp.Runtime.JavaWeakHashMap<global::DripSharp.PdfCarton.Rendering.TilingPaintFactory.TilingPaintParameter,
-    global::DripSharp.Runtime.JavaWeakReference<global::DripSharp.Runtime.JavaPaint>>();
+    global::DripSharp.Runtime.JavaWeakReference<global::DripSharp.PdfCarton.Drawing.IPaint>>();
 
   internal TilingPaintFactory(global::DripSharp.PdfCarton.Rendering.PageDrawer drawer) {
     this.drawer = drawer;
   }
 
-  internal virtual global::DripSharp.Runtime.JavaPaint create(global::DripSharp.PdfCarton.Pdmodel.Graphics.Pattern.PDTilingPattern pattern,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace colorSpace,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColor color,
+  internal virtual global::DripSharp.PdfCarton.Drawing.IPaint create(global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color,
     global::SkiaSharp.SKMatrix xform) {
-    global::DripSharp.Runtime.JavaPaint paint = default!;
+    global::DripSharp.PdfCarton.Drawing.IPaint paint = default!;
     global::DripSharp.PdfCarton.Rendering.TilingPaintFactory.TilingPaintParameter tilingPaintParameter
       = new global::DripSharp.PdfCarton.Rendering.TilingPaintFactory.TilingPaintParameter(this.drawer.GetInitialMatrix(),
       pattern.GetCOSObject(), colorSpace, color, xform);
-    global::DripSharp.Runtime.JavaWeakReference<global::DripSharp.Runtime.JavaPaint> weakRef
+    global::DripSharp.Runtime.JavaWeakReference<global::DripSharp.PdfCarton.Drawing.IPaint> weakRef
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.weakCache, tilingPaintParameter);
     if ((weakRef != default!)) {
       paint = weakRef.Get();
@@ -39,7 +39,7 @@ internal class TilingPaintFactory {
       paint = new global::DripSharp.PdfCarton.Rendering.TilingPaint(this.drawer, pattern,
         colorSpace, color, xform);
       global::DripSharp.Runtime.JavaCompat.MapPut(this.weakCache, tilingPaintParameter,
-        new global::DripSharp.Runtime.JavaWeakReference<global::DripSharp.Runtime.JavaPaint>(paint!));
+        new global::DripSharp.Runtime.JavaWeakReference<global::DripSharp.PdfCarton.Drawing.IPaint>(paint!));
     }
     return paint!;
   }
@@ -49,17 +49,17 @@ internal class TilingPaintFactory {
 
     internal readonly global::DripSharp.PdfCarton.Cos.COSDictionary patternDict = null!;
 
-    internal readonly global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace colorSpace
+    internal readonly global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
       = null!;
 
-    internal readonly global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColor color = null!;
+    internal readonly global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = null!;
 
     internal readonly global::SkiaSharp.SKMatrix xform = default;
 
     internal TilingPaintParameter(global::DripSharp.PdfCarton.Util.Matrix matrix,
       global::DripSharp.PdfCarton.Cos.COSDictionary patternDict,
-      global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace colorSpace,
-      global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColor color,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color,
       global::SkiaSharp.SKMatrix xform) {
       this.matrix = matrix.Clone();
       this.patternDict = patternDict;

@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.IO;
 
-public class RandomAccessOutputStream : global::DripSharp.Runtime.JavaOutputStream {
+public class RandomAccessOutputStream : global::DripSharp.PdfCarton.IO.OutputStream {
   private readonly global::DripSharp.PdfCarton.IO.RandomAccessWrite writer = null!;
 
   public RandomAccessOutputStream(global::DripSharp.PdfCarton.IO.RandomAccessWrite writer) {

@@ -31,13 +31,13 @@ public sealed class ContextHelper {
       validationPath)) {
       return;
     }
-    if (((element is global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable)
+    if (((element is global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)
       && (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.GraphicProcess,
       processName)
       || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.FontProcess,
       processName)))) {
       global::DripSharp.PdfCarton.Cos.COSBase cos
-        = ((global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable)(element!)).GetCOSObject();
+        = ((global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(element!)).GetCOSObject();
       if (context.IsInProcessedSet(cos)) {
         return;
       }
@@ -55,15 +55,15 @@ public sealed class ContextHelper {
 
   private static bool hasRecursion(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     object element, global::DripSharp.PdfCarton.Preflight.PreflightPath validationPath) {
-    if (((element is global::DripSharp.PdfCarton.Pdmodel.PDResources)
-      || (element is global::DripSharp.PdfCarton.Pdmodel.Graphics.Form.PDFormXObject))) {
+    if (((element is global::DripSharp.PdfCarton.PdModel.PDResources)
+      || (element is global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject))) {
       for (int i = 0; (i < validationPath.Size()); ++i) {
         object obj = validationPath.GetPathElement<object>(i, typeof(object));
-        if ((obj is global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable)) {
-          global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable cos
-            = (global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable)(obj!);
+        if ((obj is global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)) {
+          global::DripSharp.PdfCarton.PdModel.Common.COSObjectable cos
+            = (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(obj!);
           if ((cos.GetCOSObject()
-            == ((global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable)(element!)).GetCOSObject())) {
+            == ((global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(element!)).GetCOSObject())) {
             context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorPdfProcessing,
               global::DripSharp.Runtime.JavaCompat.Concat(((object)(element)).GetType().Name,
               " recursion")));

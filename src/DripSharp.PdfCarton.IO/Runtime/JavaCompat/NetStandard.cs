@@ -6,8 +6,16 @@
 // are omitted entirely from net10 execution projects.
 #if NETSTANDARD2_0
 #nullable enable
+using DripSharp.Runtime;
+
 namespace System.Runtime.CompilerServices
 {
+    [global::System.AttributeUsage(global::System.AttributeTargets.Parameter)]
+    internal sealed class CallerArgumentExpressionAttribute(string parameterName) : global::System.Attribute
+    {
+        public string ParameterName { get; } = parameterName;
+    }
+
     internal sealed class IsExternalInit
     {
     }
@@ -60,14 +68,14 @@ namespace System
 
 namespace System.Diagnostics.CodeAnalysis
 {
-    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Parameter |
+    [global::System.AttributeUsage(AttributeTargets.Field | AttributeTargets.Parameter |
                     AttributeTargets.Property | AttributeTargets.ReturnValue,
                     Inherited = false)]
     internal sealed class MaybeNullAttribute : Attribute
     {
     }
 
-    [AttributeUsage(AttributeTargets.Parameter, Inherited = false)]
+    [global::System.AttributeUsage(AttributeTargets.Parameter, Inherited = false)]
     internal sealed class MaybeNullWhenAttribute : Attribute
     {
         internal MaybeNullWhenAttribute(bool returnValue) =>
@@ -290,125 +298,48 @@ namespace DripSharp.Runtime
         }
     }
 
-    [global::System.Serializable]
-    internal class ArgumentNullException : global::System.ArgumentNullException
+    // The throw helpers of newer .NET versions.
+    internal static class ThrowHelperExtensions
     {
-        protected ArgumentNullException(
-            global::System.Runtime.Serialization.SerializationInfo info,
-            global::System.Runtime.Serialization.StreamingContext context)
-            : base(info, context)
+        extension(global::System.ArgumentNullException)
         {
+            internal static void ThrowIfNull(
+                object? argument,
+                [global::System.Runtime.CompilerServices.CallerArgumentExpression(nameof(argument))] string? paramName = null)
+            {
+                if (argument is null) throw new global::System.ArgumentNullException(paramName);
+            }
         }
 
-        internal ArgumentNullException()
+        extension(global::System.ArgumentException)
         {
+            internal static void ThrowIfNullOrEmpty(
+                string? argument,
+                [global::System.Runtime.CompilerServices.CallerArgumentExpression(nameof(argument))] string? paramName = null)
+            {
+                global::System.ArgumentNullException.ThrowIfNull(argument, paramName);
+                if (argument!.Length == 0)
+                    throw new global::System.ArgumentException("The value cannot be an empty string.", paramName);
+            }
         }
 
-        internal ArgumentNullException(string? parameterName) : base(parameterName)
+        extension(global::System.ArgumentOutOfRangeException)
         {
+            internal static void ThrowIfNegative(
+                int value,
+                [global::System.Runtime.CompilerServices.CallerArgumentExpression(nameof(value))] string? paramName = null)
+            {
+                if (value < 0) throw new global::System.ArgumentOutOfRangeException(paramName);
+            }
         }
 
-        internal ArgumentNullException(string? parameterName, string? message)
-            : base(parameterName, message)
+        extension(global::System.ObjectDisposedException)
         {
-        }
-
-        internal static void ThrowIfNull(object? value, string? parameterName = null)
-        {
-            if (value is null) throw new ArgumentNullException(parameterName);
-        }
-    }
-
-    [global::System.Serializable]
-    internal class ArgumentException : global::System.ArgumentException
-    {
-        protected ArgumentException(
-            global::System.Runtime.Serialization.SerializationInfo info,
-            global::System.Runtime.Serialization.StreamingContext context)
-            : base(info, context)
-        {
-        }
-
-        internal ArgumentException()
-        {
-        }
-
-        internal ArgumentException(string? message) : base(message)
-        {
-        }
-
-        internal ArgumentException(string? message, string? parameterName)
-            : base(message, parameterName)
-        {
-        }
-
-        internal ArgumentException(string? message, global::System.Exception? innerException)
-            : base(message, innerException)
-        {
-        }
-
-        internal ArgumentException(
-            string? message,
-            string? parameterName,
-            global::System.Exception? innerException)
-            : base(message, parameterName, innerException)
-        {
-        }
-
-        internal static void ThrowIfNullOrEmpty(string? value, string? parameterName = null)
-        {
-            if (string.IsNullOrEmpty(value))
-                throw new ArgumentException("The value cannot be null or empty.", parameterName);
-        }
-    }
-
-    [global::System.Serializable]
-    internal class ArgumentOutOfRangeException : global::System.ArgumentOutOfRangeException
-    {
-        protected ArgumentOutOfRangeException(
-            global::System.Runtime.Serialization.SerializationInfo info,
-            global::System.Runtime.Serialization.StreamingContext context)
-            : base(info, context)
-        {
-        }
-
-        internal ArgumentOutOfRangeException()
-        {
-        }
-
-        internal ArgumentOutOfRangeException(string? parameterName) : base(parameterName)
-        {
-        }
-
-        internal ArgumentOutOfRangeException(string? parameterName, string? message)
-            : base(parameterName, message)
-        {
-        }
-
-        internal static void ThrowIfNegative(int value, string? parameterName = null)
-        {
-            if (value < 0) throw new ArgumentOutOfRangeException(parameterName);
-        }
-    }
-
-    [global::System.Serializable]
-    internal class ObjectDisposedException : global::System.ObjectDisposedException
-    {
-        protected ObjectDisposedException(
-            global::System.Runtime.Serialization.SerializationInfo info,
-            global::System.Runtime.Serialization.StreamingContext context)
-            : base(info, context)
-        {
-        }
-
-        internal ObjectDisposedException(string? objectName) : base(objectName)
-        {
-        }
-
-        internal static void ThrowIf(bool condition, object instance)
-        {
-            if (condition)
-                throw new ObjectDisposedException(instance.GetType().FullName);
+            internal static void ThrowIf(bool condition, object instance)
+            {
+                if (condition)
+                    throw new global::System.ObjectDisposedException(instance.GetType().FullName);
+            }
         }
     }
 
@@ -416,7 +347,7 @@ namespace DripSharp.Runtime
     {
         internal Rune(int value)
         {
-            if (!IsValid(value)) throw new ArgumentOutOfRangeException(nameof(value));
+            if (!IsValid(value)) throw new global::System.ArgumentOutOfRangeException(nameof(value));
             Value = value;
         }
 

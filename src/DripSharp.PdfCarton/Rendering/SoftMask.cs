@@ -8,41 +8,41 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Rendering;
 
-internal class SoftMask : global::DripSharp.Runtime.JavaPaint {
+internal class SoftMask : global::DripSharp.PdfCarton.Drawing.IPaint {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  private static readonly global::DripSharp.Runtime.JavaColorModel ARGB_COLOR_MODEL;
+  private static readonly global::DripSharp.PdfCarton.Drawing.ColorModel ARGB_COLOR_MODEL;
 
-  private readonly global::DripSharp.Runtime.JavaPaint paint = null!;
+  private readonly global::DripSharp.PdfCarton.Drawing.IPaint paint = null!;
 
-  private readonly global::DripSharp.Runtime.PdfCartonImage mask = null!;
+  private readonly global::DripSharp.PdfCarton.Drawing.Bitmap mask = null!;
 
   private readonly global::SkiaSharp.SKRect bboxDevice = default;
 
   private int bc;
 
-  private readonly global::DripSharp.PdfCarton.Pdmodel.Common.Function.PDFunction transferFunction
+  private readonly global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction transferFunction
     = null!;
 
-  internal SoftMask(global::DripSharp.Runtime.JavaPaint paint,
-    global::DripSharp.Runtime.PdfCartonImage mask,
+  internal SoftMask(global::DripSharp.PdfCarton.Drawing.IPaint paint,
+    global::DripSharp.PdfCarton.Drawing.Bitmap mask,
     global::SkiaSharp.SKRect bboxDevice,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColor backdropColor,
-    global::DripSharp.PdfCarton.Pdmodel.Common.Function.PDFunction transferFunction) {
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor backdropColor,
+    global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction transferFunction) {
     this.bc = 0;
 
     this.paint = paint;
     this.mask = mask;
     this.bboxDevice = bboxDevice;
-    if ((transferFunction is global::DripSharp.PdfCarton.Pdmodel.Common.Function.PDFunctionTypeIdentity)) {
+    if ((transferFunction is global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunctionTypeIdentity)) {
       this.transferFunction = default!;
     } else {
       this.transferFunction = transferFunction;
     }
     if ((backdropColor != default!)) {
       try {
-        global::DripSharp.Runtime.JavaColor color
-          = global::DripSharp.Runtime.PdfCartonFontCompat.ColorFromRgb(backdropColor.ToRGB());
+        global::DripSharp.PdfCarton.Drawing.RgbColor color
+          = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ColorFromRgb(backdropColor.ToRGB());
         this.bc
           = global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((unchecked((unchecked((299
           * color.Red)) + unchecked((587 * color.Green)))) + unchecked((114 * color.Blue)))), 1000);
@@ -54,20 +54,20 @@ internal class SoftMask : global::DripSharp.Runtime.JavaPaint {
     }
   }
 
-  public virtual global::DripSharp.Runtime.JavaPaintContext CreateContext(global::DripSharp.Runtime.JavaColorModel cm,
+  public virtual global::DripSharp.PdfCarton.Drawing.IPaintContext CreateContext(global::DripSharp.PdfCarton.Drawing.ColorModel cm,
     global::SkiaSharp.SKRectI deviceBounds, global::SkiaSharp.SKRect userBounds,
-    global::SkiaSharp.SKMatrix xform, global::DripSharp.Runtime.PdfCartonRenderingHints hints) {
-    global::DripSharp.Runtime.JavaPaintContext ctx = this.paint.CreateContext(cm, deviceBounds,
+    global::SkiaSharp.SKMatrix xform, global::DripSharp.PdfCarton.Drawing.RenderingHints hints) {
+    global::DripSharp.PdfCarton.Drawing.IPaintContext ctx = this.paint.CreateContext(cm, deviceBounds,
       userBounds, xform, hints);
     return new global::DripSharp.PdfCarton.Rendering.SoftMask.SoftPaintContext(ctx, this);
   }
 
   public virtual int GetTransparency() {
-    return global::DripSharp.Runtime.PdfCartonTransparency.TRANSLUCENT;
+    return global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT;
   }
 
-  internal class SoftPaintContext : global::DripSharp.Runtime.JavaPaintContext {
-    internal readonly global::DripSharp.Runtime.JavaPaintContext context = null!;
+  internal class SoftPaintContext : global::DripSharp.PdfCarton.Drawing.IPaintContext {
+    internal readonly global::DripSharp.PdfCarton.Drawing.IPaintContext context = null!;
 
     // What each gray of the mask multiplies alpha by, NaN until it is known.
     private readonly float[] factors = new float[256];
@@ -77,7 +77,7 @@ internal class SoftMask : global::DripSharp.Runtime.JavaPaint {
 
     private int[] gray = new int[0];
 
-    internal SoftPaintContext(global::DripSharp.Runtime.JavaPaintContext context,
+    internal SoftPaintContext(global::DripSharp.PdfCarton.Drawing.IPaintContext context,
       global::DripSharp.PdfCarton.Rendering.SoftMask __outer) {
       this.__outer = __outer;
 
@@ -88,22 +88,22 @@ internal class SoftMask : global::DripSharp.Runtime.JavaPaint {
       }
     }
 
-    public virtual global::DripSharp.Runtime.JavaColorModel GetColorModel() {
+    public virtual global::DripSharp.PdfCarton.Drawing.ColorModel GetColorModel() {
       return global::DripSharp.PdfCarton.Rendering.SoftMask.ARGB_COLOR_MODEL;
     }
 
-    public virtual global::DripSharp.Runtime.JavaRaster GetRaster(int x1, int y1, int w, int h) {
-      global::DripSharp.Runtime.JavaRaster contextRaster = this.context.GetRaster(x1, y1, w, h);
-      global::DripSharp.Runtime.JavaColorModel contextRasterColorModel
+    public virtual global::DripSharp.PdfCarton.Drawing.Raster GetRaster(int x1, int y1, int w, int h) {
+      global::DripSharp.PdfCarton.Drawing.Raster contextRaster = this.context.GetRaster(x1, y1, w, h);
+      global::DripSharp.PdfCarton.Drawing.ColorModel contextRasterColorModel
         = this.context.GetColorModel();
-      global::DripSharp.Runtime.JavaRaster outputRaster
+      global::DripSharp.PdfCarton.Drawing.Raster outputRaster
         = this.GetColorModel().CreateCompatibleWritableRaster(w, h);
       x1 = unchecked((x1
         - unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(this.__outer.bboxDevice.Left)))));
       y1 = unchecked((y1
         - unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(this.__outer.bboxDevice.Top)))));
-      global::DripSharp.Runtime.JavaRaster maskRaster
-        = global::DripSharp.Runtime.PdfCartonFontCompat.GetRaster(this.__outer.mask);
+      global::DripSharp.PdfCarton.Drawing.Raster maskRaster
+        = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(this.__outer.mask);
       float outside = (this.__outer.bc / (float)255.0F);
       if ((this.gray.Length < w)) {
         this.gray = new int[w];
@@ -175,7 +175,7 @@ internal class SoftMask : global::DripSharp.Runtime.JavaPaint {
   static SoftMask() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(SoftMask));
     ARGB_COLOR_MODEL
-      = global::DripSharp.Runtime.PdfCartonFontCompat.GetColorModel(global::DripSharp.Runtime.PdfCartonFontCompat.CreateBitmap(1,
-      1, global::DripSharp.Runtime.PdfCartonFontCompat.TYPE_INT_ARGB));
+      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(1,
+      1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB));
   }
 }

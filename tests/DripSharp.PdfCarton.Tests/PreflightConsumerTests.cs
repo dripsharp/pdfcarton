@@ -1,8 +1,8 @@
 using System.Text;
 using DripSharp.PdfCarton.IO;
-using DripSharp.PdfCarton.Pdmodel;
+using DripSharp.PdfCarton.PdModel;
 using DripSharp.PdfCarton.Preflight;
-using DripSharp.PdfCarton.Preflight.Exception;
+using DripSharp.PdfCarton.Preflight.Exceptions;
 using DripSharp.PdfCarton.Preflight.Parser;
 using Xunit;
 

@@ -13,13 +13,13 @@ public class ResourcesValidationProcess
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
     global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = ctx.GetValidationPath();
     if (vPath.IsEmpty()) {} else {
-      if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.Pdmodel.PDResources)))) {
+      if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.PDResources)))) {
         this.AddValidationError(ctx,
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorPdfProcessingMissing,
           "Resources validation process needs at least one PDResources object"));
       } else {
-        global::DripSharp.PdfCarton.Pdmodel.PDResources resources
-          = (global::DripSharp.PdfCarton.Pdmodel.PDResources)(vPath.Peek()!);
+        global::DripSharp.PdfCarton.PdModel.PDResources resources
+          = (global::DripSharp.PdfCarton.PdModel.PDResources)(vPath.Peek()!);
         this.ValidateFonts(ctx, resources);
         this.ValidateExtGStates(ctx, resources);
         this.ValidateShadingPattern(ctx, resources);
@@ -30,24 +30,24 @@ public class ResourcesValidationProcess
   }
 
   protected internal virtual void ValidateFonts(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDResources resources) {
+    global::DripSharp.PdfCarton.PdModel.PDResources resources) {
     global::System.Collections.Generic.IDictionary<string,
-      global::DripSharp.PdfCarton.Pdmodel.Font.PDFont> mapOfFonts
+      global::DripSharp.PdfCarton.PdModel.Font.PDFont> mapOfFonts
       = this.getFonts(resources.GetCOSObject(), context);
     foreach (global::DripSharp.Runtime.JavaMapEntry<string,
-      global::DripSharp.PdfCarton.Pdmodel.Font.PDFont> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(mapOfFonts)) {
+      global::DripSharp.PdfCarton.PdModel.Font.PDFont> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(mapOfFonts)) {
       global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context,
         entry.Value, global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.FontProcess);
     }
   }
 
   private global::System.Collections.Generic.IDictionary<string,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFont> getFonts(global::DripSharp.PdfCarton.Cos.COSDictionary resources,
+    global::DripSharp.PdfCarton.PdModel.Font.PDFont> getFonts(global::DripSharp.PdfCarton.Cos.COSDictionary resources,
     global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
     global::System.Collections.Generic.IDictionary<string,
-      global::DripSharp.PdfCarton.Pdmodel.Font.PDFont> fonts
+      global::DripSharp.PdfCarton.PdModel.Font.PDFont> fonts
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
-      global::DripSharp.PdfCarton.Pdmodel.Font.PDFont>();
+      global::DripSharp.PdfCarton.PdModel.Font.PDFont>();
     global::DripSharp.PdfCarton.Cos.COSDictionary fontsDictionary
       = (global::DripSharp.PdfCarton.Cos.COSDictionary)(resources.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Font)!);
     if ((fontsDictionary == default!)) {
@@ -57,10 +57,10 @@ public class ResourcesValidationProcess
     foreach (global::DripSharp.PdfCarton.Cos.COSName fontName in fontsDictionary.KeySet()) {
       global::DripSharp.PdfCarton.Cos.COSBase font = fontsDictionary.GetDictionaryObject(fontName);
       if ((font is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-        global::DripSharp.PdfCarton.Pdmodel.Font.PDFont newFont = default!;
+        global::DripSharp.PdfCarton.PdModel.Font.PDFont newFont = default!;
         try {
           newFont
-            = global::DripSharp.PdfCarton.Pdmodel.Font.PDFontFactory.CreateFont((global::DripSharp.PdfCarton.Cos.COSDictionary)(font!));
+            = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.CreateFont((global::DripSharp.PdfCarton.Cos.COSDictionary)(font!));
         } catch (global::System.IO.IOException e) {
           this.AddFontError((global::DripSharp.PdfCarton.Cos.COSDictionary)(font!), context, e);
         }
@@ -73,7 +73,7 @@ public class ResourcesValidationProcess
   }
 
   protected internal virtual void ValidateExtGStates(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDResources resources) {
+    global::DripSharp.PdfCarton.PdModel.PDResources resources) {
     global::DripSharp.PdfCarton.Cos.COSDictionary extGState
       = resources.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ExtGState);
     if ((extGState != default!)) {
@@ -83,10 +83,10 @@ public class ResourcesValidationProcess
   }
 
   protected internal virtual void ValidateShadingPattern(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDResources resources) {
+    global::DripSharp.PdfCarton.PdModel.PDResources resources) {
     try {
       foreach (global::DripSharp.PdfCarton.Cos.COSName name in resources.GetShadingNames()) {
-        global::DripSharp.PdfCarton.Pdmodel.Graphics.Shading.PDShading shading
+        global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shading
           = resources.GetShading(name);
         global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context, shading,
           global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.ShadingPatternProcess);
@@ -98,12 +98,12 @@ public class ResourcesValidationProcess
   }
 
   protected internal virtual void ValidateTilingPattern(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDResources resources) {
+    global::DripSharp.PdfCarton.PdModel.PDResources resources) {
     try {
       foreach (global::DripSharp.PdfCarton.Cos.COSName name in resources.GetPatternNames()) {
-        global::DripSharp.PdfCarton.Pdmodel.Graphics.Pattern.PDAbstractPattern pattern
+        global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern pattern
           = resources.GetPattern(name);
-        if ((pattern is global::DripSharp.PdfCarton.Pdmodel.Graphics.Pattern.PDTilingPattern)) {
+        if ((pattern is global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern)) {
           global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context,
             pattern,
             global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.TilingPatternProcess);
@@ -116,7 +116,7 @@ public class ResourcesValidationProcess
   }
 
   protected internal virtual void ValidateXObjects(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.PDResources resources) {
+    global::DripSharp.PdfCarton.PdModel.PDResources resources) {
     global::DripSharp.PdfCarton.Cos.COSDictionary mapOfXObj
       = resources.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Xobject);
     if ((mapOfXObj == default!)) {
@@ -130,8 +130,8 @@ public class ResourcesValidationProcess
       }
       if ((xobj is global::DripSharp.PdfCarton.Cos.COSStream)) {
         try {
-          global::DripSharp.PdfCarton.Pdmodel.Graphics.PDXObject pdXObject
-            = global::DripSharp.PdfCarton.Pdmodel.Graphics.PDXObject.CreateXObject(xobj, resources);
+          global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject pdXObject
+            = global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject.CreateXObject(xobj, resources);
           global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context,
             pdXObject, global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.GraphicProcess);
         } catch (global::System.IO.IOException e) {

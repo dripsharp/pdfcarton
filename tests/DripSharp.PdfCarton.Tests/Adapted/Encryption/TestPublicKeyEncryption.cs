@@ -7,13 +7,13 @@ namespace DripSharp.PdfCarton.Encryption;
 public class TestPublicKeyEncryption {
   private static readonly global::DripSharp.Runtime.JavaFile TESTRESULTSDIR;
 
-  private global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission permission1 = null!;
+  private global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission1 = null!;
 
-  private global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission permission2 = null!;
+  private global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission2 = null!;
 
-  private global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyRecipient recipient1 = null!;
+  private global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient recipient1 = null!;
 
-  private global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyRecipient recipient2 = null!;
+  private global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient recipient2 = null!;
 
   private string keyStore1 = null!;
 
@@ -23,7 +23,7 @@ public class TestPublicKeyEncryption {
 
   private string password2 = null!;
 
-  private global::DripSharp.PdfCarton.Pdmodel.PDDocument document = null!;
+  private global::DripSharp.PdfCarton.PdModel.PDDocument document = null!;
 
   private string text = null!;
 
@@ -44,7 +44,7 @@ public class TestPublicKeyEncryption {
   }
 
   internal virtual void setUp() {
-    this.permission1 = new global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission();
+    this.permission1 = new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission();
     this.permission1.SetCanAssembleDocument(false);
     this.permission1.SetCanExtractContent(false);
     this.permission1.SetCanExtractForAccessibility(true);
@@ -53,7 +53,7 @@ public class TestPublicKeyEncryption {
     this.permission1.SetCanModifyAnnotations(false);
     this.permission1.SetCanPrint(false);
     this.permission1.SetCanPrintFaithful(false);
-    this.permission2 = new global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission();
+    this.permission2 = new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission();
     this.permission2.SetCanAssembleDocument(false);
     this.permission2.SetCanExtractContent(false);
     this.permission2.SetCanExtractForAccessibility(true);
@@ -73,7 +73,7 @@ public class TestPublicKeyEncryption {
     this.keyStore1 = "test1.pfx";
     this.keyStore2 = "test2.pfx";
     this.document
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
       new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test.pdf"))) });
@@ -87,8 +87,8 @@ public class TestPublicKeyEncryption {
   }
 
   internal virtual void testProtectionError(int keyLength) {
-    global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyProtectionPolicy policy
-      = new global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyProtectionPolicy();
+    global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy policy
+      = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy();
     policy.AddRecipient(this.recipient1);
     policy.SetEncryptionKeyLength(keyLength);
     this.document.Protect(policy);
@@ -108,21 +108,21 @@ public class TestPublicKeyEncryption {
   }
 
   internal virtual void testProtection(int keyLength) {
-    global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyProtectionPolicy policy
-      = new global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyProtectionPolicy();
+    global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy policy
+      = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy();
     policy.AddRecipient(this.recipient1);
     policy.SetEncryptionKeyLength(keyLength);
     this.document.Protect(policy);
     global::DripSharp.Runtime.JavaFile file
       = this.save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "testProtection")); {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument encryptedDoc = this.reload(file,
+      global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc = this.reload(file,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", this.password1),
         this.getKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         this.keyStore1)));
       global::System.Exception __dripsharpPrimary_194_25_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.True(encryptedDoc.IsEncrypted(), null);
-        global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission permission
+        global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission
           = encryptedDoc.GetCurrentAccessPermission();
         global::DripSharp.Testing.JavaAssertions.False(permission.CanAssembleDocument(), null);
         global::DripSharp.Testing.JavaAssertions.False(permission.CanExtractContent(), null);
@@ -144,8 +144,8 @@ public class TestPublicKeyEncryption {
   }
 
   internal virtual void testMultipleRecipients(int keyLength) {
-    global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyProtectionPolicy policy
-      = new global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyProtectionPolicy();
+    global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy policy
+      = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy();
     policy.AddRecipient(this.recipient1);
     policy.AddRecipient(this.recipient2);
     policy.SetEncryptionKeyLength(keyLength);
@@ -153,13 +153,13 @@ public class TestPublicKeyEncryption {
     global::DripSharp.Runtime.JavaFile file
       = this.save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "testMultipleRecipients")); {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument encryptedDoc1 = this.reload(file,
+      global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc1 = this.reload(file,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", this.password1),
         this.getKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         this.keyStore1)));
       global::System.Exception __dripsharpPrimary_228_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission permission__230_30
+        global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission__230_30
           = encryptedDoc1.GetCurrentAccessPermission();
         global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanAssembleDocument(),
           null);
@@ -181,13 +181,13 @@ public class TestPublicKeyEncryption {
           __dripsharpPrimary_228_25_0);
       }
     } {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument encryptedDoc2 = this.reload(file,
+      global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc2 = this.reload(file,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", this.password2),
         this.getKeyStore(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         this.keyStore2)));
       global::System.Exception __dripsharpPrimary_242_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission permission__244_30
+        global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission__244_30
           = encryptedDoc2.GetCurrentAccessPermission();
         global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanAssembleDocument(),
           null);
@@ -211,10 +211,10 @@ public class TestPublicKeyEncryption {
     }
   }
 
-  private global::DripSharp.PdfCarton.Pdmodel.PDDocument reload(global::DripSharp.Runtime.JavaFile file,
+  private global::DripSharp.PdfCarton.PdModel.PDDocument reload(global::DripSharp.Runtime.JavaFile file,
     string decryptionPassword, global::System.IO.Stream keyStore) {
-    global::DripSharp.PdfCarton.Pdmodel.PDDocument doc2
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+    global::DripSharp.PdfCarton.PdModel.PDDocument doc2
+      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
         typeof(global::System.IO.Stream), typeof(string),
         typeof(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction) },
@@ -231,8 +231,8 @@ public class TestPublicKeyEncryption {
     return doc2;
   }
 
-  private static global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyRecipient getRecipient(string certificate,
-    global::DripSharp.PdfCarton.Pdmodel.Encryption.AccessPermission permission) { {
+  private static global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient getRecipient(string certificate,
+    global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission) { {
       global::System.IO.Stream input
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", certificate));
@@ -241,8 +241,8 @@ public class TestPublicKeyEncryption {
         global::DripSharp.Runtime.JavaCertificateFactory factory
           = global::DripSharp.Runtime.JavaCertificateFactory.GetInstance(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "X.509"));
-        global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyRecipient recipient
-          = new global::DripSharp.PdfCarton.Pdmodel.Encryption.PublicKeyRecipient();
+        global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient recipient
+          = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient();
         recipient.SetPermission(permission);
         recipient.SetX509((global::System.Security.Cryptography.X509Certificates.X509Certificate2)(factory.GenerateCertificate(input)!));
         return recipient;
@@ -273,7 +273,7 @@ public class TestPublicKeyEncryption {
   }
 
   internal virtual void testReadPubkeyEncryptedAES128() { {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument doc
+      global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AESkeylength128.pdf"))),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "w!z%C*F-JaNdRgUk"),
@@ -300,7 +300,7 @@ public class TestPublicKeyEncryption {
   }
 
   internal virtual void testReadPubkeyEncryptedAES256() { {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument doc
+      global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AESkeylength256.pdf"))),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "w!z%C*F-JaNdRgUk"),
@@ -327,7 +327,7 @@ public class TestPublicKeyEncryption {
   }
 
   internal virtual void testReadPubkeyEncryptedAES128withMetadataExposed() { {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument doc
+      global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AES128ExposedMeta.pdf"))),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ""),
@@ -357,7 +357,7 @@ public class TestPublicKeyEncryption {
   }
 
   internal virtual void testReadPubkeyEncryptedAES256withMetadataExposed() { {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument doc
+      global::DripSharp.PdfCarton.PdModel.PDDocument doc
         = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AES256ExposedMeta.pdf"))),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ""),

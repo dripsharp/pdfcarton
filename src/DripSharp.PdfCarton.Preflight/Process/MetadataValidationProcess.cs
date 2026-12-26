@@ -12,7 +12,7 @@ public class MetadataValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
     try {
-      global::DripSharp.PdfCarton.Pdmodel.PDDocument document = ctx.GetDocument();
+      global::DripSharp.PdfCarton.PdModel.PDDocument document = ctx.GetDocument();
       global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata;
       global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser builder
         = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser(); {
@@ -89,7 +89,7 @@ public class MetadataValidationProcess
             } else {
               if ((e.GetErrorType()
                 == global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadEnd)) {
-                throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat("Unable to parse font metadata due to : ",
+                throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException(global::DripSharp.Runtime.JavaCompat.Concat("Unable to parse font metadata due to : ",
                   global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), e);
               } else {
                 if ((e.GetErrorType()
@@ -115,7 +115,7 @@ public class MetadataValidationProcess
         }
       }
     } catch (global::System.IO.IOException e) {
-      throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException("Failed while validating",
+      throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException("Failed while validating",
         e);
     }
   }
@@ -126,10 +126,10 @@ public class MetadataValidationProcess
     if ((xmp == default!)) {
       return;
     }
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType> tbProp;
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType> tbProp;
     try {
       tbProp = xmp.GetThumbnailsProperty();
-    } catch (global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException e) {
+    } catch (global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException e) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataFormat,
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e), e));
@@ -141,7 +141,7 @@ public class MetadataValidationProcess
     global::DripSharp.Runtime.JavaCompat.ForEach(tbProp, (tb) => this.checkThumbnail(tb, ctx));
   }
 
-  private void checkThumbnail(global::DripSharp.PdfCarton.Xmp.Type.ThumbnailType tb,
+  private void checkThumbnail(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType tb,
     global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
     byte[] binImage;
     try {
@@ -158,10 +158,10 @@ public class MetadataValidationProcess
         "xapGImg:image decoded base64 content is not in JPEG format"));
       return;
     }
-    global::DripSharp.Runtime.PdfCartonImage bim;
+    global::DripSharp.PdfCarton.Drawing.Bitmap bim;
     try {
       bim
-        = global::DripSharp.Runtime.PdfCartonFontCompat.ReadImage(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(binImage));
+        = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(binImage));
     } catch (global::System.IO.IOException e) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataFormat,
@@ -173,13 +173,13 @@ public class MetadataValidationProcess
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataFormat,
         "xapGImg:format must be 'JPEG'"));
     }
-    if ((global::DripSharp.Runtime.PdfCartonFontCompat.GetImageHeight(bim)
+    if ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim)
       != global::DripSharp.Runtime.JavaCompat.Unbox(tb.GetHeight()))) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataFormat,
         "xapGImg:height does not match the actual base64-encoded thumbnail image data"));
     }
-    if ((global::DripSharp.Runtime.PdfCartonFontCompat.GetImageWidth(bim)
+    if ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim)
       != global::DripSharp.Runtime.JavaCompat.Unbox(tb.GetWidth()))) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataFormat,
@@ -196,10 +196,10 @@ public class MetadataValidationProcess
       && ((int)((sbyte)(binImage[unchecked((binImage.Length - 1))])) == 217));
   }
 
-  private global::System.IO.Stream getXpacket(global::DripSharp.PdfCarton.Pdmodel.PDDocument document,
+  private global::System.IO.Stream getXpacket(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.Pdmodel.PDDocumentCatalog catalog = document.GetDocumentCatalog();
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDMetadata metadata = catalog.GetMetadata();
+    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = document.GetDocumentCatalog();
+    global::DripSharp.PdfCarton.PdModel.Common.PDMetadata metadata = catalog.GetMetadata();
     if ((metadata == default!)) {
       global::DripSharp.PdfCarton.Cos.COSBase metaObject
         = catalog.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Metadata);
@@ -239,7 +239,7 @@ public class MetadataValidationProcess
     return metadata.ExportXMPMetadata();
   }
 
-  protected internal virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> CheckStreamFilterUsage(global::DripSharp.PdfCarton.Pdmodel.PDDocument doc) {
+  protected internal virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> CheckStreamFilterUsage(global::DripSharp.PdfCarton.PdModel.PDDocument doc) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError>();
     global::System.Collections.Generic.IEnumerable<object> filters

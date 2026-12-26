@@ -13,7 +13,7 @@ public class RDFAboutAttributeConcordanceValidation {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> schemas
       = metadata.GetAllSchemas();
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(schemas)) {
-      throw new global::DripSharp.PdfCarton.Preflight.Exception.ValidationException("No schema found in the given metadata representation");
+      throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException("No schema found in the given metadata representation");
     }
     string about = global::DripSharp.Runtime.JavaCompat.ListGet(schemas, 0).GetAboutValue();
     foreach (global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema xmpSchema in schemas) {

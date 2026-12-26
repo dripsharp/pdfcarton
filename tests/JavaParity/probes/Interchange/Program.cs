@@ -8,15 +8,15 @@ using System.Text;
 using System.Xml;
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Common;
-using DripSharp.PdfCarton.Pdmodel.Common.Filespecification;
-using DripSharp.PdfCarton.Pdmodel.Documentinterchange.Logicalstructure;
-using DripSharp.PdfCarton.Pdmodel.Documentinterchange.Markedcontent;
-using DripSharp.PdfCarton.Pdmodel.Documentinterchange.Taggedpdf;
-using DripSharp.PdfCarton.Pdmodel.Fdf;
-using DripSharp.PdfCarton.Pdmodel.Font;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Optionalcontent;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Common.FileSpecification;
+using DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
+using DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent;
+using DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf;
+using DripSharp.PdfCarton.PdModel.Fdf;
+using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Graphics.OptionalContent;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 
@@ -158,7 +158,7 @@ internal static class Program
         markedReference.SetMCID(1);
         section.AppendKid(markedReference);
 
-        var idTree = new DripSharp.PdfCarton.Pdmodel.PDStructureElementNameTreeNode();
+        var idTree = new DripSharp.PdfCarton.PdModel.PDStructureElementNameTreeNode();
         idTree.SetNames(
             new Dictionary<string, PDStructureElement> { ["section-1"] = section });
         root.SetIDTree(idTree);

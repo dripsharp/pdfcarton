@@ -48,7 +48,7 @@ public class AdobePDFErrorsTest {
     global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaid
       = this.metadata.CreateAndAddPDFAIdentificationSchema();
     string conformance = "kiohiohiohiohio";
-    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Type.BadFieldValueException>(()
+    global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException>(()
       => {
         pdfaid.SetConformance(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
         conformance));

@@ -11,24 +11,24 @@ namespace DripSharp.PdfCarton.Preflight.Graphic;
 public class DeviceColorSpaceHelper
 : global::DripSharp.PdfCarton.Preflight.Graphic.StandardColorSpaceHelper {
   public DeviceColorSpaceHelper(global::DripSharp.PdfCarton.Preflight.PreflightContext _context,
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace _cs) : base(_context, _cs) {
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace _cs) : base(_context, _cs) {
 
   }
 
-  protected internal override void ProcessPatternColorSpace(global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace colorSpace) {
+  protected internal override void ProcessPatternColorSpace(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace) {
     base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicInvalidColorSpaceForbidden,
       "Pattern ColorSpace is forbidden"));
   }
 
-  protected internal override void ProcessDeviceNColorSpace(global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace colorSpace) {
+  protected internal override void ProcessDeviceNColorSpace(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace) {
     base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicInvalidColorSpaceForbidden,
       "DeviceN ColorSpace is forbidden"));
   }
 
-  protected internal override void ProcessIndexedColorSpace(global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace colorSpace) {
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDIndexed indexed
-      = (global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDIndexed)(colorSpace!);
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.Color.PDColorSpace baseColorSpace
+  protected internal override void ProcessIndexedColorSpace(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace) {
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed indexed
+      = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed)(colorSpace!);
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace baseColorSpace
       = indexed.GetBaseColorSpace();
     global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces colorSpaces
       = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.valueOf(baseColorSpace.GetName());

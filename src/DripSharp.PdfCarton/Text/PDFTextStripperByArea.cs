@@ -54,7 +54,7 @@ public class PDFTextStripperByArea : global::DripSharp.PdfCarton.Text.PDFTextStr
     return text.ToString();
   }
 
-  public virtual void ExtractRegions(global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+  public virtual void ExtractRegions(global::DripSharp.PdfCarton.PdModel.PDPage page) {
     foreach (string regionName in this.regions) {
       this.SetStartPage(this.GetCurrentPageNo());
       this.SetEndPage(this.GetCurrentPageNo());
@@ -74,7 +74,7 @@ public class PDFTextStripperByArea : global::DripSharp.PdfCarton.Text.PDFTextStr
 
   protected internal override void ProcessTextPosition(global::DripSharp.PdfCarton.Text.TextPosition text) {
     global::DripSharp.Runtime.JavaCompat.ForEach(this.regionArea, (key, rect) => {
-        if (global::DripSharp.Runtime.PdfCartonFontCompat.RectangleContains(rect,
+        if (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.RectangleContains(rect,
         (double)(text.GetX()), (double)(text.GetY()))) {
           base.CharactersByArticle
           = global::DripSharp.Runtime.JavaCompat.MapGet(this.regionCharacterList, key);

@@ -70,8 +70,8 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
   internal override void testAccept() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream outStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    global::DripSharp.PdfCarton.Pdfwriter.COSWriter visitor
-      = new global::DripSharp.PdfCarton.Pdfwriter.COSWriter(outStream);
+    global::DripSharp.PdfCarton.PdfWriter.COSWriter visitor
+      = new global::DripSharp.PdfCarton.PdfWriter.COSWriter(outStream);
     for (int i = unchecked(-1000); (i < 3000); i += 200) {
       int index = i;
       global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {

@@ -11,13 +11,13 @@ namespace DripSharp.PdfCarton.Preflight.Font.Descriptor;
 public class CIDType2DescriptorHelper
 : global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.CIDType2Container> {
   public CIDType2DescriptorHelper(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike font,
+    global::DripSharp.PdfCarton.PdModel.Font.PDFontLike font,
     global::DripSharp.PdfCarton.Preflight.Font.Container.CIDType2Container fontContainer)
   : base(context, font, fontContainer) {
 
   }
 
-  protected internal virtual void CheckCIDSet(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor pfDescriptor) {
+  protected internal virtual void CheckCIDSet(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor pfDescriptor) {
     if (global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.IsSubSet(pfDescriptor.GetFontName())) {
       global::DripSharp.PdfCarton.Cos.COSBase cidset
         = pfDescriptor.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.CidSet);
@@ -29,8 +29,8 @@ public class CIDType2DescriptorHelper
     }
   }
 
-  public override global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor) {
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ff2 = fontDescriptor.GetFontFile2();
+  public override global::DripSharp.PdfCarton.PdModel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor) {
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff2 = fontDescriptor.GetFontFile2();
     if ((ff2 != default!)) {
       global::DripSharp.PdfCarton.Cos.COSStream stream = ff2.GetCOSObject();
       if ((stream == default!)) {
@@ -44,8 +44,8 @@ public class CIDType2DescriptorHelper
     return ff2;
   }
 
-  protected internal override void ProcessFontFile(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor,
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream fontFile) {
+  protected internal override void ProcessFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor,
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile) {
     if (base.Font.IsDamaged()) {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidDamaged,
         global::DripSharp.Runtime.JavaCompat.Concat(base.Font.GetName(),

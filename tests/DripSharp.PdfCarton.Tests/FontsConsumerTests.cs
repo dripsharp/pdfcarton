@@ -32,8 +32,8 @@ public sealed class RasterTests
             var actual = Bitmap(width + 2, height + 2);
             expected.GetPixelSpan().Fill(0xa5);
             actual.GetPixelSpan().Fill(0xa5);
-            var reference = DripSharp.Runtime.PdfCartonFontCompat.GetRaster(expected);
-            var raster = DripSharp.Runtime.PdfCartonFontCompat.GetRaster(actual);
+            var reference = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(expected);
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(actual);
             var samples = Samples(width * height);
             var pixel = new int[4];
             for (var row = 0; row < height; row++)
@@ -72,7 +72,7 @@ public sealed class RasterTests
     public void BgraBulkConversionPreservesEveryRedBluePair()
     {
         var bitmap = Bitmap(257, 256);
-        var raster = DripSharp.Runtime.PdfCartonFontCompat.GetRaster(bitmap);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bitmap);
         var samples = new int[bitmap.Width * bitmap.Height * 4];
         for (var pixel = 0; pixel < samples.Length / 4; pixel++)
         {
@@ -109,12 +109,12 @@ public sealed class RasterTests
             if (format is SkiaSharp.SKColorType.Gray8 or SkiaSharp.SKColorType.Rgb565 &&
                 alpha != SkiaSharp.SKAlphaType.Opaque) continue;
             var info = new SkiaSharp.SKImageInfo(19, 5, format, alpha);
-            var expected = new DripSharp.Runtime.PdfCartonImage(info);
-            var actual = new DripSharp.Runtime.PdfCartonImage(info);
+            var expected = new global::DripSharp.PdfCarton.Drawing.Bitmap(info);
+            var actual = new global::DripSharp.PdfCarton.Drawing.Bitmap(info);
             expected.GetPixelSpan().Fill(0x5a);
             actual.GetPixelSpan().Fill(0x5a);
-            var reference = DripSharp.Runtime.PdfCartonFontCompat.GetRaster(expected);
-            var raster = DripSharp.Runtime.PdfCartonFontCompat.GetRaster(actual);
+            var reference = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(expected);
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(actual);
             var bands = raster.NumberOfBands;
             var samples = Samples(17 * 3).Take(17 * 3 * bands).ToArray();
             var pixel = new int[bands];
@@ -137,12 +137,12 @@ public sealed class RasterTests
     [Fact]
     public void ManagedRastersKeepTheirStorageConversionsAndLayout()
     {
-        foreach (var dataType in new[] { DripSharp.Runtime.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE,
-                     DripSharp.Runtime.PdfCartonFontCompat.DATA_BUFFER_TYPE_USHORT,
-                     DripSharp.Runtime.PdfCartonFontCompat.DATA_BUFFER_TYPE_INT })
+        foreach (var dataType in new[] { global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_USHORT,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_INT })
         {
-            var raster = new DripSharp.Runtime.JavaRaster(dataType, 19, 5, 4);
-            var reference = new DripSharp.Runtime.JavaRaster(dataType, 19, 5, 4);
+            var raster = new global::DripSharp.PdfCarton.Drawing.Raster(dataType, 19, 5, 4);
+            var reference = new global::DripSharp.PdfCarton.Drawing.Raster(dataType, 19, 5, 4);
             var samples = Samples(17 * 3);
             for (var row = 0; row < 3; row++)
             for (var column = 0; column < 17; column++)
@@ -151,8 +151,8 @@ public sealed class RasterTests
             raster.SetPixels(1, 1, 17, 3, samples);
             Assert.Equal(reference.GetPixels(0, 0, 19, 5, null), raster.GetPixels(0, 0, 19, 5, null));
         }
-        var buffer = new DripSharp.Runtime.JavaDataBufferByte(256);
-        var interleaved = new DripSharp.Runtime.JavaRaster(buffer, 9, 3, 64, 5, new[] { 2, 1, 0, 3 });
+        var buffer = new global::DripSharp.PdfCarton.Drawing.DataBufferByte(256);
+        var interleaved = new global::DripSharp.PdfCarton.Drawing.Raster(buffer, 9, 3, 64, 5, new[] { 2, 1, 0, 3 });
         var values = Samples(7);
         interleaved.SetPixels(1, 1, 7, 1, values);
         Assert.Equal(values.Select(value => (int)unchecked((byte)value)), interleaved.GetPixels(1, 1, 7, 1, null));
@@ -165,7 +165,7 @@ public sealed class RasterTests
     {
         var bitmap = Bitmap(19, 5);
         bitmap.GetPixelSpan().Fill(0xa5);
-        var raster = DripSharp.Runtime.PdfCartonFontCompat.GetRaster(bitmap);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bitmap);
         var before = bitmap.GetPixelSpan().ToArray();
         foreach (var region in new[] { (-1, 0, 1, 1), (0, -1, 1, 1), (0, 0, -1, 1), (0, 0, 1, -1),
                      (19, 0, 1, 1), (0, 5, 1, 1), (18, 0, 2, 1), (0, 4, 1, 2),
@@ -174,7 +174,7 @@ public sealed class RasterTests
             Assert.Throws<IndexOutOfRangeException>(() => raster.GetPixels(region.Item1, region.Item2, region.Item3, region.Item4, null));
             Assert.Throws<IndexOutOfRangeException>(() => raster.SetPixels(region.Item1, region.Item2, region.Item3, region.Item4, new int[400]));
         }
-        Assert.Throws<DripSharp.Runtime.ArgumentNullException>(() => raster.SetPixels(0, 0, 1, 1, null!));
+        Assert.Throws<ArgumentNullException>(() => raster.SetPixels(0, 0, 1, 1, null!));
         Assert.Throws<IndexOutOfRangeException>(() => raster.SetPixels(0, 0, 17, 1, new int[67]));
         Assert.Throws<IndexOutOfRangeException>(() => raster.GetPixels(0, 0, 17, 1, new int[67]));
         foreach (var region in new[] { (19, 0, 0, 5), (0, 5, 19, 0), (19, 5, 0, 0) })
@@ -193,7 +193,7 @@ public sealed class RasterTests
         var source = Bitmap(19, 3);
         using var target = new SkiaSharp.SKBitmap(38, 3);
         using var canvas = new SkiaSharp.SKCanvas(target);
-        var raster = DripSharp.Runtime.PdfCartonFontCompat.GetRaster(source);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(source);
         int[] Solid(int red, int green) => Enumerable.Range(0, 19 * 3)
             .SelectMany(_ => new[] { red, green, 0, 255 }).ToArray();
         raster.SetPixels(0, 0, 19, 3, Solid(255, 0));
@@ -234,7 +234,7 @@ public sealed class RasterTests
                 source.SetPixel(x, y, color);
                 colors[y * 5 + x] = source.GetPixel(x, y);
             }
-            var image = DripSharp.Runtime.PdfCartonImage.FromSKBitmap(source);
+            var image = global::DripSharp.PdfCarton.Drawing.Bitmap.FromSKBitmap(source);
             source.Erase(SkiaSharp.SKColors.Blue);
             source.Dispose();
             Assert.Equal((5, 3), (image.Width, image.Height));
@@ -246,7 +246,7 @@ public sealed class RasterTests
         }
     }
 
-    private static DripSharp.Runtime.PdfCartonImage Bitmap(int width, int height) =>
+    private static global::DripSharp.PdfCarton.Drawing.Bitmap Bitmap(int width, int height) =>
         new(new SkiaSharp.SKImageInfo(width, height, SkiaSharp.SKColorType.Bgra8888,
             SkiaSharp.SKAlphaType.Unpremul));
 

@@ -44,7 +44,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
   private void writePDFTests(string expected, global::DripSharp.PdfCarton.Cos.COSString testSubj) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream outStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    global::DripSharp.PdfCarton.Pdfwriter.COSWriter.WriteString(testSubj, outStream);
+    global::DripSharp.PdfCarton.PdfWriter.COSWriter.WriteString(testSubj, outStream);
     global::DripSharp.Testing.JavaAssertions.Equal(expected,
       global::DripSharp.PdfCarton.Tests.Support.OutputText(outStream), null);
   }
@@ -177,14 +177,14 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
       "UnicodeBig"))), null);
     global::DripSharp.Runtime.JavaByteArrayOutputStream @out
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    global::DripSharp.PdfCarton.Pdfwriter.COSWriter.WriteString(stringAscii, @out);
+    global::DripSharp.PdfCarton.PdfWriter.COSWriter.WriteString(stringAscii, @out);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("(",
       textAscii), ")"),
       global::DripSharp.Runtime.JavaCompat.NewString(@out.ToArray(),
       global::DripSharp.PdfCarton.Tests.Support.EncodingByName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ASCII"))), null);
     global::DripSharp.Runtime.JavaCompat.ResetMemoryStream(@out);
-    global::DripSharp.PdfCarton.Pdfwriter.COSWriter.WriteString(string8Bit, @out);
+    global::DripSharp.PdfCarton.PdfWriter.COSWriter.WriteString(string8Bit, @out);
     global::System.Text.StringBuilder hex = new global::System.Text.StringBuilder();
     foreach (char c__229_18 in text8Bit.ToCharArray()) {
       hex.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -196,7 +196,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
       global::DripSharp.PdfCarton.Tests.Support.EncodingByName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "ASCII"))), null);
     global::DripSharp.Runtime.JavaCompat.ResetMemoryStream(@out);
-    global::DripSharp.PdfCarton.Pdfwriter.COSWriter.WriteString(stringHighBits, @out);
+    global::DripSharp.PdfCarton.PdfWriter.COSWriter.WriteString(stringHighBits, @out);
     hex = new global::System.Text.StringBuilder();
     hex.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "FEFF"));
     foreach (char c__239_18 in textHighBits.ToCharArray()) {
@@ -214,7 +214,7 @@ public class TestCOSString : global::DripSharp.PdfCarton.Cos.TestCOSBase {
     global::DripSharp.Runtime.JavaByteArrayOutputStream outStream
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     global::DripSharp.PdfCarton.Cos.ICOSVisitor visitor
-      = new global::DripSharp.PdfCarton.Pdfwriter.COSWriter(outStream);
+      = new global::DripSharp.PdfCarton.PdfWriter.COSWriter(outStream);
     global::DripSharp.PdfCarton.Cos.COSString testSubj
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Cos.TestCOSString.ESC_CHAR_STRING));

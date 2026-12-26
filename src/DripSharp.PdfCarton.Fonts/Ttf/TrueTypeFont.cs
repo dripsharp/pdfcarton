@@ -389,11 +389,11 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     return unchecked(-1);
   }
 
-  public virtual global::DripSharp.Runtime.JavaPath2D GetPath(string name) {
+  public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetPath(string name) {
     int gid = this.NameToGID(name);
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData glyph = this.GetGlyph().GetGlyph(gid);
     if ((glyph == default!)) {
-      return global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
+      return global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
     } else {
       return glyph.GetPath();
     }

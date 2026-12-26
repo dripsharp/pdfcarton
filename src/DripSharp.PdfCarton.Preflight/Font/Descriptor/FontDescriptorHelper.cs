@@ -14,9 +14,9 @@ public abstract class FontDescriptorHelper<T> where T
 
   protected internal global::DripSharp.PdfCarton.Preflight.PreflightContext Context = null!;
 
-  protected internal global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike Font = null!;
+  protected internal global::DripSharp.PdfCarton.PdModel.Font.PDFontLike Font = null!;
 
-  protected internal global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor FontDescriptor
+  protected internal global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor FontDescriptor
     = null!;
 
   private static readonly global::System.Collections.Generic.ISet<string> MANDATORYFIELDS = null!;
@@ -37,17 +37,17 @@ public abstract class FontDescriptorHelper<T> where T
   }
 
   public FontDescriptorHelper(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike font, T fontContainer) : base() {
+    global::DripSharp.PdfCarton.PdModel.Font.PDFontLike font, T fontContainer) : base() {
     this.FContainer = fontContainer;
     this.Context = context;
     this.Font = font;
   }
 
   public virtual void Validate() {
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fd = this.Font.GetFontDescriptor();
+    global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd = this.Font.GetFontDescriptor();
     bool isStandard14 = false;
-    if ((this.Font is global::DripSharp.PdfCarton.Pdmodel.Font.PDFont)) {
-      isStandard14 = ((global::DripSharp.PdfCarton.Pdmodel.Font.PDFont)(this.Font!)).IsStandard14();
+    if ((this.Font is global::DripSharp.PdfCarton.PdModel.Font.PDFont)) {
+      isStandard14 = ((global::DripSharp.PdfCarton.PdModel.Font.PDFont)(this.Font!)).IsStandard14();
     }
     if ((fd != default!)) {
       this.FontDescriptor = fd;
@@ -55,7 +55,7 @@ public abstract class FontDescriptorHelper<T> where T
         this.CheckMandatoryFields(this.FontDescriptor.GetCOSObject());
       }
       if (this.HasOnlyOneFontFile(this.FontDescriptor)) {
-        global::DripSharp.PdfCarton.Pdmodel.Common.PDStream fontFile
+        global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile
           = this.ExtractFontFile(this.FontDescriptor);
         if ((fontFile != default!)) {
           this.ProcessFontFile(this.FontDescriptor, fontFile);
@@ -111,29 +111,29 @@ public abstract class FontDescriptorHelper<T> where T
     return result;
   }
 
-  public abstract global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor);
+  public abstract global::DripSharp.PdfCarton.PdModel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor);
 
-  protected internal virtual bool HasOnlyOneFontFile(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor) {
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ff1 = fontDescriptor.GetFontFile();
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ff2 = fontDescriptor.GetFontFile2();
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ff3 = fontDescriptor.GetFontFile3();
+  protected internal virtual bool HasOnlyOneFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor) {
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff1 = fontDescriptor.GetFontFile();
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff2 = fontDescriptor.GetFontFile2();
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff3 = fontDescriptor.GetFontFile3();
     return (((ff1 != default!) ^ (ff2 != default!)) ^ (ff3 != default!));
   }
 
-  protected internal virtual bool FontFileNotEmbedded(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor) {
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ff1 = fontDescriptor.GetFontFile();
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ff2 = fontDescriptor.GetFontFile2();
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream ff3 = fontDescriptor.GetFontFile3();
+  protected internal virtual bool FontFileNotEmbedded(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor) {
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff1 = fontDescriptor.GetFontFile();
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff2 = fontDescriptor.GetFontFile2();
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff3 = fontDescriptor.GetFontFile3();
     return (((ff1 == default!) && (ff2 == default!)) && (ff3 == default!));
   }
 
-  protected internal abstract void ProcessFontFile(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor,
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream fontFile);
+  protected internal abstract void ProcessFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor,
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile);
 
-  protected internal virtual void CheckFontFileMetaData(global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor,
-    global::DripSharp.PdfCarton.Pdmodel.Common.PDStream fontFile) {
+  protected internal virtual void CheckFontFileMetaData(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor,
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile) {
     try {
-      global::DripSharp.PdfCarton.Pdmodel.Common.PDMetadata metadata = fontFile.GetMetadata();
+      global::DripSharp.PdfCarton.PdModel.Common.PDMetadata metadata = fontFile.GetMetadata();
       if ((metadata != default!)) {
         byte[] mdAsBytes = this.GetMetaDataStreamAsBytes(metadata);
         try {
@@ -173,7 +173,7 @@ public abstract class FontDescriptorHelper<T> where T
     }
   }
 
-  protected internal byte[] GetMetaDataStreamAsBytes(global::DripSharp.PdfCarton.Pdmodel.Common.PDMetadata metadata) {
+  protected internal byte[] GetMetaDataStreamAsBytes(global::DripSharp.PdfCarton.PdModel.Common.PDMetadata metadata) {
     try { {
         global::System.IO.Stream metaDataContent = metadata.CreateInputStream();
         global::System.Exception __dripsharpPrimary_261_26_0 = null!;

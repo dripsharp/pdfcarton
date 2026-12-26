@@ -11,12 +11,12 @@ namespace DripSharp.PdfCarton.Preflight.Font;
 public abstract class SimpleFontValidator<T>
 : global::DripSharp.PdfCarton.Preflight.Font.FontValidator<T> where T
 : global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer {
-  protected internal readonly global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike Font = null!;
+  protected internal readonly global::DripSharp.PdfCarton.PdModel.Font.PDFontLike Font = null!;
 
   protected internal readonly global::DripSharp.PdfCarton.Cos.COSDictionary FontDictionary = null!;
 
   public SimpleFontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike font,
+    global::DripSharp.PdfCarton.PdModel.Font.PDFontLike font,
     global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary, T fContainer) : base(context,
     fontDictionary, fContainer) {
     this.FontDictionary = fontDictionary;

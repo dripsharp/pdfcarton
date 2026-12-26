@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Cos;
 
-public interface COSUpdateInfo : global::DripSharp.PdfCarton.Pdmodel.Common.COSObjectable {
+public interface COSUpdateInfo : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
   public bool IsNeedToBeUpdated();
 
   public void SetNeedToBeUpdated(bool flag);

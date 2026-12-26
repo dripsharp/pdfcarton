@@ -154,8 +154,8 @@ public class TestCOSStream {
   }
 
   private byte[] encodeData(byte[] original, global::DripSharp.PdfCarton.Cos.COSName filter) {
-    global::DripSharp.PdfCarton.Filter.Filter encodingFilter
-      = global::DripSharp.PdfCarton.Filter.FilterFactory.Instance.GetFilter(filter);
+    global::DripSharp.PdfCarton.Filters.Filter encodingFilter
+      = global::DripSharp.PdfCarton.Filters.FilterFactory.Instance.GetFilter(filter);
     global::DripSharp.Runtime.JavaByteArrayOutputStream encoded
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     encodingFilter.Encode(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(original), encoded,

@@ -4,11 +4,11 @@
 using System.Text;
 using CoreJ2K.j2k.util;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.PdfCarton.Filter;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Common;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Color;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Image;
+using DripSharp.PdfCarton.Filters;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.PdModel.Graphics.Image;
 using DripSharp.PdfCarton.Rendering;
 using DripSharp.PdfCarton.Text;
 using DripSharp.Runtime.Codecs.Jbig2;
@@ -206,8 +206,8 @@ public sealed class SettingsTests : IDisposable
         log.LogError("nobody");
 
         Assert.False(log.IsEnabled(LogLevel.Critical));
-        Assert.Equal(["Warning DripSharp.PdfCarton.Pdmodel.Common.PDNameTreeNode: first"], messages.All);
-        Assert.Equal(["Error DripSharp.PdfCarton.Pdmodel.Common.PDNameTreeNode: second"], second.All);
+        Assert.Equal(["Warning DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode: first"], messages.All);
+        Assert.Equal(["Error DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode: second"], second.All);
     }
 
     [Fact]
@@ -236,7 +236,7 @@ public sealed class SettingsTests : IDisposable
 
         Assert.Equal(SKColors.Red, picture.GetPixel(10, 10));
         var message = Assert.Single(messages.All);
-        Assert.StartsWith("Warning DripSharp.PdfCarton.Contentstream.PDFStreamEngine: Image of 40000x40000 pixels", message);
+        Assert.StartsWith("Warning DripSharp.PdfCarton.ContentStream.PDFStreamEngine: Image of 40000x40000 pixels", message);
         Assert.Contains("PdfCartonSettings.MaxImagePixels", message);
     }
 
@@ -435,7 +435,7 @@ public sealed class SettingsTests : IDisposable
         Assert.Empty(messages.All);
         PdfCartonSettings.MaxDecodedStreamBytes = 100_000;
         Assert.Equal(SKColors.Red, Render(document).GetPixel(10, 10));
-        Assert.StartsWith("Warning DripSharp.PdfCarton.Pdmodel.PDPage: Page contents cut off", Assert.Single(messages.All));
+        Assert.StartsWith("Warning DripSharp.PdfCarton.PdModel.PDPage: Page contents cut off", Assert.Single(messages.All));
     }
 
     [Fact]

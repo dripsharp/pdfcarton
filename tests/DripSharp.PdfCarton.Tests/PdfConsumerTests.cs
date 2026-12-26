@@ -1,20 +1,20 @@
 using DripSharp.PdfCarton;
 using DripSharp.PdfCarton.Cos;
-using DripSharp.PdfCarton.Filter;
+using DripSharp.PdfCarton.Filters;
 using DripSharp.PdfCarton.IO;
-using DripSharp.PdfCarton.Pdfparser;
-using DripSharp.PdfCarton.Pdmodel;
-using DripSharp.PdfCarton.Pdmodel.Common;
-using DripSharp.PdfCarton.Pdmodel.Font;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Blend;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Color;
-using DripSharp.PdfCarton.Pdmodel.Graphics.Image;
+using DripSharp.PdfCarton.PdfParser;
+using DripSharp.PdfCarton.PdModel;
+using DripSharp.PdfCarton.PdModel.Common;
+using DripSharp.PdfCarton.PdModel.Font;
+using DripSharp.PdfCarton.PdModel.Graphics.Blend;
+using DripSharp.PdfCarton.PdModel.Graphics.Color;
+using DripSharp.PdfCarton.PdModel.Graphics.Image;
 using DripSharp.PdfCarton.Rendering;
 using SkiaSharp;
 using Xunit;
 using Compat = DripSharp.Runtime;
 using Geometry = DripSharp.Runtime;
-using PdfCartonImage = DripSharp.Runtime.PdfCartonImage;
+using PdfCartonImage = global::DripSharp.PdfCarton.Drawing.Bitmap;
 
 namespace DripSharp.PdfCarton.Tests;
 
@@ -170,7 +170,7 @@ public sealed class PdfConsumerTests
     }
 
     // dripsharp-119: every antialiased glyph fill takes Java 2D's coverage
-    // (PdfCartonAntialiasedFill). A native coverage bitmap per glyph, and
+    // (AntialiasedFill). A native coverage bitmap per glyph, and
     // scan loops that ran unoptimized for most of a short render, made pdfcli
     // render PDFBOX-3042-003177-p2.pdf take 61 ms where PDFBox takes 11 ms.
     // The glyph cost is the difference between pages of n and 2n glyphs, so
@@ -219,13 +219,13 @@ public sealed class PdfConsumerTests
         glyph.Close();
 #pragma warning restore CS0618
         var bounds = new SKRectI(0, 0, 16, 16);
-        var mask = Compat.PdfCartonAntialiasedFill.Mask(glyph, bounds);
+        var mask = global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Mask(glyph, bounds);
         Assert.NotNull(mask);
         Assert.Contains(mask!.Take(16 * 16), alpha => alpha == 255);
-        Compat.PdfCartonAntialiasedFill.Return(mask);
+        global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Return(mask);
         var maskAllocation = MeasureRepeatedMasks(glyph, bounds);
         Assert.True(maskAllocation < 1000 * 160, $"1000 masks allocated {maskAllocation} bytes.");
-        var optimized = typeof(Compat.PdfCartonAntialiasedFill)
+        var optimized = typeof(global::DripSharp.PdfCarton.Drawing.AntialiasedFill)
             .GetMethods(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
             .Where(method => method.Name is "Mask" or "Flatten")
             .ToList();
@@ -257,10 +257,10 @@ public sealed class PdfConsumerTests
             path.Close();
         }
 #pragma warning restore CS0618
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(width, height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-        using var graphics = new Compat.PdfCartonGraphics2D(image);
-        graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-            Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_ON);
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+        using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image);
+        graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+            global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON);
         graphics.SetColor(SKColors.Black);
         var before = GC.GetAllocatedBytesForCurrentThread();
         graphics.Fill(path);
@@ -289,21 +289,21 @@ public sealed class PdfConsumerTests
         small.Close();
 #pragma warning restore CS0618
         var smallBounds = new SKRectI(0, 0, 16, 16);
-        var first = Compat.PdfCartonAntialiasedFill.Mask(small, smallBounds)!;
-        Compat.PdfCartonAntialiasedFill.Return(first);
-        var second = Compat.PdfCartonAntialiasedFill.Mask(small, smallBounds)!;
+        var first = global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Mask(small, smallBounds)!;
+        global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Return(first);
+        var second = global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Mask(small, smallBounds)!;
         Assert.Same(first, second);
         Assert.Contains(second.Take(256), alpha => alpha == 255);
-        Compat.PdfCartonAntialiasedFill.Return(second);
+        global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Return(second);
 
         var large = LargeMaskReturned();
         GC.Collect();
         GC.WaitForPendingFinalizers();
         GC.Collect();
         Assert.False(large.IsAlive);
-        var third = Compat.PdfCartonAntialiasedFill.Mask(small, smallBounds)!;
+        var third = global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Mask(small, smallBounds)!;
         Assert.Same(first, third);
-        Compat.PdfCartonAntialiasedFill.Return(third);
+        global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Return(third);
     }
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
@@ -316,9 +316,9 @@ public sealed class PdfConsumerTests
         page.LineTo(600.5f, 1590.5f);
         page.Close();
 #pragma warning restore CS0618
-        var mask = Compat.PdfCartonAntialiasedFill.Mask(page, new SKRectI(0, 0, 1200, 1600))!;
+        var mask = global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Mask(page, new SKRectI(0, 0, 1200, 1600))!;
         Assert.Equal(255, mask[800 * 1200 + 600]);
-        Compat.PdfCartonAntialiasedFill.Return(mask);
+        global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Return(mask);
         return new WeakReference(mask);
     }
 
@@ -341,13 +341,13 @@ public sealed class PdfConsumerTests
             return path;
         }
 
-        static uint[] Fill(int size, SKPath path, Compat.JavaPaint paint)
+        static uint[] Fill(int size, SKPath path, global::DripSharp.PdfCarton.Drawing.IPaint paint)
         {
-            var image = Compat.PdfCartonFontCompat.CreateBitmap(size, size, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            using (var graphics = new Compat.PdfCartonGraphics2D(image))
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(size, size, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image))
             {
-                graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                    Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_ON);
+                graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                    global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON);
                 graphics.SetPaint(paint);
                 graphics.Fill(path);
             }
@@ -369,19 +369,19 @@ public sealed class PdfConsumerTests
     }
 
     // Paints red; given a nested fill, does it first, from CreateContext.
-    private sealed class NestedFillPaint(Func<Compat.JavaPaint, uint[]>? nested) : Compat.JavaPaint
+    private sealed class NestedFillPaint(Func<global::DripSharp.PdfCarton.Drawing.IPaint, uint[]>? nested) : global::DripSharp.PdfCarton.Drawing.IPaint
     {
         internal uint[]? Inner { get; private set; }
 
-        public Compat.JavaPaintContext CreateContext(Compat.JavaColorModel colorModel, SKRectI deviceBounds,
-            SKRect userBounds, SKMatrix transform, Compat.PdfCartonRenderingHints hints)
+        public global::DripSharp.PdfCarton.Drawing.IPaintContext CreateContext(global::DripSharp.PdfCarton.Drawing.ColorModel colorModel, SKRectI deviceBounds,
+            SKRect userBounds, SKMatrix transform, global::DripSharp.PdfCarton.Drawing.RenderingHints hints)
         {
             if (nested is not null) Inner = nested(new NestedFillPaint(null));
-            return new Compat.JavaColor(SKColors.Red).CreateContext(
+            return new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red).CreateContext(
                 colorModel, deviceBounds, userBounds, transform, hints);
         }
 
-        public int GetTransparency() => new Compat.JavaColor(SKColors.Red).GetTransparency();
+        public int GetTransparency() => new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red).GetTransparency();
     }
 
     // The fastest of five renders of page, its allocation and its count of
@@ -413,7 +413,7 @@ public sealed class PdfConsumerTests
     {
         var allocated = GC.GetAllocatedBytesForCurrentThread();
         for (var round = 0; round < 1000; round++)
-            Compat.PdfCartonAntialiasedFill.Return(Compat.PdfCartonAntialiasedFill.Mask(glyph, bounds)!);
+            global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Return(global::DripSharp.PdfCarton.Drawing.AntialiasedFill.Mask(glyph, bounds)!);
         return GC.GetAllocatedBytesForCurrentThread() - allocated;
     }
 
@@ -422,7 +422,7 @@ public sealed class PdfConsumerTests
     [Fact]
     public void TransformedShapesAreNewPathsWithTheSourceWindingRule()
     {
-        var glyph = new Geometry.JavaPath2D(Geometry.JavaPath2D.WIND_EVEN_ODD, 8, doublePrecision: false);
+        var glyph = new global::DripSharp.PdfCarton.Drawing.Path2D(global::DripSharp.PdfCarton.Drawing.Path2D.WIND_EVEN_ODD, 8, doublePrecision: false);
         glyph.MoveTo(0, 0);
         glyph.LineTo(10, 0);
         glyph.LineTo(10, 20);
@@ -432,10 +432,10 @@ public sealed class PdfConsumerTests
         glyph.CurveTo(7, 6.1, 6.1, 7, 5, 7);
         glyph.ClosePath();
         var transform = SKMatrix.CreateScale(2, 3).PostConcat(SKMatrix.CreateTranslation(7, 11));
-        var transformed = Compat.PdfCartonPaths.CreateTransformedShape(transform, glyph);
-        var shape = Compat.PdfCartonPaths.CreatePath(transformed);
+        var transformed = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateTransformedShape(transform, glyph);
+        var shape = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath(transformed);
         Assert.NotSame(glyph, shape);
-        Assert.Equal(Geometry.JavaPath2D.WIND_EVEN_ODD, shape.WindingRule);
+        Assert.Equal(global::DripSharp.PdfCarton.Drawing.Path2D.WIND_EVEN_ODD, shape.WindingRule);
         Assert.Equal(new SKRect(7, 11, 27, 71), shape.Bounds);
         Assert.Equal(new SKRect(0, 0, 10, 20), glyph.Bounds);
         Assert.Equal(PathIteratorTests.Segments(glyph.GetPathIterator(transform)), PathIteratorTests.Segments(shape.GetPathIterator(null)));
@@ -448,33 +448,33 @@ public sealed class PdfConsumerTests
     public void TransformedShapesOfAGeneralPathKeepItAsItWas()
     {
         var transform = SKMatrix.CreateTranslation(100, 0);
-        static SKRect Bounds(object shape) => Compat.PdfCartonFontCompat.ShapeBounds(shape);
-        var source = Compat.PdfCartonPaths.CreatePath();
-        Compat.PdfCartonPaths.MoveTo(source, 0, 0);
-        Compat.PdfCartonPaths.LineTo(source, 10, 10);
-        var first = Compat.PdfCartonPaths.CreateTransformedShape(transform, source);
+        static SKRect Bounds(object shape) => global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ShapeBounds(shape);
+        var source = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(source, 0, 0);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(source, 10, 10);
+        var first = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateTransformedShape(transform, source);
         Assert.IsNotAssignableFrom<IDisposable>(first);
-        var second = Compat.PdfCartonPaths.CreateTransformedShape(transform, source);
-        Compat.PdfCartonPaths.LineTo(source, 20, 30);
-        var third = Compat.PdfCartonPaths.CreateTransformedShape(transform, source);
-        Compat.PdfCartonPaths.SetWindingRule(source, Geometry.JavaPathIterator.WIND_EVEN_ODD);
-        var fourth = Compat.PdfCartonPaths.CreateTransformedShape(transform, source);
-        Compat.PdfCartonPaths.TransformPath(source, SKMatrix.CreateScale(2, 2));
-        var scaled = Compat.PdfCartonPaths.CreateTransformedShape(transform, source);
-        Compat.PdfCartonPaths.ResetPath(source);
-        Compat.PdfCartonPaths.MoveTo(source, 50, 50);
-        Compat.PdfCartonPaths.LineTo(source, 60, 60);
+        var second = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateTransformedShape(transform, source);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(source, 20, 30);
+        var third = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateTransformedShape(transform, source);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.SetWindingRule(source, global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_EVEN_ODD);
+        var fourth = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateTransformedShape(transform, source);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.TransformPath(source, SKMatrix.CreateScale(2, 2));
+        var scaled = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateTransformedShape(transform, source);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.ResetPath(source);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(source, 50, 50);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(source, 60, 60);
 
         Assert.Equal(new SKRect(100, 0, 110, 10), Bounds(first));
         Assert.Equal(new SKRect(100, 0, 110, 10), Bounds(second));
         Assert.Equal(new SKRect(100, 0, 120, 30), Bounds(third));
-        Assert.Equal(Geometry.JavaPath2D.WIND_NON_ZERO, ((Geometry.JavaPath2D)third).WindingRule);
-        Assert.Equal(Geometry.JavaPath2D.WIND_EVEN_ODD, ((Geometry.JavaPath2D)fourth).WindingRule);
+        Assert.Equal(global::DripSharp.PdfCarton.Drawing.Path2D.WIND_NON_ZERO, ((global::DripSharp.PdfCarton.Drawing.Path2D)third).WindingRule);
+        Assert.Equal(global::DripSharp.PdfCarton.Drawing.Path2D.WIND_EVEN_ODD, ((global::DripSharp.PdfCarton.Drawing.Path2D)fourth).WindingRule);
         Assert.Equal(new SKRect(100, 0, 140, 60), Bounds(scaled));
         Assert.Equal(new SKRect(50, 50, 60, 60), Bounds(source));
 
         // A shape changed itself takes segments of its own.
-        Compat.PdfCartonPaths.LineTo(first, 0, 0);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(first, 0, 0);
         Assert.Equal(new SKRect(0, 0, 110, 10), Bounds(first));
         Assert.Equal(new SKRect(100, 0, 110, 10), Bounds(second));
     }
@@ -485,18 +485,18 @@ public sealed class PdfConsumerTests
     [Fact]
     public void ManagedPathsKeepSegmentsAsPath2DDoes()
     {
-        var path = Compat.PdfCartonPaths.CreatePath();
-        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonPaths.LineTo(path, 1, 1));
-        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonPaths.Close(path));
-        Compat.PdfCartonPaths.MoveTo(path, 1, 1);
-        Compat.PdfCartonPaths.MoveTo(path, 0.1, 2);
-        Compat.PdfCartonPaths.LineTo(path, 3, 4);
-        Compat.PdfCartonPaths.Close(path);
-        Compat.PdfCartonPaths.Close(path);
-        Compat.PdfCartonPaths.LineTo(path, 5, 6);
+        var path = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
+        Assert.Throws<InvalidOperationException>(() => global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(path, 1, 1));
+        Assert.Throws<InvalidOperationException>(() => global::DripSharp.PdfCarton.Drawing.PathHelpers.Close(path));
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(path, 1, 1);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(path, 0.1, 2);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(path, 3, 4);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.Close(path);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.Close(path);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(path, 5, 6);
         Assert.Equal(["0:0.10000000149011612,2", "1:3,4", "4:", "1:5,6"], PathIteratorTests.Segments(path.GetPathIterator(null)));
-        var copy = Compat.PdfCartonPaths.CreateDoublePath(path);
-        Compat.PdfCartonPaths.LineTo(copy, 0.1, 0.2);
+        var copy = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateDoublePath(path);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(copy, 0.1, 0.2);
         Assert.Equal("1:0.1,0.2", PathIteratorTests.Segments(copy.GetPathIterator(null))[^1]);
         Assert.True(copy.IsDoublePrecision);
         Assert.False(path.IsDoublePrecision);
@@ -654,12 +654,12 @@ public sealed class PdfConsumerTests
         var source = IccRenderFixtures.Bitmap(SKAlphaType.Opaque,
             new SKColor(10, 20, 30), new SKColor(200, 100, 50));
 
-        var fromRgb = new DripSharp.Runtime.JavaColorConvertOp(new ConstantFromRgbSpace())
+        var fromRgb = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(new ConstantFromRgbSpace())
             .Filter(source, null);
         Assert.All(IccRenderFixtures.Colors(fromRgb),
             color => Assert.Equal(new SKColor(64, 128, 191), color));
 
-        var toRgb = new DripSharp.Runtime.JavaColorConvertOp(new RedToRgbSpace())
+        var toRgb = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(new RedToRgbSpace())
             .Filter(source, null);
         Assert.All(IccRenderFixtures.Colors(toRgb),
             color => Assert.Equal(new SKColor(255, 0, 0), color));
@@ -668,16 +668,16 @@ public sealed class PdfConsumerTests
         // only FromCieXyz (destination) or only ToCieXyz (the op's space,
         // which Java 25 converts through before the destination, and the
         // source).
-        var fromXyz = new DripSharp.Runtime.JavaColorConvertOp(new ConstantFromCieXyzSpace())
+        var fromXyz = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(new ConstantFromCieXyzSpace())
             .Filter(source, null);
         Assert.All(IccRenderFixtures.Colors(fromXyz),
             color => Assert.Equal(new SKColor(64, 128, 191), color));
-        var redXyz = new DripSharp.Runtime.JavaColorConvertOp(new RedToCieXyzSpace())
+        var redXyz = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(new RedToCieXyzSpace())
             .Filter(source, null);
         Assert.All(IccRenderFixtures.Colors(redXyz),
             color => Assert.Equal(new SKColor(255, 0, 0), color));
-        var fromRedXyz = new DripSharp.Runtime.JavaColorConvertOp(
-                Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_sRGB))
+        var fromRedXyz = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB))
             .Filter(redXyz, null);
         Assert.All(IccRenderFixtures.Colors(fromRedXyz),
             color => Assert.Equal(new SKColor(255, 0, 0), color));
@@ -696,7 +696,7 @@ public sealed class PdfConsumerTests
         var destination = IccRenderFixtures.Bitmap(SKAlphaType.Unpremul,
             new SKColor(0, 0, 0, 0), new SKColor(0, 0, 0, 0), new SKColor(0, 0, 0, 0));
 
-        var result = new DripSharp.Runtime.JavaColorConvertOp().Filter(source, destination);
+        var result = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp().Filter(source, destination);
 
         Assert.Same(destination, result);
         Assert.Equal([new SKColor(0, 0, 0, 0), colors[1], colors[2]], IccRenderFixtures.Colors(destination));
@@ -722,7 +722,7 @@ public sealed class PdfConsumerTests
     [Fact]
     public void CieXyzColorSpaceConvertsD50XyzToAndFromSrgb()
     {
-        var xyz = Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_CIEXYZ);
+        var xyz = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_CIEXYZ);
         (float[] Xyz, float[] Rgb)[] toRgb =
         [
             ([0.9642f, 1f, 0.8249f], [1f, 0.99998474f, 1f]),
@@ -770,7 +770,7 @@ public sealed class PdfConsumerTests
     [Fact]
     public void ColorSpacesConvertToAndFromTheD50PcsAsJavaDoes()
     {
-        static void Check(Compat.JavaColorSpace space, string name, float tolerance,
+        static void Check(global::DripSharp.PdfCarton.Drawing.ColorSpace space, string name, float tolerance,
             (float[] In, float[] Out)[] to, (float[] In, float[] Out)[] from)
         {
             foreach (var (input, expected) in to)
@@ -792,7 +792,7 @@ public sealed class PdfConsumerTests
         }
         float[][] pcs = [[0.9642f, 1f, 0.8249f], [0.3f, 0.4f, 0.2f], [0.5f, 0.2f, 0.1f], [0f, 0f, 0f], [0.05f, 0.6f, 0.9f]];
 
-        Check(Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_sRGB), "sRGB", PcsTolerance,
+        Check(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB), "sRGB", PcsTolerance,
             [
                 ([1f, 1f, 1f], [0.9642029f, 1f, 0.82489014f]),
                 ([1f, 0f, 0f], [0.43585205f, 0.22238159f, 0.013916016f]),
@@ -809,7 +809,7 @@ public sealed class PdfConsumerTests
                 [0f, 0f, 0f], [0f, 1f, 1f]
             }).ToArray());
 
-        var gray = Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_GRAY);
+        var gray = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY);
         Check(gray, "CS_GRAY", PcsSample,
             [
                 ([0f], [0f, 0f, 0f]),
@@ -822,7 +822,7 @@ public sealed class PdfConsumerTests
 
         // CS_CIEXYZ is the identity up to the 16-bit samples, from 0 to
         // 1 + 32767/32768.
-        var cie = Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_CIEXYZ);
+        var cie = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_CIEXYZ);
         (float[], float[])[] identity =
         [
             ([0.2f, 0.3f, 0.1f], [0.2000122f, 0.2999878f, 0.1000061f]),
@@ -839,7 +839,7 @@ public sealed class PdfConsumerTests
 
         // ICC-based spaces convert through their own profiles: the gamma 1.8
         // matrix/TRC RGB profile and the gamma 2.2 gray profile.
-        Check(new Compat.JavaIccColorSpace(new Compat.JavaIccProfile(
+        Check(new global::DripSharp.PdfCarton.Drawing.IccColorSpace(new global::DripSharp.PdfCarton.Drawing.IccProfile(
                 IccRenderFixtures.Signed(IccRenderFixtures.RgbGammaProfile()))), "ICC RGB", PcsTolerance,
             [
                 ([1f, 1f, 1f], [0.96429443f, 1f, 0.82510376f]),
@@ -854,7 +854,7 @@ public sealed class PdfConsumerTests
                 ([0.2f, 0.1f, 0.4f], [0.48209354f, 0.07437247f, 0.72013426f]),
                 ([0.05f, 0.6f, 0.9f], [0f, 1f, 1f])
             ]);
-        Check(new Compat.JavaIccColorSpace(new Compat.JavaIccProfile(
+        Check(new global::DripSharp.PdfCarton.Drawing.IccColorSpace(new global::DripSharp.PdfCarton.Drawing.IccProfile(
                 IccRenderFixtures.Signed(IccRenderFixtures.GrayProfile()))), "ICC gray", PcsTolerance,
             [
                 ([0f], [0f, 0f, 0f]),
@@ -872,7 +872,7 @@ public sealed class PdfConsumerTests
         // Java's toCIEXYZ/fromCIEXYZ use an ICC profile's relative
         // colorimetric LUTs (A2B1/B2A1) whatever its header's rendering
         // intent; toRGB uses the perceptual A2B0.
-        var lutSpace = new Compat.JavaIccColorSpace(new Compat.JavaIccProfile(
+        var lutSpace = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(new global::DripSharp.PdfCarton.Drawing.IccProfile(
             IccRenderFixtures.Signed(IccRenderFixtures.LutIntentProfile())));
         Check(lutSpace, "ICC LUT", PcsTolerance,
             [
@@ -918,7 +918,7 @@ public sealed class PdfConsumerTests
         Check("rgb 0.5", [0.5000534f, 0.4999771f, 0.50006866f], rgb.ToRGB([0.5f, 0.5f, 0.5f]));
         Check("rgb 1", [1f, 0.99993896f, 1f], rgb.ToRGB([1f, 1f, 1f]));
 
-        var grayIcc = new Compat.JavaIccColorSpace(new Compat.JavaIccProfile(
+        var grayIcc = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(new global::DripSharp.PdfCarton.Drawing.IccProfile(
             IccRenderFixtures.Signed(IccRenderFixtures.GrayProfile(0x0000F353, 0x000116CF))));
         Check("gray 0.5 toCIEXYZ", [0.20996094f, 0.21777344f, 0.17962646f], grayIcc.ToCieXyz([0.5f]));
         Check("gray 1 toCIEXYZ", [0.9642029f, 1f, 0.82489014f], grayIcc.ToCieXyz([1f]));
@@ -938,27 +938,27 @@ public sealed class PdfConsumerTests
         int[][] samples = [[51, 102, 153], [255, 0, 0], [255, 255, 255], [0, 0, 0], [200, 100, 50], [10, 240, 130]];
         uint[] perceptual = [0xff0094a6, 0xffff0035, 0xffbeb9cf, 0xff000000, 0xffef0062, 0xff00f289];
         uint[] colorimetric = [0xff7baacb, 0xffff0001, 0xffffffff, 0xff000000, 0xffe5a87a, 0xff37f8bd];
-        static Compat.JavaIccColorSpace Space(string deviceClass, uint intent) =>
-            new(new Compat.JavaIccProfile(IccRenderFixtures.Signed(
+        static global::DripSharp.PdfCarton.Drawing.IccColorSpace Space(string deviceClass, uint intent) =>
+            new(new global::DripSharp.PdfCarton.Drawing.IccProfile(IccRenderFixtures.Signed(
                 IccRenderFixtures.LutIntentProfile(deviceClass, intent))));
-        PdfCartonImage Image(Compat.JavaColorSpace space, int[][]? pixels = null)
+        PdfCartonImage Image(global::DripSharp.PdfCarton.Drawing.ColorSpace space, int[][]? pixels = null)
         {
-            var model = new Compat.JavaColorModel(space, false, Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE);
+            var model = new global::DripSharp.PdfCarton.Drawing.ColorModel(space, false, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE);
             var raster = model.CreateCompatibleWritableRaster(samples.Length, 1);
             for (var x = 0; pixels is not null && x < pixels.Length; x++)
                 raster.SetPixel(x, 0, pixels[x]);
-            return Compat.PdfCartonFontCompat.CreateImage(model, raster, false, null);
+            return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(model, raster, false, null);
         }
         static int[] Samples(PdfCartonImage image)
         {
-            var raster = Compat.PdfCartonFontCompat.GetRaster(image);
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
             return Enumerable.Range(0, image.Width).SelectMany(x => raster.GetPixel(x, 0, (int[]?)null)).ToArray();
         }
         static int[] Channels(IEnumerable<uint> colors) =>
             colors.SelectMany(color => new[] { (int)(color >> 24), (int)(color >> 16 & 0xff),
                 (int)(color >> 8 & 0xff), (int)(color & 0xff) }).ToArray();
         static int[] Rgb(PdfCartonImage image) => Channels(Enumerable.Range(0, image.Width)
-            .Select(x => (uint)Compat.PdfCartonFontCompat.GetRgb(image, x, 0)));
+            .Select(x => (uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x, 0)));
         static void Near(int[] expected, int[] actual, string label) =>
             Assert.True(expected.Length == actual.Length &&
                         expected.Zip(actual).All(pair => Math.Abs(pair.First - pair.Second) <= 1),
@@ -973,30 +973,30 @@ public sealed class PdfConsumerTests
                  })
         {
             var source = Image(Space(deviceClass, intent), samples);
-            var rgb = new Compat.JavaColorConvertOp().Filter(
-                source, Compat.PdfCartonFontCompat.CreateBitmap(samples.Length, 1, Compat.PdfCartonFontCompat.TYPE_INT_RGB));
+            var rgb = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp().Filter(
+                source, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(samples.Length, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB));
             Near(Channels(expected), Rgb(rgb), $"{deviceClass} intent {intent} -> INT_RGB");
         }
 
         // From TYPE_INT_RGB (an sRGB display profile first): perceptual B2A0.
-        var srgb = Compat.PdfCartonFontCompat.CreateBitmap(samples.Length, 1, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
+        var srgb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(samples.Length, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
         for (var x = 0; x < samples.Length; x++)
-            Compat.PdfCartonFontCompat.SetRgb(srgb, x, 0,
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(srgb, x, 0,
                 unchecked((int)0xff000000) | samples[x][0] << 16 | samples[x][1] << 8 | samples[x][2]);
         foreach (var (deviceClass, intent) in new[] { ("prtr", 0u), ("mntr", 1u) })
         {
-            var converted = new Compat.JavaColorConvertOp().Filter(srgb, Image(Space(deviceClass, intent)));
+            var converted = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp().Filter(srgb, Image(Space(deviceClass, intent)));
             Near([14, 16, 31, 56, 28, 2, 123, 128, 105, 0, 0, 0, 39, 28, 6, 47, 81, 31], Samples(converted),
                 $"INT_RGB -> {deviceClass} intent {intent}");
         }
 
         // ICC to ICC: the source's class picks the intent for both profiles.
         var printer = Image(Space("prtr", 0), samples);
-        var toDisplay = new Compat.JavaColorConvertOp().Filter(printer, Image(Space("mntr", 1)));
+        var toDisplay = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp().Filter(printer, Image(Space("mntr", 1)));
         Near([47, 60, 42, 28, 2, 56, 127, 105, 123, 0, 0, 0, 60, 24, 66, 91, 58, 58], Samples(toDisplay),
             "prtr -> mntr");
         var display = Image(Space("mntr", 1), samples);
-        var toPrinter = new Compat.JavaColorConvertOp().Filter(display, Image(Space("prtr", 0)));
+        var toPrinter = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp().Filter(display, Image(Space("prtr", 0)));
         Near([13, 26, 38, 64, 0, 0, 64, 64, 64, 0, 0, 0, 50, 25, 13, 3, 60, 33], Samples(toPrinter),
             "mntr -> prtr");
 
@@ -1019,13 +1019,13 @@ public sealed class PdfConsumerTests
         // fromCIEXYZ: colorimetric, display sources included.
         foreach (var op in new[]
                  {
-                     new Compat.JavaColorConvertOp(new IdentityCieXyzSpace()),
-                     new Compat.JavaColorConvertOp(new IdentityCieXyzSpace(), new IdentityCieXyzSpace())
+                     new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(new IdentityCieXyzSpace()),
+                     new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(new IdentityCieXyzSpace(), new IdentityCieXyzSpace())
                  })
         {
             var source = Image(Space("mntr", 1), samples);
             var rgb = op.Filter(
-                source, Compat.PdfCartonFontCompat.CreateBitmap(samples.Length, 1, Compat.PdfCartonFontCompat.TYPE_INT_RGB));
+                source, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(samples.Length, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB));
             Near(Channels(colorimetric), Rgb(rgb), "custom-space op, mntr intent 1 -> INT_RGB");
         }
 
@@ -1035,8 +1035,8 @@ public sealed class PdfConsumerTests
             using var document = new PDDocument();
             var colorSpace = IccRenderFixtures.IccSpace(
                 document, IccRenderFixtures.LutIntentProfile(deviceClass, intent), 3);
-            var raster = Compat.PdfCartonFontCompat.CreateInterleavedRaster(
-                Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE, samples.Length, 1, 3, new Compat.JavaPoint(0, 0));
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInterleavedRaster(
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE, samples.Length, 1, 3, new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0));
             for (var x = 0; x < samples.Length; x++)
                 raster.SetPixel(x, 0, samples[x]);
             var image = colorSpace.ToRGBImage(raster);
@@ -1055,28 +1055,28 @@ public sealed class PdfConsumerTests
     public void ColorConvertOpConvertsThroughItsConstructorSpacesAsJavaDoes()
     {
         int[][] samples = [[51, 102, 153], [255, 0, 0], [255, 255, 255], [0, 0, 0], [200, 100, 50], [10, 240, 130]];
-        static Compat.JavaIccColorSpace Space(string deviceClass, uint intent) =>
-            new(new Compat.JavaIccProfile(IccRenderFixtures.Signed(
+        static global::DripSharp.PdfCarton.Drawing.IccColorSpace Space(string deviceClass, uint intent) =>
+            new(new global::DripSharp.PdfCarton.Drawing.IccProfile(IccRenderFixtures.Signed(
                 IccRenderFixtures.LutIntentProfile(deviceClass, intent))));
         var mntr = Space("mntr", 1);
         var equalMntr = Space("mntr", 1);
         var prtr = Space("prtr", 0);
-        var srgb = Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_sRGB);
-        var gray = Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_GRAY);
+        var srgb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB);
+        var gray = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY);
         var clip = new ClipCieXyzSpace();
-        PdfCartonImage Image(Compat.JavaColorSpace space, bool filled = true)
+        PdfCartonImage Image(global::DripSharp.PdfCarton.Drawing.ColorSpace space, bool filled = true)
         {
-            var model = new Compat.JavaColorModel(space, false, Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE);
+            var model = new global::DripSharp.PdfCarton.Drawing.ColorModel(space, false, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE);
             var raster = model.CreateCompatibleWritableRaster(samples.Length, 1);
             for (var x = 0; filled && x < samples.Length; x++)
                 raster.SetPixel(x, 0, samples[x]);
-            return Compat.PdfCartonFontCompat.CreateImage(model, raster, false, null);
+            return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(model, raster, false, null);
         }
         PdfCartonImage IntRgb()
         {
-            var image = Compat.PdfCartonFontCompat.CreateBitmap(samples.Length, 1, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(samples.Length, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
             for (var x = 0; x < samples.Length; x++)
-                Compat.PdfCartonFontCompat.SetRgb(image, x, 0,
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, x, 0,
                     unchecked((int)0xff000000) | samples[x][0] << 16 | samples[x][1] << 8 | samples[x][2]);
             return image;
         }
@@ -1084,25 +1084,25 @@ public sealed class PdfConsumerTests
             Assert.True(expected.Length == actual.Length &&
                         expected.Zip(actual).All(pair => Math.Abs(pair.First - pair.Second) <= 1),
                 $"{label}: expected [{string.Join(",", expected)}], got [{string.Join(",", actual)}].");
-        void Rgb(string label, Compat.JavaColorConvertOp op, PdfCartonImage source, params int[] expected)
+        void Rgb(string label, global::DripSharp.PdfCarton.Drawing.ColorConvertOp op, PdfCartonImage source, params int[] expected)
         {
-            var result = op.Filter(source, Compat.PdfCartonFontCompat.CreateBitmap(
-                samples.Length, 1, Compat.PdfCartonFontCompat.TYPE_INT_RGB));
+            var result = op.Filter(source, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                samples.Length, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB));
             Near(expected.SelectMany(rgb => new[] { rgb >> 16, rgb >> 8 & 0xff, rgb & 0xff }).ToArray(),
                 Enumerable.Range(0, samples.Length).SelectMany(x =>
                 {
-                    var rgb = Compat.PdfCartonFontCompat.GetRgb(result, x, 0);
+                    var rgb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(result, x, 0);
                     return new[] { rgb >> 16 & 0xff, rgb >> 8 & 0xff, rgb & 0xff };
                 }).ToArray(), label);
         }
-        void Samples(string label, Compat.JavaColorConvertOp op, PdfCartonImage source, PdfCartonImage? destination, params int[] expected)
+        void Samples(string label, global::DripSharp.PdfCarton.Drawing.ColorConvertOp op, PdfCartonImage source, PdfCartonImage? destination, params int[] expected)
         {
             var result = op.Filter(source, destination);
-            var raster = Compat.PdfCartonFontCompat.GetRaster(result);
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(result);
             Near(expected, Enumerable.Range(0, samples.Length)
                 .SelectMany(x => raster.GetPixel(x, 0, (int[]?)null)).ToArray(), label);
         }
-        static Compat.JavaColorConvertOp Op(params Compat.JavaColorSpace[] spaces) =>
+        static global::DripSharp.PdfCarton.Drawing.ColorConvertOp Op(params global::DripSharp.PdfCarton.Drawing.ColorSpace[] spaces) =>
             spaces.Length == 1 ? new(spaces[0]) : new(spaces[0], spaces[1]);
         int[] perceptual = [0x0094a6, 0xff0035, 0xbeb9cf, 0x000000, 0xef0062, 0x00f289];
         int[] rotated = [0x009f5d, 0xb500cf, 0xffd0ff, 0x000000, 0xb700b0, 0xff00bd];
@@ -1172,22 +1172,22 @@ public sealed class PdfConsumerTests
     [Fact]
     public void ColorConvertOpDrawsBetweenImagesOfOneProfileAsJavaDoes()
     {
-        static Compat.JavaIccColorSpace Space(byte[] profile) =>
-            new(new Compat.JavaIccProfile(IccRenderFixtures.Signed(profile)));
-        static PdfCartonImage Image(Compat.JavaColorSpace space, bool alpha, int[][] pixels, int? fill = null)
+        static global::DripSharp.PdfCarton.Drawing.IccColorSpace Space(byte[] profile) =>
+            new(new global::DripSharp.PdfCarton.Drawing.IccProfile(IccRenderFixtures.Signed(profile)));
+        static PdfCartonImage Image(global::DripSharp.PdfCarton.Drawing.ColorSpace space, bool alpha, int[][] pixels, int? fill = null)
         {
-            var model = new Compat.JavaColorModel(space, alpha, Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE);
+            var model = new global::DripSharp.PdfCarton.Drawing.ColorModel(space, alpha, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE);
             var raster = model.CreateCompatibleWritableRaster(pixels.Length, 1);
             var count = model.NumberOfComponents;
             for (var x = 0; x < pixels.Length; x++)
                 raster.SetPixel(x, 0, fill is { } value
                     ? Enumerable.Repeat(value, count).ToArray()
                     : pixels[x].Take(count - (alpha ? 1 : 0)).Concat(alpha ? [pixels[x][3]] : []).ToArray());
-            return Compat.PdfCartonFontCompat.CreateImage(model, raster, false, null);
+            return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(model, raster, false, null);
         }
-        static void Samples(string label, Compat.JavaColorConvertOp op, PdfCartonImage source, PdfCartonImage destination, params int[] expected)
+        static void Samples(string label, global::DripSharp.PdfCarton.Drawing.ColorConvertOp op, PdfCartonImage source, PdfCartonImage destination, params int[] expected)
         {
-            var raster = Compat.PdfCartonFontCompat.GetRaster(op.Filter(source, destination));
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(op.Filter(source, destination));
             var actual = Enumerable.Range(0, destination.Width)
                 .SelectMany(x => raster.GetPixel(x, 0, (int[]?)null)).ToArray();
             Assert.True(expected.Length == actual.Length &&
@@ -1200,50 +1200,50 @@ public sealed class PdfConsumerTests
         int[] clipped = [84, 106, 154, 179, 70, 26, 138, 237, 78, 86, 35, 235, 255, 255, 255, 0, 0, 0, 185, 95, 48, 145, 237, 130];
         var wide = Space(IccRenderFixtures.WideGamutProfile());
         var equalWide = Space(IccRenderFixtures.WideGamutProfile());
-        var sameProfile = new Compat.JavaIccColorSpace(wide.Profile);
-        Samples("wide -> same space", new Compat.JavaColorConvertOp(), Image(wide, false, colors),
+        var sameProfile = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(wide.Profile);
+        Samples("wide -> same space", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), Image(wide, false, colors),
             Image(wide, false, colors, 0), clipped);
-        Samples("wide -> same profile", new Compat.JavaColorConvertOp(), Image(wide, false, colors),
+        Samples("wide -> same profile", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), Image(wide, false, colors),
             Image(sameProfile, false, colors, 0), clipped);
-        Samples("wide -> equal profile", new Compat.JavaColorConvertOp(), Image(wide, false, colors),
+        Samples("wide -> equal profile", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), Image(wide, false, colors),
             Image(equalWide, false, colors, 0), unchanged);
-        Samples("wide (wide) -> wide", new Compat.JavaColorConvertOp(wide), Image(wide, false, colors),
+        Samples("wide (wide) -> wide", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(wide), Image(wide, false, colors),
             Image(wide, false, colors, 0), clipped);
-        Samples("wide (wide, wide) -> wide", new Compat.JavaColorConvertOp(wide, wide), Image(wide, false, colors),
+        Samples("wide (wide, wide) -> wide", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(wide, wide), Image(wide, false, colors),
             Image(wide, false, colors, 0), clipped);
-        Samples("wide (equal) -> wide", new Compat.JavaColorConvertOp(equalWide), Image(wide, false, colors),
+        Samples("wide (equal) -> wide", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(equalWide), Image(wide, false, colors),
             Image(wide, false, colors, 0), unchanged);
         // An output profile renders perceptually here too (its colorimetric
         // tables would give different colours).
         foreach (var deviceClass in new[] { "mntr", "prtr" })
         {
             var lut = Space(IccRenderFixtures.LutIntentProfile(deviceClass));
-            Samples($"{deviceClass} -> same space", new Compat.JavaColorConvertOp(), Image(lut, false, colors),
+            Samples($"{deviceClass} -> same space", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), Image(lut, false, colors),
                 Image(lut, false, colors, 0),
                 22, 30, 38, 56, 29, 5, 47, 87, 12, 14, 7, 64, 64, 64, 64, 0, 0, 0, 50, 25, 13, 48, 83, 34);
         }
 
         // Alpha composites over the destination's pixels.
         int[][] translucent = [[51, 102, 153, 128], [255, 0, 0, 255], [0, 255, 0, 0], [0, 0, 255, 10], [200, 100, 50, 200], [10, 240, 130, 77]];
-        Samples("wide alpha -> wide alpha", new Compat.JavaColorConvertOp(), Image(wide, true, translucent),
+        Samples("wide alpha -> wide alpha", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), Image(wide, true, translucent),
             Image(wide, true, translucent, 0),
             83, 105, 153, 128, 179, 70, 26, 255, 0, 0, 0, 0, 86, 35, 235, 10, 185, 95, 48, 200, 145, 237, 130, 77);
-        Samples("wide alpha -> wide alpha over 200", new Compat.JavaColorConvertOp(), Image(wide, true, translucent),
+        Samples("wide alpha -> wide alpha over 200", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), Image(wide, true, translucent),
             Image(wide, true, translucent, 200),
             119, 142, 172, 228, 179, 70, 26, 255, 200, 200, 200, 200, 189, 187, 200, 202, 182, 108, 68, 243, 162, 209, 171, 217);
-        Samples("wide alpha -> wide", new Compat.JavaColorConvertOp(), Image(wide, true, translucent),
+        Samples("wide alpha -> wide", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), Image(wide, true, translucent),
             Image(wide, false, translucent, 0),
             37, 48, 67, 179, 70, 26, 0, 0, 0, 3, 1, 9, 136, 71, 37, 34, 56, 33);
-        Samples("wide alpha -> wide over 200", new Compat.JavaColorConvertOp(), Image(wide, true, translucent),
+        Samples("wide alpha -> wide over 200", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), Image(wide, true, translucent),
             Image(wide, false, translucent, 200),
             126, 149, 176, 179, 70, 26, 200, 200, 200, 192, 191, 201, 182, 111, 73, 167, 208, 176);
         // Every destination pixel is stored again, so one already showing
         // the source's colour, or under a transparent source pixel, is
         // clipped too.
-        Samples("wide -> wide of the same samples", new Compat.JavaColorConvertOp(), Image(wide, false, colors),
+        Samples("wide -> wide of the same samples", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), Image(wide, false, colors),
             Image(wide, false, colors), clipped);
         int[][] clear = [[10, 20, 30, 0], [10, 20, 30, 0], [10, 20, 30, 1], [255, 0, 0, 128]];
-        Samples("wide alpha -> saturated wide", new Compat.JavaColorConvertOp(), Image(wide, true, clear),
+        Samples("wide alpha -> saturated wide", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), Image(wide, true, clear),
             Image(wide, false, [[255, 0, 0], [0, 255, 0], [0, 255, 0], [0, 255, 0]]),
             179, 70, 26, 138, 237, 78, 137, 235, 77, 100, 106, 35);
         // Both images' current raster samples are drawn, including writes
@@ -1252,10 +1252,10 @@ public sealed class PdfConsumerTests
         var editedDestination = Image(wide, true, translucent, 0);
         for (var x = 0; x < translucent.Length; x++)
         {
-            Compat.PdfCartonFontCompat.GetRaster(edited).SetPixel(x, 0, translucent[x]);
-            Compat.PdfCartonFontCompat.GetRaster(editedDestination).SetPixel(x, 0, [200, 200, 200, 200]);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(edited).SetPixel(x, 0, translucent[x]);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(editedDestination).SetPixel(x, 0, [200, 200, 200, 200]);
         }
-        Samples("edited wide alpha -> edited wide alpha", new Compat.JavaColorConvertOp(), edited, editedDestination,
+        Samples("edited wide alpha -> edited wide alpha", new global::DripSharp.PdfCarton.Drawing.ColorConvertOp(), edited, editedDestination,
             119, 142, 172, 228, 179, 70, 26, 255, 200, 200, 200, 200, 189, 187, 200, 202, 182, 108, 68, 243, 162, 209, 171, 217);
 
         // sRGB images share the built-in profile: JPEGFactory's conversion
@@ -1263,13 +1263,13 @@ public sealed class PdfConsumerTests
         int[] argb = [unchecked((int)0x80336699), unchecked((int)0xffff0000), 0x0000ff00, 0x0a0000ff,
             unchecked((int)0xc8c86432), 0x4d0af082];
         uint[] overBlack = [0xff1a334d, 0xffff0000, 0xff000000, 0xff00000a, 0xff9d4e27, 0xff034827];
-        var argbImage = Compat.PdfCartonFontCompat.CreateBitmap(argb.Length, 1, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var argbImage = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(argb.Length, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         for (var x = 0; x < argb.Length; x++)
-            Compat.PdfCartonFontCompat.SetRgb(argbImage, x, 0, argb[x]);
-        var bgr = Compat.PdfCartonFontCompat.CreateBitmap(argb.Length, 1, Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR);
-        new Compat.JavaColorConvertOp().Filter(argbImage, bgr);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(argbImage, x, 0, argb[x]);
+        var bgr = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(argb.Length, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR);
+        new global::DripSharp.PdfCarton.Drawing.ColorConvertOp().Filter(argbImage, bgr);
         var actualBgr = Enumerable.Range(0, argb.Length)
-            .Select(x => (uint)Compat.PdfCartonFontCompat.GetRgb(bgr, x, 0)).ToArray();
+            .Select(x => (uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(bgr, x, 0)).ToArray();
         Assert.True(overBlack.Zip(actualBgr).All(pair => Enumerable.Range(0, 4).All(shift =>
                 Math.Abs((int)(pair.First >> shift * 8 & 0xff) - (int)(pair.Second >> shift * 8 & 0xff)) <= 1)),
             $"INT_ARGB -> 3BYTE_BGR: expected [{string.Join(",", overBlack.Select(c => c.ToString("x8")))}], " +
@@ -1421,20 +1421,20 @@ public sealed class PdfConsumerTests
             (67, 0xffc2bdd4)
         ];
         foreach (var (x, argb) in pixels)
-            AssertPixel(argb, Compat.PdfCartonFontCompat.GetRgb(rendered, x, 5), $"page x={x}");
+            AssertPixel(argb, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rendered, x, 5), $"page x={x}");
 
         var labPixels = labImage.GetImage();
-        AssertPixel(0xffd2abdd, Compat.PdfCartonFontCompat.GetRgb(labPixels, 0, 0), "Lab image 0");
-        AssertPixel(0xff787776, Compat.PdfCartonFontCompat.GetRgb(labPixels, 1, 0), "Lab image 1");
+        AssertPixel(0xffd2abdd, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(labPixels, 0, 0), "Lab image 0");
+        AssertPixel(0xff787776, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(labPixels, 1, 0), "Lab image 1");
         var calPixels = calImage.GetImage();
-        AssertPixel(0xff2f669a, Compat.PdfCartonFontCompat.GetRgb(calPixels, 0, 0), "CalRGB image 0");
-        AssertPixel(0xff818081, Compat.PdfCartonFontCompat.GetRgb(calPixels, 1, 0), "CalRGB image 1");
+        AssertPixel(0xff2f669a, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(calPixels, 0, 0), "CalRGB image 0");
+        AssertPixel(0xff818081, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(calPixels, 1, 0), "CalRGB image 1");
         var grayPixels = grayImage.GetImage();
-        AssertPixel(0xff3e3c45, Compat.PdfCartonFontCompat.GetRgb(grayPixels, 0, 0), "CalGray image 0");
-        AssertPixel(0xffc2bdd4, Compat.PdfCartonFontCompat.GetRgb(grayPixels, 1, 0), "CalGray image 1");
+        AssertPixel(0xff3e3c45, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(grayPixels, 0, 0), "CalGray image 0");
+        AssertPixel(0xffc2bdd4, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(grayPixels, 1, 0), "CalGray image 1");
     }
 
-    private sealed class ConstantFromRgbSpace : DripSharp.Runtime.JavaColorSpace
+    private sealed class ConstantFromRgbSpace : global::DripSharp.PdfCarton.Drawing.ColorSpace
     {
         public ConstantFromRgbSpace() : base(0, TYPE_RGB, 3)
         {
@@ -1443,7 +1443,7 @@ public sealed class PdfConsumerTests
         public override float[] FromRgb(float[] rgb) => [0.25f, 0.5f, 0.75f];
     }
 
-    private sealed class RedToRgbSpace : DripSharp.Runtime.JavaColorSpace
+    private sealed class RedToRgbSpace : global::DripSharp.PdfCarton.Drawing.ColorSpace
     {
         public RedToRgbSpace() : base(0, TYPE_RGB, 3)
         {
@@ -1452,7 +1452,7 @@ public sealed class PdfConsumerTests
         public override float[] ToRgb(float[] components) => [1f, 0f, 0f];
     }
 
-    private sealed class ConstantFromCieXyzSpace : DripSharp.Runtime.JavaColorSpace
+    private sealed class ConstantFromCieXyzSpace : global::DripSharp.PdfCarton.Drawing.ColorSpace
     {
         public ConstantFromCieXyzSpace() : base(0, TYPE_RGB, 3)
         {
@@ -1462,7 +1462,7 @@ public sealed class PdfConsumerTests
     }
 
     // A public-override space whose CIE XYZ conversions are the identity.
-    private sealed class IdentityCieXyzSpace : DripSharp.Runtime.JavaColorSpace
+    private sealed class IdentityCieXyzSpace : global::DripSharp.PdfCarton.Drawing.ColorSpace
     {
         public IdentityCieXyzSpace() : base(0, TYPE_RGB, 3)
         {
@@ -1474,7 +1474,7 @@ public sealed class PdfConsumerTests
     }
 
     // Every colour is sRGB red in D50 XYZ; its toRGB is the identity.
-    private sealed class RedToCieXyzSpace : DripSharp.Runtime.JavaColorSpace
+    private sealed class RedToCieXyzSpace : global::DripSharp.PdfCarton.Drawing.ColorSpace
     {
         public RedToCieXyzSpace() : base(0, TYPE_RGB, 3)
         {
@@ -1484,7 +1484,7 @@ public sealed class PdfConsumerTests
     }
 
     // Identity CIE XYZ conversions whose fromCIEXYZ clips each component to 0.2.
-    private sealed class ClipCieXyzSpace : DripSharp.Runtime.JavaColorSpace
+    private sealed class ClipCieXyzSpace : global::DripSharp.PdfCarton.Drawing.ColorSpace
     {
         public ClipCieXyzSpace() : base(0, TYPE_RGB, 3)
         {
@@ -1497,7 +1497,7 @@ public sealed class PdfConsumerTests
     }
 
     // Every colour is a tiny Y in CIE XYZ.
-    private sealed class TinyCieXyzSpace : DripSharp.Runtime.JavaColorSpace
+    private sealed class TinyCieXyzSpace : global::DripSharp.PdfCarton.Drawing.ColorSpace
     {
         public TinyCieXyzSpace() : base(0, TYPE_RGB, 3)
         {
@@ -1507,7 +1507,7 @@ public sealed class PdfConsumerTests
     }
 
     // Red for any positive Y and black otherwise.
-    private sealed class ThresholdSpace : DripSharp.Runtime.JavaColorSpace
+    private sealed class ThresholdSpace : global::DripSharp.PdfCarton.Drawing.ColorSpace
     {
         public ThresholdSpace() : base(0, TYPE_RGB, 3)
         {
@@ -1520,7 +1520,7 @@ public sealed class PdfConsumerTests
     }
 
     // An identity toCIEXYZ whose fromCIEXYZ rotates the components.
-    private sealed class RotateCieXyzSpace : DripSharp.Runtime.JavaColorSpace
+    private sealed class RotateCieXyzSpace : global::DripSharp.PdfCarton.Drawing.ColorSpace
     {
         public RotateCieXyzSpace() : base(0, TYPE_RGB, 3)
         {
@@ -1961,45 +1961,45 @@ public sealed class RasterConversionConsumerTests
     [Fact]
     public void RenderedRastersStoreTheColorModelsColors()
     {
-        var srgb = new Compat.JavaIccColorSpace(
-            Compat.JavaColorSpace.CS_sRGB,
-            Compat.PdfCartonFontCompat.GetIccProfile(Compat.JavaColorSpace.CS_sRGB));
-        var iccGray = new Compat.JavaIccColorSpace(
-            new Compat.JavaIccProfile(IccRenderFixtures.Signed(IccRenderFixtures.GrayProfile())));
-        Compat.JavaColorModel Indexed(int bits, int size) => new(
+        var srgb = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(
+            global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB,
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB));
+        var iccGray = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(
+            new global::DripSharp.PdfCarton.Drawing.IccProfile(IccRenderFixtures.Signed(IccRenderFixtures.GrayProfile())));
+        global::DripSharp.PdfCarton.Drawing.ColorModel Indexed(int bits, int size) => new(
             bits,
             size,
             Enumerable.Range(0, size).Select(i => (byte)(i * 37)).ToArray(),
             Enumerable.Range(0, size).Select(i => (byte)(i * 91 + 5)).ToArray(),
             Enumerable.Range(0, size).Select(i => (byte)(250 - i * 13)).ToArray());
-        Compat.JavaColorModel Component(Compat.JavaColorSpace space, bool alpha, int type) =>
+        global::DripSharp.PdfCarton.Drawing.ColorModel Component(global::DripSharp.PdfCarton.Drawing.ColorSpace space, bool alpha, int type) =>
             new(space, alpha, type);
-        var cases = new (string Name, Compat.JavaColorModel Model, bool Premultiplied, int Size, int Max)[]
+        var cases = new (string Name, global::DripSharp.PdfCarton.Drawing.ColorModel Model, bool Premultiplied, int Size, int Max)[]
         {
-            ("INT_ARGB packed", new(Compat.PdfCartonFontCompat.TYPE_INT_ARGB), false, Width, 255),
-            ("INT_ARGB packed, premultiplied", new(Compat.PdfCartonFontCompat.TYPE_INT_ARGB), true, Width, 255),
-            ("INT_RGB packed", new(Compat.PdfCartonFontCompat.TYPE_INT_RGB), false, Width, 255),
-            ("INT_BGR packed", new(Compat.PdfCartonFontCompat.TYPE_INT_BGR), false, Width, 255),
-            ("BYTE_BINARY 1-bit", new(Compat.PdfCartonFontCompat.TYPE_BYTE_BINARY), false, Width, 1),
+            ("INT_ARGB packed", new(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB), false, Width, 255),
+            ("INT_ARGB packed, premultiplied", new(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB), true, Width, 255),
+            ("INT_RGB packed", new(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB), false, Width, 255),
+            ("INT_BGR packed", new(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR), false, Width, 255),
+            ("BYTE_BINARY 1-bit", new(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY), false, Width, 1),
             ("indexed 1-bit", Indexed(1, 2), false, Width, 1),
             ("indexed 2-bit", Indexed(2, 3), false, Width, 2),
             ("indexed 4-bit", Indexed(4, 16), false, Width, 15),
             ("indexed 8-bit", Indexed(8, 200), false, Width, 199),
-            ("sRGB bytes with alpha", Component(srgb, true, Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE), false, Width, 255),
-            ("gray bytes with alpha", Component(new Compat.JavaColorSpace(Compat.JavaColorSpace.CS_GRAY), true,
-                Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE), false, Width, 255),
-            ("sRGB 16-bit", Component(srgb, false, Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_USHORT), false, 256, 65535),
-            ("sRGB 4-bit components in bytes", new(srgb, false, Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE, [4, 4, 4]),
+            ("sRGB bytes with alpha", Component(srgb, true, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE), false, Width, 255),
+            ("gray bytes with alpha", Component(new global::DripSharp.PdfCarton.Drawing.ColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY), true,
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE), false, Width, 255),
+            ("sRGB 16-bit", Component(srgb, false, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_USHORT), false, 256, 65535),
+            ("sRGB 4-bit components in bytes", new(srgb, false, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE, [4, 4, 4]),
                 false, Width, 255),
-            ("ICC gray bytes", Component(iccGray, false, Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE), false, Width, 255),
-            ("CMYK bytes", Component(new Compat.JavaColorSpace(Compat.JavaColorSpace.TYPE_CMYK), false,
-                Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE), false, Width, 255),
+            ("ICC gray bytes", Component(iccGray, false, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE), false, Width, 255),
+            ("CMYK bytes", Component(new global::DripSharp.PdfCarton.Drawing.ColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_CMYK), false,
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE), false, Width, 255),
         };
         foreach (var (name, model, premultiplied, size, max) in cases)
         {
             var raster = Fill(
                 model.CreateCompatibleWritableRaster(size, size == Width ? Height : size), max, name.Length);
-            var image = Compat.PdfCartonFontCompat.CreateImage(model, raster, premultiplied, null);
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(model, raster, premultiplied, null);
             AssertStored(name, image, model, raster);
         }
     }
@@ -2012,28 +2012,28 @@ public sealed class RasterConversionConsumerTests
     {
         foreach (var type in new[]
                  {
-                     Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY,
-                     Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR,
-                     Compat.PdfCartonFontCompat.TYPE_INT_RGB,
-                     Compat.PdfCartonFontCompat.TYPE_INT_ARGB
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB
                  })
         {
-            var own = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, type);
-            var raster = Compat.PdfCartonFontCompat.GetRaster(own);
-            if (raster.TransferType == Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE)
-                _ = ((Compat.JavaDataBufferByte)raster.GetDataBuffer()).GetData();
+            var own = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(own);
+            if (raster.TransferType == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE)
+                _ = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)raster.GetDataBuffer()).GetData();
             Fill(raster, 255, type);
-            Compat.PdfCartonFontCompat.SetImageData(own, raster);
-            AssertStored($"type {type} own raster", own, Compat.PdfCartonFontCompat.GetColorModel(own), raster);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetImageData(own, raster);
+            AssertStored($"type {type} own raster", own, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(own), raster);
 
-            var target = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, type);
-            var bands = type == Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY ? 1 : 3;
-            var source = Fill(Compat.PdfCartonFontCompat.CreateInterleavedRaster(
-                Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE, Width, Height, bands,
-                new Compat.JavaPoint(0, 0)), 255, type + 1);
-            if (type == Compat.PdfCartonFontCompat.TYPE_INT_ARGB) continue;
-            Compat.PdfCartonFontCompat.SetImageData(target, source);
-            AssertStored($"type {type} byte raster", target, new Compat.JavaColorModel(type), source);
+            var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
+            var bands = type == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY ? 1 : 3;
+            var source = Fill(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInterleavedRaster(
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE, Width, Height, bands,
+                new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0)), 255, type + 1);
+            if (type == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB) continue;
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetImageData(target, source);
+            AssertStored($"type {type} byte raster", target, new global::DripSharp.PdfCarton.Drawing.ColorModel(type), source);
         }
     }
 
@@ -2044,20 +2044,20 @@ public sealed class RasterConversionConsumerTests
     {
         foreach (var (sourceType, targetType) in new[]
                  {
-                     (Compat.PdfCartonFontCompat.TYPE_INT_BGR, Compat.PdfCartonFontCompat.TYPE_INT_RGB),
-                     (Compat.PdfCartonFontCompat.TYPE_INT_RGB, Compat.PdfCartonFontCompat.TYPE_INT_BGR),
-                     (Compat.PdfCartonFontCompat.TYPE_INT_ARGB, Compat.PdfCartonFontCompat.TYPE_INT_RGB),
-                     (Compat.PdfCartonFontCompat.TYPE_INT_ARGB, Compat.PdfCartonFontCompat.TYPE_INT_BGR),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR),
                  })
         {
-            var source = Fill(new Compat.JavaColorModel(sourceType)
+            var source = Fill(new global::DripSharp.PdfCarton.Drawing.ColorModel(sourceType)
                 .CreateCompatibleWritableRaster(Width, Height), 255, sourceType);
             // DeviceRGB's ToRGBImage is SetImageData into a new INT_RGB image.
-            var target = targetType == Compat.PdfCartonFontCompat.TYPE_INT_RGB
+            var target = targetType == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB
                 ? PDDeviceRGB.Instance.ToRGBImage(source)
-                : Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, targetType);
-            if (targetType != Compat.PdfCartonFontCompat.TYPE_INT_RGB)
-                Compat.PdfCartonFontCompat.SetImageData(target, source);
+                : global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, targetType);
+            if (targetType != global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB)
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetImageData(target, source);
             var pixels = target.GetPixelSpan();
             var sample = new int[source.NumberOfBands];
             for (var y = 0; y < Height; y++)
@@ -2080,14 +2080,14 @@ public sealed class RasterConversionConsumerTests
     [Fact]
     public void IndexesPastThePaletteStillFailToRender()
     {
-        var model = new Compat.JavaColorModel(8, 3, [1, 2, 3], [4, 5, 6], [7, 8, 9]);
+        var model = new global::DripSharp.PdfCarton.Drawing.ColorModel(8, 3, [1, 2, 3], [4, 5, 6], [7, 8, 9]);
         var raster = model.CreateCompatibleWritableRaster(4, 2);
         raster.SetPixel(3, 1, [200]);
         // CreateImage renders on the image's first native use (a draw, or a
         // Skia call such as GetPixel), so that is where rendering fails.
-        var image = Compat.PdfCartonFontCompat.CreateImage(model, raster, false, null);
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(model, raster, false, null);
         var error = Assert.ThrowsAny<ArgumentException>(
-            () => Compat.PdfCartonFontCompat.EnsureNativePixels(image));
+            () => global::DripSharp.PdfCarton.Drawing.DrawingHelpers.EnsureNativePixels(image));
         Assert.Contains("Palette index 200", error.Message);
         error = Assert.ThrowsAny<ArgumentException>(() => image.GetPixel(3, 1));
         Assert.Contains("Palette index 200", error.Message);
@@ -2103,20 +2103,20 @@ public sealed class RasterConversionConsumerTests
     [Fact]
     public void ColorModelGettersDoNotAllocate()
     {
-        var srgb = new Compat.JavaIccColorSpace(
-            Compat.JavaColorSpace.CS_sRGB,
-            Compat.PdfCartonFontCompat.GetIccProfile(Compat.JavaColorSpace.CS_sRGB));
-        var cases = new (Compat.JavaColorModel Model, object Pixel, int[] Argb)[]
+        var srgb = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(
+            global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB,
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB));
+        var cases = new (global::DripSharp.PdfCarton.Drawing.ColorModel Model, object Pixel, int[] Argb)[]
         {
-            (new(Compat.PdfCartonFontCompat.TYPE_INT_ARGB), new[] { unchecked((int)0x80402010) }, [128, 64, 32, 16]),
-            (new(Compat.PdfCartonFontCompat.TYPE_INT_RGB), new[] { 0x402010 }, [255, 64, 32, 16]),
+            (new(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB), new[] { unchecked((int)0x80402010) }, [128, 64, 32, 16]),
+            (new(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB), new[] { 0x402010 }, [255, 64, 32, 16]),
             // TYPE_BYTE_GRAY's colour model is Java's linear CS_GRAY.
-            (new(Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY), new byte[] { 77 }, [255, 149, 149, 149]),
-            (new(srgb, true, Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE), new byte[] { 10, 20, 30, 40 },
+            (new(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY), new byte[] { 77 }, [255, 149, 149, 149]),
+            (new(srgb, true, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE), new byte[] { 10, 20, 30, 40 },
                 [40, 10, 20, 30]),
             (new(8, 3, [1, 2, 3], [4, 5, 6], [7, 8, 9]), new byte[] { 2 }, [255, 3, 6, 9]),
-            (new(new Compat.JavaColorSpace(Compat.JavaColorSpace.TYPE_CMYK), false,
-                Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE), new byte[] { 0, 0, 0, 0 }, [255, 255, 255, 255]),
+            (new(new global::DripSharp.PdfCarton.Drawing.ColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_CMYK), false,
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE), new byte[] { 0, 0, 0, 0 }, [255, 255, 255, 255]),
         };
         foreach (var (model, pixel, argb) in cases)
         {
@@ -2137,12 +2137,12 @@ public sealed class RasterConversionConsumerTests
     {
         foreach (var (type, pixel, packed) in new[]
                  {
-                     (Compat.PdfCartonFontCompat.TYPE_INT_RGB, new[] { 10, 20, 30 }, 0x000A141E),
-                     (Compat.PdfCartonFontCompat.TYPE_INT_ARGB, new[] { 10, 20, 30, 40 }, 0x280A141E),
-                     (Compat.PdfCartonFontCompat.TYPE_INT_BGR, new[] { 10, 20, 30 }, 0x001E140A),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB, new[] { 10, 20, 30 }, 0x000A141E),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB, new[] { 10, 20, 30, 40 }, 0x280A141E),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR, new[] { 10, 20, 30 }, 0x001E140A),
                  })
         {
-            var model = new Compat.JavaColorModel(type);
+            var model = new global::DripSharp.PdfCarton.Drawing.ColorModel(type);
             var allocated = GC.GetAllocatedBytesForCurrentThread();
             var raster = model.CreateCompatibleWritableRaster(500, 400);
             allocated = GC.GetAllocatedBytesForCurrentThread() - allocated;
@@ -2271,10 +2271,10 @@ public sealed class RasterConversionConsumerTests
             {
                 if (source + points * 2 > length || destination + points * 2 > length) continue;
                 var expected = (float[])buffer.Clone();
-                Compat.PdfCartonFontCompat.TransformPoints(
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformPoints(
                     matrix, (float[])buffer.Clone(), source, expected, destination, points);
                 var actual = (float[])buffer.Clone();
-                Compat.PdfCartonFontCompat.TransformPoints(matrix, actual, source, actual, destination, points);
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformPoints(matrix, actual, source, actual, destination, points);
                 Assert.True(expected.SequenceEqual(actual),
                     $"{points} points from {source} to {destination}: " +
                     $"[{string.Join(", ", actual)}] != [{string.Join(", ", expected)}].");
@@ -2393,13 +2393,13 @@ public sealed class RasterConversionConsumerTests
             using var document = Loader.LoadPDF(IccRenderFixtures.Signed(pdf));
             var shading = document.GetPage(0).GetResources().GetShading(COSName.GetPDFName("Sh1"));
             var paint = new TileRecordingPaint(shading.ToPaint(new DripSharp.PdfCarton.Util.Matrix()), 4096);
-            var image = Compat.PdfCartonFontCompat.CreateBitmap(
-                width, height, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
             var area = new SKRect(0, 0, width, height);
-            using (var graphics = new Compat.PdfCartonGraphics2D(image))
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image))
             {
-                graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                    Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_ON);
+                graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                    global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON);
                 graphics.SetPaint(paint);
                 var allocated = MeasureFill(graphics, area);
                 var compatAllocated = allocated - paint.RasterAllocated;
@@ -2418,8 +2418,8 @@ public sealed class RasterConversionConsumerTests
             }
 
             using var context = shading.ToPaint(new DripSharp.PdfCarton.Util.Matrix()).CreateContext(
-                new Compat.JavaColorModel(Compat.PdfCartonFontCompat.TYPE_INT_RGB), new SKRectI(0, 0, width, height),
-                area, SKMatrix.Identity, new Compat.PdfCartonRenderingHints(null));
+                new global::DripSharp.PdfCarton.Drawing.ColorModel(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB), new SKRectI(0, 0, width, height),
+                area, SKMatrix.Identity, new global::DripSharp.PdfCarton.Drawing.RenderingHints(null));
             const int left = 40, top = 101, size = 150; // across bands
             var raster = context.GetRaster(left, top, size, size);
             var samples = raster.GetPixels(0, 0, size, size, (int[]?)null);
@@ -2466,11 +2466,11 @@ public sealed class RasterConversionConsumerTests
         path.LineTo(0.3f, height - 0.3f);
         path.Close();
 #pragma warning restore CS0618
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(width, height, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
-        using (var graphics = new Compat.PdfCartonGraphics2D(image))
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image))
         {
-            graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF);
+            graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
             graphics.SetPaint(paint);
             var allocated = MeasureFill(graphics, path);
             var compatAllocated = allocated - paint.RasterAllocated;
@@ -2486,7 +2486,7 @@ public sealed class RasterConversionConsumerTests
     [System.Runtime.CompilerServices.MethodImpl(
         System.Runtime.CompilerServices.MethodImplOptions.NoInlining |
         System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
-    private static long MeasureFill(Compat.PdfCartonGraphics2D graphics, object shape)
+    private static long MeasureFill(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics, object shape)
     {
         var allocated = GC.GetAllocatedBytesForCurrentThread();
         graphics.Fill(shape);
@@ -2494,22 +2494,22 @@ public sealed class RasterConversionConsumerTests
     }
 
     // Records the rasters asked of inner's contexts and what they allocate.
-    private sealed class TileRecordingPaint(Compat.JavaPaint inner, int capacity) : Compat.JavaPaint
+    private sealed class TileRecordingPaint(global::DripSharp.PdfCarton.Drawing.IPaint inner, int capacity) : global::DripSharp.PdfCarton.Drawing.IPaint
     {
         internal List<SKRectI> Requests { get; } = new(capacity);
         internal long RasterAllocated { get; private set; }
 
-        public Compat.JavaPaintContext CreateContext(Compat.JavaColorModel colorModel, SKRectI deviceBounds,
-            SKRect userBounds, SKMatrix transform, Compat.PdfCartonRenderingHints hints) =>
+        public global::DripSharp.PdfCarton.Drawing.IPaintContext CreateContext(global::DripSharp.PdfCarton.Drawing.ColorModel colorModel, SKRectI deviceBounds,
+            SKRect userBounds, SKMatrix transform, global::DripSharp.PdfCarton.Drawing.RenderingHints hints) =>
             new Context(this, inner.CreateContext(colorModel, deviceBounds, userBounds, transform, hints));
 
         public int GetTransparency() => inner.GetTransparency();
 
-        private sealed class Context(TileRecordingPaint owner, Compat.JavaPaintContext context) : Compat.JavaPaintContext
+        private sealed class Context(TileRecordingPaint owner, global::DripSharp.PdfCarton.Drawing.IPaintContext context) : global::DripSharp.PdfCarton.Drawing.IPaintContext
         {
-            public Compat.JavaColorModel GetColorModel() => context.GetColorModel();
+            public global::DripSharp.PdfCarton.Drawing.ColorModel GetColorModel() => context.GetColorModel();
 
-            public Compat.JavaRaster GetRaster(int x, int y, int width, int height)
+            public global::DripSharp.PdfCarton.Drawing.Raster GetRaster(int x, int y, int width, int height)
             {
                 owner.Requests.Add(SKRectI.Create(x, y, width, height));
                 var before = GC.GetAllocatedBytesForCurrentThread();
@@ -2546,7 +2546,7 @@ public sealed class RasterConversionConsumerTests
         var jitted = System.Runtime.JitInfo.GetCompiledMethodCount(currentThread: true);
         var allocated = GC.GetAllocatedBytesForCurrentThread();
         for (var call = 0; call < 1000; call++)
-            Compat.PdfCartonFontCompat.TransformPoints(matrix, values, source, values, destination, points);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformPoints(matrix, values, source, values, destination, points);
         allocated = GC.GetAllocatedBytesForCurrentThread() - allocated;
         jitted = System.Runtime.JitInfo.GetCompiledMethodCount(currentThread: true) - jitted;
         return (allocated, jitted);
@@ -2810,11 +2810,11 @@ public sealed class RasterConversionConsumerTests
 
     // The single path drawn through an SVG canvas, against expected path
     // data (coordinates within 1e-3).
-    private static void AssertDrawsPath(Action<Compat.PdfCartonGraphics2D> draw, string expected)
+    private static void AssertDrawsPath(Action<global::DripSharp.PdfCarton.Drawing.Graphics2D> draw, string expected)
     {
         using var stream = new MemoryStream();
         using (var canvas = SKSvgCanvas.Create(new SKRect(0, 0, 64, 64), stream))
-        using (var graphics = new Compat.PdfCartonGraphics2D(canvas))
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(canvas))
             draw(graphics);
 
         var svg = System.Text.Encoding.UTF8.GetString(stream.ToArray());
@@ -2841,7 +2841,7 @@ public sealed class RasterConversionConsumerTests
 
     // Aliased fillArc covers exactly the pixels Java 2D does: Java fills the
     // Arc2D.PIE path like any other shape (its masks equal those of
-    // fill(new Path2D.Double(arc))), so PdfCartonAliasedFill's rules apply.
+    // fill(new Path2D.Double(arc))), so AliasedFill's rules apply.
     // Masks are Java 2D's (OpenJDK 25, black-box probe, 56x56 TYPE_INT_ARGB,
     // antialiasing off, red at alpha 255 and 128), given as
     // "row:start,end,..." spans. Before the aliased rules, 26 to 90 boundary
@@ -2904,12 +2904,12 @@ public sealed class RasterConversionConsumerTests
 
         foreach (var (alpha, expected) in new[] { (255, Mask(opaqueSpans)), (128, Mask(translucentSpans)) })
         {
-            var bitmap = Compat.PdfCartonFontCompat.CreateBitmap(
-                size, size, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            using (var graphics = new Compat.PdfCartonGraphics2D(bitmap))
+            var bitmap = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                size, size, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(bitmap))
             {
                 graphics.SetRenderingHint(
-                    Compat.PdfCartonRenderingHints.KEY_ANTIALIASING, Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF);
+                    global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING, global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
                 graphics.SetColor(new SKColor(255, 0, 0, (byte)alpha));
                 graphics.FillArc(x, y, width, height, start, extent);
             }
@@ -2948,7 +2948,7 @@ public sealed class RasterConversionConsumerTests
         }
     }
 
-    // Aliased fills cover the pixels Java 2D does (see PdfCartonAliasedFill).
+    // Aliased fills cover the pixels Java 2D does (see AliasedFill).
     // Masks are Java 2D's (OpenJDK 25) for the same fills on 16x16
     // TYPE_INT_ARGB images: an opaque colour samples pixel corners while the
     // stroke is at most a pixel wide, a translucent one, or a wider stroke
@@ -3018,7 +3018,7 @@ public sealed class RasterConversionConsumerTests
     // Aliased curves cover the pixels Java 2D does (OpenJDK 25 masks). Java
     // flattens curves itself, and differently for corner sampling (opaque
     // colour, thin stroke) and centre sampling (translucent colour, or a
-    // BasicStroke wider than a device pixel); see PdfCartonAliasedFill.
+    // BasicStroke wider than a device pixel); see AliasedFill.
     // A quadratic far larger than the image keeps the part that crosses it
     // (its apex is at y = 1.185 above x = 0, so rows 0 and 1 are covered).
     // The 12x12 fixtures are Ellipse2D.Double(0.6, 0.35, 10.3, 7.4) and a
@@ -3053,17 +3053,17 @@ public sealed class RasterConversionConsumerTests
             .. blank, .. blank, "111100000000", "111111111000", "111111000000", "000000000000",
         ];
         foreach (var (name, alpha, wide, fill, expected) in
-                 new (string, byte, bool, Action<Compat.PdfCartonGraphics2D>, string[])[]
+                 new (string, byte, bool, Action<global::DripSharp.PdfCarton.Drawing.Graphics2D>, string[])[]
                  {
-                     ("ellipse", 255, false, graphics => graphics.Fill(new Compat.JavaEllipse(0.6, 0.35, 10.3, 7.4)),
+                     ("ellipse", 255, false, graphics => graphics.Fill(new global::DripSharp.PdfCarton.Drawing.Ellipse(0.6, 0.35, 10.3, 7.4)),
                      [
                          "000000000000", "000111111000", "001111111110", "011111111110", "011111111110",
                          "011111111110", "001111111110", "000111111000", .. blank,
                      ]),
                      ("translucent ellipse", 128, false,
-                         graphics => graphics.Fill(new Compat.JavaEllipse(0.6, 0.35, 10.3, 7.4)), centreEllipse),
+                         graphics => graphics.Fill(new global::DripSharp.PdfCarton.Drawing.Ellipse(0.6, 0.35, 10.3, 7.4)), centreEllipse),
                      ("wide-stroke ellipse", 255, true,
-                         graphics => graphics.Fill(new Compat.JavaEllipse(0.6, 0.35, 10.3, 7.4)), centreEllipse),
+                         graphics => graphics.Fill(new global::DripSharp.PdfCarton.Drawing.Ellipse(0.6, 0.35, 10.3, 7.4)), centreEllipse),
                      ("path", 255, false, graphics => graphics.Fill(curved),
                      [
                          .. blank, .. blank, "000000000000", "011111000001", "011111111100", "011111000000",
@@ -3074,7 +3074,7 @@ public sealed class RasterConversionConsumerTests
         {
             var mask = AliasedMask(12, 1, alpha, graphics =>
             {
-                if (wide) graphics.SetStroke(new Compat.JavaBasicStroke(3));
+                if (wide) graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(3));
                 fill(graphics);
             });
             Assert.True(expected.SequenceEqual(mask), $"{name}: {string.Join(" ", mask)}");
@@ -3090,7 +3090,7 @@ public sealed class RasterConversionConsumerTests
             "0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000",
         ];
         foreach (var (name, alpha, transform, fill, expected) in
-                 new (string, byte, SKMatrix, Action<Compat.PdfCartonGraphics2D>, string[])[]
+                 new (string, byte, SKMatrix, Action<global::DripSharp.PdfCarton.Drawing.Graphics2D>, string[])[]
                  {
                      ("oval", 255, SKMatrix.Identity, graphics => graphics.FillOval(2, 3, 11, 9),
                      [
@@ -3135,8 +3135,8 @@ public sealed class RasterConversionConsumerTests
         path.LineTo(6.3f, 2);
         path.LineTo(0, 2);
         path.Close();
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(16, 16, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-        using (var graphics = new Compat.PdfCartonGraphics2D(image))
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(16, 16, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image))
         {
             graphics.SetColor(new SKColor(255, 0, 0));
             graphics.Fill(path);
@@ -3153,7 +3153,7 @@ public sealed class RasterConversionConsumerTests
         line.LineTo(28, 8.1f);
         var thin = ArgbMask(32, null, graphics =>
         {
-            graphics.SetStroke(new Compat.JavaBasicStroke(0.5f));
+            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.5f));
             graphics.Draw(line);
         });
         for (var y = 0; y < 32; y++)
@@ -3168,23 +3168,23 @@ public sealed class RasterConversionConsumerTests
 #pragma warning restore CS0618
         foreach (var width in new[] { 0f, 0.6f, 1f, 2.35f })
         {
-            Action<Compat.PdfCartonGraphics2D> draw = graphics =>
+            Action<global::DripSharp.PdfCarton.Drawing.Graphics2D> draw = graphics =>
             {
                 graphics.SetTransform(new SKMatrix(1.1f, -0.25f, 0.4f, 0.3f, 0.95f, 0.15f, 0, 0, 1));
-                graphics.SetStroke(new Compat.JavaBasicStroke(width));
+                graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(width));
                 graphics.Draw(curve);
                 graphics.Fill(new SKRect(20.3f, 2.6f, 27.45f, 9.1f));
             };
-            Assert.Equal(ArgbMask(32, null, draw), ArgbMask(32, Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF, draw));
-            Assert.NotEqual(ArgbMask(32, null, draw), ArgbMask(32, Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_ON, draw));
+            Assert.Equal(ArgbMask(32, null, draw), ArgbMask(32, global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF, draw));
+            Assert.NotEqual(ArgbMask(32, null, draw), ArgbMask(32, global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON, draw));
         }
 
         // Java draws an opaque 7x5 image under translate(20, 20), rotate(0.5),
         // scale(3, 3) at (-3, -2) as 316 fully opaque pixels and no partial
         // ones, whatever the hints.
-        var tile = Compat.PdfCartonFontCompat.CreateBitmap(7, 5, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var tile = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(7, 5, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         tile.Erase(SKColors.Red);
-        Action<Compat.PdfCartonGraphics2D> drawImage = graphics =>
+        Action<global::DripSharp.PdfCarton.Drawing.Graphics2D> drawImage = graphics =>
         {
             graphics.Transform(SKMatrix.CreateTranslation(20, 20)
                 .PreConcat(SKMatrix.CreateRotation(0.5f)).PreConcat(SKMatrix.CreateScale(3, 3)));
@@ -3193,20 +3193,20 @@ public sealed class RasterConversionConsumerTests
         var drawn = ArgbMask(40, null, drawImage);
         Assert.Equal(316, drawn.Count(pixel => pixel >> 24 == 255));
         Assert.Equal(316, drawn.Count(pixel => pixel != 0));
-        Assert.Equal(drawn, ArgbMask(40, Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF, drawImage));
+        Assert.Equal(drawn, ArgbMask(40, global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF, drawImage));
     }
 
     // Java 2D samples an antialiased path's coverage on 8 subscanlines a
-    // pixel, with x to 1/256 pixel along each (see PdfCartonAntialiasedFill).
+    // pixel, with x to 1/256 pixel along each (see AntialiasedFill).
     // The expected alphas were read back from OpenJDK 25 drawing opaque
     // colour on TYPE_INT_ARGB images with VALUE_ANTIALIAS_ON.
     [Fact]
     public void AntialiasedPathsTakeJava2DSubscanlineCoverage()
     {
 #pragma warning disable CS0618
-        byte[] Alpha(int size, Action<Compat.PdfCartonGraphics2D> draw)
+        byte[] Alpha(int size, Action<global::DripSharp.PdfCarton.Drawing.Graphics2D> draw)
         {
-            var argb = ArgbMask(size, Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_ON, draw);
+            var argb = ArgbMask(size, global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON, draw);
             return argb.Select(pixel => (byte)(pixel >> 24)).ToArray();
         }
 
@@ -3257,9 +3257,9 @@ public sealed class RasterConversionConsumerTests
             {
                 if (pure)
                     graphics.SetRenderingHint(
-                        Compat.PdfCartonRenderingHints.KEY_STROKE_CONTROL,
-                        Compat.PdfCartonRenderingHints.VALUE_STROKE_PURE);
-                graphics.SetStroke(new Compat.JavaBasicStroke(0.72f));
+                        global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_STROKE_CONTROL,
+                        global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_STROKE_PURE);
+                graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.72f));
                 graphics.Draw(line);
             });
             Assert.Equal(new byte[] { 0, (byte)alpha, 0 }, new[] { mask[4 * 16 + 6], mask[5 * 16 + 6], mask[6 * 16 + 6] });
@@ -3273,10 +3273,10 @@ public sealed class RasterConversionConsumerTests
         var thin = Alpha(12, graphics =>
         {
             graphics.SetRenderingHint(
-                Compat.PdfCartonRenderingHints.KEY_STROKE_CONTROL,
-                Compat.PdfCartonRenderingHints.VALUE_STROKE_PURE);
-            graphics.SetStroke(new Compat.JavaBasicStroke(
-                0.6f, Compat.JavaBasicStroke.CAP_BUTT, Compat.JavaBasicStroke.JOIN_MITER, 10f, null, 0f));
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_STROKE_CONTROL,
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_STROKE_PURE);
+            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(
+                0.6f, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_BUTT, global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10f, null, 0f));
             graphics.Draw(polyline);
         });
         byte[] java =
@@ -3305,12 +3305,12 @@ public sealed class RasterConversionConsumerTests
         inflection.LineTo(192, 799);
         inflection.LineTo(0, 799);
         inflection.Close();
-        var tall = Compat.PdfCartonFontCompat.CreateBitmap(256, 800, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-        using (var graphics = new Compat.PdfCartonGraphics2D(tall))
+        var tall = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(256, 800, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(tall))
         {
             graphics.SetRenderingHint(
-                Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_ON);
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON);
             graphics.SetColor(SKColors.Black);
             graphics.Fill(inflection);
         }
@@ -3320,13 +3320,13 @@ public sealed class RasterConversionConsumerTests
 #pragma warning restore CS0618
     }
 
-    private static uint[] ArgbMask(int size, object? antialiasing, Action<Compat.PdfCartonGraphics2D> draw)
+    private static uint[] ArgbMask(int size, object? antialiasing, Action<global::DripSharp.PdfCarton.Drawing.Graphics2D> draw)
     {
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(size, size, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-        using (var graphics = new Compat.PdfCartonGraphics2D(image))
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(size, size, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image))
         {
             if (antialiasing is not null)
-                graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING, antialiasing);
+                graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING, antialiasing);
             graphics.SetColor(new SKColor(255, 0, 0));
             draw(graphics);
         }
@@ -3368,14 +3368,14 @@ public sealed class RasterConversionConsumerTests
             }
     }
 
-    private static string[] AliasedMask(int size, float scale, byte alpha, Action<Compat.PdfCartonGraphics2D> fill)
+    private static string[] AliasedMask(int size, float scale, byte alpha, Action<global::DripSharp.PdfCarton.Drawing.Graphics2D> fill)
     {
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(size, size, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(size, size, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         image.Erase(SKColors.Transparent);
-        using (var graphics = new Compat.PdfCartonGraphics2D(image))
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image))
         {
-            graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF);
+            graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
             graphics.Scale(scale, scale);
             graphics.SetColor(new SKColor(255, 0, 0, alpha));
             fill(graphics);
@@ -3393,20 +3393,20 @@ public sealed class RasterConversionConsumerTests
     [Fact]
     public void FilteredTexturePaintsBlendTransparentTexelsLikeJava()
     {
-        var tile = Compat.PdfCartonFontCompat.CreateBitmap(13, 12, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var tile = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(13, 12, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         for (var y = 0; y < 12; y++)
             for (var x = 0; x < 13; x++)
                 tile.SetPixel(x, y, x < 6 && y < 6 ? SKColors.Red : x >= 6 && y >= 6 ? SKColors.Blue : SKColor.Empty);
-        var page = Compat.PdfCartonFontCompat.CreateBitmap(200, 200, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var page = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(200, 200, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         page.Erase(SKColors.White);
-        using (var graphics = new Compat.PdfCartonGraphics2D(page))
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(page))
         {
-            graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF);
-            graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_INTERPOLATION,
-                Compat.PdfCartonRenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
+            graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_INTERPOLATION,
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_BILINEAR);
             graphics.SetTransform(new SKMatrix(1.2f, -0.3f, 5.5f, 0.4f, 1.1f, 7.25f, 0, 0, 1));
-            graphics.SetPaint(new Compat.JavaTexturePaint(tile, new SKRect(0.3f, 0.7f, 12.95f, 12.1f)));
+            graphics.SetPaint(new global::DripSharp.PdfCarton.Drawing.TexturePaint(tile, new SKRect(0.3f, 0.7f, 12.95f, 12.1f)));
             graphics.Fill(new SKRect(0, 0, 150, 150));
         }
         foreach (var (x, y, rgb) in new (int X, int Y, int[] Rgb)[]
@@ -3422,7 +3422,7 @@ public sealed class RasterConversionConsumerTests
         }
     }
 
-    // JavaTexturePaint fills through a Skia image shader, so it also draws
+    // TexturePaint fills through a Skia image shader, so it also draws
     // on a canvas without a bitmap. As in java.awt.TexturePaintContext, a
     // device pixel maps its corner to texture position u and takes texel
     // floor(u) for nearest neighbour, or blends it with the next, repeating,
@@ -3436,30 +3436,30 @@ public sealed class RasterConversionConsumerTests
         tile.SetPixel(1, 0, SKColors.Blue);
         int[] nearest = [0, 255, 255, 255, 255, 0, 0, 0, 0];
         int[] bilinear = [223, 223, 159, 96, 32, 32, 96, 159, 223];
-        var interpolation = Compat.PdfCartonRenderingHints.KEY_INTERPOLATION;
-        var rendering = Compat.PdfCartonRenderingHints.KEY_RENDERING;
-        var quality = Compat.PdfCartonRenderingHints.VALUE_RENDER_QUALITY;
+        var interpolation = global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_INTERPOLATION;
+        var rendering = global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_RENDERING;
+        var quality = global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_RENDER_QUALITY;
         // Without an interpolation hint, Java filters only for quality rendering.
         foreach (var (name, hints, reds) in new (string, object[], int[])[]
                  {
-                     ("nearest", [interpolation, Compat.PdfCartonRenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR], nearest),
-                     ("bilinear", [interpolation, Compat.PdfCartonRenderingHints.VALUE_INTERPOLATION_BILINEAR], bilinear),
-                     ("bicubic", [interpolation, Compat.PdfCartonRenderingHints.VALUE_INTERPOLATION_BICUBIC], bilinear),
+                     ("nearest", [interpolation, global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR], nearest),
+                     ("bilinear", [interpolation, global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_BILINEAR], bilinear),
+                     ("bicubic", [interpolation, global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_BICUBIC], bilinear),
                      ("no hints", [], nearest),
                      ("quality", [rendering, quality], bilinear),
-                     ("default rendering", [rendering, Compat.PdfCartonRenderingHints.VALUE_RENDER_DEFAULT], nearest),
+                     ("default rendering", [rendering, global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_RENDER_DEFAULT], nearest),
                      ("quality and nearest", [rendering, quality, interpolation,
-                         Compat.PdfCartonRenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR], nearest),
+                         global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR], nearest),
                  })
         {
             using var surface = SKSurface.Create(new SKImageInfo(9, 4, SKColorType.Bgra8888, SKAlphaType.Premul));
             surface.Canvas.Clear(SKColors.White);
-            using (var graphics = new Compat.PdfCartonGraphics2D(surface))
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(surface))
             {
                 for (var index = 0; index < hints.Length; index += 2)
                     graphics.SetRenderingHint(hints[index], hints[index + 1]);
                 graphics.SetTransform(new SKMatrix(4, 0, 0.5f, 0, 4, 0, 0, 0, 1));
-                graphics.SetPaint(new Compat.JavaTexturePaint(tile, new SKRect(0, 0, 2, 1)));
+                graphics.SetPaint(new global::DripSharp.PdfCarton.Drawing.TexturePaint(tile, new SKRect(0, 0, 2, 1)));
                 graphics.Fill(new SKRect(-0.125f, 0, 2.25f, 1));
             }
             using var pixels = new SKBitmap(9, 4);
@@ -3496,13 +3496,13 @@ public sealed class RasterConversionConsumerTests
                 foreach (var (left, top) in new[] { (0, 0), (4, 30), (6, 31) })
                 {
                     var image = new PdfCartonImage(new SKImageInfo(40, 40, SKColorType.Bgra8888, SKAlphaType.Unpremul));
-                    using (var graphics = new Compat.PdfCartonGraphics2D(image))
+                    using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image))
                     {
-                        graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
+                        graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
                             antialias
-                                ? Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_ON
-                                : Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF);
-                        graphics.SetPaint(new Compat.JavaTexturePaint(tile, new SKRect(0, 0, 8, 8)));
+                                ? global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON
+                                : global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
+                        graphics.SetPaint(new global::DripSharp.PdfCarton.Drawing.TexturePaint(tile, new SKRect(0, 0, 8, 8)));
                         if (asPath)
                         {
                             using var builder = new SKPathBuilder();
@@ -3547,7 +3547,7 @@ public sealed class RasterConversionConsumerTests
             for (var x = 0; x < 20; x++)
                 square.SetPixel(x, y, SKColors.Black);
         var page = new PdfCartonImage(new SKImageInfo(60, 60, SKColorType.Bgra8888, SKAlphaType.Unpremul));
-        using (var graphics = new Compat.PdfCartonGraphics2D(page))
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(page))
         {
             graphics.SetColor(SKColors.White);
             graphics.FillRect(0, 0, 60, 60);
@@ -3597,7 +3597,7 @@ public sealed class RasterConversionConsumerTests
             $"/Matrix [{matrix}] /Resources << >>", "1 0 0 rg 0 0 5 5 re f 0 0 1 rg 5 5 5 5 re f"),
     ]);
 
-    private static Compat.JavaRaster Fill(Compat.JavaRaster raster, int max, int seed)
+    private static global::DripSharp.PdfCarton.Drawing.Raster Fill(global::DripSharp.PdfCarton.Drawing.Raster raster, int max, int seed)
     {
         var random = new Random(seed);
         var pixel = new int[raster.NumberOfBands];
@@ -3616,8 +3616,8 @@ public sealed class RasterConversionConsumerTests
     private static void AssertStored(
         string name,
         PdfCartonImage image,
-        Compat.JavaColorModel model,
-        Compat.JavaRaster raster)
+        global::DripSharp.PdfCarton.Drawing.ColorModel model,
+        global::DripSharp.PdfCarton.Drawing.Raster raster)
     {
         var pixels = image.GetPixelSpan();
         object? pixel = null;
@@ -3642,8 +3642,8 @@ public sealed class RasterConversionConsumerTests
                     Assert.True(red == green && green == blue, $"{name}: gray model rendered color.");
                     // Java2D draws a TYPE_BYTE_GRAY sample as sRGB-encoded
                     // gray, though its colour model reads it as linear gray.
-                    expected = Compat.PdfCartonFontCompat.GetImageType(image) ==
-                        Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY && model.IsImageTypeModel
+                    expected = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(image) ==
+                        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY && model.IsImageTypeModel
                             ? [raster.GetPixel(x, y, (int[]?)null)[0]]
                             : [red];
                     actual = [pixels[y * image.RowBytes + x]];
@@ -3712,17 +3712,17 @@ public sealed class RasterConversionConsumerTests
     {
         var cases = new (string Name, SKColorType Color, SKAlphaType Alpha, int Padding, int Type, int[] Offsets)[]
         {
-            ("BGR", SKColorType.Bgra8888, SKAlphaType.Opaque, 0, Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR, [2, 1, 0]),
+            ("BGR", SKColorType.Bgra8888, SKAlphaType.Opaque, 0, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR, [2, 1, 0]),
             ("RGBA source as BGR, padded rows", SKColorType.Rgba8888, SKAlphaType.Opaque, 12,
-                Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR, [2, 1, 0]),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR, [2, 1, 0]),
             ("BGRA unpremultiplied", SKColorType.Bgra8888, SKAlphaType.Unpremul, 0,
-                Compat.PdfCartonFontCompat.TYPE_4BYTE_ABGR, [3, 2, 1, 0]),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR, [3, 2, 1, 0]),
             ("RGBA unpremultiplied, padded rows", SKColorType.Rgba8888, SKAlphaType.Unpremul, 8,
-                Compat.PdfCartonFontCompat.TYPE_4BYTE_ABGR, [3, 2, 1, 0]),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR, [3, 2, 1, 0]),
             ("BGRA premultiplied", SKColorType.Bgra8888, SKAlphaType.Premul, 0,
-                Compat.PdfCartonFontCompat.TYPE_4BYTE_ABGR, [3, 2, 1, 0]),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR, [3, 2, 1, 0]),
             ("gray, padded rows", SKColorType.Gray8, SKAlphaType.Opaque, 5,
-                Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY, [0]),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY, [0]),
         };
         foreach (var (name, color, alpha, padding, type, offsets) in cases)
         {
@@ -3740,19 +3740,19 @@ public sealed class RasterConversionConsumerTests
                     for (var component = 0; component < 3; component++)
                         pixels[index + component] = (byte)(pixels[index + component] % (pixels[index + 3] + 1));
             }
-            Compat.PdfCartonFontCompat.RegisterImageType(bitmap, type);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.RegisterImageType(bitmap, type);
 
-            var view = Compat.PdfCartonFontCompat.GetRaster(bitmap);
+            var view = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bitmap);
             var bands = view.NumberOfBands;
             Assert.Equal(offsets.Length, bands);
             var expected = new int[Height][];
             for (var y = 0; y < Height; y++)
                 expected[y] = view.GetPixels(0, y, Width, 1, (int[]?)null);
 
-            var snapshot = Compat.PdfCartonFontCompat.GetImageData(bitmap);
-            var materialized = new Compat.JavaRaster(bitmap);
-            var materializedData = ((Compat.JavaDataBufferByte)materialized.GetDataBuffer()).GetData();
-            var snapshotData = ((Compat.JavaDataBufferByte)snapshot.GetDataBuffer()).GetData();
+            var snapshot = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageData(bitmap);
+            var materialized = new global::DripSharp.PdfCarton.Drawing.Raster(bitmap);
+            var materializedData = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)materialized.GetDataBuffer()).GetData();
+            var snapshotData = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)snapshot.GetDataBuffer()).GetData();
 
             for (var y = 0; y < Height; y++)
             {
@@ -3781,18 +3781,18 @@ public sealed class RasterConversionConsumerTests
     {
         var cases = new (string Name, SKColorType Color, SKAlphaType Alpha, int Padding, int Type)[]
         {
-            ("INT_ARGB", SKColorType.Bgra8888, SKAlphaType.Unpremul, 0, Compat.PdfCartonFontCompat.TYPE_INT_ARGB),
+            ("INT_ARGB", SKColorType.Bgra8888, SKAlphaType.Unpremul, 0, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB),
             ("INT_RGB, padded rows", SKColorType.Bgra8888, SKAlphaType.Opaque, 12,
-                Compat.PdfCartonFontCompat.TYPE_INT_RGB),
-            ("INT_BGR", SKColorType.Bgra8888, SKAlphaType.Opaque, 0, Compat.PdfCartonFontCompat.TYPE_INT_BGR),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB),
+            ("INT_BGR", SKColorType.Bgra8888, SKAlphaType.Opaque, 0, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR),
             ("premultiplied BGRA", SKColorType.Bgra8888, SKAlphaType.Premul, 0,
-                Compat.PdfCartonFontCompat.TYPE_INT_ARGB),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB),
             ("RGBA as 4BYTE_ABGR, padded rows", SKColorType.Rgba8888, SKAlphaType.Unpremul, 8,
-                Compat.PdfCartonFontCompat.TYPE_4BYTE_ABGR),
-            ("3BYTE_BGR", SKColorType.Bgra8888, SKAlphaType.Opaque, 0, Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR),
+            ("3BYTE_BGR", SKColorType.Bgra8888, SKAlphaType.Opaque, 0, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR),
             ("gray, padded rows", SKColorType.Gray8, SKAlphaType.Opaque, 5,
-                Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY),
-            ("custom BGRA", SKColorType.Bgra8888, SKAlphaType.Unpremul, 0, Compat.PdfCartonFontCompat.TYPE_CUSTOM),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY),
+            ("custom BGRA", SKColorType.Bgra8888, SKAlphaType.Unpremul, 0, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_CUSTOM),
         };
         foreach (var (name, color, alpha, padding, type) in cases)
         {
@@ -3803,10 +3803,10 @@ public sealed class RasterConversionConsumerTests
             var expected = new PdfCartonImage(info);
             bitmap.Erase(SKColors.Transparent);
             expected.Erase(SKColors.Transparent);
-            Compat.PdfCartonFontCompat.RegisterImageType(bitmap, type);
-            Compat.PdfCartonFontCompat.RegisterImageType(expected, type);
-            var raster = Compat.PdfCartonFontCompat.GetRaster(bitmap);
-            var rows = Compat.PdfCartonFontCompat.GetRaster(expected);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.RegisterImageType(bitmap, type);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.RegisterImageType(expected, type);
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bitmap);
+            var rows = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(expected);
             var bands = raster.NumberOfBands;
             var buffer = raster.GetDataBuffer();
             var random = new Random(name.Length);
@@ -3861,7 +3861,7 @@ public sealed class RasterConversionConsumerTests
                     Assert.Equal(raster.GetDataElements(x, y, 1, 1, null), elements);
                     if (elements is byte[] bytes)
                         Assert.Equal(samples, bytes.Select(value => value & 0xff));
-                    else if (type != Compat.PdfCartonFontCompat.TYPE_INT_BGR)
+                    else if (type != global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR)
                         Assert.Equal(
                             samples[0] << 16 | samples[1] << 8 | samples[2] | (bands == 4 ? samples[3] << 24 : 0),
                             Assert.IsType<int[]>(elements)[0]);
@@ -3883,11 +3883,11 @@ public sealed class RasterConversionConsumerTests
     [InlineData(true, true)]
     public void BitmapRasterWritesAreVisibleToLaterDraws(bool directSkia, bool scaled)
     {
-        var source = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var source = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         source.Erase(SKColors.Red);
-        var target = Compat.PdfCartonFontCompat.CreateBitmap(
-            Width * 2, Height * 2, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-        using var graphics = new Compat.PdfCartonGraphics2D(target);
+        var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            Width * 2, Height * 2, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+        using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(target);
         using var canvasTarget = new SKBitmap(
             new SKImageInfo(Width * 2, Height * 2, SKColorType.Bgra8888, SKAlphaType.Premul));
         using var canvas = new SKCanvas(canvasTarget);
@@ -3911,7 +3911,7 @@ public sealed class RasterConversionConsumerTests
             return canvasTarget.GetPixel(x, y);
         }
         Assert.Equal(SKColors.Red, Drawn(0, 0));
-        var raster = Compat.PdfCartonFontCompat.GetRaster(source);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(source);
         for (var step = 0; step < 3; step++)
         {
             raster.SetPixel(step * 3, step, [0, 0, 255, 255]);
@@ -3925,7 +3925,7 @@ public sealed class RasterConversionConsumerTests
     [Fact]
     public void ConcurrentRasterAndTypeRegistrationOnOneBitmapDoNotThrow()
     {
-        var bitmap = Compat.PdfCartonFontCompat.CreateBitmap(8, 8, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var bitmap = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(8, 8, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         var failures = new System.Collections.Concurrent.ConcurrentQueue<Exception>();
         Parallel.For(0, 8, new ParallelOptions { MaxDegreeOfParallelism = 8 }, worker =>
         {
@@ -3935,9 +3935,9 @@ public sealed class RasterConversionConsumerTests
                 try
                 {
                     if ((worker + iteration) % 2 == 0)
-                        Compat.PdfCartonFontCompat.RegisterImageType(bitmap, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+                        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.RegisterImageType(bitmap, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
                     else
-                        Compat.PdfCartonFontCompat.GetRaster(bitmap).SetPixel(iteration % 8, worker, pixel);
+                        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bitmap).SetPixel(iteration % 8, worker, pixel);
                 }
                 catch (Exception failure)
                 {
@@ -3946,8 +3946,8 @@ public sealed class RasterConversionConsumerTests
             }
         });
         Assert.Empty(failures);
-        Assert.Equal(Compat.PdfCartonFontCompat.TYPE_INT_ARGB, Compat.PdfCartonFontCompat.GetImageType(bitmap));
-        Assert.Equal(new[] { 7, 2, 3, 255 }, Compat.PdfCartonFontCompat.GetRaster(bitmap).GetPixel(0, 7, (int[]?)null));
+        Assert.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(bitmap));
+        Assert.Equal(new[] { 7, 2, 3, 255 }, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bitmap).GetPixel(0, 7, (int[]?)null));
     }
 
     // BlendComposite reads the destination through a copy of the page raster.
@@ -3959,18 +3959,18 @@ public sealed class RasterConversionConsumerTests
     {
         foreach (var type in new[]
                  {
-                     Compat.PdfCartonFontCompat.TYPE_INT_ARGB,
-                     Compat.PdfCartonFontCompat.TYPE_INT_RGB,
-                     Compat.PdfCartonFontCompat.TYPE_INT_BGR,
-                     Compat.PdfCartonFontCompat.TYPE_CUSTOM
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_CUSTOM
                  })
         {
-            var page = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, type);
+            var page = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
             page.Erase(new SKColor(80, 120, 160));
-            using (var graphics = new Compat.PdfCartonGraphics2D(page))
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(page))
             {
-                graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                    Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF);
+                graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                    global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
                 graphics.SetComposite(BlendComposite.GetInstance(BlendMode.Multiply, 1));
                 graphics.SetColor(new SKColor(128, 192, 224));
                 graphics.FillRect(4, 4, 16, 8);
@@ -3991,35 +3991,35 @@ public sealed class RasterConversionConsumerTests
     {
         foreach (var kind in new[]
                  {
-                     Compat.JavaColorSpace.CS_sRGB,
-                     Compat.JavaColorSpace.CS_GRAY,
-                     Compat.JavaColorSpace.CS_CIEXYZ
+                     global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB,
+                     global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY,
+                     global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_CIEXYZ
                  })
         {
             Assert.Same(
-                Compat.PdfCartonFontCompat.GetColorSpace(kind),
-                Compat.PdfCartonFontCompat.GetColorSpace(kind));
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(kind),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(kind));
         }
-        var srgb = Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_sRGB);
+        var srgb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB);
         foreach (var type in new[]
                  {
-                     Compat.PdfCartonFontCompat.TYPE_INT_ARGB,
-                     Compat.PdfCartonFontCompat.TYPE_INT_RGB,
-                     Compat.PdfCartonFontCompat.TYPE_INT_BGR,
-                     Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR,
-                     Compat.PdfCartonFontCompat.TYPE_4BYTE_ABGR,
-                     Compat.PdfCartonFontCompat.TYPE_BYTE_BINARY
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY
                  })
         {
-            var image = Compat.PdfCartonFontCompat.CreateBitmap(4, 4, type);
-            Assert.Same(srgb, Compat.PdfCartonFontCompat.GetColorModel(image).ColorSpace);
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(4, 4, type);
+            Assert.Same(srgb, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).ColorSpace);
         }
-        var gray = Compat.PdfCartonFontCompat.CreateBitmap(
-            4, 4, Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY);
+        var gray = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            4, 4, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
         Assert.Same(
-            Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_GRAY),
-            Compat.PdfCartonFontCompat.GetColorModel(gray).ColorSpace);
-        var indexed = new Compat.JavaColorModel(
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY),
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(gray).ColorSpace);
+        var indexed = new global::DripSharp.PdfCarton.Drawing.ColorModel(
             1, 2, new byte[] { 0, 0xFF }, new byte[] { 0, 0xFF }, new byte[] { 0, 0xFF });
         Assert.Same(srgb, indexed.ColorSpace);
     }
@@ -4044,17 +4044,17 @@ public sealed class RasterConversionConsumerTests
             return (byte)(int)(value * 255f + 0.5f);
         }
 
-        var page = Compat.PdfCartonFontCompat.CreateBitmap(
-            256, 2, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var page = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            256, 2, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         for (var index = 0; index < 256; index++)
         {
             page.SetPixel(index, 0, SKColors.White);
             page.SetPixel(index, 1, ColorAt(index));
         }
-        using (var graphics = new Compat.PdfCartonGraphics2D(page))
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(page))
         {
-            graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF);
+            graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
             graphics.SetComposite(BlendComposite.GetInstance(BlendMode.Multiply, 1));
             for (var index = 0; index < 256; index++)
             {
@@ -4077,13 +4077,13 @@ public sealed class RasterConversionConsumerTests
         // The conversion allocated four arrays per pixel (about 160 bytes in
         // all); without it the blend allocates about four bytes per pixel,
         // for the layer and raster copies.
-        var large = Compat.PdfCartonFontCompat.CreateBitmap(
-            256, 256, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var large = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            256, 256, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         large.Erase(new SKColor(80, 120, 160));
-        using (var graphics = new Compat.PdfCartonGraphics2D(large))
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(large))
         {
-            graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF);
+            graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
             graphics.SetComposite(BlendComposite.GetInstance(BlendMode.Multiply, 1));
             graphics.SetColor(new SKColor(128, 192, 224));
             graphics.FillRect(0, 0, 8, 8);
@@ -4134,7 +4134,7 @@ public sealed class RasterConversionConsumerTests
             content.Fill();
             for (var index = 0; index < expected.Length; index++)
             {
-                var state = new Pdmodel.Graphics.State.PDExtendedGraphicsState();
+                var state = new PdModel.Graphics.State.PDExtendedGraphicsState();
                 state.SetBlendMode(expected[index].Mode);
                 state.SetNonStrokingAlphaConstant(0.7f);
                 content.SaveGraphicsState();
@@ -4164,8 +4164,8 @@ public sealed class RasterConversionConsumerTests
         {
             var (mode, rgbBackdrop, grayBackdrop) = expected[index];
             var x = index * 10 + 5;
-            CheckPixel(rgbBackdrop, Compat.PdfCartonFontCompat.GetRgb(rgb, x, 5), $"{mode} on RGB");
-            CheckPixel(grayBackdrop, Compat.PdfCartonFontCompat.GetRgb(rgb, x, 15), $"{mode} on gray");
+            CheckPixel(rgbBackdrop, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rgb, x, 5), $"{mode} on RGB");
+            CheckPixel(grayBackdrop, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rgb, x, 15), $"{mode} on gray");
         }
         Assert.True(mismatches.Count == 0, string.Join("\n", mismatches));
     }
@@ -4178,15 +4178,15 @@ public sealed class RasterConversionConsumerTests
     {
         foreach (var type in new[]
                  {
-                     Compat.PdfCartonFontCompat.TYPE_INT_ARGB,
-                     Compat.PdfCartonFontCompat.TYPE_INT_RGB
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB
                  })
         {
-            var image = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, type);
-            var raster = Compat.PdfCartonFontCompat.GetRaster(image);
-            var data = ((Compat.JavaDataBufferInt)raster.GetDataBuffer()).GetData();
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
+            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferInt)raster.GetDataBuffer()).GetData();
             Assert.Same(data,
-                ((Compat.JavaDataBufferInt)Compat.PdfCartonFontCompat.GetRaster(image).GetDataBuffer()).GetData());
+                ((global::DripSharp.PdfCarton.Drawing.DataBufferInt)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData());
             Assert.Equal(Width * Height, data.Length);
 
             // Skia drawing into the image is visible in the array.
@@ -4195,17 +4195,17 @@ public sealed class RasterConversionConsumerTests
             Assert.Equal(unchecked((int)0xff0a141e), data[5 * Width + 7]);
 
             // Writes into the array are visible to raster reads, GetRgb and Skia.
-            var written = type == Compat.PdfCartonFontCompat.TYPE_INT_ARGB
+            var written = type == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB
                 ? unchecked((int)0x80c86432)
                 : unchecked((int)0xffc86432);
             data[5 * Width + 7] = written;
-            Assert.Equal(written, Compat.PdfCartonFontCompat.GetRgb(image, 7, 5));
+            Assert.Equal(written, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 7, 5));
             Assert.Equal(
-                type == Compat.PdfCartonFontCompat.TYPE_INT_ARGB ? new[] { 200, 100, 50, 128 } : new[] { 200, 100, 50 },
+                type == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB ? new[] { 200, 100, 50, 128 } : new[] { 200, 100, 50 },
                 raster.GetPixel(7, 5, (int[]?)null));
-            var target = Compat.PdfCartonFontCompat.CreateBitmap(
-                Width, Height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            using (var graphics = new Compat.PdfCartonGraphics2D(target))
+            var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                Width, Height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(target))
                 graphics.DrawImage(image, 0, 0, null);
             // Premultiplied drawing may round a translucent colour by one.
             var drawn = target.GetPixel(7, 5);
@@ -4216,7 +4216,7 @@ public sealed class RasterConversionConsumerTests
 
             // A second write after that draw reaches Skia's next draw as well.
             data[5 * Width + 7] = unchecked((int)0xff112233);
-            using (var graphics = new Compat.PdfCartonGraphics2D(target))
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(target))
                 graphics.DrawImage(image, 0, 0, null);
             Assert.Equal(new SKColor(0x11, 0x22, 0x33), target.GetPixel(7, 5));
         }
@@ -4229,12 +4229,12 @@ public sealed class RasterConversionConsumerTests
     [Fact]
     public void ByteGrayDataBufferIsTheLiveImageStorage()
     {
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(
-            Width, Height, Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY);
-        var raster = Compat.PdfCartonFontCompat.GetRaster(image);
-        var data = ((Compat.JavaDataBufferByte)raster.GetDataBuffer()).GetData();
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            Width, Height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
+        var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)raster.GetDataBuffer()).GetData();
         Assert.Same(data,
-            ((Compat.JavaDataBufferByte)Compat.PdfCartonFontCompat.GetRaster(image).GetDataBuffer()).GetData());
+            ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData());
         Assert.Equal(Width * Height, data.Length);
 
         // Writes into the array are what Skia reads, with no draw in between.
@@ -4243,7 +4243,7 @@ public sealed class RasterConversionConsumerTests
         Assert.Equal(new[] { 200 }, raster.GetPixel(7, 5, (int[]?)null));
 
         // Compat drawing into the image and raster writes reach the array.
-        using (var graphics = new Compat.PdfCartonGraphics2D(image))
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image))
         {
             graphics.SetColor(SKColors.White);
             graphics.FillRect(1, 0, 1, 1);
@@ -4253,19 +4253,19 @@ public sealed class RasterConversionConsumerTests
         Assert.Equal(77, ((sbyte)data[Width + 2]));
 
         // Array writes made after a draw reach the next draw.
-        var target = Compat.PdfCartonFontCompat.CreateBitmap(
-            Width, Height, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
-        using (var graphics = new Compat.PdfCartonGraphics2D(target))
+        var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            Width, Height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(target))
             graphics.DrawImage(image, 0, 0, null);
         Assert.Equal(new SKColor(200, 200, 200), target.GetPixel(7, 5));
         data[5 * Width + 7] = 40;
-        using (var graphics = new Compat.PdfCartonGraphics2D(target))
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(target))
             graphics.DrawImage(image, 0, 0, null);
         Assert.Equal(new SKColor(40, 40, 40), target.GetPixel(7, 5));
 
         // A raster built over the image's data buffer shares that storage.
-        var shared = Compat.PdfCartonFontCompat.CreateInterleavedRaster(
-            raster.GetDataBuffer(), Width, Height, Width, 1, [0], new Compat.JavaPoint(0, 0));
+        var shared = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInterleavedRaster(
+            raster.GetDataBuffer(), Width, Height, Width, 1, [0], new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0));
         shared.SetPixel(4, 3, [99]);
         Assert.Equal(99, ((sbyte)data[3 * Width + 4]));
         Assert.Equal(new SKColor(99, 99, 99), image.GetPixel(4, 3));
@@ -4280,29 +4280,29 @@ public sealed class RasterConversionConsumerTests
     [Fact]
     public void RasterBuiltImagesRenderOnFirstNativeUse()
     {
-        var model = new Compat.JavaColorModel(
-            Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_sRGB),
+        var model = new global::DripSharp.PdfCarton.Drawing.ColorModel(
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB),
             false,
-            Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE);
         PdfCartonImage Image()
         {
             var raster = model.CreateCompatibleWritableRaster(Width, Height);
             for (var y = 0; y < Height; y++)
                 for (var x = 0; x < Width; x++)
                     raster.SetPixel(x, y, [x * 6, y * 10, 200]);
-            return Compat.PdfCartonFontCompat.CreateImage(model, raster, false, null);
+            return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(model, raster, false, null);
         }
         static SKColor Expected(int x, int y) => new((byte)(x * 6), (byte)(y * 10), 200);
 
         var converted = Image();
         {
-            var destination = Compat.PdfCartonFontCompat.CreateBitmap(
-                Width, Height, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
-            new Compat.JavaColorConvertOp().Filter(converted, destination);
+            var destination = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                Width, Height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
+            new global::DripSharp.PdfCarton.Drawing.ColorConvertOp().Filter(converted, destination);
             Assert.Equal(Expected(7, 5), destination.GetPixel(7, 5));
-            Assert.True(Compat.PdfCartonFontCompat.IsNativePending(converted));
+            Assert.True(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsNativePending(converted));
             Assert.Equal(Expected(7, 5), converted.GetPixel(7, 5));
-            Assert.False(Compat.PdfCartonFontCompat.IsNativePending(converted));
+            Assert.False(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsNativePending(converted));
         }
         var drawn = Image();
         using var target = new SKBitmap(Width, Height);
@@ -4333,9 +4333,9 @@ public sealed class RasterConversionConsumerTests
     [Fact]
     public void IntDataBufferGetDataDoesNotCopyThePixels()
     {
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(
-            2000, 2000, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-        var buffer = (Compat.JavaDataBufferInt)Compat.PdfCartonFontCompat.GetRaster(image).GetDataBuffer();
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            2000, 2000, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+        var buffer = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer();
         var first = buffer.GetData();
         var allocated = GC.GetAllocatedBytesForCurrentThread();
         for (var call = 0; call < 100; call++)
@@ -4353,17 +4353,17 @@ public sealed class RasterConversionConsumerTests
     {
         foreach (var type in new[]
                  {
-                     Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR,
-                     Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY
                  })
         {
-            var bgr = type == Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR;
+            var bgr = type == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR;
             var bands = bgr ? 3 : 1;
-            var image = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, type);
-            using var early = new Compat.PdfCartonGraphics2D(image);
-            var data = ((Compat.JavaDataBufferByte)Compat.PdfCartonFontCompat.GetRaster(image).GetDataBuffer()).GetData();
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
+            using var early = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image);
+            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData();
             Assert.Same(data,
-                ((Compat.JavaDataBufferByte)Compat.PdfCartonFontCompat.GetRaster(image).GetDataBuffer()).GetData());
+                ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData());
             Assert.Equal(Width * Height * bands, data.Length);
 
             // Java's 3BYTE_BGR stores blue, green, red; BYTE_GRAY one gray byte.
@@ -4383,16 +4383,16 @@ public sealed class RasterConversionConsumerTests
                 bgr ? new SKColor(red, green, blue) : new SKColor(red, red, red);
             SKColor Drawn(int x, int y)
             {
-                var target = Compat.PdfCartonFontCompat.CreateBitmap(
-                    Width, Height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-                using (var graphics = new Compat.PdfCartonGraphics2D(target))
+                var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                    Width, Height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+                using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(target))
                     graphics.DrawImage(image, 0, 0, null);
                 return target.GetPixel(x, y);
             }
 
             Write(7, 5, 200, 100, 50);
             Assert.Equal(Shown(200, 100, 50), Drawn(7, 5));
-            if (bgr) Assert.Equal(unchecked((int)0xffc86432), Compat.PdfCartonFontCompat.GetRgb(image, 7, 5));
+            if (bgr) Assert.Equal(unchecked((int)0xffc86432), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 7, 5));
             // A second write after that draw reaches the next draw as well, and
             // pixels nobody wrote keep the image's black.
             Write(7, 5, 0x11, 0x22, 0x33);
@@ -4418,25 +4418,25 @@ public sealed class RasterConversionConsumerTests
     {
         foreach (var type in new[]
                  {
-                     Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR,
-                     Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY
                  })
         {
-            var image = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, type);
-            using var graphics = new Compat.PdfCartonGraphics2D(image);
-            var data = ((Compat.JavaDataBufferByte)Compat.PdfCartonFontCompat.GetRaster(image).GetDataBuffer()).GetData();
-            var bands = type == Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR ? 3 : 1;
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
+            using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image);
+            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData();
+            var bands = type == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR ? 3 : 1;
             SKColor Drawn(int x, int y)
             {
-                var target = Compat.PdfCartonFontCompat.CreateBitmap(
-                    Width, Height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-                using (var drawing = new Compat.PdfCartonGraphics2D(target))
+                var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                    Width, Height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+                using (var drawing = new global::DripSharp.PdfCarton.Drawing.Graphics2D(target))
                     drawing.DrawImage(image, 0, 0, null);
                 return target.GetPixel(x, y);
             }
             void Restore(int x, int y) => Array.Clear(data, (y * Width + x) * bands, bands);
 
-            Compat.PdfCartonFontCompat.SetRgb(image, 3, 3, unchecked((int)0xffffffff));
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, 3, 3, unchecked((int)0xffffffff));
             Restore(3, 3);
             graphics.SetColor(SKColors.White);
             graphics.FillRect(10, 10, 2, 2);
@@ -4447,7 +4447,7 @@ public sealed class RasterConversionConsumerTests
             foreach (var (x, y) in new[] { (3, 3), (10, 10), (20, 10) })
             {
                 Assert.Equal(SKColors.Black, Drawn(x, y));
-                Assert.Equal(unchecked((int)0xff000000), Compat.PdfCartonFontCompat.GetRgb(image, x, y));
+                Assert.Equal(unchecked((int)0xff000000), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x, y));
             }
             Assert.Equal(SKColors.White, Drawn(11, 11));
             Assert.Equal(SKColors.White, Drawn(21, 11));
@@ -4460,31 +4460,31 @@ public sealed class RasterConversionConsumerTests
     [Fact]
     public void FourByteAbgrDataBufferHoldsAlphaBlueGreenRed()
     {
-        var type = Compat.PdfCartonFontCompat.TYPE_4BYTE_ABGR;
+        var type = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR;
         static byte[] Bytes(byte[] data, int index) =>
             data.Skip(index).Take(4).Select(value => unchecked((byte)value)).ToArray();
 
         // A copy of the image's data (DeepCopy of a live view) has the layout too.
-        var source = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, type);
+        var source = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
         {
-            Compat.PdfCartonFontCompat.SetRgb(source, 1, 0, unchecked((int)0x80112233));
-            var copy = Compat.PdfCartonFontCompat.GetImageData(source);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(source, 1, 0, unchecked((int)0x80112233));
+            var copy = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageData(source);
             Assert.Equal(new byte[] { 0x80, 0x33, 0x22, 0x11 },
-                Bytes(((Compat.JavaDataBufferByte)copy.GetDataBuffer()).GetData(), 4));
+                Bytes(((global::DripSharp.PdfCarton.Drawing.DataBufferByte)copy.GetDataBuffer()).GetData(), 4));
             Assert.Equal(new[] { 0x11, 0x22, 0x33, 0x80 }, copy.GetPixel(1, 0, (int[]?)null));
         }
 
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, type);
-        Compat.PdfCartonFontCompat.SetRgb(image, 0, 0, unchecked((int)0x80112233));
-        var raster = Compat.PdfCartonFontCompat.GetRaster(image);
-        var data = ((Compat.JavaDataBufferByte)raster.GetDataBuffer()).GetData();
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, 0, 0, unchecked((int)0x80112233));
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
+        var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)raster.GetDataBuffer()).GetData();
         Assert.Equal(Width * Height * 4, data.Length);
         Assert.Equal(new byte[] { 0x80, 0x33, 0x22, 0x11 }, Bytes(data, 0));
         Assert.Equal(new[] { 0x11, 0x22, 0x33, 0x80 }, raster.GetPixel(0, 0, (int[]?)null));
-        Assert.Equal(unchecked((int)0x80112233), Compat.PdfCartonFontCompat.GetRgb(image, 0, 0));
+        Assert.Equal(unchecked((int)0x80112233), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 0, 0));
 
         // SetRgb after getData writes A, B, G, R into the exposed array.
-        Compat.PdfCartonFontCompat.SetRgb(image, 2, 0, unchecked((int)0xff445566));
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, 2, 0, unchecked((int)0xff445566));
         Assert.Equal(new byte[] { 0xff, 0x66, 0x55, 0x44 }, Bytes(data, 8));
 
         void Write(int x, int y, byte alpha, byte red, byte green, byte blue)
@@ -4497,9 +4497,9 @@ public sealed class RasterConversionConsumerTests
         }
         SKColor Drawn(int x, int y)
         {
-            var target = Compat.PdfCartonFontCompat.CreateBitmap(
-                Width, Height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            using (var graphics = new Compat.PdfCartonGraphics2D(target))
+            var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                Width, Height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(target))
                 graphics.DrawImage(image, 0, 0, null);
             return target.GetPixel(x, y);
         }
@@ -4507,13 +4507,13 @@ public sealed class RasterConversionConsumerTests
         Write(7, 5, 0xff, 200, 100, 50);
         Write(8, 5, 0x40, 0x10, 0x20, 0x30);
         Assert.Equal(new SKColor(200, 100, 50, 0xff), Drawn(7, 5));
-        Assert.Equal(unchecked((int)0xffc86432), Compat.PdfCartonFontCompat.GetRgb(image, 7, 5));
-        Assert.Equal(0x40102030, Compat.PdfCartonFontCompat.GetRgb(image, 8, 5));
+        Assert.Equal(unchecked((int)0xffc86432), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 7, 5));
+        Assert.Equal(0x40102030, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 8, 5));
         Assert.Equal(new[] { 0x10, 0x20, 0x30, 0x40 }, raster.GetPixel(8, 5, (int[]?)null));
         Assert.Equal(new SKColor(0, 0, 0, 0), Drawn(9, 5));
 
         // Drawing into the image reaches the array in the same layout.
-        using (var graphics = new Compat.PdfCartonGraphics2D(image))
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image))
         {
             graphics.SetColor(new SKColor(10, 20, 30));
             graphics.FillRect(0, 2, 2, 2);
@@ -4530,15 +4530,15 @@ public sealed class RasterConversionConsumerTests
     {
         foreach (var type in new[]
                  {
-                     Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR,
-                     Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY
                  })
         {
-            var bgr = type == Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR;
+            var bgr = type == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR;
             var bands = bgr ? 3 : 1;
-            var image = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, type);
-            using var graphics = new Compat.PdfCartonGraphics2D(image);
-            var data = ((Compat.JavaDataBufferByte)Compat.PdfCartonFontCompat.GetRaster(image).GetDataBuffer()).GetData();
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
+            using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image);
+            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData();
             // Backdrop (80, 120, 160), or gray 100, written through the array.
             for (var index = 0; index < data.Length; index += bands)
             {
@@ -4551,8 +4551,8 @@ public sealed class RasterConversionConsumerTests
                 else
                     data[index] = 100;
             }
-            graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_OFF);
+            graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
             graphics.SetComposite(BlendComposite.GetInstance(BlendMode.Multiply, 1));
             graphics.SetColor(bgr ? new SKColor(128, 192, 224) : new SKColor(128, 128, 128));
             graphics.FillRect(4, 4, 16, 8);
@@ -4567,7 +4567,7 @@ public sealed class RasterConversionConsumerTests
             var stored = bgr
                 ? new[] { data[index10x6 + 2] & 0xff, data[index10x6 + 1] & 0xff, data[index10x6] & 0xff }
                 : new[] { data[index10x6] & 0xff, data[index10x6] & 0xff, data[index10x6] & 0xff };
-            var rgb = Compat.PdfCartonFontCompat.GetRgb(image, 10, 6);
+            var rgb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 10, 6);
             var drawn = Drawn(image, 10, 6);
             var observed = new[]
             {
@@ -4585,9 +4585,9 @@ public sealed class RasterConversionConsumerTests
 
         static SKColor Drawn(PdfCartonImage image, int x, int y)
         {
-            var target = Compat.PdfCartonFontCompat.CreateBitmap(
-                Width, Height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            using (var drawing = new Compat.PdfCartonGraphics2D(target))
+            var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                Width, Height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            using (var drawing = new global::DripSharp.PdfCarton.Drawing.Graphics2D(target))
                 drawing.DrawImage(image, 0, 0, null);
             return target.GetPixel(x, y);
         }
@@ -4598,10 +4598,10 @@ public sealed class RasterConversionConsumerTests
     [Fact]
     public void ByteDataBufferPublishRendersOnlyChangedSamples()
     {
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(
-            1000, 1000, Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR);
-        var data = ((Compat.JavaDataBufferByte)Compat.PdfCartonFontCompat.GetRaster(image).GetDataBuffer()).GetData();
-        Compat.PdfCartonFontCompat.EnsureNativePixels(image);
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            1000, 1000, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR);
+        var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData();
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.EnsureNativePixels(image);
         data[(500 * 1000 + 500) * 3 + 2] = 120;
         // On a loaded machine the runtime sometimes charges the thread a single
         // 8 KB block. Publishes that allocate do so in every round.
@@ -4620,11 +4620,11 @@ public sealed class RasterConversionConsumerTests
         System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
     private static (long Allocated, TimeSpan Elapsed) MeasureByteDataPublishes(PdfCartonImage image, byte[] data)
     {
-        Compat.PdfCartonFontCompat.EnsureNativePixels(image);
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.EnsureNativePixels(image);
         var allocated = GC.GetAllocatedBytesForCurrentThread();
         var started = System.Diagnostics.Stopwatch.GetTimestamp();
         for (var publish = 0; publish < 100; publish++)
-            Compat.PdfCartonFontCompat.EnsureNativePixels(image);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.EnsureNativePixels(image);
         var elapsed = System.Diagnostics.Stopwatch.GetElapsedTime(started);
         GC.KeepAlive(data);
         return (GC.GetAllocatedBytesForCurrentThread() - allocated, elapsed);
@@ -4639,24 +4639,24 @@ public sealed class RasterConversionConsumerTests
     {
         foreach (var (type, transparency) in new[]
                  {
-                     (Compat.PdfCartonFontCompat.TYPE_INT_ARGB, Compat.PdfCartonTransparency.TRANSLUCENT),
-                     (Compat.PdfCartonFontCompat.TYPE_4BYTE_ABGR, Compat.PdfCartonTransparency.TRANSLUCENT),
-                     (Compat.PdfCartonFontCompat.TYPE_INT_RGB, Compat.PdfCartonTransparency.OPAQUE),
-                     (Compat.PdfCartonFontCompat.TYPE_INT_BGR, Compat.PdfCartonTransparency.OPAQUE),
-                     (Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR, Compat.PdfCartonTransparency.OPAQUE),
-                     (Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY, Compat.PdfCartonTransparency.OPAQUE),
-                     (Compat.PdfCartonFontCompat.TYPE_BYTE_BINARY, Compat.PdfCartonTransparency.OPAQUE),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB, global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR, global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB, global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR, global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR, global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY, global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE),
+                     (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY, global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE),
                  })
         {
             foreach (var (width, height) in new[] { (1, 1), (2550, 3300) })
             {
-                var image = Compat.PdfCartonFontCompat.CreateBitmap(width, height, type);
-                var colorModel = Compat.PdfCartonFontCompat.GetColorModel(image);
+                var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height, type);
+                var colorModel = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image);
                 Assert.Equal(transparency, colorModel.Transparency);
-                Assert.Equal(transparency, Compat.PdfCartonFontCompat.GetTransparency(image));
+                Assert.Equal(transparency, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image));
                 using (var lease = image.Lease())
                     lease.Canvas.Clear(SKColors.Red);
-                Assert.Equal(transparency, Compat.PdfCartonFontCompat.GetTransparency(image));
+                Assert.Equal(transparency, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image));
                 var (mismatches, allocated, jitted, elapsed) =
                     MeasureRepeatedTransparencyLookups(image, colorModel, transparency);
                 Assert.Equal(0, mismatches);
@@ -4679,7 +4679,7 @@ public sealed class RasterConversionConsumerTests
         System.Runtime.CompilerServices.MethodImplOptions.NoInlining |
         System.Runtime.CompilerServices.MethodImplOptions.AggressiveOptimization)]
     private static (int Mismatches, long Allocated, long Jitted, TimeSpan Elapsed)
-        MeasureRepeatedTransparencyLookups(PdfCartonImage image, Compat.JavaColorModel colorModel, int transparency)
+        MeasureRepeatedTransparencyLookups(PdfCartonImage image, global::DripSharp.PdfCarton.Drawing.ColorModel colorModel, int transparency)
     {
         var mismatches = 0;
         var jitted = System.Runtime.JitInfo.GetCompiledMethodCount(currentThread: true);
@@ -4687,8 +4687,8 @@ public sealed class RasterConversionConsumerTests
         var started = System.Diagnostics.Stopwatch.GetTimestamp();
         for (var call = 0; call < 1000; call++)
         {
-            if (!ReferenceEquals(colorModel, Compat.PdfCartonFontCompat.GetColorModel(image)) ||
-                Compat.PdfCartonFontCompat.GetTransparency(image) != transparency)
+            if (!ReferenceEquals(colorModel, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image)) ||
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image) != transparency)
                 mismatches++;
         }
         var elapsed = System.Diagnostics.Stopwatch.GetElapsedTime(started);
@@ -4711,24 +4711,24 @@ public sealed class RasterConversionConsumerTests
         var png = source.EncodePng();
         Assert.Equal(6, png[25]); // IHDR colour type: RGB with alpha
 
-        var decodedPng = Compat.PdfCartonFontCompat.DecodeImage(png);
-        var gif = Compat.PdfCartonFontCompat.DecodeImage(TransparentGif());
+        var decodedPng = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DecodeImage(png);
+        var gif = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DecodeImage(TransparentGif());
         // Pixels compat has no metadata for.
         var foreign = new PdfCartonImage(source.Info);
         source.GetPixelSpan().CopyTo(foreign.GetPixelSpan());
         foreach (var (image, expected) in new[]
                  {
-                     (decodedPng, Compat.PdfCartonTransparency.TRANSLUCENT),
-                     (gif, Compat.PdfCartonTransparency.BITMASK),
-                     (foreign, Compat.PdfCartonTransparency.TRANSLUCENT),
+                     (decodedPng, global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT),
+                     (gif, global::DripSharp.PdfCarton.Drawing.Transparency.BITMASK),
+                     (foreign, global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT),
                  })
         {
-            Assert.Equal(expected, Compat.PdfCartonFontCompat.GetTransparency(image));
-            Assert.Equal(expected, Compat.PdfCartonFontCompat.GetColorModel(image).Transparency);
+            Assert.Equal(expected, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image));
+            Assert.Equal(expected, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).Transparency);
             using (var lease = image.Lease())
                 lease.Canvas.Clear(SKColors.Red.WithAlpha(100));
-            Assert.Equal(expected, Compat.PdfCartonFontCompat.GetTransparency(image));
-            Assert.Equal(expected, Compat.PdfCartonFontCompat.GetColorModel(image).Transparency);
+            Assert.Equal(expected, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image));
+            Assert.Equal(expected, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).Transparency);
         }
     }
 
@@ -4759,8 +4759,8 @@ public sealed class RasterConversionConsumerTests
         Assert.NotNull(mask);
         Assert.Equal(8, mask.GetBitsPerComponent());
         var alpha = mask.GetImage();
-        Assert.Equal(unchecked((int)0xff000000), Compat.PdfCartonFontCompat.GetRgb(alpha, 0, 0));
-        Assert.Equal(unchecked((int)0xffffffff), Compat.PdfCartonFontCompat.GetRgb(alpha, 1, 0));
+        Assert.Equal(unchecked((int)0xff000000), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(alpha, 0, 0));
+        Assert.Equal(unchecked((int)0xffffffff), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(alpha, 1, 0));
 
         var jpeg = JPEGFactory.CreateFromImage(document, image);
         var jpegMask = jpeg.GetSoftMask();
@@ -4773,10 +4773,10 @@ public sealed class RasterConversionConsumerTests
     // opaque 0xff3366cc.
     private static PdfCartonImage BinaryAlphaArgbImage()
     {
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(20, 10, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(20, 10, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         for (var y = 0; y < 10; y++)
             for (var x = 0; x < 20; x++)
-                Compat.PdfCartonFontCompat.SetRgb(image, x, y, (x + y) % 3 == 0 ? 0x00000000 : unchecked((int)0xff3366cc));
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, x, y, (x + y) % 3 == 0 ? 0x00000000 : unchecked((int)0xff3366cc));
         return image;
     }
 
@@ -4850,7 +4850,7 @@ public sealed class RasterConversionConsumerTests
         {
             for (var x = 0; x < width; x++)
             {
-                var argb = unchecked((uint)Compat.PdfCartonFontCompat.GetRgb(alpha, x, y));
+                var argb = unchecked((uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(alpha, x, y));
                 var gray = (byte)argb;
                 Assert.Equal(0xff000000u | (uint)gray << 16 | (uint)gray << 8 | gray, argb);
                 actual[y * width + x] = gray;
@@ -4890,7 +4890,7 @@ public sealed class RasterConversionConsumerTests
             var image = new PDFRenderer(document).RenderImage(0, 1, type);
             foreach (var (x, y, argb) in expected)
             {
-                var actual = (uint)Compat.PdfCartonFontCompat.GetRgb(image, x, y);
+                var actual = (uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x, y);
                 for (var shift = 0; shift < 32; shift += 8)
                     Assert.True(Math.Abs((int)((actual >> shift) & 255) - (int)((argb >> shift) & 255)) <= 2,
                         $"pixel ({x},{y}) is {actual:x8}, Java PDFBox renders {argb:x8}.");
@@ -4907,15 +4907,15 @@ public sealed class RasterConversionConsumerTests
     {
         const int Size = 1000;
         var gray = GrayAlphaImage(Size, Size);
-        var grayPage = Compat.PdfCartonFontCompat.CreateBitmap(Size, Size, Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY);
-        var bgrPage = Compat.PdfCartonFontCompat.CreateBitmap(Size, Size, Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR);
-        var intBgr = Compat.PdfCartonFontCompat.CreateBitmap(Size, Size, Compat.PdfCartonFontCompat.TYPE_INT_BGR);
-        var materialized = Compat.PdfCartonFontCompat.CreateBitmap(Size, Size, Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY);
-        _ = Compat.PdfCartonFontCompat.GetRaster(grayPage);
-        _ = Compat.PdfCartonFontCompat.GetRaster(bgrPage);
-        _ = Compat.PdfCartonFontCompat.GetRaster(intBgr);
+        var grayPage = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Size, Size, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
+        var bgrPage = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Size, Size, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR);
+        var intBgr = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Size, Size, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR);
+        var materialized = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Size, Size, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
+        _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(grayPage);
+        _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bgrPage);
+        _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(intBgr);
         // DataBufferByte.getData() moves the samples into a managed array.
-        _ = ((Compat.JavaDataBufferByte)Compat.PdfCartonFontCompat.GetRaster(materialized).GetDataBuffer()).GetData();
+        _ = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(materialized).GetDataBuffer()).GetData();
         foreach (var (name, image) in new[]
                  {
                      ("gray + alpha", gray), ("BYTE_GRAY", grayPage), ("3BYTE_BGR", bgrPage),
@@ -4927,7 +4927,7 @@ public sealed class RasterConversionConsumerTests
             var started = System.Diagnostics.Stopwatch.GetTimestamp();
             for (var y = 0; y < Size; y++)
                 for (var x = 0; x < Size; x++)
-                    Compat.PdfCartonFontCompat.SetRgb(image, x, y, Argb(x, y));
+                    global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, x, y, Argb(x, y));
             var elapsed = System.Diagnostics.Stopwatch.GetElapsedTime(started);
             // 10^6 one-pixel writes take well under a second; re-rendering the
             // image on each one took hours.
@@ -4938,9 +4938,9 @@ public sealed class RasterConversionConsumerTests
             // the raster renders to: for TYPE_BYTE_GRAY, as Java2D draws it,
             // the sample as sRGB-encoded gray.
             var mismatches = 0;
-            var hasAlpha = Compat.PdfCartonFontCompat.GetColorModel(image).HasAlpha;
-            var byteGray = Compat.PdfCartonFontCompat.GetImageType(image) == Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY;
-            var raster = Compat.PdfCartonFontCompat.GetRaster(image);
+            var hasAlpha = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).HasAlpha;
+            var byteGray = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(image) == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY;
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
             for (var y = 0; y < Size; y += 7)
                 for (var x = 0; x < Size; x += 3)
                 {
@@ -4948,8 +4948,8 @@ public sealed class RasterConversionConsumerTests
                     var rgb = ReferenceEquals(image, gray) || byteGray
                         ? JavaLinearGrayRoundTrip(written & 255) * 0x010101
                         : written & 0xffffff;
-                    var argb = Compat.PdfCartonFontCompat.GetRgb(image, x, y);
-                    var native = Compat.PdfCartonPixels.Read(image, x, y);
+                    var argb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x, y);
+                    var native = global::DripSharp.PdfCarton.Drawing.PixelAccess.Read(image, x, y);
                     var rendered = byteGray
                         ? 0xff000000u | (uint)raster.GetPixel(x, y, (int[]?)null)[0] * 0x010101u
                         : (uint)argb;
@@ -4960,11 +4960,11 @@ public sealed class RasterConversionConsumerTests
             Assert.Equal(0, mismatches);
 
             for (var call = 0; call < 1000; call++)
-                _ = Compat.PdfCartonFontCompat.GetRgb(image, call % Size, call / Size);
+                _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, call % Size, call / Size);
             var allocated = GC.GetAllocatedBytesForCurrentThread();
             var sum = 0L;
             for (var call = 0; call < 100_000; call++)
-                sum += Compat.PdfCartonFontCompat.GetRgb(image, call % Size, call / Size);
+                sum += global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, call % Size, call / Size);
             allocated = GC.GetAllocatedBytesForCurrentThread() - allocated;
             Assert.True(allocated < 1024, $"{name}: 10^5 GetRgb calls allocated {allocated} bytes ({sum}).");
         }
@@ -4982,49 +4982,49 @@ public sealed class RasterConversionConsumerTests
         {
             foreach (var (type, name) in new[]
                      {
-                         (Compat.PdfCartonFontCompat.TYPE_INT_RGB, "INT_RGB"),
-                         (Compat.PdfCartonFontCompat.TYPE_INT_ARGB, "INT_ARGB"),
-                         (Compat.PdfCartonFontCompat.TYPE_INT_BGR, "INT_BGR"),
-                         (Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR, "3BYTE_BGR"),
-                         (Compat.PdfCartonFontCompat.TYPE_4BYTE_ABGR, "4BYTE_ABGR"),
-                         (Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY, "BYTE_GRAY"),
-                         (Compat.PdfCartonFontCompat.TYPE_BYTE_BINARY, "BYTE_BINARY"),
+                         (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB, "INT_RGB"),
+                         (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB, "INT_ARGB"),
+                         (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR, "INT_BGR"),
+                         (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR, "3BYTE_BGR"),
+                         (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_4BYTE_ABGR, "4BYTE_ABGR"),
+                         (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY, "BYTE_GRAY"),
+                         (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY, "BYTE_BINARY"),
                      })
             {
                 foreach (var withRaster in new[] { false, true })
                 {
-                    var image = Compat.PdfCartonFontCompat.CreateBitmap(Width, Height, type);
+                    var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
                     images.Add(($"{name}{(withRaster ? " with raster" : "")}", image));
-                    if (withRaster) _ = Compat.PdfCartonFontCompat.GetRaster(image);
+                    if (withRaster) _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
                     var random = new Random(type);
                     for (var y = 0; y < Height; y++)
                         for (var x = 0; x < Width; x++)
-                            Compat.PdfCartonFontCompat.SetRgb(image, x, y, random.Next());
+                            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, x, y, random.Next());
                 }
             }
             foreach (var transparency in new[]
                      {
-                         Compat.PdfCartonTransparency.OPAQUE, Compat.PdfCartonTransparency.BITMASK,
-                         Compat.PdfCartonTransparency.TRANSLUCENT,
+                         global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE, global::DripSharp.PdfCarton.Drawing.Transparency.BITMASK,
+                         global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT,
                      })
             {
-                var image = Compat.PdfCartonFontCompat.CreateCompatibleImage(Width, Height, transparency);
+                var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateCompatibleImage(Width, Height, transparency);
                 images.Add(($"compatible, transparency {transparency}", image));
                 var random = new Random(transparency);
                 for (var y = 0; y < Height; y++)
                     for (var x = 0; x < Width; x++)
-                        Compat.PdfCartonFontCompat.SetRgb(image, x, y, random.Next());
+                        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, x, y, random.Next());
             }
-            var indexed = new Compat.JavaColorModel(
+            var indexed = new global::DripSharp.PdfCarton.Drawing.ColorModel(
                 4, 16,
                 Enumerable.Range(0, 16).Select(i => (byte)(i * 37)).ToArray(),
                 Enumerable.Range(0, 16).Select(i => (byte)(i * 91 + 5)).ToArray(),
                 Enumerable.Range(0, 16).Select(i => (byte)(250 - i * 13)).ToArray());
-            images.Add(("indexed 4-bit", Compat.PdfCartonFontCompat.CreateImage(
+            images.Add(("indexed 4-bit", global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(
                 indexed, Fill(indexed.CreateCompatibleWritableRaster(Width, Height), 15, 4), false, null)));
             var grayAlpha = GrayAlphaImage(Width, Height);
             images.Add(("gray + alpha", grayAlpha));
-            Fill(Compat.PdfCartonFontCompat.GetRaster(grayAlpha), 255, 2);
+            Fill(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(grayAlpha), 255, 2);
             // Bitmaps PdfCarton did not create have no image metadata.
             foreach (var (colorType, alphaType) in new[]
                      {
@@ -5045,26 +5045,26 @@ public sealed class RasterConversionConsumerTests
                 {
                     var scansize = w + 3;
                     var values = Enumerable.Repeat(Sentinel, Offset + (h - 1) * scansize + w + 2).ToArray();
-                    Assert.Same(values, Compat.PdfCartonFontCompat.GetRgb(image, x, y, w, h, values, Offset, scansize));
+                    Assert.Same(values, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x, y, w, h, values, Offset, scansize));
                     for (var index = 0; index < values.Length; index++)
                     {
                         var row = (index - Offset) / scansize;
                         var column = (index - Offset) % scansize;
                         var inside = index >= Offset && row < h && column < w;
                         var expected = inside
-                            ? Compat.PdfCartonFontCompat.GetRgb(image, x + column, y + row)
+                            ? global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x + column, y + row)
                             : Sentinel;
                         if (values[index] != expected)
                             Assert.Fail($"{name}, region ({x}, {y}, {w}, {h}), index {index}: " +
                                         $"{values[index]:x8}, expected {expected:x8}");
                     }
                 }
-                var allocated = Compat.PdfCartonFontCompat.GetRgb(image, 1, 1, 2, 2, null, 0, 2);
-                Assert.Equal(Compat.PdfCartonFontCompat.GetRgb(image, 2, 2), allocated[3]);
+                var allocated = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 1, 1, 2, 2, null, 0, 2);
+                Assert.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 2, 2), allocated[3]);
                 // A region past the image fails as reading its first outside pixel does.
-                var outside = Record.Exception(() => Compat.PdfCartonFontCompat.GetRgb(image, Width, 0));
+                var outside = Record.Exception(() => global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, Width, 0));
                 var region = Record.Exception(
-                    () => Compat.PdfCartonFontCompat.GetRgb(image, Width - 1, 0, 2, 1, null, 0, 2));
+                    () => global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, Width - 1, 0, 2, 1, null, 0, 2));
                 Assert.NotNull(outside);
                 Assert.Equal(outside.GetType(), region?.GetType());
             }
@@ -5080,13 +5080,13 @@ public sealed class RasterConversionConsumerTests
         const int Size = 1024;
         foreach (var type in new[]
                  {
-                     Compat.PdfCartonFontCompat.TYPE_INT_RGB, Compat.PdfCartonFontCompat.TYPE_INT_ARGB,
-                     Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
+                     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY,
                  })
         {
-            var image = Compat.PdfCartonFontCompat.CreateBitmap(Size, Size, type);
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Size, Size, type);
             var values = new int[Size * Size];
-            _ = Compat.PdfCartonFontCompat.GetRgb(image, 0, 0, Size, Size, values, 0, Size);
+            _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 0, 0, Size, Size, values, 0, Size);
             // Each round's best is kept, for allocation as for time: a per-read
             // allocation shows in every round, while a one-off runtime
             // allocation on this thread (seen under full-suite load) cannot.
@@ -5097,7 +5097,7 @@ public sealed class RasterConversionConsumerTests
                 var roundAllocated = GC.GetAllocatedBytesForCurrentThread();
                 var roundStarted = System.Diagnostics.Stopwatch.GetTimestamp();
                 for (var repeat = 0; repeat < 10; repeat++)
-                    _ = Compat.PdfCartonFontCompat.GetRgb(image, 0, 0, Size, Size, values, 0, Size);
+                    _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 0, 0, Size, Size, values, 0, Size);
                 var roundElapsed = System.Diagnostics.Stopwatch.GetElapsedTime(roundStarted);
                 roundAllocated = GC.GetAllocatedBytesForCurrentThread() - roundAllocated;
                 if (roundElapsed < elapsed) elapsed = roundElapsed;
@@ -5109,7 +5109,7 @@ public sealed class RasterConversionConsumerTests
             var sum = 0L;
             for (var y = 0; y < Size; y++)
                 for (var x = 0; x < Size; x++)
-                    sum += Compat.PdfCartonFontCompat.GetRgb(image, x, y);
+                    sum += global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x, y);
             var onePixelPass = System.Diagnostics.Stopwatch.GetElapsedTime(started);
             Assert.True(elapsed < onePixelPass,
                 $"type {type}: 10 bulk reads of {Size}x{Size} pixels took {elapsed}; " +
@@ -5125,35 +5125,35 @@ public sealed class RasterConversionConsumerTests
     public void CreatedImageRasterSeesNativeDrawing()
     {
         var image = GrayAlphaImage(40, 20);
-        using (var graphics = Compat.PdfCartonFontCompat.CreateGraphics(image))
+        using (var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(image))
         {
             graphics.SetColor(new SKColor(0x99, 0x99, 0x99));
             graphics.FillRect(0, 0, 10, 10);
         }
-        Assert.Equal(unchecked((int)0xff999999), Compat.PdfCartonFontCompat.GetRgb(image, 5, 5));
-        Assert.Equal(0, Compat.PdfCartonFontCompat.GetRgb(image, 15, 5) >>> 24);
+        Assert.Equal(unchecked((int)0xff999999), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 5, 5));
+        Assert.Equal(0, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 15, 5) >>> 24);
 
-        Compat.PdfCartonFontCompat.SetRgb(image, 15, 5, unchecked((int)0xff404040));
-        Assert.Equal(unchecked((int)0xff404040), Compat.PdfCartonFontCompat.GetRgb(image, 15, 5));
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, 15, 5, unchecked((int)0xff404040));
+        Assert.Equal(unchecked((int)0xff404040), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 15, 5));
         // The drawn pixels are still drawn, in the raster and natively.
-        Assert.Equal(unchecked((int)0xff999999), Compat.PdfCartonFontCompat.GetRgb(image, 5, 5));
-        Assert.Equal(new SKColor(0x99, 0x99, 0x99), Compat.PdfCartonPixels.Read(image, 5, 5));
-        Assert.Equal(new SKColor(0x40, 0x40, 0x40), Compat.PdfCartonPixels.Read(image, 15, 5));
+        Assert.Equal(unchecked((int)0xff999999), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 5, 5));
+        Assert.Equal(new SKColor(0x99, 0x99, 0x99), global::DripSharp.PdfCarton.Drawing.PixelAccess.Read(image, 5, 5));
+        Assert.Equal(new SKColor(0x40, 0x40, 0x40), global::DripSharp.PdfCarton.Drawing.PixelAccess.Read(image, 15, 5));
 
         // Drawing after a raster read is seen too; undrawn pixels keep their
         // samples, and a copy of the image data holds the drawing.
-        using (var graphics = Compat.PdfCartonFontCompat.CreateGraphics(image))
+        using (var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(image))
         {
             graphics.SetColor(SKColors.White);
             graphics.FillRect(20, 0, 10, 20);
         }
         var argb = new int[40 * 20];
-        Compat.PdfCartonFontCompat.GetRgb(image, 0, 0, 40, 20, argb, 0, 40);
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 0, 0, 40, 20, argb, 0, 40);
         Assert.Equal(unchecked((int)0xffffffff), argb[10 * 40 + 25]);
         Assert.Equal(unchecked((int)0xff404040), argb[5 * 40 + 15]);
         Assert.Equal(unchecked((int)0xff999999), argb[5 * 40 + 5]);
         Assert.Equal(0, argb[15 * 40 + 35] >>> 24);
-        var samples = Compat.PdfCartonFontCompat.GetImageData(image).GetPixel(25, 10, (int[]?)null);
+        var samples = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageData(image).GetPixel(25, 10, (int[]?)null);
         Assert.Equal(new[] { 255, 255 }, samples);
     }
 
@@ -5164,9 +5164,9 @@ public sealed class RasterConversionConsumerTests
     public void CreatedImageRasterWritesSurviveNativeDrawing()
     {
         var image = GrayAlphaImage(4, 4);
-        var raster = Compat.PdfCartonFontCompat.GetRaster(image);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
         raster.SetPixel(3, 3, [64, 255]);
-        using (var graphics = Compat.PdfCartonFontCompat.CreateGraphics(image))
+        using (var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(image))
         {
             graphics.ClearRect(0, 0, 1, 1);
             graphics.SetColor(SKColors.White);
@@ -5174,16 +5174,16 @@ public sealed class RasterConversionConsumerTests
         }
         raster.SetPixel(3, 2, [32, 255]);
         // Linear gray samples 64 and 32 (Java's getRGB of them).
-        Assert.Equal(unchecked((int)0xff898989), Compat.PdfCartonFontCompat.GetRgb(image, 3, 3));
-        Assert.Equal(unchecked((int)0xff636363), Compat.PdfCartonFontCompat.GetRgb(image, 3, 2));
-        Assert.Equal(unchecked((int)0xffffffff), Compat.PdfCartonFontCompat.GetRgb(image, 1, 1));
-        Assert.Equal(0, Compat.PdfCartonFontCompat.GetRgb(image, 2, 0) >>> 24);
+        Assert.Equal(unchecked((int)0xff898989), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 3, 3));
+        Assert.Equal(unchecked((int)0xff636363), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 3, 2));
+        Assert.Equal(unchecked((int)0xffffffff), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 1, 1));
+        Assert.Equal(0, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 2, 0) >>> 24);
 
-        Compat.PdfCartonFontCompat.SetRgb(image, 0, 3, unchecked((int)0xff808080));
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, 0, 3, unchecked((int)0xff808080));
         image.Erase(SKColors.Transparent);
-        Compat.PdfCartonFontCompat.SetRgb(image, 1, 3, unchecked((int)0xff909090));
-        Assert.Equal(new SKColor(0x90, 0x90, 0x90), Compat.PdfCartonPixels.Read(image, 1, 3));
-        Assert.Equal(unchecked((int)0xff808080), Compat.PdfCartonFontCompat.GetRgb(image, 0, 3));
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, 1, 3, unchecked((int)0xff909090));
+        Assert.Equal(new SKColor(0x90, 0x90, 0x90), global::DripSharp.PdfCarton.Drawing.PixelAccess.Read(image, 1, 3));
+        Assert.Equal(unchecked((int)0xff808080), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 0, 3));
     }
 
     // setRGB converts each channel on its own: red, green, blue and alpha land
@@ -5192,16 +5192,16 @@ public sealed class RasterConversionConsumerTests
     public void SetRgbPreservesDistinctColorChannels()
     {
         const int Argb = unchecked((int)0x80c04020);
-        var bgr = Compat.PdfCartonFontCompat.CreateBitmap(3, 3, Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR);
-        var intArgb = Compat.PdfCartonFontCompat.CreateBitmap(3, 3, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-        var intBgr = Compat.PdfCartonFontCompat.CreateBitmap(3, 3, Compat.PdfCartonFontCompat.TYPE_INT_BGR);
-        var srgb = Compat.PdfCartonFontCompat.CreateImage(
-            Compat.PdfCartonFontCompat.ComponentColorModel(
-                Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_sRGB),
-                true, false, Compat.PdfCartonTransparency.TRANSLUCENT,
-                Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE),
-            Compat.PdfCartonFontCompat.CreateInterleavedRaster(
-                Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE, 3, 3, 4, new Compat.JavaPoint(0, 0)),
+        var bgr = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(3, 3, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR);
+        var intArgb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(3, 3, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+        var intBgr = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(3, 3, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_BGR);
+        var srgb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ComponentColorModel(
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB),
+                true, false, global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT,
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE),
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInterleavedRaster(
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE, 3, 3, 4, new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0)),
             false,
             null);
         foreach (var (name, image, hasAlpha, samples) in new[]
@@ -5212,16 +5212,16 @@ public sealed class RasterConversionConsumerTests
                      ("sRGB + alpha CreateImage", srgb, true, new[] { 0xc0, 0x40, 0x20, 0x80 }),
                  })
         {
-            var raster = Compat.PdfCartonFontCompat.GetRaster(image);
-            var neighbour = Compat.PdfCartonFontCompat.GetRgb(image, 0, 1);
-            var neighbourNative = Compat.PdfCartonPixels.Read(image, 2, 1);
-            Compat.PdfCartonFontCompat.SetRgb(image, 1, 1, Argb);
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
+            var neighbour = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 0, 1);
+            var neighbourNative = global::DripSharp.PdfCarton.Drawing.PixelAccess.Read(image, 2, 1);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, 1, 1, Argb);
             var expected = hasAlpha ? Argb : Argb | unchecked((int)0xff000000);
-            Assert.True(expected == Compat.PdfCartonFontCompat.GetRgb(image, 1, 1), name);
-            Assert.True((uint)expected == (uint)Compat.PdfCartonPixels.Read(image, 1, 1), name);
+            Assert.True(expected == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 1, 1), name);
+            Assert.True((uint)expected == (uint)global::DripSharp.PdfCarton.Drawing.PixelAccess.Read(image, 1, 1), name);
             Assert.True(samples.SequenceEqual(raster.GetPixel(1, 1, (int[]?)null)), name);
-            Assert.True(neighbour == Compat.PdfCartonFontCompat.GetRgb(image, 0, 1), name);
-            Assert.True(neighbourNative == Compat.PdfCartonPixels.Read(image, 2, 1), name);
+            Assert.True(neighbour == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 0, 1), name);
+            Assert.True(neighbourNative == global::DripSharp.PdfCarton.Drawing.PixelAccess.Read(image, 2, 1), name);
         }
     }
 
@@ -5275,17 +5275,17 @@ public sealed class RasterConversionConsumerTests
                     foreach (var (x, y, gray, graySample) in expected)
                     {
                         // Pixel centres of the 1000x1000 render.
-                        var actual = Compat.PdfCartonFontCompat.GetRgb(image, x * 10 + 5, y * 10 + 5);
+                        var actual = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x * 10 + 5, y * 10 + 5);
                         if (typeName == "GRAY")
                         {
-                            var sample = Compat.PdfCartonFontCompat.GetRaster(image)
+                            var sample = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image)
                                 .GetPixel(x * 10 + 5, y * 10 + 5, (int[]?)null)[0];
                             var javaRgb = JavaByteGrayRgb(sample);
                             Assert.True(Math.Abs(sample - graySample) <= 1 && actual == unchecked((int)0xff000000) + javaRgb * 0x010101,
                                 $"{name}, GRAY: pixel ({x},{y}) is {sample}/{actual:x8}, Java PDFBox renders {graySample}.");
                             continue;
                         }
-                        var rgb = Compat.PdfCartonFontCompat.GetRgb(reference, x * 10 + 5, y * 10 + 5);
+                        var rgb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(reference, x * 10 + 5, y * 10 + 5);
                         for (var shift = 0; shift < 24; shift += 8)
                         {
                             var channel = actual >> shift & 255;
@@ -5331,7 +5331,7 @@ public sealed class RasterConversionConsumerTests
                 var image = new PDFRenderer(document).RenderImage(0, 1, type);
                 foreach (var (x, y, argb, tolerance) in expected)
                 {
-                    var actual = (uint)Compat.PdfCartonFontCompat.GetRgb(image, x, y);
+                    var actual = (uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x, y);
                     for (var shift = 0; shift < 32; shift += 8)
                         Assert.True(
                             Math.Abs((int)((actual >> shift) & 255) - (int)((argb >> shift) & 255)) <= tolerance,
@@ -5341,55 +5341,55 @@ public sealed class RasterConversionConsumerTests
         }
 
         var gray = GrayAlphaImage(1, 1);
-        var raster = Compat.PdfCartonFontCompat.GetRaster(gray);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(gray);
         var samples = new List<int>();
         for (var r = 0; r < 256; r += 51)
             for (var g = 0; g < 256; g += 51)
                 for (var b = 0; b < 256; b += 85)
                 {
-                    Compat.PdfCartonFontCompat.SetRgb(gray, 0, 0, unchecked((int)0xff000000) | r << 16 | g << 8 | b);
+                    global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(gray, 0, 0, unchecked((int)0xff000000) | r << 16 | g << 8 | b);
                     samples.Add(raster.GetPixel(0, 0, (int[]?)null)[0]);
                 }
         Assert.Equal(JavaSetRgbGraySamples, string.Join(",", samples));
 
         // The same before anything takes the bitmap's raster: setRGB stores
         // the sample natively and getRGB reads it as linear gray.
-        var fresh = Compat.PdfCartonFontCompat.CreateBitmap(144, 1, Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY);
+        var fresh = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(144, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
         var column = 0;
         for (var r = 0; r < 256; r += 51)
             for (var g = 0; g < 256; g += 51)
                 for (var b = 0; b < 256; b += 85)
-                    Compat.PdfCartonFontCompat.SetRgb(fresh, column++, 0, unchecked((int)0xff000000) | r << 16 | g << 8 | b);
-        var native = Enumerable.Range(0, 144).Select(x => (int)Compat.PdfCartonPixels.Read(fresh, x, 0).Red).ToArray();
+                    global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(fresh, column++, 0, unchecked((int)0xff000000) | r << 16 | g << 8 | b);
+        var native = Enumerable.Range(0, 144).Select(x => (int)global::DripSharp.PdfCarton.Drawing.PixelAccess.Read(fresh, x, 0).Red).ToArray();
         Assert.Equal(JavaSetRgbGraySamples, string.Join(",", native));
         for (var x = 0; x < 144; x++)
             Assert.Equal(unchecked((int)0xff000000) + JavaByteGrayRgb(native[x]) * 0x010101,
-                Compat.PdfCartonFontCompat.GetRgb(fresh, x, 0));
-        var freshRaster = Compat.PdfCartonFontCompat.GetRaster(fresh);
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(fresh, x, 0));
+        var freshRaster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(fresh);
         Assert.Equal(JavaSetRgbGraySamples,
             string.Join(",", Enumerable.Range(0, 144).Select(x => freshRaster.GetPixel(x, 0, (int[]?)null)[0])));
 
         // ColorConvertOp converts through the models' colour spaces (linear
         // CS_GRAY for TYPE_BYTE_GRAY) and the D50 PCS: Java 25's results.
-        var rgbIn = Compat.PdfCartonFontCompat.CreateBitmap(8, 1, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
+        var rgbIn = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(8, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
         var colors = new[] { 0xff0000, 0x00ff00, 0x0000ff, 0x808080, 0xcc6633, 0xffffff, 0x000000, 0x3366cc };
         for (var x = 0; x < colors.Length; x++)
-            Compat.PdfCartonFontCompat.SetRgb(rgbIn, x, 0, unchecked((int)0xff000000) | colors[x]);
-        var grayOut = new Compat.JavaColorConvertOp().Filter(
-            rgbIn, Compat.PdfCartonFontCompat.CreateBitmap(8, 1, Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY));
-        var grayOutRaster = Compat.PdfCartonFontCompat.GetRaster(grayOut);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(rgbIn, x, 0, unchecked((int)0xff000000) | colors[x]);
+        var grayOut = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp().Filter(
+            rgbIn, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(8, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY));
+        var grayOutRaster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(grayOut);
         var javaGray = new[] { 57, 183, 15, 55, 59, 255, 0, 36 };
         Assert.Equal(javaGray, colors.Select((_, x) => grayOutRaster.GetPixel(x, 0, (int[]?)null)[0]));
-        var grayIn = Compat.PdfCartonFontCompat.CreateBitmap(5, 1, Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY);
-        var grayInRaster = Compat.PdfCartonFontCompat.GetRaster(grayIn);
+        var grayIn = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(5, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
+        var grayInRaster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(grayIn);
         var graySamples = new[] { 0, 22, 64, 128, 200 };
         for (var x = 0; x < graySamples.Length; x++)
             grayInRaster.SetPixel(x, 0, new[] { graySamples[x] });
-        var rgbOut = new Compat.JavaColorConvertOp().Filter(
-            grayIn, Compat.PdfCartonFontCompat.CreateBitmap(5, 1, Compat.PdfCartonFontCompat.TYPE_INT_RGB));
+        var rgbOut = new global::DripSharp.PdfCarton.Drawing.ColorConvertOp().Filter(
+            grayIn, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(5, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB));
         var javaRgb = new[] { 0xff000000u, 0xff535353u, 0xff898989u, 0xffbcbcbcu, 0xffe5e5e5u };
         for (var x = 0; x < graySamples.Length; x++)
-            Assert.Equal(javaRgb[x], (uint)Compat.PdfCartonFontCompat.GetRgb(rgbOut, x, 0));
+            Assert.Equal(javaRgb[x], (uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rgbOut, x, 0));
     }
 
     // The gray samples setRGB stores in a linear CS_GRAY image (the gray +
@@ -5438,10 +5438,10 @@ public sealed class RasterConversionConsumerTests
         });
         using var document = Loader.LoadPDF(fixture);
         var image = new PDFRenderer(document).RenderImage(0, 1, ImageType.Gray);
-        var raster = Compat.PdfCartonFontCompat.GetRaster(image);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
         Assert.Equal(255, raster.GetPixel(5, 5, (int[]?)null)[0]);
         Assert.Equal(55, raster.GetPixel(30, 70, (int[]?)null)[0]);
-        Assert.Equal(new SKColor(55, 55, 55), Compat.PdfCartonPixels.Read(image, 30, 70));
+        Assert.Equal(new SKColor(55, 55, 55), global::DripSharp.PdfCarton.Drawing.PixelAccess.Read(image, 30, 70));
     }
 
     // ImageType.GRAY renders as Java PDFBox 3.0.8 renders them: Java2D
@@ -5456,8 +5456,8 @@ public sealed class RasterConversionConsumerTests
         var mismatches = new List<string>();
         void Check(PdfCartonImage image, int x, int y, int sample, uint argb, string label)
         {
-            var actualSample = Compat.PdfCartonFontCompat.GetRaster(image).GetPixel(x, y, (int[]?)null)[0];
-            var actual = (uint)Compat.PdfCartonFontCompat.GetRgb(image, x, y);
+            var actualSample = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetPixel(x, y, (int[]?)null)[0];
+            var actual = (uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x, y);
             var close = Math.Abs(actualSample - sample) <= 1;
             for (var shift = 0; shift < 32; shift += 8)
                 close &= Math.Abs((int)((actual >> shift) & 255) - (int)((argb >> shift) & 255)) <= 1;
@@ -5481,7 +5481,7 @@ public sealed class RasterConversionConsumerTests
                 content.SetNonStrokingColor(0.8f, 0.4f, 0.2f);
                 content.AddRect(10, 0, 10, 10);
                 content.Fill();
-                var state = new Pdmodel.Graphics.State.PDExtendedGraphicsState();
+                var state = new PdModel.Graphics.State.PDExtendedGraphicsState();
                 if (blend)
                 {
                     content.SetNonStrokingColor(0.5f);
@@ -5540,7 +5540,7 @@ public sealed class RasterConversionConsumerTests
                 content.Fill();
                 for (var index = 0; index < modes.Length; index++)
                 {
-                    var state = new Pdmodel.Graphics.State.PDExtendedGraphicsState();
+                    var state = new PdModel.Graphics.State.PDExtendedGraphicsState();
                     state.SetBlendMode(modes[index].Mode);
                     state.SetNonStrokingAlphaConstant(0.7f);
                     content.SaveGraphicsState();
@@ -5563,13 +5563,13 @@ public sealed class RasterConversionConsumerTests
 
         // TYPE_BYTE_GRAY's colour model: Java 25's getRGB of every sample,
         // and the samples setRGB stores (those of the gray + alpha image).
-        var gray = Compat.PdfCartonFontCompat.CreateBitmap(1, 1, Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY);
-        var raster = Compat.PdfCartonFontCompat.GetRaster(gray);
+        var gray = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(1, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(gray);
         var reads = new List<int>();
         for (var sample = 0; sample < 256; sample++)
         {
             raster.SetPixel(0, 0, new[] { sample });
-            var argb = Compat.PdfCartonFontCompat.GetRgb(gray, 0, 0);
+            var argb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(gray, 0, 0);
             Assert.Equal(argb & 255, argb >> 8 & 255);
             reads.Add(argb & 255);
         }
@@ -5579,7 +5579,7 @@ public sealed class RasterConversionConsumerTests
             for (var g = 0; g < 256; g += 51)
                 for (var b = 0; b < 256; b += 85)
                 {
-                    Compat.PdfCartonFontCompat.SetRgb(gray, 0, 0, unchecked((int)0xff000000) | r << 16 | g << 8 | b);
+                    global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(gray, 0, 0, unchecked((int)0xff000000) | r << 16 | g << 8 | b);
                     samples.Add(raster.GetPixel(0, 0, (int[]?)null)[0]);
                 }
         Assert.Equal(JavaSetRgbGraySamples, string.Join(",", samples));
@@ -5661,7 +5661,7 @@ public sealed class RasterConversionConsumerTests
 
         var renderer = new PDFRenderer(document);
         var rendered = renderer.RenderImage(0, 2, ImageType.Binary);
-        Assert.Equal(Compat.PdfCartonFontCompat.TYPE_BYTE_BINARY, Compat.PdfCartonFontCompat.GetImageType(rendered));
+        Assert.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(rendered));
         Assert.Equal(128, rendered.Width);
         Assert.Equal(40, rendered.Height);
         var outlineMismatches = new List<string>();
@@ -5671,7 +5671,7 @@ public sealed class RasterConversionConsumerTests
             var expected = y is >= 8 and <= 35 ? javaRows[y - 8] : new string('.', rendered.Width);
             for (var x = 0; x < rendered.Width; x++)
             {
-                var black = (Compat.PdfCartonFontCompat.GetRgb(rendered, x, y) & 0xffffff) == 0;
+                var black = (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rendered, x, y) & 0xffffff) == 0;
                 if (black == (expected[x] == '#')) continue;
                 var mismatch = $"({x}, {y}) Java {(expected[x] == '#' ? "black" : "white")}";
                 if (x < 90)
@@ -5714,11 +5714,11 @@ public sealed class RasterConversionConsumerTests
         function.SetItem(COSName.C0, Floats(0, 1, 1));
         function.SetItem(COSName.C1, Floats(1, 0, 0.25f));
         function.SetInt(COSName.N, 1);
-        var shading = new Pdmodel.Graphics.Shading.PDShadingType2(new COSDictionary());
-        shading.SetShadingType(Pdmodel.Graphics.Shading.PDShading.ShadingType2);
+        var shading = new PdModel.Graphics.Shading.PDShadingType2(new COSDictionary());
+        shading.SetShadingType(PdModel.Graphics.Shading.PDShading.ShadingType2);
         shading.SetColorSpace(PDDeviceRGB.Instance);
         shading.SetCoords(Floats(0, 0, 48, 0));
-        shading.SetFunction(new Pdmodel.Common.Function.PDFunctionType2(function));
+        shading.SetFunction(new PdModel.Common.Function.PDFunctionType2(function));
         PDImageXObject Masked(byte value)
         {
             var image = new PDImageXObject(document, new MemoryStream(Enumerable.Repeat(value, 18).ToArray()),
@@ -5750,7 +5750,7 @@ public sealed class RasterConversionConsumerTests
             for (var x = 0; x < rendered.Width; x++)
             {
                 var javaBlack = y < 20 ? x >= 65 : y < 30 ? x < 24 : x is >= 24 and < 48;
-                var argb = Compat.PdfCartonFontCompat.GetRgb(rendered, x, y) & 0xffffff;
+                var argb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rendered, x, y) & 0xffffff;
                 Assert.True(argb is 0 or 0xffffff, $"({x}, {y}) is 0x{argb:x6}, neither black nor white.");
                 if ((argb == 0) != javaBlack && !(y < 20 && x is >= 60 and < 65))
                     mismatches.Add($"({x}, {y}) Java {(javaBlack ? "black" : "white")}");
@@ -5804,7 +5804,7 @@ public sealed class RasterConversionConsumerTests
         {
             for (var x = 0; x < javaRows[y].Length; x++)
             {
-                var argb = Compat.PdfCartonFontCompat.GetRgb(rendered, x + 1, y + 2);
+                var argb = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rendered, x + 1, y + 2);
                 var gray = argb & 255;
                 if (Math.Abs(gray - javaRows[y][x]) > 2)
                     mismatches.Add($"({x + 1}, {y + 2}) {gray} Java {javaRows[y][x]}");
@@ -5823,23 +5823,23 @@ public sealed class RasterConversionConsumerTests
         int[] row = [0, 255, 0, 255, 255, 0, 0, 255, 255, 255, 0, 0, 255];
         string Scaled(int[] values, int width, int type)
         {
-            var source = Compat.PdfCartonFontCompat.CreateBitmap(values.Length, 1, type);
+            var source = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(values.Length, 1, type);
             for (var x = 0; x < values.Length; x++)
-                Compat.PdfCartonFontCompat.SetRgb(source, x, 0,
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(source, x, 0,
                     unchecked((int)0xff000000) | values[x] << 16 | values[x] << 8 | values[x]);
-            var scaled = Compat.PdfCartonFontCompat.ScaleImage(
-                source, width, 1, Compat.PdfCartonFontCompat.SCALE_SMOOTH);
+            var scaled = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ScaleImage(
+                source, width, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SCALE_SMOOTH);
             return string.Join(" ", Enumerable.Range(0, width)
                 .Select(x => $"{scaled.GetPixel(x, 0).Red},{scaled.GetPixel(x, 0).Green},{scaled.GetPixel(x, 0).Blue}"));
         }
-        foreach (var type in new[] { Compat.PdfCartonFontCompat.TYPE_INT_RGB, Compat.PdfCartonFontCompat.TYPE_BYTE_BINARY })
+        foreach (var type in new[] { global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY })
         {
             Assert.Equal("118,118,118 157,157,157 78,78,78 196,196,196 157,157,157 118,118,118", Scaled(row, 6, type));
             Assert.Equal("98,98,98 196,196,196 78,78,78 216,216,216 98,98,98", Scaled(row, 5, type));
             Assert.Equal("118,118,118 118,118,118 177,177,177 59,59,59 255,255,255 98,98,98 137,137,137",
                 Scaled(row, 7, type));
         }
-        Assert.Equal("13,13,13 140,140,140", Scaled([10, 20, 200], 2, Compat.PdfCartonFontCompat.TYPE_INT_RGB));
+        Assert.Equal("13,13,13 140,140,140", Scaled([10, 20, 200], 2, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB));
     }
 
     // Translucent pixels average with their colours weighted by alpha.
@@ -5858,9 +5858,9 @@ public sealed class RasterConversionConsumerTests
             [3] = [0x800026d9, 0xa4c5f1a9, 0xc9192034],
             [2] = [0x924180be, 0xb655535a],
         };
-        var straight = Compat.PdfCartonFontCompat.CreateBitmap(row.Length, 1, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var straight = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(row.Length, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         for (var x = 0; x < row.Length; x++)
-            Compat.PdfCartonFontCompat.SetRgb(straight, x, 0, unchecked((int)row[x]));
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(straight, x, 0, unchecked((int)row[x]));
         var premultiplied = new PdfCartonImage(new SKImageInfo(row.Length, 1, SKColorType.Rgba8888, SKAlphaType.Premul));
         for (var x = 0; x < row.Length; x++)
             premultiplied.SetPixel(x, 0, new SKColor(row[x]));
@@ -5869,8 +5869,8 @@ public sealed class RasterConversionConsumerTests
         {
             foreach (var (width, java) in expected)
             {
-                var scaled = Compat.PdfCartonFontCompat.ScaleImage(
-                    source, width, 1, Compat.PdfCartonFontCompat.SCALE_SMOOTH);
+                var scaled = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ScaleImage(
+                    source, width, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SCALE_SMOOTH);
                 for (var x = 0; x < width; x++)
                 {
                     var actual = (uint)scaled.GetPixel(x, 0);
@@ -5907,14 +5907,14 @@ public sealed class RasterConversionConsumerTests
     // an interleaved byte raster, alpha first in memory.
     private static PdfCartonImage GrayAlphaImage(int width, int height)
     {
-        var model = Compat.PdfCartonFontCompat.ComponentColorModel(
-            Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_GRAY),
-            true, false, Compat.PdfCartonTransparency.TRANSLUCENT,
-            Compat.PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE);
-        var raster = Compat.PdfCartonFontCompat.CreateInterleavedRaster(
-            new Compat.JavaDataBufferByte(width * height * 2), width, height, width * 2, 2, [1, 0],
-            new Compat.JavaPoint(0, 0));
-        return Compat.PdfCartonFontCompat.CreateImage(model, raster, false, null);
+        var model = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ComponentColorModel(
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY),
+            true, false, global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT,
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInterleavedRaster(
+            new global::DripSharp.PdfCarton.Drawing.DataBufferByte(width * height * 2), width, height, width * 2, 2, [1, 0],
+            new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0));
+        return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(model, raster, false, null);
     }
 
     private static byte[] BlendGroupFixture() =>
@@ -8110,7 +8110,7 @@ public sealed class NativeBitmapLifetimeCollection
 }
 
 // The compat pixel memory still reachable: native bitmaps not yet released,
-// and images (PdfCartonImage, which has no finalizer to count it) not yet
+// and images (Bitmap, which has no finalizer to count it) not yet
 // collected, recorded weakly from the first read on.
 internal static class CompatPixels
 {
@@ -8139,8 +8139,8 @@ internal static class CompatPixels
         return (count, bytes);
     }
 
-    internal static long LiveCount => Compat.PdfCartonNativeBitmap.LiveCount + Live().Count;
-    internal static long OutstandingBytes => Compat.PdfCartonNativeBitmap.OutstandingBytes + Live().Bytes;
+    internal static long LiveCount => global::DripSharp.PdfCarton.Drawing.NativeBitmap.LiveCount + Live().Count;
+    internal static long OutstandingBytes => global::DripSharp.PdfCarton.Drawing.NativeBitmap.OutstandingBytes + Live().Bytes;
 }
 
 // DCT, JPX and JBIG2 decoding allocate full-size native bitmaps that Java
@@ -8232,7 +8232,7 @@ public sealed class DecodeFilterBitmapLifetimeTests
     }
 
     // A page-sized decoded image keeps its pixels in managed memory
-    // (PdfCartonImage), so the collector frees the images a
+    // (Bitmap), so the collector frees the images a
     // decode loop drops, as Java's does: however many are decoded, they hold
     // no native pixel memory, and the compat bytes return to the baseline
     // once collected. How many dropped images await the collector meanwhile
@@ -8242,19 +8242,19 @@ public sealed class DecodeFilterBitmapLifetimeTests
     {
         const int width = 1240, height = 1754, rounds = 24;
         var jpeg = IccRenderFixtures.SkiaJpeg(width, height);
-        var reader = DripSharp.PdfCarton.Filter.Filter.FindImageReader("JPEG", "codec missing");
-        reader.SetInput(Compat.PdfCartonImageIO.CreateImageInputStream(new MemoryStream(jpeg)));
+        var reader = DripSharp.PdfCarton.Filters.Filter.FindImageReader("JPEG", "codec missing");
+        reader.SetInput(global::DripSharp.PdfCarton.Imaging.ImageIO.CreateImageInputStream(new MemoryStream(jpeg)));
         Assert.IsType<PdfCartonImage>(reader.Read(0, null));
 
         var stream = Encoded(jpeg, COSName.DctDecode);
         Assert.Equal(width * height * 3, Decode(stream).Length);
         Settle();
         var bytes = CompatPixels.OutstandingBytes;
-        var native = Compat.PdfCartonNativeBitmap.NativeBytes;
+        var native = global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes;
         for (var round = 0; round < rounds; round++)
         {
             Assert.Equal(width * height * 3, Decode(stream).Length);
-            Assert.Equal(native, Compat.PdfCartonNativeBitmap.NativeBytes);
+            Assert.Equal(native, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
         }
         Settle();
         Assert.Equal(bytes, CompatPixels.OutstandingBytes);
@@ -8321,24 +8321,24 @@ public sealed class DecodeFilterBitmapLifetimeTests
     public void CompatBitmapsReleaseTheirMemoryPressureOnDisposeOrFinalization()
     {
         Settle();
-        var live = Compat.PdfCartonNativeBitmap.LiveCount;
-        var bytes = Compat.PdfCartonNativeBitmap.OutstandingBytes;
+        var live = global::DripSharp.PdfCarton.Drawing.NativeBitmap.LiveCount;
+        var bytes = global::DripSharp.PdfCarton.Drawing.NativeBitmap.OutstandingBytes;
 
-        var bitmap = new Compat.PdfCartonNativeBitmap(
+        var bitmap = new global::DripSharp.PdfCarton.Drawing.NativeBitmap(
             new SKImageInfo(300, 200, SKColorType.Bgra8888, SKAlphaType.Unpremul));
-        Assert.Equal(live + 1, Compat.PdfCartonNativeBitmap.LiveCount);
-        Assert.Equal(bytes + 300L * 4 * 200, Compat.PdfCartonNativeBitmap.OutstandingBytes);
+        Assert.Equal(live + 1, global::DripSharp.PdfCarton.Drawing.NativeBitmap.LiveCount);
+        Assert.Equal(bytes + 300L * 4 * 200, global::DripSharp.PdfCarton.Drawing.NativeBitmap.OutstandingBytes);
         bitmap.Dispose();
         bitmap.Dispose();
-        Assert.Equal(live, Compat.PdfCartonNativeBitmap.LiveCount);
-        Assert.Equal(bytes, Compat.PdfCartonNativeBitmap.OutstandingBytes);
+        Assert.Equal(live, global::DripSharp.PdfCarton.Drawing.NativeBitmap.LiveCount);
+        Assert.Equal(bytes, global::DripSharp.PdfCarton.Drawing.NativeBitmap.OutstandingBytes);
 
         AbandonBitmaps(10);
-        Assert.Equal(live + 10, Compat.PdfCartonNativeBitmap.LiveCount);
-        Assert.Equal(bytes + 10L * 64 * 64, Compat.PdfCartonNativeBitmap.OutstandingBytes);
+        Assert.Equal(live + 10, global::DripSharp.PdfCarton.Drawing.NativeBitmap.LiveCount);
+        Assert.Equal(bytes + 10L * 64 * 64, global::DripSharp.PdfCarton.Drawing.NativeBitmap.OutstandingBytes);
         Settle();
-        Assert.Equal(live, Compat.PdfCartonNativeBitmap.LiveCount);
-        Assert.Equal(bytes, Compat.PdfCartonNativeBitmap.OutstandingBytes);
+        Assert.Equal(live, global::DripSharp.PdfCarton.Drawing.NativeBitmap.LiveCount);
+        Assert.Equal(bytes, global::DripSharp.PdfCarton.Drawing.NativeBitmap.OutstandingBytes);
     }
 
     // Native pixels stay counted until Skia releases them: a canvas or image
@@ -8348,27 +8348,27 @@ public sealed class DecodeFilterBitmapLifetimeTests
     public void NativeBytesCountPixelsACanvasOrImageStillShares()
     {
         Settle();
-        var native = Compat.PdfCartonNativeBitmap.NativeBytes;
+        var native = global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes;
         const long bytes = 120L * 50 * 4;
 
-        var bitmap = new Compat.PdfCartonNativeBitmap(
+        var bitmap = new global::DripSharp.PdfCarton.Drawing.NativeBitmap(
             new SKImageInfo(120, 50, SKColorType.Bgra8888, SKAlphaType.Unpremul));
-        Assert.Equal(native + bytes, Compat.PdfCartonNativeBitmap.NativeBytes);
+        Assert.Equal(native + bytes, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
         Assert.All(bitmap.GetPixelSpan().ToArray(), value => Assert.Equal(0, value));
         var canvas = new SKCanvas(bitmap);
         bitmap.Dispose();
-        Assert.Equal(native + bytes, Compat.PdfCartonNativeBitmap.NativeBytes);
+        Assert.Equal(native + bytes, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
         canvas.Clear(SKColors.Red);
         canvas.Dispose();
-        Assert.Equal(native, Compat.PdfCartonNativeBitmap.NativeBytes);
+        Assert.Equal(native, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
 
         // The same with an image of the pixels, and a bitmap left to the collector.
         var image = ShareAndAbandon();
         Settle();
-        Assert.Equal(native + bytes, Compat.PdfCartonNativeBitmap.NativeBytes);
+        Assert.Equal(native + bytes, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
         Assert.Equal(new SKColor(0, 0, 255), ReadPixel(image, 3, 4));
         image.Dispose();
-        Assert.Equal(native, Compat.PdfCartonNativeBitmap.NativeBytes);
+        Assert.Equal(native, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
     }
 
     // Fresh native pixels read zero, as Skia's own allocation does, also
@@ -8380,7 +8380,7 @@ public sealed class DecodeFilterBitmapLifetimeTests
         var info = new SKImageInfo(100, 50, SKColorType.Bgra8888, SKAlphaType.Unpremul);
         for (var round = 0; round < 8; round++)
         {
-            using var bitmap = new Compat.PdfCartonNativeBitmap(info);
+            using var bitmap = new global::DripSharp.PdfCarton.Drawing.NativeBitmap(info);
             Assert.True(bitmap.GetPixelSpan().IndexOfAnyExcept((byte)0) < 0, $"round {round}");
             bitmap.Erase(SKColors.White);
         }
@@ -8392,14 +8392,14 @@ public sealed class DecodeFilterBitmapLifetimeTests
     public void NativeBitmapRejectsOversizedPixelBuffers()
     {
         Settle();
-        var live = Compat.PdfCartonNativeBitmap.LiveCount;
-        var bytes = Compat.PdfCartonNativeBitmap.OutstandingBytes;
-        var native = Compat.PdfCartonNativeBitmap.NativeBytes;
-        Assert.Throws<ArgumentException>(() => new Compat.PdfCartonNativeBitmap(
+        var live = global::DripSharp.PdfCarton.Drawing.NativeBitmap.LiveCount;
+        var bytes = global::DripSharp.PdfCarton.Drawing.NativeBitmap.OutstandingBytes;
+        var native = global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes;
+        Assert.Throws<ArgumentException>(() => new global::DripSharp.PdfCarton.Drawing.NativeBitmap(
             new SKImageInfo(32768, 65537, SKColorType.Gray8, SKAlphaType.Opaque)));
-        Assert.Throws<ArgumentException>(() => new Compat.PdfCartonNativeBitmap(
+        Assert.Throws<ArgumentException>(() => new global::DripSharp.PdfCarton.Drawing.NativeBitmap(
             new SKImageInfo(16384, 32769, SKColorType.Bgra8888, SKAlphaType.Unpremul)));
-        Assert.Equal(native, Compat.PdfCartonNativeBitmap.NativeBytes);
+        Assert.Equal(native, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
         AssertUnchanged(live, bytes, "oversized native bitmaps");
     }
 
@@ -8407,7 +8407,7 @@ public sealed class DecodeFilterBitmapLifetimeTests
         System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static SKImage ShareAndAbandon()
     {
-        var bitmap = new Compat.PdfCartonNativeBitmap(
+        var bitmap = new global::DripSharp.PdfCarton.Drawing.NativeBitmap(
             new SKImageInfo(120, 50, SKColorType.Bgra8888, SKAlphaType.Opaque));
         bitmap.Erase(new SKColor(0, 0, 255));
         bitmap.SetImmutable();
@@ -8426,7 +8426,7 @@ public sealed class DecodeFilterBitmapLifetimeTests
     private static void AbandonBitmaps(int count)
     {
         for (var index = 0; index < count; index++)
-            _ = new Compat.PdfCartonNativeBitmap(new SKImageInfo(64, 64, SKColorType.Gray8, SKAlphaType.Opaque));
+            _ = new global::DripSharp.PdfCarton.Drawing.NativeBitmap(new SKImageInfo(64, 64, SKColorType.Gray8, SKAlphaType.Opaque));
     }
 
     private static void Settle()
@@ -8533,9 +8533,9 @@ public sealed class ImagePixelLifetimeTests
 {
     private static readonly int[] Types =
     [
-        Compat.PdfCartonFontCompat.TYPE_INT_RGB, Compat.PdfCartonFontCompat.TYPE_INT_ARGB,
-        Compat.PdfCartonFontCompat.TYPE_BYTE_GRAY, Compat.PdfCartonFontCompat.TYPE_3BYTE_BGR,
-        Compat.PdfCartonFontCompat.TYPE_BYTE_BINARY,
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR,
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_BINARY,
     ];
 
     [Fact]
@@ -8570,20 +8570,20 @@ public sealed class ImagePixelLifetimeTests
     [Fact]
     public void GraphicsCopySurvivesCollectionOfOriginal()
     {
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(16, 16, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(16, 16, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
         var copy = CopyOfAbandonedGraphics(image);
         GC.Collect();
         GC.WaitForPendingFinalizers();
         GC.Collect();
-        copy.SetColor(new Compat.JavaColor(SKColors.Lime));
+        copy.SetColor(new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Lime));
         copy.FillRect(0, 0, 16, 16);
         Assert.Equal(SKColors.Lime, image.GetPixel(8, 8));
         copy.Dispose();
     }
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-    private static Compat.PdfCartonGraphics2D CopyOfAbandonedGraphics(PdfCartonImage image) =>
-        Compat.PdfCartonFontCompat.CreateGraphics(image).Create();
+    private static global::DripSharp.PdfCarton.Drawing.Graphics2D CopyOfAbandonedGraphics(PdfCartonImage image) =>
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(image).Create();
 
     // Drawn on a canvas that may record, an image goes through a copy of its
     // pixels, which stays counted in NativeBytes while the recording keeps it.
@@ -8592,15 +8592,15 @@ public sealed class ImagePixelLifetimeTests
     {
         GC.Collect();
         GC.WaitForPendingFinalizers();
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(40, 30, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(40, 30, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         image.Erase(SKColors.Red);
-        var native = Compat.PdfCartonNativeBitmap.NativeBytes;
+        var native = global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes;
         using var recorder = new SKPictureRecorder();
         var canvas = recorder.BeginRecording(new SKRect(0, 0, 40, 30));
-        using (var graphics = new Compat.PdfCartonGraphics2D(canvas))
+        using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(canvas))
             graphics.DrawImage(image, 0, 0, null);
         var picture = recorder.EndRecording();
-        Assert.Equal(native + 40L * 30 * 4, Compat.PdfCartonNativeBitmap.NativeBytes);
+        Assert.Equal(native + 40L * 30 * 4, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
         using (var target = new SKBitmap(new SKImageInfo(40, 30, SKColorType.Bgra8888, SKAlphaType.Premul)))
         using (var playback = new SKCanvas(target))
         {
@@ -8608,7 +8608,7 @@ public sealed class ImagePixelLifetimeTests
             Assert.Equal(SKColors.Red, target.GetPixel(20, 15));
         }
         picture.Dispose();
-        Assert.Equal(native, Compat.PdfCartonNativeBitmap.NativeBytes);
+        Assert.Equal(native, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
     }
 
     // A decoded image drawn by compat leaves no native pixels and nothing
@@ -8617,12 +8617,12 @@ public sealed class ImagePixelLifetimeTests
     public void DrawnDecodedImagesLeaveNoNativePixels()
     {
         GC.Collect();
-        var native = Compat.PdfCartonNativeBitmap.NativeBytes;
-        var target = Compat.PdfCartonFontCompat.CreateBitmap(64, 64, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
+        var native = global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes;
+        var target = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(64, 64, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
         var references = new List<WeakReference>();
         for (var round = 0; round < 10; round++)
             references.Add(DrawDecoded(target));
-        Assert.Equal(native, Compat.PdfCartonNativeBitmap.NativeBytes);
+        Assert.Equal(native, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
         GC.Collect();
         Assert.All(references, reference => Assert.False(reference.IsAlive));
         Assert.Equal(new SKColor(0, 0, 255), target.GetPixel(10, 10));
@@ -8637,14 +8637,14 @@ public sealed class ImagePixelLifetimeTests
     public void DroppedLargeImagesLeaveOnlyTheLiveImageOnceCollected()
     {
         GC.Collect();
-        var native = Compat.PdfCartonNativeBitmap.NativeBytes;
-        var live = Compat.PdfCartonFontCompat.CreateBitmap(1024, 1024, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var native = global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes;
+        var live = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(1024, 1024, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         var livePixels = PixelsOf(live);
         var dropped = new List<WeakReference>();
         for (var index = 0; index < 100; index++)
         {
-            dropped.Add(Abandon(512, Compat.PdfCartonFontCompat.TYPE_INT_ARGB, disposeGraphics: true).Pixels);
-            Assert.Equal(native, Compat.PdfCartonNativeBitmap.NativeBytes);
+            dropped.Add(Abandon(512, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB, disposeGraphics: true).Pixels);
+            Assert.Equal(native, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
         }
         GC.Collect();
         Assert.All(dropped, reference => Assert.False(reference.IsAlive));
@@ -8655,13 +8655,13 @@ public sealed class ImagePixelLifetimeTests
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static (WeakReference Image, WeakReference Pixels) Abandon(int size, int type, bool disposeGraphics)
     {
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(size, size, type);
-        var graphics = Compat.PdfCartonFontCompat.CreateGraphics(image);
-        graphics.SetColor(new Compat.JavaColor(SKColors.Red));
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(size, size, type);
+        var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(image);
+        graphics.SetColor(new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red));
         graphics.FillRect(0, 0, size / 2, size / 2);
         if (disposeGraphics) graphics.Dispose();
-        _ = Compat.PdfCartonFontCompat.GetRaster(image);
-        _ = Compat.PdfCartonFontCompat.GetRgb(image, 1, 1);
+        _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
+        _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, 1, 1);
         return (new WeakReference(image), PixelsOf(image));
     }
 
@@ -8671,8 +8671,8 @@ public sealed class ImagePixelLifetimeTests
         using var bitmap = new SKBitmap(new SKImageInfo(32, 32, SKColorType.Bgra8888, SKAlphaType.Opaque));
         bitmap.Erase(SKColors.Blue);
         using var data = bitmap.Encode(SKEncodedImageFormat.Png, 100);
-        var decoded = Compat.PdfCartonFontCompat.DecodeImage(data.ToArray());
-        using (var graphics = Compat.PdfCartonFontCompat.CreateGraphics(target))
+        var decoded = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DecodeImage(data.ToArray());
+        using (var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(target))
             graphics.DrawImage(decoded, 0, 0, null);
         return PixelsOf(decoded);
     }
@@ -8716,10 +8716,10 @@ public sealed class ImageCodecAdapterTests
     [Fact]
     public void Jbig2ImagesRenderTheirPixelsWhenDrawn()
     {
-        var image = Compat.PdfCartonImageCodecs.Decode("JBIG2", MixedPage());
-        var canvas = Compat.PdfCartonFontCompat.CreateBitmap(
-            67, 20, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
-        using (var graphics = Compat.PdfCartonFontCompat.CreateGraphics(canvas))
+        var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JBIG2", MixedPage());
+        var canvas = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            67, 20, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
+        using (var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(canvas))
             graphics.DrawImage(image, 0, 0, (object)null!);
 
         foreach (var (x, y, white) in new[]
@@ -8729,7 +8729,7 @@ public sealed class ImageCodecAdapterTests
                  })
         {
             Assert.Equal(white ? -1 : unchecked((int)0xff000000),
-                Compat.PdfCartonFontCompat.GetRgb(canvas, x, y));
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(canvas, x, y));
         }
     }
 
@@ -8743,10 +8743,10 @@ public sealed class ImageCodecAdapterTests
         WriteInt(data, 11, 2480);
         WriteInt(data, 15, 3508);
         const long packed = 310L * 3508;
-        _ = Compat.PdfCartonImageCodecs.Decode("JBIG2", data);
+        _ = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JBIG2", data);
 
         var before = GC.GetAllocatedBytesForCurrentThread();
-        var image = Compat.PdfCartonImageCodecs.Decode("JBIG2", data);
+        var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JBIG2", data);
         var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
 
         Assert.Equal((2480, 3508), (image.Width, image.Height));
@@ -8761,7 +8761,7 @@ public sealed class ImageCodecAdapterTests
     {
         var data = DecodeFilterBitmapLifetimeTests.Jpx(256, 256, alpha: true);
         // The decoder reads this cdef box (whole-image alpha) once rewritten.
-        var rewritten = Compat.JpxChannelDefinitions.Normalize(data);
+        var rewritten = global::DripSharp.PdfCarton.Imaging.JpxChannelDefinitions.Normalize(data);
         const long buffer = 256L * 256 * sizeof(int);
         const long raster = 256L * 256 * 4;
         var decoder = Allocated(() =>
@@ -8771,7 +8771,7 @@ public sealed class ImageCodecAdapterTests
         });
         var adapter = Allocated(() =>
         {
-            var image = Compat.PdfCartonImageCodecs.Decode("JPX", data);
+            var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", data);
         });
 
         Assert.True(adapter - decoder < raster + buffer * 3 / 2,
@@ -8848,9 +8848,9 @@ public sealed class ImageCodecAdapterTests
         Assert.Equal(container ? new byte[] { 0, 0, 0, 12, 0x6A, 0x50 } : [0xFF, 0x4F], data.Take(container ? 6 : 2));
         int[] Decoded(byte[] jpx)
         {
-            var image = Compat.PdfCartonImageCodecs.Decode("JPX", jpx);
+            var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", jpx);
             Assert.Equal((width, height), (image.Width, image.Height));
-            return Compat.PdfCartonFontCompat.GetRaster(image).GetSamples(0, 0, width, height, 0, null);
+            return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetSamples(0, 0, width, height, 0, null);
         }
         Assert.Equal(samples, Decoded(data));
 
@@ -8936,8 +8936,8 @@ public sealed class ImageCodecAdapterTests
             null, parameters);
         int[] Decoded(byte[] jpx)
         {
-            var image = Compat.PdfCartonImageCodecs.Decode("JPX", jpx);
-            return Compat.PdfCartonFontCompat.GetRaster(image).GetSamples(0, 0, size, size, 0, null);
+            var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", jpx);
+            return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetSamples(0, 0, size, size, 0, null);
         }
         Assert.Equal(samples, Decoded(data));
 
@@ -9015,9 +9015,9 @@ public sealed class ImageCodecAdapterTests
         }
         Assert.True(sots > 2, "The test needs tiles with several tile-parts.");
 
-        var image = Compat.PdfCartonImageCodecs.Decode("JPX", output.ToArray());
+        var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", output.ToArray());
         Assert.Equal((width, height), (image.Width, image.Height));
-        Assert.Equal(samples, Compat.PdfCartonFontCompat.GetRaster(image).GetSamples(0, 0, width, height, 0, null));
+        Assert.Equal(samples, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetSamples(0, 0, width, height, 0, null));
     }
 
     // Gray and RGB JPX images use the shared standard colour spaces, as the
@@ -9030,17 +9030,17 @@ public sealed class ImageCodecAdapterTests
             samples[index] = (index * 5 & 255) - 128;
         var grayData = CoreJ2K.J2kImage.ToBytes(
             new CoreJ2K.Util.InterleavedImageSource(16, 8, 1, 8, new bool[1], [samples]));
-        var gray = Compat.PdfCartonImageCodecs.Decode("JPX", grayData);
+        var gray = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", grayData);
         {
             Assert.Same(
-                Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_GRAY),
-                Compat.PdfCartonFontCompat.GetColorModel(gray).ColorSpace);
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(gray).ColorSpace);
         }
-        var rgb = Compat.PdfCartonImageCodecs.Decode(
+        var rgb = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode(
             "JPX", DecodeFilterBitmapLifetimeTests.Jpx(16, 8, alpha: false));
         Assert.Same(
-            Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_sRGB),
-            Compat.PdfCartonFontCompat.GetColorModel(rgb).ColorSpace);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB),
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(rgb).ColorSpace);
     }
 
     // JBIG2Filter and JPXFilter read without rendering native pixels; only a
@@ -9051,33 +9051,33 @@ public sealed class ImageCodecAdapterTests
     {
         foreach (var (format, data, transparency) in new[]
                  {
-                     ("JBIG2", MixedPage(), Compat.PdfCartonTransparency.OPAQUE),
+                     ("JBIG2", MixedPage(), global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE),
                      ("JPEG2000", DecodeFilterBitmapLifetimeTests.Jpx(40, 24, alpha: false),
-                         Compat.PdfCartonTransparency.OPAQUE),
+                         global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE),
                      ("JPEG2000", DecodeFilterBitmapLifetimeTests.Jpx(40, 24, alpha: true),
-                         Compat.PdfCartonTransparency.TRANSLUCENT),
+                         global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT),
                  })
         {
             foreach (var subsampling in new[] { 1, 2 })
             {
                 // The filters call the public Read, then read the raster and size.
                 var image = Reader(format, data).Read(0, Subsampled(subsampling));
-                Assert.True(Compat.PdfCartonFontCompat.IsNativePending(image));
-                Assert.Equal(transparency, Compat.PdfCartonFontCompat.GetTransparency(image));
-                var raster = Compat.PdfCartonFontCompat.GetRaster(image);
+                Assert.True(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsNativePending(image));
+                Assert.Equal(transparency, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image));
+                var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
                 _ = raster.GetPixels(0, 0, raster.Width, raster.Height, (int[]?)null);
-                var (width, height) = (Compat.PdfCartonFontCompat.GetImageWidth(image),
-                    Compat.PdfCartonFontCompat.GetImageHeight(image));
+                var (width, height) = (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
+                    global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image));
                 Assert.Equal((raster.Width, raster.Height), (width, height));
-                Assert.True(Compat.PdfCartonFontCompat.IsNativePending(image));
+                Assert.True(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsNativePending(image));
 
-                var canvas = Compat.PdfCartonFontCompat.CreateBitmap(
-                    width, height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-                using (var graphics = Compat.PdfCartonFontCompat.CreateGraphics(canvas))
+                var canvas = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                    width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+                using (var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(canvas))
                     graphics.DrawImage(image, 0, 0, (object)null!);
-                Assert.False(Compat.PdfCartonFontCompat.IsNativePending(image));
-                Assert.Equal(transparency, Compat.PdfCartonFontCompat.GetTransparency(image));
-                if (transparency == Compat.PdfCartonTransparency.OPAQUE)
+                Assert.False(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsNativePending(image));
+                Assert.Equal(transparency, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image));
+                if (transparency == global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE)
                     Assert.Equal(image.GetPixel(image.Width - 1, 1),
                         canvas.GetPixel(image.Width - 1, 1));
             }
@@ -9094,7 +9094,7 @@ public sealed class ImageCodecAdapterTests
     {
         var data = DecodeFilterBitmapLifetimeTests.Jpx(40, 24, alpha: true, binaryAlpha: true);
         var image = Reader("JPEG2000", data).ReadDeferred(0, Subsampled(1));
-            Assert.Equal(Compat.PdfCartonTransparency.TRANSLUCENT, Compat.PdfCartonFontCompat.GetTransparency(image));
+            Assert.Equal(global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image));
 
         var stream = new COSStream();
         using (var output = stream.CreateRawOutputStream())
@@ -9109,7 +9109,7 @@ public sealed class ImageCodecAdapterTests
         Assert.Equal(40 * 24 * 3, decoded.Length);
         for (var index = 0; index < 40 * 24; index++)
             Assert.Equal(index % 3 == 0 ? 0 : 255,
-                Compat.PdfCartonFontCompat.GetRgb(smask, index % 40, index / 40) & 0xff);
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(smask, index % 40, index / 40) & 0xff);
     }
 
     // An opacity channel with the whole-image association (0), which is how
@@ -9133,7 +9133,7 @@ public sealed class ImageCodecAdapterTests
         var result = new JPXFilter().Decode(encoded, decoded, stream, 0);
         var smask = result.GetJPXSMask();
         Assert.NotNull(smask);
-        var alpha = Compat.PdfCartonFontCompat.GetRaster(smask)
+        var alpha = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(smask)
             .GetSamples(0, 0, width, height, 0, null);
         var colour = decoded.ToArray();
         Assert.Equal(width * height * 3, colour.Length);
@@ -9161,14 +9161,14 @@ public sealed class ImageCodecAdapterTests
     {
         const int width = 8, height = 4;
         var (data, gray, alpha) = GrayWithAlphaJpx();
-        var image = Compat.PdfCartonImageCodecs.Decode("JPX", data);
+        var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", data);
         {
-            var model = Compat.PdfCartonFontCompat.GetColorModel(image);
+            var model = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image);
             Assert.Same(
-                Compat.PdfCartonFontCompat.GetColorSpace(Compat.JavaColorSpace.CS_GRAY),
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY),
                 model.ColorSpace);
-            Assert.Equal(Compat.PdfCartonTransparency.TRANSLUCENT, Compat.PdfCartonFontCompat.GetTransparency(image));
-            var raster = Compat.PdfCartonFontCompat.GetRaster(image);
+            Assert.Equal(global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image));
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
             Assert.Equal(2, raster.NumberOfBands);
             Assert.Equal(gray, raster.GetSamples(0, 0, width, height, 0, null));
             Assert.Equal(alpha, raster.GetSamples(0, 0, width, height, 1, null));
@@ -9181,7 +9181,7 @@ public sealed class ImageCodecAdapterTests
         ];
         var (colour, smask, colourSpace, _) = DecodeJpxFilter(data, smaskInData: true);
         Assert.NotNull(smask);
-        Assert.Equal(alpha, Compat.PdfCartonFontCompat.GetRaster(smask!)
+        Assert.Equal(alpha, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(smask!)
             .GetSamples(0, 0, width, height, 0, null));
         Assert.Equal(3, colourSpace.GetNumberOfComponents());
         Assert.Equal(overBlack.SelectMany(value => new[] { value, value, value }).ToArray(), colour);
@@ -9211,19 +9211,19 @@ public sealed class ImageCodecAdapterTests
                 (4, CoreJ2K.j2k.fileformat.metadata.ChannelType.Opacity, 0)]);
         var enumCs = BoxOffset(data, "colr") + 11;
         WriteInt(data, enumCs, 12);
-        var image = Compat.PdfCartonImageCodecs.Decode("JPX", data);
+        var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", data);
         {
-            var model = Compat.PdfCartonFontCompat.GetColorModel(image);
-            Assert.Equal(Compat.JavaColorSpace.TYPE_CMYK, model.ColorSpace.Type);
-            Assert.Equal(Compat.PdfCartonTransparency.TRANSLUCENT, Compat.PdfCartonFontCompat.GetTransparency(image));
-            var raster = Compat.PdfCartonFontCompat.GetRaster(image);
+            var model = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image);
+            Assert.Equal(global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_CMYK, model.ColorSpace.Type);
+            Assert.Equal(global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image));
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
             Assert.Equal(5, raster.NumberOfBands);
             for (var component = 0; component < 5; component++)
                 Assert.Equal(samples[component], raster.GetSamples(0, 0, 8, 4, component, null));
         }
         var (colour3, smask, colourSpace, _) = DecodeJpxFilter(data, smaskInData: true);
         Assert.NotNull(smask);
-        Assert.Equal(samples[4], Compat.PdfCartonFontCompat.GetRaster(smask!)
+        Assert.Equal(samples[4], global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(smask!)
             .GetSamples(0, 0, 8, 4, 0, null));
         Assert.Equal(3, colourSpace.GetNumberOfComponents());
         Assert.Equal(8 * 4 * 3, colour3.Length);
@@ -9242,16 +9242,16 @@ public sealed class ImageCodecAdapterTests
         const int width = 8, height = 4;
         var (data, palette) = PaletteJpx();
         var indexes = Enumerable.Range(0, width * height).Select(index => index & 3).ToArray();
-        var image = Compat.PdfCartonImageCodecs.Decode("JPX", data);
+        var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", data);
         {
-            var model = Compat.PdfCartonFontCompat.GetColorModel(image);
+            var model = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image);
             Assert.Equal(8, model.PixelSize);
             Assert.Equal(3, model.ColorSpace.NumberOfComponents);
-            Assert.Equal(Compat.PdfCartonTransparency.OPAQUE, Compat.PdfCartonFontCompat.GetTransparency(image));
+            Assert.Equal(global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(image));
             Assert.Equal(
                 palette.Select(entry => new SKColor((byte)entry[0], (byte)entry[1], (byte)entry[2])),
                 model.Palette!);
-            var raster = Compat.PdfCartonFontCompat.GetRaster(image);
+            var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
             Assert.Equal(1, raster.NumberOfBands);
             Assert.Equal(indexes, raster.GetSamples(0, 0, width, height, 0, null));
         }
@@ -9361,11 +9361,11 @@ public sealed class ImageCodecAdapterTests
             data, Enumerable.Range(0, pixels).Select(index => index < 15 ? 0xff000000 : 0xff0d0d0d).ToArray());
 
         data = PaletteJpx(2, [[0], [77], [180], [255]], index => index & 3);
-        var image = Compat.PdfCartonImageCodecs.Decode("JPX", data);
+        var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", data);
             Assert.Equal(
                 new[] { new SKColor(0, 0, 0), new SKColor(85, 85, 85), new SKColor(170, 170, 170),
                         new SKColor(255, 255, 255) },
-                Compat.PdfCartonFontCompat.GetColorModel(image).Palette!);
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).Palette!);
         (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
         Assert.Equal(Enumerable.Repeat((byte)0x1b, 8), decoded);
         Assert.Equal(2, bitsPerComponent);
@@ -9391,22 +9391,22 @@ public sealed class ImageCodecAdapterTests
         // opaque, an opaque model without alpha.
         foreach (var (alpha, transparency) in new[]
                  {
-                     (new[] { 255, 128, 0, 64 }, Compat.PdfCartonTransparency.TRANSLUCENT),
-                     ([255, 0, 255, 0], Compat.PdfCartonTransparency.BITMASK),
-                     ([255, 255, 255, 255], Compat.PdfCartonTransparency.OPAQUE)
+                     (new[] { 255, 128, 0, 64 }, global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT),
+                     ([255, 0, 255, 0], global::DripSharp.PdfCarton.Drawing.Transparency.BITMASK),
+                     ([255, 255, 255, 255], global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE)
                  })
         {
             data = PaletteJpx(8, rgb.Select((entry, e) => entry.Append(alpha[e]).ToArray()).ToArray(), index => index & 3);
-            var palette = Compat.PdfCartonImageCodecs.Decode("JPX", data);
-            var model = Compat.PdfCartonFontCompat.GetColorModel(palette);
+            var palette = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", data);
+            var model = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(palette);
             Assert.Equal(transparency, model.Transparency);
-            Assert.Equal(transparency != Compat.PdfCartonTransparency.OPAQUE, model.HasAlpha);
+            Assert.Equal(transparency != global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE, model.HasAlpha);
             Assert.Equal(alpha.Select(value => (byte)value), model.Palette!.Select(color => color.Alpha));
-            Assert.Null(Compat.PdfCartonFontCompat.GetAlphaRaster(palette));
+            Assert.Null(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetAlphaRaster(palette));
             (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
             Assert.Equal(twoBit.Select(index => (byte)index), decoded);
             Assert.Equal(3, colourSpace.GetNumberOfComponents());
-            if (transparency == Compat.PdfCartonTransparency.TRANSLUCENT)
+            if (transparency == global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT)
                 Assert.ThrowsAny<Exception>(() => DecodeJpxFilter(data, true));
             else
                 Assert.Equal(twoBit.Select(index => (byte)index), DecodeJpxFilter(data, true).Decoded);
@@ -9416,11 +9416,11 @@ public sealed class ImageCodecAdapterTests
         data = PaletteJpx(
             8, [[0x1234, 0xAB00, 0x00FF], [0xFF01, 0x0180, 0x7F7F], [0, 0, 0], [65535, 65535, 65535]],
             index => index & 3, columnBits: 16);
-        var wideEntries = Compat.PdfCartonImageCodecs.Decode("JPX", data);
+        var wideEntries = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", data);
         Assert.Equal(
             new[] { new SKColor(0x34, 0x00, 0xff), new SKColor(0x01, 0x80, 0x7f), new SKColor(0, 0, 0),
                     new SKColor(0xff, 0xff, 0xff) },
-            Compat.PdfCartonFontCompat.GetColorModel(wideEntries).Palette!);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(wideEntries).Palette!);
         Assert.Equal(twoBit.Select(index => (byte)index), DecodeJpxFilter(data, false).Decoded);
     }
 
@@ -9448,8 +9448,8 @@ public sealed class ImageCodecAdapterTests
                      ("extra cmap entry", PaletteJpx(8, rgb, index => index & 3, cmap: [0, 1, 2, 1]), inOrder)
                  })
         {
-            var image = Compat.PdfCartonImageCodecs.Decode("JPX", data);
-                Assert.True(palette.SequenceEqual(Compat.PdfCartonFontCompat.GetColorModel(image).Palette!), name);
+            var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", data);
+                Assert.True(palette.SequenceEqual(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).Palette!), name);
             var (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
             Assert.True(indexes.SequenceEqual(decoded), name);
             Assert.Equal(8, bitsPerComponent);
@@ -9513,7 +9513,7 @@ public sealed class ImageCodecAdapterTests
             Assert.Equal((8, 4), (actual.Width, actual.Height));
             var pixels = new uint[32];
             for (var index = 0; index < pixels.Length; index++)
-                pixels[index] = unchecked((uint)Compat.PdfCartonFontCompat.GetRgb(actual, index % 8, index / 8));
+                pixels[index] = unchecked((uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(actual, index % 8, index / 8));
             Assert.True(expected.SequenceEqual(pixels),
                 $"{label}: expected {string.Join(" ", expected.Select(value => value.ToString("x8")))}, " +
                 $"got {string.Join(" ", pixels.Select(value => value.ToString("x8")))}.");
@@ -9664,7 +9664,7 @@ public sealed class ImageCodecAdapterTests
                      DecodeFilterBitmapLifetimeTests.Jpx(8, 4, alpha: false),
                      DecodeFilterBitmapLifetimeTests.Jpx(8, 4, alpha: false, codestream: true),
                  })
-            Assert.Same(data, Compat.JpxChannelDefinitions.Normalize(data));
+            Assert.Same(data, global::DripSharp.PdfCarton.Imaging.JpxChannelDefinitions.Normalize(data));
     }
 
     // Box layouts the encoder does not write: an extended-length jp2h box is
@@ -9683,13 +9683,13 @@ public sealed class ImageCodecAdapterTests
         var (unlisted, _) = JpxWithChannels(4, [(0, colour, 1), (1, colour, 2), (2, colour, 3)]);
         foreach (var data in new[] { wholeImage, unlisted })
         {
-            var rewritten = Compat.JpxChannelDefinitions.Normalize(data);
+            var rewritten = global::DripSharp.PdfCarton.Imaging.JpxChannelDefinitions.Normalize(data);
             Assert.NotSame(data, rewritten);
             Assert.Equal(
                 ExtendedHeaderBox(rewritten),
-                Compat.JpxChannelDefinitions.Normalize(ExtendedHeaderBox(data)));
+                global::DripSharp.PdfCarton.Imaging.JpxChannelDefinitions.Normalize(ExtendedHeaderBox(data)));
         }
-        Assert.Equal(unlisted.Length + 6, Compat.JpxChannelDefinitions.Normalize(unlisted).Length);
+        Assert.Equal(unlisted.Length + 6, global::DripSharp.PdfCarton.Imaging.JpxChannelDefinitions.Normalize(unlisted).Length);
 
         var cdef = BoxOffset(wholeImage, "cdef");
         var palette = (byte[])wholeImage.Clone();
@@ -9702,13 +9702,13 @@ public sealed class ImageCodecAdapterTests
                      palette, pastParent, extendedTruncated,
                      wholeImage[..(cdef + 4)], wholeImage[..(cdef + 12)], wholeImage[..(cdef + 20)],
                  })
-            Assert.Same(data, Compat.JpxChannelDefinitions.Normalize(data));
+            Assert.Same(data, global::DripSharp.PdfCarton.Imaging.JpxChannelDefinitions.Normalize(data));
     }
 
     private static void AssertDecodesInOrder(string name, byte[] data, int[][] samples, int[] expected)
     {
-        var image = Compat.PdfCartonImageCodecs.Decode("JPX", data);
-        var raster = Compat.PdfCartonFontCompat.GetRaster(image);
+        var image = global::DripSharp.PdfCarton.Imaging.ImageCodecs.Decode("JPX", data);
+        var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
         for (var component = 0; component < expected.Length; component++)
             Assert.True(
                 samples[expected[component]].SequenceEqual(
@@ -9785,18 +9785,18 @@ public sealed class ImageCodecAdapterTests
             {
                 var expected = Reader(format, data).ReadDeferred(0, Subsampled(subsampling));
                 var image = Reader(format, data).Read(0, Subsampled(subsampling));
-                Assert.True(Compat.PdfCartonFontCompat.IsNativePending(image));
+                Assert.True(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsNativePending(image));
                 using var target = new SKBitmap(image.Width, image.Height);
                 // Reading the size renders nothing; reading the pixels does.
-                Assert.True(Compat.PdfCartonFontCompat.IsNativePending(image));
+                Assert.True(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsNativePending(image));
                 using (var canvas = new SKCanvas(target))
                 using (var pixels = image.ToSKBitmap())
                 using (var skImage = SKImage.FromBitmap(pixels))
                     canvas.DrawImage(skImage, 0, 0, SKSamplingOptions.Default, null);
-                Assert.False(Compat.PdfCartonFontCompat.IsNativePending(image));
+                Assert.False(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsNativePending(image));
                 foreach (var (x, y) in new[] { (0, 0), (image.Width - 1, 1), (image.Width / 2, image.Height - 1) })
                 {
-                    var color = unchecked((uint)Compat.PdfCartonFontCompat.GetRgb(expected, x, y));
+                    var color = unchecked((uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(expected, x, y));
                     Assert.Equal(color, (uint)image.GetPixel(x, y));
                     Assert.Equal(color, (uint)target.GetPixel(x, y));
                 }
@@ -9804,16 +9804,16 @@ public sealed class ImageCodecAdapterTests
         }
     }
 
-    private static Compat.JavaImageReader Reader(string format, byte[] data)
+    private static global::DripSharp.PdfCarton.Imaging.ImageReader Reader(string format, byte[] data)
     {
-        var reader = DripSharp.PdfCarton.Filter.Filter.FindImageReader(format, "codec missing");
-        reader.SetInput(new Compat.JavaImageInputStream(new MemoryStream(data)));
+        var reader = DripSharp.PdfCarton.Filters.Filter.FindImageReader(format, "codec missing");
+        reader.SetInput(new global::DripSharp.PdfCarton.Imaging.ImageInputStream(new MemoryStream(data)));
         return reader;
     }
 
-    private static Compat.JavaImageReadParam Subsampled(int subsampling)
+    private static global::DripSharp.PdfCarton.Imaging.ImageReadParam Subsampled(int subsampling)
     {
-        var parameters = new Compat.JavaImageReadParam();
+        var parameters = new global::DripSharp.PdfCarton.Imaging.ImageReadParam();
         parameters.SetSourceSubsampling(subsampling, subsampling, 0, 0);
         return parameters;
     }
@@ -9870,11 +9870,11 @@ public sealed class ImageReadParameterTests
         {
             var source = Reader(format, data).ReadDeferred(0, null);
             var (width, height) = (source.Width, source.Height);
-            var image = Compat.JavaImageReader.ApplyReadParameters(
+            var image = global::DripSharp.PdfCarton.Imaging.ImageReader.ApplyReadParameters(
                 source, Parameters(new SKRectI(0, 0, width, height), 1, 1, 0, 0));
             Assert.True(ReferenceEquals(source, image), name);
             // A region past the image bounds is clipped to them.
-            Assert.True(ReferenceEquals(image, Compat.JavaImageReader.ApplyReadParameters(
+            Assert.True(ReferenceEquals(image, global::DripSharp.PdfCarton.Imaging.ImageReader.ApplyReadParameters(
                 image, Parameters(new SKRectI(-3, -2, width + 5, height + 1), 1, 1, 0, 0))), name);
         }
     }
@@ -9887,8 +9887,8 @@ public sealed class ImageReadParameterTests
             var full = Reader(format, data).ReadDeferred(0, null);
             var (width, height) = (full.Width, full.Height);
             var colorType = full.ColorType;
-            var bands = Compat.PdfCartonFontCompat.GetRaster(full).NumberOfBands;
-            var managed = Compat.PdfCartonFontCompat.IsNativePending(full);
+            var bands = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(full).NumberOfBands;
+            var managed = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsNativePending(full);
             foreach (var (region, periodX, periodY, offsetX, offsetY) in new[]
                      {
                          (new SKRectI(3, 2, width - 5, height - 3), 1, 1, 0, 0),
@@ -9905,19 +9905,19 @@ public sealed class ImageReadParameterTests
                      (region.Height - offsetY + periodY - 1) / periodY),
                     (image.Width, image.Height));
                 Assert.Equal(colorType, image.ColorType);
-                Assert.Equal(managed, Compat.PdfCartonFontCompat.IsNativePending(image));
+                Assert.Equal(managed, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsNativePending(image));
                 Assert.Equal(
-                    Compat.PdfCartonFontCompat.GetImageType(full),
-                    Compat.PdfCartonFontCompat.GetImageType(image));
-                Assert.Equal(bands, Compat.PdfCartonFontCompat.GetRaster(image).NumberOfBands);
+                    global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(full),
+                    global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(image));
+                Assert.Equal(bands, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).NumberOfBands);
                 for (var y = 0; y < image.Height; y++)
                     for (var x = 0; x < image.Width; x++)
                         Assert.True(
-                            Compat.PdfCartonFontCompat.GetRgb(
+                            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(
                                 full,
                                 region.Left + offsetX + x * periodX,
                                 region.Top + offsetY + y * periodY) ==
-                            Compat.PdfCartonFontCompat.GetRgb(image, x, y),
+                            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(image, x, y),
                             $"{label} at ({x}, {y})");
             }
         }
@@ -9980,22 +9980,22 @@ public sealed class ImageReadParameterTests
                 Assert.Equal(gray, raw.GetPixel(x, y, sample)[0]);
                 Assert.Equal(
                     0xff000000u | (uint)gray << 16 | (uint)gray << 8 | gray,
-                    unchecked((uint)Compat.PdfCartonFontCompat.GetRgb(rgb, x, y)));
+                    unchecked((uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rgb, x, y)));
             }
         }
     }
 
-    private static Compat.JavaImageReader Reader(string format, byte[] data)
+    private static global::DripSharp.PdfCarton.Imaging.ImageReader Reader(string format, byte[] data)
     {
-        var reader = DripSharp.PdfCarton.Filter.Filter.FindImageReader(format, "codec missing");
-        reader.SetInput(new Compat.JavaImageInputStream(new MemoryStream(data)));
+        var reader = DripSharp.PdfCarton.Filters.Filter.FindImageReader(format, "codec missing");
+        reader.SetInput(new global::DripSharp.PdfCarton.Imaging.ImageInputStream(new MemoryStream(data)));
         return reader;
     }
 
-    private static Compat.JavaImageReadParam Parameters(
+    private static global::DripSharp.PdfCarton.Imaging.ImageReadParam Parameters(
         SKRectI region, int periodX, int periodY, int offsetX, int offsetY)
     {
-        var parameters = new Compat.JavaImageReadParam();
+        var parameters = new global::DripSharp.PdfCarton.Imaging.ImageReadParam();
         parameters.SetSourceSubsampling(periodX, periodY, offsetX, offsetY);
         parameters.SetSourceRegion(region);
         return parameters;
@@ -10056,7 +10056,7 @@ public sealed class ImageReaderSizeTests
     {
         foreach (var (name, data, width, height, colorSpace) in Jpegs())
         {
-            var decodes = Compat.JavaImageReader.DecodesOnCurrentThread;
+            var decodes = global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread;
             var reader = Reader("JPEG", data);
             Assert.Equal((width, height), (reader.GetWidth(0), reader.GetHeight(0)));
             using (var document = new PDDocument())
@@ -10066,12 +10066,12 @@ public sealed class ImageReaderSizeTests
                 // The upstream PDDeviceCMYKTest replaces PDDeviceCMYK.INSTANCE with a subclass.
                 Assert.IsAssignableFrom(colorSpace, image.GetColorSpace());
             }
-            Assert.True(decodes == Compat.JavaImageReader.DecodesOnCurrentThread, $"{name} decoded pixels.");
+            Assert.True(decodes == global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread, $"{name} decoded pixels.");
 
             // The decoded image has the header's size.
             var decoded = reader.ReadDeferred(0, null);
             Assert.Equal((width, height), (decoded.Width, decoded.Height));
-            Assert.Equal(decodes + 1, Compat.JavaImageReader.DecodesOnCurrentThread);
+            Assert.Equal(decodes + 1, global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread);
         }
 
         using var codec = SKCodec.Create(new MemoryStream(Jpegs()[4].Data));
@@ -10083,10 +10083,10 @@ public sealed class ImageReaderSizeTests
     public void TwelveBitJpegSizeComesFromTheHeader()
     {
         var data = Convert.FromBase64String(TwelveBitJpeg);
-        var decodes = Compat.JavaImageReader.DecodesOnCurrentThread;
+        var decodes = global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread;
         var reader = Reader("JPEG", data);
         Assert.Equal((11, 5), (reader.GetWidth(0), reader.GetHeight(0)));
-        Assert.Equal(decodes, Compat.JavaImageReader.DecodesOnCurrentThread);
+        Assert.Equal(decodes, global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread);
     }
 
     [Fact]
@@ -10105,11 +10105,11 @@ public sealed class ImageReaderSizeTests
             stream.SetItem(COSName.Filter, COSName.JpxDecode);
             using var encoded = stream.CreateRawInputStream();
             using var decoded = new MemoryStream();
-            var decodes = Compat.JavaImageReader.DecodesOnCurrentThread;
+            var decodes = global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread;
             var result = new JPXFilter().Decode(encoded, decoded, stream, 0);
             var smask = result.GetJPXSMask();
-            Assert.True(decodes + 1 == Compat.JavaImageReader.DecodesOnCurrentThread,
-                $"{name}: {Compat.JavaImageReader.DecodesOnCurrentThread - decodes} decodes.");
+            Assert.True(decodes + 1 == global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread,
+                $"{name}: {DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread - decodes} decodes.");
             Assert.Equal(40, result.GetParameters().GetInt(COSName.Width));
             Assert.Equal(24, result.GetParameters().GetInt(COSName.Height));
             Assert.Equal(40 * 24 * bands, decoded.Length);
@@ -10128,22 +10128,22 @@ public sealed class ImageReaderSizeTests
         foreach (var codestream in new[] { false, true })
         {
             var reader = Reader("JPEG2000", DecodeFilterBitmapLifetimeTests.Jpx(40, 24, alpha: false, codestream: codestream));
-            var decodes = Compat.JavaImageReader.DecodesOnCurrentThread;
+            var decodes = global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread;
             Assert.Equal((40, 24), (reader.GetWidth(0), reader.GetHeight(0)));
-            Assert.Equal(decodes, Compat.JavaImageReader.DecodesOnCurrentThread);
-            var parameters = new Compat.JavaImageReadParam();
+            Assert.Equal(decodes, global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread);
+            var parameters = new global::DripSharp.PdfCarton.Imaging.ImageReadParam();
             parameters.SetSourceSubsampling(2, 2, 0, 0);
             var image = reader.ReadDeferred(0, parameters);
             Assert.Equal((20, 12), (image.Width, image.Height));
             Assert.Equal((40, 24), (reader.GetWidth(0), reader.GetHeight(0)));
-            Assert.Equal(decodes + 1, Compat.JavaImageReader.DecodesOnCurrentThread);
+            Assert.Equal(decodes + 1, global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread);
 
-            reader.SetInput(new Compat.JavaImageInputStream(new MemoryStream(
+            reader.SetInput(new global::DripSharp.PdfCarton.Imaging.ImageInputStream(new MemoryStream(
                 DecodeFilterBitmapLifetimeTests.Jpx(17, 9, alpha: true, codestream: codestream))));
             Assert.Equal((17, 9), (reader.GetWidth(0), reader.GetHeight(0)));
             var full = reader.ReadDeferred(0, null);
             Assert.Equal((17, 9), (full.Width, full.Height));
-            Assert.Equal(decodes + 2, Compat.JavaImageReader.DecodesOnCurrentThread);
+            Assert.Equal(decodes + 2, global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread);
         }
 
         Assert.Throws<IOException>(() => Reader("JPEG2000", [0xff, 0x4f, 0xff, 0x51, 0, 2]).GetWidth(0));
@@ -10155,16 +10155,16 @@ public sealed class ImageReaderSizeTests
     public void ReaderRemembersTheDecodedSizeUntilItsInputChanges()
     {
         var reader = Reader("JBIG2", ImageCodecAdapterTests.MixedPage());
-        var decodes = Compat.JavaImageReader.DecodesOnCurrentThread;
+        var decodes = global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread;
         Assert.Equal((67, 20), (reader.GetWidth(0), reader.GetHeight(0)));
-        Assert.Equal(decodes + 1, Compat.JavaImageReader.DecodesOnCurrentThread);
+        Assert.Equal(decodes + 1, global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread);
         _ = reader.ReadDeferred(0, null);
         Assert.Equal((67, 20), (reader.GetWidth(0), reader.GetHeight(0)));
-        Assert.Equal(decodes + 2, Compat.JavaImageReader.DecodesOnCurrentThread);
+        Assert.Equal(decodes + 2, global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread);
 
-        reader.SetInput(new Compat.JavaImageInputStream(new MemoryStream(ImageCodecAdapterTests.MixedPage())));
+        reader.SetInput(new global::DripSharp.PdfCarton.Imaging.ImageInputStream(new MemoryStream(ImageCodecAdapterTests.MixedPage())));
         Assert.Equal((67, 20), (reader.GetWidth(0), reader.GetHeight(0)));
-        Assert.Equal(decodes + 3, Compat.JavaImageReader.DecodesOnCurrentThread);
+        Assert.Equal(decodes + 3, global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread);
 
         reader.SetInput(null);
         Assert.Throws<InvalidOperationException>(() => reader.GetWidth(0));
@@ -10184,10 +10184,10 @@ public sealed class ImageReaderSizeTests
         return [.. jpeg.AsSpan(0, 2), .. app1, .. jpeg.AsSpan(2)];
     }
 
-    private static Compat.JavaImageReader Reader(string format, byte[] data)
+    private static global::DripSharp.PdfCarton.Imaging.ImageReader Reader(string format, byte[] data)
     {
-        var reader = DripSharp.PdfCarton.Filter.Filter.FindImageReader(format, "codec missing");
-        reader.SetInput(new Compat.JavaImageInputStream(new MemoryStream(data)));
+        var reader = DripSharp.PdfCarton.Filters.Filter.FindImageReader(format, "codec missing");
+        reader.SetInput(new global::DripSharp.PdfCarton.Imaging.ImageInputStream(new MemoryStream(data)));
         return reader;
     }
 }
@@ -10206,11 +10206,11 @@ public sealed class BitmapDrawCopyTests
 {
     private static PdfCartonImage Page(int width, int height)
     {
-        var page = Compat.PdfCartonFontCompat.CreateBitmap(width, height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var page = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         var random = new Random(56);
         for (var y = 0; y < height; y++)
             for (var x = 0; x < width; x++)
-                Compat.PdfCartonFontCompat.SetRgb(page, x, y, random.Next() | (x % 7 == 0 ? 0x40 << 24 : unchecked((int)0xff000000)));
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(page, x, y, random.Next() | (x % 7 == 0 ? 0x40 << 24 : unchecked((int)0xff000000)));
         return page;
     }
 
@@ -10232,13 +10232,13 @@ public sealed class BitmapDrawCopyTests
         try
         {
             var address = pin.AddrOfPinnedObject();
-            using (var view = Compat.PdfCartonFontCompat.DrawableImage(page, raster))
+            using (var view = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DrawableImage(page, raster))
                 Assert.Equal(address, Pixels(view!));
             // A canvas that may record, or a source sharing the target's pixels, gets a copy.
-            using (var copy = Compat.PdfCartonFontCompat.DrawableImage(page, null))
+            using (var copy = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DrawableImage(page, null))
                 Assert.NotEqual(address, Pixels(copy!));
             using (var lease = page.Lease())
-            using (var copy = Compat.PdfCartonFontCompat.DrawableImage(page, lease.Bitmap))
+            using (var copy = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DrawableImage(page, lease.Bitmap))
                 Assert.NotEqual(address, Pixels(copy!));
         }
         finally
@@ -10248,15 +10248,15 @@ public sealed class BitmapDrawCopyTests
         using var plain = page.ToSKBitmap();
         using var subset = new SKBitmap();
         Assert.True(plain.ExtractSubset(subset, new SKRectI(10, 10, 60, 60)));
-        using (var copy = Compat.PdfCartonFontCompat.DrawableImage(subset, plain))
+        using (var copy = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DrawableImage(subset, plain))
             Assert.NotEqual(subset.GetPixels(), Pixels(copy!));
 
         // A subrect draw reads the live pixels: later writes show on the next draw.
         var target = new PdfCartonImage(new SKImageInfo(100, 100));
-        using var graphics = new Compat.PdfCartonGraphics2D(target);
+        using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(target);
         graphics.DrawImage(page, 0, 0, 100, 100, 1000, 1000, 1100, 1100, null);
-        Assert.Equal((uint)Compat.PdfCartonFontCompat.GetRgb(page, 1051, 1050), (uint)target.GetPixel(51, 50));
-        Compat.PdfCartonFontCompat.SetRgb(page, 1050, 1050, unchecked((int)0xff123456));
+        Assert.Equal((uint)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(page, 1051, 1050), (uint)target.GetPixel(51, 50));
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(page, 1050, 1050, unchecked((int)0xff123456));
         graphics.DrawImage(page, 0, 0, 100, 100, 1000, 1000, 1100, 1100, null);
         Assert.Equal(0xff123456u, (uint)target.GetPixel(50, 50));
     }
@@ -10264,9 +10264,9 @@ public sealed class BitmapDrawCopyTests
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static (SKImage Image, WeakReference Source) LiveImage(SKBitmap target)
     {
-        var source = Compat.PdfCartonFontCompat.CreateBitmap(64, 64, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var source = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(64, 64, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         source.Erase(SKColors.Red);
-        return (Compat.PdfCartonFontCompat.DrawableImage(source, target)!, new WeakReference(source.Storage));
+        return (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DrawableImage(source, target)!, new WeakReference(source.Storage));
     }
 
     private static void Collect()
@@ -10318,16 +10318,16 @@ public sealed class BitmapDrawCopyTests
         return data;
     }
 
-    private static void Configure(Compat.PdfCartonGraphics2D graphics, int hint, int transform)
+    private static void Configure(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics, int hint, int transform)
     {
-        graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-            Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_ON);
+        graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+            global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON);
         if (hint > 0)
-            graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_INTERPOLATION, hint switch
+            graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_INTERPOLATION, hint switch
             {
-                1 => Compat.PdfCartonRenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR,
-                2 => Compat.PdfCartonRenderingHints.VALUE_INTERPOLATION_BILINEAR,
-                _ => Compat.PdfCartonRenderingHints.VALUE_INTERPOLATION_BICUBIC,
+                1 => global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR,
+                2 => global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_BILINEAR,
+                _ => global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_BICUBIC,
             });
         graphics.SetTransform(transform switch
         {
@@ -10349,14 +10349,14 @@ public sealed class BitmapDrawCopyTests
         var live = new PdfCartonImage(info);
         using var copied = new SKBitmap(info);
         using var copiedCanvas = new SKCanvas(copied);
-        using (var liveGraphics = new Compat.PdfCartonGraphics2D(live))
-        using (var copiedGraphics = new Compat.PdfCartonGraphics2D(copiedCanvas))
+        using (var liveGraphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(live))
+        using (var copiedGraphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(copiedCanvas))
         {
             foreach (var graphics in new[] { liveGraphics, copiedGraphics })
             {
                 Configure(graphics, hint, transform);
                 graphics.DrawImage(page, 3, 5, 103, 95, 150, 100, 250, 190, null);
-                graphics.SetComposite(Compat.JavaAlphaComposite.GetInstance(Compat.JavaAlphaComposite.SRC_OVER, 0.6f));
+                graphics.SetComposite(global::DripSharp.PdfCarton.Drawing.AlphaComposite.GetInstance(global::DripSharp.PdfCarton.Drawing.AlphaComposite.SRC_OVER, 0.6f));
                 graphics.DrawImage(page, SKMatrix.CreateScaleTranslation(0.4f, 0.45f, 30.5f, 20.25f), null);
             }
         }
@@ -10385,7 +10385,7 @@ public sealed class BitmapDrawCopyTests
         {
             var actual = Page(300, 240);
             var expected = Page(300, 240);
-            using (var graphics = new Compat.PdfCartonGraphics2D(actual))
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(actual))
             {
                 Configure(graphics, hint, 0);
                 graphics.SetTransform(translation);
@@ -10469,17 +10469,17 @@ public sealed class RenderingBitmapLifetimeTests
         // most the paper's size at 144 DPI, which it leaves to the collector.
         var printable = new DripSharp.PdfCarton.Printing.PDFPrintable(
             document, DripSharp.PdfCarton.Printing.Scaling.ActualSize, false, 144);
-        var paper = Compat.PdfCartonFontCompat.CreateBitmap(
-            612, 792, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-        var format = new Compat.JavaPageFormat();
+        var paper = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            612, 792, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+        var format = new global::DripSharp.PdfCarton.Printing.PageFormat();
         var printRaster = (long)(format.GetWidth() * 2) * (long)(format.GetHeight() * 2) * 4;
         live = CompatPixels.LiveCount;
         bytes = CompatPixels.OutstandingBytes;
         foreach (var page in Pages)
         {
-            using (var graphics = Compat.PdfCartonFontCompat.CreateGraphics(paper))
+            using (var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(paper))
             {
-                Assert.Equal(Compat.JavaPrintConstants.PAGE_EXISTS,
+                Assert.Equal(global::DripSharp.PdfCarton.Printing.PrintConstants.PAGE_EXISTS,
                     printable.Print(graphics, format, page));
             }
             var left = CollectImageGarbage(bytes);
@@ -10531,14 +10531,14 @@ public sealed class RenderingBitmapLifetimeTests
     [Fact]
     public void ScaledImageCopiesHoldNoNativePixels()
     {
-        var source = Compat.PdfCartonFontCompat.CreateBitmap(
-            1000, 1000, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
-        var native = Compat.PdfCartonNativeBitmap.NativeBytes;
-        foreach (var hints in new[] { Compat.PdfCartonFontCompat.SCALE_SMOOTH, 0 })
+        var source = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            1000, 1000, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
+        var native = global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes;
+        foreach (var hints in new[] { global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SCALE_SMOOTH, 0 })
         {
             var large = Scaled(source, 400, hints);
             var small = Scaled(source, 40, hints);
-            Assert.Equal(native, Compat.PdfCartonNativeBitmap.NativeBytes);
+            Assert.Equal(native, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes);
             GC.Collect();
             Assert.False(large.IsAlive || small.IsAlive, $"hints {hints}");
         }
@@ -10546,7 +10546,7 @@ public sealed class RenderingBitmapLifetimeTests
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static WeakReference Scaled(PdfCartonImage source, int size, int hints) =>
-        new(Compat.PdfCartonFontCompat.ScaleImage(source, size, size, hints));
+        new(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ScaleImage(source, size, size, hints));
 
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static string RenderHash(PDFRenderer renderer, int page, ImageType type) =>
@@ -10639,8 +10639,8 @@ public sealed class RenderingBitmapLifetimeTests
     public void RenderPageToGraphicsLeavesCallerGraphicsUsable()
     {
         using var document = Loader.LoadPDF(Signed(Fixture()));
-        var canvas = Compat.PdfCartonFontCompat.CreateBitmap(
-            144, 144, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
+        var canvas = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            144, 144, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         var pinned = PinImages(document.GetPage(Images));
         Settle();
         var live = CompatPixels.LiveCount;
@@ -10657,7 +10657,7 @@ public sealed class RenderingBitmapLifetimeTests
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     private static void DrawIntoCallerGraphics(PDDocument document, int page, PdfCartonImage canvas)
     {
-        using var graphics = Compat.PdfCartonFontCompat.CreateGraphics(canvas);
+        using var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(canvas);
         new PDFRenderer(document).RenderPageToGraphics(page, graphics);
         if (page == OneMaskedFill) Assert.IsType<SoftMask>(graphics.GetPaint());
         Settle();
@@ -10688,8 +10688,8 @@ public sealed class RenderingBitmapLifetimeTests
         {
             var pageImage = renderer.getPageImage();
             Assert.NotSame(blended, pageImage);
-            Assert.Equal(Compat.PdfCartonFontCompat.TYPE_INT_ARGB,
-                Compat.PdfCartonFontCompat.GetImageType(pageImage));
+            Assert.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
+                global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(pageImage));
         }
     }
 
@@ -10714,7 +10714,7 @@ public sealed class RenderingBitmapLifetimeTests
             var renderer = new SamplingRenderer(document, int.MaxValue, null)
             {
                 Baseline = CompatPixels.OutstandingBytes,
-                NativeBaseline = Compat.PdfCartonNativeBitmap.NativeBytes,
+                NativeBaseline = global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes,
                 Collecting = collecting
             };
             _ = renderer.RenderImage(page, 2, ImageType.Rgb);
@@ -10787,7 +10787,7 @@ public sealed class RenderingBitmapLifetimeTests
                 Retained.Add(CompatPixels.OutstandingBytes - Baseline);
             }
             Peak = Math.Max(Peak, CompatPixels.OutstandingBytes - Baseline);
-            NativePeak = Math.Max(NativePeak, Compat.PdfCartonNativeBitmap.NativeBytes - NativeBaseline);
+            NativePeak = Math.Max(NativePeak, global::DripSharp.PdfCarton.Drawing.NativeBitmap.NativeBytes - NativeBaseline);
         }
 
         private sealed class Drawer(PageDrawerParameters parameters, SamplingRenderer owner)
@@ -11157,7 +11157,7 @@ public sealed class FourComponentJpegTests
         {
             for (var x = 0; x < 61; x += 8, index += 3)
             {
-                var actual = Compat.PdfCartonFontCompat.GetRgb(rgb, x, y);
+                var actual = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rgb, x, y);
                 for (var channel = 0; channel < 3; channel++)
                 {
                     var value = (actual >> (16 - channel * 8)) & 0xff;
@@ -11186,7 +11186,7 @@ public sealed class FourComponentJpegTests
                          (new SKRectI(5, 4, 61, 45), 3, 2, 2, 1),
                      })
             {
-                var parameters = new Compat.JavaImageReadParam();
+                var parameters = new global::DripSharp.PdfCarton.Imaging.ImageReadParam();
                 parameters.SetSourceSubsampling(periodX, periodY, offsetX, offsetY);
                 parameters.SetSourceRegion(region);
                 var selected = Reader(Fixture(fixture)).ReadRaster(0, parameters);
@@ -11209,10 +11209,10 @@ public sealed class FourComponentJpegTests
         }
     }
 
-    private static Compat.JavaImageReader Reader(byte[] data)
+    private static global::DripSharp.PdfCarton.Imaging.ImageReader Reader(byte[] data)
     {
-        var reader = DripSharp.PdfCarton.Filter.Filter.FindImageReader("JPEG", "codec missing");
-        reader.SetInput(new Compat.JavaImageInputStream(new MemoryStream(data)));
+        var reader = DripSharp.PdfCarton.Filters.Filter.FindImageReader("JPEG", "codec missing");
+        reader.SetInput(new global::DripSharp.PdfCarton.Imaging.ImageInputStream(new MemoryStream(data)));
         return reader;
     }
 
@@ -11227,7 +11227,7 @@ public sealed class PathIteratorTests
     [Fact]
     public void PathIteratorsReadTheSameSegmentsAsATransformedCopy()
     {
-        var path = new Geometry.JavaPath2D(Geometry.JavaPath2D.WIND_EVEN_ODD, 8, doublePrecision: false);
+        var path = new global::DripSharp.PdfCarton.Drawing.Path2D(global::DripSharp.PdfCarton.Drawing.Path2D.WIND_EVEN_ODD, 8, doublePrecision: false);
         path.MoveTo(1, 2);
         path.LineTo(10.5f, 2.25f);
         path.QuadTo(12, 4, 9, 9);
@@ -11244,22 +11244,22 @@ public sealed class PathIteratorTests
                  })
         {
             var expected = CopiedSegments(skiaPath, transform);
-            Assert.Equal(expected, Segments(Compat.PdfCartonPaths.PathIterator(path, transform)));
-            var area = Compat.PdfCartonPaths.CreateArea(path);
-            Assert.Equal(expected, Segments(Compat.PdfCartonPaths.ShapePathIterator(area, transform)));
+            Assert.Equal(expected, Segments(global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(path, transform)));
+            var area = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(path);
+            Assert.Equal(expected, Segments(global::DripSharp.PdfCarton.Drawing.PathHelpers.ShapePathIterator(area, transform)));
             Assert.Equal(expected, Segments(area.GetPathIterator(transform)));
             // A transformed shape reads the same segments, mapped once more.
-            var shape = Compat.PdfCartonPaths.CreateTransformedShape(rotation, path);
+            var shape = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateTransformedShape(rotation, path);
             using (var rotated = new SKPath())
             {
                 skiaPath.Transform(in rotation, rotated);
                 Assert.Equal(CopiedSegments(rotated, transform),
-                    Segments(Compat.PdfCartonPaths.ShapePathIterator(shape, transform)));
+                    Segments(global::DripSharp.PdfCarton.Drawing.PathHelpers.ShapePathIterator(shape, transform)));
             }
-            var iterator = Compat.PdfCartonPaths.PathIterator(path, transform);
-            Assert.Equal(Geometry.JavaPathIterator.WIND_EVEN_ODD, iterator.GetWindingRule());
+            var iterator = global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(path, transform);
+            Assert.Equal(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_EVEN_ODD, iterator.GetWindingRule());
             var floats = new float[6];
-            Assert.Equal(Geometry.JavaPathIterator.SEG_MOVETO, iterator.CurrentSegment(floats));
+            Assert.Equal(global::DripSharp.PdfCarton.Drawing.PathIterator.SEG_MOVETO, iterator.CurrentSegment(floats));
             Assert.Equal(expected[0], Segment(0, floats.Take(2).Select(value => (double)value)));
         }
 
@@ -11267,8 +11267,8 @@ public sealed class PathIteratorTests
         using var rectanglePath = new SKPath();
         rectanglePath.AddRect(rectangle);
         Assert.Equal(CopiedSegments(rectanglePath, rotation),
-            Segments(Compat.PdfCartonPaths.ShapePathIterator(rectangle, rotation)));
-        var ellipse = new Compat.JavaEllipse(0, 0, 40, 20).GetPathIterator(rotation, 0.5);
+            Segments(global::DripSharp.PdfCarton.Drawing.PathHelpers.ShapePathIterator(rectangle, rotation)));
+        var ellipse = new global::DripSharp.PdfCarton.Drawing.Ellipse(0, 0, 40, 20).GetPathIterator(rotation, 0.5);
         Assert.Equal("4:", Segments(ellipse)[^1]);
         Assert.True(ellipse.IsDone());
         ellipse.Dispose();
@@ -11279,11 +11279,11 @@ public sealed class PathIteratorTests
     {
         var large = Polyline(100_000);
         var small = Polyline(10);
-        long Allocated(Geometry.JavaPath2D path)
+        long Allocated(global::DripSharp.PdfCarton.Drawing.Path2D path)
         {
-            Compat.PdfCartonPaths.PathIterator(path, null).IsDone();
+            global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(path, null).IsDone();
             var before = GC.GetAllocatedBytesForCurrentThread();
-            var iterator = Compat.PdfCartonPaths.PathIterator(path, null);
+            var iterator = global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(path, null);
             Assert.False(iterator.IsDone());
             var coordinates = new double[6];
             for (var segment = 0; segment < 5; segment++, iterator.Next())
@@ -11295,7 +11295,7 @@ public sealed class PathIteratorTests
         // The whole-path copy and per-segment arrays took ~11 MB here.
         Assert.Equal(Allocated(small), Allocated(large));
         Assert.True(Allocated(large) < 1024, $"{Allocated(large)} bytes");
-        Assert.Equal(100_001, Segments(Compat.PdfCartonPaths.PathIterator(large, null)).Count);
+        Assert.Equal(100_001, Segments(global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(large, null)).Count);
     }
 
     // A managed path is drawn and clipped through a Skia path its graphics
@@ -11305,43 +11305,43 @@ public sealed class PathIteratorTests
     {
         var path = Polyline(3);
         using var skiaPath = path.ToSKPath();
-        using (var lease = Compat.PdfCartonFontCompat.BorrowPath(skiaPath))
+        using (var lease = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.BorrowPath(skiaPath))
             Assert.Same(skiaPath, lease.Path);
-        var rectangle = Compat.PdfCartonFontCompat.BorrowPath(new SKRect(0, 0, 1, 1));
+        var rectangle = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.BorrowPath(new SKRect(0, 0, 1, 1));
         Assert.True(rectangle.Owned);
         rectangle.Dispose();
 
         // A path appended to itself is read as it was.
-        Compat.PdfCartonPaths.AppendPath(path, path, false);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(path, path, false);
         Assert.Equal(8, Segments(path.GetPathIterator(null)).Count);
-        Compat.PdfCartonPaths.AppendPath(
-            path, Compat.PdfCartonPaths.PathIterator(path, null), false);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(
+            path, global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(path, null), false);
         Assert.Equal(16, Segments(path.GetPathIterator(null)).Count);
 
         // Appending an iterator appends the segments it has not yet returned,
         // continuing the destination's current subpath as Path2D.append does.
-        var target = Compat.PdfCartonPaths.CreatePath();
+        var target = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
         target.MoveTo(0, 0);
         var source = Polyline(3);
         source.ClosePath();
-        var iterator = Compat.PdfCartonPaths.PathIterator(source, SKMatrix.CreateTranslation(5, 0));
+        var iterator = global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(source, SKMatrix.CreateTranslation(5, 0));
         iterator.Next();
         iterator.Next();
-        Compat.PdfCartonPaths.AppendPath(target, iterator, false);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(target, iterator, false);
         Assert.True(iterator.IsDone());
         Assert.Equal(new[] { "0:0,0", "1:7,0", "1:8,1", "4:" },
-            Segments(Compat.PdfCartonPaths.PathIterator(target, null)));
+            Segments(global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(target, null)));
         // A partially read iterator appended to its own path reads the
         // segments it had left; after a close, Path2D starts no new subpath.
-        var own = Compat.PdfCartonPaths.PathIterator(source, null);
+        var own = global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(source, null);
         own.Next();
-        Compat.PdfCartonPaths.AppendPath(source, own, true);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(source, own, true);
         Assert.Equal(new[] { "0:0,0", "1:1,1", "1:2,0", "1:3,1", "4:", "1:1,1", "1:2,0", "1:3,1", "4:" },
-            Segments(Compat.PdfCartonPaths.PathIterator(source, null)));
+            Segments(global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(source, null)));
 
         // Drawing a managed path twice reuses the graphics' Skia path.
-        var image = Compat.PdfCartonFontCompat.CreateBitmap(8, 8, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-        using var graphics = new Compat.PdfCartonGraphics2D(image);
+        var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(8, 8, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+        using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image);
         graphics.Draw(Polyline(3));
         var before = GC.GetAllocatedBytesForCurrentThread();
         graphics.Draw(Polyline(3));
@@ -11356,27 +11356,27 @@ public sealed class PathIteratorTests
     {
         var large = Polyline(100_000);
         var small = Polyline(10);
-        long Allocated(Geometry.JavaPath2D path)
+        long Allocated(global::DripSharp.PdfCarton.Drawing.Path2D path)
         {
-            Compat.PdfCartonPaths.CreateArea(path);
+            global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(path);
             var before = GC.GetAllocatedBytesForCurrentThread();
-            Compat.PdfCartonPaths.CreateArea(path);
+            global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(path);
             return GC.GetAllocatedBytesForCurrentThread() - before;
         }
         Assert.Equal(Allocated(small), Allocated(large));
         Assert.True(Allocated(large) < 512, $"{Allocated(large)} bytes");
 
         var source = Polyline(3);
-        var area = Compat.PdfCartonPaths.CreateArea(source);
-        Compat.PdfCartonPaths.LineTo(source, 9, 9);
-        Compat.PdfCartonPaths.TransformPath(source, SKMatrix.CreateTranslation(100, 0));
+        var area = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(source);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(source, 9, 9);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.TransformPath(source, SKMatrix.CreateTranslation(100, 0));
         Assert.Equal(new[] { "0:0,0", "1:1,1", "1:2,0", "1:3,1" }, Segments(area.GetPathIterator(null)));
-        var square = Compat.PdfCartonPaths.CreatePath(new SKRect(0, 0, 10, 10));
-        var other = Compat.PdfCartonPaths.CreateArea(square);
-        other.Intersect(Compat.PdfCartonPaths.CreateArea(new SKRect(5, 5, 20, 20)));
+        var square = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath(new SKRect(0, 0, 10, 10));
+        var other = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(square);
+        other.Intersect(global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(new SKRect(5, 5, 20, 20)));
         Assert.Equal(new SKRect(0, 0, 10, 10), square.Bounds);
         Assert.Equal(new SKRect(5, 5, 10, 10), other.Bounds);
-        Compat.PdfCartonPaths.LineTo(square, 30, 30);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(square, 30, 30);
         Assert.Equal(new SKRect(5, 5, 10, 10), other.Bounds);
     }
 
@@ -11387,8 +11387,8 @@ public sealed class PathIteratorTests
     {
         uint[] Paint(bool roundTrip)
         {
-            var image = Compat.PdfCartonFontCompat.CreateBitmap(10, 6, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            using var graphics = new Compat.PdfCartonGraphics2D(image);
+            var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(10, 6, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image);
             using var inverse = new SKPath { FillType = SKPathFillType.InverseWinding };
             inverse.AddRect(new SKRect(3, 2, 7, 4));
             graphics.SetClip(inverse);
@@ -11408,15 +11408,15 @@ public sealed class PathIteratorTests
     [Fact]
     public void CurrentPointsAfterManyClosesStayCheap()
     {
-        var path = Compat.PdfCartonPaths.CreatePath();
-        Compat.PdfCartonPaths.MoveTo(path, 1, 2);
+        var path = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(path, 1, 2);
         var watch = System.Diagnostics.Stopwatch.StartNew();
         for (var index = 0; index < 50_000; index++)
         {
-            Compat.PdfCartonPaths.LineTo(path, index, index % 7);
-            Assert.Equal((index, index % 7), Point(Compat.PdfCartonPaths.CurrentPoint(path)));
-            Compat.PdfCartonPaths.Close(path);
-            Assert.Equal((1, 2), Point(Compat.PdfCartonPaths.CurrentPoint(path)));
+            global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(path, index, index % 7);
+            Assert.Equal((index, index % 7), Point(global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(path)));
+            global::DripSharp.PdfCarton.Drawing.PathHelpers.Close(path);
+            Assert.Equal((1, 2), Point(global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(path)));
         }
         Assert.True(watch.Elapsed < TimeSpan.FromSeconds(2), $"{watch.Elapsed}");
     }
@@ -11426,54 +11426,54 @@ public sealed class PathIteratorTests
     [Fact]
     public void GeneralPathsTrackTheCurrentPointAsPath2DDoes()
     {
-        var general = Compat.PdfCartonPaths.CreatePath();
+        var general = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
         var corner = Polyline(2);
-        void Step(Action<Geometry.JavaPath2D> change, (double X, double Y)? expected)
+        void Step(Action<global::DripSharp.PdfCarton.Drawing.Path2D> change, (double X, double Y)? expected)
         {
             change(general);
-            Assert.Equal(expected, Point(Compat.PdfCartonPaths.CurrentPoint(general)));
+            Assert.Equal(expected, Point(global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(general)));
         }
 
         Step(_ => { }, null);
         // Path2D throws for a close or a segment before any move.
-        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonPaths.Close(general));
-        Step(path => Compat.PdfCartonPaths.MoveTo(path, 1, 2), (1, 2));
-        Step(path => Compat.PdfCartonPaths.LineTo(path, 10.5, 2.25), (10.5, 2.25));
-        Step(path => Compat.PdfCartonPaths.QuadTo(path, 12, 4, 9, 9), (9, 9));
-        Step(path => Compat.PdfCartonPaths.CurveTo(path, 7, 11, 3, 12, 1.1, 8), ((float)1.1, 8));
-        Step(Compat.PdfCartonPaths.Close, (1, 2));
-        Step(Compat.PdfCartonPaths.Close, (1, 2));
-        Step(path => Compat.PdfCartonPaths.LineTo(path, 5, 6), (5, 6));
-        Step(Compat.PdfCartonPaths.Close, (1, 2));
-        Step(path => Compat.PdfCartonPaths.MoveTo(path, 20, 20), (20, 20));
-        Step(path => Compat.PdfCartonPaths.MoveTo(path, 21, 22), (21, 22));
-        Step(path => Compat.PdfCartonPaths.LineTo(path, 30, 25), (30, 25));
-        Step(path => Compat.PdfCartonPaths.SetWindingRule(path, Geometry.JavaPathIterator.WIND_EVEN_ODD), (30, 25));
-        Step(path => Compat.PdfCartonPaths.TransformPath(path, SKMatrix.CreateScaleTranslation(2, 2, 1, 1)), (61, 51));
-        Step(path => Compat.PdfCartonPaths.LineTo(path, 70, 50), (70, 50));
-        Step(path => Compat.PdfCartonPaths.AppendPath(path, new SKRect(2, 3, 12, 8), false), (2, 3));
-        Step(path => Compat.PdfCartonPaths.AppendPath(
-            path, Compat.PdfCartonPaths.PathIterator(corner, SKMatrix.CreateTranslation(40, 40)), true), (42, 40));
-        Step(path => Compat.PdfCartonPaths.AppendPath(path, corner, false), (2, 0));
-        Step(path => Compat.PdfCartonPaths.AddPath(path, Compat.PdfCartonPaths.PathIterator(corner, null)), (2, 0));
-        Step(Compat.PdfCartonPaths.ResetPath, null);
-        Assert.Throws<InvalidOperationException>(() => Compat.PdfCartonPaths.LineTo(general, 3, 4));
-        Step(path => Compat.PdfCartonPaths.MoveTo(path, 0, 0), (0, 0));
-        Step(path => Compat.PdfCartonPaths.LineTo(path, 3, 4), (3, 4));
-        Step(Compat.PdfCartonPaths.Close, (0, 0));
-        Step(path => Compat.PdfCartonPaths.CurveTo(path, 1, 1, 2, 2, 3, 3), (3, 3));
+        Assert.Throws<InvalidOperationException>(() => global::DripSharp.PdfCarton.Drawing.PathHelpers.Close(general));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(path, 1, 2), (1, 2));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(path, 10.5, 2.25), (10.5, 2.25));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.QuadTo(path, 12, 4, 9, 9), (9, 9));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.CurveTo(path, 7, 11, 3, 12, 1.1, 8), ((float)1.1, 8));
+        Step(global::DripSharp.PdfCarton.Drawing.PathHelpers.Close, (1, 2));
+        Step(global::DripSharp.PdfCarton.Drawing.PathHelpers.Close, (1, 2));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(path, 5, 6), (5, 6));
+        Step(global::DripSharp.PdfCarton.Drawing.PathHelpers.Close, (1, 2));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(path, 20, 20), (20, 20));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(path, 21, 22), (21, 22));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(path, 30, 25), (30, 25));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.SetWindingRule(path, global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_EVEN_ODD), (30, 25));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.TransformPath(path, SKMatrix.CreateScaleTranslation(2, 2, 1, 1)), (61, 51));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(path, 70, 50), (70, 50));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(path, new SKRect(2, 3, 12, 8), false), (2, 3));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(
+            path, global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(corner, SKMatrix.CreateTranslation(40, 40)), true), (42, 40));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(path, corner, false), (2, 0));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.AddPath(path, global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(corner, null)), (2, 0));
+        Step(global::DripSharp.PdfCarton.Drawing.PathHelpers.ResetPath, null);
+        Assert.Throws<InvalidOperationException>(() => global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(general, 3, 4));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(path, 0, 0), (0, 0));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(path, 3, 4), (3, 4));
+        Step(global::DripSharp.PdfCarton.Drawing.PathHelpers.Close, (0, 0));
+        Step(path => global::DripSharp.PdfCarton.Drawing.PathHelpers.CurveTo(path, 1, 1, 2, 2, 3, 3), (3, 3));
 
         // A clone is followed on its own.
-        var clone = Compat.PdfCartonPaths.ClonePath(general);
-        Compat.PdfCartonPaths.Close(clone);
-        Assert.Equal((0, 0), Point(Compat.PdfCartonPaths.CurrentPoint(clone)));
-        Assert.Equal((3, 3), Point(Compat.PdfCartonPaths.CurrentPoint(general)));
-        var created = Compat.PdfCartonPaths.CreatePath(Geometry.JavaPathIterator.WIND_EVEN_ODD, 4);
-        Assert.Null(Compat.PdfCartonPaths.CurrentPoint(created));
-        Assert.Equal(Geometry.JavaPath2D.WIND_EVEN_ODD, created.WindingRule);
+        var clone = global::DripSharp.PdfCarton.Drawing.PathHelpers.ClonePath(general);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.Close(clone);
+        Assert.Equal((0, 0), Point(global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(clone)));
+        Assert.Equal((3, 3), Point(global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(general)));
+        var created = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_EVEN_ODD, 4);
+        Assert.Null(global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(created));
+        Assert.Equal(global::DripSharp.PdfCarton.Drawing.Path2D.WIND_EVEN_ODD, created.WindingRule);
         // A transformed shape's current point is mapped as its segments are.
-        var shape = Compat.PdfCartonPaths.CreateTransformedShape(SKMatrix.CreateTranslation(10, 0), general);
-        Assert.Equal((13, 3), Point(Compat.PdfCartonPaths.CurrentPoint(shape)));
+        var shape = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateTransformedShape(SKMatrix.CreateTranslation(10, 0), general);
+        Assert.Equal((13, 3), Point(global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(shape)));
     }
 
     // PageDrawer asks for the current point before each l and c. Reading
@@ -11564,7 +11564,7 @@ public sealed class PathIteratorTests
         }
     }
 
-    private static (double X, double Y)? Point(Compat.JavaPoint2D? point) =>
+    private static (double X, double Y)? Point(global::DripSharp.PdfCarton.Drawing.Point2D? point) =>
         point is null ? null : (point.X, point.Y);
 
     // A pattern fill clips its path to an Area of its own (PDFBOX-2901), as
@@ -11581,9 +11581,9 @@ public sealed class PathIteratorTests
         // and the other operand are unchanged.
         {
             var source = Polyline(4);
-            var area = Compat.PdfCartonPaths.CreateArea(source);
+            var area = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(source);
             Assert.NotSame(source, area);
-            var square = Compat.PdfCartonPaths.CreateArea(new SKRect(0, 0, 2, 2));
+            var square = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(new SKRect(0, 0, 2, 2));
             area.Intersect(square);
             Assert.Equal(5, Segments(source.GetPathIterator(null)).Count);
             Assert.Equal(5, Segments(square.GetPathIterator(null)).Count);
@@ -11591,8 +11591,8 @@ public sealed class PathIteratorTests
         }
 
         using var document = PatternPage(200, $"20 20 160 160 re W n /Pattern cs /P1 scn\n{LargeSquaresPath()}f");
-        var bitmap = Compat.PdfCartonFontCompat.CreateBitmap(
-            200, 200, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
+        var bitmap = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            200, 200, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
         bitmap.Erase(SKColors.Blue);
         using (var graphics = new RecordingGraphics(bitmap))
         {
@@ -11636,8 +11636,8 @@ public sealed class PathIteratorTests
             "<< /PatternType 2 /Shading << /ShadingType 2 /ColorSpace /DeviceRGB /BBox [40 40 160 160] " +
             "/Coords [0 0 200 0] /Extend [true true] " +
             "/Function << /FunctionType 2 /Domain [0 1] /C0 [1 0 0] /C1 [1 0 0] /N 1 >> >> >>");
-        var bitmap = Compat.PdfCartonFontCompat.CreateBitmap(
-            200, 200, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
+        var bitmap = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+            200, 200, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
         bitmap.Erase(SKColors.Blue);
         using (var graphics = new RecordingGraphics(bitmap))
         {
@@ -11732,8 +11732,8 @@ public sealed class PathIteratorTests
         var pdf = Path.Combine(AppContext.BaseDirectory, "Fixtures", "input", "eu-001.pdf");
         using var document = Loader.LoadPDF(new FileInfo(pdf));
 
-        var bitmap = Compat.PdfCartonFontCompat.CreateBitmap(
-                   595, 842, Compat.PdfCartonFontCompat.TYPE_INT_RGB);
+        var bitmap = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                   595, 842, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
         using (var graphics = new ClipRecordingGraphics(bitmap))
         {
             new PDFRenderer(document).RenderPageToGraphics(2, graphics);
@@ -11831,9 +11831,9 @@ public sealed class PathIteratorTests
         static double Radians(double degrees) => degrees * (Math.PI / 180);
         static SKMatrix Rotated(SKMatrix start, double degrees)
         {
-            var bitmap = Compat.PdfCartonFontCompat.CreateBitmap(
-                1, 1, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            using var graphics = new Compat.PdfCartonGraphics2D(bitmap);
+            var bitmap = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                1, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(bitmap);
             graphics.SetTransform(start);
             graphics.Rotate(Radians(degrees));
             return graphics.GetTransform();
@@ -11866,7 +11866,7 @@ public sealed class PathIteratorTests
         })
         {
             var quadrantRotated = infinite;
-            Compat.PdfCartonFontCompat.QuadrantRotateInPlace(ref quadrantRotated, quadrants);
+            global::DripSharp.PdfCarton.Drawing.DrawingHelpers.QuadrantRotateInPlace(ref quadrantRotated, quadrants);
             Assert.Equal(expected, Linear(quadrantRotated));
         }
 
@@ -11909,18 +11909,18 @@ public sealed class PathIteratorTests
     public void AntialiasedStrokesMoveToPixelCentresAsInJava2D()
     {
         static int[][] Alpha(int width, int height, bool pure, SKMatrix transform,
-            Action<Compat.PdfCartonGraphics2D> draw)
+            Action<global::DripSharp.PdfCarton.Drawing.Graphics2D> draw)
         {
-            var bitmap = Compat.PdfCartonFontCompat.CreateBitmap(
-                width, height, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            using (var graphics = new Compat.PdfCartonGraphics2D(bitmap))
+            var bitmap = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(bitmap))
             {
-                graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                    Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_ON);
+                graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                    global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON);
                 if (pure)
                 {
-                    graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_STROKE_CONTROL,
-                        Compat.PdfCartonRenderingHints.VALUE_STROKE_PURE);
+                    graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_STROKE_CONTROL,
+                        global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_STROKE_PURE);
                 }
                 graphics.SetColor(SKColors.Black);
                 graphics.Transform(transform);
@@ -11940,9 +11940,9 @@ public sealed class PathIteratorTests
 
         // A 1 px stroke of a fractional rectangle lands on whole pixels, corners
         // included (its right side at x 20.849 covers column 20 only).
-        void Rectangle(Compat.PdfCartonGraphics2D graphics)
+        void Rectangle(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics)
         {
-            graphics.SetStroke(new Compat.JavaBasicStroke(1));
+            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(1));
             graphics.Draw(new SKRect(1, 1, 20.849f, 14.168f));
         }
         var rectangle = Alpha(24, 18, pure: false, SKMatrix.Identity, Rectangle);
@@ -11962,10 +11962,10 @@ public sealed class PathIteratorTests
         Near([0, 166, 89, 0], Alpha(24, 18, pure: true, SKMatrix.Identity, Rectangle)[5][19..23], 1);
 
         // Device x 6.25 moves to 6.5 (pure: stays); the stroke is 1.35 px wide.
-        void Vertical(Compat.PdfCartonGraphics2D graphics)
+        void Vertical(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics)
         {
-            graphics.SetStroke(new Compat.JavaBasicStroke(0.9f, Compat.JavaBasicStroke.CAP_BUTT,
-                Compat.JavaBasicStroke.JOIN_MITER, 10, null, 0));
+            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.9f, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_BUTT,
+                global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10, null, 0));
             using var path = new SKPath();
             path.MoveTo(4.1f, 1.3f);
             path.LineTo(4.1f, 8.6f);
@@ -11976,10 +11976,10 @@ public sealed class PathIteratorTests
 
         // A cubic's control points move with its ends. Java's and Skia's
         // rasterisers differ slightly, so its column sums are compared.
-        void Curve(Compat.PdfCartonGraphics2D graphics)
+        void Curve(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics)
         {
-            graphics.SetStroke(new Compat.JavaBasicStroke(1.3f, Compat.JavaBasicStroke.CAP_ROUND,
-                Compat.JavaBasicStroke.JOIN_MITER, 10, null, 0));
+            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(1.3f, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_ROUND,
+                global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10, null, 0));
             using var path = new SKPath();
             path.MoveTo(1.2f, 1.3f);
             path.CubicTo(2.1f, 9.7f, 7.3f, 9.9f, 9.3f, 2.2f);
@@ -11993,7 +11993,7 @@ public sealed class PathIteratorTests
             ColumnSums(Alpha(16, 16, pure: true, flip, Curve)), 128);
 
         // A thin fill, x 4.8..5.28, is not moved under either hint.
-        void ThinFill(Compat.PdfCartonGraphics2D graphics)
+        void ThinFill(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics)
         {
             using var path = new SKPath();
             path.MoveTo(4.8f, 1);
@@ -12010,8 +12010,8 @@ public sealed class PathIteratorTests
         // it is visible (x 0..2 dash with square caps from x -0.5).
         var dashed = Alpha(24, 16, pure: false, SKMatrix.Identity, graphics =>
         {
-            graphics.SetStroke(new Compat.JavaBasicStroke(1, Compat.JavaBasicStroke.CAP_SQUARE,
-                Compat.JavaBasicStroke.JOIN_MITER, 10, [2, 2], 0));
+            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(1, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_SQUARE,
+                global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10, [2, 2], 0));
             using var path = new SKPath();
             path.MoveTo(-3000000, 10.5f);
             path.LineTo(3000000, 10.5f);
@@ -12029,26 +12029,26 @@ public sealed class PathIteratorTests
             Alpha(16, 16, pure: false, SKMatrix.Identity, graphics =>
             {
                 graphics.SetPaint(recording);
-                graphics.SetStroke(new Compat.JavaBasicStroke(width));
+                graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(width));
                 graphics.Draw(new SKRect(1.2f, 1.2f, 10.2f, 10.2f));
             });
             Assert.Equal(new SKRect(1.2f, 1.2f, 10.2f, 10.2f), recording.UserBounds);
         }
     }
 
-    private sealed class BoundsRecordingPaint : Compat.JavaPaint
+    private sealed class BoundsRecordingPaint : global::DripSharp.PdfCarton.Drawing.IPaint
     {
         internal SKRect? UserBounds { get; private set; }
 
-        public Compat.JavaPaintContext CreateContext(Compat.JavaColorModel colorModel, SKRectI deviceBounds,
-            SKRect userBounds, SKMatrix transform, Compat.PdfCartonRenderingHints hints)
+        public global::DripSharp.PdfCarton.Drawing.IPaintContext CreateContext(global::DripSharp.PdfCarton.Drawing.ColorModel colorModel, SKRectI deviceBounds,
+            SKRect userBounds, SKMatrix transform, global::DripSharp.PdfCarton.Drawing.RenderingHints hints)
         {
             UserBounds = userBounds;
-            return new Compat.JavaColor(SKColors.Red).CreateContext(
+            return new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red).CreateContext(
                 colorModel, deviceBounds, userBounds, transform, hints);
         }
 
-        public int GetTransparency() => new Compat.JavaColor(SKColors.Red).GetTransparency();
+        public int GetTransparency() => new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red).GetTransparency();
     }
 
     // Java 2D keeps a Rectangle2D clip that its transform keeps axis-aligned
@@ -12058,14 +12058,14 @@ public sealed class PathIteratorTests
     [Fact]
     public void RectangleClipsKeepThePixelCentresTheyHold()
     {
-        static string[] Mask(Action<Compat.PdfCartonGraphics2D> clip)
+        static string[] Mask(Action<global::DripSharp.PdfCarton.Drawing.Graphics2D> clip)
         {
-            var bitmap = Compat.PdfCartonFontCompat.CreateBitmap(
-                10, 6, Compat.PdfCartonFontCompat.TYPE_INT_ARGB);
-            using (var graphics = new Compat.PdfCartonGraphics2D(bitmap))
+            var bitmap = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
+                10, 6, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
+            using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(bitmap))
             {
-                graphics.SetRenderingHint(Compat.PdfCartonRenderingHints.KEY_ANTIALIASING,
-                    Compat.PdfCartonRenderingHints.VALUE_ANTIALIAS_ON);
+                graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
+                    global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON);
                 clip(graphics);
                 graphics.SetTransform(SKMatrix.Identity);
                 graphics.SetColor(SKColors.Red);
@@ -12179,9 +12179,9 @@ public sealed class PathIteratorTests
                      (staircase, new SKPoint(300, 100), new SKPoint(100, 300)),
                  })
         {
-            var area = Compat.PdfCartonPaths.CreateArea(path);
+            var area = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(path);
             path.Dispose();
-            area.Intersect(Compat.PdfCartonPaths.CreateArea(new SKRect(50, 60, 420, 380)));
+            area.Intersect(global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(new SKRect(50, 60, 420, 380)));
             using var result = area.ToSKPath();
             Assert.True(result.Contains(inside.X, inside.Y), $"{inside}");
             Assert.False(result.Contains(outside.X, outside.Y), $"{outside}");
@@ -12200,8 +12200,8 @@ public sealed class PathIteratorTests
     {
         SKPath Intersection(SKPath first, SKPath second)
         {
-            var area = Compat.PdfCartonPaths.CreateArea(first);
-            area.Intersect(Compat.PdfCartonPaths.CreateArea(second));
+            var area = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(first);
+            area.Intersect(global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(second));
             return area.ToSKPath();
         }
 
@@ -12319,13 +12319,13 @@ public sealed class PathIteratorTests
 
     // Records, for each area clip set, whether it covers PDF (200, 702) on
     // eu-001.pdf page 3's frame and (200, 695) in that frame's hole.
-    private sealed class ClipRecordingGraphics(PdfCartonImage bitmap) : Compat.PdfCartonGraphics2D(bitmap)
+    private sealed class ClipRecordingGraphics(PdfCartonImage bitmap) : global::DripSharp.PdfCarton.Drawing.Graphics2D(bitmap)
     {
         internal List<(bool Frame, bool Hole)> Clips { get; } = [];
 
         public override void SetClip(object? clip)
         {
-            if (clip is Geometry.JavaArea area)
+            if (clip is global::DripSharp.PdfCarton.Drawing.Area area)
             {
                 using var path = area.ToSKPath();
                 Clips.Add((path.Contains(200, 702), path.Contains(200, 695)));
@@ -12351,21 +12351,21 @@ public sealed class PathIteratorTests
 
     // Records the clip copies the graphics hands out (weakly, so they can be
     // collected) and what each fill's shape is.
-    private sealed class RecordingGraphics(PdfCartonImage bitmap) : Compat.PdfCartonGraphics2D(bitmap)
+    private sealed class RecordingGraphics(PdfCartonImage bitmap) : global::DripSharp.PdfCarton.Drawing.Graphics2D(bitmap)
     {
-        internal List<WeakReference<Geometry.JavaPath2D>> Clips { get; } = [];
+        internal List<WeakReference<global::DripSharp.PdfCarton.Drawing.Path2D>> Clips { get; } = [];
         internal List<string> Fills { get; } = [];
 
         public override object? GetClip()
         {
             var clip = base.GetClip();
-            if (clip is Geometry.JavaPath2D path) Clips.Add(new WeakReference<Geometry.JavaPath2D>(path));
+            if (clip is global::DripSharp.PdfCarton.Drawing.Path2D path) Clips.Add(new WeakReference<global::DripSharp.PdfCarton.Drawing.Path2D>(path));
             return clip;
         }
 
         public override void Fill(object shape)
         {
-            Fills.Add(shape is not Geometry.JavaArea area ? shape.GetType().Name
+            Fills.Add(shape is not global::DripSharp.PdfCarton.Drawing.Area area ? shape.GetType().Name
                 : Clips.Any(clip => clip.TryGetTarget(out var copy) && ReferenceEquals(copy, area))
                     ? "area in a clip copy"
                     : "area in a path of its own");
@@ -12390,9 +12390,9 @@ public sealed class PathIteratorTests
         Assert.Equal(0, graphics.Clips.Count(clip => clip.TryGetTarget(out _)));
     }
 
-    private static Geometry.JavaPath2D Polyline(int segments)
+    private static global::DripSharp.PdfCarton.Drawing.Path2D Polyline(int segments)
     {
-        var path = new Geometry.JavaPath2D();
+        var path = new global::DripSharp.PdfCarton.Drawing.Path2D();
         path.MoveTo(0, 0);
         for (var index = 1; index <= segments; index++)
             path.LineTo(index, index % 2);
@@ -12402,7 +12402,7 @@ public sealed class PathIteratorTests
     internal static string Segment(int type, IEnumerable<double> coordinates) =>
         $"{type}:{string.Join(",", coordinates.Select(value => value.ToString("R")))}";
 
-    internal static List<string> Segments(Geometry.JavaPathIterator iterator)
+    internal static List<string> Segments(global::DripSharp.PdfCarton.Drawing.PathIterator iterator)
     {
         var result = new List<string>();
         for (; !iterator.IsDone(); iterator.Next())
@@ -12621,7 +12621,7 @@ public sealed class GlyphPathLifetimeTests
         content.BeginText();
         content.SetFont(font, 9);
         if (clip)
-            content.SetRenderingMode(DripSharp.PdfCarton.Pdmodel.Graphics.State.RenderingMode.NeitherClip);
+            content.SetRenderingMode(DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.NeitherClip);
         content.NewLineAtOffset(5, 790);
         const string line = "The quick brown fox jumps over the lazy dog 0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         for (var shown = 0; shown < glyphs; shown += line.Length)
@@ -12630,7 +12630,7 @@ public sealed class GlyphPathLifetimeTests
             content.NewLineAtOffset(0, -10);
         }
         if (fillBeforeEnd)
-            content.SetRenderingMode(DripSharp.PdfCarton.Pdmodel.Graphics.State.RenderingMode.Fill);
+            content.SetRenderingMode(DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Fill);
         content.EndText();
         if (clip) FillPage();
         return document;
@@ -12676,7 +12676,7 @@ public sealed class GlyphPathLifetimeTests
         var unregistered = System.Runtime.CompilerServices.RuntimeHelpers
             .GetUninitializedObject(ImageType.Rgb.GetType());
         Assert.Throws<InvalidOperationException>(() => Compat.JavaCompat.EnumName(unregistered));
-        Assert.Throws<Compat.ArgumentException>(() => Compat.JavaCompat.EnumOrdinal(unregistered));
+        Assert.Throws<ArgumentException>(() => Compat.JavaCompat.EnumOrdinal(unregistered));
     }
 }
 

@@ -17,7 +17,7 @@ internal class GlyphRenderer {
     this.glyphDescription = glyphDescription;
   }
 
-  public virtual global::DripSharp.Runtime.JavaPath2D GetPath() {
+  public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetPath() {
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.Point[] points
       = this.describe(this.glyphDescription);
     return this.calculatePath(points);
@@ -46,9 +46,9 @@ internal class GlyphRenderer {
     return points;
   }
 
-  private global::DripSharp.Runtime.JavaPath2D calculatePath(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.Point[] points) {
-    global::DripSharp.Runtime.JavaPath2D path
-      = global::DripSharp.Runtime.PdfCartonPaths.CreatePath();
+  private global::DripSharp.PdfCarton.Drawing.Path2D calculatePath(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.Point[] points) {
+    global::DripSharp.PdfCarton.Drawing.Path2D path
+      = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
     int start = 0;
     for (int p = 0, len = points.Length; (p < len); ++p) {
       if (points[p].endOfContour) {
@@ -94,16 +94,16 @@ internal class GlyphRenderer {
             }
           }
         }
-        global::DripSharp.Runtime.PdfCartonPaths.Close(path);
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.Close(path);
         start = unchecked((p + 1));
       }
     }
     return path;
   }
 
-  private void moveTo(global::DripSharp.Runtime.JavaPath2D path,
+  private void moveTo(global::DripSharp.PdfCarton.Drawing.Path2D path,
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.Point point) {
-    global::DripSharp.Runtime.PdfCartonPaths.MoveTo(path, (float)(point.x),
+    global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(path, (float)(point.x),
       (float)(point.y));
     if (global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Trace)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogTrace(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.LOG,
@@ -113,9 +113,9 @@ internal class GlyphRenderer {
     }
   }
 
-  private void lineTo(global::DripSharp.Runtime.JavaPath2D path,
+  private void lineTo(global::DripSharp.PdfCarton.Drawing.Path2D path,
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.Point point) {
-    global::DripSharp.Runtime.PdfCartonPaths.LineTo(path, (float)(point.x),
+    global::DripSharp.PdfCarton.Drawing.PathHelpers.LineTo(path, (float)(point.x),
       (float)(point.y));
     if (global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Trace)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogTrace(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.LOG,
@@ -125,10 +125,10 @@ internal class GlyphRenderer {
     }
   }
 
-  private void quadTo(global::DripSharp.Runtime.JavaPath2D path,
+  private void quadTo(global::DripSharp.PdfCarton.Drawing.Path2D path,
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.Point ctrlPoint,
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.Point point) {
-    global::DripSharp.Runtime.PdfCartonPaths.QuadTo(path, (float)(ctrlPoint.x),
+    global::DripSharp.PdfCarton.Drawing.PathHelpers.QuadTo(path, (float)(ctrlPoint.x),
       (float)(ctrlPoint.y), (float)(point.x), (float)(point.y));
     if (global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Trace)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogTrace(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.LOG,

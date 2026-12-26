@@ -8,7 +8,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
-public abstract class CFFEncoding : global::DripSharp.PdfCarton.Fonts.Encoding.Encoding {
+public abstract class CFFEncoding : global::DripSharp.PdfCarton.Fonts.Encodings.Encoding {
   internal CFFEncoding() {}
 
   public virtual void Add(int code, int sid, string name) {
@@ -21,6 +21,6 @@ public abstract class CFFEncoding : global::DripSharp.PdfCarton.Fonts.Encoding.E
   }
 
   static CFFEncoding() {
-    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Encoding.Encoding).TypeHandle);
+    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Encodings.Encoding).TypeHandle);
   }
 }

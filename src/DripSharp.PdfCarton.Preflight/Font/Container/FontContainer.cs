@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Preflight.Font.Container;
 
 public abstract class FontContainer<T> : IFontContainer where T
-: global::DripSharp.PdfCarton.Pdmodel.Font.PDFontLike {
+: global::DripSharp.PdfCarton.PdModel.Font.PDFontLike {
   protected internal readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ErrorBuffer
     = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError>();
 

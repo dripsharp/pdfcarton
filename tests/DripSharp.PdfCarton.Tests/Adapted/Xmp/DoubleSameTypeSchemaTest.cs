@@ -32,9 +32,9 @@ public class DoubleSameTypeSchemaTest {
       global::DripSharp.Runtime.JavaCompat.ListGet(creators, 0)));
     dc2.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.Runtime.JavaCompat.ListGet(creators, 1)));
-    global::DripSharp.PdfCarton.Xmp.Type.StructuredType stDub
-      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema),
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.StructuredType))!;
+    global::DripSharp.PdfCarton.Xmp.Types.StructuredType stDub
+      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema),
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
     global::DripSharp.Testing.JavaAssertions.Equal(format,
       ((global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(this.metadata.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       stDub.PreferedPrefix()), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",

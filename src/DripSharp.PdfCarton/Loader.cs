@@ -11,23 +11,23 @@ namespace DripSharp.PdfCarton;
 public class Loader {
   private Loader() {}
 
-  public static global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument LoadFDF(string filename) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+  public static global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument LoadFDF(string filename) {
+    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadFDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
       new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(filename) });
   }
 
   [global::DripSharp.Runtime.JavaFileBoundary]
-  public static global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument LoadFDF(global::System.IO.FileInfo file) {
+  public static global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument LoadFDF(global::System.IO.FileInfo file) {
     return __JavaFile_LoadFDF(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
   }
 
-  internal static global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument __JavaFile_LoadFDF(global::DripSharp.Runtime.JavaFile file) {
+  internal static global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument __JavaFile_LoadFDF(global::DripSharp.Runtime.JavaFile file) {
     global::DripSharp.PdfCarton.IO.RandomAccessRead raFile = default!;
     try {
       raFile = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file);
-      global::DripSharp.PdfCarton.Pdfparser.FDFParser parser
-        = new global::DripSharp.PdfCarton.Pdfparser.FDFParser(raFile!);
+      global::DripSharp.PdfCarton.PdfParser.FDFParser parser
+        = new global::DripSharp.PdfCarton.PdfParser.FDFParser(raFile!);
       return parser.Parse();
     } catch (global::System.IO.IOException) {
       global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly(raFile!);
@@ -35,13 +35,13 @@ public class Loader {
     }
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument LoadFDF(global::System.IO.Stream input) { {
+  public static global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument LoadFDF(global::System.IO.Stream input) { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead readBuffer
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(input);
       global::System.Exception __dripsharpPrimary_104_31_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Pdfparser.FDFParser parser
-          = new global::DripSharp.PdfCarton.Pdfparser.FDFParser(readBuffer);
+        global::DripSharp.PdfCarton.PdfParser.FDFParser parser
+          = new global::DripSharp.PdfCarton.PdfParser.FDFParser(readBuffer);
         return parser.Parse();
       } catch (global::System.Exception __dripsharpCaught_104_31_0) {
         __dripsharpPrimary_104_31_0 = __dripsharpCaught_104_31_0;
@@ -52,18 +52,18 @@ public class Loader {
     }
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument LoadXFDF(string filename) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+  public static global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument LoadXFDF(string filename) {
+    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadXFDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
       new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(filename) });
   }
 
   [global::DripSharp.Runtime.JavaFileBoundary]
-  public static global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument LoadXFDF(global::System.IO.FileInfo file) {
+  public static global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument LoadXFDF(global::System.IO.FileInfo file) {
     return __JavaFile_LoadXFDF(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
   }
 
-  internal static global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument __JavaFile_LoadXFDF(global::DripSharp.Runtime.JavaFile file) { {
+  internal static global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument __JavaFile_LoadXFDF(global::DripSharp.Runtime.JavaFile file) { {
       global::System.IO.Stream @is
         = new global::System.IO.BufferedStream(global::DripSharp.Runtime.JavaCompat.OpenFileInput(file));
       global::System.Exception __dripsharpPrimary_136_26_0 = null!;
@@ -78,34 +78,34 @@ public class Loader {
     }
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument LoadXFDF(global::System.IO.Stream input) {
-    return new global::DripSharp.PdfCarton.Pdmodel.Fdf.FDFDocument(global::DripSharp.PdfCarton.Util.XMLUtil.Parse(input));
+  public static global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument LoadXFDF(global::System.IO.Stream input) {
+    return new global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument(global::DripSharp.PdfCarton.Util.XMLUtil.Parse(input));
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(byte[] input) {
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(byte[] input) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(input, "");
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(byte[] input,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(byte[] input,
     string password) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(input, password,
       (global::System.IO.Stream)default!, (string)default!);
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(byte[] input,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(byte[] input,
     string password, global::System.IO.Stream keyStore, string alias) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(input, password, keyStore, alias,
       global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(byte[] input,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(byte[] input,
     string password, global::System.IO.Stream keyStore, string alias,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
     global::DripSharp.PdfCarton.IO.RandomAccessRead source = default!;
     try {
       source = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(input);
-      global::DripSharp.PdfCarton.Pdfparser.PDFParser parser
-        = new global::DripSharp.PdfCarton.Pdfparser.PDFParser(source!, password, keyStore, alias,
+      global::DripSharp.PdfCarton.PdfParser.PDFParser parser
+        = new global::DripSharp.PdfCarton.PdfParser.PDFParser(source!, password, keyStore, alias,
         streamCacheCreateFunction);
       return parser.Parse();
     } catch (global::System.IO.IOException) {
@@ -115,12 +115,12 @@ public class Loader {
   }
 
   [global::DripSharp.Runtime.JavaFileBoundary]
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::System.IO.FileInfo file) {
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::System.IO.FileInfo file) {
     return __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
   }
 
-  internal static global::DripSharp.PdfCarton.Pdmodel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+  internal static global::DripSharp.PdfCarton.PdModel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file) {
+    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
         typeof(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction) },
       new object[] { (global::DripSharp.Runtime.JavaFile)file, (string)"",
@@ -128,15 +128,15 @@ public class Loader {
   }
 
   [global::DripSharp.Runtime.JavaFileBoundary]
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::System.IO.FileInfo file,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::System.IO.FileInfo file,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
     return __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
       streamCacheCreateFunction);
   }
 
-  internal static global::DripSharp.PdfCarton.Pdmodel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file,
+  internal static global::DripSharp.PdfCarton.PdModel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
         typeof(global::System.IO.Stream), typeof(string),
         typeof(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction) },
@@ -146,15 +146,15 @@ public class Loader {
   }
 
   [global::DripSharp.Runtime.JavaFileBoundary]
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::System.IO.FileInfo file,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::System.IO.FileInfo file,
     string password) {
     return __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
       password);
   }
 
-  internal static global::DripSharp.PdfCarton.Pdmodel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file,
+  internal static global::DripSharp.PdfCarton.PdModel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file,
     string password) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
         typeof(global::System.IO.Stream), typeof(string),
         typeof(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction) },
@@ -164,17 +164,17 @@ public class Loader {
   }
 
   [global::DripSharp.Runtime.JavaFileBoundary]
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::System.IO.FileInfo file,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::System.IO.FileInfo file,
     string password,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
     return __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
       password, streamCacheCreateFunction);
   }
 
-  internal static global::DripSharp.PdfCarton.Pdmodel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file,
+  internal static global::DripSharp.PdfCarton.PdModel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file,
     string password,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
         typeof(global::System.IO.Stream), typeof(string),
         typeof(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction) },
@@ -184,15 +184,15 @@ public class Loader {
   }
 
   [global::DripSharp.Runtime.JavaFileBoundary]
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::System.IO.FileInfo file,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::System.IO.FileInfo file,
     string password, global::System.IO.Stream keyStore, string alias) {
     return __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
       password, keyStore, alias);
   }
 
-  internal static global::DripSharp.PdfCarton.Pdmodel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file,
+  internal static global::DripSharp.PdfCarton.PdModel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file,
     string password, global::System.IO.Stream keyStore, string alias) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Pdmodel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
+    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
       "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
         typeof(global::System.IO.Stream), typeof(string),
         typeof(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction) },
@@ -202,14 +202,14 @@ public class Loader {
   }
 
   [global::DripSharp.Runtime.JavaFileBoundary]
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::System.IO.FileInfo file,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::System.IO.FileInfo file,
     string password, global::System.IO.Stream keyStore, string alias,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
     return __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
       password, keyStore, alias, streamCacheCreateFunction);
   }
 
-  internal static global::DripSharp.PdfCarton.Pdmodel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file,
+  internal static global::DripSharp.PdfCarton.PdModel.PDDocument __JavaFile_LoadPDF(global::DripSharp.Runtime.JavaFile file,
     string password, global::System.IO.Stream keyStore, string alias,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
     global::DripSharp.PdfCarton.IO.RandomAccessRead raFile = default!;
@@ -223,43 +223,43 @@ public class Loader {
     }
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(randomAccessRead, "",
       (global::System.IO.Stream)default!, (string)default!,
       global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(randomAccessRead, "",
       (global::System.IO.Stream)default!, (string)default!, streamCacheCreateFunction);
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     string password) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(randomAccessRead, password,
       (global::System.IO.Stream)default!, (string)default!,
       global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     string password, global::System.IO.Stream keyStore, string alias) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(randomAccessRead, password, keyStore, alias,
       global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     string password,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(randomAccessRead, password,
       (global::System.IO.Stream)default!, (string)default!, streamCacheCreateFunction);
   }
 
-  public static global::DripSharp.PdfCarton.Pdmodel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
+  public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     string password, global::System.IO.Stream keyStore, string alias,
     global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
-    global::DripSharp.PdfCarton.Pdfparser.PDFParser parser
-      = new global::DripSharp.PdfCarton.Pdfparser.PDFParser(randomAccessRead, password, keyStore,
+    global::DripSharp.PdfCarton.PdfParser.PDFParser parser
+      = new global::DripSharp.PdfCarton.PdfParser.PDFParser(randomAccessRead, password, keyStore,
       alias, streamCacheCreateFunction);
     return parser.Parse();
   }

@@ -47,15 +47,15 @@ public class WindowsFontDirFinder
       osFontsDir
         = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(windir!,
         global::System.IO.Path.DirectorySeparatorChar.ToString()), "FONTS"));
-      if ((global::DripSharp.Runtime.PdfCartonFontDiscovery.FileExists(osFontsDir)
-        && global::DripSharp.Runtime.PdfCartonFontDiscovery.FileCanRead(osFontsDir))) {
+      if ((global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileExists(osFontsDir)
+        && global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileCanRead(osFontsDir))) {
         global::DripSharp.Runtime.JavaCompat.Add(fontDirList, osFontsDir);
       }
       psFontsDir
         = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.StringSubstring(windir!,
         0, 2), global::System.IO.Path.DirectorySeparatorChar.ToString()), "PSFONTS"));
-      if ((global::DripSharp.Runtime.PdfCartonFontDiscovery.FileExists(psFontsDir)
-        && global::DripSharp.Runtime.PdfCartonFontDiscovery.FileCanRead(psFontsDir))) {
+      if ((global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileExists(psFontsDir)
+        && global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileCanRead(psFontsDir))) {
         global::DripSharp.Runtime.JavaCompat.Add(fontDirList, psFontsDir);
       }
     } else {
@@ -70,8 +70,8 @@ public class WindowsFontDirFinder
           ":"), global::System.IO.Path.DirectorySeparatorChar.ToString()), windowsDirName),
           global::System.IO.Path.DirectorySeparatorChar.ToString()), "FONTS"));
         try {
-          if ((global::DripSharp.Runtime.PdfCartonFontDiscovery.FileExists(osFontsDir)
-            && global::DripSharp.Runtime.PdfCartonFontDiscovery.FileCanRead(osFontsDir))) {
+          if ((global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileExists(osFontsDir)
+            && global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileCanRead(osFontsDir))) {
             global::DripSharp.Runtime.JavaCompat.Add(fontDirList, osFontsDir);
             break;
           }
@@ -87,8 +87,8 @@ public class WindowsFontDirFinder
           = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(driveLetter__111_23,
           ":"), global::System.IO.Path.DirectorySeparatorChar.ToString()), "PSFONTS"));
         try {
-          if ((global::DripSharp.Runtime.PdfCartonFontDiscovery.FileExists(psFontsDir)
-            && global::DripSharp.Runtime.PdfCartonFontDiscovery.FileCanRead(psFontsDir))) {
+          if ((global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileExists(psFontsDir)
+            && global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileCanRead(psFontsDir))) {
             global::DripSharp.Runtime.JavaCompat.Add(fontDirList, psFontsDir);
             break;
           }
@@ -108,8 +108,8 @@ public class WindowsFontDirFinder
           global::System.IO.Path.DirectorySeparatorChar.ToString()), "Microsoft"),
           global::System.IO.Path.DirectorySeparatorChar.ToString()), "Windows"),
           global::System.IO.Path.DirectorySeparatorChar.ToString()), "Fonts"));
-        if ((global::DripSharp.Runtime.PdfCartonFontDiscovery.FileExists(localFontDir)
-          && global::DripSharp.Runtime.PdfCartonFontDiscovery.FileCanRead(localFontDir))) {
+        if ((global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileExists(localFontDir)
+          && global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileCanRead(localFontDir))) {
           global::DripSharp.Runtime.JavaCompat.Add(fontDirList, localFontDir);
         }
       }

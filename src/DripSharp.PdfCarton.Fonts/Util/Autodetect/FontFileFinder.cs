@@ -52,7 +52,7 @@ public class FontFileFinder {
       = new global::System.Collections.Generic.List<global::System.Uri>();
     global::DripSharp.Runtime.JavaFile directory
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(dir);
-    if (global::DripSharp.Runtime.PdfCartonFontDiscovery.FileIsDirectory(directory)) {
+    if (global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileIsDirectory(directory)) {
       this.walk(directory, results);
     }
     return results;
@@ -60,17 +60,17 @@ public class FontFileFinder {
 
   private void walk(global::DripSharp.Runtime.JavaFile directory,
     global::System.Collections.Generic.IList<global::System.Uri> results) {
-    if (!(global::DripSharp.Runtime.PdfCartonFontDiscovery.FileIsDirectory(directory))) {
+    if (!(global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileIsDirectory(directory))) {
       return;
     }
     global::DripSharp.Runtime.JavaFile[] filelist
-      = global::DripSharp.Runtime.PdfCartonFontDiscovery.FileListFiles(directory);
+      = global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileListFiles(directory);
     if ((filelist == default!)) {
       return;
     }
     foreach (global::DripSharp.Runtime.JavaFile file in filelist) {
-      if (global::DripSharp.Runtime.PdfCartonFontDiscovery.FileIsDirectory(file)) {
-        if (global::DripSharp.Runtime.PdfCartonFontDiscovery.FileIsHidden(file)) {
+      if (global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileIsDirectory(file)) {
+        if (global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileIsHidden(file)) {
           if (global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontFileFinder.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontFileFinder.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("skip hidden directory ",
@@ -92,7 +92,7 @@ public class FontFileFinder {
               file)));
           }
           global::DripSharp.Runtime.JavaCompat.Add(results,
-            global::DripSharp.Runtime.PdfCartonFontDiscovery.FileToUri(file));
+            global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDiscovery.FileToUri(file));
         }
       }
     }

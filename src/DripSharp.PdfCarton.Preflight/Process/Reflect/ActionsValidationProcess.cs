@@ -22,14 +22,14 @@ public class ActionsValidationProcess
         global::DripSharp.PdfCarton.Cos.COSDictionary actionsDict
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(vPath.Peek()!);
         bool aaEntryAuth = (unchecked((vPath.Size()
-          - vPath.GetClosestTypePosition(typeof(global::DripSharp.PdfCarton.Pdmodel.PDPage))))
+          - vPath.GetClosestTypePosition(typeof(global::DripSharp.PdfCarton.PdModel.PDPage))))
           == 2);
         global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.GetConfig();
-        global::DripSharp.PdfCarton.Preflight.Action.ActionManagerFactory factory
+        global::DripSharp.PdfCarton.Preflight.Actions.ActionManagerFactory factory
           = config.GetActionFact();
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.Action.AbstractActionManager> la
+        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.Actions.AbstractActionManager> la
           = factory.GetActionManagers(context, actionsDict);
-        foreach (global::DripSharp.PdfCarton.Preflight.Action.AbstractActionManager aMng in la) {
+        foreach (global::DripSharp.PdfCarton.Preflight.Actions.AbstractActionManager aMng in la) {
           aMng.Valid(aaEntryAuth);
         }
       }

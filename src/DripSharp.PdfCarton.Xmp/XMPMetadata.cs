@@ -22,7 +22,7 @@ public class XMPMetadata {
   private readonly global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> schemas
     = null!;
 
-  private readonly global::DripSharp.PdfCarton.Xmp.Type.TypeMapping typeMapping = null!;
+  private readonly global::DripSharp.PdfCarton.Xmp.Types.TypeMapping typeMapping = null!;
 
   protected internal XMPMetadata()
   : this(global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultXpacketBegin,
@@ -36,7 +36,7 @@ public class XMPMetadata {
     string xpacketEncoding) {
     this.schemas
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema>();
-    this.typeMapping = new global::DripSharp.PdfCarton.Xmp.Type.TypeMapping(this);
+    this.typeMapping = new global::DripSharp.PdfCarton.Xmp.Types.TypeMapping(this);
     this.xpacketBegin = xpacketBegin;
     this.xpacketId = xpacketId;
     this.xpacketBytes = xpacketBytes;
@@ -53,7 +53,7 @@ public class XMPMetadata {
       xpacketEncoding);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Type.TypeMapping GetTypeMapping() {
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TypeMapping GetTypeMapping() {
     return this.typeMapping;
   }
 
@@ -99,9 +99,9 @@ public class XMPMetadata {
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema GetSchema(global::System.Type clz) {
-    global::DripSharp.PdfCarton.Xmp.Type.StructuredType st
-      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(clz,
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.StructuredType))!;
+    global::DripSharp.PdfCarton.Xmp.Types.StructuredType st
+      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(clz,
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
     return this.GetSchema(st.@Namespace());
   }
 

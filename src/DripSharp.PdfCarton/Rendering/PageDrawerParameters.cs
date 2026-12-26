@@ -11,20 +11,20 @@ namespace DripSharp.PdfCarton.Rendering;
 public sealed class PageDrawerParameters {
   private readonly global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer = null!;
 
-  private readonly global::DripSharp.PdfCarton.Pdmodel.PDPage page = null!;
+  private readonly global::DripSharp.PdfCarton.PdModel.PDPage page = null!;
 
   private readonly bool subsamplingAllowed = default;
 
   private readonly global::DripSharp.PdfCarton.Rendering.RenderDestination destination = null!;
 
-  private readonly global::DripSharp.Runtime.PdfCartonRenderingHints renderingHints = null!;
+  private readonly global::DripSharp.PdfCarton.Drawing.RenderingHints renderingHints = null!;
 
   private readonly float imageDownscalingOptimizationThreshold = default;
 
   internal PageDrawerParameters(global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer,
-    global::DripSharp.PdfCarton.Pdmodel.PDPage page, bool subsamplingAllowed,
+    global::DripSharp.PdfCarton.PdModel.PDPage page, bool subsamplingAllowed,
     global::DripSharp.PdfCarton.Rendering.RenderDestination destination,
-    global::DripSharp.Runtime.PdfCartonRenderingHints renderingHints,
+    global::DripSharp.PdfCarton.Drawing.RenderingHints renderingHints,
     float imageDownscalingOptimizationThreshold) {
     this.renderer = renderer;
     this.page = page;
@@ -34,7 +34,7 @@ public sealed class PageDrawerParameters {
     this.imageDownscalingOptimizationThreshold = imageDownscalingOptimizationThreshold;
   }
 
-  public global::DripSharp.PdfCarton.Pdmodel.PDPage GetPage() {
+  public global::DripSharp.PdfCarton.PdModel.PDPage GetPage() {
     return this.page;
   }
 
@@ -50,7 +50,7 @@ public sealed class PageDrawerParameters {
     return this.destination;
   }
 
-  public global::DripSharp.Runtime.PdfCartonRenderingHints GetRenderingHints() {
+  public global::DripSharp.PdfCarton.Drawing.RenderingHints GetRenderingHints() {
     return this.renderingHints;
   }
 

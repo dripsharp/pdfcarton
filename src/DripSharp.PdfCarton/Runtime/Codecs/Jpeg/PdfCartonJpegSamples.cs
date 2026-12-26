@@ -20,6 +20,7 @@
 // and README.ijg gives the IJG License's conditions of distribution and use.
 #nullable enable
 
+using DripSharp.PdfCarton.Drawing;
 using System;
 using System.Buffers;
 using System.Runtime.InteropServices;
@@ -42,7 +43,7 @@ internal static class PdfCartonJpegSamples
     // progressive Huffman coding with 8-bit samples (lossless, hierarchical
     // and arithmetic coding, 12-bit samples, DNL-defined heights), and for
     // fractional sampling ratios, which libjpeg rejects.
-    internal static JavaRaster? Decode(byte[] data)
+    internal static Raster? Decode(byte[] data)
     {
         ArgumentNullException.ThrowIfNull(data);
         return new Decoder(data).Decode();
@@ -210,7 +211,7 @@ internal static class PdfCartonJpegSamples
 
         // The coefficient and sample buffers are pooled: only the returned
         // raster outlives the decode.
-        internal JavaRaster? Decode()
+        internal Raster? Decode()
         {
             try
             {
@@ -233,7 +234,7 @@ internal static class PdfCartonJpegSamples
             component.Coefficients = [];
         }
 
-        private JavaRaster? DecodeImage()
+        private Raster? DecodeImage()
         {
             position = FindStartOfImage();
             if (position < 0) return null;
@@ -818,10 +819,10 @@ internal static class PdfCartonJpegSamples
             atMarker = true;
         }
 
-        private JavaRaster Output()
+        private Raster Output()
         {
-            var raster = new JavaRaster(
-                PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE, width, height, components.Length);
+            var raster = new Raster(
+                DrawingHelpers.DATA_BUFFER_TYPE_BYTE, width, height, components.Length);
             var output = MemoryMarshal.AsBytes(raster.GetByteData().AsSpan());
             var bands = components.Length;
             var row = new byte[width + 2 * 8 * maxH];

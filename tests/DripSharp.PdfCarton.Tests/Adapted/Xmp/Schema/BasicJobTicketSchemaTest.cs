@@ -28,16 +28,16 @@ public class BasicJobTicketSchemaTest {
       = builder.Parse(bos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema jt
       = rxmp.GetBasicJobTicketSchema();
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Type.JobType> jobs
+    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.JobType> jobs
       = jt.GetJobs();
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(jobs), null);
-    global::DripSharp.PdfCarton.Xmp.Type.JobType jt0
+    global::DripSharp.PdfCarton.Xmp.Types.JobType jt0
       = global::DripSharp.Runtime.JavaCompat.ListGet(jobs, 0);
     global::DripSharp.Testing.JavaAssertions.Equal("zeid1", jt0.GetId(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("zename1", jt0.GetName(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("zeurl1", jt0.GetUrl(), null);
-    global::DripSharp.PdfCarton.Xmp.Type.JobType jt1
+    global::DripSharp.PdfCarton.Xmp.Types.JobType jt1
       = global::DripSharp.Runtime.JavaCompat.ListGet(jobs, 1);
     global::DripSharp.Testing.JavaAssertions.Equal("zeid2", jt1.GetId(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("zename2", jt1.GetName(), null);
@@ -66,7 +66,7 @@ public class BasicJobTicketSchemaTest {
     global::DripSharp.Testing.JavaAssertions.NotNull(jt, null);
     global::DripSharp.Testing.JavaAssertions.Equal(1,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(jt.GetJobs()), null);
-    global::DripSharp.PdfCarton.Xmp.Type.JobType job
+    global::DripSharp.PdfCarton.Xmp.Types.JobType job
       = global::DripSharp.Runtime.JavaCompat.ListGet(jt.GetJobs(), 0);
     global::DripSharp.Testing.JavaAssertions.Equal("zeid2", job.GetId(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("zename2", job.GetName(), null);
@@ -95,11 +95,11 @@ public class BasicJobTicketSchemaTest {
       = rxmp.GetBasicJobTicketSchema();
     global::DripSharp.Testing.JavaAssertions.Equal(1,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(jt.GetJobs()), null);
-    global::DripSharp.PdfCarton.Xmp.Type.JobType job
+    global::DripSharp.PdfCarton.Xmp.Types.JobType job
       = global::DripSharp.Runtime.JavaCompat.ListGet(jt.GetJobs(), 0);
-    global::DripSharp.PdfCarton.Xmp.Type.StructuredType stjob
-      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Type.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Type.JobType),
-      typeof(global::DripSharp.PdfCarton.Xmp.Type.StructuredType))!;
+    global::DripSharp.PdfCarton.Xmp.Types.StructuredType stjob
+      = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Types.JobType),
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
     global::DripSharp.Testing.JavaAssertions.Equal("zeid2", job.GetId(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("zename2", job.GetName(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("zeurl2", job.GetUrl(), null);

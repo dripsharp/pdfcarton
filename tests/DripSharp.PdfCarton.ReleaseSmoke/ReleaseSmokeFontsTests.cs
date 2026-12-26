@@ -1,6 +1,6 @@
 using DripSharp.PdfCarton.Fonts.Ttf;
 using DripSharp.PdfCarton.IO;
-using DripSharp.PdfCarton.Pdmodel;
+using DripSharp.PdfCarton.PdModel;
 using Xunit;
 
 namespace DripSharp.PdfCarton.ReleaseSmoke;

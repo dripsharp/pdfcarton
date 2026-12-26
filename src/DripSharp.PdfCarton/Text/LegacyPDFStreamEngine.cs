@@ -8,12 +8,12 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Text;
 
-public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.PDFStreamEngine {
+public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
   private int pageRotation = default;
 
-  private global::DripSharp.PdfCarton.Pdmodel.Common.PDRectangle pageSize = null!;
+  private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle pageSize = null!;
 
   private global::DripSharp.PdfCarton.Util.Matrix translateMatrix = null!;
 
@@ -33,24 +33,24 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
 
   private global::DripSharp.PdfCarton.Text.TextPosition.Run lastRun;
 
-  private static readonly global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.GlyphList GLYPHLIST
+  private static readonly global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList GLYPHLIST
     = null!;
 
   private readonly global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSDictionary,
     float> fontHeightMap;
 
   static LegacyPDFStreamEngine() {
-    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Contentstream.PDFStreamEngine).TypeHandle);
+    global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine).TypeHandle);
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(LegacyPDFStreamEngine)); {
       string path = "/org/apache/pdfbox/resources/glyphlist/additional.txt";
       try { {
           global::System.IO.Stream input
-            = global::DripSharp.Runtime.JavaCompat.ClassGetResourceAsStream(typeof(global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.GlyphList),
+            = global::DripSharp.Runtime.JavaCompat.ClassGetResourceAsStream(typeof(global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList),
             path);
           global::System.Exception __dripsharpPrimary_93_26_0 = null!;
           try {
             global::DripSharp.PdfCarton.Text.LegacyPDFStreamEngine.GLYPHLIST
-              = new global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.GlyphList(global::DripSharp.PdfCarton.Pdmodel.Font.Encoding.GlyphList.GetAdobeGlyphList(),
+              = new global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList(global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.GetAdobeGlyphList(),
               input);
           } catch (global::System.Exception __dripsharpCaught_93_26_0) {
             __dripsharpPrimary_93_26_0 = __dripsharpCaught_93_26_0;
@@ -67,7 +67,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
 
   internal LegacyPDFStreamEngine() {
     // Our ShowGlyph does not keep the matrix it gets, but one in a user's class could.
-    global::System.Action<global::DripSharp.PdfCarton.Util.Matrix, global::DripSharp.PdfCarton.Pdmodel.Font.PDFont, int,
+    global::System.Action<global::DripSharp.PdfCarton.Util.Matrix, global::DripSharp.PdfCarton.PdModel.Font.PDFont, int,
       global::DripSharp.PdfCarton.Util.Vector> showGlyph = this.ShowGlyph;
     this.ReusesGlyphMatrix
       = (showGlyph.Method.DeclaringType == typeof(global::DripSharp.PdfCarton.Text.LegacyPDFStreamEngine));
@@ -75,28 +75,28 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
       = new global::DripSharp.Runtime.JavaWeakHashMap<global::DripSharp.PdfCarton.Cos.COSDictionary,
       float>();
 
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.BeginText(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.State.Concatenate(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.DrawObject(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.EndText(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.State.SetGraphicsStateParameters(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.State.Save(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.State.Restore(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.NextLine(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.SetCharSpacing(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.MoveText(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.MoveTextSetLeading(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.SetFontAndSize(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.ShowText(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.ShowTextAdjusted(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.SetTextLeading(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.State.SetMatrix(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.SetTextRenderingMode(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.SetTextRise(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.SetWordSpacing(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.SetTextHorizontalScaling(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.ShowTextLine(this));
-    this.AddOperator(new global::DripSharp.PdfCarton.Contentstream.@Operator.Text.ShowTextLineAndSpace(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.BeginText(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.State.Concatenate(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.DrawObject(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.EndText(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.State.SetGraphicsStateParameters(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.State.Save(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.State.Restore(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.NextLine(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.SetCharSpacing(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.MoveText(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.MoveTextSetLeading(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.SetFontAndSize(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.ShowText(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.ShowTextAdjusted(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.SetTextLeading(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.State.SetMatrix(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.SetTextRenderingMode(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.SetTextRise(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.SetWordSpacing(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.SetTextHorizontalScaling(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.ShowTextLine(this));
+    this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.Text.ShowTextLineAndSpace(this));
   }
 
   // Characters found on this page.
@@ -107,7 +107,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
     global::DripSharp.PdfCarton.PdfCartonSettings.CheckPageCharacters(this.characters);
   }
 
-  public override void ProcessPage(global::DripSharp.PdfCarton.Pdmodel.PDPage page) {
+  public override void ProcessPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
     this.characters = 0;
     this.pageRotation = page.GetRotation();
     this.pageSize = page.GetCropBox();
@@ -125,9 +125,9 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
   }
 
   protected internal override void ShowGlyph(global::DripSharp.PdfCarton.Util.Matrix textRenderingMatrix,
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font, int code,
+    global::DripSharp.PdfCarton.PdModel.Font.PDFont font, int code,
     global::DripSharp.PdfCarton.Util.Vector displacement) {
-    global::DripSharp.PdfCarton.Pdmodel.Graphics.State.PDGraphicsState state
+    global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState state
       = this.GetGraphicsState();
     global::DripSharp.PdfCarton.Util.Matrix ctm = state.GetCurrentTransformationMatrix();
     float fontSize = state.GetTextState().GetFontSize();
@@ -138,15 +138,15 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
     if (font.IsVertical()) {
       displacementX = ((float)(font.GetWidth(code)) / 1000);
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf = default!;
-      if ((font is global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont)) {
-        ttf = ((global::DripSharp.PdfCarton.Pdmodel.Font.PDTrueTypeFont)(font!)).GetTrueTypeFont();
+      if ((font is global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont)) {
+        ttf = ((global::DripSharp.PdfCarton.PdModel.Font.PDTrueTypeFont)(font!)).GetTrueTypeFont();
       } else {
-        if ((font is global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font)) {
-          global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFont cidFont
-            = ((global::DripSharp.PdfCarton.Pdmodel.Font.PDType0Font)(font!)).GetDescendantFont();
-          if ((cidFont is global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFontType2)) {
+        if ((font is global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)) {
+          global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont cidFont
+            = ((global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)(font!)).GetDescendantFont();
+          if ((cidFont is global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2)) {
             ttf
-              = ((global::DripSharp.PdfCarton.Pdmodel.Font.PDCIDFontType2)(cidFont!)).GetTrueTypeFont();
+              = ((global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2)(cidFont!)).GetTrueTypeFont();
           }
         }
       }
@@ -165,7 +165,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
     float dxDisplay = (nextX - textRenderingMatrix.GetTranslateX());
     float dyDisplay = (this.getFontHeight(font) * textRenderingMatrix.GetScalingFactorY());
     float glyphSpaceToTextSpaceFactor = (1 / (float)1000.0F);
-    if ((font is global::DripSharp.PdfCarton.Pdmodel.Font.PDType3Font)) {
+    if ((font is global::DripSharp.PdfCarton.PdModel.Font.PDType3Font)) {
       glyphSpaceToTextSpaceFactor = font.GetFontMatrix().GetScaleX();
     }
     float spaceWidthText = 0;
@@ -187,7 +187,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
     string unicode = font.ToUnicode(code,
       global::DripSharp.PdfCarton.Text.LegacyPDFStreamEngine.GLYPHLIST);
     if ((unicode == default!)) {
-      if ((font is global::DripSharp.PdfCarton.Pdmodel.Font.PDSimpleFont)) {
+      if ((font is global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont)) {
         char c = unchecked((char)(unchecked((char)(code))));
         unicode = new string(new char[] { c });
       } else {
@@ -213,7 +213,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
       translatedTextRenderingMatrix, nextX, nextY, dxDisplay, unicode, code));
   }
 
-  private float getFontHeight(global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font) {
+  private float getFontHeight(global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dictionary = font.GetCOSObject();
     if (!ReferenceEquals(dictionary, this.lastFont)) {
       float? fontHeight
@@ -228,13 +228,13 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
     return this.lastFontHeight;
   }
 
-  protected internal virtual float ComputeFontHeight(global::DripSharp.PdfCarton.Pdmodel.Font.PDFont font) {
+  protected internal virtual float ComputeFontHeight(global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
     global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bbox = font.GetBoundingBox();
     if ((bbox.GetLowerLeftY() < (int)(short.MinValue))) {
       bbox.SetLowerLeftY(-((bbox.GetLowerLeftY() + 65536)));
     }
     float glyphHeight = ((float)(bbox.GetHeight()) / 2);
-    global::DripSharp.PdfCarton.Pdmodel.Font.PDFontDescriptor fontDescriptor
+    global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor
       = font.GetFontDescriptor();
     if ((fontDescriptor != default!)) {
       float capHeight = fontDescriptor.GetCapHeight();
@@ -252,7 +252,7 @@ public class LegacyPDFStreamEngine : global::DripSharp.PdfCarton.Contentstream.P
       }
     }
     float height;
-    if ((font is global::DripSharp.PdfCarton.Pdmodel.Font.PDType3Font)) {
+    if ((font is global::DripSharp.PdfCarton.PdModel.Font.PDType3Font)) {
       height = (float)(font.GetFontMatrix().TransformPoint((float)(0), glyphHeight).Y);
     } else {
       height = ((float)glyphHeight / 1000);
