@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.IO;
 
-public class NonSeekableRandomAccessReadInputStream : RandomAccessRead {
+public class NonSeekableRandomAccessReadInputStream : IRandomAccessRead {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(NonSeekableRandomAccessReadInputStream));
 
     protected internal long position = 0;
@@ -262,7 +262,7 @@ public class NonSeekableRandomAccessReadInputStream : RandomAccessRead {
         }
         var result = Read();
         if (result != -1) {
-            ((RandomAccessRead)this).Rewind(1);
+            ((IRandomAccessRead)this).Rewind(1);
         }
         return result;
     }
@@ -272,6 +272,6 @@ public class NonSeekableRandomAccessReadInputStream : RandomAccessRead {
     }
 
     public virtual void ReadFully(byte[] b) {
-        ((RandomAccessRead)this).ReadFully(b, 0, b.Length);
+        ((IRandomAccessRead)this).ReadFully(b, 0, b.Length);
     }
 }

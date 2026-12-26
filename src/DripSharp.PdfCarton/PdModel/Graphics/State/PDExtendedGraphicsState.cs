@@ -11,10 +11,10 @@ using DripSharp.PdfCarton.PdModel.Graphics.Blend;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.State;
 
-public class PDExtendedGraphicsState : COSObjectable {
+public class PDExtendedGraphicsState : ICOSObjectable {
     readonly COSDictionary dict = null;
 
-    readonly ResourceCache cache = null;
+    readonly IResourceCache cache = null;
 
     public PDExtendedGraphicsState() {
         this.dict = new COSDictionary();
@@ -23,9 +23,9 @@ public class PDExtendedGraphicsState : COSObjectable {
     }
 
     public PDExtendedGraphicsState(COSDictionary dictionary)
-        : this(dictionary, (ResourceCache)null) { }
+        : this(dictionary, (IResourceCache)null) { }
 
-    public PDExtendedGraphicsState(COSDictionary dictionary, ResourceCache resourceCache) {
+    public PDExtendedGraphicsState(COSDictionary dictionary, IResourceCache resourceCache) {
         this.dict = dictionary;
         this.cache = resourceCache;
     }
@@ -340,5 +340,5 @@ public class PDExtendedGraphicsState : COSObjectable {
         set => this.dict.SetItem(COSName.Tr2, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

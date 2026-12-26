@@ -17,7 +17,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Preflight.Graphic;
 
-public class StandardColorSpaceHelper : ColorSpaceHelper {
+public class StandardColorSpaceHelper : IColorSpaceHelper {
     protected internal PreflightContext Context = null;
 
     protected internal ICCProfileWrapper Iccpw = null;

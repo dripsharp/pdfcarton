@@ -14,11 +14,11 @@ using Microsoft.Extensions.Logging;
 namespace DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible;
 
 public class PDFTemplateCreator {
-    readonly PDFTemplateBuilder pdfBuilder = null;
+    readonly IPDFTemplateBuilder pdfBuilder = null;
 
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDFTemplateCreator));
 
-    public PDFTemplateCreator(PDFTemplateBuilder templateBuilder) {
+    public PDFTemplateCreator(IPDFTemplateBuilder templateBuilder) {
         this.pdfBuilder = templateBuilder;
     }
 

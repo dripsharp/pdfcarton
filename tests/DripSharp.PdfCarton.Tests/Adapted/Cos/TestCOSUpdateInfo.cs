@@ -10,7 +10,7 @@ public class TestCOSUpdateInfo {
     internal virtual void TestIsSetNeedToBeUpdate() {
         var origin = new COSDocumentState();
         origin.SetParsing(false);
-        COSUpdateInfo testCOSDictionary = new COSDictionary();
+        ICOSUpdateInfo testCOSDictionary = new COSDictionary();
         testCOSDictionary.IsNeedToBeUpdated = true;
         JavaAssertions.False(testCOSDictionary.IsNeedToBeUpdated, null);
         testCOSDictionary.UpdateState.OriginDocumentState = origin;
@@ -18,7 +18,7 @@ public class TestCOSUpdateInfo {
         JavaAssertions.True(testCOSDictionary.IsNeedToBeUpdated, null);
         testCOSDictionary.IsNeedToBeUpdated = false;
         JavaAssertions.False(testCOSDictionary.IsNeedToBeUpdated, null);
-        COSUpdateInfo testCOSObject;
+        ICOSUpdateInfo testCOSObject;
         testCOSObject = new COSObject((COSBase)null);
         testCOSObject.IsNeedToBeUpdated = true;
         JavaAssertions.False(testCOSObject.IsNeedToBeUpdated, null);

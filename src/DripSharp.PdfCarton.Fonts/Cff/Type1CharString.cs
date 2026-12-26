@@ -21,7 +21,7 @@ namespace DripSharp.PdfCarton.Fonts.Cff;
 public class Type1CharString {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(Type1CharString));
 
-    readonly Type1CharStringReader font = null;
+    readonly IType1CharStringReader font = null;
 
     readonly string fontName = null;
 
@@ -44,7 +44,7 @@ public class Type1CharString {
     int commandCount = 0;
 
     public Type1CharString(
-        Type1CharStringReader font,
+        IType1CharStringReader font,
         string fontName,
         string glyphName,
         IList<object> sequence
@@ -54,7 +54,7 @@ public class Type1CharString {
     }
 
     protected internal Type1CharString(
-        Type1CharStringReader font,
+        IType1CharStringReader font,
         string fontName,
         string glyphName
     ) {

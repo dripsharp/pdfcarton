@@ -15,7 +15,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
 
-public class PDObjectReference : COSObjectable {
+public class PDObjectReference : ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDObjectReference));
 
     public const string Type = "OBJR";
@@ -33,7 +33,7 @@ public class PDObjectReference : COSObjectable {
 
     public virtual COSDictionary COSObject => this.dictionary;
 
-    public virtual COSObjectable ReferencedObject {
+    public virtual ICOSObjectable ReferencedObject {
         get {
             var objDictionary = COSObject.GetCOSDictionary(COSName.Obj);
             if (objDictionary == null) {
@@ -81,5 +81,5 @@ public class PDObjectReference : COSObjectable {
         set => COSObject.SetItem(COSName.Pg, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

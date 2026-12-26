@@ -29,9 +29,9 @@ public class DoubleSameTypeSchemaTest {
         dc2.Coverage = Support.TestPath("xmpbox", coverage);
         dc2.AddCreator(Support.TestPath("xmpbox", creators[0]));
         dc2.AddCreator(Support.TestPath("xmpbox", creators[1]));
-        var stDub = JavaCompat.ClassGetAnnotation<StructuredType>(
+        var stDub = JavaCompat.ClassGetAnnotation<IStructuredType>(
             typeof(DublinCoreSchema),
-            typeof(StructuredType)
+            typeof(IStructuredType)
         );
         JavaAssertions.Equal(
             format,

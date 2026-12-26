@@ -33,7 +33,7 @@ public class PDCIDFontType2 : PDCIDFont {
 
     readonly bool isDamaged = default;
 
-    readonly CmapLookup cmap = null;
+    readonly ICmapLookup cmap = null;
 
     Matrix fontMatrix = null;
 
@@ -337,7 +337,7 @@ public class PDCIDFontType2 : PDCIDFont {
         return CodeToGID(code) != 0;
     }
 
-    TTFParser GetParser(RandomAccessRead randomAccessRead, bool isEmbedded) {
+    TTFParser GetParser(IRandomAccessRead randomAccessRead, bool isEmbedded) {
         var startPos = randomAccessRead.Position;
         var tagBytes = new byte[4];
         var remainingBytes = tagBytes.Length;

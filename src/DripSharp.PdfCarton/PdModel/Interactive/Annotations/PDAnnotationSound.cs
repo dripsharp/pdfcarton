@@ -13,7 +13,7 @@ namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 public class PDAnnotationSound : PDAnnotationMarkup {
     public const string SubType = "Sound";
 
-    PDAppearanceHandler customAppearanceHandler = null;
+    IPDAppearanceHandler customAppearanceHandler = null;
 
     public PDAnnotationSound() {
         COSObject.SetName(COSName.Subtype, SubType);
@@ -21,7 +21,7 @@ public class PDAnnotationSound : PDAnnotationMarkup {
 
     public PDAnnotationSound(COSDictionary field) : base(field) { }
 
-    public virtual void SetCustomAppearanceHandler(PDAppearanceHandler appearanceHandler) {
+    public virtual void SetCustomAppearanceHandler(IPDAppearanceHandler appearanceHandler) {
         this.customAppearanceHandler = appearanceHandler;
     }
 
@@ -32,7 +32,7 @@ public class PDAnnotationSound : PDAnnotationMarkup {
     public override void ConstructAppearances(PDDocument document) {
         if (this.customAppearanceHandler == null) {
             var appearanceHandler = new PDSoundAppearanceHandler(this, document);
-            ((PDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
+            ((IPDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
         } else {
             this.customAppearanceHandler.GenerateAppearanceStreams();
         }

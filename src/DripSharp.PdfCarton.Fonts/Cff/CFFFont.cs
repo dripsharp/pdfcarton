@@ -14,12 +14,12 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
-public abstract class CFFFont : FontBoxFont {
+public abstract class CFFFont : IFontBoxFont {
     string fontName = null;
 
-    CFFCharset charset = null;
+    ICFFCharset charset = null;
 
-    CFFParser.ByteSource source = null;
+    CFFParser.IByteSource source = null;
 
     protected internal readonly IDictionary<string, object> topDict =
         new JavaLinkedHashMap<string, object>();
@@ -57,14 +57,14 @@ public abstract class CFFFont : FontBoxFont {
         }
     }
 
-    public virtual CFFCharset Charset {
+    public virtual ICFFCharset Charset {
         get => this.charset;
         internal set => this.charset = value;
     }
 
     public IList<byte[]> CharStringBytes => JavaCompat.AsList(this.CharStrings);
 
-    internal void SetData(CFFParser.ByteSource source) {
+    internal void SetData(CFFParser.IByteSource source) {
         this.source = source;
     }
 

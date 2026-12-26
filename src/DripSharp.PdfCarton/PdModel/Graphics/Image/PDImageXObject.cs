@@ -22,7 +22,7 @@ using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
-public sealed class PDImageXObject : PDXObject, PDImage {
+public sealed class PDImageXObject : PDXObject, IPDImage {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDImageXObject));
 
     JavaSoftReference<Bitmap> cachedImage = null;
@@ -620,7 +620,7 @@ public sealed class PDImageXObject : PDXObject, PDImage {
         set => COSObject.SetItem(COSName.Oc, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 
-    COSDictionary PDImage.COSObject => COSObject;
+    COSDictionary IPDImage.COSObject => COSObject;
 }

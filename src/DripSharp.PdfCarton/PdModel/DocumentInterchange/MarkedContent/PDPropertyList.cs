@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Graphics.OptionalContent;
 
 namespace DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent;
 
-public class PDPropertyList : COSObjectable {
+public class PDPropertyList : ICOSObjectable {
     protected internal readonly COSDictionary Dict = null;
 
     public static PDPropertyList Create(COSDictionary dict) {
@@ -37,5 +37,5 @@ public class PDPropertyList : COSObjectable {
 
     public virtual COSDictionary COSObject => this.Dict;
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

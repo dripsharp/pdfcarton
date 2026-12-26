@@ -27,11 +27,11 @@ public class PDFieldTree : IEnumerable<PDField> {
         this.acroForm = acroForm;
     }
 
-    internal virtual JavaIterator<PDField> Iterator() {
+    internal virtual IJavaIterator<PDField> Iterator() {
         return new FieldIterator(this.acroForm);
     }
 
-    internal sealed class FieldIterator : JavaIterator<PDField> {
+    internal sealed class FieldIterator : IJavaIterator<PDField> {
         internal readonly JavaDeque<PDField> queue = new JavaDeque<PDField>();
 
         internal readonly ISet<COSDictionary> set =

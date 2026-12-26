@@ -17,7 +17,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-sealed class FontMapperImpl : FontMapper {
+sealed class FontMapperImpl : IFontMapper {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(FontMapperImpl));
 
     static readonly FontCache fontCache = new FontCache();
@@ -189,7 +189,7 @@ sealed class FontMapperImpl : FontMapper {
         try {
             string resourceName = "/org/apache/pdfbox/resources/ttf/LiberationSans-Regular.ttf";
             var resourceAsStream =
-                JavaCompat.ClassGetResourceAsStream(typeof(FontMapper), resourceName);
+                JavaCompat.ClassGetResourceAsStream(typeof(IFontMapper), resourceName);
             if (resourceAsStream == null) {
                 throw new IOException($"resource '{resourceName}' not found");
             }
@@ -333,24 +333,24 @@ sealed class FontMapperImpl : FontMapper {
         }
     }
 
-    public FontMapping<FontBoxFont> GetFontBoxFont(
+    public FontMapping<IFontBoxFont> GetFontBoxFont(
         string baseFont,
         PDFontDescriptor fontDescriptor
     ) {
         var font = FindFontBoxFont(baseFont);
         if (font != null) {
-            return new FontMapping<FontBoxFont>(font, false);
+            return new FontMapping<IFontBoxFont>(font, false);
         } else {
             var fallbackName = GetFallbackFontName(fontDescriptor);
             font = FindFontBoxFont(fallbackName);
             if (font == null) {
                 font = this.lastResortFont;
             }
-            return new FontMapping<FontBoxFont>(font, true);
+            return new FontMapping<IFontBoxFont>(font, true);
         }
     }
 
-    FontBoxFont FindFontBoxFont(string postScriptName) {
+    IFontBoxFont FindFontBoxFont(string postScriptName) {
         var t1 = (Type1Font)FindFont(FontFormat.Pfb, postScriptName);
         if (t1 != null) {
             return t1;
@@ -366,7 +366,7 @@ sealed class FontMapperImpl : FontMapper {
         return null;
     }
 
-    FontBoxFont FindFont(FontFormat format, string postScriptName) {
+    IFontBoxFont FindFont(FontFormat format, string postScriptName) {
         if (postScriptName == null) {
             return null;
         }
@@ -434,7 +434,7 @@ sealed class FontMapperImpl : FontMapper {
     ) {
         var otf1 = (OpenTypeFont)FindFont(FontFormat.Otf, baseFont);
         if (otf1 != null) {
-            return new CIDFontMapping(otf1, (FontBoxFont)null, false);
+            return new CIDFontMapping(otf1, (IFontBoxFont)null, false);
         }
         var ttf = (TrueTypeFont)FindFont(FontFormat.Ttf, baseFont);
         if (ttf != null) {
@@ -459,7 +459,7 @@ sealed class FontMapperImpl : FontMapper {
                     }
                     var font = bestMatch.info.Font;
                     if (font is OpenTypeFont) {
-                        return new CIDFontMapping((OpenTypeFont)font, (FontBoxFont)null, true);
+                        return new CIDFontMapping((OpenTypeFont)font, (IFontBoxFont)null, true);
                     } else {
                         if (font != null) {
                             return new CIDFontMapping((OpenTypeFont)null, font, true);

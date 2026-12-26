@@ -294,10 +294,10 @@ public class TestCOSIncrement {
                 contentStream.EndText();
             }
             var catalog = document.DocumentCatalog.COSObject;
-            ((COSUpdateInfo)catalog).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)catalog).IsNeedToBeUpdated = true;
             var pages = catalog.GetCOSDictionary(COSName.Pages);
-            ((COSUpdateInfo)pages).IsNeedToBeUpdated = true;
-            ((COSUpdateInfo)page.COSObject).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)pages).IsNeedToBeUpdated = true;
+            ((ICOSUpdateInfo)page.COSObject).IsNeedToBeUpdated = true;
             document.SaveIncremental(os);
         }
 

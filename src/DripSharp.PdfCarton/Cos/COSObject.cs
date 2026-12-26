@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Cos;
 
-public class COSObject : COSBase, COSUpdateInfo {
+public class COSObject : COSBase, ICOSUpdateInfo {
     COSBase baseObject = null;
 
     ICOSParser parser = null;

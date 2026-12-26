@@ -10,7 +10,7 @@ namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadBufferedFileTest {
     internal virtual void TestPositionSkip() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -26,7 +26,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestPositionRead() {
-        RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -45,7 +45,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestSeekEOF() {
-        RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -72,7 +72,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestPositionReadBytes() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -96,7 +96,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestPositionPeek() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -113,7 +113,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestPathConstructor() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.PathOfUri(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -126,7 +126,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestPositionUnreadBytes() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -152,7 +152,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestEmptyBuffer() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -177,7 +177,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestView() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -195,7 +195,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestReadFully1() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -212,7 +212,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestReadFully2() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -230,7 +230,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestReadFully3() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -247,7 +247,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestReadFullyEOF() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -271,7 +271,7 @@ public class RandomAccessReadBufferedFileTest {
                 Support.TestPath("io", "RandomAccessReadFile1.txt")
             )
         );
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(path)) {
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(path)) {
             var length = (int)randomAccessSource.Length;
             var b = new byte[length];
             randomAccessSource.ReadFully(b);
@@ -288,7 +288,7 @@ public class RandomAccessReadBufferedFileTest {
                 "src/test/java/org/apache/pdfbox/io/NonSeekableRandomAccessReadInputStreamTest.java"
             )
         );
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(file)) {
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(file)) {
             var length = (int)randomAccessSource.Length;
             var b = new byte[length];
             bufferLen = randomAccessSource.Read(b);
@@ -304,7 +304,7 @@ public class RandomAccessReadBufferedFileTest {
             JavaAssertions.Equal(expectedBytes.Length - 1, actualRead, null);
         }
 
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(file)) {
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(file)) {
             randomAccessSource.Seek(bufferLen / 2);
             var b = new byte[(bufferLen * 2)];
             randomAccessSource.ReadFully(b, 1, b.Length - 1);
@@ -313,7 +313,7 @@ public class RandomAccessReadBufferedFileTest {
     }
 
     internal virtual void TestReadFullyNothing() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadBufferedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),

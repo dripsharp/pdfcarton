@@ -20,7 +20,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-public class PDTrueTypeFont : PDSimpleFont, PDVectorFont {
+public class PDTrueTypeFont : PDSimpleFont, IPDVectorFont {
     static readonly ILogger LOG;
 
     const int START_RANGE_F000 = 61440;
@@ -75,7 +75,7 @@ public class PDTrueTypeFont : PDSimpleFont, PDVectorFont {
             var fd = base.FontDescriptor;
             var ff2Stream = fd.FontFile2;
             if (ff2Stream != null) {
-                RandomAccessRead view = null;
+                IRandomAccessRead view = null;
                 try {
                     view = ff2Stream.COSObject.CreateView();
                     var ttfParser = GetParser(view, true);
@@ -138,7 +138,7 @@ public class PDTrueTypeFont : PDSimpleFont, PDVectorFont {
 
     public static PDTrueTypeFont Load(
         PDDocument doc,
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         Encoding encoding
     ) {
         return new PDTrueTypeFont(doc, new TTFParser().Parse(randomAccessRead), encoding, true);
@@ -367,7 +367,7 @@ public class PDTrueTypeFont : PDSimpleFont, PDVectorFont {
         return !(gid == 0 || gid >= this.ttf.MaximumProfile.NumGlyphs);
     }
 
-    public override FontBoxFont FontBoxFont => this.ttf;
+    public override IFontBoxFont FontBoxFont => this.ttf;
 
     public virtual bool HasGlyph(int code) {
         return CodeToGID(code) != 0;
@@ -475,7 +475,7 @@ public class PDTrueTypeFont : PDSimpleFont, PDVectorFont {
         this.cmapInitialized = true;
     }
 
-    TTFParser GetParser(RandomAccessRead randomAccessRead, bool isEmbedded) {
+    TTFParser GetParser(IRandomAccessRead randomAccessRead, bool isEmbedded) {
         var startPos = randomAccessRead.Position;
         var tagBytes = new byte[4];
         var remainingBytes = tagBytes.Length;

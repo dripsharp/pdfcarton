@@ -12,7 +12,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-public sealed class PDFontDescriptor : COSObjectable {
+public sealed class PDFontDescriptor : ICOSObjectable {
     const int FLAG_FIXED_PITCH = 1;
 
     const int FLAG_SERIF = 2;
@@ -310,5 +310,5 @@ public sealed class PDFontDescriptor : COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

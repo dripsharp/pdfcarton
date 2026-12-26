@@ -22,7 +22,7 @@ public class PDAnnotationFileAttachment : PDAnnotationMarkup {
 
     public const string SubType = "FileAttachment";
 
-    PDAppearanceHandler customAppearanceHandler = null;
+    IPDAppearanceHandler customAppearanceHandler = null;
 
     public PDAnnotationFileAttachment() {
         COSObject.SetName(COSName.Subtype, SubType);
@@ -40,7 +40,7 @@ public class PDAnnotationFileAttachment : PDAnnotationMarkup {
         set => COSObject.SetName(COSName.Name, value);
     }
 
-    public virtual void SetCustomAppearanceHandler(PDAppearanceHandler appearanceHandler) {
+    public virtual void SetCustomAppearanceHandler(IPDAppearanceHandler appearanceHandler) {
         this.customAppearanceHandler = appearanceHandler;
     }
 
@@ -51,7 +51,7 @@ public class PDAnnotationFileAttachment : PDAnnotationMarkup {
     public override void ConstructAppearances(PDDocument document) {
         if (this.customAppearanceHandler == null) {
             var appearanceHandler = new PDFileAttachmentAppearanceHandler(this, document);
-            ((PDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
+            ((IPDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
         } else {
             this.customAppearanceHandler.GenerateAppearanceStreams();
         }

@@ -25,7 +25,7 @@ public class UnmodifiableCOSDictionaryTest {
             null
         );
         JavaAssertions.Throws<NotSupportedException>(
-            () => ((COSUpdateInfo)unmodifiableCOSDictionary).IsNeedToBeUpdated = true,
+            () => ((ICOSUpdateInfo)unmodifiableCOSDictionary).IsNeedToBeUpdated = true,
             null
         );
     }

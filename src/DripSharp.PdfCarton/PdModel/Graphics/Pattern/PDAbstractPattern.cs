@@ -14,12 +14,12 @@ using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Pattern;
 
-public abstract class PDAbstractPattern : COSObjectable {
+public abstract class PDAbstractPattern : ICOSObjectable {
     public const int TypeTilingPattern = 1;
 
     public const int TypeShadingPattern = 2;
 
-    public static PDAbstractPattern Create(COSDictionary dictionary, ResourceCache resourceCache) {
+    public static PDAbstractPattern Create(COSDictionary dictionary, IResourceCache resourceCache) {
         PDAbstractPattern pattern;
         var patternType = dictionary.GetInt(COSName.PatternType, 0);
         switch (patternType) {
@@ -72,5 +72,5 @@ public abstract class PDAbstractPattern : COSObjectable {
         COSObject.SetItem(COSName.Matrix, matrix);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
-public class GsubWorkerForGujarati : GsubWorker {
+public class GsubWorkerForGujarati : IGsubWorker {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GsubWorkerForGujarati));
 
     const string RKRF_FEATURE = "rkrf";
@@ -43,9 +43,9 @@ public class GsubWorkerForGujarati : GsubWorker {
 
     const char BEFORE_HALF_CHAR = '\u0ABF';
 
-    readonly CmapLookup cmapLookup = null;
+    readonly ICmapLookup cmapLookup = null;
 
-    readonly GsubData gsubData = null;
+    readonly IGsubData gsubData = null;
 
     readonly IList<int> rephGlyphIds = null;
 
@@ -53,7 +53,7 @@ public class GsubWorkerForGujarati : GsubWorker {
 
     readonly IList<int> beforeHalfGlyphIds = null;
 
-    internal GsubWorkerForGujarati(CmapLookup cmapLookup, GsubData gsubData) {
+    internal GsubWorkerForGujarati(ICmapLookup cmapLookup, IGsubData gsubData) {
         this.cmapLookup = cmapLookup;
         this.gsubData = gsubData;
         this.beforeHalfGlyphIds = BeforeHalfGlyphIds;
@@ -88,7 +88,7 @@ public class GsubWorkerForGujarati : GsubWorker {
     }
 
     IList<int> ApplyRKRFFeature(
-        ScriptFeature rkrfGlyphsForSubstitution,
+        IScriptFeature rkrfGlyphsForSubstitution,
         IList<int> originalGlyphIds
     ) {
         var rkrfGlyphIds = rkrfGlyphsForSubstitution.AllGlyphIdsForSubstitution;
@@ -176,7 +176,7 @@ public class GsubWorkerForGujarati : GsubWorker {
         return rephAdjustedList;
     }
 
-    IList<int> ApplyGsubFeature(ScriptFeature scriptFeature, IList<int> originalGlyphs) {
+    IList<int> ApplyGsubFeature(IScriptFeature scriptFeature, IList<int> originalGlyphs) {
         var allGlyphIdsForSubstitution = scriptFeature.AllGlyphIdsForSubstitution;
         if (allGlyphIdsForSubstitution.Count == 0) {
             if (LOG.IsEnabled(LogLevel.Debug)) {
@@ -187,7 +187,7 @@ public class GsubWorkerForGujarati : GsubWorker {
             }
             return originalGlyphs;
         }
-        GlyphArraySplitter glyphArraySplitter =
+        IGlyphArraySplitter glyphArraySplitter =
             new GlyphArraySplitterRegexImpl(allGlyphIdsForSubstitution);
         var tokens = glyphArraySplitter.Split(originalGlyphs);
         IList<int> gsubProcessedGlyphs = new List<int>(tokens.Count);

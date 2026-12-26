@@ -11,7 +11,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Model;
 
-public class MapBackedGsubData : GsubData {
+public class MapBackedGsubData : IGsubData {
     readonly Language language = null;
 
     readonly string activeScriptName = null;
@@ -36,7 +36,7 @@ public class MapBackedGsubData : GsubData {
         return JavaCompat.MapContainsKey(this.glyphSubstitutionMap, featureName);
     }
 
-    public virtual ScriptFeature GetFeature(string featureName) {
+    public virtual IScriptFeature GetFeature(string featureName) {
         if (!IsFeatureSupported(featureName)) {
             throw new NotSupportedException($"The feature {featureName} is not supported!");
         }

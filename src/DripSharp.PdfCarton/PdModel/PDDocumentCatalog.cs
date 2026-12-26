@@ -24,14 +24,14 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel;
 
-public class PDDocumentCatalog : COSObjectable {
+public class PDDocumentCatalog : ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDDocumentCatalog));
 
     readonly COSDictionary root = null;
 
     readonly PDDocument document = null;
 
-    PDDocumentFixup acroFormFixupApplied = null;
+    IPDDocumentFixup acroFormFixupApplied = null;
 
     PDAcroForm cachedAcroForm = null;
 
@@ -57,7 +57,7 @@ public class PDDocumentCatalog : COSObjectable {
         }
     }
 
-    public virtual PDAcroForm GetAcroForm(PDDocumentFixup acroFormFixup) {
+    public virtual PDAcroForm GetAcroForm(IPDDocumentFixup acroFormFixup) {
         if (acroFormFixup != null && acroFormFixup != this.acroFormFixupApplied) {
             acroFormFixup.Apply();
             this.cachedAcroForm = null;
@@ -133,7 +133,7 @@ public class PDDocumentCatalog : COSObjectable {
         set => this.root.SetItem(COSName.Metadata, value);
     }
 
-    public virtual PDDestinationOrAction OpenAction {
+    public virtual IPDDestinationOrAction OpenAction {
         get {
             var openAction = this.root.GetDictionaryObject(COSName.OpenAction);
             if (openAction is COSDictionary) {
@@ -335,5 +335,5 @@ public class PDDocumentCatalog : COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

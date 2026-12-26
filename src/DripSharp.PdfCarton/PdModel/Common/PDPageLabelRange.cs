@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.Cos;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
-public class PDPageLabelRange : COSObjectable {
+public class PDPageLabelRange : ICOSObjectable {
     readonly COSDictionary root = null;
 
     static readonly COSName KEY_START = COSName.St;
@@ -69,5 +69,5 @@ public class PDPageLabelRange : COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

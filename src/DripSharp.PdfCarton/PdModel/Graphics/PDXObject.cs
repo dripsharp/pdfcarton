@@ -14,7 +14,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics;
 
-public class PDXObject : COSObjectable {
+public class PDXObject : ICOSObjectable {
     readonly PDStream stream = null;
 
     public static PDXObject CreateXObject(COSBase @base, PDResources resources) {
@@ -33,7 +33,7 @@ public class PDXObject : COSObjectable {
             return new PDImageXObject(new PDStream(stream), resources);
         } else {
             if (COSName.Form.Value == subtype) {
-                ResourceCache cache = resources != null ? resources.ResourceCache : (ResourceCache)null;
+                IResourceCache cache = resources != null ? resources.ResourceCache : (IResourceCache)null;
                 var group = stream.GetCOSDictionary(COSName.Group);
                 if (group != null && COSName.Transparency.Equals(group.GetCOSName(COSName.S))) {
                     return new PDTransparencyGroup(stream, cache);
@@ -71,5 +71,5 @@ public class PDXObject : COSObjectable {
 
     public PDStream Stream => this.stream;
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

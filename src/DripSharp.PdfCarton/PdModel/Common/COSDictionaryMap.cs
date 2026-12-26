@@ -41,7 +41,7 @@ public class COSDictionaryMap<K, V> : IDictionary<K, V> {
     }
 
     public virtual V Put(K key, V value) {
-        var @object = JavaCompat.CastReference<COSObjectable>(value);
+        var @object = JavaCompat.CastReference<ICOSObjectable>(value);
         this.map.SetItem(
             COSName.GetPDFName(JavaCompat.CastReference<string>(key)),
             @object.COSObject
@@ -97,7 +97,7 @@ public class COSDictionaryMap<K, V> : IDictionary<K, V> {
         JavaCompat.ForEach(
             someMap,
             (name, objectable) => {
-                var @object = JavaCompat.CastReference<COSObjectable>(objectable);
+                var @object = JavaCompat.CastReference<ICOSObjectable>(objectable);
                 dic.SetItem(COSName.GetPDFName(name), @object.COSObject);
             }
         );

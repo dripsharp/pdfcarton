@@ -24,7 +24,7 @@ sealed class SampledImageReader {
 
     SampledImageReader() { }
 
-    public static Bitmap GetStencilImage(PDImage pdImage, IPaint paint) {
+    public static Bitmap GetStencilImage(IPDImage pdImage, IPaint paint) {
         var width = pdImage.Width;
         var height = pdImage.Height;
         PdfCartonSettings.CheckImageSize(width, height);
@@ -72,11 +72,11 @@ sealed class SampledImageReader {
         return masked;
     }
 
-    public static Bitmap GetRGBImage(PDImage pdImage, COSArray colorKey) {
+    public static Bitmap GetRGBImage(IPDImage pdImage, COSArray colorKey) {
         return GetRGBImage(pdImage, default, 1, colorKey);
     }
 
-    static SKRectI ClipRegion(PDImage pdImage, SKRectI region) {
+    static SKRectI ClipRegion(IPDImage pdImage, SKRectI region) {
         if (region == default) {
             return DrawingHelpers.RectangleI(0, 0, pdImage.Width, pdImage.Height);
         } else {
@@ -89,7 +89,7 @@ sealed class SampledImageReader {
     }
 
     public static Bitmap GetRGBImage(
-        PDImage pdImage,
+        IPDImage pdImage,
         SKRectI region,
         int subsampling,
         COSArray colorKey
@@ -132,7 +132,7 @@ sealed class SampledImageReader {
         }
     }
 
-    public static Raster GetRawRaster(PDImage pdImage) {
+    public static Raster GetRawRaster(IPDImage pdImage) {
         if (pdImage.IsEmpty) {
             throw new IOException("Image stream is empty");
         }
@@ -164,7 +164,7 @@ sealed class SampledImageReader {
         }
     }
 
-    static void ReadRasterFromAny(PDImage pdImage, Raster raster) {
+    static void ReadRasterFromAny(IPDImage pdImage, Raster raster) {
         var colorSpace = pdImage.ColorSpace;
         var numComponents = colorSpace.NumberOfComponents;
         var bitsPerComponent = pdImage.BitsPerComponent;
@@ -225,7 +225,7 @@ sealed class SampledImageReader {
     }
 
     static Bitmap From1Bit(
-        PDImage pdImage,
+        IPDImage pdImage,
         SKRectI clipped,
         int subsampling,
         int width,
@@ -309,7 +309,7 @@ sealed class SampledImageReader {
     }
 
     static Bitmap From8bit(
-        PDImage pdImage,
+        IPDImage pdImage,
         Raster raster,
         SKRectI clipped,
         int subsampling,
@@ -396,7 +396,7 @@ sealed class SampledImageReader {
     }
 
     static Bitmap FromAny(
-        PDImage pdImage,
+        IPDImage pdImage,
         Raster raster,
         COSArray colorKey,
         SKRectI clipped,
@@ -536,7 +536,7 @@ sealed class SampledImageReader {
         return masked;
     }
 
-    static float[] GetDecodeArray(PDImage pdImage) {
+    static float[] GetDecodeArray(IPDImage pdImage) {
         var cosDecode = pdImage.Decode;
         if (cosDecode != null) {
             var numberOfComponents = pdImage.ColorSpace.NumberOfComponents;

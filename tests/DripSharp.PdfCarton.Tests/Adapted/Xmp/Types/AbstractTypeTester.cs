@@ -118,7 +118,7 @@ public abstract class AbstractTypeTester {
         var fields = clz.GetFields();
         IList<FieldInfo> result = new List<FieldInfo>(fields.Length);
         foreach (var field in fields) {
-            if (JavaCompat.FieldGetAnnotation<PropertyType>(field, typeof(PropertyType)) != null) {
+            if (JavaCompat.FieldGetAnnotation<IPropertyType>(field, typeof(IPropertyType)) != null) {
                 result.Add(field);
             }
         }

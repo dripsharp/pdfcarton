@@ -21,7 +21,7 @@ public class AcroFormValidationProcess : AbstractProcess {
     public override void Validate(PreflightContext ctx) {
         var catalog = ctx.Document.DocumentCatalog;
         if (catalog != null) {
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             if (acroForm != null) {
                 CheckNeedAppearences(ctx, acroForm);
                 try {

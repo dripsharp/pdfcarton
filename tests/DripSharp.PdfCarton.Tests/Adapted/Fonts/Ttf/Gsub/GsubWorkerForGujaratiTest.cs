@@ -12,9 +12,9 @@ namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 public class GsubWorkerForGujaratiTest {
     const string LOHIT_GUJARATI_TTF = "src/test/resources/ttf/Lohit-Gujarati.ttf";
 
-    CmapLookup cmapLookup = null;
+    ICmapLookup cmapLookup = null;
 
-    GsubWorker gsubWorkerForGujarati = null;
+    IGsubWorker gsubWorkerForGujarati = null;
 
     internal virtual void Init() {
         using (var ttf = new TTFParser().Parse(

@@ -12,7 +12,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Preflight.Process;
 
-public abstract class AbstractProcess : ValidationProcess {
+public abstract class AbstractProcess : IValidationProcess {
     protected internal virtual void AddValidationError(
         PreflightContext ctx,
         ValidationResult.ValidationError error

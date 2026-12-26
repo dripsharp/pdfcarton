@@ -19,7 +19,7 @@ public class TestPDNumberTreeNode {
 
     PDNumberTreeNode node24 = null;
 
-    public class PDTest : COSObjectable {
+    public class PDTest : ICOSObjectable {
         internal readonly int value = default;
 
         public PDTest(int value) {
@@ -53,7 +53,7 @@ public class TestPDNumberTreeNode {
             return this.value == other.value;
         }
 
-        COSBase COSObjectable.COSObject => COSObject;
+        COSBase ICOSObjectable.COSObject => COSObject;
     }
 
     internal virtual void SetUp() {
@@ -66,7 +66,7 @@ public class TestPDNumberTreeNode {
         Numbers[5] = new PDTest(18);
         Numbers[6] = new PDTest(33);
         Numbers[7] = new PDTest(85);
-        this.node5.Numbers = JavaCompat.CastDictionary<int, COSObjectable>(Numbers);
+        this.node5.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(Numbers);
         this.node24 = new PDNumberTreeNode(typeof(PDTest));
         Numbers = new JavaTreeMap<int, PDTest>();
         Numbers[8] = new PDTest(54);
@@ -74,7 +74,7 @@ public class TestPDNumberTreeNode {
         Numbers[10] = new PDTest(39);
         Numbers[11] = new PDTest(30);
         Numbers[12] = new PDTest(40);
-        this.node24.Numbers = JavaCompat.CastDictionary<int, COSObjectable>(Numbers);
+        this.node24.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(Numbers);
         this.node2 = new PDNumberTreeNode(typeof(PDTest));
         var kids = this.node2.Kids;
         if (kids == null) {
@@ -103,7 +103,7 @@ public class TestPDNumberTreeNode {
         JavaAssertions.Equal(new PDTest(51), this.node5.GetValue((int?)4), null);
         JavaAssertions.Equal(new PDTest(70), this.node1.GetValue((int?)9), null);
         this.node1.SetKids((IList<PDNumberTreeNode>)null);
-        this.node1.Numbers = JavaCompat.CastDictionary<int, COSObjectable>(null);
+        this.node1.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(null);
         JavaAssertions.Null(this.node1.GetValue((int?)0), null);
     }
 
@@ -113,11 +113,11 @@ public class TestPDNumberTreeNode {
         JavaAssertions.Equal(12, (int)this.node24.UpperLimit, null);
         JavaAssertions.Equal(12, (int)this.node4.UpperLimit, null);
         JavaAssertions.Equal(12, (int)this.node1.UpperLimit, null);
-        this.node24.Numbers = JavaCompat.CastDictionary<int, COSObjectable>(
-            JavaCompat.NewJavaDictionary<int, COSObjectable>()
+        this.node24.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(
+            JavaCompat.NewJavaDictionary<int, ICOSObjectable>()
         );
         JavaAssertions.Null(this.node24.UpperLimit, null);
-        this.node5.Numbers = JavaCompat.CastDictionary<int, COSObjectable>(null);
+        this.node5.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(null);
         JavaAssertions.Null(this.node5.UpperLimit, null);
         this.node1.SetKids((IList<PDNumberTreeNode>)null);
         JavaAssertions.Null(this.node1.UpperLimit, null);
@@ -129,11 +129,11 @@ public class TestPDNumberTreeNode {
         JavaAssertions.Equal(8, (int)this.node24.LowerLimit, null);
         JavaAssertions.Equal(8, (int)this.node4.LowerLimit, null);
         JavaAssertions.Equal(1, (int)this.node1.LowerLimit, null);
-        this.node24.Numbers = JavaCompat.CastDictionary<int, COSObjectable>(
-            JavaCompat.NewJavaDictionary<int, COSObjectable>()
+        this.node24.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(
+            JavaCompat.NewJavaDictionary<int, ICOSObjectable>()
         );
         JavaAssertions.Null(this.node24.LowerLimit, null);
-        this.node5.Numbers = JavaCompat.CastDictionary<int, COSObjectable>(null);
+        this.node5.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(null);
         JavaAssertions.Null(this.node5.LowerLimit, null);
         this.node1.SetKids((IList<PDNumberTreeNode>)null);
         JavaAssertions.Null(this.node1.LowerLimit, null);

@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Common.FileSpecification;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
-public class FDFNamedPageReference : COSObjectable {
+public class FDFNamedPageReference : ICOSObjectable {
     readonly COSDictionary @ref = null;
 
     public FDFNamedPageReference() {
@@ -34,5 +34,5 @@ public class FDFNamedPageReference : COSObjectable {
         set => this.@ref.SetItem(COSName.F, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

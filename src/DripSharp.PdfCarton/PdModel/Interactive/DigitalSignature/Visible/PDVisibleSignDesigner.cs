@@ -44,7 +44,7 @@ public class PDVisibleSignDesigner {
         CalculatePageSizeFromFile(filename, page);
     }
 
-    public PDVisibleSignDesigner(RandomAccessRead documentSource, Stream imageStream, int page) {
+    public PDVisibleSignDesigner(IRandomAccessRead documentSource, Stream imageStream, int page) {
         ReadImageStream(imageStream);
         CalculatePageSizeFromRandomAccessRead(documentSource, page);
     }
@@ -59,7 +59,7 @@ public class PDVisibleSignDesigner {
         CalculatePageSizeFromFile(filename, page);
     }
 
-    public PDVisibleSignDesigner(RandomAccessRead documentSource, Bitmap image, int page) {
+    public PDVisibleSignDesigner(IRandomAccessRead documentSource, Bitmap image, int page) {
         Image = image;
         CalculatePageSizeFromRandomAccessRead(documentSource, page);
     }
@@ -79,7 +79,7 @@ public class PDVisibleSignDesigner {
         }
     }
 
-    void CalculatePageSizeFromRandomAccessRead(RandomAccessRead documentSource, int page) {
+    void CalculatePageSizeFromRandomAccessRead(IRandomAccessRead documentSource, int page) {
         using (var document = Loader.LoadPDF(documentSource)) {
             CalculatePageSize(document, page);
         }

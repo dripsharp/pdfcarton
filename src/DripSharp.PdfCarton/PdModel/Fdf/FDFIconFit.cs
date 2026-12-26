@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
-public class FDFIconFit : COSObjectable {
+public class FDFIconFit : ICOSObjectable {
     readonly COSDictionary fit = null;
 
     public const string ScaleOptionAlways = "A";
@@ -79,5 +79,5 @@ public class FDFIconFit : COSObjectable {
         set => this.fit.SetBoolean(COSName.Fb, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

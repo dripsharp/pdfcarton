@@ -17,13 +17,13 @@ namespace DripSharp.PdfCarton.PdfParser;
 public class PDFParser : COSParser {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDFParser));
 
-    public PDFParser(RandomAccessRead source) : this(source, "") { }
+    public PDFParser(IRandomAccessRead source) : this(source, "") { }
 
-    public PDFParser(RandomAccessRead source, string decryptionPassword)
+    public PDFParser(IRandomAccessRead source, string decryptionPassword)
         : this(source, decryptionPassword, (Stream)null, (string)null) { }
 
     public PDFParser(
-        RandomAccessRead source,
+        IRandomAccessRead source,
         string decryptionPassword,
         Stream keyStore,
         string alias
@@ -31,7 +31,7 @@ public class PDFParser : COSParser {
         : this(source, decryptionPassword, keyStore, alias, (StreamCacheCreateFunction)null) { }
 
     public PDFParser(
-        RandomAccessRead source,
+        IRandomAccessRead source,
         string decryptionPassword,
         Stream keyStore,
         string alias,

@@ -33,7 +33,7 @@ public class PreflightParser : PDFParser {
         this.config = null;
     }
 
-    public PreflightParser(RandomAccessRead rar) : base(rar) {
+    public PreflightParser(IRandomAccessRead rar) : base(rar) {
         this.format = null;
         this.config = null;
     }

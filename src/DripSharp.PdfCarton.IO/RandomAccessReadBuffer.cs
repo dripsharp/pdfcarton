@@ -14,7 +14,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.IO;
 
-public class RandomAccessReadBuffer : RandomAccessRead {
+public class RandomAccessReadBuffer : IRandomAccessRead {
     public const int DefaultChunkSize4kb = 1 << 12;
 
     protected internal int ChunkSize = DefaultChunkSize4kb;
@@ -161,13 +161,13 @@ public class RandomAccessReadBuffer : RandomAccessRead {
         CheckClosed();
         var bytesRead = ReadRemainingBytes(b, offset, length);
         if (bytesRead == -1) {
-            if (((RandomAccessRead)this).Available() > 0) {
+            if (((IRandomAccessRead)this).Available() > 0) {
                 bytesRead = 0;
             } else {
                 return -1;
             }
         }
-        while (bytesRead < length && ((RandomAccessRead)this).Available() > 0) {
+        while (bytesRead < length && ((IRandomAccessRead)this).Available() > 0) {
             if (this.CurrentBufferPointer == this.ChunkSize) {
                 NextBuffer();
             }
@@ -295,7 +295,7 @@ public class RandomAccessReadBuffer : RandomAccessRead {
         }
         var result = Read();
         if (result != -1) {
-            ((RandomAccessRead)this).Rewind(1);
+            ((IRandomAccessRead)this).Rewind(1);
         }
         return result;
     }
@@ -305,7 +305,7 @@ public class RandomAccessReadBuffer : RandomAccessRead {
     }
 
     public virtual void ReadFully(byte[] b) {
-        ((RandomAccessRead)this).ReadFully(b, 0, b.Length);
+        ((IRandomAccessRead)this).ReadFully(b, 0, b.Length);
     }
 
     public virtual void ReadFully(byte[] b, int offset, int length) {

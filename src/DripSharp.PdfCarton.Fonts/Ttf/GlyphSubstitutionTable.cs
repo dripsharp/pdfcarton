@@ -35,7 +35,7 @@ public class GlyphSubstitutionTable : TTFTable {
 
     string lastUsedSupportedScript = null;
 
-    GsubData gsubData = null;
+    IGsubData gsubData = null;
 
     static readonly Regex WORDPATTERN = JavaCompat.CompileRegex("\\w{4}");
 
@@ -708,9 +708,9 @@ public class GlyphSubstitutionTable : TTFTable {
         return JavaCompat.UnboxObject<int>(gid);
     }
 
-    public virtual GsubData GsubData => this.gsubData;
+    public virtual IGsubData GsubData => this.gsubData;
 
-    public virtual GsubData GetGsubData(string scriptTag) {
+    public virtual IGsubData GetGsubData(string scriptTag) {
         var scriptTable = JavaCompat.MapGet(this.scriptList, scriptTag);
         if (scriptTable == null) {
             return null;

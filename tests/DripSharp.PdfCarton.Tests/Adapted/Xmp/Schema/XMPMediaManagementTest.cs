@@ -21,7 +21,7 @@ public class XMPMediaManagementTest {
         this.schemaClass = typeof(XMPMediaManagementSchema);
     }
 
-    internal virtual void TestElementValue(string property, PropertyType type, object value) {
+    internal virtual void TestElementValue(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -33,7 +33,7 @@ public class XMPMediaManagementTest {
         xmpSchemaTester.TestGetSetValue();
     }
 
-    internal virtual void TestElementProperty(string property, PropertyType type, object value) {
+    internal virtual void TestElementProperty(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -110,7 +110,7 @@ public class XMPMediaManagementTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<IPropertyType>(row[1]),
                 Support.TheoryArgument<object>(row[2]),
             };
         }
@@ -121,7 +121,7 @@ public class XMPMediaManagementTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<IPropertyType>(row[1]),
                 Support.TheoryArgument<object>(row[2]),
             };
         }
@@ -131,7 +131,7 @@ public class XMPMediaManagementTest {
     [Xunit.MemberData(nameof(__Data_b37f4cb60d75cb10))]
     public void __Upstream_1084695039_225f973950c0db28(
         string property,
-        PropertyType type,
+        IPropertyType type,
         object value
     ) {
         InitMetadata();
@@ -144,7 +144,7 @@ public class XMPMediaManagementTest {
     [Xunit.MemberData(nameof(__Data_419d59d9cac79a98))]
     public void __Upstream_2596523399_7d62dc706603f88a(
         string property,
-        PropertyType type,
+        IPropertyType type,
         object value
     ) {
         InitMetadata();

@@ -8,15 +8,15 @@
 namespace DripSharp.PdfCarton.PdModel.Font;
 
 public sealed class FontMappers {
-    static FontMapper instance = null;
+    static IFontMapper instance = null;
 
     FontMappers() { }
 
     internal class DefaultFontMapper {
-        internal static readonly FontMapper INSTANCE = new FontMapperImpl();
+        internal static readonly IFontMapper INSTANCE = new FontMapperImpl();
     }
 
-    public static FontMapper Instance {
+    public static IFontMapper Instance {
         get {
             if (instance == null) {
                 instance = DefaultFontMapper.INSTANCE;
@@ -25,7 +25,7 @@ public sealed class FontMappers {
         }
     }
 
-    public static void Set(FontMapper fontMapper) {
+    public static void Set(IFontMapper fontMapper) {
         instance = fontMapper;
     }
 }

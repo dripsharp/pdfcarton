@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination;
 
 namespace DripSharp.PdfCarton.PdModel;
 
-public class PDDocumentNameDestinationDictionary : COSObjectable {
+public class PDDocumentNameDestinationDictionary : ICOSObjectable {
     readonly COSDictionary nameDictionary = null;
 
     public PDDocumentNameDestinationDictionary(COSDictionary dict) {
@@ -35,5 +35,5 @@ public class PDDocumentNameDestinationDictionary : COSObjectable {
         return null;
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

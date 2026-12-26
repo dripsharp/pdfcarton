@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Encryption;
 
-public class PDCryptFilterDictionary : COSObjectable {
+public class PDCryptFilterDictionary : ICOSObjectable {
     protected internal COSDictionary CryptFilterDictionary = null;
 
     public PDCryptFilterDictionary() {
@@ -44,5 +44,5 @@ public class PDCryptFilterDictionary : COSObjectable {
         set => COSObject.SetBoolean(COSName.EncryptMetaData, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

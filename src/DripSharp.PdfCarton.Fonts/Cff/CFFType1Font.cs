@@ -15,7 +15,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
-public class CFFType1Font : CFFFont, EncodedFont {
+public class CFFType1Font : CFFFont, IEncodedFont {
     readonly IDictionary<string, object> privateDict;
 
     CFFEncoding encoding = null;
@@ -32,7 +32,7 @@ public class CFFType1Font : CFFFont, EncodedFont {
 
     byte[][] localSubrIndex = null;
 
-    internal class PrivateType1CharStringReader : Type1CharStringReader {
+    internal class PrivateType1CharStringReader : IType1CharStringReader {
         public virtual Type1CharString GetType1CharString(string name) {
             return this.outer.GetType1CharString(name);
         }
@@ -159,7 +159,7 @@ public class CFFType1Font : CFFFont, EncodedFont {
         return GetType2CharString(gid);
     }
 
-    Encoding EncodedFont.Encoding => Encoding;
+    Encoding IEncodedFont.Encoding => Encoding;
 
     public CFFType1Font() {
         this.privateDict = new JavaLinkedHashMap<string, object>();

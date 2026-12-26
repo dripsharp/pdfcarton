@@ -64,7 +64,7 @@ public class BasicJobTicketSchemaTest {
         JavaAssertions.Equal(1, jt.GetJobs().Count, null);
         var job = jt.GetJobs()[0];
         var stjob =
-            JavaCompat.ClassGetAnnotation<StructuredType>(typeof(JobType), typeof(StructuredType));
+            JavaCompat.ClassGetAnnotation<IStructuredType>(typeof(JobType), typeof(IStructuredType));
         JavaAssertions.Equal("zeid2", job.Id, null);
         JavaAssertions.Equal("zename2", job.Name, null);
         JavaAssertions.Equal("zeurl2", job.Url, null);

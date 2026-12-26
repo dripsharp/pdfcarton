@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Measurement;
 
-public class PDNumberFormatDictionary : COSObjectable {
+public class PDNumberFormatDictionary : ICOSObjectable {
     public const string TypeValue = "NumberFormat";
 
     public const string LabelSuffixToValue = "S";
@@ -108,5 +108,5 @@ public class PDNumberFormatDictionary : COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

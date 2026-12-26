@@ -16,7 +16,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-abstract class TrueTypeEmbedder : Subsetter {
+abstract class TrueTypeEmbedder : ISubsetter {
     const int ITALIC = 1;
 
     const int OBLIQUE = 512;
@@ -42,7 +42,7 @@ abstract class TrueTypeEmbedder : Subsetter {
 
     protected internal PDFontDescriptor fontDescriptor = null;
 
-    protected internal readonly CmapLookup CmapLookup = null;
+    protected internal readonly ICmapLookup CmapLookup = null;
 
     readonly ISet<int> subsetCodePoints = new HashSet<int>();
 

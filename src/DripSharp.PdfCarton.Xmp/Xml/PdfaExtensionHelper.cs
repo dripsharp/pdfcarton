@@ -43,10 +43,10 @@ public sealed class PdfaExtensionHelper {
         var prefix = attr.LocalName;
         var @namespace = attr.Value;
         var cprefix = JavaCompat
-            .ClassGetAnnotation<StructuredType>(clz, typeof(StructuredType))
+            .ClassGetAnnotation<IStructuredType>(clz, typeof(IStructuredType))
             .PreferredPrefix;
         var cnamespace =
-            JavaCompat.ClassGetAnnotation<StructuredType>(clz, typeof(StructuredType)).@Namespace();
+            JavaCompat.ClassGetAnnotation<IStructuredType>(clz, typeof(IStructuredType)).@Namespace();
         if (cprefix == prefix && cnamespace != @namespace) {
             throw new XmpParsingException(
                 XmpErrorType.InvalidPdfaSchema,
@@ -68,9 +68,9 @@ public sealed class PdfaExtensionHelper {
     public static void PopulateSchemaMapping(XMPMetadata meta, bool strictParsing) {
         var schems = meta.AllSchemas;
         var tm = meta.TypeMapping;
-        var stPdfaExt = JavaCompat.ClassGetAnnotation<StructuredType>(
+        var stPdfaExt = JavaCompat.ClassGetAnnotation<IStructuredType>(
             typeof(PDFAExtensionSchema),
-            typeof(StructuredType)
+            typeof(IStructuredType)
         );
         foreach (var xmpSchema in schems) {
             if (xmpSchema.Namespace == stPdfaExt.@Namespace()) {
@@ -268,7 +268,7 @@ public sealed class PdfaExtensionHelper {
         }
     }
 
-    static PropertyType TransformValueType(TypeMapping tm, string valueType) {
+    static IPropertyType TransformValueType(TypeMapping tm, string valueType) {
         if ("Lang Alt" == valueType) {
             return TypeMapping.CreatePropertyType(Types.Types.LangAlt, Cardinality.Simple);
         }

@@ -21,7 +21,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-public abstract class PDFont : COSObjectable, PDFontLike {
+public abstract class PDFont : ICOSObjectable, IPDFontLike {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDFont));
 
     protected internal static readonly Matrix DefaultFontMatrix =
@@ -392,7 +392,7 @@ public abstract class PDFont : COSObjectable, PDFontLike {
 
     public abstract BoundingBox BoundingBox { get; }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 
     public abstract float GetHeight(int code);
 

@@ -19,7 +19,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-public abstract class PDCIDFont : COSObjectable, PDFontLike, PDVectorFont {
+public abstract class PDCIDFont : ICOSObjectable, IPDFontLike, IPDVectorFont {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDCIDFont));
 
     protected internal readonly PDType0Font parent = null;
@@ -348,7 +348,7 @@ public abstract class PDCIDFont : COSObjectable, PDFontLike, PDVectorFont {
 
     public abstract BoundingBox BoundingBox { get; }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 
     public abstract Matrix FontMatrix { get; }
 

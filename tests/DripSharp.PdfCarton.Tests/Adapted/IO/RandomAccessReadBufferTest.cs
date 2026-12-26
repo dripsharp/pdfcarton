@@ -26,7 +26,7 @@ public class RandomAccessReadBufferTest {
         var bais = JavaCompat.NewMemoryStream(inputValues);
         using (var randomAccessSource = new RandomAccessReadBuffer(bais)) {
             JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
-            ((RandomAccessRead)randomAccessSource).Skip(5);
+            ((IRandomAccessRead)randomAccessSource).Skip(5);
             JavaAssertions.Equal(5, randomAccessSource.Read(), null);
             JavaAssertions.Equal((long)6, randomAccessSource.Position, null);
         }
@@ -110,7 +110,7 @@ public class RandomAccessReadBufferTest {
         using (var randomAccessSource = new RandomAccessReadBuffer(bais)) {
             JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
             var buffer = new byte[4];
-            ((RandomAccessRead)randomAccessSource).Read(buffer);
+            ((IRandomAccessRead)randomAccessSource).Read(buffer);
             JavaAssertions.Equal(0, (int)(sbyte)buffer[0], null);
             JavaAssertions.Equal(3, (int)(sbyte)buffer[3], null);
             JavaAssertions.Equal((long)4, randomAccessSource.Position, null);
@@ -140,9 +140,9 @@ public class RandomAccessReadBufferTest {
         var bais = JavaCompat.NewMemoryStream(inputValues);
         using (var randomAccessSource = new RandomAccessReadBuffer(bais)) {
             JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
-            ((RandomAccessRead)randomAccessSource).Skip(6);
+            ((IRandomAccessRead)randomAccessSource).Skip(6);
             JavaAssertions.Equal((long)6, randomAccessSource.Position, null);
-            JavaAssertions.Equal(6, ((RandomAccessRead)randomAccessSource).Peek(), null);
+            JavaAssertions.Equal(6, ((IRandomAccessRead)randomAccessSource).Peek(), null);
             JavaAssertions.Equal((long)6, randomAccessSource.Position, null);
         }
     }
@@ -169,17 +169,17 @@ public class RandomAccessReadBufferTest {
             var readBytes = new byte[6];
             JavaAssertions.Equal(
                 readBytes.Length,
-                ((RandomAccessRead)randomAccessSource).Read(readBytes),
+                ((IRandomAccessRead)randomAccessSource).Read(readBytes),
                 null
             );
             JavaAssertions.Equal((long)8, randomAccessSource.Position, null);
-            ((RandomAccessRead)randomAccessSource).Rewind(readBytes.Length);
+            ((IRandomAccessRead)randomAccessSource).Rewind(readBytes.Length);
             JavaAssertions.Equal((long)2, randomAccessSource.Position, null);
             JavaAssertions.Equal(2, randomAccessSource.Read(), null);
             JavaAssertions.Equal((long)3, randomAccessSource.Position, null);
             randomAccessSource.Read(readBytes, 2, 4);
             JavaAssertions.Equal((long)7, randomAccessSource.Position, null);
-            ((RandomAccessRead)randomAccessSource).Rewind(4);
+            ((IRandomAccessRead)randomAccessSource).Rewind(4);
             JavaAssertions.Equal((long)3, randomAccessSource.Position, null);
         }
     }
@@ -189,16 +189,16 @@ public class RandomAccessReadBufferTest {
             new RandomAccessReadBuffer(new JavaByteArrayOutputStream().ToArray())
         ) {
             JavaAssertions.Equal(-1, randomAccessSource.Read(), null);
-            JavaAssertions.Equal(-1, ((RandomAccessRead)randomAccessSource).Peek(), null);
+            JavaAssertions.Equal(-1, ((IRandomAccessRead)randomAccessSource).Peek(), null);
             var readBytes = new byte[6];
-            JavaAssertions.Equal(-1, ((RandomAccessRead)randomAccessSource).Read(readBytes), null);
+            JavaAssertions.Equal(-1, ((IRandomAccessRead)randomAccessSource).Read(readBytes), null);
             randomAccessSource.Seek(0);
             JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
             randomAccessSource.Seek(6);
             JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
             JavaAssertions.True(randomAccessSource.IsEOF, null);
             JavaAssertions.Throws<IOException>(
-                () => ((RandomAccessRead)randomAccessSource).Rewind(3),
+                () => ((IRandomAccessRead)randomAccessSource).Rewind(3),
                 "seek should have thrown an IOException"
             );
         }
@@ -250,14 +250,14 @@ public class RandomAccessReadBufferTest {
         }
         JavaAssertions.Equal((long)4096, JavaCompat.NewJavaFile(path).Length, null);
         using (var @is = JavaCompat.OpenInputStream(path))
-        using (RandomAccessRead rar = new RandomAccessReadBuffer(@is)) {
+        using (IRandomAccessRead rar = new RandomAccessReadBuffer(@is)) {
             JavaAssertions.Equal(0, rar.Read(), null);
         }
         JavaCompat.DeleteIfExists(path);
     }
 
     internal virtual void TestPDFBOX5161() {
-        using (RandomAccessRead rar =
+        using (IRandomAccessRead rar =
             new RandomAccessReadBuffer(JavaCompat.NewMemoryStream(new byte[4099]))
         ) {
             var buf = new byte[4096];
@@ -273,7 +273,7 @@ public class RandomAccessReadBufferTest {
         int limit = 2048;
         var buffer = JavaByteBuffer.wrap(new byte[bufferSize]);
         buffer.limit(limit);
-        using (RandomAccessRead rar = new RandomAccessReadBuffer(buffer)) {
+        using (IRandomAccessRead rar = new RandomAccessReadBuffer(buffer)) {
             var buf = new byte[bufferSize];
             var bytesRead = rar.Read(buf);
             JavaAssertions.Equal(limit, bytesRead, null);

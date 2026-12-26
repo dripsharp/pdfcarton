@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Font;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics;
 
-public class PDFontSetting : COSObjectable {
+public class PDFontSetting : ICOSObjectable {
     COSArray fontSetting = null;
 
     public PDFontSetting() {

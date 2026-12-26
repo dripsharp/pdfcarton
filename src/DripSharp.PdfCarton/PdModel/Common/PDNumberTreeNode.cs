@@ -15,7 +15,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
-public class PDNumberTreeNode : COSObjectable {
+public class PDNumberTreeNode : ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDNumberTreeNode));
 
     readonly COSDictionary node = null;
@@ -103,13 +103,13 @@ public class PDNumberTreeNode : COSObjectable {
         return retval;
     }
 
-    public virtual IDictionary<int, COSObjectable> Numbers {
+    public virtual IDictionary<int, ICOSObjectable> Numbers {
         get {
-            IDictionary<int, COSObjectable> indices = null;
+            IDictionary<int, ICOSObjectable> indices = null;
             var numbersArray = this.node.GetCOSArray(COSName.Nums);
             if (numbersArray != null) {
                 var size = numbersArray.Count;
-                indices = JavaCompat.NewJavaDictionary<int, COSObjectable>();
+                indices = JavaCompat.NewJavaDictionary<int, ICOSObjectable>();
                 if ((size % 2) != 0) {
                     LOG.LogWarning("Numbers array has odd size: {Size}", size);
                 }
@@ -126,18 +126,18 @@ public class PDNumberTreeNode : COSObjectable {
                     var key = (COSInteger)@base;
                     var cosValue = numbersArray.GetObject(i + 1);
                     indices[key.IntValue] =
-                        cosValue == null ? (COSObjectable)null : ConvertCOSToPD(cosValue);
+                        cosValue == null ? (ICOSObjectable)null : ConvertCOSToPD(cosValue);
                 }
                 indices = JavaCompat.UnmodifiableMap(
-                    JavaCompat.CastDictionary<int, COSObjectable>(indices)
+                    JavaCompat.CastDictionary<int, ICOSObjectable>(indices)
                 );
             }
             return indices;
         }
         set {
             if (value == null) {
-                this.node.SetItem(COSName.Nums, (COSObjectable)null);
-                this.node.SetItem(COSName.Limits, (COSObjectable)null);
+                this.node.SetItem(COSName.Nums, (ICOSObjectable)null);
+                this.node.SetItem(COSName.Limits, (ICOSObjectable)null);
             } else {
                 IList<int> keys = new List<int>(JavaCompat.MapKeySet(value));
                 JavaCompat.SortList(keys);
@@ -145,7 +145,7 @@ public class PDNumberTreeNode : COSObjectable {
                 foreach (var key in keys) {
                     array.Add(COSInteger.Get(key));
                     var obj = JavaCompat.MapGet(value, key);
-                    array.Add(obj == null ? (COSObjectable)COSNull.Null : obj);
+                    array.Add(obj == null ? (ICOSObjectable)COSNull.Null : obj);
                 }
                 int? lower = null;
                 int? upper = null;
@@ -160,9 +160,9 @@ public class PDNumberTreeNode : COSObjectable {
         }
     }
 
-    protected internal virtual COSObjectable ConvertCOSToPD(COSBase @base) {
+    protected internal virtual ICOSObjectable ConvertCOSToPD(COSBase @base) {
         try {
-            return JavaCompat.ConstructorInvoke<COSObjectable>(
+            return JavaCompat.ConstructorInvoke<ICOSObjectable>(
                 JavaCompat.ClassGetDeclaredConstructor(this.valueType, ((object)@base).GetType()),
                 @base
             );
@@ -228,5 +228,5 @@ public class PDNumberTreeNode : COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

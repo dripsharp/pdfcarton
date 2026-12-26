@@ -741,7 +741,7 @@ static class Program {
             .Replace("\n", "\\n", StringComparison.Ordinal);
     }
 
-    public sealed class FirstProcess : ValidationProcess {
+    public sealed class FirstProcess : IValidationProcess {
         public void Validate(PreflightContext context) {
             ProcessTrace.Add("first");
             context.CurrentPageNumber = 4;
@@ -751,20 +751,20 @@ static class Program {
         }
     }
 
-    public sealed class SecondProcess : ValidationProcess {
+    public sealed class SecondProcess : IValidationProcess {
         public void Validate(PreflightContext context) {
             ProcessTrace.Add("second");
             context.AddValidationError(new ValidationResult.ValidationError("9.2", "second"));
         }
     }
 
-    public sealed class ReplacementProcess : ValidationProcess {
+    public sealed class ReplacementProcess : IValidationProcess {
         public void Validate(PreflightContext context) {
             ProcessTrace.Add("replacement");
         }
     }
 
-    public sealed class LazyProcess : ValidationProcess {
+    public sealed class LazyProcess : IValidationProcess {
         public void Validate(PreflightContext context) {
             var error = new ValidationResult.ValidationError("9.3", "lazy");
             error.IsWarning = context.Config.IsLazyValidation;
@@ -772,7 +772,7 @@ static class Program {
         }
     }
 
-    public sealed class NoDefaultConstructorProcess : ValidationProcess {
+    public sealed class NoDefaultConstructorProcess : IValidationProcess {
         public NoDefaultConstructorProcess(string value) {
             _ = value;
         }

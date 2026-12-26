@@ -12,7 +12,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
 
-class PDOutlineItemIterator : JavaIterator<PDOutlineItem> {
+class PDOutlineItemIterator : IJavaIterator<PDOutlineItem> {
     PDOutlineItem currentItem = null;
 
     readonly PDOutlineItem startingItem = null;

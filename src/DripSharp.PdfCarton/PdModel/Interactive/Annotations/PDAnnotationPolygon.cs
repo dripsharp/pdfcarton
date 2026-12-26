@@ -14,7 +14,7 @@ namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 public class PDAnnotationPolygon : PDAnnotationMarkup {
     public const string SubType = "Polygon";
 
-    PDAppearanceHandler customAppearanceHandler = null;
+    IPDAppearanceHandler customAppearanceHandler = null;
 
     public PDAnnotationPolygon() {
         COSObject.SetName(COSName.Subtype, SubType);
@@ -65,7 +65,7 @@ public class PDAnnotationPolygon : PDAnnotationMarkup {
         return null;
     }
 
-    public virtual void SetCustomAppearanceHandler(PDAppearanceHandler appearanceHandler) {
+    public virtual void SetCustomAppearanceHandler(IPDAppearanceHandler appearanceHandler) {
         this.customAppearanceHandler = appearanceHandler;
     }
 
@@ -76,7 +76,7 @@ public class PDAnnotationPolygon : PDAnnotationMarkup {
     public override void ConstructAppearances(PDDocument document) {
         if (this.customAppearanceHandler == null) {
             var appearanceHandler = new PDPolygonAppearanceHandler(this, document);
-            ((PDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
+            ((IPDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
         } else {
             this.customAppearanceHandler.GenerateAppearanceStreams();
         }

@@ -37,7 +37,7 @@ static class ImageIO {
             ),
         };
 
-    internal static JavaIterator<ImageReader> GetImageReadersByFormatName(string formatName) {
+    internal static IJavaIterator<ImageReader> GetImageReadersByFormatName(string formatName) {
         ArgumentNullException.ThrowIfNull(formatName);
         var supported = formatName.Equals("JPEG", StringComparison.OrdinalIgnoreCase)
             || formatName.Equals("JPG", StringComparison.OrdinalIgnoreCase)
@@ -47,7 +47,7 @@ static class ImageIO {
         );
     }
 
-    internal static JavaIterator<ImageWriter> GetImageWritersBySuffix(string suffix) {
+    internal static IJavaIterator<ImageWriter> GetImageWritersBySuffix(string suffix) {
         ArgumentNullException.ThrowIfNull(suffix);
         return JavaCompat.Iterator(
             suffix.Equals("JPEG", StringComparison.OrdinalIgnoreCase)

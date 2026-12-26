@@ -18,7 +18,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel;
 
-public class DefaultResourceCache : ResourceCache {
+public class DefaultResourceCache : IResourceCache {
     const int maxRemovals = 3;
 
     readonly bool stableCacheEnabled = default;

@@ -716,7 +716,7 @@ static class Program {
             Emit("path", "rectangle", Point(p0), Point(p1), Point(p2), Point(p3));
         }
 
-        public override void DrawImage(PDImage pdImage) {
+        public override void DrawImage(IPDImage pdImage) {
             Emit(
                 "operator-dispatch",
                 "image",

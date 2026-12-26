@@ -13,7 +13,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
-public class PDAppearanceEntry : COSObjectable {
+public class PDAppearanceEntry : ICOSObjectable {
     COSDictionary entry = null;
 
     PDAppearanceEntry() { }
@@ -53,5 +53,5 @@ public class PDAppearanceEntry : COSObjectable {
         return new COSDictionaryMap<COSName, PDAppearanceStream>(map, dict);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

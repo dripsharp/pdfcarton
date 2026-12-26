@@ -101,14 +101,14 @@ public class COSParser : BaseParser, ICOSParser {
 
     protected internal XrefTrailerResolver XrefTrailerResolver;
 
-    public COSParser(RandomAccessRead source)
+    public COSParser(IRandomAccessRead source)
         : this(source, (string)null, (Stream)null, (string)null) { }
 
-    public COSParser(RandomAccessRead source, string password, Stream keyStore, string keyAlias)
+    public COSParser(IRandomAccessRead source, string password, Stream keyStore, string keyAlias)
         : this(source, password, keyStore, keyAlias, (StreamCacheCreateFunction)null) { }
 
     public COSParser(
-        RandomAccessRead source,
+        IRandomAccessRead source,
         string password,
         Stream keyStore,
         string keyAlias,

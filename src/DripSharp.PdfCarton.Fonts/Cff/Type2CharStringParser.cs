@@ -46,7 +46,7 @@ public class Type2CharStringParser {
         GlyphData glyphData
     ) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
-        DataInput input = new DataInputByteArray(bytes);
+        IDataInput input = new DataInputByteArray(bytes);
         while (input.HasRemaining) {
             if (++glyphData.steps > Type1CharStringParser.MaxSteps) {
                 throw new IOException("Charstring is too long");
@@ -128,7 +128,7 @@ public class Type2CharStringParser {
         return 32768 + operand;
     }
 
-    CharStringCommand ReadCommand(int b0, DataInput input, GlyphData glyphData) {
+    CharStringCommand ReadCommand(int b0, IDataInput input, GlyphData glyphData) {
         switch (b0) {
             case 1:
             case 18:
@@ -145,7 +145,7 @@ public class Type2CharStringParser {
         }
     }
 
-    IConvertible ReadNumber(int b0, DataInput input) {
+    IConvertible ReadNumber(int b0, IDataInput input) {
         if (b0 == 28) {
             return (int)input.ReadShort();
         }

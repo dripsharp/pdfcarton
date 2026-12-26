@@ -17,7 +17,7 @@ public class GlyfCompositeDescript : GlyfDescript {
 
     readonly IList<GlyfCompositeComp> components;
 
-    readonly IDictionary<int, GlyphDescription> descriptions;
+    readonly IDictionary<int, IGlyphDescription> descriptions;
 
     GlyphTable glyphTable;
 
@@ -32,7 +32,7 @@ public class GlyfCompositeDescript : GlyfDescript {
     internal GlyfCompositeDescript(TTFDataStream bais, GlyphTable glyphTable, int level)
         : base((short)-1) {
         this.components = new List<GlyfCompositeComp>();
-        this.descriptions = JavaCompat.NewJavaDictionary<int, GlyphDescription>();
+        this.descriptions = JavaCompat.NewJavaDictionary<int, IGlyphDescription>();
         this.glyphTable = null;
         this.beingResolved = false;
         this.resolved = false;

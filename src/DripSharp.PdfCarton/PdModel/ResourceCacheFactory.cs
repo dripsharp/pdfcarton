@@ -8,7 +8,7 @@
 namespace DripSharp.PdfCarton.PdModel;
 
 public class ResourceCacheFactory {
-    static ResourceCacheCreateFunction resourceCacheCreateFunction;
+    static IResourceCacheCreateFunction resourceCacheCreateFunction;
 
     static ResourceCacheFactory() {
         resourceCacheCreateFunction = null;
@@ -17,14 +17,14 @@ public class ResourceCacheFactory {
         }
     }
 
-    public static ResourceCacheCreateFunction ResourceCacheCreateFunction {
+    public static IResourceCacheCreateFunction ResourceCacheCreateFunction {
         get => resourceCacheCreateFunction;
         set => resourceCacheCreateFunction = value;
     }
 
-    public static ResourceCache CreateResourceCache() {
+    public static IResourceCache CreateResourceCache() {
         return resourceCacheCreateFunction != null
             ? resourceCacheCreateFunction.Create()
-            : (ResourceCache)null;
+            : (IResourceCache)null;
     }
 }

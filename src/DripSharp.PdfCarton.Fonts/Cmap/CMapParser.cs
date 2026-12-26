@@ -37,7 +37,7 @@ public class CMapParser {
         }
     }
 
-    public virtual CMap Parse(RandomAccessRead randomAccessRead) {
+    public virtual CMap Parse(IRandomAccessRead randomAccessRead) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         var result = new CMap();
         object previousToken = null;
@@ -111,7 +111,7 @@ public class CMapParser {
         }
     }
 
-    void ParseLiteralName(LiteralName literal, RandomAccessRead randomAccessRead, CMap result) {
+    void ParseLiteralName(LiteralName literal, IRandomAccessRead randomAccessRead, CMap result) {
         switch (literal.name) {
             case "WMode": {
                 var next = ParseNextToken(randomAccessRead);
@@ -181,7 +181,7 @@ public class CMapParser {
 
     void ParseBegincodespacerange(
         IConvertible cosCount,
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         CMap result
     ) {
         for (int j = 0; j < JavaCompat.NumberIntValue(cosCount); j++) {
@@ -203,7 +203,7 @@ public class CMapParser {
         }
     }
 
-    void ParseBeginbfchar(IConvertible cosCount, RandomAccessRead randomAccessRead, CMap result) {
+    void ParseBeginbfchar(IConvertible cosCount, IRandomAccessRead randomAccessRead, CMap result) {
         for (int j = 0; j < JavaCompat.NumberIntValue(cosCount); j++) {
             var nextToken = ParseNextToken(randomAccessRead);
             if (nextToken is Operator) {
@@ -231,7 +231,7 @@ public class CMapParser {
         }
     }
 
-    void ParseBegincidrange(int numberOfLines, RandomAccessRead randomAccessRead, CMap result) {
+    void ParseBegincidrange(int numberOfLines, IRandomAccessRead randomAccessRead, CMap result) {
         for (int n = 0; n < numberOfLines; n++) {
             var nextToken = ParseNextToken(randomAccessRead);
             if (nextToken is Operator) {
@@ -256,7 +256,7 @@ public class CMapParser {
         }
     }
 
-    void ParseBegincidchar(IConvertible cosCount, RandomAccessRead randomAccessRead, CMap result) {
+    void ParseBegincidchar(IConvertible cosCount, IRandomAccessRead randomAccessRead, CMap result) {
         for (int j = 0; j < JavaCompat.NumberIntValue(cosCount); j++) {
             var nextToken = ParseNextToken(randomAccessRead);
             if (nextToken is Operator) {
@@ -272,7 +272,7 @@ public class CMapParser {
         }
     }
 
-    void ParseBeginbfrange(IConvertible cosCount, RandomAccessRead randomAccessRead, CMap result) {
+    void ParseBeginbfrange(IConvertible cosCount, IRandomAccessRead randomAccessRead, CMap result) {
         for (int j = 0; j < JavaCompat.NumberIntValue(cosCount); j++) {
             var nextToken = ParseNextToken(randomAccessRead);
             if (nextToken is Operator) {
@@ -356,7 +356,7 @@ public class CMapParser {
         }
     }
 
-    RandomAccessRead GetExternalCMap(string name) {
+    IRandomAccessRead GetExternalCMap(string name) {
         var @is = JavaCompat.ClassGetResourceAsStream(((object)this).GetType(), name);
         if (@is == null) {
             throw new IOException($"Error: Could not find referenced cmap stream {name}");
@@ -364,7 +364,7 @@ public class CMapParser {
         return RandomAccessReadBuffer.CreateBufferFromStream(@is);
     }
 
-    object ParseNextToken(RandomAccessRead randomAccessRead) {
+    object ParseNextToken(IRandomAccessRead randomAccessRead) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         var nextByte = randomAccessRead.Read();
         while (nextByte == 9 || nextByte == 32 || nextByte == 13 || nextByte == 10) {
@@ -409,7 +409,7 @@ public class CMapParser {
         return null;
     }
 
-    int? ParseInteger(RandomAccessRead randomAccessRead) {
+    int? ParseInteger(IRandomAccessRead randomAccessRead) {
         var nextToken = ParseNextToken(randomAccessRead);
         if (nextToken == null) {
             throw new IOException("expected integer value is missing");
@@ -420,7 +420,7 @@ public class CMapParser {
         throw new IOException("invalid type for next token");
     }
 
-    byte[] ParseByteArray(RandomAccessRead randomAccessRead) {
+    byte[] ParseByteArray(IRandomAccessRead randomAccessRead) {
         var nextToken = ParseNextToken(randomAccessRead);
         if (nextToken == null) {
             throw new IOException("expected byte[] value is missing");
@@ -431,7 +431,7 @@ public class CMapParser {
         throw new IOException("invalid type for next token");
     }
 
-    IList<object> ReadArray(RandomAccessRead randomAccessRead) {
+    IList<object> ReadArray(IRandomAccessRead randomAccessRead) {
         IList<object> list = new List<object>();
         var nextToken = ParseNextToken(randomAccessRead);
         while (nextToken != null && !JavaCompat.Equals(MARK_END_OF_ARRAY, nextToken)) {
@@ -441,7 +441,7 @@ public class CMapParser {
         return list;
     }
 
-    string ReadString(RandomAccessRead randomAccessRead) {
+    string ReadString(IRandomAccessRead randomAccessRead) {
         var buffer = new StringBuilder();
         var stringByte = randomAccessRead.Read();
         while (stringByte != -1 && stringByte != (int)')') {
@@ -451,7 +451,7 @@ public class CMapParser {
         return buffer.ToString();
     }
 
-    string ReadLine(RandomAccessRead randomAccessRead, int firstByte) {
+    string ReadLine(IRandomAccessRead randomAccessRead, int firstByte) {
         var nextByte = firstByte;
         var buffer = new StringBuilder();
         buffer.Append((char)nextByte);
@@ -459,7 +459,7 @@ public class CMapParser {
         return buffer.ToString();
     }
 
-    LiteralName ReadLiteralName(RandomAccessRead randomAccessRead) {
+    LiteralName ReadLiteralName(IRandomAccessRead randomAccessRead) {
         var buffer = new StringBuilder();
         var stringByte = randomAccessRead.Read();
         while (!IsWhitespaceOrEOF(stringByte) && !IsDelimiter(stringByte)) {
@@ -472,7 +472,7 @@ public class CMapParser {
         return new LiteralName(buffer.ToString());
     }
 
-    Operator ReadOperator(RandomAccessRead randomAccessRead, int firstByte) {
+    Operator ReadOperator(IRandomAccessRead randomAccessRead, int firstByte) {
         var nextByte = firstByte;
         var buffer = new StringBuilder();
         buffer.Append((char)nextByte);
@@ -487,7 +487,7 @@ public class CMapParser {
         return new Operator(buffer.ToString());
     }
 
-    IConvertible ReadNumber(RandomAccessRead randomAccessRead, int firstByte) {
+    IConvertible ReadNumber(IRandomAccessRead randomAccessRead, int firstByte) {
         var nextByte = firstByte;
         var buffer = new StringBuilder();
         buffer.Append((char)nextByte);
@@ -513,7 +513,7 @@ public class CMapParser {
         }
     }
 
-    object ReadDictionary(RandomAccessRead randomAccessRead) {
+    object ReadDictionary(IRandomAccessRead randomAccessRead) {
         var theNextByte = randomAccessRead.Read();
         if (theNextByte == (int)'<') {
             IDictionary<string, object> result = JavaCompat.NewJavaDictionary<string, object>();
@@ -573,7 +573,7 @@ public class CMapParser {
         }
     }
 
-    void ReadUntilEndOfLine(RandomAccessRead randomAccessRead, StringBuilder buf) {
+    void ReadUntilEndOfLine(IRandomAccessRead randomAccessRead, StringBuilder buf) {
         var nextByte = randomAccessRead.Read();
         while (nextByte != -1 && nextByte != 13 && nextByte != 10) {
             buf.Append((char)nextByte);

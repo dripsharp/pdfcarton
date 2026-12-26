@@ -12,7 +12,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics;
 
-public sealed class PDLineDashPattern : COSObjectable {
+public sealed class PDLineDashPattern : ICOSObjectable {
     readonly int phase = default;
 
     readonly float[] array = null;

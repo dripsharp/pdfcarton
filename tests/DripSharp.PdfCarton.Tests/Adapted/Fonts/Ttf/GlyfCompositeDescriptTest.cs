@@ -14,7 +14,7 @@ public class GlyfCompositeDescriptTest {
         var otfParser = new OTFParser();
         string fontPath = "src/test/resources/ttf/LiberationSans-Regular.ttf";
         OpenTypeFont font;
-        using (RandomAccessRead fontFile =
+        using (IRandomAccessRead fontFile =
             new RandomAccessReadBufferedFile(Support.TestPath("fontbox", fontPath))
         ) {
             font = otfParser.Parse(fontFile);

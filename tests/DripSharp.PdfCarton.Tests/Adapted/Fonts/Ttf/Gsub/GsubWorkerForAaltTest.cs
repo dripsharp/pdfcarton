@@ -11,8 +11,8 @@ namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
 public class GsubWorkerForAaltTest {
     internal virtual void TestFoglihtenNo07() {
-        CmapLookup cmapLookup;
-        GsubWorker gsubWorkerForAlt;
+        ICmapLookup cmapLookup;
+        IGsubWorker gsubWorkerForAlt;
         using (TrueTypeFont ttf = new OTFParser().Parse(
             new RandomAccessReadBufferedFile(
                 Support.TestPath("fontbox", "src/test/resources/otf/FoglihtenNo07.otf")
@@ -28,7 +28,7 @@ public class GsubWorkerForAaltTest {
         );
     }
 
-    IList<int> GetGlyphIds(string word, CmapLookup cmapLookup) {
+    IList<int> GetGlyphIds(string word, ICmapLookup cmapLookup) {
         IList<int> originalGlyphIds = new List<int>();
         foreach (var unicodeChar in word.ToCharArray()) {
             var glyphId = cmapLookup.GetGlyphId((int)unicodeChar);

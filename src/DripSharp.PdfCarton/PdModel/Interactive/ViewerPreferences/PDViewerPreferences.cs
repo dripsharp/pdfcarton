@@ -11,7 +11,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences;
 
-public class PDViewerPreferences : COSObjectable {
+public class PDViewerPreferences : ICOSObjectable {
     public sealed class NON_FULL_SCREEN_PAGE_MODE {
         [JavaEnumName("UseNone")]
         [JavaEnumOrdinal(0)]
@@ -228,5 +228,5 @@ public class PDViewerPreferences : COSObjectable {
         this.prefs.SetName(COSName.PrintScaling, value.ToString());
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

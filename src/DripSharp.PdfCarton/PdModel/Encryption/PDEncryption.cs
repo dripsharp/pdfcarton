@@ -12,7 +12,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Encryption;
 
-public class PDEncryption : COSObjectable {
+public class PDEncryption : ICOSObjectable {
     public const int Version0UndocumentedUnsupported = 0;
 
     public const int Version140BitAlgorithm = 1;
@@ -249,5 +249,5 @@ public class PDEncryption : COSObjectable {
         this.dictionary.SetItem(COSName.StrF, (COSBase)null);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

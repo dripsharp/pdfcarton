@@ -10,7 +10,7 @@ namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 class ConditionalOperators {
     ConditionalOperators() { }
 
-    internal class If : Operator {
+    internal class If : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var proc = (InstructionSequence)stack.Pop();
@@ -21,7 +21,7 @@ class ConditionalOperators {
         }
     }
 
-    internal class IfElse : Operator {
+    internal class IfElse : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
             var proc2 = (InstructionSequence)stack.Pop();

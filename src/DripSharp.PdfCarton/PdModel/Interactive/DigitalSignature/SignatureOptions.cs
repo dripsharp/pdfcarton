@@ -21,7 +21,7 @@ public class SignatureOptions : IDisposable {
 
     int pageNo = default;
 
-    RandomAccessRead pdfSource = null;
+    IRandomAccessRead pdfSource = null;
 
     public const int DefaultSignatureSize = 9472;
 
@@ -42,7 +42,7 @@ public class SignatureOptions : IDisposable {
         InitFromRandomAccessRead(new RandomAccessReadBuffer(@is));
     }
 
-    void InitFromRandomAccessRead(RandomAccessRead rar) {
+    void InitFromRandomAccessRead(IRandomAccessRead rar) {
         this.pdfSource = rar;
         var parser = new PDFParser(this.pdfSource);
         this.visualSignature = parser.Parse().Document;

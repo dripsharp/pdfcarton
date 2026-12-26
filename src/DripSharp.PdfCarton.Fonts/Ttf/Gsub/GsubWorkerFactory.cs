@@ -14,7 +14,7 @@ namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 public class GsubWorkerFactory {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GsubWorkerFactory));
 
-    public virtual GsubWorker GetGsubWorker(CmapLookup cmapLookup, GsubData gsubData) {
+    public virtual IGsubWorker GetGsubWorker(ICmapLookup cmapLookup, IGsubData gsubData) {
         if (LOG.IsEnabled(LogLevel.Debug)) {
             LOG.LogDebug("Language: {Language}", gsubData.Language);
         }

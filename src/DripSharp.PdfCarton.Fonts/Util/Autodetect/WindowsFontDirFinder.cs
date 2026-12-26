@@ -14,7 +14,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Fonts.Util.Autodetect;
 
-public class WindowsFontDirFinder : FontDirFinder {
+public class WindowsFontDirFinder : IFontDirFinder {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(WindowsFontDirFinder));
 
     public virtual IList<FileInfo> Find() {

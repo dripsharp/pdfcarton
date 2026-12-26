@@ -21,7 +21,7 @@ public class FDFDocument : IDisposable {
 
     readonly COSDocument document = null;
 
-    readonly RandomAccessRead fdfSource = null;
+    readonly IRandomAccessRead fdfSource = null;
 
     public FDFDocument() {
         this.fdfSource = null;
@@ -33,9 +33,9 @@ public class FDFDocument : IDisposable {
         Catalog = catalog;
     }
 
-    public FDFDocument(COSDocument doc) : this(doc, (RandomAccessRead)null) { }
+    public FDFDocument(COSDocument doc) : this(doc, (IRandomAccessRead)null) { }
 
-    public FDFDocument(COSDocument doc, RandomAccessRead source) {
+    public FDFDocument(COSDocument doc, IRandomAccessRead source) {
         this.document = doc;
         this.document.DocumentState.SetParsing(false);
         this.fdfSource = source;

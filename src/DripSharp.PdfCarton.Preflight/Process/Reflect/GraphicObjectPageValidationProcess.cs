@@ -16,7 +16,7 @@ namespace DripSharp.PdfCarton.Preflight.Process.Reflect;
 public class GraphicObjectPageValidationProcess : AbstractProcess {
     public override void Validate(PreflightContext context) {
         var vPath = context.ValidationPath;
-        XObjectValidator validator = null;
+        IXObjectValidator validator = null;
         if (!vPath.IsEmpty && vPath.IsExpectedType(typeof(PDImageXObject))) {
             validator = new XObjImageValidator(context, (PDImageXObject)vPath.Peek());
         } else {

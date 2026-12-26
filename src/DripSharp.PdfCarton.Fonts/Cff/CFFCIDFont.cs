@@ -26,7 +26,7 @@ public class CFFCIDFont : CFFFont {
 
     IList<IDictionary<string, object>> privateDictionaries;
 
-    FDSelect fdSelect = null;
+    IFDSelect fdSelect = null;
 
     readonly IDictionary<int, CIDKeyedType2CharString> charStringCache;
 
@@ -61,7 +61,7 @@ public class CFFCIDFont : CFFFont {
         this.privateDictionaries = privDict;
     }
 
-    public virtual FDSelect FdSelect {
+    public virtual IFDSelect FdSelect {
         get => this.fdSelect;
         internal set => this.fdSelect = value;
     }
@@ -158,7 +158,7 @@ public class CFFCIDFont : CFFFont {
         return JavaCompat.ParseInt(selector.Substring(1), 10);
     }
 
-    internal class PrivateType1CharStringReader : Type1CharStringReader {
+    internal class PrivateType1CharStringReader : IType1CharStringReader {
         public virtual Type1CharString GetType1CharString(string name) {
             return this.outer.GetType2CharString(0);
         }

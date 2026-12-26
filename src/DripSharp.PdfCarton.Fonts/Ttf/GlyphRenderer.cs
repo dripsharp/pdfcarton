@@ -16,9 +16,9 @@ namespace DripSharp.PdfCarton.Fonts.Ttf;
 class GlyphRenderer {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GlyphRenderer));
 
-    readonly GlyphDescription glyphDescription = null;
+    readonly IGlyphDescription glyphDescription = null;
 
-    internal GlyphRenderer(GlyphDescription glyphDescription) {
+    internal GlyphRenderer(IGlyphDescription glyphDescription) {
         this.glyphDescription = glyphDescription;
     }
 
@@ -27,7 +27,7 @@ class GlyphRenderer {
         return CalculatePath(points);
     }
 
-    Point[] Describe(GlyphDescription gd) {
+    Point[] Describe(IGlyphDescription gd) {
         int endPtIndex = 0;
         int endPtOfContourIndex = -1;
         var points = new Point[gd.PointCount];

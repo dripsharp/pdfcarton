@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
 
-public sealed class PDGamma : COSObjectable {
+public sealed class PDGamma : ICOSObjectable {
     readonly COSArray values = null;
 
     public PDGamma() {

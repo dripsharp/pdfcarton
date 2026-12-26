@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
-public class PDBorderEffectDictionary : COSObjectable {
+public class PDBorderEffectDictionary : ICOSObjectable {
     public const string StyleSolid = "S";
 
     public const string StyleCloudy = "C";
@@ -37,5 +37,5 @@ public class PDBorderEffectDictionary : COSObjectable {
         set => COSObject.SetName("S", value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

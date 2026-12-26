@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdfWriter;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature;
 
-public class SigningSupport : IDisposable, ExternalSigningSupport {
+public class SigningSupport : IDisposable, IExternalSigningSupport {
     COSWriter cosWriter = null;
 
     public SigningSupport(COSWriter cosWriter) {

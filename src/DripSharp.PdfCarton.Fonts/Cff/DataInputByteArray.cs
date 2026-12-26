@@ -10,7 +10,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
-public class DataInputByteArray : DataInput {
+public class DataInputByteArray : IDataInput {
     readonly byte[] inputBuffer = null;
 
     int bufferPosition = 0;
@@ -94,7 +94,7 @@ public class DataInputByteArray : DataInput {
     }
 
     public virtual short ReadShort() {
-        return (short)((DataInput)this).ReadUnsignedShort();
+        return (short)((IDataInput)this).ReadUnsignedShort();
     }
 
     public virtual int ReadUnsignedShort() {

@@ -11,7 +11,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.IO;
 
-class ScratchFileBuffer : RandomAccess {
+class ScratchFileBuffer : IRandomAccess {
     readonly int pageSize = default;
 
     ScratchFile pageHandler = null;
@@ -258,7 +258,7 @@ class ScratchFileBuffer : RandomAccess {
     public virtual int Peek() {
         var result = Read();
         if (result != -1) {
-            ((RandomAccessRead)this).Rewind(1);
+            ((IRandomAccessRead)this).Rewind(1);
         }
         return result;
     }
@@ -268,7 +268,7 @@ class ScratchFileBuffer : RandomAccess {
     }
 
     public virtual void ReadFully(byte[] b) {
-        ((RandomAccessRead)this).ReadFully(b, 0, b.Length);
+        ((IRandomAccessRead)this).ReadFully(b, 0, b.Length);
     }
 
     public virtual void ReadFully(byte[] b, int offset, int length) {

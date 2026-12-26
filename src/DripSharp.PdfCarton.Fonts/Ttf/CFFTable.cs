@@ -31,7 +31,7 @@ public class CFFTable : TTFTable {
         FontHeaders outHeaders
     ) {
         using (var subReader = data.CreateSubView(Length)) {
-            RandomAccessRead reader;
+            IRandomAccessRead reader;
             if (subReader != null) {
                 reader = subReader;
             } else {
@@ -48,7 +48,7 @@ public class CFFTable : TTFTable {
 
     public virtual CFFFont Font => this.cffFont;
 
-    internal class CFFBytesource : CFFParser.ByteSource {
+    internal class CFFBytesource : CFFParser.IByteSource {
         internal readonly TrueTypeFont ttf = null;
 
         internal CFFBytesource(TrueTypeFont ttf) {

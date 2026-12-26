@@ -12,9 +12,9 @@ namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 public class GsubWorkerForDfltTest {
     const string JOSEFIN_SANS_TTF = "src/test/resources/ttf/JosefinSans-Italic.ttf";
 
-    static CmapLookup cmapLookup = null;
+    static ICmapLookup cmapLookup = null;
 
-    static GsubWorker gsubWorkerForDflt = null;
+    static IGsubWorker gsubWorkerForDflt = null;
 
     internal static void Init() {
         using (var ttf = new TTFParser().Parse(

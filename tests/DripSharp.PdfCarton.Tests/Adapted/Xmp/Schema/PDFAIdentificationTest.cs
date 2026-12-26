@@ -21,7 +21,7 @@ public class PDFAIdentificationTest {
         this.schemaClass = typeof(PDFAIdentificationSchema);
     }
 
-    internal virtual void TestElementValue(string property, PropertyType type, object value) {
+    internal virtual void TestElementValue(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -33,7 +33,7 @@ public class PDFAIdentificationTest {
         xmpSchemaTester.TestGetSetValue();
     }
 
-    internal virtual void TestElementProperty(string property, PropertyType type, object value) {
+    internal virtual void TestElementProperty(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -63,7 +63,7 @@ public class PDFAIdentificationTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<IPropertyType>(row[1]),
                 Support.TheoryArgument<object>(row[2]),
             };
         }
@@ -74,7 +74,7 @@ public class PDFAIdentificationTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<IPropertyType>(row[1]),
                 Support.TheoryArgument<object>(row[2]),
             };
         }
@@ -84,7 +84,7 @@ public class PDFAIdentificationTest {
     [Xunit.MemberData(nameof(__Data_928d1f4ebc11768a))]
     public void __Upstream_1084695039_c7c7cc4fea5085c9(
         string property,
-        PropertyType type,
+        IPropertyType type,
         object value
     ) {
         InitMetadata();
@@ -97,7 +97,7 @@ public class PDFAIdentificationTest {
     [Xunit.MemberData(nameof(__Data_9d205129c65b3551))]
     public void __Upstream_2596523399_8b5a599a52211643(
         string property,
-        PropertyType type,
+        IPropertyType type,
         object value
     ) {
         InitMetadata();

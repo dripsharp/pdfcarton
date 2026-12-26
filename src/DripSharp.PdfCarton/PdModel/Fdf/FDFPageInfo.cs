@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
-public class FDFPageInfo : COSObjectable {
+public class FDFPageInfo : ICOSObjectable {
     readonly COSDictionary pageInfo = null;
 
     public FDFPageInfo() {
@@ -23,5 +23,5 @@ public class FDFPageInfo : COSObjectable {
 
     public virtual COSDictionary COSObject => this.pageInfo;
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

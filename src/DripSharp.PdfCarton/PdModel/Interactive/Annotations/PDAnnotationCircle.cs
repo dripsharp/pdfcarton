@@ -13,13 +13,13 @@ namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 public class PDAnnotationCircle : PDAnnotationSquareCircle {
     public const string SubType = "Circle";
 
-    PDAppearanceHandler customAppearanceHandler = null;
+    IPDAppearanceHandler customAppearanceHandler = null;
 
     public PDAnnotationCircle() : base(SubType) { }
 
     public PDAnnotationCircle(COSDictionary field) : base(field) { }
 
-    public virtual void SetCustomAppearanceHandler(PDAppearanceHandler appearanceHandler) {
+    public virtual void SetCustomAppearanceHandler(IPDAppearanceHandler appearanceHandler) {
         this.customAppearanceHandler = appearanceHandler;
     }
 
@@ -30,7 +30,7 @@ public class PDAnnotationCircle : PDAnnotationSquareCircle {
     public override void ConstructAppearances(PDDocument document) {
         if (this.customAppearanceHandler == null) {
             var appearanceHandler = new PDCircleAppearanceHandler(this, document);
-            ((PDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
+            ((IPDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
         } else {
             this.customAppearanceHandler.GenerateAppearanceStreams();
         }

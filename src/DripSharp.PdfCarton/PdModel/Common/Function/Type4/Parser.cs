@@ -39,12 +39,12 @@ public sealed class Parser {
 
     Parser() { }
 
-    public static void Parse(string input, SyntaxHandler handler) {
+    public static void Parse(string input, ISyntaxHandler handler) {
         var tokenizer = new Tokenizer(input, handler);
         tokenizer.Tokenize();
     }
 
-    public interface SyntaxHandler {
+    public interface ISyntaxHandler {
         public void NewLine(string text);
 
         public void Whitespace(string text);
@@ -54,7 +54,7 @@ public sealed class Parser {
         public void Comment(string text);
     }
 
-    public abstract class AbstractSyntaxHandler : SyntaxHandler {
+    public abstract class AbstractSyntaxHandler : ISyntaxHandler {
         public virtual void Comment(string text) { }
 
         public virtual void NewLine(string text) { }
@@ -85,13 +85,13 @@ public sealed class Parser {
 
         internal int index = default;
 
-        internal readonly SyntaxHandler handler = null;
+        internal readonly ISyntaxHandler handler = null;
 
         internal State state = State.Whitespace;
 
         internal readonly StringBuilder buffer = new StringBuilder();
 
-        internal Tokenizer(string text, SyntaxHandler syntaxHandler) {
+        internal Tokenizer(string text, ISyntaxHandler syntaxHandler) {
             this.input = text;
             this.handler = syntaxHandler;
         }

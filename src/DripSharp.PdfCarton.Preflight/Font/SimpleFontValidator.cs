@@ -13,13 +13,13 @@ namespace DripSharp.PdfCarton.Preflight.Font;
 
 public abstract class SimpleFontValidator<T> : FontValidator<T>
     where T : IFontContainer {
-    protected internal readonly PDFontLike Font = null;
+    protected internal readonly IPDFontLike Font = null;
 
     protected internal readonly COSDictionary FontDictionary = null;
 
     public SimpleFontValidator(
         PreflightContext context,
-        PDFontLike font,
+        IPDFontLike font,
         COSDictionary fontDictionary,
         T fContainer
     )

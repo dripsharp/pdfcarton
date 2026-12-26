@@ -13,7 +13,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature;
 
-public class PDSeedValue : COSObjectable {
+public class PDSeedValue : ICOSObjectable {
     static readonly IList<string> allowedDigestNames = JavaCompat.AsList(
         COSName.DigestSha1.Value,
         COSName.DigestSha256.Value,
@@ -171,5 +171,5 @@ public class PDSeedValue : COSObjectable {
         set => this.dictionary.SetItem(COSName.LegalAttestation, COSArray.OfCOSStrings(value));
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

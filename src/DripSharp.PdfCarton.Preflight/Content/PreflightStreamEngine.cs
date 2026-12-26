@@ -171,7 +171,7 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
     protected internal virtual void ValidateInlineImageColorSpace(Operator @operator) {
         var dict = @operator.ImageParameters;
         var csInlinedBase = dict.GetDictionaryObject(COSName.Cs, COSName.Colorspace);
-        ColorSpaceHelper csHelper = null;
+        IColorSpaceHelper csHelper = null;
         if (csInlinedBase != null) {
             if (csInlinedBase is COSName) {
                 var colorSpace = ((COSName)csInlinedBase).Value;
@@ -213,7 +213,7 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
         }
     }
 
-    ColorSpaceHelper GetColorSpaceHelper(PDColorSpace pdCS) {
+    IColorSpaceHelper GetColorSpaceHelper(PDColorSpace pdCS) {
         var cfg = this.Context.Config;
         var csFact = cfg.ColorSpaceHelperFact;
         return csFact.GetColorSpaceHelper(
@@ -411,7 +411,7 @@ public abstract class PreflightStreamEngine : PDFStreamEngine {
                 return;
             }
         }
-        ColorSpaceHelper csHelper = null;
+        IColorSpaceHelper csHelper = null;
         ColorSpaces cs = null;
         try {
             cs = ColorSpaces.ValueOf(colorSpaceName);

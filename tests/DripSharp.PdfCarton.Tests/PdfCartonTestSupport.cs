@@ -420,7 +420,7 @@ static class Support {
         return true;
     }
 
-    internal static JavaIterator<ImageReader> GetImageReaders(object _) =>
+    internal static IJavaIterator<ImageReader> GetImageReaders(object _) =>
         JavaCompat.Iterator(new[] { new ImageReader("TIFF") });
 
     internal static int ImageCount(ImageReader reader) {
@@ -1112,23 +1112,23 @@ abstract class JavaDelta<T> {
     public override string ToString() => $"{this.original} -> {this.revised}";
 }
 
-interface JavaChangeDelta { }
+interface IJavaChangeDelta { }
 
-sealed class JavaChangeDelta<T> : JavaDelta<T>, JavaChangeDelta {
+sealed class JavaChangeDelta<T> : JavaDelta<T>, IJavaChangeDelta {
     internal JavaChangeDelta(JavaChunk<T> original, JavaChunk<T> revised)
         : base(original, revised) { }
 }
 
-interface JavaDeleteDelta { }
+interface IJavaDeleteDelta { }
 
-sealed class JavaDeleteDelta<T> : JavaDelta<T>, JavaDeleteDelta {
+sealed class JavaDeleteDelta<T> : JavaDelta<T>, IJavaDeleteDelta {
     internal JavaDeleteDelta(JavaChunk<T> original, JavaChunk<T> revised)
         : base(original, revised) { }
 }
 
-interface JavaInsertDelta { }
+interface IJavaInsertDelta { }
 
-sealed class JavaInsertDelta<T> : JavaDelta<T>, JavaInsertDelta {
+sealed class JavaInsertDelta<T> : JavaDelta<T>, IJavaInsertDelta {
     internal JavaInsertDelta(JavaChunk<T> original, JavaChunk<T> revised)
         : base(original, revised) { }
 }

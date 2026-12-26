@@ -14,7 +14,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature;
 
-public class PDSeedValueCertificate : COSObjectable {
+public class PDSeedValueCertificate : ICOSObjectable {
     public const int FlagSubject = 1;
 
     public const int FlagIssuer = 1 << 1;
@@ -268,5 +268,5 @@ public class PDSeedValueCertificate : COSObjectable {
         return array;
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

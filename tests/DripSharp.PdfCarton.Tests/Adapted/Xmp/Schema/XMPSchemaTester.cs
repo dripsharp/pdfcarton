@@ -19,7 +19,7 @@ class XMPSchemaTester {
 
     readonly string property = null;
 
-    readonly PropertyType type = null;
+    readonly IPropertyType type = null;
 
     readonly object value = null;
 
@@ -28,7 +28,7 @@ class XMPSchemaTester {
         XMPSchema schema,
         Type schemaClass,
         string property,
-        PropertyType type,
+        IPropertyType type,
         object value
     ) {
         this.metadata = metadata;
@@ -39,11 +39,11 @@ class XMPSchemaTester {
         this.value = value;
     }
 
-    public static PropertyType CreatePropertyType(Types.Types type) {
+    public static IPropertyType CreatePropertyType(Types.Types type) {
         return TypeMapping.CreatePropertyType(type, Cardinality.Simple);
     }
 
-    public static PropertyType CreatePropertyType(Types.Types type, Cardinality card) {
+    public static IPropertyType CreatePropertyType(Types.Types type, Cardinality card) {
         return TypeMapping.CreatePropertyType(type, card);
     }
 
@@ -195,10 +195,10 @@ class XMPSchemaTester {
         }
         var fields = this.schemaClass.GetFields();
         foreach (var field in fields) {
-            if (JavaCompat.MemberIsAnnotationPresent(field, typeof(PropertyType))
+            if (JavaCompat.MemberIsAnnotationPresent(field, typeof(IPropertyType))
                 && !JavaCompat.Equals(field.GetValue(this.schema), this.property)
             ) {
-                var pt = JavaCompat.FieldGetAnnotation<PropertyType>(field, typeof(PropertyType));
+                var pt = JavaCompat.FieldGetAnnotation<IPropertyType>(field, typeof(IPropertyType));
                 if (pt.Type == Types.Types.LangAlt) { } else {
                     if (pt.Type == Types.Types.Thumbnail && pt.Card() == Cardinality.Alt) { } else {
                         if (pt.Type == Types.Types.ResourceRef) { } else {
@@ -254,11 +254,11 @@ class XMPSchemaTester {
         }
     }
 
-    protected internal virtual PropertyType RetrievePropertyType(string prop) {
+    protected internal virtual IPropertyType RetrievePropertyType(string prop) {
         var fields = this.schemaClass.GetFields();
         foreach (var field in fields) {
-            if (JavaCompat.MemberIsAnnotationPresent(field, typeof(PropertyType))) {
-                var pt = JavaCompat.FieldGetAnnotation<PropertyType>(field, typeof(PropertyType));
+            if (JavaCompat.MemberIsAnnotationPresent(field, typeof(IPropertyType))) {
+                var pt = JavaCompat.FieldGetAnnotation<IPropertyType>(field, typeof(IPropertyType));
                 if (JavaCompat.Equals(field.GetValue(this.schema), prop)) {
                     return pt;
                 }
@@ -274,7 +274,7 @@ class XMPSchemaTester {
         return sb.ToString();
     }
 
-    protected internal virtual string PrepareName(string prop, PropertyType type) {
+    protected internal virtual string PrepareName(string prop, IPropertyType type) {
         var fu = FirstUpper(Support.TestPath("xmpbox", prop));
         var sb = new StringBuilder(fu.Length + 1);
         sb.Append(Support.TestPath("xmpbox", fu));

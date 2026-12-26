@@ -157,7 +157,7 @@ static class Program {
         parents.Add(paragraph);
         parents.Add(section);
         var parentTree = new PDNumberTreeNode(typeof(PDParentTreeValue));
-        parentTree.Numbers = new Dictionary<int, COSObjectable> { [7] = new PDParentTreeValue(parents) };
+        parentTree.Numbers = new Dictionary<int, ICOSObjectable> { [7] = new PDParentTreeValue(parents) };
         root.ParentTree = parentTree;
 
         var font = new PDType1Font(Standard14Fonts.FontName.Helvetica);

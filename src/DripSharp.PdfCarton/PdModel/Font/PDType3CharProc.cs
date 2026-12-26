@@ -19,7 +19,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-public sealed class PDType3CharProc : PDContentStream, COSObjectable {
+public sealed class PDType3CharProc : IPDContentStream, ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDType3CharProc));
 
     readonly PDType3Font font = null;
@@ -41,7 +41,7 @@ public sealed class PDType3CharProc : PDContentStream, COSObjectable {
         return new RandomAccessInputStream(GetContentsForRandomAccess());
     }
 
-    public RandomAccessRead GetContentsForRandomAccess() {
+    public IRandomAccessRead GetContentsForRandomAccess() {
         return this.charStream.CreateView();
     }
 
@@ -121,9 +121,9 @@ public sealed class PDType3CharProc : PDContentStream, COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 
-    public RandomAccessRead GetContentsForStreamParsing() {
+    public IRandomAccessRead GetContentsForStreamParsing() {
         return GetContentsForRandomAccess();
     }
 }

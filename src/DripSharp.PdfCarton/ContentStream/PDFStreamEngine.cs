@@ -267,7 +267,7 @@ public abstract class PDFStreamEngine {
         return annotation.GetNormalAppearanceStream();
     }
 
-    protected internal virtual void ProcessChildStream(PDContentStream contentStream, PDPage page) {
+    protected internal virtual void ProcessChildStream(IPDContentStream contentStream, PDPage page) {
         if (this.isProcessingPage) {
             throw new InvalidOperationException(
                 "Current page has already been set via  #processPage(PDPage) call #processChildStream(PDContentStream) instead"
@@ -278,7 +278,7 @@ public abstract class PDFStreamEngine {
         this.currentPage = null;
     }
 
-    void ProcessStream(PDContentStream contentStream) {
+    void ProcessStream(IPDContentStream contentStream) {
         var parent = PushResources(contentStream);
         var savedStack = SaveGraphicsStack();
         var parentMatrix = this.initialMatrix;
@@ -296,7 +296,7 @@ public abstract class PDFStreamEngine {
         }
     }
 
-    void ProcessStreamOperators(PDContentStream contentStream) {
+    void ProcessStreamOperators(IPDContentStream contentStream) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         IList<COSBase> arguments = new List<COSBase>();
         var parser = new PDFStreamParser(contentStream);
@@ -332,7 +332,7 @@ public abstract class PDFStreamEngine {
         }
     }
 
-    PDResources PushResources(PDContentStream contentStream) {
+    PDResources PushResources(IPDContentStream contentStream) {
         var parentResources = this.resources;
         var streamResources = contentStream.Resources;
         if (streamResources != null) {

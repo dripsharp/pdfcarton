@@ -13,7 +13,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
 
-public sealed class PDOutputIntent : COSObjectable {
+public sealed class PDOutputIntent : ICOSObjectable {
     readonly COSDictionary dictionary = null;
 
     public PDOutputIntent(PDDocument doc, Stream colorProfile) {
@@ -60,5 +60,5 @@ public sealed class PDOutputIntent : COSObjectable {
         return stream;
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

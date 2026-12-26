@@ -16,7 +16,7 @@ public class GlyphSubstitutionTableLiberationFontTest {
     internal virtual void SetUp() {
         var otfParser = new OTFParser();
         string fontPath = "src/test/resources/ttf/LiberationSans-Regular.ttf";
-        using (RandomAccessRead fontFile =
+        using (IRandomAccessRead fontFile =
             new RandomAccessReadBufferedFile(Support.TestPath("fontbox", fontPath))
         ) {
             this.font = otfParser.Parse(fontFile);

@@ -97,13 +97,13 @@ sealed class FileSystemFontProvider : FontProvider {
 
         public override CIDSystemInfo CIDSystemInfo => this.cidSystemInfo;
 
-        public override FontBoxFont Font {
+        public override IFontBoxFont Font {
             get {
                 var cached = this.parent.cache.GetFont(this);
                 if (cached != null) {
                     return cached;
                 } else {
-                    FontBoxFont font;
+                    IFontBoxFont font;
                     switch (JavaCompat.EnumOrdinal(this.format)) {
                         case 2:
                             font = GetType1Font(this.postScriptName, this.file);

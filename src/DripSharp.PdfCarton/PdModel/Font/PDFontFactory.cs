@@ -29,7 +29,7 @@ public sealed class PDFontFactory {
     PDFontFactory() { }
 
     public static PDFont CreateFont(COSDictionary dictionary) {
-        return CreateFont(dictionary, (ResourceCache)null);
+        return CreateFont(dictionary, (IResourceCache)null);
     }
 
     internal class FontType {
@@ -73,7 +73,7 @@ public sealed class PDFontFactory {
         }
     }
 
-    public static PDFont CreateFont(COSDictionary dictionary, ResourceCache resourceCache) {
+    public static PDFont CreateFont(COSDictionary dictionary, IResourceCache resourceCache) {
         var type = dictionary.GetCOSName(COSName.Type, COSName.Font);
         if (!COSName.Font.Equals(type)) {
             LOG.LogError("Expected 'Font' dictionary but found '{TypeValue}'", type.Value);

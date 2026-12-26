@@ -35,10 +35,10 @@ public class RandomAccessReadViewTest {
         using (var randomAccessSource = new RandomAccessReadBuffer(JavaCompat.NewMemoryStream(values)))
         using (var randomAccessReadView = new RandomAccessReadView(randomAccessSource, 10, 20)) {
             JavaAssertions.Equal((long)0, randomAccessReadView.Position, null);
-            JavaAssertions.Equal(10, ((RandomAccessRead)randomAccessReadView).Peek(), null);
-            ((RandomAccessRead)randomAccessReadView).Skip(5);
+            JavaAssertions.Equal(10, ((IRandomAccessRead)randomAccessReadView).Peek(), null);
+            ((IRandomAccessRead)randomAccessReadView).Skip(5);
             JavaAssertions.Equal((long)5, randomAccessReadView.Position, null);
-            JavaAssertions.Equal(15, ((RandomAccessRead)randomAccessReadView).Peek(), null);
+            JavaAssertions.Equal(15, ((IRandomAccessRead)randomAccessReadView).Peek(), null);
         }
     }
 
@@ -154,7 +154,7 @@ public class RandomAccessReadViewTest {
         using (var randomAccessReadView = new RandomAccessReadView(randomAccessSource, 10, 20)) {
             JavaAssertions.Equal((long)0, randomAccessReadView.Position, null);
             var buffer = new byte[4];
-            ((RandomAccessRead)randomAccessReadView).Read(buffer);
+            ((IRandomAccessRead)randomAccessReadView).Read(buffer);
             JavaAssertions.Equal(10, (int)(sbyte)buffer[0], null);
             JavaAssertions.Equal(13, (int)(sbyte)buffer[3], null);
             JavaAssertions.Equal((long)4, randomAccessReadView.Position, null);
@@ -194,9 +194,9 @@ public class RandomAccessReadViewTest {
         using (var randomAccessSource = new RandomAccessReadBuffer(JavaCompat.NewMemoryStream(values)))
         using (var randomAccessReadView = new RandomAccessReadView(randomAccessSource, 10, 20)) {
             JavaAssertions.Equal((long)0, randomAccessReadView.Position, null);
-            ((RandomAccessRead)randomAccessReadView).Skip(6);
+            ((IRandomAccessRead)randomAccessReadView).Skip(6);
             JavaAssertions.Equal((long)6, randomAccessReadView.Position, null);
-            JavaAssertions.Equal(16, ((RandomAccessRead)randomAccessReadView).Peek(), null);
+            JavaAssertions.Equal(16, ((IRandomAccessRead)randomAccessReadView).Peek(), null);
             JavaAssertions.Equal((long)6, randomAccessReadView.Position, null);
         }
     }
@@ -233,7 +233,7 @@ public class RandomAccessReadViewTest {
             var readBytes = new byte[6];
             JavaAssertions.Equal(
                 readBytes.Length,
-                ((RandomAccessRead)randomAccessReadView).Read(readBytes),
+                ((IRandomAccessRead)randomAccessReadView).Read(readBytes),
                 null
             );
             JavaAssertions.Equal((long)8, randomAccessReadView.Position, null);

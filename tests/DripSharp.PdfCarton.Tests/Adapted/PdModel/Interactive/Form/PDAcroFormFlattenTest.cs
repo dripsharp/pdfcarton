@@ -63,7 +63,7 @@ public class PDAcroFormFlattenTest {
             testPdf.IsAllSecurityToBeRemoved = true;
             testPdf.Save(outputFile);
             JavaAssertions.True(
-                testPdf.DocumentCatalog.GetAcroForm((PDDocumentFixup)null).Fields.Count == 0,
+                testPdf.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null).Fields.Count == 0,
                 null
             );
             JavaAssertions.Equal(72, testPdf.GetPage(0).Annotations.Count, null);

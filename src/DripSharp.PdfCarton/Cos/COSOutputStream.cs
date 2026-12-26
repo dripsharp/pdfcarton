@@ -17,21 +17,21 @@ public sealed class COSOutputStream : FilterOutputStream {
 
     readonly COSDictionary parameters = null;
 
-    readonly RandomAccessStreamCache streamCache = null;
+    readonly IRandomAccessStreamCache streamCache = null;
 
-    RandomAccess buffer = null;
+    IRandomAccess buffer = null;
 
     internal COSOutputStream(
         IList<Filter> filters,
         COSDictionary parameters,
         Stream output,
-        RandomAccessStreamCache streamCache
+        IRandomAccessStreamCache streamCache
     )
         : base(output) {
         this.filters = filters;
         this.parameters = parameters;
         this.streamCache = streamCache;
-        this.buffer = filters.Count == 0 ? (RandomAccess)null : streamCache.CreateBuffer();
+        this.buffer = filters.Count == 0 ? (IRandomAccess)null : streamCache.CreateBuffer();
     }
 
     internal override void Write(byte[] b) {

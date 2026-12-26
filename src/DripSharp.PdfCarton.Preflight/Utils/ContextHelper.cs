@@ -38,12 +38,12 @@ public sealed class ContextHelper {
         if (HasRecursion(context, element, validationPath)) {
             return;
         }
-        if (element is COSObjectable
+        if (element is ICOSObjectable
             && (PreflightConfiguration.GraphicProcess == processName
                 || PreflightConfiguration.FontProcess == processName
             )
         ) {
-            var cos = ((COSObjectable)element).COSObject;
+            var cos = ((ICOSObjectable)element).COSObject;
             if (context.IsInProcessedSet(cos)) {
                 return;
             }
@@ -66,9 +66,9 @@ public sealed class ContextHelper {
         if (element is PDResources || element is PDFormXObject) {
             for (int i = 0; i < validationPath.Count; ++i) {
                 var obj = validationPath.GetPathElement<object>(i, typeof(object));
-                if (obj is COSObjectable) {
-                    var cos = (COSObjectable)obj;
-                    if (cos.COSObject == ((COSObjectable)element).COSObject) {
+                if (obj is ICOSObjectable) {
+                    var cos = (ICOSObjectable)obj;
+                    if (cos.COSObject == ((ICOSObjectable)element).COSObject) {
                         context.AddValidationError(
                             new ValidationResult.ValidationError(
                                 PreflightConstants.ErrorPdfProcessing,

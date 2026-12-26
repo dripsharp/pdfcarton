@@ -28,20 +28,20 @@ public class CFFParser {
 
     string[] stringIndex = null;
 
-    ByteSource source = null;
+    IByteSource source = null;
 
     string debugFontName = null;
 
-    public interface ByteSource {
+    public interface IByteSource {
         public byte[] GetBytes();
     }
 
-    public virtual IList<CFFFont> Parse(byte[] bytes, ByteSource source) {
+    public virtual IList<CFFFont> Parse(byte[] bytes, IByteSource source) {
         this.source = source;
         return Parse(new DataInputByteArray(bytes));
     }
 
-    public virtual IList<CFFFont> Parse(RandomAccessRead randomAccessRead) {
+    public virtual IList<CFFFont> Parse(IRandomAccessRead randomAccessRead) {
         var bytes = new byte[(int)randomAccessRead.Length];
         randomAccessRead.Seek(0);
         var remainingBytes = bytes.Length;
@@ -58,11 +58,11 @@ public class CFFParser {
     }
 
     public virtual void ParseFirstSubFontROS(
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         FontHeaders outHeaders
     ) {
         randomAccessRead.Seek(0);
-        DataInput input = new DataInputRandomAccessRead(randomAccessRead);
+        IDataInput input = new DataInputRandomAccessRead(randomAccessRead);
         input = SkipHeader(input);
         var nameIndex = ReadStringIndexData(input);
         if (nameIndex.Length == 0) {
@@ -88,7 +88,7 @@ public class CFFParser {
         }
     }
 
-    DataInput SkipHeader(DataInput input) {
+    IDataInput SkipHeader(IDataInput input) {
         var firstTag = ReadTagName(input);
         switch (firstTag) {
             case TAG_OTTO:
@@ -106,7 +106,7 @@ public class CFFParser {
         return input;
     }
 
-    IList<CFFFont> Parse(DataInput input) {
+    IList<CFFFont> Parse(IDataInput input) {
         input = SkipHeader(input);
         var nameIndex = ReadStringIndexData(input);
         if (nameIndex.Length == 0) {
@@ -128,7 +128,7 @@ public class CFFParser {
         return fonts;
     }
 
-    DataInput CreateTaggedCFFDataInput(DataInput input) {
+    IDataInput CreateTaggedCFFDataInput(IDataInput input) {
         var numTables = input.ReadShort();
         var searchRange = input.ReadShort();
         var entrySelector = input.ReadShort();
@@ -147,16 +147,16 @@ public class CFFParser {
         throw new IOException("CFF tag not found in this OpenType font.");
     }
 
-    static string ReadTagName(DataInput input) {
+    static string ReadTagName(IDataInput input) {
         var b = input.ReadBytes(4);
         return JavaCompat.NewString(b, JavaStandardCharsets.ISO88591);
     }
 
-    static long ReadLong(DataInput input) {
+    static long ReadLong(IDataInput input) {
         return (input.ReadUnsignedShort() << 16) | input.ReadUnsignedShort();
     }
 
-    static int ReadOffSize(DataInput input) {
+    static int ReadOffSize(IDataInput input) {
         var offSize = input.ReadUnsignedByte();
         if (offSize < 1 || offSize > 4) {
             throw new IOException(
@@ -166,7 +166,7 @@ public class CFFParser {
         return offSize;
     }
 
-    static Header ReadHeader(DataInput input) {
+    static Header ReadHeader(IDataInput input) {
         var major = input.ReadUnsignedByte();
         var minor = input.ReadUnsignedByte();
         var hdrSize = input.ReadUnsignedByte();
@@ -174,7 +174,7 @@ public class CFFParser {
         return new Header(major, minor, hdrSize, offSize);
     }
 
-    static int[] ReadIndexDataOffsets(DataInput input) {
+    static int[] ReadIndexDataOffsets(IDataInput input) {
         var count = input.ReadUnsignedShort();
         if (count == 0) {
             return new int[0];
@@ -191,7 +191,7 @@ public class CFFParser {
         return offsets;
     }
 
-    static byte[][] ReadIndexData(DataInput input) {
+    static byte[][] ReadIndexData(IDataInput input) {
         var offsets = ReadIndexDataOffsets(input);
         if (offsets.Length == 0) {
             return new byte[0][];
@@ -205,7 +205,7 @@ public class CFFParser {
         return indexDataValues;
     }
 
-    static string[] ReadStringIndexData(DataInput input) {
+    static string[] ReadStringIndexData(IDataInput input) {
         var offsets = ReadIndexDataOffsets(input);
         if (offsets.Length == 0) {
             return new string[0];
@@ -226,7 +226,7 @@ public class CFFParser {
         return indexDataValues;
     }
 
-    static DictData ReadDictData(DataInput input) {
+    static DictData ReadDictData(IDataInput input) {
         var dict = new DictData();
         while (input.HasRemaining) {
             dict.Add(ReadEntry(input));
@@ -234,7 +234,7 @@ public class CFFParser {
         return dict;
     }
 
-    static DictData ReadDictData(DataInput input, int offset, int dictSize) {
+    static DictData ReadDictData(IDataInput input, int offset, int dictSize) {
         var dict = new DictData();
         if (dictSize > 0) {
             input.Position = offset;
@@ -246,7 +246,7 @@ public class CFFParser {
         return dict;
     }
 
-    static DictData.Entry ReadEntry(DataInput input) {
+    static DictData.Entry ReadEntry(IDataInput input) {
         var entry = new DictData.Entry();
         while (true) {
             var b0 = input.ReadUnsignedByte();
@@ -272,7 +272,7 @@ public class CFFParser {
         return entry;
     }
 
-    static string ReadOperator(DataInput input, int b0) {
+    static string ReadOperator(IDataInput input, int b0) {
         if (b0 == 12) {
             var b1 = input.ReadUnsignedByte();
             return CFFOperator.GetOperator(b0, b1);
@@ -280,7 +280,7 @@ public class CFFParser {
         return CFFOperator.GetOperator(b0);
     }
 
-    static int? ReadIntegerNumber(DataInput input, int b0) {
+    static int? ReadIntegerNumber(IDataInput input, int b0) {
         if (b0 == 28) {
             return (int)input.ReadShort();
         } else {
@@ -306,7 +306,7 @@ public class CFFParser {
         }
     }
 
-    static double? ReadRealNumber(DataInput input) {
+    static double? ReadRealNumber(IDataInput input) {
         var sb = new StringBuilder();
         bool done = false;
         bool exponentMissing = false;
@@ -393,7 +393,7 @@ public class CFFParser {
         return null;
     }
 
-    CFFFont ParseFont(DataInput input, string name, byte[] topDictIndex) {
+    CFFFont ParseFont(IDataInput input, string name, byte[] topDictIndex) {
         var topDictInput = new DataInputByteArray(topDictIndex);
         var topDict = ReadDictData(topDictInput);
         var syntheticBaseEntry = topDict.GetEntry("SyntheticBase");
@@ -444,7 +444,7 @@ public class CFFParser {
         input.Position = charStringsOffset;
         var charStringsIndex = ReadIndexData(input);
         var charsetEntry = topDict.GetEntry("charset");
-        CFFCharset charset;
+        ICFFCharset charset;
         if (charsetEntry != null && charsetEntry.HasOperands) {
             var charsetId = JavaCompat.NumberIntValue(charsetEntry.GetNumber(0));
             if (!isCIDFont && charsetId == 0) {
@@ -540,7 +540,7 @@ public class CFFParser {
     }
 
     void ParseCIDFontDicts(
-        DataInput input,
+        IDataInput input,
         DictData topDict,
         CFFCIDFont font,
         int nrOfcharStrings
@@ -622,7 +622,7 @@ public class CFFParser {
         return privDict;
     }
 
-    void ParseType1Dicts(DataInput input, DictData topDict, CFFType1Font font, CFFCharset charset) {
+    void ParseType1Dicts(IDataInput input, DictData topDict, CFFType1Font font, ICFFCharset charset) {
         var encodingEntry = topDict.GetEntry("Encoding");
         CFFEncoding encoding;
         int encodingId = encodingEntry != null && encodingEntry.HasOperands
@@ -677,7 +677,7 @@ public class CFFParser {
             : (string)null;
     }
 
-    CFFEncoding ReadEncoding(DataInput dataInput, CFFCharset charset) {
+    CFFEncoding ReadEncoding(IDataInput dataInput, ICFFCharset charset) {
         var format = dataInput.ReadUnsignedByte();
         var baseFormat = format & 127;
         switch (baseFormat) {
@@ -690,7 +690,7 @@ public class CFFParser {
         }
     }
 
-    Format0Encoding ReadFormat0Encoding(DataInput dataInput, CFFCharset charset, int format) {
+    Format0Encoding ReadFormat0Encoding(IDataInput dataInput, ICFFCharset charset, int format) {
         var encoding = new Format0Encoding(dataInput.ReadUnsignedByte());
         encoding.Add(0, 0, ".notdef");
         for (int gid = 1; gid <= encoding.nCodes; gid++) {
@@ -704,7 +704,7 @@ public class CFFParser {
         return encoding;
     }
 
-    Format1Encoding ReadFormat1Encoding(DataInput dataInput, CFFCharset charset, int format) {
+    Format1Encoding ReadFormat1Encoding(IDataInput dataInput, ICFFCharset charset, int format) {
         var encoding = new Format1Encoding(dataInput.ReadUnsignedByte());
         encoding.Add(0, 0, ".notdef");
         int gid = 1;
@@ -723,7 +723,7 @@ public class CFFParser {
         return encoding;
     }
 
-    void ReadSupplement(DataInput dataInput, CFFBuiltInEncoding encoding) {
+    void ReadSupplement(IDataInput dataInput, CFFBuiltInEncoding encoding) {
         var nSups = dataInput.ReadUnsignedByte();
         var supplement = new CFFBuiltInEncoding.Supplement[nSups];
         encoding.supplement = supplement;
@@ -735,7 +735,7 @@ public class CFFParser {
         }
     }
 
-    static FDSelect ReadFDSelect(DataInput dataInput, int nGlyphs) {
+    static IFDSelect ReadFDSelect(IDataInput dataInput, int nGlyphs) {
         var format = dataInput.ReadUnsignedByte();
         switch (format) {
             case 0:
@@ -747,7 +747,7 @@ public class CFFParser {
         }
     }
 
-    static Format0FDSelect ReadFormat0FDSelect(DataInput dataInput, int nGlyphs) {
+    static Format0FDSelect ReadFormat0FDSelect(IDataInput dataInput, int nGlyphs) {
         var fds = new int[nGlyphs];
         for (int i = 0; i < nGlyphs; i++) {
             fds[i] = dataInput.ReadUnsignedByte();
@@ -755,7 +755,7 @@ public class CFFParser {
         return new Format0FDSelect(fds);
     }
 
-    static Format3FDSelect ReadFormat3FDSelect(DataInput dataInput) {
+    static Format3FDSelect ReadFormat3FDSelect(IDataInput dataInput) {
         var nbRanges = dataInput.ReadUnsignedShort();
         var range3 = new Range3[nbRanges];
         for (int i = 0; i < nbRanges; i++) {
@@ -764,7 +764,7 @@ public class CFFParser {
         return new Format3FDSelect(range3, dataInput.ReadUnsignedShort());
     }
 
-    internal sealed class Format3FDSelect : FDSelect {
+    internal sealed class Format3FDSelect : IFDSelect {
         internal readonly Range3[] range3 = null;
 
         internal readonly int sentinel = default;
@@ -814,7 +814,7 @@ public class CFFParser {
         }
     }
 
-    internal class Format0FDSelect : FDSelect {
+    internal class Format0FDSelect : IFDSelect {
         internal readonly int[] fds = null;
 
         internal Format0FDSelect(int[] fds) {
@@ -834,7 +834,7 @@ public class CFFParser {
         }
     }
 
-    CFFCharset ReadCharset(DataInput dataInput, int nGlyphs, bool isCIDFont) {
+    ICFFCharset ReadCharset(IDataInput dataInput, int nGlyphs, bool isCIDFont) {
         var format = dataInput.ReadUnsignedByte();
         switch (format) {
             case 0:
@@ -848,7 +848,7 @@ public class CFFParser {
         }
     }
 
-    Format0Charset ReadFormat0Charset(DataInput dataInput, int nGlyphs, bool isCIDFont) {
+    Format0Charset ReadFormat0Charset(IDataInput dataInput, int nGlyphs, bool isCIDFont) {
         var charset = new Format0Charset(isCIDFont);
         if (isCIDFont) {
             charset.AddCID(0, 0);
@@ -865,7 +865,7 @@ public class CFFParser {
         return charset;
     }
 
-    Format1Charset ReadFormat1Charset(DataInput dataInput, int nGlyphs, bool isCIDFont) {
+    Format1Charset ReadFormat1Charset(IDataInput dataInput, int nGlyphs, bool isCIDFont) {
         var charset = new Format1Charset(isCIDFont);
         if (isCIDFont) {
             charset.AddCID(0, 0);
@@ -892,7 +892,7 @@ public class CFFParser {
         return charset;
     }
 
-    Format2Charset ReadFormat2Charset(DataInput dataInput, int nGlyphs, bool isCIDFont) {
+    Format2Charset ReadFormat2Charset(IDataInput dataInput, int nGlyphs, bool isCIDFont) {
         var charset = new Format2Charset(isCIDFont);
         if (isCIDFont) {
             charset.AddCID(0, 0);
@@ -1232,7 +1232,7 @@ public class CFFParser {
         }
     }
 
-    internal class CFFBytesource : ByteSource {
+    internal class CFFBytesource : IByteSource {
         internal readonly byte[] bytes = null;
 
         internal CFFBytesource(byte[] bytes) {

@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Graphics.Color;
 
 namespace DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf;
 
-public class PDFourColours : COSObjectable {
+public class PDFourColours : ICOSObjectable {
     readonly COSArray array = null;
 
     public PDFourColours() {

@@ -14,7 +14,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
-public class PDRectangle : COSObjectable {
+public class PDRectangle : ICOSObjectable {
     const float POINTS_PER_INCH = 72;
 
     static readonly float POINTS_PER_MM;

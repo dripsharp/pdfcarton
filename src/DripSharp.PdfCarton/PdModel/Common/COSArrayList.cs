@@ -67,7 +67,7 @@ public class COSArrayList<E> : IList<E> {
         return JavaCompat.CollectionContains(this.actual, o);
     }
 
-    internal virtual JavaIterator<E> Iterator() {
+    internal virtual IJavaIterator<E> Iterator() {
         return JavaCompat.Iterator(this.actual);
     }
 
@@ -88,7 +88,7 @@ public class COSArrayList<E> : IList<E> {
             this.array.Add(new COSString(JavaCompat.CastReference<string>(o)));
         } else {
             if (this.array != null) {
-                this.array.Add(JavaCompat.CastReference<COSObjectable>(o).COSObject);
+                this.array.Add(JavaCompat.CastReference<ICOSObjectable>(o).COSObject);
             }
         }
         return JavaCompat.Add(this.actual, o);
@@ -163,8 +163,8 @@ public class COSArrayList<E> : IList<E> {
                                     )
                                 );
                             } else {
-                                if (next is COSObjectable) {
-                                    var @object = (COSObjectable)next;
+                                if (next is ICOSObjectable) {
+                                    var @object = (ICOSObjectable)next;
                                     array.Add(@object.COSObject);
                                 } else {
                                     if (next == null) {
@@ -193,7 +193,7 @@ public class COSArrayList<E> : IList<E> {
                 if (next is string) {
                     cosObjects.Add(new COSString(JavaCompat.CastReference<string>(next)));
                 } else {
-                    var cos = JavaCompat.CastReference<COSObjectable>(next);
+                    var cos = JavaCompat.CastReference<ICOSObjectable>(next);
                     cosObjects.Add(cos.COSObject);
                 }
             }
@@ -205,7 +205,7 @@ public class COSArrayList<E> : IList<E> {
         JavaCompat.ForEach(
             c,
             (item) => {
-                var itemCOSBase = JavaCompat.CastReference<COSObjectable>(item).COSObject;
+                var itemCOSBase = JavaCompat.CastReference<ICOSObjectable>(item).COSObject;
                 for (int i = this.array.Count - 1; i >= 0; i--) {
                     if (object.Equals(itemCOSBase, this.array.GetObject(i))) {
                         this.array.Remove(i);
@@ -220,7 +220,7 @@ public class COSArrayList<E> : IList<E> {
         JavaCompat.ForEach(
             c,
             (item) => {
-                var itemCOSBase = JavaCompat.CastReference<COSObjectable>(item).COSObject;
+                var itemCOSBase = JavaCompat.CastReference<ICOSObjectable>(item).COSObject;
                 for (int i = this.array.Count - 1; i >= 0; i--) {
                     if (!object.Equals(itemCOSBase, this.array.GetObject(i))) {
                         this.array.Remove(i);
@@ -262,7 +262,7 @@ public class COSArrayList<E> : IList<E> {
             }
             this.array.Set(index, item);
         } else {
-            var cosObject = JavaCompat.CastReference<COSObjectable>(element).COSObject;
+            var cosObject = JavaCompat.CastReference<ICOSObjectable>(element).COSObject;
             if (this.parentDict != null && index == 0) {
                 this.parentDict.SetItem(this.dictKey, cosObject);
             }
@@ -283,7 +283,7 @@ public class COSArrayList<E> : IList<E> {
         if (element is string) {
             this.array.Add(index, new COSString(JavaCompat.CastReference<string>(element)));
         } else {
-            this.array.Add(index, JavaCompat.CastReference<COSObjectable>(element).COSObject);
+            this.array.Add(index, JavaCompat.CastReference<ICOSObjectable>(element).COSObject);
         }
     }
 

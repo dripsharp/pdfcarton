@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel;
 
-public class PDDocumentNameDictionary : COSObjectable {
+public class PDDocumentNameDictionary : ICOSObjectable {
     readonly COSDictionary nameDictionary = null;
 
     readonly PDDocumentCatalog catalog = null;
@@ -44,7 +44,7 @@ public class PDDocumentNameDictionary : COSObjectable {
         }
         set {
             this.nameDictionary.SetItem(COSName.Dests, value);
-            this.catalog.COSObject.SetItem(COSName.Dests, (COSObjectable)null);
+            this.catalog.COSObject.SetItem(COSName.Dests, (ICOSObjectable)null);
         }
     }
 
@@ -69,5 +69,5 @@ public class PDDocumentNameDictionary : COSObjectable {
         this.nameDictionary.SetItem(COSName.JavaScript, js);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

@@ -13,7 +13,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
 
-public abstract class PDStructureNode : COSObjectable {
+public abstract class PDStructureNode : ICOSObjectable {
     protected internal PDStructureNode(string type) {
         this.dictionary = new COSDictionary();
         this.dictionary.SetName(COSName.Type, type);
@@ -72,7 +72,7 @@ public abstract class PDStructureNode : COSObjectable {
         structureElement.Parent = this;
     }
 
-    protected internal virtual void AppendObjectableKid(COSObjectable objectable) {
+    protected internal virtual void AppendObjectableKid(ICOSObjectable objectable) {
         if (objectable == null) {
             return;
         }
@@ -103,7 +103,7 @@ public abstract class PDStructureNode : COSObjectable {
         InsertObjectableBefore(newKid, refKid);
     }
 
-    protected internal virtual void InsertObjectableBefore(COSObjectable newKid, object refKid) {
+    protected internal virtual void InsertObjectableBefore(ICOSObjectable newKid, object refKid) {
         if (newKid == null) {
             return;
         }
@@ -119,8 +119,8 @@ public abstract class PDStructureNode : COSObjectable {
             return;
         }
         COSBase refKidBase = null;
-        if (refKid is COSObjectable) {
-            refKidBase = ((COSObjectable)refKid).COSObject;
+        if (refKid is ICOSObjectable) {
+            refKidBase = ((ICOSObjectable)refKid).COSObject;
         }
         if (k is COSArray) {
             var array = (COSArray)k;
@@ -149,7 +149,7 @@ public abstract class PDStructureNode : COSObjectable {
         return removed;
     }
 
-    protected internal virtual bool RemoveObjectableKid(COSObjectable objectable) {
+    protected internal virtual bool RemoveObjectableKid(ICOSObjectable objectable) {
         if (objectable == null) {
             return false;
         }
@@ -209,7 +209,7 @@ public abstract class PDStructureNode : COSObjectable {
         return null;
     }
 
-    COSObjectable CreateObjectFromDic(COSDictionary kidDic) {
+    ICOSObjectable CreateObjectFromDic(COSDictionary kidDic) {
         var type = kidDic.GetNameAsString(COSName.Type);
         if (type == null) {
             return new PDStructureElement(kidDic);
@@ -226,5 +226,5 @@ public abstract class PDStructureNode : COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

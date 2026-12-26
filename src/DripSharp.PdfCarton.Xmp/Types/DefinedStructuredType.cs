@@ -11,7 +11,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public class DefinedStructuredType : AbstractStructuredType {
-    IDictionary<string, PropertyType> definedProperties;
+    IDictionary<string, IPropertyType> definedProperties;
 
     public DefinedStructuredType(
         XMPMetadata metadata,
@@ -22,18 +22,18 @@ public class DefinedStructuredType : AbstractStructuredType {
         : base(metadata, namespaceURI, fieldPrefix, propertyName) {
         this.definedProperties = null;
 
-        this.definedProperties = JavaCompat.NewJavaDictionary<string, PropertyType>();
+        this.definedProperties = JavaCompat.NewJavaDictionary<string, IPropertyType>();
     }
 
     public DefinedStructuredType(XMPMetadata metadata) : base(metadata) {
         this.definedProperties = null;
 
-        this.definedProperties = JavaCompat.NewJavaDictionary<string, PropertyType>();
+        this.definedProperties = JavaCompat.NewJavaDictionary<string, IPropertyType>();
     }
 
-    public virtual void AddProperty(string name, PropertyType type) {
+    public virtual void AddProperty(string name, IPropertyType type) {
         this.definedProperties[name] = type;
     }
 
-    public virtual IDictionary<string, PropertyType> DefinedProperties => this.definedProperties;
+    public virtual IDictionary<string, IPropertyType> DefinedProperties => this.definedProperties;
 }

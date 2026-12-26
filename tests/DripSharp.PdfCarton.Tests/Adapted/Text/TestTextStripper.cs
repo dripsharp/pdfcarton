@@ -233,13 +233,13 @@ public class TestTextStripper {
                 JavaCompat.ForEach(
                     patch.Deltas,
                     (delta) => {
-                        if (delta is JavaChangeDelta) {
+                        if (delta is IJavaChangeDelta) {
                             var cdelta = (JavaChangeDelta<string>)delta;
                             diffPS.WriteLine(Support.TestPath("pdfbox", $"Org: {cdelta.Original}"));
                             diffPS.WriteLine(Support.TestPath("pdfbox", $"New: {cdelta.Revised}"));
                             diffPS.WriteLine();
                         } else {
-                            if (delta is JavaDeleteDelta) {
+                            if (delta is IJavaDeleteDelta) {
                                 var ddelta = (JavaDeleteDelta<string>)delta;
                                 diffPS.WriteLine(
                                     Support.TestPath("pdfbox", $"Org: {ddelta.Original}")
@@ -249,7 +249,7 @@ public class TestTextStripper {
                                 );
                                 diffPS.WriteLine();
                             } else {
-                                if (delta is JavaInsertDelta) {
+                                if (delta is IJavaInsertDelta) {
                                     var idelta = (JavaInsertDelta<string>)delta;
                                     diffPS.WriteLine(
                                         Support.TestPath("pdfbox", $"Org: {idelta.Original}")

@@ -62,7 +62,7 @@ public class RandomAccessReadBufferDataStreamTest {
     }
 
     internal virtual void TestDoubleClose() {
-        RandomAccessRead randomAccessRead = new RandomAccessReadBufferedFile(
+        IRandomAccessRead randomAccessRead = new RandomAccessReadBufferedFile(
             Support.TestPath("fontbox", "src/test/resources/ttf/LiberationSans-Regular.ttf")
         );
         var randomAccessReadDataStream = new RandomAccessReadDataStream(randomAccessRead);
@@ -82,7 +82,7 @@ public class RandomAccessReadBufferDataStreamTest {
             outputStream.Flush();
         }
         var readBuffer = new byte[2];
-        RandomAccessRead randomAccessRead = new RandomAccessReadBufferedFile(JavaCompat.NewJavaFile(path));
+        IRandomAccessRead randomAccessRead = new RandomAccessReadBufferedFile(JavaCompat.NewJavaFile(path));
 
         using (var randomAccessReadDataStream = new RandomAccessReadDataStream(randomAccessRead)) {
             int amountRead;
@@ -106,7 +106,7 @@ public class RandomAccessReadBufferDataStreamTest {
             );
             outputStream.Flush();
         }
-        RandomAccessRead randomAccessRead = new RandomAccessReadBufferedFile(JavaCompat.NewJavaFile(path));
+        IRandomAccessRead randomAccessRead = new RandomAccessReadBufferedFile(JavaCompat.NewJavaFile(path));
         var readBuffer = new byte[40];
         using (var randomAccessReadDataStream = new RandomAccessReadDataStream(randomAccessRead)) {
             int count = 4;

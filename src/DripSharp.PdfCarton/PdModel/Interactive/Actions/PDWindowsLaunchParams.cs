@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
-public class PDWindowsLaunchParams : COSObjectable {
+public class PDWindowsLaunchParams : ICOSObjectable {
     public const string OperationOpen = "open";
 
     public const string OperationPrint = "print";
@@ -47,5 +47,5 @@ public class PDWindowsLaunchParams : COSObjectable {
         set => this.@Params.SetString(COSName.P, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

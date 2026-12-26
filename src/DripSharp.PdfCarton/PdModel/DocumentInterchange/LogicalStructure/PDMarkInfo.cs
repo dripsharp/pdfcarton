@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure;
 
-public class PDMarkInfo : COSObjectable {
+public class PDMarkInfo : ICOSObjectable {
     readonly COSDictionary dictionary = null;
 
     public PDMarkInfo() {
@@ -39,5 +39,5 @@ public class PDMarkInfo : COSObjectable {
         set => this.dictionary.SetBoolean("Suspects", false);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

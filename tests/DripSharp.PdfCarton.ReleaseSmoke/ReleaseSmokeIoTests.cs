@@ -18,7 +18,7 @@ public sealed class ReleaseSmokeIoTests {
             input.Seek(3);
             Assert.Equal(128, input.Read());
 
-            using (RandomAccessRead view = input.CreateView(1, 3)) {
+            using (IRandomAccessRead view = input.CreateView(1, 3)) {
                 Assert.Equal(1, view.Read());
                 Assert.Equal(127, view.Read());
                 Assert.Equal(128, view.Read());

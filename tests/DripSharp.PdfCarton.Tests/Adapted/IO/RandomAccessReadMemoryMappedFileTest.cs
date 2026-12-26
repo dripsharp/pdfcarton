@@ -10,7 +10,7 @@ namespace DripSharp.PdfCarton.IO;
 
 public class RandomAccessReadMemoryMappedFileTest {
     internal virtual void TestPositionSkip() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -26,7 +26,7 @@ public class RandomAccessReadMemoryMappedFileTest {
     }
 
     internal virtual void TestPathConstructor() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
             JavaCompat.PathOfUri(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -39,7 +39,7 @@ public class RandomAccessReadMemoryMappedFileTest {
     }
 
     internal virtual void TestPositionRead() {
-        RandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
+        IRandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -58,7 +58,7 @@ public class RandomAccessReadMemoryMappedFileTest {
     }
 
     internal virtual void TestSeekEOF() {
-        RandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
+        IRandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -85,7 +85,7 @@ public class RandomAccessReadMemoryMappedFileTest {
     }
 
     internal virtual void TestPositionReadBytes() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -109,7 +109,7 @@ public class RandomAccessReadMemoryMappedFileTest {
     }
 
     internal virtual void TestPositionPeek() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -126,7 +126,7 @@ public class RandomAccessReadMemoryMappedFileTest {
     }
 
     internal virtual void TestPositionUnreadBytes() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -152,7 +152,7 @@ public class RandomAccessReadMemoryMappedFileTest {
     }
 
     internal virtual void TestEmptyBuffer() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),
@@ -182,7 +182,7 @@ public class RandomAccessReadMemoryMappedFileTest {
             bufferedWriter.Write("Apache PDFBox test");
         }
 
-        using (RandomAccessRead randomAccessSource =
+        using (IRandomAccessRead randomAccessSource =
             new RandomAccessReadMemoryMappedFile(JavaCompat.NewJavaFile(tempFile))
         ) {
             JavaAssertions.Equal(65, randomAccessSource.Read(), null);
@@ -191,7 +191,7 @@ public class RandomAccessReadMemoryMappedFileTest {
     }
 
     internal virtual void TestView() {
-        using (RandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
+        using (IRandomAccessRead randomAccessSource = new RandomAccessReadMemoryMappedFile(
             JavaCompat.NewJavaFile(
                 Support.ResourceUri(
                     ((object)this).GetType(),

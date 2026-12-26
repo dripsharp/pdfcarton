@@ -126,11 +126,11 @@ public abstract class BaseParser {
 
     const byte ASCII_SPACE = (byte)32;
 
-    protected internal readonly RandomAccessRead Source = null;
+    protected internal readonly IRandomAccessRead Source = null;
 
     protected internal COSDocument Document = null;
 
-    internal BaseParser(RandomAccessRead pdfSource) {
+    internal BaseParser(IRandomAccessRead pdfSource) {
         this.Source = pdfSource;
     }
 

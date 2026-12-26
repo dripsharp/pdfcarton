@@ -21,12 +21,12 @@ public sealed class Standard14Fonts {
 
     static readonly IDictionary<FontName, FontMetrics> FONTS;
 
-    static readonly IDictionary<FontName, FontBoxFont> GENERIC_FONTS;
+    static readonly IDictionary<FontName, IFontBoxFont> GENERIC_FONTS;
 
     static Standard14Fonts() {
         ALIASES = JavaCompat.NewJavaDictionary<string, FontName>(38);
         FONTS = new Dictionary<FontName, FontMetrics>();
-        GENERIC_FONTS = new Dictionary<FontName, FontBoxFont>();
+        GENERIC_FONTS = new Dictionary<FontName, IFontBoxFont>();
         {
             MapName(FontName.Courier);
             MapName(FontName.CourierBold);
@@ -122,7 +122,7 @@ public sealed class Standard14Fonts {
         return JavaCompat.MapGet(ALIASES, fontName);
     }
 
-    static FontBoxFont GetMappedFont(FontName baseName) {
+    static IFontBoxFont GetMappedFont(FontName baseName) {
         if (!JavaCompat.MapContainsKey(GENERIC_FONTS, baseName)) {
             lock (GENERIC_FONTS) {
                 if (!JavaCompat.MapContainsKey(GENERIC_FONTS, baseName)) {

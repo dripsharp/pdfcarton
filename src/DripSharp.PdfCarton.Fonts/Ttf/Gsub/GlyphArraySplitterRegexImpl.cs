@@ -11,7 +11,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
-public class GlyphArraySplitterRegexImpl : GlyphArraySplitter {
+public class GlyphArraySplitterRegexImpl : IGlyphArraySplitter {
     const string GLYPH_ID_SEPARATOR = "_";
 
     readonly CompoundCharacterTokenizer compoundCharacterTokenizer = null;

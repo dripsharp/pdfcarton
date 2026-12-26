@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.Cos;
 
 namespace DripSharp.PdfCarton.PdModel.Common.Function;
 
-public abstract class PDFunction : COSObjectable {
+public abstract class PDFunction : ICOSObjectable {
     PDStream functionStream = null;
 
     COSDictionary functionDictionary = null;
@@ -184,5 +184,5 @@ public abstract class PDFunction : COSObjectable {
         return $"FunctionType{FunctionType}";
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

@@ -13,15 +13,15 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.PdModel.Font;
 
 public sealed class FontCache {
-    readonly IDictionary<FontInfo, JavaSoftReference<FontBoxFont>> cache =
-        new ConcurrentDictionary<FontInfo, JavaSoftReference<FontBoxFont>>();
+    readonly IDictionary<FontInfo, JavaSoftReference<IFontBoxFont>> cache =
+        new ConcurrentDictionary<FontInfo, JavaSoftReference<IFontBoxFont>>();
 
-    public void AddFont(FontInfo info, FontBoxFont font) {
-        this.cache[info] = new JavaSoftReference<FontBoxFont>(font);
+    public void AddFont(FontInfo info, IFontBoxFont font) {
+        this.cache[info] = new JavaSoftReference<IFontBoxFont>(font);
     }
 
-    public FontBoxFont GetFont(FontInfo info) {
+    public IFontBoxFont GetFont(FontInfo info) {
         var reference = JavaCompat.MapGet(this.cache, info);
-        return reference != null ? reference.Get() : (FontBoxFont)null;
+        return reference != null ? reference.Get() : (IFontBoxFont)null;
     }
 }

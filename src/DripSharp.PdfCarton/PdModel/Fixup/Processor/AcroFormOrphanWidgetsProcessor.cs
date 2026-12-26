@@ -23,7 +23,7 @@ public class AcroFormOrphanWidgetsProcessor : AbstractProcessor {
     public AcroFormOrphanWidgetsProcessor(PDDocument document) : base(document) { }
 
     public override void Process() {
-        var acroForm = base.Document.DocumentCatalog.GetAcroForm((PDDocumentFixup)null);
+        var acroForm = base.Document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null);
         if (acroForm != null) {
             ResolveFieldsFromWidgets(acroForm);
         }

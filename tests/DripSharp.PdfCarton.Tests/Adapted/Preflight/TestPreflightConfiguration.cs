@@ -163,7 +163,7 @@ public class TestPreflightConfiguration {
         );
     }
 
-    internal class MockProcess : ValidationProcess {
+    internal class MockProcess : IValidationProcess {
         public virtual void Validate(PreflightContext ctx) { }
     }
 

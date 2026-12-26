@@ -12,7 +12,7 @@ using DripSharp.PdfCarton.PdModel.Graphics.Color;
 
 namespace DripSharp.PdfCarton.PdModel.DocumentInterchange.Prepress;
 
-public class PDBoxStyle : COSObjectable {
+public class PDBoxStyle : ICOSObjectable {
     public const string GuidelineStyleSolid = "S";
 
     public const string GuidelineStyleDashed = "D";
@@ -83,5 +83,5 @@ public class PDBoxStyle : COSObjectable {
         this.dictionary.SetItem(COSName.D, array);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

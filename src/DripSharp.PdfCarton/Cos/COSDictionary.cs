@@ -18,7 +18,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Cos;
 
-public class COSDictionary : COSBase, COSUpdateInfo {
+public class COSDictionary : COSBase, ICOSUpdateInfo {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(COSDictionary));
 
     const string PATH_SEPARATOR = "/";
@@ -108,7 +108,7 @@ public class COSDictionary : COSBase, COSUpdateInfo {
         }
     }
 
-    public virtual void SetItem(COSName key, COSObjectable value) {
+    public virtual void SetItem(COSName key, ICOSObjectable value) {
         COSBase @base = null;
         if (value != null) {
             @base = value.COSObject;
@@ -116,7 +116,7 @@ public class COSDictionary : COSBase, COSUpdateInfo {
         SetItem(key, @base);
     }
 
-    public virtual void SetItem(string key, COSObjectable value) {
+    public virtual void SetItem(string key, ICOSObjectable value) {
         SetItem(COSName.GetPDFName(key), value);
     }
 

@@ -13,7 +13,7 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.Form;
 public class PDTransparencyGroup : PDFormXObject {
     public PDTransparencyGroup(PDStream stream) : base(stream) { }
 
-    public PDTransparencyGroup(COSStream stream, ResourceCache cache) : base(stream, cache) { }
+    public PDTransparencyGroup(COSStream stream, IResourceCache cache) : base(stream, cache) { }
 
     public PDTransparencyGroup(PDDocument document) : base(document) { }
 }

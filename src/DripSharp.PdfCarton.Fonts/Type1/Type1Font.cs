@@ -18,7 +18,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.Fonts.Type1;
 
-public sealed class Type1Font : EncodedFont, FontBoxFont, Type1CharStringReader {
+public sealed class Type1Font : IEncodedFont, IFontBoxFont, IType1CharStringReader {
     public static Type1Font CreateWithPFB(Stream pfbStream) {
         var pfb = new PfbParser(pfbStream);
         var parser = new Type1Parser();

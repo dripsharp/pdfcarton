@@ -15,12 +15,12 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.State;
 
-public sealed class PDSoftMask : COSObjectable {
+public sealed class PDSoftMask : ICOSObjectable {
     public static PDSoftMask Create(COSBase dictionary) {
-        return Create(dictionary, (ResourceCache)null);
+        return Create(dictionary, (IResourceCache)null);
     }
 
-    public static PDSoftMask Create(COSBase dictionary, ResourceCache resourceCache) {
+    public static PDSoftMask Create(COSBase dictionary, IResourceCache resourceCache) {
         if (dictionary is COSName) {
             if (COSName.None.Equals(dictionary)) {
                 return null;
@@ -42,7 +42,7 @@ public sealed class PDSoftMask : COSObjectable {
 
     readonly COSDictionary dictionary = null;
 
-    readonly ResourceCache resourceCache = null;
+    readonly IResourceCache resourceCache = null;
 
     COSName subType = null;
 
@@ -54,9 +54,9 @@ public sealed class PDSoftMask : COSObjectable {
 
     Matrix ctm = null;
 
-    public PDSoftMask(COSDictionary dictionary) : this(dictionary, (ResourceCache)null) { }
+    public PDSoftMask(COSDictionary dictionary) : this(dictionary, (IResourceCache)null) { }
 
-    public PDSoftMask(COSDictionary dictionary, ResourceCache resourceCache) {
+    public PDSoftMask(COSDictionary dictionary, IResourceCache resourceCache) {
         this.dictionary = dictionary;
         this.resourceCache = resourceCache;
     }
@@ -114,5 +114,5 @@ public sealed class PDSoftMask : COSObjectable {
         internal set => this.ctm = value;
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

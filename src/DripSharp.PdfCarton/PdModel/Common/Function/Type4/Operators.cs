@@ -11,91 +11,91 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 
 public class Operators {
-    static readonly Operator ABS = new ArithmeticOperators.Abs();
+    static readonly IOperator ABS = new ArithmeticOperators.Abs();
 
-    static readonly Operator ADD = new ArithmeticOperators.Add();
+    static readonly IOperator ADD = new ArithmeticOperators.Add();
 
-    static readonly Operator ATAN = new ArithmeticOperators.Atan();
+    static readonly IOperator ATAN = new ArithmeticOperators.Atan();
 
-    static readonly Operator CEILING = new ArithmeticOperators.Ceiling();
+    static readonly IOperator CEILING = new ArithmeticOperators.Ceiling();
 
-    static readonly Operator COS = new ArithmeticOperators.Cos();
+    static readonly IOperator COS = new ArithmeticOperators.Cos();
 
-    static readonly Operator CVI = new ArithmeticOperators.Cvi();
+    static readonly IOperator CVI = new ArithmeticOperators.Cvi();
 
-    static readonly Operator CVR = new ArithmeticOperators.Cvr();
+    static readonly IOperator CVR = new ArithmeticOperators.Cvr();
 
-    static readonly Operator DIV = new ArithmeticOperators.Div();
+    static readonly IOperator DIV = new ArithmeticOperators.Div();
 
-    static readonly Operator EXP = new ArithmeticOperators.Exp();
+    static readonly IOperator EXP = new ArithmeticOperators.Exp();
 
-    static readonly Operator FLOOR = new ArithmeticOperators.Floor();
+    static readonly IOperator FLOOR = new ArithmeticOperators.Floor();
 
-    static readonly Operator IDIV = new ArithmeticOperators.IDiv();
+    static readonly IOperator IDIV = new ArithmeticOperators.IDiv();
 
-    static readonly Operator LN = new ArithmeticOperators.Ln();
+    static readonly IOperator LN = new ArithmeticOperators.Ln();
 
-    static readonly Operator LOG = new ArithmeticOperators.Log();
+    static readonly IOperator LOG = new ArithmeticOperators.Log();
 
-    static readonly Operator MOD = new ArithmeticOperators.Mod();
+    static readonly IOperator MOD = new ArithmeticOperators.Mod();
 
-    static readonly Operator MUL = new ArithmeticOperators.Mul();
+    static readonly IOperator MUL = new ArithmeticOperators.Mul();
 
-    static readonly Operator NEG = new ArithmeticOperators.Neg();
+    static readonly IOperator NEG = new ArithmeticOperators.Neg();
 
-    static readonly Operator ROUND = new ArithmeticOperators.Round();
+    static readonly IOperator ROUND = new ArithmeticOperators.Round();
 
-    static readonly Operator SIN = new ArithmeticOperators.Sin();
+    static readonly IOperator SIN = new ArithmeticOperators.Sin();
 
-    static readonly Operator SQRT = new ArithmeticOperators.Sqrt();
+    static readonly IOperator SQRT = new ArithmeticOperators.Sqrt();
 
-    static readonly Operator SUB = new ArithmeticOperators.Sub();
+    static readonly IOperator SUB = new ArithmeticOperators.Sub();
 
-    static readonly Operator TRUNCATE = new ArithmeticOperators.Truncate();
+    static readonly IOperator TRUNCATE = new ArithmeticOperators.Truncate();
 
-    static readonly Operator AND = new BitwiseOperators.And();
+    static readonly IOperator AND = new BitwiseOperators.And();
 
-    static readonly Operator BITSHIFT = new BitwiseOperators.Bitshift();
+    static readonly IOperator BITSHIFT = new BitwiseOperators.Bitshift();
 
-    static readonly Operator EQ = new RelationalOperators.Eq();
+    static readonly IOperator EQ = new RelationalOperators.Eq();
 
-    static readonly Operator FALSE = new BitwiseOperators.False();
+    static readonly IOperator FALSE = new BitwiseOperators.False();
 
-    static readonly Operator GE = new RelationalOperators.Ge();
+    static readonly IOperator GE = new RelationalOperators.Ge();
 
-    static readonly Operator GT = new RelationalOperators.Gt();
+    static readonly IOperator GT = new RelationalOperators.Gt();
 
-    static readonly Operator LE = new RelationalOperators.Le();
+    static readonly IOperator LE = new RelationalOperators.Le();
 
-    static readonly Operator LT = new RelationalOperators.Lt();
+    static readonly IOperator LT = new RelationalOperators.Lt();
 
-    static readonly Operator NE = new RelationalOperators.Ne();
+    static readonly IOperator NE = new RelationalOperators.Ne();
 
-    static readonly Operator NOT = new BitwiseOperators.Not();
+    static readonly IOperator NOT = new BitwiseOperators.Not();
 
-    static readonly Operator OR = new BitwiseOperators.Or();
+    static readonly IOperator OR = new BitwiseOperators.Or();
 
-    static readonly Operator TRUE = new BitwiseOperators.True();
+    static readonly IOperator TRUE = new BitwiseOperators.True();
 
-    static readonly Operator XOR = new BitwiseOperators.Xor();
+    static readonly IOperator XOR = new BitwiseOperators.Xor();
 
-    static readonly Operator IF = new ConditionalOperators.If();
+    static readonly IOperator IF = new ConditionalOperators.If();
 
-    static readonly Operator IFELSE = new ConditionalOperators.IfElse();
+    static readonly IOperator IFELSE = new ConditionalOperators.IfElse();
 
-    static readonly Operator COPY = new StackOperators.Copy();
+    static readonly IOperator COPY = new StackOperators.Copy();
 
-    static readonly Operator DUP = new StackOperators.Dup();
+    static readonly IOperator DUP = new StackOperators.Dup();
 
-    static readonly Operator EXCH = new StackOperators.Exch();
+    static readonly IOperator EXCH = new StackOperators.Exch();
 
-    static readonly Operator INDEX = new StackOperators.Index();
+    static readonly IOperator INDEX = new StackOperators.Index();
 
-    static readonly Operator POP = new StackOperators.Pop();
+    static readonly IOperator POP = new StackOperators.Pop();
 
-    static readonly Operator ROLL = new StackOperators.Roll();
+    static readonly IOperator ROLL = new StackOperators.Roll();
 
-    readonly IDictionary<string, Operator> operators = JavaCompat.NewJavaDictionary<string, Operator>(42);
+    readonly IDictionary<string, IOperator> operators = JavaCompat.NewJavaDictionary<string, IOperator>(42);
 
     public Operators() {
         this.operators["add"] = ADD;
@@ -142,7 +142,7 @@ public class Operators {
         this.operators["roll"] = ROLL;
     }
 
-    public virtual Operator GetOperator(string operatorName) {
+    public virtual IOperator GetOperator(string operatorName) {
         return JavaCompat.MapGet(this.operators, operatorName);
     }
 }

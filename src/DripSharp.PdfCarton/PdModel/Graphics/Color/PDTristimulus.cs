@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.Color;
 
-public sealed class PDTristimulus : COSObjectable {
+public sealed class PDTristimulus : ICOSObjectable {
     readonly COSArray values = null;
 
     public PDTristimulus() {

@@ -12,7 +12,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Graphics.OptionalContent;
 
-public class PDOptionalContentProperties : COSObjectable {
+public class PDOptionalContentProperties : ICOSObjectable {
     readonly COSDictionary dict = null;
 
     public PDOptionalContentProperties() {
@@ -248,7 +248,7 @@ public class PDOptionalContentProperties : COSObjectable {
         return found;
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }
 
 public sealed class OptionalContentBaseState {

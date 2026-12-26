@@ -12,7 +12,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Font.Encodings;
 
-public abstract class Encoding : COSObjectable {
+public abstract class Encoding : ICOSObjectable {
     protected internal const int CharCode = 0;
 
     protected internal const int CharName = 1;

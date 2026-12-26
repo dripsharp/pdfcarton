@@ -52,7 +52,7 @@ public class TestValidatePermitedMetadata {
                 | BindingFlags.NonPublic
                 | BindingFlags.DeclaredOnly
         )) {
-            var ptype = JavaCompat.FieldGetAnnotation<PropertyType>(dfield, typeof(PropertyType));
+            var ptype = JavaCompat.FieldGetAnnotation<IPropertyType>(dfield, typeof(IPropertyType));
             if (ptype != null) {
                 if (JavaCompat.Equals(typeof(string), dfield.FieldType)) {
                     var value = (string)dfield.GetValue(clz);

@@ -10,10 +10,10 @@ using DripSharp.PdfCarton.IO;
 
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
-public class DataInputRandomAccessRead : DataInput {
-    readonly RandomAccessRead randomAccessRead = null;
+public class DataInputRandomAccessRead : IDataInput {
+    readonly IRandomAccessRead randomAccessRead = null;
 
-    public DataInputRandomAccessRead(RandomAccessRead randomAccessRead) {
+    public DataInputRandomAccessRead(IRandomAccessRead randomAccessRead) {
         this.randomAccessRead = randomAccessRead;
     }
 
@@ -95,7 +95,7 @@ public class DataInputRandomAccessRead : DataInput {
     }
 
     public virtual short ReadShort() {
-        return (short)((DataInput)this).ReadUnsignedShort();
+        return (short)((IDataInput)this).ReadUnsignedShort();
     }
 
     public virtual int ReadUnsignedShort() {

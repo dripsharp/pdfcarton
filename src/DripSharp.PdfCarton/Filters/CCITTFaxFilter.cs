@@ -60,10 +60,10 @@ sealed class CCITTFaxFilter : Filter {
             if (decodeParms.ContainsKey(COSName.EndOfLine)) {
                 var hasEndOfLine = decodeParms.GetBoolean(COSName.EndOfLine, false);
                 type = hasEndOfLine
-                    ? TIFFExtensionStatics.CompressionCcittT4
-                    : TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle;
+                    ? TIFFExtension.CompressionCcittT4
+                    : TIFFExtension.CompressionCcittModifiedHuffmanRle;
             } else {
-                type = TIFFExtensionStatics.CompressionCcittT4;
+                type = TIFFExtension.CompressionCcittT4;
                 var streamData = new byte[20];
                 var bytesRead = JavaCompat.InputStreamRead(encoded, streamData);
                 if (bytesRead == -1) {
@@ -73,12 +73,12 @@ sealed class CCITTFaxFilter : Filter {
                 pushbackInputStream.Unread(streamData, 0, bytesRead);
                 encoded = pushbackInputStream;
                 if (streamData[0] != 0 || (((sbyte)streamData[1] >> 4) != 1 && streamData[1] != 1)) {
-                    type = TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle;
+                    type = TIFFExtension.CompressionCcittModifiedHuffmanRle;
                     var b = (short)(((sbyte)streamData[0] << 8) + streamData[1] >> 4);
                     for (int i = 12; i < bytesRead * 8; i++) {
                         b = (short)((b << 1) + (((sbyte)streamData[i / 8] >> (7 - (i % 8))) & 1));
                         if ((b & 4095) == 1) {
-                            type = TIFFExtensionStatics.CompressionCcittT4;
+                            type = TIFFExtension.CompressionCcittT4;
                             break;
                         }
                     }
@@ -86,10 +86,10 @@ sealed class CCITTFaxFilter : Filter {
             }
         } else {
             if (k > 0) {
-                type = TIFFExtensionStatics.CompressionCcittT4;
-                tiffOptions = TIFFExtensionStatics.Group3opt2dencoding;
+                type = TIFFExtension.CompressionCcittT4;
+                tiffOptions = TIFFExtension.Group3opt2dencoding;
             } else {
-                type = TIFFExtensionStatics.CompressionCcittT6;
+                type = TIFFExtension.CompressionCcittT6;
             }
         }
         s = new CCITTFaxDecoderStream(encoded, cols, type, tiffOptions, encodedByteAlign);
@@ -123,7 +123,7 @@ sealed class CCITTFaxFilter : Filter {
         var cols = parameters.GetInt(COSName.Columns);
         var rows = parameters.GetInt(COSName.Rows);
         var ccittFaxEncoderStream =
-            new CCITTFaxEncoderStream(encoded, cols, rows, TIFFExtensionStatics.FillLeftToRight);
+            new CCITTFaxEncoderStream(encoded, cols, rows, TIFFExtension.FillLeftToRight);
         IOUtils.Copy(input, ccittFaxEncoderStream);
     }
 }

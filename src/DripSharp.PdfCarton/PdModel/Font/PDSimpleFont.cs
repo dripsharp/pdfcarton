@@ -247,7 +247,7 @@ public abstract class PDSimpleFont : PDFont {
 
     public abstract bool HasGlyph(string name);
 
-    public abstract FontBoxFont FontBoxFont { get; }
+    public abstract IFontBoxFont FontBoxFont { get; }
 
     public override void AddToSubset(int codePoint) {
         throw new NotSupportedException();

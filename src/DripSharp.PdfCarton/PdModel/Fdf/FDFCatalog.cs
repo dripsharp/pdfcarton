@@ -13,7 +13,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
-public class FDFCatalog : COSObjectable {
+public class FDFCatalog : ICOSObjectable {
     readonly COSDictionary catalog = null;
 
     public FDFCatalog() {
@@ -64,5 +64,5 @@ public class FDFCatalog : COSObjectable {
         set => this.catalog.SetItem(COSName.Sig, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

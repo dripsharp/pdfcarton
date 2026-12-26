@@ -9,7 +9,7 @@ using DripSharp.PdfCarton.Cos;
 
 namespace DripSharp.PdfCarton.PdModel.Common;
 
-public class PDDictionaryWrapper : COSObjectable {
+public class PDDictionaryWrapper : ICOSObjectable {
     readonly COSDictionary dictionary = null;
 
     public PDDictionaryWrapper() {
@@ -36,5 +36,5 @@ public class PDDictionaryWrapper : COSObjectable {
         return this.dictionary.GetHashCode();
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

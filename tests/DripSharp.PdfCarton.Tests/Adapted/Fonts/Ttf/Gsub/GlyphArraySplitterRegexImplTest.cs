@@ -16,7 +16,7 @@ public class GlyphArraySplitterRegexImplTest {
                 JavaCompat.AsList(104, 87)
             )
         );
-        GlyphArraySplitter testClass = new GlyphArraySplitterRegexImpl(matchers);
+        IGlyphArraySplitter testClass = new GlyphArraySplitterRegexImpl(matchers);
         var glyphIds = JavaCompat.AsList(84, 112, 93, 104, 82, 61, 96, 102, 93, 104, 87, 110);
         var tokens = testClass.Split(glyphIds);
         JavaAssertions.Equal(
@@ -34,7 +34,7 @@ public class GlyphArraySplitterRegexImplTest {
         ISet<IList<int>> matchers = new HashSet<IList<int>>(
             JavaCompat.AsList(JavaCompat.AsList(67, 112, 96), JavaCompat.AsList(74, 112, 76))
         );
-        GlyphArraySplitter testClass = new GlyphArraySplitterRegexImpl(matchers);
+        IGlyphArraySplitter testClass = new GlyphArraySplitterRegexImpl(matchers);
         var glyphIds = JavaCompat.AsList(67, 112, 96, 103, 93, 108, 93);
         var tokens = testClass.Split(glyphIds);
         JavaAssertions.Equal(
@@ -48,7 +48,7 @@ public class GlyphArraySplitterRegexImplTest {
         ISet<IList<int>> matchers = new HashSet<IList<int>>(
             JavaCompat.AsList(JavaCompat.AsList(67, 112, 96), JavaCompat.AsList(74, 112, 76))
         );
-        GlyphArraySplitter testClass = new GlyphArraySplitterRegexImpl(matchers);
+        IGlyphArraySplitter testClass = new GlyphArraySplitterRegexImpl(matchers);
         var glyphIds = JavaCompat.AsList(94, 67, 112, 96, 112, 91, 103);
         var tokens = testClass.Split(glyphIds);
         JavaAssertions.Equal(
@@ -66,7 +66,7 @@ public class GlyphArraySplitterRegexImplTest {
         ISet<IList<int>> matchers = new HashSet<IList<int>>(
             JavaCompat.AsList(JavaCompat.AsList(67, 112), JavaCompat.AsList(76, 112))
         );
-        GlyphArraySplitter testClass = new GlyphArraySplitterRegexImpl(matchers);
+        IGlyphArraySplitter testClass = new GlyphArraySplitterRegexImpl(matchers);
         var glyphIds = JavaCompat.AsList(94, 167, 112, 91, 103);
         var tokens = testClass.Split(glyphIds);
         JavaAssertions.Equal(

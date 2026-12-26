@@ -21,7 +21,7 @@ public class DataInputRandomAccessTest {
             (byte)8,
             (byte)0xF7,
         };
-        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        IDataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
         JavaAssertions.Throws<IOException>(() => dataInput.ReadBytes(20), null);
         JavaAssertions.Equal(new byte[] { (byte)0 }, dataInput.ReadBytes(1), null);
         JavaAssertions.Equal(
@@ -52,7 +52,7 @@ public class DataInputRandomAccessTest {
             (byte)8,
             (byte)0xF7,
         };
-        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        IDataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
         JavaAssertions.Equal(0, (int)(sbyte)dataInput.ReadByte(), null);
         JavaAssertions.Equal(-1, (int)(sbyte)dataInput.ReadByte(), null);
         dataInput.Position = 6;
@@ -76,7 +76,7 @@ public class DataInputRandomAccessTest {
             (byte)8,
             (byte)0xF7,
         };
-        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        IDataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
         JavaAssertions.Equal(0, dataInput.ReadUnsignedByte(), null);
         JavaAssertions.Equal(255, dataInput.ReadUnsignedByte(), null);
         dataInput.Position = 6;
@@ -100,7 +100,7 @@ public class DataInputRandomAccessTest {
             (byte)8,
             (byte)0xF7,
         };
-        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        IDataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
         JavaAssertions.Equal(10, dataInput.Length, null);
         JavaAssertions.True(dataInput.HasRemaining, null);
         JavaAssertions.Throws<IOException>(() => dataInput.Position = -1, null);
@@ -121,7 +121,7 @@ public class DataInputRandomAccessTest {
             (byte)8,
             (byte)0xF7,
         };
-        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        IDataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
         JavaAssertions.Equal(0, dataInput.PeekUnsignedByte(0), null);
         JavaAssertions.Equal(251, dataInput.PeekUnsignedByte(5), null);
         JavaAssertions.Throws<IOException>(() => dataInput.PeekUnsignedByte(-1), null);
@@ -131,7 +131,7 @@ public class DataInputRandomAccessTest {
 
     internal virtual void TestReadShort() {
         var data = new byte[] { (byte)0, (byte)15, (byte)0xAA, (byte)0, (byte)0xFE, (byte)0xFF };
-        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        IDataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
         JavaAssertions.Equal((short)15, dataInput.ReadShort(), null);
         JavaAssertions.Equal(unchecked((short)43520), dataInput.ReadShort(), null);
         JavaAssertions.Equal(unchecked((short)65279), dataInput.ReadShort(), null);
@@ -140,13 +140,13 @@ public class DataInputRandomAccessTest {
 
     internal virtual void TestReadUnsignedShort() {
         var data = new byte[] { (byte)0, (byte)15, (byte)0xAA, (byte)0, (byte)0xFE, (byte)0xFF };
-        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        IDataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
         JavaAssertions.Equal(15, dataInput.ReadUnsignedShort(), null);
         JavaAssertions.Equal(43520, dataInput.ReadUnsignedShort(), null);
         JavaAssertions.Equal(65279, dataInput.ReadUnsignedShort(), null);
         JavaAssertions.Throws<IOException>(() => { dataInput.ReadUnsignedShort(); }, null);
         var data2 = new byte[] { (byte)0 };
-        DataInput dataInput2 = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data2));
+        IDataInput dataInput2 = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data2));
         JavaAssertions.Throws<IOException>(() => { dataInput2.ReadUnsignedShort(); }, null);
     }
 
@@ -161,12 +161,12 @@ public class DataInputRandomAccessTest {
             (byte)48,
             (byte)80,
         };
-        DataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
+        IDataInput dataInput = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data));
         JavaAssertions.Equal(1026560, dataInput.ReadInt(), null);
         JavaAssertions.Equal(-16830384, dataInput.ReadInt(), null);
         JavaAssertions.Throws<IOException>(() => { dataInput.ReadInt(); }, null);
         var data2 = new byte[] { (byte)0, (byte)15, (byte)0xAA };
-        DataInput dataInput2 = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data2));
+        IDataInput dataInput2 = new DataInputRandomAccessRead(new RandomAccessReadBuffer(data2));
         JavaAssertions.Throws<IOException>(() => { dataInput2.ReadInt(); }, null);
     }
 

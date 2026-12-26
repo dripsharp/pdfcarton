@@ -17,11 +17,11 @@ namespace DripSharp.PdfCarton.Rendering;
 sealed class GlyphCache {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GlyphCache));
 
-    readonly PDVectorFont font = null;
+    readonly IPDVectorFont font = null;
 
     readonly IDictionary<int, Path2D> cache = JavaCompat.NewJavaDictionary<int, Path2D>();
 
-    internal GlyphCache(PDVectorFont font) {
+    internal GlyphCache(IPDVectorFont font) {
         this.font = font;
     }
 
@@ -32,7 +32,7 @@ sealed class GlyphCache {
         }
         try {
             if (!this.font.HasGlyph(code)) {
-                var fontName = ((PDFontLike)this.font).Name;
+                var fontName = ((IPDFontLike)this.font).Name;
                 if (this.font is PDType0Font) {
                     var cid = ((PDType0Font)this.font).CodeToCID(code);
                     var cidHex = JavaCompat.JavaStringFormat("%04x", cid);
@@ -70,7 +70,7 @@ sealed class GlyphCache {
             this.cache[code] = path;
             return path;
         } catch (IOException e) {
-            var fontName = ((PDFontLike)this.font).Name;
+            var fontName = ((IPDFontLike)this.font).Name;
             LOG.LogError(
                 e,
                 "Glyph rendering failed for code {Code} in font {FontName}",

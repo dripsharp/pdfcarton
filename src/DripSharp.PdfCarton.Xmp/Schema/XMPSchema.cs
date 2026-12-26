@@ -587,7 +587,7 @@ public class XMPSchema : AbstractStructuredType {
     }
 
     bool MergeComplexProperty(
-        JavaIterator<AbstractField> itNewValues,
+        IJavaIterator<AbstractField> itNewValues,
         ArrayProperty arrayProperty
     ) {
         while (itNewValues.HasNext) {

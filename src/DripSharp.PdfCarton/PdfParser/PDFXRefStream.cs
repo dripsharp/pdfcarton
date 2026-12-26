@@ -15,7 +15,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.PdfParser;
 
 public class PDFXRefStream {
-    readonly IList<XReferenceEntry> streamData = new List<XReferenceEntry>();
+    readonly IList<IXReferenceEntry> streamData = new List<IXReferenceEntry>();
 
     readonly ISet<long> objectNumbers = JavaCompat.NewSortedSet<long>();
 
@@ -79,7 +79,7 @@ public class PDFXRefStream {
         });
     }
 
-    public virtual void AddEntry(XReferenceEntry entry) {
+    public virtual void AddEntry(IXReferenceEntry entry) {
         if (this.objectNumbers.Contains(entry.ReferencedKey.Number)) {
             return;
         }

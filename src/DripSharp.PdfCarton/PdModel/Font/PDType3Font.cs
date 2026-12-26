@@ -30,11 +30,11 @@ public class PDType3Font : PDSimpleFont {
 
     BoundingBox fontBBox = null;
 
-    readonly ResourceCache resourceCache = null;
+    readonly IResourceCache resourceCache = null;
 
-    public PDType3Font(COSDictionary fontDictionary) : this(fontDictionary, (ResourceCache)null) { }
+    public PDType3Font(COSDictionary fontDictionary) : this(fontDictionary, (IResourceCache)null) { }
 
-    public PDType3Font(COSDictionary fontDictionary, ResourceCache resourceCache)
+    public PDType3Font(COSDictionary fontDictionary, IResourceCache resourceCache)
         : base(fontDictionary) {
         this.resourceCache = resourceCache;
         ReadEncoding();
@@ -73,7 +73,7 @@ public class PDType3Font : PDSimpleFont {
         return cp != null && cp.GetCOSStream(COSName.GetPDFName(name)) != null;
     }
 
-    public override FontBoxFont FontBoxFont {
+    public override IFontBoxFont FontBoxFont {
         get { throw new NotSupportedException("not supported for Type 3 fonts"); }
     }
 

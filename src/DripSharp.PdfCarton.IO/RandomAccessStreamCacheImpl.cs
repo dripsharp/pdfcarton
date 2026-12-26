@@ -7,10 +7,10 @@
 #nullable disable
 namespace DripSharp.PdfCarton.IO;
 
-public class RandomAccessStreamCacheImpl : RandomAccessStreamCache {
+public class RandomAccessStreamCacheImpl : IRandomAccessStreamCache {
     public virtual void Dispose() { }
 
-    public virtual RandomAccess CreateBuffer() {
+    public virtual IRandomAccess CreateBuffer() {
         return new RandomAccessReadWriteBuffer();
     }
 }

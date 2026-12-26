@@ -13,8 +13,8 @@ public class GsubWorkerForLatinTest {
     internal virtual void TestApplyLigaturesCalibri() {
         var file = Support.TestFile(Support.TestPath("fontbox", "c:/windows/fonts/calibri.ttf"));
         JavaAssertions.AssumeTrue(JavaCompat.FileExists(file), "calibri ligature test skipped");
-        CmapLookup cmapLookup;
-        GsubWorker gsubWorkerForLatin;
+        ICmapLookup cmapLookup;
+        IGsubWorker gsubWorkerForLatin;
         using (var ttf = new TTFParser().Parse(new RandomAccessReadBufferedFile(file))) {
             cmapLookup = ttf.UnicodeCmapLookup;
             gsubWorkerForLatin = new GsubWorkerFactory().GetGsubWorker(cmapLookup, ttf.GsubData);
@@ -52,8 +52,8 @@ public class GsubWorkerForLatinTest {
     }
 
     internal virtual void TestApplyLigaturesFoglihtenNo07() {
-        CmapLookup cmapLookup;
-        GsubWorker gsubWorkerForLatin;
+        ICmapLookup cmapLookup;
+        IGsubWorker gsubWorkerForLatin;
         using (TrueTypeFont ttf = new OTFParser().Parse(
             new RandomAccessReadBufferedFile(
                 Support.TestPath("fontbox", "src/test/resources/otf/FoglihtenNo07.otf")
@@ -94,7 +94,7 @@ public class GsubWorkerForLatinTest {
         );
     }
 
-    IList<int> GetGlyphIds(string word, CmapLookup cmapLookup) {
+    IList<int> GetGlyphIds(string word, ICmapLookup cmapLookup) {
         IList<int> originalGlyphIds = new List<int>();
         foreach (var unicodeChar in word.ToCharArray()) {
             var glyphId = cmapLookup.GetGlyphId((int)unicodeChar);

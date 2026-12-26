@@ -20,7 +20,7 @@ using SkiaSharp;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible;
 
-public class PDVisibleSigBuilder : PDFTemplateBuilder {
+public class PDVisibleSigBuilder : IPDFTemplateBuilder {
     readonly PDFTemplateStructure pdfStructure = null;
 
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDVisibleSigBuilder));
@@ -312,7 +312,7 @@ public class PDVisibleSigBuilder : PDFTemplateBuilder {
         PDResources holderFormResources
     ) {
         var widgetDict = signatureField.Widgets[0].COSObject;
-        ((COSUpdateInfo)widgetDict).IsNeedToBeUpdated = true;
+        ((ICOSUpdateInfo)widgetDict).IsNeedToBeUpdated = true;
         widgetDict.SetItem(COSName.Dr, holderFormResources.COSObject);
         this.pdfStructure.WidgetDictionary = widgetDict;
         LOG.LogInformation("WidgetDictionary has been created");

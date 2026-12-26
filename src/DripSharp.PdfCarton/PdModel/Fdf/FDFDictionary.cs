@@ -17,7 +17,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel.Fdf;
 
-public class FDFDictionary : COSObjectable {
+public class FDFDictionary : ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(FDFDictionary));
 
     readonly COSDictionary fdf = null;
@@ -303,5 +303,5 @@ public class FDFDictionary : COSObjectable {
         set => this.fdf.SetItem(COSName.JavaScript, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

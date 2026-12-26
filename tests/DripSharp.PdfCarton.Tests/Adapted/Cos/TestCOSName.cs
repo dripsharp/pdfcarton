@@ -44,7 +44,7 @@ public class TestCOSName {
             JavaCompat.NewJavaFile(TARGETPDFDIR, Support.TestPath("pdfbox", "PDFBOX-6178.pdf"))
         )) {
             var field =
-                document.DocumentCatalog.GetAcroForm((PDDocumentFixup)null).GetField("Geschlecht");
+                document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null).GetField("Geschlecht");
             field.SetValue("m\u00E4nnlich");
             JavaCompat.ForEach(
                 field.Widgets[0].Appearance.NormalAppearance.COSObject.KeySet(),
@@ -71,7 +71,7 @@ public class TestCOSName {
             )
         )) {
             var field =
-                document.DocumentCatalog.GetAcroForm((PDDocumentFixup)null).GetField("Geschlecht");
+                document.DocumentCatalog.GetAcroForm((IPDDocumentFixup)null).GetField("Geschlecht");
             JavaCompat.ForEach(
                 field.Widgets[0].Appearance.NormalAppearance.COSObject.KeySet(),
                 (k) => {

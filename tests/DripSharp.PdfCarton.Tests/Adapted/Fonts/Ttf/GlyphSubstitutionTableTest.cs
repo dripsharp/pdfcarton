@@ -65,7 +65,7 @@ public class GlyphSubstitutionTableTest {
                         )
                     )
                 );
-                ScriptFeature scriptFeature = new MapBackedScriptFeature(
+                IScriptFeature scriptFeature = new MapBackedScriptFeature(
                     Support.TestPath("fontbox", featureName),
                     expectedGsubTableRawData
                 );

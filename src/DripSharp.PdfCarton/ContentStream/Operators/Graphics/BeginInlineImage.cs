@@ -19,7 +19,7 @@ public sealed class BeginInlineImage : GraphicsOperatorProcessor {
             return;
         }
         var context = GraphicsContext;
-        PDImage image =
+        IPDImage image =
             new PDInlineImage(@operator.ImageParameters, @operator.ImageData, context.Resources);
         if (image.IsEmpty) {
             return;

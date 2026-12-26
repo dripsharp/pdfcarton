@@ -53,7 +53,7 @@ public sealed class CCITTFactory {
         byte[] byteArray,
         int number
     ) {
-        using (RandomAccessRead raf = new RandomAccessReadBuffer(byteArray)) {
+        using (IRandomAccessRead raf = new RandomAccessReadBuffer(byteArray)) {
             return CreateFromRandomAccessImpl(document, raf, number);
         }
     }
@@ -91,14 +91,14 @@ public sealed class CCITTFactory {
     }
 
     public static PDImageXObject CreateFromFile(PDDocument document, FileInfo file, int number) {
-        using (RandomAccessRead raf = new RandomAccessReadBufferedFile(file)) {
+        using (IRandomAccessRead raf = new RandomAccessReadBufferedFile(file)) {
             return CreateFromRandomAccessImpl(document, raf, number);
         }
     }
 
     static PDImageXObject CreateFromRandomAccessImpl(
         PDDocument document,
-        RandomAccessRead reader,
+        IRandomAccessRead reader,
         int number
     ) {
         var decodeParms = new COSDictionary();
@@ -123,7 +123,7 @@ public sealed class CCITTFactory {
     }
 
     static void ExtractFromTiff(
-        RandomAccessRead reader,
+        IRandomAccessRead reader,
         Stream os,
         COSDictionary @params,
         int number
@@ -285,14 +285,14 @@ public sealed class CCITTFactory {
         }
     }
 
-    static int Readshort(char endianess, RandomAccessRead raf) {
+    static int Readshort(char endianess, IRandomAccessRead raf) {
         if ((int)endianess == (int)'I') {
             return raf.Read() | (raf.Read() << 8);
         }
         return (raf.Read() << 8) | raf.Read();
     }
 
-    static int Readlong(char endianess, RandomAccessRead raf) {
+    static int Readlong(char endianess, IRandomAccessRead raf) {
         if ((int)endianess == (int)'I') {
             return ((raf.Read() | (raf.Read() << 8)) | (raf.Read() << 16)) | (raf.Read() << 24);
         }

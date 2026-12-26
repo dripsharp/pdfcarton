@@ -26,7 +26,7 @@ public class PDAcroFormFromAnnotsTest {
             )
         )) {
             var catalog = testPdf.DocumentCatalog;
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             numFormFieldsByAcrobat = acroForm.Fields.Count;
         }
 
@@ -66,7 +66,7 @@ public class PDAcroFormFromAnnotsTest {
             )
         )) {
             var catalog = testPdf.DocumentCatalog;
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             numFormFieldsByAcrobat = acroForm.Fields.Count;
         }
 
@@ -108,7 +108,7 @@ public class PDAcroFormFromAnnotsTest {
             var cosFields = (COSArray)cosAcroForm.GetDictionaryObject(COSName.Fields);
             numCosFormFields = cosFields.Count;
             JavaAssertions.Equal(0, cosFields.Count, "Initially there shall be 0 fields");
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             JavaAssertions.Equal(
                 numCosFormFields,
                 acroForm.Fields.Count,
@@ -156,7 +156,7 @@ public class PDAcroFormFromAnnotsTest {
             )
         )) {
             var catalog = testPdf.DocumentCatalog;
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             numFormFieldsByAcrobat = acroForm.Fields.Count;
             foreach (var field2 in acroForm.FieldTree) {
                 fieldsByName[field2.FullyQualifiedName] = field2;
@@ -212,7 +212,7 @@ public class PDAcroFormFromAnnotsTest {
             )
         )) {
             var catalog = testPdf.DocumentCatalog;
-            var acroForm = catalog.GetAcroForm((PDDocumentFixup)null);
+            var acroForm = catalog.GetAcroForm((IPDDocumentFixup)null);
             var acroFormResources = acroForm.DefaultResources;
             if (acroFormResources != null) {
                 JavaCompat.ForEach(

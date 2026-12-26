@@ -12,9 +12,9 @@ namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 public class GsubWorkerForDevanagariTest {
     const string LOHIT_DEVANAGARI_TTF = "src/test/resources/ttf/Lohit-Devanagari.ttf";
 
-    CmapLookup cmapLookup = null;
+    ICmapLookup cmapLookup = null;
 
-    GsubWorker gsubWorkerForDevanagari = null;
+    IGsubWorker gsubWorkerForDevanagari = null;
 
     internal virtual void Init() {
         using (var ttf = new TTFParser().Parse(

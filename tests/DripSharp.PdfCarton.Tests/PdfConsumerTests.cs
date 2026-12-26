@@ -10117,7 +10117,7 @@ public sealed class BitSetConsumerTests {
     [Fact]
     public void ScratchFilePagesAreTakenWithoutRescanningTheFreePages() {
         using var scratch = new ScratchFile(MemoryUsageSetting.SetupMainMemoryOnly());
-        var held = new List<DripSharp.PdfCarton.IO.RandomAccess>();
+        var held = new List<DripSharp.PdfCarton.IO.IRandomAccess>();
         var page = new byte[4096];
         var watch = System.Diagnostics.Stopwatch.StartNew();
         try {

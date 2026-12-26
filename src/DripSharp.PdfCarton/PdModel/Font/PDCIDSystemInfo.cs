@@ -10,7 +10,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.PdModel.Font;
 
-public sealed class PDCIDSystemInfo : COSObjectable {
+public sealed class PDCIDSystemInfo : ICOSObjectable {
     readonly COSDictionary dictionary = null;
 
     internal PDCIDSystemInfo(string registry, string ordering, int supplement) {

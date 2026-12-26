@@ -12,7 +12,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
-public class PDTargetDirectory : COSObjectable {
+public class PDTargetDirectory : ICOSObjectable {
     readonly COSDictionary dict = null;
 
     public PDTargetDirectory() {
@@ -92,5 +92,5 @@ public class PDTargetDirectory : COSObjectable {
         set => this.dict.SetString(COSName.A, value);
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

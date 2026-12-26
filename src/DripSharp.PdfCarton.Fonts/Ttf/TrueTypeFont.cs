@@ -17,7 +17,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
-public class TrueTypeFont : IDisposable, FontBoxFont {
+public class TrueTypeFont : IDisposable, IFontBoxFont {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(TrueTypeFont));
 
     float version = default;
@@ -237,9 +237,9 @@ public class TrueTypeFont : IDisposable, FontBoxFont {
         }
     }
 
-    public virtual CmapLookup UnicodeCmapLookup => GetUnicodeCmapLookup(true);
+    public virtual ICmapLookup UnicodeCmapLookup => GetUnicodeCmapLookup(true);
 
-    public virtual CmapLookup GetUnicodeCmapLookup(bool isStrict) {
+    public virtual ICmapLookup GetUnicodeCmapLookup(bool isStrict) {
         var cmap = GetUnicodeCmapImpl(isStrict);
         if (this.enabledGsubFeatures.Count > 0) {
             var table = Gsub;
@@ -313,7 +313,7 @@ public class TrueTypeFont : IDisposable, FontBoxFont {
         return 0;
     }
 
-    public virtual GsubData GsubData {
+    public virtual IGsubData GsubData {
         get {
             if (!this.enableGsub) {
                 return GsubDataStatics.NoDataFound;

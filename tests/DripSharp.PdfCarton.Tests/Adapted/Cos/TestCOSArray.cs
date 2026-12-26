@@ -13,7 +13,7 @@ public class TestCOSArray {
         var cosArray = new COSArray();
         JavaAssertions.Equal(0, cosArray.Count, null);
         JavaAssertions.Throws<ArgumentException>(
-            () => new COSArray((IList<COSObjectable>)null),
+            () => new COSArray((IList<ICOSObjectable>)null),
             "Constructor should have thrown an exception"
         );
         cosArray = new COSArray(JavaCompat.AsList(COSName.A, COSName.B, COSName.C));

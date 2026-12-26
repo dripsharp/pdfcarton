@@ -59,23 +59,23 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
         this.changesReferenceRow = new int[(columns + 2)];
         this.changesCurrentRow = new int[(columns + 2)];
         switch (type) {
-            case TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle:
+            case TIFFExtension.CompressionCcittModifiedHuffmanRle:
                 this.optionByteAligned = byteAligned;
                 this.optionG32D = false;
                 this.optionG3Fill = false;
                 this.optionUncompressed = false;
                 break;
-            case TIFFExtensionStatics.CompressionCcittT4:
+            case TIFFExtension.CompressionCcittT4:
                 this.optionByteAligned = byteAligned;
-                this.optionG32D = (options & TIFFExtensionStatics.Group3opt2dencoding) != 0;
-                this.optionG3Fill = (options & TIFFExtensionStatics.Group3optFillbits) != 0;
-                this.optionUncompressed = (options & TIFFExtensionStatics.Group3optUncompressed) != 0;
+                this.optionG32D = (options & TIFFExtension.Group3opt2dencoding) != 0;
+                this.optionG3Fill = (options & TIFFExtension.Group3optFillbits) != 0;
+                this.optionUncompressed = (options & TIFFExtension.Group3optUncompressed) != 0;
                 break;
-            case TIFFExtensionStatics.CompressionCcittT6:
+            case TIFFExtension.CompressionCcittT6:
                 this.optionByteAligned = byteAligned;
                 this.optionG32D = false;
                 this.optionG3Fill = false;
-                this.optionUncompressed = (options & TIFFExtensionStatics.Group4optUncompressed) != 0;
+                this.optionUncompressed = (options & TIFFExtension.Group4optUncompressed) != 0;
                 break;
             default:
                 throw new ArgumentException($"Illegal parameter: {type}");
@@ -233,13 +233,13 @@ sealed class CCITTFaxDecoderStream : FilterInputStream {
 
     void DecodeRow() {
         switch (this.type) {
-            case TIFFExtensionStatics.CompressionCcittModifiedHuffmanRle:
+            case TIFFExtension.CompressionCcittModifiedHuffmanRle:
                 DecodeRowType2();
                 break;
-            case TIFFExtensionStatics.CompressionCcittT4:
+            case TIFFExtension.CompressionCcittT4:
                 DecodeRowType4();
                 break;
-            case TIFFExtensionStatics.CompressionCcittT6:
+            case TIFFExtension.CompressionCcittT6:
                 DecodeRowType6();
                 break;
             default:

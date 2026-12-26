@@ -14,9 +14,9 @@ namespace DripSharp.PdfCarton.Fonts.Ttf;
 class RandomAccessReadUnbufferedDataStream : TTFDataStream {
     readonly long length = default;
 
-    readonly RandomAccessRead randomAccessRead = null;
+    readonly IRandomAccessRead randomAccessRead = null;
 
-    internal RandomAccessReadUnbufferedDataStream(RandomAccessRead randomAccessRead) {
+    internal RandomAccessReadUnbufferedDataStream(IRandomAccessRead randomAccessRead) {
         this.length = randomAccessRead.Length;
         this.randomAccessRead = randomAccessRead;
     }
@@ -59,7 +59,7 @@ class RandomAccessReadUnbufferedDataStream : TTFDataStream {
 
     public override long OriginalDataSize => this.length;
 
-    public override RandomAccessRead CreateSubView(long length) {
+    public override IRandomAccessRead CreateSubView(long length) {
         try {
             return this.randomAccessRead.CreateView(this.randomAccessRead.Position, length);
         } catch (IOException) {
@@ -83,7 +83,7 @@ class RandomAccessReadUnbufferedDataStream : TTFDataStream {
         }
 
         internal override int ReadBytes(byte[] b) {
-            return ((RandomAccessRead)this.randomAccessRead).Read(b);
+            return ((IRandomAccessRead)this.randomAccessRead).Read(b);
         }
 
         internal override int ReadBytes(byte[] b, int off, int len) {

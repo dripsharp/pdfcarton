@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers;
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
 public class PDAnnotationText : PDAnnotationMarkup {
-    PDAppearanceHandler customAppearanceHandler = null;
+    IPDAppearanceHandler customAppearanceHandler = null;
 
     public const string NameComment = "Comment";
 
@@ -73,7 +73,7 @@ public class PDAnnotationText : PDAnnotationMarkup {
         set => COSObject.SetString(COSName.StateModel, value);
     }
 
-    public virtual void SetCustomAppearanceHandler(PDAppearanceHandler appearanceHandler) {
+    public virtual void SetCustomAppearanceHandler(IPDAppearanceHandler appearanceHandler) {
         this.customAppearanceHandler = appearanceHandler;
     }
 
@@ -84,7 +84,7 @@ public class PDAnnotationText : PDAnnotationMarkup {
     public override void ConstructAppearances(PDDocument document) {
         if (this.customAppearanceHandler == null) {
             var appearanceHandler = new PDTextAppearanceHandler(this, document);
-            ((PDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
+            ((IPDAppearanceHandler)appearanceHandler).GenerateAppearanceStreams();
         } else {
             this.customAppearanceHandler.GenerateAppearanceStreams();
         }

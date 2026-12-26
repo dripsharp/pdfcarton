@@ -124,7 +124,7 @@ sealed class JavaMessageDigest {
         JavaCompat.FixedTimeEquals(left, right);
 }
 
-interface JavaSecretKey {
+interface IJavaSecretKey {
     byte[] GetEncoded();
 }
 
@@ -206,7 +206,7 @@ sealed class JavaKeyGenerator {
         Init(bits);
     }
 
-    public JavaSecretKey GenerateKey() {
+    public IJavaSecretKey GenerateKey() {
         var key = new byte[keySize / 8];
         JavaCompat.FillRandom(key);
         return new JavaSecretKeySpec(
@@ -229,7 +229,7 @@ sealed class JavaKeyGenerator {
     }
 }
 
-sealed class JavaSecretKeySpec : JavaSecretKey {
+sealed class JavaSecretKeySpec : IJavaSecretKey {
     readonly byte[] encoded;
 
     public JavaSecretKeySpec(byte[] encoded, string algorithm) {

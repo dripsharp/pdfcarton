@@ -109,7 +109,7 @@ public class COSWriter : ICOSVisitor {
     readonly IDictionary<COSObjectKey, COSBase> keyObject =
         JavaCompat.NewJavaDictionary<COSObjectKey, COSBase>();
 
-    readonly IList<XReferenceEntry> xRefEntries = new List<XReferenceEntry>();
+    readonly IList<IXReferenceEntry> xRefEntries = new List<IXReferenceEntry>();
 
     // The elements of objectsToWrite, to find one quickly.
     readonly HashSet<COSBase> queuedObjects = new HashSet<COSBase>();
@@ -140,11 +140,11 @@ public class COSWriter : ICOSVisitor {
 
     long byteRangeLength = default;
 
-    RandomAccessRead incrementalInput = null;
+    IRandomAccessRead incrementalInput = null;
 
     Stream incrementalOutput = null;
 
-    SignatureInterface signatureInterface = null;
+    ISignatureInterface signatureInterface = null;
 
     byte[] incrementPart = null;
 
@@ -162,7 +162,7 @@ public class COSWriter : ICOSVisitor {
         this.compressParameters = compressParameters;
     }
 
-    public COSWriter(Stream outputStream, RandomAccessRead inputData) {
+    public COSWriter(Stream outputStream, IRandomAccessRead inputData) {
         Output = new JavaByteArrayOutputStream();
         StandardOutput = new COSStandardOutputStream(this.output, inputData.Length);
         this.compressParameters = CompressParameters.NoCompression;
@@ -173,7 +173,7 @@ public class COSWriter : ICOSVisitor {
 
     public COSWriter(
         Stream outputStream,
-        RandomAccessRead inputData,
+        IRandomAccessRead inputData,
         ISet<COSDictionary> objectsToWrite
     )
         : this(outputStream, inputData) {
@@ -199,7 +199,7 @@ public class COSWriter : ICOSVisitor {
         }
     }
 
-    protected internal virtual void AddXRefEntry(XReferenceEntry entry) {
+    protected internal virtual void AddXRefEntry(IXReferenceEntry entry) {
         XRefEntries.Add(entry);
     }
 
@@ -218,7 +218,7 @@ public class COSWriter : ICOSVisitor {
         set => this.startxref = value;
     }
 
-    protected internal virtual IList<XReferenceEntry> XRefEntries => this.xRefEntries;
+    protected internal virtual IList<IXReferenceEntry> XRefEntries => this.xRefEntries;
 
     protected internal virtual void DoWriteBody(COSDocument doc) {
         var trailer = doc.Trailer;
@@ -362,8 +362,8 @@ public class COSWriter : ICOSVisitor {
     }
 
     bool IsNeedToBeUpdated(COSBase @base) {
-        if (@base is COSUpdateInfo) {
-            return ((COSUpdateInfo)@base).IsNeedToBeUpdated;
+        if (@base is ICOSUpdateInfo) {
+            return ((ICOSUpdateInfo)@base).IsNeedToBeUpdated;
         }
         return false;
     }
@@ -618,7 +618,7 @@ public class COSWriter : ICOSVisitor {
         StandardOutput.WriteEOL();
     }
 
-    void WriteXrefEntry(XReferenceEntry entry) {
+    void WriteXrefEntry(IXReferenceEntry entry) {
         var offset = formatXrefOffset.Format(entry.SecondColumnValue);
         var generation = formatXrefGeneration.Format(entry.ThirdColumnValue);
         StandardOutput.Write(JavaCompat.StringGetBytes(offset, JavaStandardCharsets.ISO88591));
@@ -629,7 +629,7 @@ public class COSWriter : ICOSVisitor {
         StandardOutput.WriteCRLF();
     }
 
-    protected internal virtual long[] GetXRefRanges(IList<XReferenceEntry> xRefEntriesList) {
+    protected internal virtual long[] GetXRefRanges(IList<IXReferenceEntry> xRefEntriesList) {
         long last = -2;
         long count = 1;
         IList<long> list = new List<long>();
@@ -691,7 +691,7 @@ public class COSWriter : ICOSVisitor {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         int count = 0;
         StandardOutput.Write(ArrayOpen);
-        for (JavaIterator<COSBase> i = array.Iterator(); i.HasNext; ) {
+        for (IJavaIterator<COSBase> i = array.Iterator(); i.HasNext; ) {
             var current = i.Next();
             if (current is COSDictionary) {
                 WriteDictionary((COSDictionary)current);
@@ -944,16 +944,16 @@ public class COSWriter : ICOSVisitor {
     }
 
     public virtual void Write(PDDocument doc) {
-        Write(doc, (SignatureInterface)null);
+        Write(doc, (ISignatureInterface)null);
     }
 
-    public virtual void Write(PDDocument doc, SignatureInterface signInterface) {
+    public virtual void Write(PDDocument doc, ISignatureInterface signInterface) {
         this.pdDocument = doc;
         var cosDoc = this.pdDocument.Document;
         var trailer = cosDoc.Trailer;
         if (this.incrementalUpdate) {
             JavaCompat.ForEach(
-                ((COSUpdateInfo)trailer).ToIncrement().Exclude(trailer),
+                ((ICOSUpdateInfo)trailer).ToIncrement().Exclude(trailer),
                 (@base) => {
                     QueueObject(@base);
                     if (@base is COSObject) {
@@ -1046,7 +1046,7 @@ public class COSWriter : ICOSVisitor {
         if (this.incrementalUpdate) {
             var trailer = cosDoc.Trailer;
             JavaCompat.ForEach(
-                ((COSUpdateInfo)trailer).ToIncrement().Exclude(trailer),
+                ((ICOSUpdateInfo)trailer).ToIncrement().Exclude(trailer),
                 QueueObject
             );
         }

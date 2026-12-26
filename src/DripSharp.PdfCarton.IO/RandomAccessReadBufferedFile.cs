@@ -13,7 +13,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.IO;
 
-public class RandomAccessReadBufferedFile : RandomAccessRead {
+public class RandomAccessReadBufferedFile : IRandomAccessRead {
     const int PAGE_SIZE_SHIFT = 12;
 
     static readonly int PAGE_SIZE = 1 << unchecked(PAGE_SIZE_SHIFT);
@@ -159,7 +159,7 @@ public class RandomAccessReadBufferedFile : RandomAccessRead {
         }
     }
 
-    public virtual bool IsEOF => ((RandomAccessRead)this).Peek() == -1;
+    public virtual bool IsEOF => ((IRandomAccessRead)this).Peek() == -1;
 
     public virtual RandomAccessReadView CreateView(long startPosition, long streamLength) {
         CheckClosed();
@@ -179,7 +179,7 @@ public class RandomAccessReadBufferedFile : RandomAccessRead {
     public virtual int Peek() {
         var result = Read();
         if (result != -1) {
-            ((RandomAccessRead)this).Rewind(1);
+            ((IRandomAccessRead)this).Rewind(1);
         }
         return result;
     }
@@ -189,7 +189,7 @@ public class RandomAccessReadBufferedFile : RandomAccessRead {
     }
 
     public virtual void ReadFully(byte[] b) {
-        ((RandomAccessRead)this).ReadFully(b, 0, b.Length);
+        ((IRandomAccessRead)this).ReadFully(b, 0, b.Length);
     }
 
     public virtual void ReadFully(byte[] b, int offset, int length) {

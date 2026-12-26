@@ -470,7 +470,7 @@ public class TestSymmetricKeyEncryption {
         return encryptedDoc2;
     }
 
-    JavaFile ExtractEmbeddedFile(RandomAccessRead pdfSource, string name) {
+    JavaFile ExtractEmbeddedFile(IRandomAccessRead pdfSource, string name) {
         var docWithEmbeddedFile = Loader.LoadPDF(pdfSource);
         var catalog = docWithEmbeddedFile.DocumentCatalog;
         var names = catalog.Names;

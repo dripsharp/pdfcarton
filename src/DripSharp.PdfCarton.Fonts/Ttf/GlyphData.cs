@@ -54,7 +54,7 @@ public class GlyphData {
 
     public virtual short NumberOfContours => this.numberOfContours;
 
-    public virtual GlyphDescription Description => this.glyphDescription;
+    public virtual IGlyphDescription Description => this.glyphDescription;
 
     public virtual Path2D Path => new GlyphRenderer(this.glyphDescription).GetPath();
 

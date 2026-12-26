@@ -99,7 +99,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         using (var randomAccessSource = new NonSeekableRandomAccessReadInputStream(bais)) {
             JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
             var buffer = new byte[4];
-            ((RandomAccessRead)randomAccessSource).Read(buffer);
+            ((IRandomAccessRead)randomAccessSource).Read(buffer);
             JavaAssertions.Equal(0, (int)(sbyte)buffer[0], null);
             JavaAssertions.Equal(3, (int)(sbyte)buffer[3], null);
             JavaAssertions.Equal((long)4, randomAccessSource.Position, null);
@@ -131,7 +131,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
             JavaAssertions.Equal((long)0, randomAccessSource.Position, null);
             randomAccessSource.Skip(6);
             JavaAssertions.Equal((long)6, randomAccessSource.Position, null);
-            JavaAssertions.Equal(6, ((RandomAccessRead)randomAccessSource).Peek(), null);
+            JavaAssertions.Equal(6, ((IRandomAccessRead)randomAccessSource).Peek(), null);
             JavaAssertions.Equal((long)6, randomAccessSource.Position, null);
         }
     }
@@ -158,7 +158,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
             var readBytes = new byte[6];
             JavaAssertions.Equal(
                 readBytes.Length,
-                ((RandomAccessRead)randomAccessSource).Read(readBytes),
+                ((IRandomAccessRead)randomAccessSource).Read(readBytes),
                 null
             );
             JavaAssertions.Equal((long)8, randomAccessSource.Position, null);
@@ -216,7 +216,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
     internal virtual void TestBufferSwitch() {
         var original = CreateRandomData();
         var byteArrayInputStream = JavaCompat.NewMemoryStream(original);
-        using (RandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(byteArrayInputStream)) {
+        using (IRandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(byteArrayInputStream)) {
             rar.Skip(4098);
             JavaAssertions.Equal((long)4098, rar.Position, null);
             rar.Rewind(4);
@@ -227,7 +227,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
 
     internal virtual void TestRewindException() {
         var byteArrayInputStream = JavaCompat.NewMemoryStream(CreateRandomData());
-        using (RandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(byteArrayInputStream)) {
+        using (IRandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(byteArrayInputStream)) {
             rar.Skip(10000);
             JavaAssertions.Equal((long)10000, rar.Position, null);
             rar.Rewind(4096);
@@ -246,7 +246,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         ba[ba.Length - rewSize] = testVal;
         var bais = JavaCompat.NewMemoryStream(ba);
 
-        using (RandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(bais)) {
+        using (IRandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(bais)) {
             var len = rar.Read(new byte[(ba.Length - rewSize)]);
             JavaAssertions.Equal(ba.Length - rewSize, len, null);
             len = rar.Read(new byte[rewSize]);
@@ -268,7 +268,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         ba[unchecked(unchecked(4096 * 2) - 1)] = (byte)4;
         var bais = JavaCompat.NewMemoryStream(ba);
 
-        using (RandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(bais)) {
+        using (IRandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(bais)) {
             JavaAssertions.Equal((long)unchecked(4096 * 2), rar.Length, null);
             var len = rar.Read(new byte[unchecked(4096 + 1)]);
             JavaAssertions.Equal((long)unchecked(4096 * 2), rar.Length, null);
@@ -291,7 +291,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         var ba = new byte[1];
         ba[0] = (byte)1;
         var bais = JavaCompat.NewMemoryStream(ba);
-        RandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(bais);
+        IRandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(bais);
         JavaAssertions.Equal(1, rar.Read(), null);
         JavaAssertions.Equal(-1, rar.Read(), null);
         rar.Dispose();
@@ -453,7 +453,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
             JavaCompat.OutputStreamWrite(os, new byte[4096]);
         }
         JavaAssertions.Equal((long)4096, JavaCompat.NewJavaFile(path).Length, null);
-        using (RandomAccessRead rar =
+        using (IRandomAccessRead rar =
             new NonSeekableRandomAccessReadInputStream(JavaCompat.OpenInputStream(path))
         ) {
             JavaAssertions.Equal(0, rar.Read(), null);
@@ -462,7 +462,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
     }
 
     internal virtual void TestPDFBOX5161() {
-        using (RandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(
+        using (IRandomAccessRead rar = new NonSeekableRandomAccessReadInputStream(
             JavaCompat.NewMemoryStream(new byte[4099])
         )) {
             var buf = new byte[4096];

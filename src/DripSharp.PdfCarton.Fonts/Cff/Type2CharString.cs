@@ -23,7 +23,7 @@ public class Type2CharString : Type1CharString {
     readonly int gid = default;
 
     public Type2CharString(
-        Type1CharStringReader font,
+        IType1CharStringReader font,
         string fontName,
         string glyphName,
         int gid,

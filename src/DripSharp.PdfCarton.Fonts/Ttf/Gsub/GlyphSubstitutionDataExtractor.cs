@@ -17,7 +17,7 @@ namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 public class GlyphSubstitutionDataExtractor {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(GlyphSubstitutionDataExtractor));
 
-    public virtual GsubData GetGsubData(
+    public virtual IGsubData GetGsubData(
         IDictionary<string, ScriptTable> scriptList,
         FeatureListTable featureListTable,
         LookupListTable lookupListTable
@@ -29,7 +29,7 @@ public class GlyphSubstitutionDataExtractor {
         return BuildMapBackedGsubData(featureListTable, lookupListTable, scriptTableDetails);
     }
 
-    public virtual GsubData GetGsubData(
+    public virtual IGsubData GetGsubData(
         string scriptName,
         ScriptTable scriptTable,
         FeatureListTable featureListTable,

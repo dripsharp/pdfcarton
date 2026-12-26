@@ -21,7 +21,7 @@ public class XMPBasicTest {
         this.schemaClass = typeof(XMPBasicSchema);
     }
 
-    internal virtual void TestElementValue(string property, PropertyType type, object value) {
+    internal virtual void TestElementValue(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -33,7 +33,7 @@ public class XMPBasicTest {
         xmpSchemaTester.TestGetSetValue();
     }
 
-    internal virtual void TestElementProperty(string property, PropertyType type, object value) {
+    internal virtual void TestElementProperty(string property, IPropertyType type, object value) {
         var xmpSchemaTester = new XMPSchemaTester(
             this.metadata,
             this.schema,
@@ -98,7 +98,7 @@ public class XMPBasicTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<IPropertyType>(row[1]),
                 Support.TheoryArgument<object>(row[2]),
             };
         }
@@ -109,7 +109,7 @@ public class XMPBasicTest {
             object[] row = (object?)value is object[] values ? values : new object[] { value };
             yield return new object[] {
                 Support.TheoryArgument<string>(row[0]),
-                Support.TheoryArgument<PropertyType>(row[1]),
+                Support.TheoryArgument<IPropertyType>(row[1]),
                 Support.TheoryArgument<object>(row[2]),
             };
         }
@@ -119,7 +119,7 @@ public class XMPBasicTest {
     [Xunit.MemberData(nameof(__Data_23cfb0a8d7c9b5b0))]
     public void __Upstream_1084695039_5952eda082c3e218(
         string property,
-        PropertyType type,
+        IPropertyType type,
         object value
     ) {
         InitMetadata();
@@ -132,7 +132,7 @@ public class XMPBasicTest {
     [Xunit.MemberData(nameof(__Data_98ac8efe9808605a))]
     public void __Upstream_2596523399_43f56218c3b8893e(
         string property,
-        PropertyType type,
+        IPropertyType type,
         object value
     ) {
         InitMetadata();

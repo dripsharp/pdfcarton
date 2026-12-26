@@ -10,7 +10,7 @@ public class RandomAccessReadWriteBufferTest {
     const int NUM_ITERATIONS = 3;
 
     internal virtual void TestClose() {
-        RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer();
+        IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer();
         randomAccessReadWrite.Write(new byte[] { (byte)1, (byte)2, (byte)3, (byte)4 });
         JavaAssertions.False(randomAccessReadWrite.IsClosed, null);
         randomAccessReadWrite.Dispose();
@@ -18,7 +18,7 @@ public class RandomAccessReadWriteBufferTest {
     }
 
     internal virtual void TestClear() {
-        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer(4)) {
+        using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer(4)) {
             randomAccessReadWrite.Write(new byte[] {
                 (byte)1,
                 (byte)2,
@@ -41,7 +41,7 @@ public class RandomAccessReadWriteBufferTest {
     }
 
     internal virtual void TestLengthWriteByte() {
-        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+        using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             JavaAssertions.Equal((long)0, randomAccessReadWrite.Length, null);
             randomAccessReadWrite.Write(1);
             randomAccessReadWrite.Write(2);
@@ -51,7 +51,7 @@ public class RandomAccessReadWriteBufferTest {
     }
 
     internal virtual void TestLengthWriteBytes() {
-        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+        using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             JavaAssertions.Equal((long)0, randomAccessReadWrite.Length, null);
             randomAccessReadWrite.Write(new byte[] {
                 (byte)1,
@@ -69,7 +69,7 @@ public class RandomAccessReadWriteBufferTest {
     }
 
     internal virtual void TestPaging() {
-        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer(5)) {
+        using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer(5)) {
             JavaAssertions.Equal((long)0, randomAccessReadWrite.Length, null);
             randomAccessReadWrite.Write(new byte[] {
                 (byte)1,
@@ -87,7 +87,7 @@ public class RandomAccessReadWriteBufferTest {
     }
 
     internal virtual void TestRandomAccessRead() {
-        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+        using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             randomAccessReadWrite.Write(new byte[] {
                 (byte)1,
                 (byte)2,
@@ -107,7 +107,7 @@ public class RandomAccessReadWriteBufferTest {
             var bytesRead = new byte[11];
             JavaAssertions.Equal(
                 11,
-                ((RandomAccessRead)randomAccessReadWrite).Read(bytesRead),
+                ((IRandomAccessRead)randomAccessReadWrite).Read(bytesRead),
                 null
             );
             JavaAssertions.Equal(1, (int)(sbyte)bytesRead[0], null);
@@ -118,7 +118,7 @@ public class RandomAccessReadWriteBufferTest {
     }
 
     internal virtual void TestEOFBugInSeek() {
-        using (RandomAccess randomAccessRwedWrite = new RandomAccessReadWriteBuffer()) {
+        using (IRandomAccess randomAccessRwedWrite = new RandomAccessReadWriteBuffer()) {
             var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
             for (int i = 0; i < NUM_ITERATIONS; i++) {
                 var p0 = randomAccessRwedWrite.Position;
@@ -143,7 +143,7 @@ public class RandomAccessReadWriteBufferTest {
     }
 
     internal virtual void TestBufferLength() {
-        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+        using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
             randomAccessReadWrite.Write(bytes);
             JavaAssertions.Equal(
@@ -155,7 +155,7 @@ public class RandomAccessReadWriteBufferTest {
     }
 
     internal virtual void TestBufferSeek() {
-        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+        using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
             randomAccessReadWrite.Write(bytes);
             JavaAssertions.Throws<IOException>(() => randomAccessReadWrite.Seek(-1), null);
@@ -163,7 +163,7 @@ public class RandomAccessReadWriteBufferTest {
     }
 
     internal virtual void TestBufferEOF() {
-        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+        using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
             randomAccessReadWrite.Write(bytes);
             randomAccessReadWrite.Seek(0);
@@ -174,7 +174,7 @@ public class RandomAccessReadWriteBufferTest {
     }
 
     internal virtual void TestAlreadyClose() {
-        using (RandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
+        using (IRandomAccess randomAccessReadWrite = new RandomAccessReadWriteBuffer()) {
             var bytes = new byte[RandomAccessReadBuffer.DefaultChunkSize4kb];
             randomAccessReadWrite.Write(bytes);
             randomAccessReadWrite.Dispose();

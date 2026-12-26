@@ -11,7 +11,7 @@ using DripSharp.Runtime;
 namespace DripSharp.PdfCarton.Preflight.Graphic;
 
 public class ColorSpaceHelperFactory {
-    public virtual ColorSpaceHelper GetColorSpaceHelper(
+    public virtual IColorSpaceHelper GetColorSpaceHelper(
         PreflightContext context,
         PDColorSpace cs,
         ColorSpaceRestriction csr

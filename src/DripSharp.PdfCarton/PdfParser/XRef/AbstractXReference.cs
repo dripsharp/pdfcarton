@@ -9,7 +9,7 @@ using DripSharp.PdfCarton.Cos;
 
 namespace DripSharp.PdfCarton.PdfParser.XRef;
 
-public abstract class AbstractXReference : XReferenceEntry {
+public abstract class AbstractXReference : IXReferenceEntry {
     readonly XReferenceType type = null;
 
     protected internal AbstractXReference(XReferenceType type) {
@@ -20,7 +20,7 @@ public abstract class AbstractXReference : XReferenceEntry {
 
     public virtual long FirstColumnValue => Type.NumericValue;
 
-    public virtual int CompareTo(XReferenceEntry xReferenceEntry) {
+    public virtual int CompareTo(IXReferenceEntry xReferenceEntry) {
         if (ReferencedKey == null) {
             return -1;
         } else {

@@ -12,9 +12,9 @@ namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 public class GsubWorkerForBengaliTest {
     const string LOHIT_BENGALI_TTF = "src/test/resources/ttf/Lohit-Bengali.ttf";
 
-    CmapLookup cmapLookup = null;
+    ICmapLookup cmapLookup = null;
 
-    GsubWorker gsubWorkerForBengali = null;
+    IGsubWorker gsubWorkerForBengali = null;
 
     internal virtual void Init() {
         using (var ttf = new TTFParser().Parse(

@@ -1910,7 +1910,7 @@ sealed class JavaOptional<T> : IJavaOptional {
 // A Java Map.Entry is a reference object whose value can remain backed by the
 // source map. KeyValuePair cannot model setValue(), so translated declarations
 // use this reusable compatibility type instead of taking an entry snapshot.
-interface JavaMapValueUpdater<K, V> {
+interface IJavaMapValueUpdater<K, V> {
     void ReplaceValueWithoutAccess(K key, V value);
 }
 
@@ -1961,12 +1961,12 @@ sealed class JavaSimpleEntry<K, V> : JavaMapEntry<K, V>
     internal JavaSimpleEntry(K key, V value) : base(key, value, mutable: true) { }
 }
 
-interface JavaRemovableIterator {
+interface IJavaRemovableIterator {
     void MarkReturned();
     void Remove();
 }
 
-interface JavaIterator<out T> {
+interface IJavaIterator<out T> {
     bool HasNext { get; }
 
     [return: System.Diagnostics.CodeAnalysis.MaybeNull]
@@ -1975,19 +1975,19 @@ interface JavaIterator<out T> {
 }
 
 sealed class JavaIterableAdapter<T> : IEnumerable<T> {
-    readonly Func<JavaIterator<T>> iteratorFactory;
+    readonly Func<IJavaIterator<T>> iteratorFactory;
 
-    internal JavaIterableAdapter(Func<JavaIterator<T>> iteratorFactory) =>
+    internal JavaIterableAdapter(Func<IJavaIterator<T>> iteratorFactory) =>
         this.iteratorFactory = iteratorFactory ?? throw new ArgumentNullException(nameof(iteratorFactory));
 
-    public JavaIterator<T> Iterator() => iteratorFactory();
+    public IJavaIterator<T> Iterator() => iteratorFactory();
 
     public IEnumerator<T> GetEnumerator() => JavaCompat.AsEnumerator(Iterator());
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 
-sealed class JavaListIterator<T> : JavaIterator<T> {
+sealed class JavaListIterator<T> : IJavaIterator<T> {
     readonly IList<T>? list;
     readonly IEnumerator<T>? iterator;
     int cursor;
@@ -2034,7 +2034,7 @@ sealed class JavaListIterator<T> : JavaIterator<T> {
             return list[cursor++];
         }
         prepared = false;
-        if (iterator is JavaRemovableIterator removable) {
+        if (iterator is IJavaRemovableIterator removable) {
             removable.MarkReturned();
         }
         return iterator!.Current;
@@ -2042,7 +2042,7 @@ sealed class JavaListIterator<T> : JavaIterator<T> {
 
     public void Remove() {
         // Map views (entrySet() among them) enumerate with removable iterators.
-        if (list is null && iterator is JavaRemovableIterator removable) {
+        if (list is null && iterator is IJavaRemovableIterator removable) {
             removable.Remove();
             return;
         }
@@ -2074,17 +2074,17 @@ sealed class JavaListIterator<T> : JavaIterator<T> {
     }
 }
 
-interface JavaReadOnlyAdapter {
+interface IJavaReadOnlyAdapter {
     object MutableSource { get; }
 }
 
-sealed class JavaUnmodifiableDictionary<K, V> : IDictionary<K, V>, JavaReadOnlyAdapter
+sealed class JavaUnmodifiableDictionary<K, V> : IDictionary<K, V>, IJavaReadOnlyAdapter
     where K : notnull {
     readonly IDictionary<K, V> values;
 
     internal JavaUnmodifiableDictionary(IDictionary<K, V> values) => this.values = values;
 
-    object JavaReadOnlyAdapter.MutableSource => values;
+    object IJavaReadOnlyAdapter.MutableSource => values;
     public int Count => values.Count;
     public bool IsReadOnly => true;
     public ICollection<K> Keys => values.Keys;
@@ -2263,7 +2263,7 @@ sealed class JavaMapEntrySet<K, V> : ISet<JavaMapEntry<K, V>>
         public override V SetValue(V replacement) {
             if (!source.TryGetValue(Key, out var previous)) {
                 previous = __entryValue;
-            } else if (source is JavaMapValueUpdater<K, V> linked) {
+            } else if (source is IJavaMapValueUpdater<K, V> linked) {
                 linked.ReplaceValueWithoutAccess(Key, replacement);
             } else {
                 source[Key] = replacement;
@@ -2273,7 +2273,7 @@ sealed class JavaMapEntrySet<K, V> : ISet<JavaMapEntry<K, V>>
         }
     }
 
-    sealed class Enumerator : IEnumerator<JavaMapEntry<K, V>>, JavaRemovableIterator {
+    sealed class Enumerator : IEnumerator<JavaMapEntry<K, V>>, IJavaRemovableIterator {
         readonly IDictionary<K, V> source;
         readonly IList<K> keys;
         int index = -1;
@@ -3128,7 +3128,7 @@ sealed class JavaDeque<T> : ICollection<T> {
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 
-class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, JavaMapValueUpdater<K, V>
+class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, IJavaMapValueUpdater<K, V>
     where K : notnull {
     // Keys whose Java equals and hashCode reduce to .NET Equals and
     // GetHashCode: integral primitives, char, bool and enums (compared
@@ -3155,7 +3155,7 @@ class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, JavaMapValueUpda
         }
         return type.IsSealed
             && !typeof(IEnumerable).IsAssignableFrom(type)
-            && !typeof(JavaReadOnlyAdapter).IsAssignableFrom(type)
+            && !typeof(IJavaReadOnlyAdapter).IsAssignableFrom(type)
             && !typeof(Uri).IsAssignableFrom(type);
     }
 
@@ -3440,7 +3440,7 @@ class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, JavaMapValueUpda
         entry.Stored = value;
     }
 
-    void JavaMapValueUpdater<K, V>.ReplaceValueWithoutAccess(K key, V value) =>
+    void IJavaMapValueUpdater<K, V>.ReplaceValueWithoutAccess(K key, V value) =>
         ReplaceValueWithoutAccess(key, value);
 
     internal ISet<K> KeySet() => new KeySetView(this);
@@ -3706,7 +3706,7 @@ class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, JavaMapValueUpda
     // snapshot iterator it replaces, entries removed before they are reached
     // are skipped, entries added after the iterator was created are not
     // visited, and Iterator.remove() removes the last entry returned.
-    sealed class EntryEnumerator : IEnumerator<JavaMapEntry<K, V>>, JavaRemovableIterator {
+    sealed class EntryEnumerator : IEnumerator<JavaMapEntry<K, V>>, IJavaRemovableIterator {
         readonly JavaLinkedHashMap<K, V> source;
         readonly long limit;
         Entry? prepared;
@@ -3871,7 +3871,7 @@ sealed class JavaLinkedList<T> : IList<T> {
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
-    sealed class Enumerator : IEnumerator<T>, JavaRemovableIterator {
+    sealed class Enumerator : IEnumerator<T>, IJavaRemovableIterator {
         readonly List<T> values;
         int index = -1;
         bool canRemove;
@@ -4073,10 +4073,10 @@ sealed class JavaSubList<T> : IList<T> {
 }
 
 static partial class JavaCompat {
-    internal static JavaIterator<T> Iterator<T>(IEnumerable<T> values) =>
+    internal static IJavaIterator<T> Iterator<T>(IEnumerable<T> values) =>
         new JavaListIterator<T>(values);
 
-    internal static IEnumerator<T> AsEnumerator<T>(JavaIterator<T> iterator) {
+    internal static IEnumerator<T> AsEnumerator<T>(IJavaIterator<T> iterator) {
         while (iterator.HasNext) {
             yield return iterator.Next()!;
         }
@@ -5144,14 +5144,14 @@ static partial class JavaCompat {
             }
         }
         state.Prepared = false;
-        if (iterator is JavaRemovableIterator removable) {
+        if (iterator is IJavaRemovableIterator removable) {
             removable.MarkReturned();
         }
         return iterator.Current;
     }
 
     internal static void IteratorRemove(IEnumerator iterator) {
-        if (iterator is not JavaRemovableIterator removable) {
+        if (iterator is not IJavaRemovableIterator removable) {
             throw new NotSupportedException("This translated Java iterator does not support remove().");
         }
         removable.Remove();
@@ -5162,10 +5162,10 @@ static partial class JavaCompat {
     internal static void DequePush<T>(JavaDeque<T> deque, T value) => deque.Push(value);
 
     internal static new bool Equals(object? left, object? right) {
-        if (left is JavaReadOnlyAdapter leftAdapter) {
+        if (left is IJavaReadOnlyAdapter leftAdapter) {
             left = leftAdapter.MutableSource;
         }
-        if (right is JavaReadOnlyAdapter rightAdapter) {
+        if (right is IJavaReadOnlyAdapter rightAdapter) {
             right = rightAdapter.MutableSource;
         }
         if (ReferenceEquals(left, right)) {
@@ -5465,7 +5465,7 @@ static partial class JavaCompat {
     }
 
     static int JavaHashCode(object? value) {
-        if (value is JavaReadOnlyAdapter adapter) {
+        if (value is IJavaReadOnlyAdapter adapter) {
             value = adapter.MutableSource;
         }
         if (value is null) {

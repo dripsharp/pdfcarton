@@ -807,8 +807,8 @@ public class PDFMergerUtilityTest {
         CreateSimpleFile(inFile1);
         CreateSimpleFile(inFile2);
         using (var @out = JavaCompat.OpenFileOutput(outFile))
-        using (RandomAccessRead rar1 = new RandomAccessReadBufferedFile(inFile1))
-        using (RandomAccessRead rar2 = new RandomAccessReadBufferedFile(inFile2)) {
+        using (IRandomAccessRead rar1 = new RandomAccessReadBufferedFile(inFile1))
+        using (IRandomAccessRead rar2 = new RandomAccessReadBufferedFile(inFile2)) {
             var merger = new PDFMergerUtility();
             merger.DestinationStream = @out;
             JavaAssertions.Equal(@out, merger.DestinationStream, null);

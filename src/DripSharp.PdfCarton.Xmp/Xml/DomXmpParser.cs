@@ -340,7 +340,7 @@ public class DomXmpParser {
     void CreateProperty(
         XMPMetadata xmp,
         XmlElement property,
-        PropertyType type,
+        IPropertyType type,
         ComplexPropertyContainer container
     ) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
@@ -476,7 +476,7 @@ public class DomXmpParser {
     void ManageArray(
         XMPMetadata xmp,
         XmlElement property,
-        PropertyType type,
+        IPropertyType type,
         ComplexPropertyContainer container
     ) {
         var tm = xmp.TypeMapping;
@@ -953,7 +953,7 @@ public class DomXmpParser {
         }
     }
 
-    PropertyType CheckPropertyDefinition(
+    IPropertyType CheckPropertyDefinition(
         TypeMapping tm,
         XmlQualifiedName qName,
         string parentTypeName

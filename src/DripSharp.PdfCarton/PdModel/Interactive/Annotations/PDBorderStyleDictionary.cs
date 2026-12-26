@@ -12,7 +12,7 @@ using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
-public class PDBorderStyleDictionary : COSObjectable {
+public class PDBorderStyleDictionary : ICOSObjectable {
     public const string StyleSolid = "S";
 
     public const string StyleDashed = "D";
@@ -72,5 +72,5 @@ public class PDBorderStyleDictionary : COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

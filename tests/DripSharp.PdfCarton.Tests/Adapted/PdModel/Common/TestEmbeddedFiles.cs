@@ -63,7 +63,7 @@ public class TestEmbeddedFiles {
             var kids = treeNode.Kids;
             foreach (var kid in kids) {
                 var tmpNames = kid.Names;
-                COSObjectable obj = JavaCompat.MapGet(tmpNames, "My first attachment");
+                ICOSObjectable obj = JavaCompat.MapGet(tmpNames, "My first attachment");
                 var spec = (PDComplexFileSpecification)obj;
                 nonOSFile = spec.EmbeddedFile;
                 macFile = spec.EmbeddedFileMac;

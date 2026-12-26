@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf.Gsub;
 
-class DefaultGsubWorker : GsubWorker {
+class DefaultGsubWorker : IGsubWorker {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(DefaultGsubWorker));
 
     public virtual IList<int> ApplyTransforms(IList<int> originalGlyphIds) {

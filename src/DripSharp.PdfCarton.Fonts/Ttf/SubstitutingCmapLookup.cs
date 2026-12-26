@@ -9,7 +9,7 @@ using System.Collections.Generic;
 
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
-public class SubstitutingCmapLookup : CmapLookup {
+public class SubstitutingCmapLookup : ICmapLookup {
     readonly CmapSubtable cmap = null;
 
     readonly GlyphSubstitutionTable gsub = null;

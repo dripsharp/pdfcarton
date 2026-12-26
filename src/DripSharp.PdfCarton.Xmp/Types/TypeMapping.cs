@@ -55,7 +55,7 @@ public sealed class TypeMapping {
                     type.ImplementingClass,
                     typeof(AbstractStructuredType)
                 );
-                var st = JavaCompat.ClassGetAnnotation<StructuredType>(clz, typeof(StructuredType));
+                var st = JavaCompat.ClassGetAnnotation<IStructuredType>(clz, typeof(IStructuredType));
                 var ns = st.@Namespace();
                 var pm = InitializePropMapping(clz);
                 this.structuredNamespaces[ns] = type;
@@ -200,7 +200,7 @@ public sealed class TypeMapping {
     }
 
     void AddNameSpace(Type classSchem) {
-        var st = JavaCompat.ClassGetAnnotation<StructuredType>(classSchem, typeof(StructuredType));
+        var st = JavaCompat.ClassGetAnnotation<IStructuredType>(classSchem, typeof(IStructuredType));
         var ns = st.@Namespace();
         this.schemaMap[ns] =
             new XMPSchemaFactory(ns, classSchem, InitializePropMapping(classSchem));
@@ -243,11 +243,11 @@ public sealed class TypeMapping {
             || IsDefinedTypeNamespace(@namespace);
     }
 
-    public PropertyType GetSpecifiedPropertyType(XmlQualifiedName qName) {
+    public IPropertyType GetSpecifiedPropertyType(XmlQualifiedName qName) {
         return GetSpecifiedPropertyType(qName, (string)null);
     }
 
-    public PropertyType GetSpecifiedPropertyType(XmlQualifiedName qName, string parentTypeName) {
+    public IPropertyType GetSpecifiedPropertyType(XmlQualifiedName qName, string parentTypeName) {
         var factory = GetSchemaFactory(qName.Namespace);
         if (factory != null) {
             var propertyType = factory.GetPropertyType(qName.Name);
@@ -295,7 +295,7 @@ public sealed class TypeMapping {
         var fields = classSchem.GetFields();
         string propName = null;
         foreach (var field in fields) {
-            if (JavaCompat.MemberIsAnnotationPresent(field, typeof(PropertyType))) {
+            if (JavaCompat.MemberIsAnnotationPresent(field, typeof(IPropertyType))) {
                 try {
                     propName = (string)field.GetValue(propName);
                 } catch (Exception e) when (e is not TypeInitializationException) {
@@ -306,7 +306,7 @@ public sealed class TypeMapping {
                     );
                 }
                 var propType =
-                    JavaCompat.FieldGetAnnotation<PropertyType>(field, typeof(PropertyType));
+                    JavaCompat.FieldGetAnnotation<IPropertyType>(field, typeof(IPropertyType));
                 propMap.AddNewProperty(propName, propType);
             }
         }
@@ -466,11 +466,11 @@ public sealed class TypeMapping {
         return new ArrayProperty(this.metadata, @namespace, prefix, propertyName, type);
     }
 
-    public static PropertyType CreatePropertyType(Types type, Cardinality card) {
+    public static IPropertyType CreatePropertyType(Types type, Cardinality card) {
         return new Anonymous_531_16(type, card);
     }
 
-    sealed class Anonymous_531_16 : PropertyType {
+    sealed class Anonymous_531_16 : IPropertyType {
         readonly Types capture;
 
         readonly Cardinality capture2;

@@ -25,7 +25,7 @@ using Microsoft.Extensions.Logging;
 
 namespace DripSharp.PdfCarton.PdModel;
 
-public class PDPage : PDContentStream, COSObjectable {
+public class PDPage : IPDContentStream, ICOSObjectable {
     static readonly ILogger LOG = PdfCartonLogger.For(typeof(PDPage));
 
     static readonly byte[] DELIMITER = new byte[] { unchecked((byte)'\n') };
@@ -34,7 +34,7 @@ public class PDPage : PDContentStream, COSObjectable {
 
     PDResources pageResources = null;
 
-    ResourceCache resourceCache = null;
+    IResourceCache resourceCache = null;
 
     PDRectangle mediaBox = null;
 
@@ -50,7 +50,7 @@ public class PDPage : PDContentStream, COSObjectable {
         this.page = pageDictionary;
     }
 
-    internal PDPage(COSDictionary pageDictionary, ResourceCache resourceCache) {
+    internal PDPage(COSDictionary pageDictionary, IResourceCache resourceCache) {
         this.page = pageDictionary;
         this.resourceCache = resourceCache;
     }
@@ -147,7 +147,7 @@ public class PDPage : PDContentStream, COSObjectable {
         return JavaCompat.NewMemoryStream(new byte[0]);
     }
 
-    public virtual RandomAccessRead GetContentsForStreamParsing() {
+    public virtual IRandomAccessRead GetContentsForStreamParsing() {
         var contentStream = this.page.GetCOSStream(COSName.Contents);
         if (contentStream != null && COSName.FlateDecode.Equals(contentStream.Filters)) {
             try {
@@ -166,7 +166,7 @@ public class PDPage : PDContentStream, COSObjectable {
         return GetContentsForRandomAccess();
     }
 
-    public virtual RandomAccessRead GetContentsForRandomAccess() {
+    public virtual IRandomAccessRead GetContentsForRandomAccess() {
         var contentStream = this.page.GetCOSStream(COSName.Contents);
         if (contentStream != null) {
             try {
@@ -192,7 +192,7 @@ public class PDPage : PDContentStream, COSObjectable {
                     (b) => (COSStream)b
                 )
             );
-            IList<RandomAccessRead> inputStreams = new List<RandomAccessRead>(streams.Count * 2);
+            IList<IRandomAccessRead> inputStreams = new List<IRandomAccessRead>(streams.Count * 2);
             var limit = new CombinedDecodeLimit();
             foreach (var stream in streams) {
                 try {
@@ -473,7 +473,7 @@ public class PDPage : PDContentStream, COSObjectable {
         return this.page.GetHashCode();
     }
 
-    public virtual ResourceCache ResourceCache => this.resourceCache;
+    public virtual IResourceCache ResourceCache => this.resourceCache;
 
     public virtual IList<PDViewportDictionary> Viewports {
         get {
@@ -517,5 +517,5 @@ public class PDPage : PDContentStream, COSObjectable {
         }
     }
 
-    COSBase COSObjectable.COSObject => COSObject;
+    COSBase ICOSObjectable.COSObject => COSObject;
 }

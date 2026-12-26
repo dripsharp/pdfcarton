@@ -88,11 +88,11 @@ public class PDFMergerUtility {
         this.sources.Add(source);
     }
 
-    public virtual void AddSource(RandomAccessRead source) {
+    public virtual void AddSource(IRandomAccessRead source) {
         this.sources.Add(source);
     }
 
-    public virtual void AddSources(IList<RandomAccessRead> sourcesList) {
+    public virtual void AddSources(IList<IRandomAccessRead> sourcesList) {
         JavaCompat.AddAll(this.sources, sourcesList);
     }
 
@@ -129,7 +129,7 @@ public class PDFMergerUtility {
                     if (sourceObject is FileInfo) {
                         sourceDoc = Loader.LoadPDF((FileInfo)sourceObject);
                     } else {
-                        sourceDoc = Loader.LoadPDF((RandomAccessRead)sourceObject);
+                        sourceDoc = Loader.LoadPDF((IRandomAccessRead)sourceObject);
                     }
                     foreach (var page in sourceDoc.Pages) {
                         var newPage = new PDPage(cloner.CloneForNewDocument(page.COSObject));
@@ -171,7 +171,7 @@ public class PDFMergerUtility {
                     if (sourceObject is FileInfo) {
                         sourceDoc = Loader.LoadPDF((FileInfo)sourceObject);
                     } else {
-                        sourceDoc = Loader.LoadPDF((RandomAccessRead)sourceObject);
+                        sourceDoc = Loader.LoadPDF((IRandomAccessRead)sourceObject);
                     }
                     try {
                         AppendDocument(destination, sourceDoc);
@@ -362,8 +362,8 @@ public class PDFMergerUtility {
         MergeOutputIntents(srcCatalog, destCatalog, cloner);
         bool mergeStructTree = false;
         int destParentTreeNextKey = -1;
-        IDictionary<int, COSObjectable> srcNumberTreeAsMap = null;
-        IDictionary<int, COSObjectable> destNumberTreeAsMap = null;
+        IDictionary<int, ICOSObjectable> srcNumberTreeAsMap = null;
+        IDictionary<int, ICOSObjectable> destNumberTreeAsMap = null;
         var srcStructTree = srcCatalog.StructureTreeRoot;
         var destStructTree = destCatalog.StructureTreeRoot;
         if (destStructTree == null && srcStructTree != null) {
@@ -449,7 +449,7 @@ public class PDFMergerUtility {
             }
             destParentTreeNextKey += maxSrcKey + 1;
             var newParentTreeNode = new PDNumberTreeNode(typeof(PDParentTreeValue));
-            newParentTreeNode.Numbers = JavaCompat.CastDictionary<int, COSObjectable>(destNumberTreeAsMap);
+            newParentTreeNode.Numbers = JavaCompat.CastDictionary<int, ICOSObjectable>(destNumberTreeAsMap);
             destStructTree.ParentTree = newParentTreeNode;
             destStructTree.ParentTreeNextKey = destParentTreeNextKey;
             MergeKEntries(cloner, srcStructTree, destStructTree);
@@ -466,8 +466,8 @@ public class PDFMergerUtility {
         PDDocumentCatalog dstCatalog,
         PDFCloneUtility cloner
     ) {
-        PDDestinationOrAction srcOpenAction = null;
-        PDDestinationOrAction dstOpenAction = null;
+        IPDDestinationOrAction srcOpenAction = null;
+        IPDDestinationOrAction dstOpenAction = null;
         try {
             dstOpenAction = dstCatalog.OpenAction;
             srcOpenAction = srcCatalog.OpenAction;
@@ -493,7 +493,7 @@ public class PDFMergerUtility {
                 var page = ((PDPageDestination)openActionDestination).Page;
                 if (page != null && dstCatalog.Pages.IndexOf(page) == -1) {
                     LOG.LogWarning("OpenAction entry ignored because destination page doesn't exist");
-                    dstCatalog.OpenAction = (PDDestinationOrAction)null;
+                    dstCatalog.OpenAction = (IPDDestinationOrAction)null;
                 }
             }
         }
@@ -716,7 +716,7 @@ public class PDFMergerUtility {
         return names;
     }
 
-    internal static IDictionary<int, COSObjectable> GetNumberTreeAsMap(
+    internal static IDictionary<int, ICOSObjectable> GetNumberTreeAsMap(
         PDNumberTreeNode tree,
         ISet<COSBase> visited = null
     ) {
@@ -724,14 +724,14 @@ public class PDFMergerUtility {
         // Kids can name the same node many times, so each is read once.
         visited ??= new HashSet<COSBase>();
         if (tree == null) {
-            return new JavaLinkedHashMap<int, COSObjectable>();
+            return new JavaLinkedHashMap<int, ICOSObjectable>();
         }
         var numbers = tree.Numbers;
         if (numbers == null) {
-            numbers = new JavaLinkedHashMap<int, COSObjectable>();
+            numbers = new JavaLinkedHashMap<int, ICOSObjectable>();
         } else {
-            numbers = new JavaLinkedHashMap<int, COSObjectable>(
-                JavaCompat.CastDictionary<int, COSObjectable>(numbers)
+            numbers = new JavaLinkedHashMap<int, ICOSObjectable>(
+                JavaCompat.CastDictionary<int, ICOSObjectable>(numbers)
             );
         }
         var kids = tree.Kids;
@@ -742,7 +742,7 @@ public class PDFMergerUtility {
                 }
                 JavaCompat.MapPutAll(
                     numbers,
-                    JavaCompat.CastDictionary<int, COSObjectable>(GetNumberTreeAsMap(kid, visited))
+                    JavaCompat.CastDictionary<int, ICOSObjectable>(GetNumberTreeAsMap(kid, visited))
                 );
             }
         }
@@ -890,7 +890,7 @@ public class PDFMergerUtility {
 
     void UpdatePageReferences(
         PDFCloneUtility cloner,
-        IDictionary<int, COSObjectable> numberTreeAsMap,
+        IDictionary<int, ICOSObjectable> numberTreeAsMap,
         IDictionary<COSDictionary, COSDictionary> objMapping
     ) {
         RuntimeHelpers.EnsureSufficientExecutionStack();

@@ -973,7 +973,7 @@ static class Program {
 
     static byte[] ToSigned(IEnumerable<byte> values) => values.Select(value => value).ToArray();
 
-    static List<int> GlyphIds(CmapLookup cmap, string text) =>
+    static List<int> GlyphIds(ICmapLookup cmap, string text) =>
         text.Select(character => cmap.GetGlyphId(character)).ToList();
 
     static byte[] BuildCollection(byte[] first, byte[] second) {

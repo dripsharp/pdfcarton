@@ -109,7 +109,7 @@ public class PDFXrefStreamParser : BaseParser {
         return value;
     }
 
-    internal class ObjectNumbers : JavaIterator<long> {
+    internal class ObjectNumbers : IJavaIterator<long> {
         internal readonly long[] start = null;
 
         internal readonly long[] end = null;

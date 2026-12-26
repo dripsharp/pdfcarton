@@ -15,7 +15,7 @@ namespace DripSharp.PdfCarton.Preflight.Font.Descriptor;
 public class CIDType2DescriptorHelper : FontDescriptorHelper<CIDType2Container> {
     public CIDType2DescriptorHelper(
         PreflightContext context,
-        PDFontLike font,
+        IPDFontLike font,
         CIDType2Container fontContainer
     )
         : base(context, font, fontContainer) { }

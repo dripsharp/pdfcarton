@@ -26,7 +26,7 @@ public abstract class FontDescriptorHelper<T>
 
     protected internal PreflightContext Context = null;
 
-    protected internal PDFontLike Font = null;
+    protected internal IPDFontLike Font = null;
 
     protected internal PDFontDescriptor FontDescriptor = null;
 
@@ -45,7 +45,7 @@ public abstract class FontDescriptorHelper<T>
         FontDescriptorHelper<IFontContainer>.MANDATORYFIELDS.Add(COSName.Type.Value);
     }
 
-    public FontDescriptorHelper(PreflightContext context, PDFontLike font, T fontContainer)
+    public FontDescriptorHelper(PreflightContext context, IPDFontLike font, T fontContainer)
         : base() {
         this.FContainer = fontContainer;
         this.Context = context;

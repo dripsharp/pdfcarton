@@ -23,7 +23,7 @@ public class Loader {
     }
 
     public static FDFDocument LoadFDF(FileInfo file) {
-        RandomAccessRead raFile = null;
+        IRandomAccessRead raFile = null;
         try {
             raFile = new RandomAccessReadBufferedFile(file);
             var parser = new FDFParser(raFile);
@@ -35,7 +35,7 @@ public class Loader {
     }
 
     public static FDFDocument LoadFDF(Stream input) {
-        using (RandomAccessRead readBuffer = new RandomAccessReadBuffer(input)) {
+        using (IRandomAccessRead readBuffer = new RandomAccessReadBuffer(input)) {
             var parser = new FDFParser(readBuffer);
             return parser.Parse();
         }
@@ -74,7 +74,7 @@ public class Loader {
         string alias,
         StreamCacheCreateFunction streamCacheCreateFunction
     ) {
-        RandomAccessRead source = null;
+        IRandomAccessRead source = null;
         try {
             source = new RandomAccessReadBuffer(input);
             var parser =
@@ -131,7 +131,7 @@ public class Loader {
         string alias,
         StreamCacheCreateFunction streamCacheCreateFunction
     ) {
-        RandomAccessRead raFile = null;
+        IRandomAccessRead raFile = null;
         try {
             raFile = new RandomAccessReadBufferedFile(file);
             return LoadPDF(raFile, password, keyStore, alias, streamCacheCreateFunction);
@@ -141,7 +141,7 @@ public class Loader {
         }
     }
 
-    public static PDDocument LoadPDF(RandomAccessRead randomAccessRead) {
+    public static PDDocument LoadPDF(IRandomAccessRead randomAccessRead) {
         return LoadPDF(
             randomAccessRead,
             "",
@@ -152,13 +152,13 @@ public class Loader {
     }
 
     public static PDDocument LoadPDF(
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         StreamCacheCreateFunction streamCacheCreateFunction
     ) {
         return LoadPDF(randomAccessRead, "", (Stream)null, (string)null, streamCacheCreateFunction);
     }
 
-    public static PDDocument LoadPDF(RandomAccessRead randomAccessRead, string password) {
+    public static PDDocument LoadPDF(IRandomAccessRead randomAccessRead, string password) {
         return LoadPDF(
             randomAccessRead,
             password,
@@ -169,7 +169,7 @@ public class Loader {
     }
 
     public static PDDocument LoadPDF(
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         string password,
         Stream keyStore,
         string alias
@@ -184,7 +184,7 @@ public class Loader {
     }
 
     public static PDDocument LoadPDF(
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         string password,
         StreamCacheCreateFunction streamCacheCreateFunction
     ) {
@@ -198,7 +198,7 @@ public class Loader {
     }
 
     public static PDDocument LoadPDF(
-        RandomAccessRead randomAccessRead,
+        IRandomAccessRead randomAccessRead,
         string password,
         Stream keyStore,
         string alias,

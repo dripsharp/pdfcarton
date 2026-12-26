@@ -27,7 +27,7 @@ public class PDCIDFontType0 : PDCIDFont {
 
     readonly CFFCIDFont cidFont = null;
 
-    readonly FontBoxFont t1Font = null;
+    readonly IFontBoxFont t1Font = null;
 
     readonly IDictionary<int, float> glyphHeights;
 
@@ -89,7 +89,7 @@ public class PDCIDFontType0 : PDCIDFont {
             this.isDamaged = false;
         } else {
             var mapping = FontMappers.Instance.GetCIDFont(BaseFont, FontDescriptor, CIDSystemInfo);
-            FontBoxFont font;
+            IFontBoxFont font;
             if (mapping.IsCIDFont) {
                 cffFont = mapping.Font.CFF.Font;
                 if (cffFont is CFFCIDFont) {
@@ -201,7 +201,7 @@ public class PDCIDFontType0 : PDCIDFont {
         }
     }
 
-    public virtual FontBoxFont FontBoxFont {
+    public virtual IFontBoxFont FontBoxFont {
         get {
             if (this.cidFont != null) {
                 return this.cidFont;

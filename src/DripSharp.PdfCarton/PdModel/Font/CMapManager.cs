@@ -28,7 +28,7 @@ sealed class CMapManager {
         return targetCmap;
     }
 
-    public static CMap ParseCMap(RandomAccessRead randomAccessRead) {
+    public static CMap ParseCMap(IRandomAccessRead randomAccessRead) {
         CMap targetCmap = null;
         if (randomAccessRead != null) {
             targetCmap = new CMapParser().Parse(randomAccessRead);

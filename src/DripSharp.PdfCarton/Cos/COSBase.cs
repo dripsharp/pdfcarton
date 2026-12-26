@@ -11,7 +11,7 @@ using DripSharp.PdfCarton.PdModel.Common;
 
 namespace DripSharp.PdfCarton.Cos;
 
-public abstract class COSBase : COSObjectable {
+public abstract class COSBase : ICOSObjectable {
     bool direct = default;
 
     int hash;

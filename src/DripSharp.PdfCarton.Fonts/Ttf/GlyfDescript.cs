@@ -7,7 +7,7 @@
 #nullable disable
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
-public abstract class GlyfDescript : GlyphDescription {
+public abstract class GlyfDescript : IGlyphDescription {
     public const byte OnCurve = (byte)1;
 
     public const byte XShortVector = (byte)2;

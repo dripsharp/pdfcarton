@@ -669,8 +669,8 @@ class AppearanceGeneratorHelper {
                 }
             }
         } else {
-            if (font is PDVectorFont) {
-                var vectorFont = (PDVectorFont)font;
+            if (font is IPDVectorFont) {
+                var vectorFont = (IPDVectorFont)font;
                 path = vectorFont.GetPath(code);
             } else {
                 if (font is PDSimpleFont) {
