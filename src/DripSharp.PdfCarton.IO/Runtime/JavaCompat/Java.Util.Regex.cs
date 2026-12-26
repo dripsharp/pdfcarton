@@ -38,7 +38,7 @@ sealed class JavaRegexMatcher
 {
     private readonly Regex regex;
     private readonly string input;
-    private int regionStart;
+    private const int regionStart = 0;
     private int regionEnd;
     private int nextIndex;
     private int appendIndex;
@@ -124,38 +124,6 @@ sealed class JavaRegexMatcher
         }
         return Accept(match, regionStart);
     }
-    internal bool LookingAt()
-    {
-        var match = MatchRegion(regionStart);
-        if (!match.Success || match.Index != 0)
-        {
-            current = null;
-            return false;
-        }
-        return Accept(match, regionStart);
-    }
-    internal JavaRegexMatcher Reset()
-    {
-        regionStart = 0;
-        regionEnd = input.Length;
-        nextIndex = 0;
-        appendIndex = 0;
-        current = null;
-        currentOffset = 0;
-        currentBoundaryMap = null;
-        return this;
-    }
-    internal JavaRegexMatcher Region(int start, int end)
-    {
-        if (start < 0 || start > input.Length) throw new ArgumentOutOfRangeException(nameof(start));
-        if (end < 0 || end > input.Length) throw new ArgumentOutOfRangeException(nameof(end));
-        if (start > end) throw new ArgumentOutOfRangeException(nameof(start), "start > end");
-        regionStart = start;
-        regionEnd = end;
-        nextIndex = start;
-        current = null;
-        return this;
-    }
     private Group CurrentGroup(int index) => Current().Groups[JavaCompat.RegexGroupName(regex, index)];
     private Group CurrentGroup(string name) => Current().Groups[JavaCompat.RegexGroupName(regex, name)];
     private int OriginalBoundary(int normalizedBoundary) => currentBoundaryMap is null
@@ -169,25 +137,7 @@ sealed class JavaRegexMatcher
     internal string Group(string name) => CurrentGroup(name).Success ? GroupValue(CurrentGroup(name)) : null!;
     internal int GroupCount() => JavaCompat.RegexGroupCount(regex);
     internal int Start() => AbsoluteStart(Current());
-    internal int Start(int index) => CurrentGroup(index).Success ? AbsoluteStart(CurrentGroup(index)) : -1;
     internal int End() => AbsoluteEnd(Current());
-    internal int End(int index) => CurrentGroup(index).Success
-        ? AbsoluteEnd(CurrentGroup(index))
-        : -1;
-    internal JavaRegexMatcher ToMatchResult()
-    {
-        var result = new JavaRegexMatcher(regex, input)
-        {
-            regionStart = regionStart,
-            regionEnd = regionEnd,
-            nextIndex = nextIndex,
-            appendIndex = appendIndex,
-            current = Current(),
-            currentOffset = currentOffset,
-            currentBoundaryMap = currentBoundaryMap
-        };
-        return result;
-    }
     private string ExpandReplacement(string replacement)
     {
         var result = new StringBuilder(replacement.Length);
@@ -716,30 +666,6 @@ internal static partial class JavaCompat
         var core = Either(indic, emoji, regionalIndicator + regionalIndicator + "?", hangul, ordinary);
         return Either(cr + lf, control, prepend + "*" + core + noBreak + "*", prepend + "+");
     }
-
-    private static UnicodeCategory UnicodeCategoryOf(int codePoint) =>
-        Rune.GetUnicodeCategory(new Rune(codePoint));
-
-    private static bool IsUnicodeWhitespace(int codePoint) =>
-        codePoint is >= 0x0009 and <= 0x000d or 0x0020 or 0x0085 or 0x00a0 or 0x1680 or
-            >= 0x2000 and <= 0x200a or 0x2028 or 0x2029 or 0x202f or 0x205f or 0x3000;
-
-    private static bool IsJavaWhitespace(int codePoint)
-    {
-        if (codePoint is >= 0x0009 and <= 0x000d or >= 0x001c and <= 0x001f) return true;
-        if (codePoint is 0x00a0 or 0x2007 or 0x202f) return false;
-        return UnicodeCategoryOf(codePoint) is UnicodeCategory.SpaceSeparator or
-            UnicodeCategory.LineSeparator or UnicodeCategory.ParagraphSeparator;
-    }
-
-    private static bool IsUnicodeWord(int codePoint) =>
-        codePoint is 0x200c or 0x200d || UnicodeCategoryOf(codePoint) is
-            UnicodeCategory.UppercaseLetter or UnicodeCategory.LowercaseLetter or
-            UnicodeCategory.TitlecaseLetter or UnicodeCategory.ModifierLetter or
-            UnicodeCategory.OtherLetter or UnicodeCategory.NonSpacingMark or
-            UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark or
-            UnicodeCategory.DecimalDigitNumber or UnicodeCategory.LetterNumber or
-            UnicodeCategory.ConnectorPunctuation;
 
     private static JavaCodePointSet JavaRegexPropertySet(
         string rawName, bool unicodeClasses, bool caseInsensitive)
@@ -1430,12 +1356,6 @@ internal static partial class JavaCompat
         }
     }
 
-    private static string TranslateJavaRegex(string pattern)
-    {
-        var translator = new JavaRegexTranslator(pattern);
-        return translator.Translate(0);
-    }
-
     private static string JavaRegexSyntaxMessage(
         string pattern,
         global::System.ArgumentException error)
@@ -1510,9 +1430,6 @@ internal static partial class JavaCompat
     }
 
     internal static Regex CompileRegex(string pattern) => CompileRegexCore(pattern, 0);
-    internal static Regex CompileRegex(string pattern, int flags) => CompileRegexCore(pattern, flags);
-    internal static Regex CompileLiteralRegex(string pattern) =>
-        CompileRegexCore(pattern, JavaRegexLiteral | JavaRegexUnicodeCase);
     internal static string RegexPattern(Regex pattern) =>
         OriginalRegexPatterns.TryGetValue(pattern, out var original)
             ? original.Value
@@ -1535,7 +1452,6 @@ internal static partial class JavaCompat
             ? translated
             : throw new ArgumentException("No group with name <" + group + ">");
     }
-    internal static string QuoteRegex(string value) => "\\Q" + value.Replace("\\E", "\\E\\\\E\\Q", StringComparison.Ordinal) + "\\E";
     internal static JavaRegexMatcher RegexMatcher(Regex pattern, string input) => new(pattern, input);
     internal static string[] RegexSplit(Regex pattern, string input, int limit)
     {
@@ -1560,7 +1476,4 @@ internal static partial class JavaCompat
         }
         return result.ToArray();
     }
-    internal static string QuoteReplacement(string value) => value
-        .Replace("\\", "\\\\", StringComparison.Ordinal)
-        .Replace("$", "\\$", StringComparison.Ordinal);
 }

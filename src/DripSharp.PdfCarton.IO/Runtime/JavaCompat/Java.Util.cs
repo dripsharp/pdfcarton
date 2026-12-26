@@ -38,10 +38,6 @@ public sealed class JavaPriorityQueue<T>
     private readonly List<T> values;
     private readonly IComparer<T> comparer = Comparer<T>.Default;
 
-    public JavaPriorityQueue() : this(0)
-    {
-    }
-
     public JavaPriorityQueue(int initialCapacity)
     {
         if (initialCapacity < 0) throw new ArgumentException("Initial capacity cannot be negative.");
@@ -158,101 +154,13 @@ internal sealed class JavaMapBackedSet<T> : ISet<T> where T : notnull
         foreach (var item in other) Add(item);
     }
 }
-
-internal delegate TResult JavaIntFunction<out TResult>(int value);
-internal delegate int JavaToIntFunction<in TValue>(TValue value);
 internal delegate long JavaToLongFunction<in TValue>(TValue value);
-public delegate bool JavaBiPredicate<in TLeft, in TRight>(TLeft left, TRight right);
-
-public sealed class JavaLogLevel
-{
-    internal static readonly JavaLogLevel All = new("ALL", int.MinValue);
-    internal static readonly JavaLogLevel Finest = new("FINEST", 300);
-    internal static readonly JavaLogLevel Finer = new("FINER", 400);
-    internal static readonly JavaLogLevel Fine = new("FINE", 500);
-    internal static readonly JavaLogLevel Config = new("CONFIG", 700);
-    internal static readonly JavaLogLevel Info = new("INFO", 800);
-    internal static readonly JavaLogLevel Warning = new("WARNING", 900);
-    internal static readonly JavaLogLevel Severe = new("SEVERE", 1000);
-    internal static readonly JavaLogLevel Off = new("OFF", int.MaxValue);
-
-    internal string Name { get; }
-    internal int Value { get; }
-
-    private JavaLogLevel(string name, int value)
-    {
-        Name = name;
-        Value = value;
-    }
-}
-
-public sealed class JavaLogger
-{
-    private static readonly ConcurrentDictionary<string, JavaLogger> Loggers = new();
-    private readonly string name;
-    private JavaLogLevel? level;
-
-    private JavaLogger(string name) => this.name = name;
-
-    internal static JavaLogger GetLogger(string name)
-    {
-        ArgumentNullException.ThrowIfNull(name);
-        return Loggers.GetOrAdd(name, static value => new JavaLogger(value));
-    }
-
-    internal bool IsLoggable(JavaLogLevel candidate)
-    {
-        ArgumentNullException.ThrowIfNull(candidate);
-        var threshold = level ?? JavaLogLevel.Info;
-        return threshold != JavaLogLevel.Off && candidate.Value >= threshold.Value;
-    }
-
-    internal void SetLevel(JavaLogLevel? value) => level = value;
-
-    internal void Fine(string message) => Log(JavaLogLevel.Fine, message);
-    internal void Info(string message) => Log(JavaLogLevel.Info, message);
-    internal void Warning(string message) => Log(JavaLogLevel.Warning, message);
-
-    internal void Log(JavaLogLevel candidate, string message) =>
-        Log(candidate, message, null);
-
-    internal void Log(JavaLogLevel candidate, string message, Exception? error)
-    {
-        ArgumentNullException.ThrowIfNull(message);
-        if (!IsLoggable(candidate)) return;
-        var rendered = $"{candidate.Name}: {name}: {message}";
-        if (error is not null) rendered += Environment.NewLine + error;
-        if (candidate.Value >= JavaLogLevel.Severe.Value)
-            Trace.TraceError(rendered);
-        else if (candidate.Value >= JavaLogLevel.Warning.Value)
-            Trace.TraceWarning(rendered);
-        else
-            Trace.TraceInformation(rendered);
-    }
-}
-
-internal interface IJavaEconomicMapCursor<out K, out V>
-{
-    bool Advance();
-    K GetKey();
-    V GetValue();
-}
-
-internal interface IJavaEconomicMap<K, out V> where K : notnull
-{
-    V? Get(K key);
-    bool ContainsKey(K key);
-    int Size();
-    IJavaEconomicMapCursor<K, V> GetEntries();
-}
 
 public static class JavaBase64
 {
     private static readonly JavaBase64Decoder Decoder = new();
-    private static readonly JavaBase64Encoder Encoder = new();
 
     public static JavaBase64Decoder GetDecoder() => Decoder;
-    public static JavaBase64Encoder GetEncoder() => Encoder;
 }
 
 public sealed class JavaBase64Decoder
@@ -274,15 +182,6 @@ public sealed class JavaBase64Decoder
                 : $"Illegal base64 character {((int)invalid):x}";
             throw new ArgumentException(message, error);
         }
-    }
-}
-
-public sealed class JavaBase64Encoder
-{
-    public string EncodeToString(byte[] value)
-    {
-        ArgumentNullException.ThrowIfNull(value);
-        return Convert.ToBase64String(JavaCompat.CopyBytes(value));
     }
 }
 
@@ -750,7 +649,6 @@ internal sealed class JavaBitSet
 
 internal static class JavaZlib
 {
-    internal static uint Adler32(byte[] bytes) => Adler32(1, bytes);
 
     internal static uint Adler32(uint adler, ReadOnlySpan<byte> bytes)
     {
@@ -888,7 +786,6 @@ internal sealed class JavaInflateEngine
     }
 
     internal bool Finished => mode == Mode.Done;
-    internal bool NeedsDictionary => mode == Mode.NeedDictionary;
     // A starved decoder has accepted its held-back partial symbol, as zlib does.
     internal bool NeedsInput => starved || inputPosition == inputLimit;
 
@@ -1454,103 +1351,6 @@ internal sealed class JavaZlibOutputStream : Stream
     }
 }
 
-// java.util.zip.InflaterOutputStream (JDK 17): each write is supplied whole and
-// its output is written in 512-byte pieces as soon as it is decoded.
-internal sealed class JavaInflaterOutputStream : Stream
-{
-    private readonly Stream destination;
-    private readonly JavaInflateEngine inflater = new(nowrap: false);
-    private readonly byte[] decoded = new byte[512];
-    private readonly byte[] single = new byte[1];
-    private bool disposed;
-
-    internal JavaInflaterOutputStream(Stream destination) =>
-        this.destination = destination ?? throw new ArgumentNullException(nameof(destination));
-
-    public override bool CanRead => false;
-    public override bool CanSeek => false;
-    public override bool CanWrite => !disposed;
-    public override long Length => throw new NotSupportedException();
-    public override long Position
-    {
-        get => throw new NotSupportedException();
-        set => throw new NotSupportedException();
-    }
-
-    public override void Flush()
-    {
-        ObjectDisposedException.ThrowIf(disposed, this);
-        if (inflater.Finished) return;
-        WritePending();
-        destination.Flush();
-    }
-
-    public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
-    public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
-    public override void SetLength(long value) => throw new NotSupportedException();
-
-    public override void Write(byte[] buffer, int offset, int count)
-    {
-        ObjectDisposedException.ThrowIf(disposed, this);
-        ArgumentNullException.ThrowIfNull(buffer);
-        if (offset < 0 || count < 0 || offset > buffer.Length - count)
-            throw new ArgumentOutOfRangeException(nameof(count));
-        if (count == 0) return;
-        while (true)
-        {
-            if (inflater.NeedsInput)
-            {
-                inflater.SetInput(new ReadOnlySpan<byte>(buffer, offset, count));
-                count = 0;
-            }
-            int produced;
-            do
-            {
-                produced = inflater.Inflate(decoded);
-                if (produced > 0) destination.Write(decoded, 0, produced);
-            } while (produced > 0);
-            if (inflater.NeedsDictionary)
-                throw new InvalidDataException("ZLIB dictionary missing");
-            if (inflater.Finished || count == 0) break;
-        }
-    }
-
-    public override void WriteByte(byte value)
-    {
-        single[0] = value;
-        Write(single, 0, 1);
-    }
-
-    private void WritePending()
-    {
-        while (!inflater.Finished && !inflater.NeedsInput)
-        {
-            var produced = inflater.Inflate(decoded);
-            if (produced < 1) break;
-            destination.Write(decoded, 0, produced);
-        }
-    }
-
-    protected override void Dispose(bool disposing)
-    {
-        if (!disposing || disposed) return;
-        disposed = true;
-        try
-        {
-            if (!inflater.Finished)
-            {
-                WritePending();
-                destination.Flush();
-            }
-        }
-        finally
-        {
-            destination.Dispose();
-            base.Dispose(disposing);
-        }
-    }
-}
-
 public sealed class JavaInflater
 {
     private readonly JavaInflateEngine engine;
@@ -1672,13 +1472,6 @@ public sealed class JavaRandom
         var bytes = new byte[sizeof(int)];
         using (var generator = RandomNumberGenerator.Create()) generator.GetBytes(bytes);
         return BitConverter.ToInt32(bytes, 0);
-    }
-
-    public long NextLong()
-    {
-        var bytes = new byte[sizeof(long)];
-        using (var generator = RandomNumberGenerator.Create()) generator.GetBytes(bytes);
-        return BitConverter.ToInt64(bytes, 0);
     }
 }
 
@@ -1830,18 +1623,9 @@ public sealed class JavaOptional<T> : IJavaOptional
     internal static JavaOptional<T> Of(T value) => new(JavaCompat.RequireNonNull(value), true);
     internal static JavaOptional<T> OfNullable(T? value) => new(value, value is not null);
     internal bool IsPresent() => present;
-    internal bool IsEmpty() => !present;
     internal T Get() => present ? value! : throw new InvalidOperationException("Optional is empty");
     internal T OrElse(T fallback) => present ? value! : fallback;
-    internal T OrElseGet(Func<T> supplier) => present ? value! : supplier();
     internal void IfPresent(Action<T> action) { if (present) action(value!); }
-    internal void IfPresentOrElse(Action<T> action, Action emptyAction) { if (present) action(value!); else emptyAction(); }
-    internal T OrElseThrow() => Get();
-    internal T OrElseThrow(Func<Exception> exceptionSupplier) =>
-        present ? value! : throw exceptionSupplier();
-    internal JavaOptional<R> Map<R>(Func<T, R> mapper) => present ? JavaOptional<R>.OfNullable(mapper(value!)) : JavaOptional<R>.Empty();
-    internal R Match<R>(Func<T, R> presentCase, Func<R> emptyCase) =>
-        present ? presentCase(value!) : emptyCase();
     bool IJavaOptional.HasValue => present;
     object? IJavaOptional.BoxedValue => value;
     public override bool Equals(object? other) =>
@@ -1870,11 +1654,6 @@ public class JavaMapEntry<K, V>
     {
         key = default!;
         __entryValue = default!;
-    }
-
-    internal JavaMapEntry(K key, V value)
-        : this(key, value, mutable: false)
-    {
     }
 
     protected JavaMapEntry(K key, V value, bool mutable)
@@ -1913,11 +1692,6 @@ internal sealed class JavaSimpleEntry<K, V> : JavaMapEntry<K, V> where K : notnu
     internal JavaSimpleEntry(K key, V value) : base(key, value, mutable: true) { }
 }
 
-internal sealed class JavaSimpleImmutableEntry<K, V> : JavaMapEntry<K, V> where K : notnull
-{
-    internal JavaSimpleImmutableEntry(K key, V value) : base(key, value, mutable: false) { }
-}
-
 internal interface JavaRemovableIterator
 {
     void MarkReturned();
@@ -1934,7 +1708,6 @@ public interface JavaIterator<out T>
 
 public interface JavaIterableContract<out T> : IEnumerable<T>
 {
-    JavaIterator<T> Iterator();
 }
 
 internal sealed class JavaIterableAdapter<T> : JavaIterableContract<T>
@@ -1953,31 +1726,11 @@ internal sealed class JavaIterableAdapter<T> : JavaIterableContract<T>
 
 public interface JavaListContract<T> : IList<T>
 {
-    int Size();
-    bool Contains(object? value);
-    JavaIterator<T> Iterator();
-    new bool Add(T value);
-    bool Remove(object? value);
-    T Get(int index);
-    T Set(int index, T value);
-    void Add(int index, T value);
-    T Remove(int index);
-    int IndexOf(object? value);
-    new void Clear();
 
 }
 
 public interface JavaMapContract<K, V> : IDictionary<K, V>
 {
-    int Size();
-    bool ContainsKey(object? key);
-    V Get(object? key);
-    V Put(K key, V value);
-    V Remove(object? key);
-    new void Clear();
-    ISet<K> KeySet();
-    new ICollection<V> Values();
-    ISet<JavaMapEntry<K, V>> EntrySet();
 
 }
 
@@ -2056,20 +1809,6 @@ public sealed class JavaListIterator<T> : JavaIterator<T>
         lastReturned = -1;
     }
 
-    public bool HasPrevious() => list is not null && cursor > 0;
-
-    public T Previous()
-    {
-        if (list is null || cursor <= 0)
-            throw new InvalidOperationException("Iterator has no previous element.");
-        cursor--;
-        lastReturned = cursor;
-        return list[cursor];
-    }
-
-    public int NextIndex() => cursor;
-    public int PreviousIndex() => cursor - 1;
-
     public void Set(T value)
     {
         if (list is null)
@@ -2080,51 +1819,11 @@ public sealed class JavaListIterator<T> : JavaIterator<T>
                 "Iterator.set() requires one preceding next() or previous() call.");
         list[lastReturned] = value;
     }
-
-    public void Add(T value)
-    {
-        if (list is null)
-            throw new NotSupportedException(
-                "This Java iterator does not expose mutable add semantics.");
-        list.Insert(cursor, value);
-        cursor++;
-        lastReturned = -1;
-    }
 }
 
 internal interface JavaReadOnlyAdapter
 {
     object MutableSource { get; }
-}
-
-internal sealed class JavaReadOnlyList<T> : IReadOnlyList<T>, JavaReadOnlyAdapter
-{
-    private readonly IList<T> values;
-
-    public JavaReadOnlyList(IList<T> values) => this.values = values;
-
-    object JavaReadOnlyAdapter.MutableSource => values;
-    public int Count => values.Count;
-    public T this[int index] => values[index];
-    public IEnumerator<T> GetEnumerator() => values.GetEnumerator();
-    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
-}
-
-internal sealed class JavaReadOnlyDictionary<K, V> : IReadOnlyDictionary<K, V>, JavaReadOnlyAdapter
-{
-    private readonly IDictionary<K, V> values;
-
-    public JavaReadOnlyDictionary(IDictionary<K, V> values) => this.values = values;
-
-    object JavaReadOnlyAdapter.MutableSource => values;
-    public int Count => values.Count;
-    public IEnumerable<K> Keys => values.Keys;
-    public IEnumerable<V> Values => values.Values;
-    public V this[K key] => values[key];
-    public bool ContainsKey(K key) => values.ContainsKey(key);
-    public bool TryGetValue(K key, out V value) => values.TryGetValue(key, out value!);
-    public IEnumerator<KeyValuePair<K, V>> GetEnumerator() => values.GetEnumerator();
-    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 
 internal sealed class JavaUnmodifiableDictionary<K, V> :
@@ -2155,35 +1854,6 @@ internal sealed class JavaUnmodifiableDictionary<K, V> :
     public void Clear() => throw new NotSupportedException();
     public bool Remove(K key) => throw new NotSupportedException();
     public bool Remove(KeyValuePair<K, V> item) => throw new NotSupportedException();
-}
-
-internal sealed class JavaReadOnlySet<T> : ISet<T>, JavaReadOnlyAdapter
-{
-    private readonly ISet<T> values;
-
-    public JavaReadOnlySet(ISet<T> values) => this.values = values;
-
-    object JavaReadOnlyAdapter.MutableSource => values;
-    public int Count => values.Count;
-    public bool Contains(T item) => values.Contains(item);
-    public bool IsProperSubsetOf(IEnumerable<T> other) => values.IsProperSubsetOf(other);
-    public bool IsProperSupersetOf(IEnumerable<T> other) => values.IsProperSupersetOf(other);
-    public bool IsSubsetOf(IEnumerable<T> other) => values.IsSubsetOf(other);
-    public bool IsSupersetOf(IEnumerable<T> other) => values.IsSupersetOf(other);
-    public bool Overlaps(IEnumerable<T> other) => values.Overlaps(other);
-    public bool SetEquals(IEnumerable<T> other) => values.SetEquals(other);
-    bool ISet<T>.Add(T item) => throw new NotSupportedException();
-    void ICollection<T>.Add(T item) => throw new NotSupportedException();
-    public void ExceptWith(IEnumerable<T> other) => throw new NotSupportedException();
-    public void IntersectWith(IEnumerable<T> other) => throw new NotSupportedException();
-    public void SymmetricExceptWith(IEnumerable<T> other) => throw new NotSupportedException();
-    public void UnionWith(IEnumerable<T> other) => throw new NotSupportedException();
-    public void Clear() => throw new NotSupportedException();
-    public bool IsReadOnly => true;
-    public bool Remove(T item) => throw new NotSupportedException();
-    public void CopyTo(T[] array, int arrayIndex) => values.CopyTo(array, arrayIndex);
-    public IEnumerator<T> GetEnumerator() => values.GetEnumerator();
-    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 
 internal sealed class JavaUnmodifiableSet<T> : ISet<T>
@@ -3039,11 +2709,9 @@ internal sealed class JavaStringTokenizer
 public sealed class JavaDeque<T> : ICollection<T>
 {
     private readonly LinkedList<T> values = new();
-    private readonly bool allowNull;
     internal JavaDeque()
     {
     }
-    internal JavaDeque(bool allowNull) => this.allowNull = allowNull;
     internal JavaDeque(int initialCapacity)
     {
         if (initialCapacity < 0) throw new ArgumentException("Initial capacity must not be negative.");
@@ -3067,22 +2735,14 @@ public sealed class JavaDeque<T> : ICollection<T>
     internal void Push(T value) => AddFirst(value);
     internal void AddLast(T value)
     {
-        if (!allowNull && value is null) throw new NullReferenceException();
+        if (value is null) throw new NullReferenceException();
         values.AddLast(value);
-    }
-    internal bool Offer(T value)
-    {
-        AddLast(value);
-        return true;
     }
     internal void AddFirst(T value)
     {
-        if (!allowNull && value is null) throw new NullReferenceException();
+        if (value is null) throw new NullReferenceException();
         values.AddFirst(value);
     }
-    internal bool IsEmpty() => values.Count == 0;
-    internal JavaIterator<T> DescendingIterator() =>
-        JavaCompat.Iterator(values.Reverse());
     public int Count => values.Count;
     public bool IsReadOnly => false;
     public void Add(T item) => AddLast(item);
@@ -3192,8 +2852,6 @@ public class JavaLinkedHashMap<K, V> :
 
     public JavaLinkedHashMap() : this(0, 0.75f, false) { }
     public JavaLinkedHashMap(int initialCapacity) : this(initialCapacity, 0.75f, false) { }
-    public JavaLinkedHashMap(int initialCapacity, float loadFactor)
-        : this(initialCapacity, loadFactor, false) { }
     public JavaLinkedHashMap(int initialCapacity, float loadFactor, bool accessOrder)
     {
         if (initialCapacity < 0) throw new ArgumentOutOfRangeException(nameof(initialCapacity));
@@ -3308,8 +2966,6 @@ public class JavaLinkedHashMap<K, V> :
             TryGetValue(typed, out var value) ? value : null;
         set => Put(RequireKey(key), RequireValue(value));
     }
-
-    public int Size() => Count;
 
     internal V Get(K key)
     {
@@ -3480,19 +3136,6 @@ public class JavaLinkedHashMap<K, V> :
     {
         var entry = Find(key);
         if (entry is null) return false;
-        RemoveEntry(entry);
-        return true;
-    }
-
-    public bool Remove(K key, out V value)
-    {
-        var entry = Find(key);
-        if (entry is null)
-        {
-            value = default!;
-            return false;
-        }
-        value = entry.Stored;
         RemoveEntry(entry);
         return true;
     }
@@ -3753,7 +3396,6 @@ sealed class JavaLinkedList<T> : IList<T>
     public int Count => values.Count;
     public bool IsReadOnly => false;
     public void Add(T item) => values.Add(item);
-    public void AddFirst(T item) => values.Insert(0, item);
     public void Clear() => values.Clear();
     public bool Contains(T item) => values.Contains(item);
     public void CopyTo(T[] array, int arrayIndex) => values.CopyTo(array, arrayIndex);
@@ -3794,119 +3436,6 @@ sealed class JavaLinkedList<T> : IList<T>
         public void Reset() => throw new NotSupportedException();
         public void Dispose() { }
     }
-}
-
-internal sealed class JavaResourceBundle
-{
-    private readonly IReadOnlyDictionary<string, string> resources;
-
-    internal JavaResourceBundle(string baseName, CultureInfo locale)
-    {
-        _ = locale;
-        var resourceName = baseName + ".properties";
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(resourceName)
-            ?? throw new MissingManifestResourceException(resourceName);
-        resources = ReadProperties(stream);
-    }
-
-    internal string GetString(string name) =>
-        resources.TryGetValue(name, out var value) ? value : throw new MissingManifestResourceException(name);
-
-    private static IReadOnlyDictionary<string, string> ReadProperties(Stream stream)
-    {
-        var result = new Dictionary<string, string>(StringComparer.Ordinal);
-        using var reader = new StreamReader(stream, Encoding.GetEncoding(28591), false, 1024, leaveOpen: true);
-        var logicalLine = new StringBuilder();
-        var continued = false;
-
-        while (reader.ReadLine() is { } physicalLine)
-        {
-            if (continued) physicalLine = physicalLine.TrimStart(' ', '\t', '\f');
-            logicalLine.Append(physicalLine);
-            var slashCount = 0;
-            for (var index = logicalLine.Length - 1; index >= 0 && logicalLine[index] == '\\'; index--) slashCount++;
-            if (slashCount % 2 == 1)
-            {
-                logicalLine.Length--;
-                continued = true;
-                continue;
-            }
-
-            AddProperty(result, logicalLine.ToString());
-            logicalLine.Clear();
-            continued = false;
-        }
-
-        if (logicalLine.Length > 0) AddProperty(result, logicalLine.ToString());
-        return result;
-    }
-
-    private static void AddProperty(IDictionary<string, string> properties, string line)
-    {
-        var start = 0;
-        while (start < line.Length && char.IsWhiteSpace(line[start])) start++;
-        if (start == line.Length || line[start] is '#' or '!') return;
-
-        var escaped = false;
-        var keyEnd = start;
-        while (keyEnd < line.Length)
-        {
-            var current = line[keyEnd];
-            if (!escaped && (current is '=' or ':' || char.IsWhiteSpace(current))) break;
-            if (current == '\\' && !escaped) escaped = true;
-            else escaped = false;
-            keyEnd++;
-        }
-
-        var valueStart = keyEnd;
-        while (valueStart < line.Length && char.IsWhiteSpace(line[valueStart])) valueStart++;
-        if (valueStart < line.Length && line[valueStart] is '=' or ':') valueStart++;
-        while (valueStart < line.Length && char.IsWhiteSpace(line[valueStart])) valueStart++;
-
-        properties[Unescape(line[start..keyEnd])] = Unescape(line[valueStart..]);
-    }
-
-    private static string Unescape(string value)
-    {
-        var result = new StringBuilder(value.Length);
-        for (var index = 0; index < value.Length; index++)
-        {
-            if (value[index] != '\\' || index + 1 == value.Length)
-            {
-                result.Append(value[index]);
-                continue;
-            }
-
-            var escaped = value[++index];
-            switch (escaped)
-            {
-                case 't': result.Append('\t'); break;
-                case 'n': result.Append('\n'); break;
-                case 'r': result.Append('\r'); break;
-                case 'f': result.Append('\f'); break;
-                case 'u':
-                    if (index + 4 >= value.Length)
-                        throw new FormatException("Incomplete Unicode escape in Java properties resource");
-                    result.Append((char)Convert.ToInt32(value.Substring(index + 1, 4), 16));
-                    index += 4;
-                    break;
-                default: result.Append(escaped); break;
-            }
-        }
-        return result.ToString();
-    }
-}
-
-internal sealed class JavaCollector
-{
-    private readonly Func<IEnumerable<object?>, object> collector;
-    internal JavaCollector(Func<IEnumerable<object?>, object> collector) => this.collector = collector;
-    internal object Collect(IEnumerable<object?> values) => collector(values);
-}
-
-internal sealed class JavaArrayList<T> : Collection<T>
-{
-    internal JavaArrayList(IList<T> values) : base(values) { }
 }
 
 public sealed class JavaStream<T> : IEnumerable<T>, IDisposable
@@ -3979,13 +3508,6 @@ internal sealed class JavaSubList<T> : IList<T>
 
 internal static partial class JavaCompat
 {
-    private sealed class ReadOnlyAdapterCache
-    {
-        internal Dictionary<Type, object> Values { get; } = new();
-    }
-
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, ReadOnlyAdapterCache>
-        ReadOnlyAdapters = new();
 
     internal static JavaIterator<T> Iterator<T>(IEnumerable<T> values) =>
         new JavaListIterator<T>(values);
@@ -4001,25 +3523,8 @@ internal static partial class JavaCompat
         int index = 0) =>
         new(values, index);
 
-    internal static JavaListIterator<T> ListIterator<T>(
-        IEnumerable<T> values,
-        int index) =>
-        new(values.ToList(), index);
-
     internal static JavaIterator<T> EmptyJavaIterator<T>() =>
         new JavaListIterator<T>(Array.Empty<T>());
-
-    private static object ReadOnlyAdapter(Type targetType, object source, Func<object> create)
-    {
-        var cache = ReadOnlyAdapters.GetOrCreateValue(source);
-        lock (cache.Values)
-        {
-            if (cache.Values.TryGetValue(targetType, out var existing)) return existing;
-            var adapter = create();
-            cache.Values.Add(targetType, adapter);
-            return adapter;
-        }
-    }
 
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IEnumerator, IteratorState>
         IteratorStates = new();
@@ -4048,8 +3553,6 @@ internal static partial class JavaCompat
 
     internal static void ArrayCopy(object source, int sourceIndex, object destination, int destinationIndex, int length) =>
         Array.Copy((Array)source, sourceIndex, (Array)destination, destinationIndex, length);
-
-    internal static T[] ArrayCopy<T>(T[] source, int length, Type? _) => CopyOf(source, length);
 
     // Byte arrays (COSName keys among them) compare as spans, without LINQ.
     internal static bool ArrayEquals(byte[]? left, byte[]? right) =>
@@ -4080,18 +3583,9 @@ internal static partial class JavaCompat
         }
         return changed;
     }
-    internal static bool RemoveIf<T>(ICollection<T> collection, Func<T, bool> predicate)
-    {
-        var removed = false;
-        foreach (var value in collection.Where(predicate).ToList())
-            removed |= collection.Remove(value);
-        return removed;
-    }
 
     internal static int CollectionCount<T>(IEnumerable<T> collection) => collection.Count();
     internal static bool CollectionIsEmpty<T>(IEnumerable<T> collection) => !collection.Any();
-    internal static int CollectionCount(IEnumerable collection) => collection.Cast<object?>().Count();
-    internal static bool CollectionIsEmpty(IEnumerable collection) => !collection.Cast<object?>().Any();
     internal static bool CollectionContains<T>(IEnumerable<T> collection, object? value) =>
         TryMapKey(value, out T typed) && collection.Contains(typed);
     internal static bool CollectionRemove<T>(ICollection<T> collection, object? value) =>
@@ -4121,35 +3615,6 @@ internal static partial class JavaCompat
         return changed;
     }
 
-    internal static IList<T> Mutable<T>(IList<T> values) => new List<T>(values);
-    internal static ISet<T> Mutable<T>(ISet<T> values) =>
-        new HashSet<T>(values, new JavaEqualityComparer<T>());
-    internal static IDictionary<K, V> Mutable<K, V>(IDictionary<K, V> values) where K : notnull =>
-        new Dictionary<K, V>(values);
-    internal static IList<T> Assoc<T>(IList<T> values, int index, T value)
-    {
-        var result = new List<T>(values);
-        result[index] = value;
-        return result;
-    }
-    internal static IDictionary<K, V> Assoc<K, V>(IDictionary<K, V> values, K key, V value) where K : notnull
-    {
-        var result = new Dictionary<K, V>(values) { [key] = value };
-        return result;
-    }
-    internal static IDictionary<K, V> Without<K, V>(IDictionary<K, V> values, K key) where K : notnull
-    {
-        var result = new Dictionary<K, V>(values);
-        result.Remove(key);
-        return result;
-    }
-    internal static ISet<T> Without<T>(ISet<T> values, T value)
-    {
-        var result = new HashSet<T>(values, new JavaEqualityComparer<T>());
-        result.Remove(value);
-        return result;
-    }
-
     internal static bool TryMapKey<K>(object? key, out K typed)
     {
         if (key is K value)
@@ -4168,18 +3633,11 @@ internal static partial class JavaCompat
 
     internal static bool MapContainsKey<K, V>(IDictionary<K, V> map, object? key) where K : notnull =>
         TryMapKey(key, out K typed) && map.ContainsKey(typed);
-    internal static bool MapContainsKey<K, V>(IReadOnlyDictionary<K, V> map, object? key) where K : notnull =>
-        TryMapKey(key, out K typed) && map.ContainsKey(typed);
 
     internal static ISet<JavaMapEntry<K, V>> MapEntrySet<K, V>(IDictionary<K, V> map) where K : notnull =>
         new JavaMapEntrySet<K, V>(map);
-    internal static ISet<JavaMapEntry<K, V>> MapEntrySet<K, V>(SortedDictionary<K, V> map) where K : notnull =>
-        new JavaMapEntrySet<K, V>(map);
-    internal static IEnumerable<KeyValuePair<K, V>> MapEntrySet<K, V>(IReadOnlyDictionary<K, V> map)
-        where K : notnull => map;
 
     internal static bool MapIsEmpty<K, V>(IDictionary<K, V> map) where K : notnull => map.Count == 0;
-    internal static bool MapIsEmpty<K, V>(IReadOnlyDictionary<K, V> map) where K : notnull => map.Count == 0;
     internal static K SortedFirstKey<K, V>(IDictionary<K, V> map) where K : notnull =>
         map.Keys.First();
     internal static K SortedLastKey<K, V>(IDictionary<K, V> map) where K : notnull =>
@@ -4216,15 +3674,8 @@ internal static partial class JavaCompat
         map is JavaLinkedHashMap<K, V> linked
             ? linked.KeySet()
             : new JavaMapKeySet<K, V>(map);
-    internal static ISet<K> MapKeySet<K, V>(SortedDictionary<K, V> map) where K : notnull =>
-        new JavaMapKeySet<K, V>(map);
-    internal static ISet<K> MapKeySet<K, V>(IReadOnlyDictionary<K, V> map) where K : notnull =>
-        new HashSet<K>(map.Keys, new JavaEqualityComparer<K>());
     internal static int MapCount<K, V>(IDictionary<K, V> map) where K : notnull => map.Count;
-    internal static int MapCount<K, V>(IReadOnlyDictionary<K, V> map) where K : notnull => map.Count;
     internal static bool MapContainsValue<K, V>(IDictionary<K, V> map, object? value) where K : notnull =>
-        TryMapKey(value, out V typed) && map.Values.Contains(typed);
-    internal static bool MapContainsValue<K, V>(IReadOnlyDictionary<K, V> map, object? value) where K : notnull =>
         TryMapKey(value, out V typed) && map.Values.Contains(typed);
     internal static V MapRemove<K, V>(IDictionary<K, V> map, object? key) where K : notnull
     {
@@ -4267,8 +3718,6 @@ internal static partial class JavaCompat
         map is JavaLinkedHashMap<K, V> linked
             ? linked.GetOrDefault(key, fallback)
             : map.TryGetValue(key, out var value) ? value : fallback;
-    internal static V MapGetOrDefault<K, V>(IReadOnlyDictionary<K, V> map, K key, V fallback) where K : notnull =>
-        map.TryGetValue(key, out var value) ? value : fallback;
     internal static V MapPutIfAbsent<K, V>(IDictionary<K, V> map, K key, V value) where K : notnull
     {
         if (map is ConcurrentDictionary<K, V> concurrent)
@@ -4300,21 +3749,8 @@ internal static partial class JavaCompat
     internal static V MapGet<K, V>(ConcurrentDictionary<K, V> map, object? key)
         where K : notnull =>
         key is K typed && map.TryGetValue(typed, out var value) ? value : default!;
-    internal static V MapGet<K, V>(IReadOnlyDictionary<K, V> map, object? key) where K : notnull =>
-        TryMapKey(key, out K typed) && typed is not null &&
-        map.TryGetValue(typed, out var value) ? value : default!;
 
     internal static V? MapGetNullable<K, V>(IDictionary<K, V> map, object? key)
-        where K : notnull
-        where V : struct =>
-        TryMapKey(key, out K typed) && typed is not null &&
-        map.TryGetValue(typed, out var value) ? value : null;
-    internal static V? MapGetNullable<K, V>(SortedDictionary<K, V> map, object? key)
-        where K : notnull
-        where V : struct =>
-        TryMapKey(key, out K typed) && typed is not null &&
-        map.TryGetValue(typed, out var value) ? value : null;
-    internal static V? MapGetNullable<K, V>(IReadOnlyDictionary<K, V> map, object? key)
         where K : notnull
         where V : struct =>
         TryMapKey(key, out K typed) && typed is not null &&
@@ -4328,42 +3764,16 @@ internal static partial class JavaCompat
         return previous;
     }
 
-    internal static JavaMapEntry<K, V> MapEntry<K, V>(K key, V value) where K : notnull => new(key, value);
-
-    internal static IDictionary<K, V> MapOfEntries<K, V>(params JavaMapEntry<K, V>[] entries) where K : notnull =>
-        entries.ToDictionary(entry => entry.Key, entry => entry.Value);
-    internal static IDictionary<K, V> MapOf<K, V>(params object[] values) where K : notnull
-    {
-        var result = new Dictionary<K, V>();
-        for (var index = 0; index < values.Length; index += 2)
-            result[(K)values[index]] = (V)values[index + 1];
-        return result;
-    }
-
     internal static ReadOnlyCollection<T> ListOf<T>(params T[] values) => new(values);
 
     internal static IList<T> AsList<T>(params T[] values) => values;
-
-    internal static HashSet<T> SetOf<T>(params T[] values) =>
-        new(values, new JavaEqualityComparer<T>());
     internal static HashSet<T> SetOfValues<T>(IEnumerable<T> values) =>
         new(values, new JavaEqualityComparer<T>());
     internal static ISet<T> EnumSetNoneOf<T>(Type _) => new HashSet<T>();
-    internal static ISet<T> EnumSetAllOf<T>(Type type) =>
-        new HashSet<T>(type.GetFields(BindingFlags.Public | BindingFlags.Static)
-            .Where(field => type.IsAssignableFrom(field.FieldType))
-            .Select(field => (T)field.GetValue(null)!));
     internal static ISet<T> EnumSetOf<T>(params T[] values) => new HashSet<T>(values);
-    internal static ISet<T> EnumSetCopyOf<T>(IEnumerable<T> values) => new HashSet<T>(values);
 
     internal static ReadOnlyCollection<T> UnmodifiableList<T>(IEnumerable<T> values) =>
         new(values is IList<T> list ? list : values.ToList());
-    internal static ReadOnlyCollection<T> ListCopyOf<T>(IEnumerable<T> values)
-    {
-        var copy = values.ToList();
-        if (copy.Any(value => value is null)) throw new NullReferenceException();
-        return new(copy);
-    }
     internal static ISet<T> UnmodifiableSet<T>(ISet<T> values) =>
         new JavaUnmodifiableSet<T>(values);
     internal static ISet<T> EmptySet<T>() =>
@@ -4391,12 +3801,6 @@ internal static partial class JavaCompat
         IList<T> typed and not Array => typed,
         _ => ((IEnumerable)values).Cast<object?>().Select(value => (T)value!).ToList(),
     };
-    internal static ICollection<T> CastCollection<T>(object? values)
-    {
-        if (values is null) return null!;
-        if (values is ICollection<T> typed) return typed;
-        return ((IEnumerable)values).Cast<object?>().Select(value => (T)value!).ToList();
-    }
     internal static IDictionary<TKey, TValue> CastDictionary<TKey, TValue>(object? values)
         where TKey : notnull
     {
@@ -4410,20 +3814,6 @@ internal static partial class JavaCompat
             var value = type.GetProperty("Value")!.GetValue(entry);
             result.Add((TKey)ConvertCastValue(typeof(TKey), key)!,
                 (TValue)ConvertCastValue(typeof(TValue), value)!);
-        }
-        return result;
-    }
-    internal static IDictionary CastRawDictionary(object? values)
-    {
-        if (values is null) return null!;
-        if (values is IDictionary dictionary) return dictionary;
-        var result = new Dictionary<object, object>();
-        foreach (var entry in (IEnumerable)values)
-        {
-            var type = entry!.GetType();
-            var key = type.GetProperty("Key")!.GetValue(entry);
-            var value = type.GetProperty("Value")!.GetValue(entry);
-            result.Add(key!, value!);
         }
         return result;
     }
@@ -4449,12 +3839,6 @@ internal static partial class JavaCompat
         if (arguments.Length == 1 && arguments[0] is IEnumerable<KeyValuePair<TKey, TValue>> values)
             return new JavaLinkedHashMap<TKey, TValue>(values);
         throw new ArgumentException("Unsupported Java HashMap constructor arguments.");
-    }
-
-    internal static SortedDictionary<TKey, TValue> NewSortedDictionary<TKey, TValue>()
-        where TKey : notnull
-    {
-        return new SortedDictionary<TKey, TValue>(Comparer<TKey>.Create(JavaCompare));
     }
 
     internal static SortedSet<T> NewSortedSet<T>() =>
@@ -4512,12 +3896,7 @@ internal static partial class JavaCompat
     {
         for (var index = fromIndex; index < toIndex; index++) values[index] = value;
     }
-    internal static T[] EmptyArray<T>() => Array.Empty<T>();
-
-    internal static T[] SingleElementArray<T>(T value) => new[] { value };
-    internal static IEnumerator<T> EmptyIterator<T>() => Enumerable.Empty<T>().GetEnumerator();
     internal static string ArrayString(Array value) => string.Join(", ", value.Cast<object?>().Select(StringValueOf));
-    internal static string ArrayString<T>(T[] value) => ArrayString((Array)value);
     internal static string ArrayToString(Array value) => "[" + ArrayString(value) + "]";
     internal static string DeepArrayString(Array value) =>
         "[" + string.Join(", ", value.Cast<object?>().Select(item =>
@@ -4525,35 +3904,6 @@ internal static partial class JavaCompat
     internal static int BinarySearch(int[] values, int value) => Array.BinarySearch(values, value);
     internal static int BinarySearch<T>(T[] values, T value, IComparer<T> comparer) =>
         Array.BinarySearch(values, value, comparer);
-    internal static int BinarySearch<T>(T[] values, T value, Comparison<T> comparison) =>
-        Array.BinarySearch(values, value, Comparer<T>.Create(comparison));
-    internal static string IndentSpace(int count) => new(' ', Math.Max(0, count));
-    internal static T[] InsertIntoArrayAt<T>(T value, T[] source, int index, Type? _) =>
-        SpliceIntoArrayAt(value, source, index, null);
-    internal static T[] SpliceIntoArrayAt<T>(T value, T[] source, int index, Type? _)
-    {
-        var result = new T[source.Length + 1];
-        Array.Copy(source, 0, result, 0, index);
-        result[index] = value;
-        Array.Copy(source, index, result, index + 1, source.Length - index);
-        return result;
-    }
-    internal static T[] SpliceIntoArrayAt<T>(T[] values, T[] source, int index, Type? _)
-    {
-        var result = new T[source.Length + values.Length];
-        Array.Copy(source, 0, result, 0, index);
-        Array.Copy(values, 0, result, index, values.Length);
-        Array.Copy(source, index, result, index + values.Length, source.Length - index);
-        return result;
-    }
-    internal static T[] ReplaceInArrayAt<T>(T value, T[] source, int index, Type? _)
-    {
-        var result = (T[])source.Clone();
-        result[index] = value;
-        return result;
-    }
-
-    internal static int ListCount<T>(IEnumerable<T> values) => values.Count();
 
     internal static bool ListIsEmpty<T>(IEnumerable<T> values) => !values.Any();
 
@@ -5089,8 +4439,6 @@ internal static partial class JavaCompat
             if (Equals(values[index], value)) return index;
         return -1;
     }
-    internal static IEnumerator<T> ReverseIterator<T>(IEnumerable<T> values, int index) =>
-        values.Take(index).Reverse().GetEnumerator();
 
     internal static bool IteratorHasNext(IEnumerator iterator)
     {
@@ -5118,18 +4466,13 @@ internal static partial class JavaCompat
         if (iterator is JavaRemovableIterator removable) removable.MarkReturned();
         return iterator.Current;
     }
-
-    internal static long IteratorNextLong(IEnumerator<long> iterator) => IteratorNext(iterator);
     internal static void IteratorRemove(IEnumerator iterator)
     {
         if (iterator is not JavaRemovableIterator removable)
             throw new NotSupportedException("This translated Java iterator does not support remove().");
         removable.Remove();
     }
-
-    internal static T DequeGetFirst<T>(JavaDeque<T> deque) => deque.GetFirst();
     internal static T DequePeek<T>(JavaDeque<T> deque) => deque.Peek()!;
-    internal static T DequePop<T>(JavaDeque<T> deque) => deque.Pop();
     internal static void DequePush<T>(JavaDeque<T> deque, T value) => deque.Push(value);
 
     internal new static bool Equals(object? left, object? right)
@@ -5160,27 +4503,6 @@ internal static partial class JavaCompat
                 return right is IDictionary rightMap && MapsEqual(leftMap, rightMap);
         }
         return left.Equals(right);
-    }
-
-    internal static bool DeepEquals(object? left, object? right)
-    {
-        if (ReferenceEquals(left, right)) return true;
-        if (left is not Array leftArray || right is not Array rightArray)
-            return left is not Array && right is not Array && Equals(left, right);
-        if (leftArray.Rank != 1 || rightArray.Rank != 1) return false;
-        if (leftArray.Length != rightArray.Length) return false;
-        var leftElement = leftArray.GetType().GetElementType()!;
-        var rightElement = rightArray.GetType().GetElementType()!;
-        var primitiveElements = leftElement.IsValueType || rightElement.IsValueType;
-        if (primitiveElements && leftElement != rightElement) return false;
-        for (var index = 0; index < leftArray.Length; index++)
-        {
-            var equal = primitiveElements
-                ? object.Equals(leftArray.GetValue(index), rightArray.GetValue(index))
-                : DeepEquals(leftArray.GetValue(index), rightArray.GetValue(index));
-            if (!equal) return false;
-        }
-        return true;
     }
 
     internal static int Hash(params object?[] values)
@@ -5378,8 +4700,6 @@ internal static partial class JavaCompat
     private static bool IsJavaSet(object value) =>
         (CollectionKindOf(value) & JavaCollectionKind.Set) != 0;
 
-    internal static bool IsSet(object? value) => value is not null && IsJavaSet(value);
-
     private static bool ListsEqual(IEnumerable left, IEnumerable right)
     {
         var leftEnumerator = left.GetEnumerator();
@@ -5540,90 +4860,16 @@ internal static partial class JavaCompat
                UriEscapedEquals(UriRawUserInfo(left), UriRawUserInfo(right));
     }
 
-    internal static JavaResourceBundle GetResourceBundle(string baseName, CultureInfo locale) => new(baseName, locale);
-
-    internal static string GetResourceString(JavaResourceBundle bundle, string name) => bundle.GetString(name);
-
-    internal static JavaCollector Joining(string delimiter) =>
-        new(values => string.Join(delimiter, values.Select(JavaString)));
-
-    internal static JavaCollector Joining(string delimiter, string prefix, string suffix) =>
-        new(values => prefix + string.Join(delimiter, values.Select(JavaString)) + suffix);
-
-    internal static bool All(IEnumerable<int> values, Predicate<int> predicate) => values.All(value => predicate(value));
-
-    internal static IEnumerable<T> Skip<T>(IEnumerable<T> values, long count) => values.Skip(checked((int)count));
-
-    internal static dynamic Collect<T>(IEnumerable<T> values, JavaCollector collector) => collector.Collect(values.Cast<object?>());
-
-    internal static JavaCollector ToMap<T, K, V>(Func<T, K> keySelector, Func<T, V> valueSelector)
-        where K : notnull =>
-        new(values => values.Cast<T>().ToDictionary(keySelector, valueSelector));
-
     internal static IEnumerable<TResult> Map<T, TResult>(IEnumerable<T> values, Func<T, TResult> mapper) => values.Select(mapper);
     internal static IEnumerable<long> MapToLong<T>(IEnumerable<T> values, JavaToLongFunction<T> mapper) =>
         values.Select(value => mapper(value));
-    internal static long Sum(IEnumerable<long> values) => values.Sum();
-    internal static IEnumerable<T> Filter<T>(IEnumerable<T> values, Func<T, bool> predicate) => values.Where(predicate);
-    internal static IEnumerable<T> Sorted<T>(IEnumerable<T> values) =>
-        MergeSorted(values, Comparer<T>.Create(JavaCompare));
-    internal static IEnumerable<T> Sorted<T>(IEnumerable<T> values, IComparer<T> comparer) => MergeSorted(values, comparer);
     internal static IEnumerable<T> Sorted<T>(IEnumerable<T> values, Comparison<T> comparison) =>
         MergeSorted(values, Comparer<T>.Create(comparison));
-    internal static IComparer<T> NaturalOrder<T>() =>
-        Comparer<T>.Create(JavaCompare);
-    internal static Comparison<T> ToComparison<T>(IComparer<T> comparer) =>
-        comparer.Compare;
-    internal static Comparison<T> ToComparison<T>(Comparison<T> comparison) =>
-        comparison;
     internal static int ComparatorCompare<T>(
         IComparer<T> comparer,
         T left,
         T right) =>
         comparer.Compare(left, right);
-    internal static int ComparatorCompare<T>(
-        Comparison<T> comparison,
-        T left,
-        T right) =>
-        comparison(left, right);
-    internal static IComparer<T> ComparingInt<T>(Func<T, int> selector) =>
-        Comparer<T>.Create((left, right) => selector(left).CompareTo(selector(right)));
-    internal static IComparer<T> Comparing<T>(Func<T, IComparable> selector) =>
-        Comparer<T>.Create((left, right) => selector(left).CompareTo(selector(right)));
-    internal static IComparer<T> ThenComparingInt<T>(
-        IComparer<T> first,
-        Func<T, int> selector) =>
-        ThenComparing(first, ComparingInt(selector));
-    internal static IComparer<T> ThenComparing<T>(IComparer<T> first, IComparer<T> second) =>
-        Comparer<T>.Create(
-            (left, right) =>
-            {
-                var result = first.Compare(left, right);
-                return result != 0 ? result : second.Compare(left, right);
-            });
-    internal static IComparer<T> ThenComparing<T>(
-        IComparer<T> first,
-        Comparison<T> second) =>
-        ThenComparing(first, Comparer<T>.Create(second));
-    internal static Comparison<T> ThenComparingInt<T>(
-        Comparison<T> first,
-        Func<T, int> selector) =>
-        ThenComparing(first, ToComparison(ComparingInt(selector)));
-    internal static Comparison<T> ThenComparing<T>(
-        Comparison<T> first,
-        IComparer<T> second) =>
-        ThenComparing(first, second.Compare);
-    internal static Comparison<T> ThenComparing<T>(
-        Comparison<T> first,
-        Comparison<T> second) =>
-        (left, right) =>
-        {
-            var result = first(left, right);
-            return result != 0 ? result : second(left, right);
-        };
-    internal static Comparison<T> ReverseComparison<T>(Comparison<T> comparison) =>
-        (left, right) => comparison(right, left);
-    internal static T[] ToArray<T>(IEnumerable<T> values) => values.ToArray();
     internal static object[] ToObjectArray(System.Collections.IEnumerable values) =>
         values.Cast<object?>().ToArray()!;
     internal static TTarget[] CollectionToArray<TSource, TTarget>(
@@ -5635,149 +4881,15 @@ internal static partial class JavaCompat
         if (target.Length > source.Length) target[source.Length] = default!;
         return target;
     }
-    internal static TTarget[] CollectionToArray<TSource, TTarget>(
-        IEnumerable<TSource> values, Func<int, TTarget[]> generator) =>
-        CollectionToArray(values, generator(0));
     internal static ICollection<object> CastObjects(System.Collections.IEnumerable values) =>
         values is null ? null! : values.Cast<object>().ToList();
     internal static T CastReference<T>(object? value) => (T)value!;
     internal static IComparer<object> EraseComparer<T>(IComparer<T> comparer) =>
         Comparer<object>.Create(
             (left, right) => comparer.Compare((T)left, (T)right));
-    internal static T[] ToArrayLoose<T>(System.Collections.IEnumerable values) =>
-        values.Cast<object?>().Select(value => (T)value!).ToArray();
     internal static IList<T> ToListValues<T>(IEnumerable<T> values) => values is null ? null! : values.ToList();
     internal static IReadOnlyList<T> ToReadOnlyList<T>(IEnumerable<T> values) =>
         values as IReadOnlyList<T> ?? values.ToList();
-    internal static IReadOnlyCollection<T> ToReadOnlyCollection<T>(IEnumerable<T> values) =>
-        values as IReadOnlyCollection<T> ?? values.ToList();
-    internal static ISet<T> ToReadOnlySet<T>(IEnumerable<T> values) =>
-        values as ISet<T> ?? new HashSet<T>(values);
-    internal static IReadOnlyDictionary<K, V> ToReadOnlyDictionary<K, V>(
-        IEnumerable<KeyValuePair<K, V>> values) where K : notnull =>
-        values as IReadOnlyDictionary<K, V> ??
-        values.ToDictionary(entry => entry.Key, entry => entry.Value);
-    internal static T ToReadOnly<T>(object? value) =>
-        (T)ToReadOnlyValue(typeof(T), value)!;
-    private static object? ToReadOnlyValue(Type targetType, object? value)
-    {
-        if (value is null || !targetType.IsGenericType) return value;
-        if (value is JavaReadOnlyAdapter && targetType.IsInstanceOfType(value)) return value;
-
-        var definition = targetType.GetGenericTypeDefinition();
-        var arguments = targetType.GetGenericArguments();
-        if (definition == typeof(IReadOnlyList<>) ||
-            definition == typeof(IReadOnlyCollection<>))
-        {
-            var mutableType = typeof(IList<>).MakeGenericType(arguments[0]);
-            object result = value;
-            if (!mutableType.IsInstanceOfType(value))
-            {
-                var transformed = (IList)Activator.CreateInstance(
-                    typeof(List<>).MakeGenericType(arguments[0]))!;
-                foreach (var item in (IEnumerable)value)
-                    transformed.Add(ToReadOnlyValue(arguments[0], item));
-                result = transformed;
-            }
-            return ReadOnlyAdapter(targetType, value, () => Activator.CreateInstance(
-                typeof(JavaReadOnlyList<>).MakeGenericType(arguments[0]), result)!);
-        }
-
-        if (definition == typeof(ISet<>))
-        {
-            var mutableType = typeof(ISet<>).MakeGenericType(arguments[0]);
-            object result = value;
-            if (!mutableType.IsInstanceOfType(value))
-            {
-                result = Activator.CreateInstance(typeof(HashSet<>).MakeGenericType(arguments[0]))!;
-                var add = result.GetType().GetMethod("Add", arguments)!;
-                foreach (var item in (IEnumerable)value)
-                    add.Invoke(result, new[] { ToReadOnlyValue(arguments[0], item) });
-            }
-            return ReadOnlyAdapter(targetType, value, () => Activator.CreateInstance(
-                typeof(JavaReadOnlySet<>).MakeGenericType(arguments[0]), result)!);
-        }
-
-        if (definition == typeof(IReadOnlyDictionary<,>))
-        {
-            var mutableType = typeof(IDictionary<,>).MakeGenericType(arguments);
-            object result = value;
-            if (!mutableType.IsInstanceOfType(value))
-            {
-                result = Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(arguments))!;
-                var add = result.GetType().GetMethod("Add", arguments)!;
-                foreach (var entry in (IEnumerable)value)
-                {
-                    var entryType = entry.GetType();
-                    var key = entryType.GetProperty("Key")!.GetValue(entry);
-                    var item = entryType.GetProperty("Value")!.GetValue(entry);
-                    add.Invoke(result, new[]
-                    {
-                        ToReadOnlyValue(arguments[0], key),
-                        ToReadOnlyValue(arguments[1], item)
-                    });
-                }
-            }
-            return ReadOnlyAdapter(targetType, value, () => Activator.CreateInstance(
-                typeof(JavaReadOnlyDictionary<,>).MakeGenericType(arguments), result)!);
-        }
-
-        return value;
-    }
-    internal static T ToMutable<T>(object? value) =>
-        (T)ToMutableValue(typeof(T), value)!;
-    private static object? ToMutableValue(Type targetType, object? value)
-    {
-        if (value is JavaReadOnlyAdapter adapter &&
-            targetType.IsInstanceOfType(adapter.MutableSource))
-            return adapter.MutableSource;
-        // Arrays satisfy IList<T> in .NET but Java arrays are not Lists: retaining one here
-        // breaks Java List structural equality and hashing for public read-only inputs.
-        if (value is null || (value is not Array && targetType.IsInstanceOfType(value))) return value;
-        if (!targetType.IsGenericType) return value;
-
-        var definition = targetType.GetGenericTypeDefinition();
-        var arguments = targetType.GetGenericArguments();
-        if (definition == typeof(IList<>) || definition == typeof(ICollection<>))
-        {
-            var result = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(arguments[0]))!;
-            foreach (var item in (IEnumerable)value)
-                result.Add(ToMutableValue(arguments[0], item));
-            return result;
-        }
-
-        if (definition == typeof(ISet<>))
-        {
-            var result = Activator.CreateInstance(typeof(HashSet<>).MakeGenericType(arguments[0]))!;
-            var add = result.GetType().GetMethod("Add", arguments)!;
-            foreach (var item in (IEnumerable)value)
-                add.Invoke(result, new[] { ToMutableValue(arguments[0], item) });
-            return result;
-        }
-
-        if (definition == typeof(IDictionary<,>))
-        {
-            var result = Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(arguments))!;
-            var add = result.GetType().GetMethod("Add", arguments)!;
-            foreach (var entry in (IEnumerable)value)
-            {
-                var entryType = entry.GetType();
-                var key = entryType.GetProperty("Key")!.GetValue(entry);
-                var item = entryType.GetProperty("Value")!.GetValue(entry);
-                add.Invoke(result, new[]
-                {
-                    ToMutableValue(arguments[0], key),
-                    ToMutableValue(arguments[1], item)
-                });
-            }
-            return result;
-        }
-
-        return value;
-    }
-    internal static IDictionary<K, V> ToDictionaryValues<K, V>(
-        IEnumerable<KeyValuePair<K, V>> values) where K : notnull =>
-        values.ToDictionary(entry => entry.Key, entry => entry.Value);
 
     internal static byte[] CopyBytes(byte[] values)
     {
@@ -5803,38 +4915,14 @@ internal static partial class JavaCompat
     {
         foreach (var value in values) action(value);
     }
-    internal static void ReplaceAll<T>(IList<T> values, Func<T, T> operation)
-    {
-        ArgumentNullException.ThrowIfNull(operation);
-        for (var index = 0; index < values.Count; index++)
-            values[index] = operation(values[index]);
-    }
     internal static IEnumerable<T> StreamOf<T>(params T[] values) => values;
-    internal static IEnumerable<R> FlatMap<T, R>(IEnumerable<T> values,
-        Func<T, IEnumerable<R>> mapper) => values.SelectMany(mapper);
     internal static void ForEach<K, V>(IDictionary<K, V> values, Action<K, V> action) where K : notnull
     {
         foreach (var entry in values) action(entry.Key, entry.Value);
     }
-    internal static void ForEach<K, V>(IReadOnlyDictionary<K, V> values, Action<K, V> action) where K : notnull
-    {
-        foreach (var entry in values) action(entry.Key, entry.Value);
-    }
-    internal static T? FirstOrDefault<T>(IEnumerable<T> values) => values.FirstOrDefault();
     internal static bool Any<T>(IEnumerable<T> values, Func<T, bool> predicate) => values.Any(predicate);
     internal static bool AllValues<T>(IEnumerable<T> values, Func<T, bool> predicate) => values.All(predicate);
     internal static bool NoValues<T>(IEnumerable<T> values, Func<T, bool> predicate) => !values.Any(predicate);
-    internal static IEnumerable<T> ConcatValues<T>(IEnumerable<T> left, IEnumerable<T> right) => left.Concat(right);
-    internal static IEnumerable<T> TakeValues<T>(IEnumerable<T> values, long count) => values.Take(checked((int)count));
-    internal static IEnumerable<T> DropValues<T>(IEnumerable<T> values, long count) => values.Skip(checked((int)count));
-    internal static JavaOptional<int> MaxOptional(IEnumerable<int> values) =>
-        values.Any() ? JavaOptional<int>.Of(values.Max()) : JavaOptional<int>.Empty();
-    internal static int? MaxOptionalInt(IEnumerable<int> values) =>
-        values.Any() ? values.Max() : null;
-    internal static void OptionalLongIfPresent(long? value, Action<long> consumer)
-    {
-        if (value.HasValue) consumer(value.Value);
-    }
     internal static JavaOptional<T> ReduceOptional<T>(IEnumerable<T> values, Func<T, T, T> reducer)
     {
         using var iterator = values.GetEnumerator();
@@ -5850,51 +4938,9 @@ internal static partial class JavaCompat
             ? JavaOptional<T>.Of(iterator.Current)
             : JavaOptional<T>.Empty();
     }
-    internal static Func<T, T> AndThen<T>(Func<T, T> first, Func<T, T> second) => value => second(first(value));
-    internal static void ForEachRemaining<T>(IEnumerator<T> iterator, Action<T> action)
-    {
-        while (iterator.MoveNext()) action(iterator.Current);
-    }
-    internal static void ForEachRemaining<T>(JavaIterator<T> iterator, Action<T> action)
-    {
-        while (iterator.HasNext()) action(iterator.Next()!);
-    }
-
-    internal static IEnumerable<T> LoadServices<T>(Type serviceType, params object?[] ignored) =>
-        AppDomain.CurrentDomain.GetAssemblies()
-            .SelectMany(assembly =>
-            {
-                try { return assembly.GetTypes(); }
-                catch (ReflectionTypeLoadException error) { return error.Types.Where(type => type is not null)!; }
-            })
-            .Where(type => type is not null && !type.IsAbstract && serviceType.IsAssignableFrom(type)
-                           && type.GetConstructor(Type.EmptyTypes) is not null)
-            .Select(type => (T)Activator.CreateInstance(type!)!);
 
     internal static int HashCode(object? value) => JavaHashCode(value);
     internal static JavaStream<T> Stream<T>(IEnumerable<T> values) => new(values);
-    internal static IEnumerable<object> BoxValues<T>(IEnumerable<T> values) => values.Cast<object>();
-    internal static JavaCollector ToList<T>() => new(values => values.Cast<T>().ToList());
-    internal static JavaCollector ToSet<T>() => new(values => new HashSet<T>(values.Cast<T>()));
-    internal static JavaCollector ToCollection<C>(Func<C> supplier)
-    {
-        return new JavaCollector(values =>
-        {
-            object collection = supplier()!;
-            var collectionInterface = collection.GetType().GetInterfaces().FirstOrDefault(type =>
-                type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ICollection<>)) ??
-                throw new InvalidOperationException(
-                    $"Collector target `{collection.GetType()}` is not a Java collection.");
-            var add = collectionInterface.GetMethod(nameof(ICollection<object>.Add))!;
-            foreach (var value in values) add.Invoke(collection, new[] { value });
-            return collection;
-        });
-    }
-
-    internal static IList<T> NCopies<T>(int count, T value) => Enumerable.Repeat(value, count).ToList();
-    internal static T Min<T>(T left, T right) where T : IComparable<T> => left.CompareTo(right) <= 0 ? left : right;
-    internal static T Min<T>(IEnumerable<T> values) =>
-        values.Aggregate((left, right) => JavaCompare(left, right) <= 0 ? left : right);
     internal static T CollectionMin<T>(IEnumerable<T> values) =>
         values.Aggregate((left, right) => JavaCompare(left, right) <= 0 ? left : right);
     internal static T CollectionMax<T>(IEnumerable<T> values) =>
@@ -5914,38 +4960,6 @@ internal static partial class JavaCompat
     internal static JavaStream<T> StreamSorted<T>(
         IEnumerable<T> values, Comparison<T> comparison) =>
         new(MergeSorted(values, Comparer<T>.Create(comparison)));
-
-    internal static bool EconomicMapEquals<K, V>(
-        IJavaEconomicMap<K, V> left,
-        IJavaEconomicMap<K, V> right)
-        where K : notnull
-    {
-        if (ReferenceEquals(left, right)) return true;
-        if (left.Size() != right.Size()) return false;
-        var cursor = left.GetEntries();
-        while (cursor.Advance())
-        {
-            K key = cursor.GetKey();
-            object? leftValue = cursor.GetValue();
-            object? rightValue = right.Get(key);
-            if (rightValue is null)
-            {
-                if (leftValue is not null || !right.ContainsKey(key)) return false;
-            }
-            else if (!Equals(rightValue, leftValue)) return false;
-        }
-        return true;
-    }
-    internal static V OrganicGet<K, V>(IDictionary<K, V> values, K key) where K : notnull => MapGet(values, key);
-    internal static T OrganicGet<T>(IList<T> values, int index) => values[index];
-    internal static V OrganicPut<K, V>(IDictionary<K, V> values, K key, V value) where K : notnull => MapPut(values, key, value);
-    internal static ISet<T> OrganicPut<T>(ISet<T> values, T value) { values.Add(value); return values; }
-    internal static ISet<T> Assoc<T>(ISet<T> values, T value)
-    {
-        var result = new HashSet<T>(values, new JavaEqualityComparer<T>());
-        result.Add(value);
-        return result;
-    }
 
     internal static int CombineHash(params object?[] values)
     {

@@ -36,20 +36,15 @@ namespace DripSharp.Runtime;
 public sealed class JavaNoSuchAlgorithmException : CryptographicException
 {
     public JavaNoSuchAlgorithmException(string message) : base(message) { }
-    public JavaNoSuchAlgorithmException(string message, Exception cause)
-        : base(message, cause) { }
 }
 
 public sealed class JavaNoSuchPaddingException : CryptographicException
 {
     public JavaNoSuchPaddingException(string message) : base(message) { }
-    public JavaNoSuchPaddingException(string message, Exception cause)
-        : base(message, cause) { }
 }
 
 public sealed class JavaUnrecoverableKeyException : CryptographicException
 {
-    public JavaUnrecoverableKeyException(string message) : base(message) { }
     public JavaUnrecoverableKeyException(string message, Exception cause)
         : base(message, cause) { }
 }
@@ -149,10 +144,6 @@ internal sealed class JavaMessageDigest
 public interface JavaSecretKey
 {
     byte[] GetEncoded();
-}
-
-public sealed class JavaSecurityProvider
-{
 }
 
 public sealed class JavaAlgorithmParameters
@@ -633,19 +624,6 @@ public sealed class JavaKeyStore
 
     private JavaKeyStore() { }
 
-    public static string GetDefaultType() => "PKCS12";
-
-    public static JavaKeyStore GetInstance(string type)
-    {
-        ArgumentNullException.ThrowIfNull(type);
-        if (!string.Equals(type, "PKCS12", StringComparison.OrdinalIgnoreCase) &&
-            !string.Equals(type, "PKCS#12", StringComparison.OrdinalIgnoreCase) &&
-            !string.Equals(type, "PFX", StringComparison.OrdinalIgnoreCase))
-            throw new System.Security.Cryptography.CryptographicException(
-                $"Unsupported KeyStore type: {type}");
-        return new JavaKeyStore();
-    }
-
     public void Load(Stream input, char[]? password)
     {
         ArgumentNullException.ThrowIfNull(input);
@@ -672,37 +650,6 @@ public sealed class JavaKeyStore
 #endif
     }
 
-    public void Load(object? parameter)
-    {
-        if (parameter is not null)
-            throw new NotSupportedException(
-                "KeyStore LoadStoreParameter values are not supported.");
-        certificates.Clear();
-    }
-
-    public void SetCertificateEntry(
-        string alias,
-        System.Security.Cryptography.X509Certificates.X509Certificate2 certificate)
-    {
-        ArgumentNullException.ThrowIfNull(alias);
-        ArgumentNullException.ThrowIfNull(certificate);
-        certificates.Add(certificate);
-    }
-
-    public int Size() => certificates.Count;
-
-    public JavaIterator<string> Aliases() =>
-        JavaCompat.Iterator(
-            Enumerable.Range(0, certificates.Count)
-                .Select(index => AliasFor(index, certificates[index])));
-
-    public bool ContainsAlias(string? alias) =>
-        TryFind(alias, out _);
-
-    public System.Security.Cryptography.X509Certificates.X509Certificate2? GetCertificate(
-        string? alias) =>
-        TryFind(alias, out var certificate) ? certificate : null;
-
     public object? GetKey(string? alias, char[]? _)
     {
         if (!TryFind(alias, out var certificate) || certificate is null)
@@ -720,9 +667,6 @@ public sealed class JavaKeyStore
             throw new JavaUnrecoverableKeyException(error.Message, error);
         }
     }
-
-    internal System.Security.Cryptography.X509Certificates.X509Certificate2Collection Certificates =>
-        certificates;
 
     private bool TryFind(
         string? alias,
@@ -812,101 +756,6 @@ public sealed class JavaCertificateFactory
 #pragma warning restore SYSLIB0057
 #endif
     }
-}
-
-internal sealed class JavaKeyManager
-{
-    internal JavaKeyManager(
-        System.Security.Cryptography.X509Certificates.X509Certificate2 serverCertificate) =>
-        ServerCertificate = serverCertificate;
-
-    internal System.Security.Cryptography.X509Certificates.X509Certificate2 ServerCertificate { get; }
-}
-
-internal sealed class JavaKeyManagerFactory
-{
-    private JavaKeyManager? manager;
-
-    private JavaKeyManagerFactory() { }
-
-    internal static string GetDefaultAlgorithm() => "SunX509";
-
-    internal static JavaKeyManagerFactory GetInstance(string algorithm)
-    {
-        ArgumentNullException.ThrowIfNull(algorithm);
-        if (!string.Equals(algorithm, "SunX509", StringComparison.OrdinalIgnoreCase) &&
-            !string.Equals(algorithm, "NewSunX509", StringComparison.OrdinalIgnoreCase))
-            throw new System.Security.Cryptography.CryptographicException(
-                $"Unsupported KeyManagerFactory algorithm: {algorithm}");
-        return new JavaKeyManagerFactory();
-    }
-
-    internal void Init(JavaKeyStore keyStore, char[]? password)
-    {
-        ArgumentNullException.ThrowIfNull(keyStore);
-        var certificate = keyStore.Certificates.Cast<
-            System.Security.Cryptography.X509Certificates.X509Certificate2>()
-            .FirstOrDefault(candidate => candidate.HasPrivateKey);
-        manager = certificate is null
-            ? throw new System.Security.Cryptography.CryptographicException(
-                "The KeyStore contains no private key certificate.")
-            : new JavaKeyManager(certificate);
-    }
-
-    internal object[] GetKeyManagers() => manager is null
-        ? throw new InvalidOperationException("KeyManagerFactory is not initialized.")
-        : new object[] { manager };
-}
-
-internal sealed class JavaTrustManager
-{
-    internal JavaTrustManager(
-        System.Security.Cryptography.X509Certificates.X509Certificate2Collection certificates) =>
-        Certificates = certificates;
-
-    internal System.Security.Cryptography.X509Certificates.X509Certificate2Collection Certificates { get; }
-}
-
-internal interface JavaX509TrustManager
-{
-    System.Security.Cryptography.X509Certificates.X509Certificate2[] GetAcceptedIssuers();
-    void CheckServerTrusted(
-        System.Security.Cryptography.X509Certificates.X509Certificate2[] chain,
-        string authType);
-    void CheckClientTrusted(
-        System.Security.Cryptography.X509Certificates.X509Certificate2[] chain,
-        string authType);
-}
-
-internal sealed class JavaTrustManagerFactory
-{
-    private JavaTrustManager? manager;
-
-    private JavaTrustManagerFactory() { }
-
-    internal static string GetDefaultAlgorithm() => "PKIX";
-
-    internal static JavaTrustManagerFactory GetInstance(string algorithm)
-    {
-        ArgumentNullException.ThrowIfNull(algorithm);
-        if (!string.Equals(algorithm, "PKIX", StringComparison.OrdinalIgnoreCase) &&
-            !string.Equals(algorithm, "SunX509", StringComparison.OrdinalIgnoreCase))
-            throw new System.Security.Cryptography.CryptographicException(
-                $"Unsupported TrustManagerFactory algorithm: {algorithm}");
-        return new JavaTrustManagerFactory();
-    }
-
-    internal void Init(JavaKeyStore keyStore)
-    {
-        ArgumentNullException.ThrowIfNull(keyStore);
-        var roots = new System.Security.Cryptography.X509Certificates.X509Certificate2Collection();
-        roots.AddRange(keyStore.Certificates);
-        manager = new JavaTrustManager(roots);
-    }
-
-    internal object[] GetTrustManagers() => manager is null
-        ? throw new InvalidOperationException("TrustManagerFactory is not initialized.")
-        : new object[] { manager };
 }
 
 internal static partial class JavaCompat

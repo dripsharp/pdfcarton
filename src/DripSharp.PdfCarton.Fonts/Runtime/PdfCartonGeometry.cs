@@ -455,8 +455,6 @@ public class JavaPath2D
 
     internal bool IsMapped => mapped;
 
-    internal SKMatrix Mapping => mapping;
-
     private static SKRect PointBounds(SKPoint[] points, int count)
     {
         float left = float.PositiveInfinity, top = float.PositiveInfinity;
@@ -710,7 +708,6 @@ public sealed class PdfCartonImage
     private volatile Action<PdfCartonImage>? pendingRender;
     private object? pendingRenderGate;
     private int pendingRenderThread;
-    private volatile bool pixelsExposed;
 
     // An image of info's size and pixel format (its colour space is not
     // kept), all zero (transparent black), allocated on first access. Gray
@@ -768,10 +765,6 @@ public sealed class PdfCartonImage
     internal bool IntBacked { get; set; }
     internal bool ByteBacked { get; set; }
 
-    // True once the array pixels were handed out to Java code.
-    internal bool PixelsExposed => pixelsExposed;
-    internal void ExposePixels() => pixelsExposed = true;
-
     // The pixel array, allocated on first use; a due deferred render runs
     // first (except when called from inside it).
     internal Array Storage
@@ -810,8 +803,6 @@ public sealed class PdfCartonImage
         pendingRenderGate = gate;
         pendingRender = render;
     }
-
-    internal bool RenderPending => pendingRender is not null;
 
     // Runs the deferred render now; false when none is due, or when called
     // from inside the render.

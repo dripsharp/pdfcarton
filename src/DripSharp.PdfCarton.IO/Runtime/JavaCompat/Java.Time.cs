@@ -30,136 +30,6 @@ using System.Threading.Tasks;
 using System.Xml;
 
 namespace DripSharp.Runtime;
-
-// JDK compatibility area: Java.Time
-
-public sealed class JavaSqlDate
-{
-    private static readonly Regex Pattern =
-        new(@"^(\d{4})-(\d{1,2})-(\d{1,2})$", RegexOptions.CultureInvariant);
-    private readonly DateTime value;
-
-    private JavaSqlDate(DateTime value) => this.value = value;
-
-    public static JavaSqlDate ValueOf(string text)
-    {
-        ArgumentNullException.ThrowIfNull(text);
-        var match = Pattern.Match(text);
-        if (!match.Success)
-            throw new ArgumentException("Invalid JDBC date escape value.", nameof(text));
-        try
-        {
-            return new JavaSqlDate(
-                new DateTime(
-                    int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture),
-                    int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture),
-                    int.Parse(match.Groups[3].Value, CultureInfo.InvariantCulture),
-                    0, 0, 0, DateTimeKind.Unspecified));
-        }
-        catch (global::System.ArgumentOutOfRangeException error)
-        {
-            throw new ArgumentException("Invalid JDBC date escape value.", nameof(text), error);
-        }
-    }
-
-    public override string ToString() =>
-        value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-}
-
-public sealed class JavaSqlTime
-{
-    private static readonly Regex Pattern =
-        new(@"^(\d{1,2}):(\d{1,2}):(\d{1,2})$", RegexOptions.CultureInvariant);
-    private readonly TimeSpan value;
-
-    private JavaSqlTime(TimeSpan value) => this.value = value;
-
-    public static JavaSqlTime ValueOf(string text)
-    {
-        ArgumentNullException.ThrowIfNull(text);
-        var match = Pattern.Match(text);
-        if (!match.Success)
-            throw new ArgumentException("Invalid JDBC time escape value.", nameof(text));
-        try
-        {
-            return new JavaSqlTime(
-                new TimeSpan(
-                    int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture),
-                    int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture),
-                    int.Parse(match.Groups[3].Value, CultureInfo.InvariantCulture)));
-        }
-        catch (global::System.ArgumentOutOfRangeException error)
-        {
-            throw new ArgumentException("Invalid JDBC time escape value.", nameof(text), error);
-        }
-    }
-
-    public override string ToString() =>
-        value.ToString(@"hh\:mm\:ss", CultureInfo.InvariantCulture);
-}
-
-public sealed class JavaSqlTimestamp
-{
-    private static readonly Regex Pattern = new(
-        @"^(\d{4})-(\d{1,2})-(\d{1,2}) (\d{1,2}):(\d{1,2}):(\d{1,2})(?:\.(\d{1,9}))?$",
-        RegexOptions.CultureInvariant);
-    private readonly DateTime value;
-    private readonly string fraction;
-
-    private JavaSqlTimestamp(DateTime value, string fraction)
-    {
-        this.value = value;
-        this.fraction = fraction;
-    }
-
-    public static JavaSqlTimestamp ValueOf(string text)
-    {
-        ArgumentNullException.ThrowIfNull(text);
-        var match = Pattern.Match(text);
-        if (!match.Success)
-            throw new ArgumentException("Invalid JDBC timestamp escape value.", nameof(text));
-        try
-        {
-            var value = new DateTime(
-                int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture),
-                int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture),
-                int.Parse(match.Groups[3].Value, CultureInfo.InvariantCulture),
-                int.Parse(match.Groups[4].Value, CultureInfo.InvariantCulture),
-                int.Parse(match.Groups[5].Value, CultureInfo.InvariantCulture),
-                int.Parse(match.Groups[6].Value, CultureInfo.InvariantCulture),
-                DateTimeKind.Unspecified);
-            var fraction = match.Groups[7].Success
-                ? match.Groups[7].Value.TrimEnd('0')
-                : "0";
-            return new JavaSqlTimestamp(value, fraction.Length == 0 ? "0" : fraction);
-        }
-        catch (global::System.ArgumentOutOfRangeException error)
-        {
-            throw new ArgumentException(
-                "Invalid JDBC timestamp escape value.", nameof(text), error);
-        }
-    }
-
-    public override string ToString() =>
-        value.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + "." + fraction;
-}
-
-internal
-enum JavaTimeUnit { NANOSECONDS, MICROSECONDS, MILLISECONDS, SECONDS, MINUTES, HOURS, DAYS }
-internal static class JavaTimeUnits
-{
-    internal static TimeSpan ToTimeSpan(long value, JavaTimeUnit unit) => unit switch
-    {
-        JavaTimeUnit.NANOSECONDS => TimeSpan.FromTicks(value / 100),
-        JavaTimeUnit.MICROSECONDS => TimeSpan.FromTicks(checked(value * 10)),
-        JavaTimeUnit.MILLISECONDS => TimeSpan.FromMilliseconds(value),
-        JavaTimeUnit.SECONDS => TimeSpan.FromSeconds(value),
-        JavaTimeUnit.MINUTES => TimeSpan.FromMinutes(value),
-        JavaTimeUnit.HOURS => TimeSpan.FromHours(value),
-        JavaTimeUnit.DAYS => TimeSpan.FromDays(value),
-        _ => throw new ArgumentOutOfRangeException(nameof(unit))
-    };
-}
 public sealed class JavaDateTimeFormatter
 {
     private enum FormatterKind
@@ -168,18 +38,11 @@ public sealed class JavaDateTimeFormatter
         IsoLocalDateTime,
         IsoLocalDateTimeOffset
     }
-
-    internal static readonly JavaDateTimeFormatter Rfc1123 = new(FormatterKind.Rfc1123);
     internal static readonly JavaDateTimeFormatter IsoLocalDateTime =
         new(FormatterKind.IsoLocalDateTime);
     private readonly FormatterKind kind;
 
     private JavaDateTimeFormatter(FormatterKind kind) => this.kind = kind;
-
-    internal string Format(DateTimeOffset value) =>
-        kind == FormatterKind.Rfc1123
-            ? value.UtcDateTime.ToString("ddd, d MMM yyyy HH:mm:ss 'GMT'", CultureInfo.InvariantCulture)
-            : value.ToString("yyyy-MM-dd'T'HH:mm:ss.FFFFFFFK", CultureInfo.InvariantCulture);
 
     internal static JavaDateTimeFormatter IsoLocalDateTimeOffset() =>
         new(FormatterKind.IsoLocalDateTimeOffset);
@@ -198,9 +61,6 @@ internal sealed class JavaDateTimeFormatterBuilder
 
 internal static partial class JavaCompat
 {
-    internal static TimeSpan DurationOfSeconds(long seconds) => TimeSpan.FromSeconds(seconds);
-    internal static TimeSpan DurationOfSeconds(long seconds, long nanos) =>
-        TimeSpan.FromSeconds(seconds) + TimeSpan.FromTicks(nanos / 100);
     internal static TimeZoneInfo GetTimeZone(string id)
     {
         if (string.Equals(id, "UTC", StringComparison.OrdinalIgnoreCase))
@@ -284,14 +144,6 @@ internal static partial class JavaCompat
         !string.IsNullOrEmpty(metadata.Id)
             ? metadata.Id
             : zone.Id;
-    internal static int TimeZoneOffset(TimeZoneInfo zone, long unixTimeMilliseconds)
-    {
-        if (TimeZoneMetadata.TryGetValue(zone, out var metadata) &&
-            metadata.RawOffsetMilliseconds.HasValue)
-            return metadata.RawOffsetMilliseconds.Value;
-        var instant = DateTimeOffset.FromUnixTimeMilliseconds(unixTimeMilliseconds);
-        return checked((int)zone.GetUtcOffset(instant).TotalMilliseconds);
-    }
     internal static void TimeZoneSetRawOffset(
         TimeZoneInfo zone,
         int rawOffsetMilliseconds)
@@ -442,7 +294,4 @@ internal static partial class JavaCompat
             : TimeZoneInfo.FindSystemTimeZoneById(id).GetUtcOffset(DateTime.UtcNow);
     internal static DateTimeOffset LocalDateTimeAtZone(DateTime value, TimeSpan offset) =>
         new(DateTime.SpecifyKind(value, DateTimeKind.Unspecified), offset);
-    internal static long DurationToMillis(TimeSpan value) => checked((long)value.TotalMilliseconds);
-    internal static long DurationGetSeconds(TimeSpan value) => checked((long)value.TotalSeconds);
-    internal static int DurationGetNano(TimeSpan value) => checked((int)((value.Ticks % TimeSpan.TicksPerSecond) * 100));
 }

@@ -41,9 +41,6 @@ internal sealed class JavaDecimalFormat
     private int maximumFractionDigits;
     private bool groupingUsed;
 
-    internal JavaDecimalFormat()
-        : this("#,##0.###", JavaCompat.DecimalFormatSymbols(CultureInfo.CurrentCulture)) { }
-
     internal JavaDecimalFormat(string pattern, NumberFormatInfo format)
     {
         this.format = (NumberFormatInfo)format.Clone();
@@ -57,13 +54,6 @@ internal sealed class JavaDecimalFormat
 
     internal static JavaDecimalFormat GetNumberInstance(CultureInfo culture) =>
         new("#,##0.###", JavaCompat.DecimalFormatSymbols(culture));
-
-    private string Pattern =>
-        (groupingUsed ? integerPattern : integerPattern.Replace(",", string.Empty, StringComparison.Ordinal)) +
-        (maximumFractionDigits == 0
-            ? string.Empty
-            : "." + new string('0', minimumFractionDigits) +
-              new string('#', maximumFractionDigits - minimumFractionDigits));
 
     internal string Format(long value)
     {
@@ -115,20 +105,6 @@ internal sealed class JavaDecimalFormat
         }
         return RenderFixed(rounded, negative);
     }
-
-    internal string Format(object? value) =>
-        value switch
-        {
-            double number => Format(number),
-            float number => Format(number),
-            long integer => Format(integer),
-            int integer => Format(integer),
-            short integer => Format(integer),
-            byte integer => Format(((sbyte)integer)),
-            IFormattable formattable =>
-                formattable.ToString(Pattern, format) ?? string.Empty,
-            _ => value?.ToString() ?? string.Empty
-        };
 
     internal int GetMaximumFractionDigits() => maximumFractionDigits;
 
@@ -239,17 +215,6 @@ internal sealed class JavaDecimalFormat
     private static BigInteger PowerOfTen(int exponent) =>
         BigInteger.Pow(10, exponent);
 
-    internal void SetDecimalFormatSymbols(NumberFormatInfo value)
-    {
-        format = (NumberFormatInfo)value.Clone();
-    }
-
-    internal void SetMinimumFractionDigits(int value)
-    {
-        minimumFractionDigits = Math.Max(0, value);
-        maximumFractionDigits = Math.Max(maximumFractionDigits, minimumFractionDigits);
-    }
-
     internal void SetMaximumFractionDigits(int value)
     {
         maximumFractionDigits = Math.Max(0, value);
@@ -281,8 +246,6 @@ public sealed class JavaParsePosition
         if (index < 0) throw new ArgumentOutOfRangeException(nameof(index));
         Index = index;
     }
-
-    public int GetErrorIndex() => ErrorIndex;
     public void SetErrorIndex(int index) => ErrorIndex = index;
 }
 
@@ -319,19 +282,6 @@ public sealed class JavaSimpleDateFormat
         if (string.Equals(pattern, "zzz", StringComparison.Ordinal))
             return date.ToString("zzz", culture).Replace(":", "", StringComparison.Ordinal);
         return date.ToString(pattern, culture);
-    }
-
-    // Java formats and parses through the Calendar given to setCalendar, so
-    // its owner sees the result. Calendars are values here: these overloads
-    // copy the format's calendar back into the variable that was given to it
-    // whenever Java would have changed that Calendar (a format, or a parse
-    // that succeeds).
-    internal string Format(DateTimeOffset? value, ref DateTimeOffset? aliasedCalendar)
-    {
-        var text = Format(value);
-        calendar = JavaCompat.CalendarSetTimeZone(value ?? DateTimeOffset.Now, timeZone);
-        aliasedCalendar = calendar;
-        return text;
     }
 
     internal DateTimeOffset? Parse(
@@ -533,112 +483,9 @@ public sealed class JavaSimpleDateFormat
     }
 }
 
-internal class JavaFormat
-{
-    internal virtual string Format(object? value) => value?.ToString() ?? "null";
-}
-
-internal sealed class JavaMessageFormat : JavaFormat
-{
-    private readonly string pattern;
-    private readonly CultureInfo locale;
-    internal JavaMessageFormat(string pattern) : this(pattern, CultureInfo.CurrentCulture) { }
-    internal JavaMessageFormat(string pattern, CultureInfo locale)
-    {
-        this.pattern = pattern;
-        this.locale = locale;
-    }
-    internal override string Format(object? value)
-    {
-        var arguments = value as object?[] ?? new[] { value };
-        var result = new StringBuilder(pattern.Length);
-        var quoted = false;
-        for (var index = 0; index < pattern.Length; index++)
-        {
-            var current = pattern[index];
-            if (current == '\'')
-            {
-                if (index + 1 < pattern.Length && pattern[index + 1] == '\'')
-                {
-                    result.Append('\'');
-                    index++;
-                }
-                else
-                {
-                    quoted = !quoted;
-                }
-                continue;
-            }
-            if (!quoted && current == '{')
-            {
-                var close = pattern.IndexOf('}', index + 1);
-                if (close < 0)
-                    throw new FormatException("Invalid Java MessageFormat placeholder");
-                var placeholder = pattern.Substring(index + 1, close - index - 1);
-                var fields = placeholder.Split(new[] { ',' }, 3, StringSplitOptions.None)
-                    .Select(field => field.Trim())
-                    .ToArray();
-                if (fields.Length == 0 ||
-                    !int.TryParse(fields[0], NumberStyles.None, CultureInfo.InvariantCulture,
-                                  out var argumentIndex))
-                    throw new FormatException("Invalid Java MessageFormat placeholder");
-                if (argumentIndex < 0 || argumentIndex >= arguments.Length)
-                    throw new FormatException("Java MessageFormat argument index is out of range");
-                result.Append(FormatArgument(arguments[argumentIndex], fields));
-                index = close;
-                continue;
-            }
-            result.Append(current);
-        }
-        return result.ToString();
-    }
-
-    private string FormatArgument(object? argument, string[] fields)
-    {
-        if (fields.Length == 1) return FormatDefault(argument);
-        if (!string.Equals(fields[1], "number", StringComparison.OrdinalIgnoreCase))
-            throw new FormatException($"Unsupported Java MessageFormat type `{fields[1]}`");
-        if (argument is null) return "null";
-        if (fields.Length == 2 || string.IsNullOrEmpty(fields[2]))
-            return FormatDefault(argument);
-
-        var style = fields[2];
-        var decimalIndex = style.IndexOf('.');
-        var integerPattern = decimalIndex < 0 ? style : style[..decimalIndex];
-        var fractionPattern = decimalIndex < 0 ? string.Empty : style[(decimalIndex + 1)..];
-        if (integerPattern.Any(character => character is not '#' and not '0' and not ',') ||
-            fractionPattern.Any(character => character is not '#' and not '0'))
-            throw new FormatException($"Unsupported Java DecimalFormat pattern `{style}`");
-
-        var minimumIntegerDigits = Math.Max(1, integerPattern.Count(character => character == '0'));
-        var minimumFractionDigits = fractionPattern.Count(character => character == '0');
-        var maximumFractionDigits = fractionPattern.Length;
-        var grouping = integerPattern.Contains(',');
-        var custom = (grouping ? "#,##" : string.Empty) + new string('0', minimumIntegerDigits);
-        if (maximumFractionDigits > 0)
-            custom += "." + new string('0', minimumFractionDigits) +
-                      new string('#', maximumFractionDigits - minimumFractionDigits);
-        return argument is IFormattable formattable
-            ? formattable.ToString(custom, locale)
-            : Convert.ToString(argument, locale) ?? "null";
-    }
-
-    private string FormatDefault(object? argument) => argument switch
-    {
-        null => "null",
-        byte or byte or short or ushort or int or uint or long or ulong =>
-            ((IFormattable)argument).ToString("N0", locale),
-        Uri uri => JavaCompat.UriToString(uri),
-        Regex regex => JavaCompat.RegexPattern(regex),
-        _ => Convert.ToString(argument, locale) ?? "null"
-    };
-}
-
 
 internal static partial class JavaCompat
 {
-    internal static string Formatted(string format, params object?[] arguments) =>
-        JavaStringFormat(CultureInfo.CurrentCulture, format, arguments);
 
     internal static string JavaStringFormat(string format, params object?[] arguments) =>
         JavaStringFormat(CultureInfo.CurrentCulture, format, arguments);

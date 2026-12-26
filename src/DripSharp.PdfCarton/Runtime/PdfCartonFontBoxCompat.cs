@@ -91,15 +91,12 @@ internal sealed class JavaX509CertificateHolder
         certificate = new X509Certificate2(
             MemoryMarshal.AsBytes(encoded.AsSpan()).ToArray());
     }
-
-    public string Issuer => certificate.Issuer;
     public string GetIssuer() => certificate.Issuer;
     internal X509Certificate2 Certificate => certificate;
 }
 
 internal static class PdfCartonCrypto
 {
-    public static string GetDefaultKeyStoreType() => "PKCS12";
 
     public static X509Certificate2Collection CreateKeyStore(string type)
     {
@@ -263,10 +260,7 @@ internal static class JavaAsn1Encoding
 internal class JavaAsn1Primitive
 {
     private readonly byte[]? encoded;
-
-    protected JavaAsn1Primitive()
-    {
-    }
+    protected JavaAsn1Primitive() { }
 
     internal JavaAsn1Primitive(byte[] encoded)
     {
@@ -1776,10 +1770,6 @@ public sealed class JavaDataBufferByte : JavaDataBuffer
 
 public sealed class JavaDataBufferUShort : JavaDataBuffer
 {
-    public JavaDataBufferUShort(int size)
-        : base(new JavaRaster(PdfCartonFontCompat.DATA_BUFFER_TYPE_USHORT, size, 1, 1))
-    {
-    }
 
     internal JavaDataBufferUShort(JavaRaster raster) : base(raster)
     {
@@ -3356,7 +3346,6 @@ public sealed class JavaRaster
             : TransferType == PdfCartonFontCompat.DATA_BUFFER_TYPE_BYTE && NumberOfBands == 1
                 ? bitmap.BytePixels
                 : null;
-        if (pixels is not null) bitmap.ExposePixels();
         return pixels;
     }
 
@@ -3392,7 +3381,6 @@ public sealed class JavaRaster
             throw new InvalidOperationException("Raster is not int-backed.");
         if (bitmap.IntPixels is { } pixels)
         {
-            bitmap.ExposePixels();
             return pixels;
         }
         var elements = new int[StorageSize];
@@ -4321,8 +4309,6 @@ public sealed class JavaIccProfile
     public int NumberOfComponents => profile.NumberOfComponents;
     public int GetMajorVersion() => profile.MajorVersion;
     public int GetMinorVersion() => profile.MinorVersion;
-    internal float[] ToRgb(float[] components) => profile.ToRgb(components);
-    internal float[] FromRgb(float[] rgb) => profile.FromRgb(rgb);
     internal void ToRgb(ReadOnlySpan<float> components, Span<float> rgb) =>
         profile.ToRgb(components, rgb);
     internal int FromRgb(ReadOnlySpan<float> rgb, Span<float> components) =>
@@ -5944,7 +5930,6 @@ public sealed class JavaGraphicsDevice
 {
     public const int TYPE_RASTER_SCREEN = 0;
     public const int TYPE_PRINTER = 1;
-    public const int TYPE_IMAGE_BUFFER = 2;
 
     private readonly JavaDisplayMode displayMode;
 

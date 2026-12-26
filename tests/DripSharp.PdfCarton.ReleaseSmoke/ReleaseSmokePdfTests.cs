@@ -229,7 +229,7 @@ internal static class RuntimeBoundaryRegression
                     if (path.Length > 2 && path[2] == ':') path = path.Substring(1);
                     path = path.Replace('/', '\\');
                 }
-                Equal(path, Call(ioCompat, "FileGetPath", fileType, roundtrip), "File URI pathname");
+                Equal(path, roundtrip.ToString(), "File URI pathname");
             }
             else if (text == "file:relative.ttf" || text.StartsWith("file://server", StringComparison.Ordinal))
             {
@@ -248,7 +248,7 @@ internal static class RuntimeBoundaryRegression
         object file = Call(ioCompat, "NewJavaFile", typeof(string), filename)!;
         var fileUri = (Uri)Call(ioCompat, "FileToUri", fileType, file)!;
         object restored = Call(ioCompat, "NewJavaFile", typeof(Uri), fileUri)!;
-        Equal(filename, Call(ioCompat, "FileGetPath", fileType, restored), "FileToUri roundtrip");
+        Equal(filename, restored.ToString(), "FileToUri roundtrip");
 
         VerifyExceptions(io, "DripSharp.Runtime");
     }

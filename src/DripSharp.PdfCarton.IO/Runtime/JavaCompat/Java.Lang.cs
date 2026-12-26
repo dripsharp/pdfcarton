@@ -40,36 +40,10 @@ public interface JavaCloneable
 
 internal sealed class JavaAssertionError : Exception
 {
-    internal JavaAssertionError() { }
     internal JavaAssertionError(object? detail)
         : base(JavaCompat.StringValueOf(detail), detail as Exception)
     {
     }
-    internal JavaAssertionError(string? message, Exception? cause)
-        : base(message, cause)
-    {
-    }
-}
-
-internal enum JavaProcessRedirect { INHERIT }
-
-// C# forbids goto from a finally clause, while Java permits a labeled break or
-// continue to complete a finally clause abruptly. The recursive translator
-// catches this internal signal at the nearest translated try boundary before
-// ordinary Java exception handlers can observe it.
-internal sealed class JavaLabeledControlFlowException(int branchId) : Exception
-{
-    internal int BranchId { get; } = branchId;
-}
-
-// Carries cancellation through ordinary translated Java blocking primitives.
-// Product runtimes install a token at their evaluation boundary; the generic
-// compatibility layer only observes that token and does not define product
-// timeout policy.
-internal sealed class JavaCancellationException : OperationCanceledException
-{
-    internal JavaCancellationException(CancellationToken token)
-        : base("The translated Java operation was cancelled.", token) { }
 }
 
 [Serializable]
@@ -83,7 +57,6 @@ internal sealed class JavaNumberFormatException : ArgumentException
 public abstract class JavaReference<T> where T : class
 {
     public abstract T? Get();
-    public abstract void Clear();
 }
 
 // Java keeps a softly reachable referent until the collector needs the memory,
@@ -108,8 +81,6 @@ public sealed class JavaSoftReference<T> : JavaReference<T> where T : class
     }
 
     public override T? Get() => (T?)Volatile.Read(ref slot)?.Get();
-
-    public override void Clear() => Volatile.Write(ref slot, null);
 }
 
 internal sealed class JavaSoftReferenceSlot
@@ -317,8 +288,6 @@ public sealed class JavaWeakReference<T> : JavaReference<T> where T : class
         var current = reference;
         return current is not null && current.TryGetTarget(out var value) ? value : null;
     }
-
-    public override void Clear() => reference = null;
 }
 
 [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
@@ -333,175 +302,12 @@ internal sealed class JavaEnumOrdinalAttribute(int ordinal) : Attribute
     internal int Ordinal { get; } = ordinal;
 }
 
-internal sealed class JavaMethodType : IEquatable<JavaMethodType>
-{
-    internal Type ReturnType { get; }
-    internal IReadOnlyList<Type> ParameterTypes { get; }
-    internal JavaMethodType(Type returnType, params Type[] parameterTypes)
-    {
-        ReturnType = returnType;
-        ParameterTypes = parameterTypes;
-    }
-    internal static JavaMethodType methodType(Type returnType) => new(returnType);
-    internal static JavaMethodType methodType(Type returnType, Type parameterType) =>
-        new(returnType, parameterType);
-    internal Type returnType() => ReturnType;
-    public bool Equals(JavaMethodType? other) =>
-        other is not null && ReturnType == other.ReturnType &&
-        ParameterTypes.SequenceEqual(other.ParameterTypes);
-    public override bool Equals(object? obj) => Equals(obj as JavaMethodType);
-    public override int GetHashCode() =>
-        ParameterTypes.Aggregate(ReturnType.GetHashCode(),
-            (hash, parameter) => JavaCompat.CombineHash(hash, parameter));
-}
-
-internal sealed class JavaMethodHandle
-{
-    private readonly Func<object?[], object?> invocation;
-    private readonly JavaMethodType methodType;
-    internal JavaMethodHandle(Func<object?[], object?> invoke, JavaMethodType methodType)
-    {
-        invocation = invoke;
-        this.methodType = methodType;
-    }
-    internal JavaMethodHandle asType(JavaMethodType _) => this;
-    internal JavaMethodHandle bindTo(object? target) =>
-        new(arguments => invocation(new[] { target }.Concat(arguments).ToArray()),
-            new JavaMethodType(methodType.ReturnType,
-                methodType.ParameterTypes.Skip(1).ToArray()));
-    internal object? invoke(params object?[] arguments) => invocation(arguments);
-    internal object? invokeExact(params object?[] arguments) => invocation(arguments);
-    internal JavaMethodType type() => methodType;
-}
-
-internal sealed class JavaMethodHandlesLookup
-{
-    internal JavaMethodHandle findStatic(Type owner, string name, JavaMethodType methodType) =>
-        FromMethod(owner.GetMethod(name, BindingFlags.Static | BindingFlags.Public |
-            BindingFlags.NonPublic) ?? throw new MissingMethodException(owner.FullName, name),
-            methodType);
-    internal JavaMethodHandle findVirtual(Type owner, string name, JavaMethodType methodType) =>
-        FromMethod(owner.GetMethod(name, BindingFlags.Instance | BindingFlags.Public |
-            BindingFlags.NonPublic) ?? throw new MissingMethodException(owner.FullName, name),
-            methodType);
-    internal JavaMethodHandle unreflect(MethodInfo method) =>
-        FromMethod(method, new JavaMethodType(method.ReturnType,
-            (method.IsStatic ? Array.Empty<Type>() : new[] { method.DeclaringType! })
-                .Concat(method.GetParameters().Select(parameter => parameter.ParameterType))
-                .ToArray()));
-    private static JavaMethodHandle FromMethod(MethodInfo method, JavaMethodType methodType) =>
-        new(arguments =>
-        {
-            var target = method.IsStatic ? null : arguments[0];
-            var parameters = method.IsStatic ? arguments : arguments.Skip(1).ToArray();
-            return method.Invoke(target, parameters);
-        }, methodType);
-}
-
-internal static class JavaMethodHandles
-{
-    internal static JavaMethodHandlesLookup lookup() => new();
-    internal static JavaMethodHandlesLookup publicLookup() => lookup();
-    internal static JavaMethodHandle empty(JavaMethodType methodType) =>
-        new(_ => null, methodType);
-    internal static JavaMethodHandle constant(Type type, object? value) =>
-        new(_ => value, new JavaMethodType(type));
-    internal static JavaMethodHandle dropArguments(
-        JavaMethodHandle target, int _, params Type[] parameterTypes) =>
-        new(arguments => target.invokeExact(arguments.Skip(parameterTypes.Length).ToArray()),
-            new JavaMethodType(target.type().ReturnType,
-                parameterTypes.Concat(target.type().ParameterTypes).ToArray()));
-    internal static JavaMethodHandle filterReturnValue(
-        JavaMethodHandle target, JavaMethodHandle filter) =>
-        new(arguments => filter.invokeExact(target.invokeExact(arguments)),
-            new JavaMethodType(filter.type().ReturnType, target.type().ParameterTypes.ToArray()));
-    internal static JavaMethodHandle guardWithTest(
-        JavaMethodHandle test, JavaMethodHandle target, JavaMethodHandle fallback) =>
-        new(arguments => (bool)test.invokeExact(arguments)!
-                ? target.invokeExact(arguments)
-                : fallback.invokeExact(arguments),
-            target.type());
-}
-
-internal sealed class JavaUnsafe
-{
-    internal static readonly JavaUnsafe theUnsafe = new();
-    internal void invokeCleaner(JavaByteBuffer buffer) => buffer.Dispose();
-}
-
 internal sealed class JavaRuntime
 {
     private static readonly JavaRuntime Instance = new();
     internal static JavaRuntime getRuntime() => Instance;
     internal void addShutdownHook(JavaThread thread) =>
         AppDomain.CurrentDomain.ProcessExit += (_, _) => thread.Start();
-}
-
-internal sealed class JavaProcessBuilder
-{
-    private JavaFile? javaDirectory;
-    private readonly ProcessStartInfo startInfo = new()
-    {
-        UseShellExecute = false,
-        RedirectStandardInput = true,
-        RedirectStandardOutput = true
-    };
-
-    internal JavaProcessBuilder(IEnumerable<string> command)
-    {
-        using var parts = command.GetEnumerator();
-        if (!parts.MoveNext()) throw new ArgumentException("Process command must not be empty.", nameof(command));
-        startInfo.FileName = parts.Current;
-        var arguments = new List<string>();
-        while (parts.MoveNext()) arguments.Add(QuoteProcessArgument(parts.Current));
-        startInfo.Arguments = string.Join(" ", arguments);
-    }
-
-    private static string QuoteProcessArgument(string value)
-    {
-        if (value.Length > 0 && value.All(character =>
-                !char.IsWhiteSpace(character) && character != '"'))
-            return value;
-        return "\"" + value.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
-    }
-
-    internal JavaProcessBuilder Directory(string directory)
-    {
-        javaDirectory = null;
-        startInfo.WorkingDirectory = directory;
-        return this;
-    }
-
-    internal JavaProcessBuilder Directory(FileInfo directory) =>
-        Directory(directory.FullName);
-
-    internal JavaProcessBuilder Directory(JavaFile? directory)
-    {
-        Directory(directory?.Pathname ?? "");
-        javaDirectory = directory;
-        return this;
-    }
-
-    internal JavaProcessBuilder RedirectError(JavaProcessRedirect redirect)
-    {
-        startInfo.RedirectStandardError = redirect != JavaProcessRedirect.INHERIT;
-        return this;
-    }
-
-    internal JavaProcess Start()
-    {
-        if (javaDirectory is not null && !javaDirectory.Queryable)
-            throw new IOException("Invalid or empty Java working directory.");
-        try
-        {
-            return new JavaProcess(Process.Start(startInfo) ??
-                throw new IOException($"Could not start process `{startInfo.FileName}`."));
-        }
-        catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException)
-        {
-            throw new IOException($"Could not start process `{startInfo.FileName}`.", error);
-        }
-    }
 }
 
 internal sealed class JavaProcess : IDisposable
@@ -529,30 +335,6 @@ internal sealed class JavaProcess : IDisposable
         catch (Exception error) when (error is InvalidOperationException or ObjectDisposedException)
         {
             return false;
-        }
-    }
-
-    internal Stream GetInputStream()
-    {
-        ObjectDisposedException.ThrowIf(Volatile.Read(ref disposeStarted) != 0, this);
-        return inputStream;
-    }
-
-    internal Stream GetOutputStream()
-    {
-        ObjectDisposedException.ThrowIf(Volatile.Read(ref disposeStarted) != 0, this);
-        return outputStream;
-    }
-
-    internal bool WaitFor(long timeout, JavaTimeUnit unit)
-    {
-        try
-        {
-            return process.WaitForExit(checked((int)Math.Min(timeout, int.MaxValue)));
-        }
-        catch (Exception error) when (error is InvalidOperationException or ObjectDisposedException)
-        {
-            return true;
         }
     }
 
@@ -667,75 +449,12 @@ internal static partial class JavaCompat
         T previous = target;
         return target = operation(previous);
     }
-
-    // Java compound assignment includes the narrowing conversion back to the
-    // left-hand type. A ref helper also preserves Java's single evaluation of
-    // array indexes and other assignable expressions.
-    internal static byte AddAssign(ref byte target, int value) =>
-        target = unchecked((byte)(((sbyte)target) + value));
-    internal static byte SubtractAssign(ref byte target, int value) =>
-        target = unchecked((byte)(((sbyte)target) - value));
-    internal static byte MultiplyAssign(ref byte target, int value) =>
-        target = unchecked((byte)(((sbyte)target) * value));
-    internal static byte DivideAssign(ref byte target, int value) =>
-        target = unchecked((byte)(((sbyte)target) / value));
-    internal static byte RemainderAssign(ref byte target, int value) =>
-        target = unchecked((byte)(((sbyte)target) % value));
-    internal static byte AndAssign(ref byte target, int value) =>
-        target = unchecked((byte)(((sbyte)target) & value));
-    internal static byte OrAssign(ref byte target, int value) =>
-        target = unchecked((byte)((byte)target | value));
-    internal static byte XorAssign(ref byte target, int value) =>
-        target = unchecked((byte)(((sbyte)target) ^ value));
-    internal static byte ShiftLeftAssign(ref byte target, int value) =>
-        target = unchecked((byte)(((sbyte)target) << (value & 0x1f)));
-    internal static byte ShiftRightAssign(ref byte target, int value) =>
-        target = unchecked((byte)(((sbyte)target) >> (value & 0x1f)));
-    internal static byte UnsignedShiftRightAssign(ref byte target, int value) =>
-        target = unchecked((byte)((uint)((sbyte)target) >> (value & 0x1f)));
-
-    internal static int AddAssign(ref int target, long value) =>
-        target = unchecked((int)(target + value));
-    internal static int AddAssign(ref int target, float value) =>
-        target = NarrowToInt(target + value);
     internal static int AddAssign(ref int target, double value) =>
         target = NarrowToInt(target + value);
-    internal static int SubtractAssign(ref int target, long value) =>
-        target = unchecked((int)(target - value));
-    internal static int SubtractAssign(ref int target, float value) =>
-        target = NarrowToInt(target - value);
-    internal static int SubtractAssign(ref int target, double value) =>
-        target = NarrowToInt(target - value);
-    internal static int MultiplyAssign(ref int target, long value) =>
-        target = unchecked((int)(target * value));
     internal static int MultiplyAssign(ref int target, float value) =>
         target = NarrowToInt(target * value);
-    internal static int MultiplyAssign(ref int target, double value) =>
-        target = NarrowToInt(target * value);
-    internal static int DivideAssign(ref int target, long value) =>
-        target = unchecked((int)(target / value));
     internal static int DivideAssign(ref int target, float value) =>
         target = NarrowToInt(target / value);
-    internal static int DivideAssign(ref int target, double value) =>
-        target = NarrowToInt(target / value);
-    internal static int RemainderAssign(ref int target, long value) =>
-        target = unchecked((int)(target % value));
-    internal static int RemainderAssign(ref int target, float value) =>
-        target = NarrowToInt(target % value);
-    internal static int RemainderAssign(ref int target, double value) =>
-        target = NarrowToInt(target % value);
-    internal static int AndAssign(ref int target, long value) =>
-        target = unchecked((int)((uint)target & (ulong)value));
-    internal static int OrAssign(ref int target, long value) =>
-        target = unchecked((int)((uint)target | (ulong)value));
-    internal static int XorAssign(ref int target, long value) =>
-        target = unchecked((int)((uint)target ^ (ulong)value));
-    internal static int ShiftLeftAssign(ref int target, long value) =>
-        target <<= unchecked((int)value) & 0x1f;
-    internal static int ShiftRightAssign(ref int target, long value) =>
-        target >>= unchecked((int)value) & 0x1f;
-    internal static int UnsignedShiftRightAssign(ref int target, long value) =>
-        target = unchecked((int)((uint)target >> (unchecked((int)value) & 0x1f)));
 
     private static int NarrowToInt(float value) =>
         float.IsNaN(value) ? 0 :
@@ -786,7 +505,6 @@ internal static partial class JavaCompat
     internal static int NumberIntValue(float number) => NarrowToInt(number);
     internal static int NumberIntValue(double number) => NarrowToInt(number);
     internal static int NumberIntValue(long number) => unchecked((int)number);
-    internal static int NumberIntValue(ulong number) => unchecked((int)checked((long)number));
 
     internal static int NumberIntValue(IConvertible value) => value switch
     {
@@ -799,7 +517,6 @@ internal static partial class JavaCompat
     };
 
     internal static readonly TextWriter @out = Console.Out;
-    internal static readonly TextWriter err = Console.Error;
     internal static bool IsWindows() =>
         RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
     internal static bool IsMacOS() =>
@@ -832,18 +549,6 @@ internal static partial class JavaCompat
 
     internal static T RequireNonNull<T>(T? value, string? message = null) =>
         value is null ? throw new NullReferenceException(message) : value;
-    internal static bool nonNull(object? value) => value is not null;
-    internal static T doPrivileged<T>(Func<T> action) => action();
-    internal static Type ClassForName(string name) => name switch
-    {
-        "sun.misc.Unsafe" => typeof(JavaUnsafe),
-        "java.nio.DirectByteBuffer" => typeof(JavaByteBuffer),
-        _ => Type.GetType(name, throwOnError: true)!
-    };
-    internal static FieldInfo GetDeclaredField(Type type, string name) =>
-        type.GetField(name, BindingFlags.Instance | BindingFlags.Static |
-            BindingFlags.Public | BindingFlags.NonPublic) ??
-        throw new MissingFieldException(type.FullName, name);
     internal static MethodInfo GetMethod(Type type, string name, params Type[] parameterTypes)
     {
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.Static |
@@ -858,21 +563,12 @@ internal static partial class JavaCompat
         }
         return method ?? throw new MissingMethodException(type.FullName, name);
     }
-    internal static void SetAccessible(MemberInfo _, bool __) { }
-    internal static T RequireNonNullElseGet<T>(T? value, Func<T> supplier) =>
-        value is null ? RequireNonNull(supplier()) : value;
     internal static string? Getenv(string name) => Environment.GetEnvironmentVariable(name);
     internal static string ExceptionMessage(Exception? exception)
     {
         if (exception is null) return null!;
         var method = exception.GetType().GetMethod("GetMessage", Type.EmptyTypes);
         return method is null ? exception.Message : (method.Invoke(exception, null) as string)!;
-    }
-    internal static string ExceptionToString(Exception exception)
-    {
-        var typeName = exception.GetType().FullName ?? exception.GetType().Name;
-        var message = ExceptionMessage(exception);
-        return string.IsNullOrEmpty(message) ? typeName : typeName + ": " + message;
     }
 
     internal static string ClassName(
@@ -936,19 +632,6 @@ internal static partial class JavaCompat
         return TryGetUnicodeCategory(codePoint, out var category) &&
             (IsLetterCategory(category) || category == UnicodeCategory.DecimalDigitNumber);
     }
-
-    internal static bool IsUnicodeIdentifierStart(int codePoint) =>
-        TryGetUnicodeCategory(codePoint, out var category) && IsUnicodeIdentifierStart(category);
-
-    private static bool IsUnicodeIdentifierStart(UnicodeCategory category) =>
-        IsLetterCategory(category) ||
-        category is UnicodeCategory.LetterNumber or UnicodeCategory.CurrencySymbol or UnicodeCategory.ConnectorPunctuation;
-
-    internal static bool IsUnicodeIdentifierPart(int codePoint) =>
-        TryGetUnicodeCategory(codePoint, out var category) &&
-        (IsUnicodeIdentifierStart(category) ||
-         category is UnicodeCategory.DecimalDigitNumber or UnicodeCategory.NonSpacingMark or
-             UnicodeCategory.SpacingCombiningMark or UnicodeCategory.Format);
 
     internal static string CodePointToString(int codePoint)
     {
@@ -1042,14 +725,6 @@ internal static partial class JavaCompat
     internal static StringBuilder AppendCodePoint(StringBuilder builder, int codePoint) =>
         builder.Append(CodePointToString(codePoint));
 
-    internal static int CodePointCount(string value, int beginIndex, int endIndex)
-    {
-        var count = 0;
-        for (var index = beginIndex; index < endIndex; count++)
-            index += char.IsSurrogatePair(value, index) ? 2 : 1;
-        return count;
-    }
-
     internal static bool EqualsIgnoreCase(string value, string? other) =>
         string.Equals(value, other, StringComparison.OrdinalIgnoreCase);
     internal static bool StringStartsWith(string value, string prefix) =>
@@ -1064,8 +739,6 @@ internal static partial class JavaCompat
         value.Substring(beginIndex, endIndex - beginIndex);
     internal static int StringIndexOf(string value, int character) =>
         value.IndexOf((char)character);
-    internal static int StringIndexOf(string value, int character, int fromIndex) =>
-        value.IndexOf((char)character, fromIndex);
     internal static int StringLastIndexOf(string value, int character) =>
         value.LastIndexOf((char)character);
     internal static int StringLastIndexOf(string value, int character, int fromIndex) =>
@@ -1111,22 +784,10 @@ internal static partial class JavaCompat
     internal static string StringValueOf(bool value) => value ? "true" : "false";
     internal static string StringValueOf(int value) => value.ToString(CultureInfo.InvariantCulture);
     internal static string StringValueOf(long value) => value.ToString(CultureInfo.InvariantCulture);
-    internal static string StringJoin(string delimiter, IEnumerable<string> values) =>
-        string.Join(delimiter, values);
-    internal static string StringJoin(string delimiter, params string[] values) =>
-        string.Join(delimiter, values);
     internal static string StringValueOf(float value) => JavaFloatingString(value);
     internal static string StringValueOf(double value) => JavaFloatingString(value);
-    internal static string ObjectsToString(object? value, string? nullDefault) =>
-        value is null ? nullDefault! : StringValueOf(value);
     internal static string Normalize(string value, NormalizationForm form) =>
         value.Normalize(form);
-    internal static StringBuilder AppendValue(StringBuilder builder, object? value)
-    {
-        builder.Append(StringValueOf(value));
-        return builder;
-    }
-    internal static IEnumerable<string> StringLines(string value) => value.Replace("\r\n", "\n").Split('\n');
     internal static byte[] StringGetBytes(string value, Encoding encoding)
     {
         if (ReferenceEquals(encoding, JavaStandardCharsets.UTF16))
@@ -1294,19 +955,6 @@ internal static partial class JavaCompat
         return negative ? "-" + result : result;
     }
 
-    internal static StringBuilder StringBuilderDelete(StringBuilder value, int start, int end) =>
-        value.Remove(start, end - start);
-
-    internal static IEnumerable<int> CodePoints(string value)
-    {
-        for (var index = 0; index < value.Length;)
-        {
-            var codePoint = char.ConvertToUtf32(value, index);
-            yield return codePoint;
-            index += char.IsSurrogatePair(value, index) ? 2 : 1;
-        }
-    }
-
     internal static string EnumName(object value)
     {
         var field = EnumConstantField(value, out _);
@@ -1413,18 +1061,6 @@ internal static partial class JavaCompat
     internal static bool ReflectionModifierIsFinal(int modifiers) =>
         (modifiers & 0x0010) != 0;
 
-    internal static int ParseInt(string value)
-    {
-        try
-        {
-            return int.Parse(value, CultureInfo.InvariantCulture);
-        }
-        catch (Exception error) when (error is FormatException or OverflowException)
-        {
-            throw new JavaNumberFormatException(error.Message, error);
-        }
-    }
-
     internal static int ParseInt(string value, int radix) =>
         checked((int)ParseSignedRadix(value, radix, int.MinValue, int.MaxValue));
     internal static bool ParseBoolean(string value) =>
@@ -1443,19 +1079,6 @@ internal static partial class JavaCompat
     }
     internal static long ParseLong(string value, int radix) =>
         ParseSignedRadix(value, radix, long.MinValue, long.MaxValue);
-    internal static long ParseLong(string value, int beginIndex, int endIndex, int radix) =>
-        ParseLong(value.Substring(beginIndex, endIndex - beginIndex), radix);
-    internal static byte ParseByte(string value, int radix)
-    {
-        try
-        {
-            return unchecked((byte)checked((sbyte)ParseSignedRadix(value, radix, sbyte.MinValue, sbyte.MaxValue)));
-        }
-        catch (OverflowException error)
-        {
-            throw new JavaNumberFormatException(error.Message, error);
-        }
-    }
 
     private static long ParseSignedRadix(string value, int radix, long minimum, long maximum)
     {
@@ -1664,15 +1287,6 @@ internal static partial class JavaCompat
     }
     internal static int StringCompareTo(string left, string right) =>
         string.Compare(left, right, StringComparison.Ordinal);
-    internal static int LongLeadingZeros(long value) => LeadingZeroCount(unchecked((ulong)value));
-    internal static int LongTrailingZeros(long value)
-    {
-        var bits = unchecked((ulong)value);
-        if (bits == 0) return 64;
-        var count = 0;
-        while ((bits & 1) == 0) { count++; bits >>= 1; }
-        return count;
-    }
     internal static int IntLeadingZeros(int value) =>
         LeadingZeroCount(unchecked((uint)value)) - 32;
     internal static int HighestOneBit(int value) =>
@@ -1702,7 +1316,6 @@ internal static partial class JavaCompat
         var bits = DoubleToLongBits(value);
         return unchecked((int)(bits ^ (long)((ulong)bits >> 32)));
     }
-    internal static int Signum(long value) => Math.Sign(value);
     internal static string ToHexString(int value) =>
         unchecked((uint)value).ToString("x", CultureInfo.InvariantCulture);
     internal static string ToHexString(long value) =>
@@ -1839,28 +1452,15 @@ internal static partial class JavaCompat
             .ToArray();
         return matches.Length == 1 ? matches[0] : null;
     }
-    internal static Uri? ClassGetResource(Type type, string name) =>
-        ClassResourceName(type.Assembly, type, name) is { } resource ? new Uri("resource:///" + resource) : null;
-    internal static Uri? ClassGetResource(Assembly assembly, string name) =>
-        assembly.GetManifestResourceInfo(name.TrimStart('/')) is null ? null : new Uri("resource:///" + name.TrimStart('/'));
     internal static Stream? ClassGetResourceAsStream(Type type, string name) =>
         ClassResourceName(type.Assembly, type, name) is { } resource
             ? type.Assembly.GetManifestResourceStream(resource)
             : null;
-    internal static Stream? ClassGetResourceAsStream(Assembly assembly, string name) =>
-        assembly.GetManifestResourceStream(name.TrimStart('/'));
     internal static T? ClassGetAnnotation<T>(Type type, Type annotationType) where T : class =>
         type.GetCustomAttributes(true).FirstOrDefault(annotationType.IsInstanceOfType) as T;
     internal static ConstructorInfo ClassGetDeclaredConstructor(Type type, params Type[] parameterTypes) =>
         type.GetConstructor(
             BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance,
-            binder: null,
-            types: parameterTypes,
-            modifiers: null)
-        ?? throw new MissingMethodException(type.FullName, ".ctor");
-    internal static ConstructorInfo ClassGetConstructor(Type type, params Type[] parameterTypes) =>
-        type.GetConstructor(
-            BindingFlags.Public | BindingFlags.Instance,
             binder: null,
             types: parameterTypes,
             modifiers: null)
@@ -1882,41 +1482,11 @@ internal static partial class JavaCompat
             return throwable;
         }
     }
-
-    internal static System.Diagnostics.StackFrame[] GetStackTrace(Exception exception) =>
-        new System.Diagnostics.StackTrace(exception, true).GetFrames();
-    internal static void SetStackTrace(Exception exception, object? stackTrace)
-    {
-        // System.Exception has no writable stack trace. Keep the Java call as
-        // an explicit compatibility boundary while retaining the exception.
-        _ = exception;
-        _ = stackTrace;
-    }
-    internal static void PrintStackTrace(Exception exception) => Console.Error.WriteLine(exception);
     internal static void PrintStackTrace(Exception exception, object writer)
     {
         if (writer is TextWriter textWriter) textWriter.WriteLine(exception);
         else Console.Error.WriteLine(exception);
     }
-
-    internal static int IndexOfCodePoint(string value, int codePoint, int fromIndex) =>
-        value.IndexOf(char.ConvertFromUtf32(codePoint), Math.Max(0, fromIndex), StringComparison.Ordinal);
-
-    internal static string Repeat(string value, int count)
-    {
-        if (count < 0) throw new ArgumentException("count is negative", nameof(count));
-        return string.Concat(Enumerable.Repeat(value, count));
-    }
-
-    internal static bool StartsWith(string value, string prefix) => value.StartsWith(prefix, StringComparison.Ordinal);
-    internal static bool RegionMatches(string value, bool ignoreCase, int thisOffset, string other, int otherOffset, int length) =>
-        string.Compare(value, thisOffset, other, otherOffset, length,
-            ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal) == 0;
-
-    internal static string Substring(string value, int begin, int end) => value.Substring(begin, end - begin);
-
-    internal static StringBuilder AppendRange(StringBuilder builder, string value, int start, int end) =>
-        builder.Append(value, start, end - start);
 
     internal static StringBuilder Reverse(StringBuilder builder)
     {
@@ -1926,16 +1496,16 @@ internal static partial class JavaCompat
         foreach (var rune in runes) builder.Append(rune.ToString());
         return builder;
     }
-    internal static IDictionary<string, string> GetEnvironment() =>
-        Environment.GetEnvironmentVariables().Cast<System.Collections.DictionaryEntry>()
-            .ToDictionary(entry => (string)entry.Key, entry => (string?)entry.Value ?? string.Empty,
-                          StringComparer.Ordinal);
-
-    internal static IDictionary<string, string> GetProperties() =>
-        new Dictionary<string, string>(SystemProperties, StringComparer.Ordinal);
 
     internal static string? GetProperty(string name) =>
         SystemProperties.TryGetValue(name, out var value) ? value : null;
+
+    internal static string? SetProperty(string name, string value)
+    {
+        var previous = GetProperty(name);
+        SystemProperties[name] = value;
+        return previous;
+    }
 
     internal static string GetProperty(string name, string fallback) =>
         GetProperty(name) ?? fallback;
@@ -1947,28 +1517,6 @@ internal static partial class JavaCompat
                 ? (T)cloneable.Clone()!
                 : throw new NotSupportedException(
                     $"Java clone is not available for destination type {value!.GetType()}.");
-
-    internal static string? SetProperty(string name, string value)
-    {
-        var previous = GetProperty(name);
-        SystemProperties[name] = value;
-        return previous;
-    }
-
-    internal static Exception NewException() => new();
-    internal static Exception NewException(string? message) => new(message);
-    internal static Exception NewException(Exception cause) => new(cause.Message, cause);
-    internal static Exception NewException(string? message, Exception? cause) => new(message, cause);
-    internal static ArgumentException NewArgumentException() => new();
-    internal static ArgumentException NewArgumentException(string? message) => new(message);
-    internal static ArgumentException NewArgumentException(Exception cause) => new(cause.Message, cause);
-    internal static ArgumentException NewArgumentException(string? message, Exception? cause) => new(message, cause);
-    internal static InvalidOperationException NewInvalidOperationException() => new();
-    internal static InvalidOperationException NewInvalidOperationException(string? message) => new(message);
-    internal static InvalidOperationException NewInvalidOperationException(Exception cause) => new(cause.Message, cause);
-    internal static InvalidOperationException NewInvalidOperationException(string? message, Exception? cause) => new(message, cause);
-    internal static TypeInitializationException NewTypeInitializationException(Exception cause) =>
-        new(cause.GetType().FullName, cause);
     private sealed class JavaCause
     {
         internal JavaCause(Exception? value) => Value = value;
@@ -2006,14 +1554,6 @@ internal static partial class JavaCompat
         }
     }
 
-    internal static Exception[] GetSuppressed(Exception exception)
-    {
-        if (exception is null) throw new NullReferenceException();
-        lock (exception)
-            return exception.Data[JavaSuppressedKey] is List<Exception> values
-                ? values.ToArray() : Array.Empty<Exception>();
-    }
-
     internal static void CloseResource(IDisposable? resource, Exception? primary)
     {
         if (resource is null) return;
@@ -2047,16 +1587,6 @@ internal static partial class JavaCompat
             ? cause.Value
             : exception.InnerException;
     }
-    internal static int IdentityHashCode(object value) =>
-        System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(value);
-
-    internal static long NanoTime() =>
-        checked((long)(System.Diagnostics.Stopwatch.GetTimestamp() *
-                       (1_000_000_000.0 / System.Diagnostics.Stopwatch.Frequency)));
-    internal static object? ConsoleInstance() =>
-        !Console.IsInputRedirected && !Console.IsOutputRedirected ? new object() : null;
-
-    internal static string Format(JavaFormat format, object? value) => format.Format(value);
 
     internal static V Unbox<V>(V? value) where V : struct =>
         value ?? throw new NullReferenceException("Cannot unbox a null Java boxed value.");
@@ -2067,13 +1597,6 @@ internal static partial class JavaCompat
                 ? throw new NullReferenceException("Cannot unbox a null Java boxed value.")
                 : throw new InvalidCastException(
                     $"Cannot unbox {value.GetType()} as {typeof(V)}.");
-    internal static bool Unbox(bool value) => value;
-    internal static byte Unbox(byte value) => value;
-    internal static short Unbox(short value) => value;
     internal static int Unbox(int value) => value;
-    internal static long Unbox(long value) => value;
-    internal static float Unbox(float value) => value;
-    internal static double Unbox(double value) => value;
-    internal static char Unbox(char value) => value;
 
 }

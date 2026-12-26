@@ -152,14 +152,6 @@ internal sealed class PdfCartonIccProfileData
         return result;
     }
 
-    internal float[] ToRgb(float[] components)
-    {
-        ArgumentNullException.ThrowIfNull(components);
-        var result = new float[3];
-        ToRgb(components, result);
-        return result;
-    }
-
     internal void ToRgb(ReadOnlySpan<float> components, Span<float> rgb)
     {
         ToXyzD50(components, out var x, out var y, out var z);
@@ -192,14 +184,6 @@ internal sealed class PdfCartonIccProfileData
             matrixTransform.Value.DeviceToXyz(source, out x, out y, out z);
         }
         if (pcsSignature == PcsLab) LabToXyz(ref x, ref y, ref z);
-    }
-
-    internal float[] FromRgb(float[] rgb)
-    {
-        ArgumentNullException.ThrowIfNull(rgb);
-        Span<float> buffer = stackalloc float[MaximumComponents];
-        var count = FromRgb(rgb, buffer);
-        return buffer.Slice(0, count).ToArray();
     }
 
     // Writes the device components into output and returns how many were

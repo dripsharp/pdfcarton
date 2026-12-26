@@ -13,9 +13,6 @@ public sealed class IOUtils {
 
   private static readonly global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCache;
 
-  private static readonly global::DripSharp.Runtime.JavaOptional<global::System.Action<global::DripSharp.Runtime.JavaByteBuffer>> UNMAPPER
-    = null!;
-
   private static readonly global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaUnixFileMode> POSIX_DIR_PERMS;
 
   private static readonly global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaUnixFileMode> POSIX_FILE_PERMS;
@@ -41,10 +38,7 @@ public sealed class IOUtils {
       = global::DripSharp.Runtime.JavaCompat.asFileAttribute(global::DripSharp.PdfCarton.IO.IOUtils.POSIX_FILE_PERMS);
     TEMP_DIRS_TO_DELETE
       = global::DripSharp.Runtime.JavaCompat.SynchronizedList(new global::System.Collections.Generic.List<global::DripSharp.Runtime.JavaPath>());
-    SHUTDOWN_HOOK_REGISTERED = new global::DripSharp.Runtime.JavaAtomicBoolean(false); {
-      global::DripSharp.PdfCarton.IO.IOUtils.UNMAPPER
-        = global::DripSharp.Runtime.JavaOptional<global::System.Action<global::DripSharp.Runtime.JavaByteBuffer>>.OfNullable(global::DripSharp.Runtime.JavaCompat.doPrivileged(global::DripSharp.PdfCarton.IO.IOUtils.unmapper));
-    }
+    SHUTDOWN_HOOK_REGISTERED = new global::DripSharp.Runtime.JavaAtomicBoolean(false);
   }
 
   private IOUtils() {}
@@ -119,102 +113,13 @@ public sealed class IOUtils {
   public static void Unmap(global::DripSharp.Runtime.JavaByteBuffer buf) {
     try {
       if (((buf != default!) && buf.isDirect())) {
-        global::DripSharp.PdfCarton.IO.IOUtils.UNMAPPER.IfPresent((u) => u(buf));
+        buf.Dispose();
       }
     } catch (global::System.Exception e) when (e is not global::System.TypeInitializationException) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.IO.IOUtils.LOG,
         (global::System.Exception)e,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Unable to unmap ByteBuffer."));
     }
-  }
-
-  private static global::System.Action<global::DripSharp.Runtime.JavaByteBuffer> unmapper() {
-    global::DripSharp.Runtime.JavaMethodHandlesLookup lookup
-      = global::DripSharp.Runtime.JavaMethodHandles.lookup();
-    try {
-      try {
-        global::System.Type unsafeClass
-          = global::DripSharp.Runtime.JavaCompat.ClassForName("sun.misc.Unsafe");
-        global::DripSharp.Runtime.JavaMethodHandle unmapper__264_36
-          = lookup.findVirtual(unsafeClass, "invokeCleaner",
-          global::DripSharp.Runtime.JavaMethodType.methodType(typeof(void),
-          typeof(global::DripSharp.Runtime.JavaByteBuffer)));
-        global::System.Reflection.FieldInfo f
-          = global::DripSharp.Runtime.JavaCompat.GetDeclaredField(unsafeClass, "theUnsafe");
-        global::DripSharp.Runtime.JavaCompat.SetAccessible(f, true);
-        object theUnsafe = f.GetValue((object)default!);
-        return global::DripSharp.PdfCarton.IO.IOUtils.newBufferCleaner(typeof(global::DripSharp.Runtime.JavaByteBuffer),
-          unmapper__264_36.bindTo(theUnsafe));
-      } catch (global::System.Security.SecurityException) {
-        throw;
-      } catch (global::System.Exception e) when (e is global::System.Reflection.TargetException or global::System.Exception) {
-        global::System.Type directBufferClass
-          = global::DripSharp.Runtime.JavaCompat.ClassForName("java.nio.DirectByteBuffer");
-        global::System.Reflection.MethodInfo m
-          = global::DripSharp.Runtime.JavaCompat.GetMethod(directBufferClass, "cleaner");
-        global::DripSharp.Runtime.JavaCompat.SetAccessible(m, true);
-        global::DripSharp.Runtime.JavaMethodHandle directBufferCleanerMethod = lookup.unreflect(m);
-        global::System.Type cleanerClass = directBufferCleanerMethod.type().returnType();
-        global::DripSharp.Runtime.JavaMethodHandle cleanMethod = lookup.findVirtual(cleanerClass,
-          "clean", global::DripSharp.Runtime.JavaMethodType.methodType(typeof(void)));
-        global::DripSharp.Runtime.JavaMethodHandle nonNullTest
-          = lookup.findStatic(typeof(global::DripSharp.Runtime.JavaCompat), "nonNull",
-          global::DripSharp.Runtime.JavaMethodType.methodType(typeof(bool),
-          typeof(object))).asType(global::DripSharp.Runtime.JavaMethodType.methodType(typeof(bool),
-          cleanerClass));
-        global::DripSharp.Runtime.JavaMethodHandle noop
-          = global::DripSharp.Runtime.JavaMethodHandles.dropArguments(global::DripSharp.Runtime.JavaMethodHandles.constant(typeof(object),
-          (object)default!).asType(global::DripSharp.Runtime.JavaMethodType.methodType(typeof(void))),
-          0, cleanerClass);
-        global::DripSharp.Runtime.JavaMethodHandle unmapper__302_36
-          = global::DripSharp.Runtime.JavaMethodHandles.filterReturnValue(directBufferCleanerMethod,
-          global::DripSharp.Runtime.JavaMethodHandles.guardWithTest(nonNullTest, cleanMethod,
-          noop)).asType(global::DripSharp.Runtime.JavaMethodType.methodType(typeof(void),
-          typeof(global::DripSharp.Runtime.JavaByteBuffer)));
-        return global::DripSharp.PdfCarton.IO.IOUtils.newBufferCleaner(directBufferClass,
-          unmapper__302_36);
-      }
-    } catch (global::System.Security.SecurityException se) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.IO.IOUtils.LOG,
-        (global::System.Exception)se,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Unmapping is not supported because of missing permissions. Please grant at least the following permissions: RuntimePermission(\"accessClassInPackage.sun.misc\") ",
-        " and ReflectPermission(\"suppressAccessChecks\")")));
-    } catch (global::System.Exception e) when (e is global::System.Reflection.TargetException or global::System.Exception) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.IO.IOUtils.LOG,
-        (global::System.Exception)e,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("Unmapping is not supported."));
-    }
-    return default!;
-  }
-
-  private static global::System.Action<global::DripSharp.Runtime.JavaByteBuffer> newBufferCleaner(global::System.Type unmappableBufferClass,
-    global::DripSharp.Runtime.JavaMethodHandle unmapper) {
-    global::DripSharp.Runtime.JavaCompat.Assert(()
-      => global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaMethodType.methodType(typeof(void),
-      typeof(global::DripSharp.Runtime.JavaByteBuffer)), unmapper.type()));
-    return (buffer) => {
-      if (!(buffer.isDirect())) {
-        throw new global::System.ArgumentException("unmapping only works with direct buffers");
-      }
-      if (!(unmappableBufferClass.IsInstanceOfType(buffer))) {
-        throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("buffer is not an instance of ",
-          global::DripSharp.Runtime.JavaCompat.ClassName(unmappableBufferClass,
-          "DripSharp.PdfCarton.IO", "org.apache.pdfbox.io")));
-      }
-      global::System.Exception e = global::DripSharp.Runtime.JavaCompat.doPrivileged(() => {
-          try {
-            unmapper.invokeExact(buffer);
-            return default!;
-          } catch (global::System.Exception t) {
-            return t;
-          }
-        });
-      if (global::DripSharp.Runtime.JavaCompat.nonNull(e)) {
-        global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.IO.IOUtils.LOG,
-          (global::System.Exception)e,
-          global::DripSharp.Runtime.JavaCompat.StringValueOf("Unable to unmap the mapped buffer"));
-      }
-    };
   }
 
   public static global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction CreateMemoryOnlyStreamCache() {

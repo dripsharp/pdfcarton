@@ -74,8 +74,6 @@ internal sealed class JavaFile : IEquatable<JavaFile>, IComparable<JavaFile>
 
     internal JavaFile(JavaFile? parent, string child) : this(parent?.Pathname, child) { }
 
-    internal JavaFile(Uri uri) : this(uri, uri is null ? "" : JavaCompat.UriToString(uri)) { }
-
     internal JavaFile(Uri uri, string original)
     {
         if (uri is null) throw new NullReferenceException();
@@ -420,21 +418,6 @@ internal static class JavaFileBridge
     }
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Array, ArrayLink> ArrayLinks = new();
     private static readonly object ArrayLock = new();
-    internal readonly struct ArrayView<T>
-    {
-        private readonly T[] source;
-        internal ArrayView(T[] source) { this.source = source; }
-        internal T this[int index]
-        {
-            get { SynchronizeArray(source); return source[index]; }
-            set { source[index] = value; SynchronizeArray(source); }
-        }
-    }
-    internal static ArrayView<T> AdaptArray<T>(T[] source) => new(source ?? throw new NullReferenceException());
-    internal static void SynchronizeArray(Array source)
-    {
-        lock (ArrayLock) if (ArrayLinks.TryGetValue(source, out var link)) link.Synchronize(source);
-    }
 
     private static object? ConvertValue(object? value, Type destination)
     {
@@ -597,15 +580,6 @@ internal static class JavaFileBridge
     }
 }
 
-
-internal sealed class JavaFileNotFoundException : FileNotFoundException
-{
-    // Java's no-argument FileNotFoundException has a null message. The CLR
-    // supplies a generic fallback message, which would become a spurious
-    // destination diagnostic unless the Java contract is retained explicitly.
-    public override string Message => null!;
-}
-
 // A Java lambda or method reference implementing java.io.Closeable or
 // java.lang.AutoCloseable. Both interfaces translate to IDisposable, which a
 // delegate cannot implement, so close() runs the delegate on every Dispose call
@@ -650,18 +624,6 @@ internal sealed class JavaRandomAccessFile : IDisposable
         ThrowIfDisposed();
         return stream.Length;
     }
-    internal long getFilePointer()
-    {
-        ThrowIfDisposed();
-        return stream.Position;
-    }
-    internal int read()
-    {
-        ThrowIfDisposed();
-        return stream.ReadByte();
-    }
-    internal int read(byte[] destination) =>
-        read(destination, 0, destination.Length);
     internal int read(byte[] destination, int offset, int length)
     {
         ArgumentNullException.ThrowIfNull(destination);
@@ -699,14 +661,6 @@ internal sealed class JavaRandomAccessFile : IDisposable
         catch (NotSupportedException error) { throw new IOException(error.Message, error); }
         if (stream.Position > length) stream.Position = length;
     }
-    internal int skipBytes(int count)
-    {
-        ThrowIfDisposed();
-        if (count <= 0) return 0;
-        var skipped = checked((int)Math.Min(count, Math.Max(0, stream.Length - stream.Position)));
-        stream.Position += skipped;
-        return skipped;
-    }
     internal void write(byte[] source)
     {
         ThrowIfDisposed();
@@ -718,7 +672,6 @@ internal sealed class JavaRandomAccessFile : IDisposable
         }
         catch (NotSupportedException error) { throw new IOException(error.Message, error); }
     }
-    internal void close() => Dispose();
     public void Dispose()
     {
         if (disposed) return;
@@ -975,45 +928,11 @@ public class JavaByteArrayOutputStream : MemoryStream, IDisposable
     }
 }
 
-internal sealed class JavaPipedInputStream : Stream
-{
-    private readonly JavaPipe pipe = new();
-
-    internal JavaPipe Pipe => pipe;
-    public override bool CanRead => true;
-    public override bool CanSeek => false;
-    public override bool CanWrite => false;
-    public override long Length => throw new NotSupportedException();
-    public override long Position
-    {
-        get => throw new NotSupportedException();
-        set => throw new NotSupportedException();
-    }
-
-    public override int Read(byte[] buffer, int offset, int count) =>
-        pipe.Read(buffer, offset, count);
-    public override void Flush() { }
-    public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
-    public override void SetLength(long value) => throw new NotSupportedException();
-    public override void Write(byte[] buffer, int offset, int count) =>
-        throw new NotSupportedException();
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing) pipe.CloseReader();
-        base.Dispose(disposing);
-    }
-}
-
 internal sealed class JavaPushbackInputStream : Stream
 {
     private readonly Stream source;
     private readonly byte[] pushback;
     private int position;
-
-    internal JavaPushbackInputStream(Stream source) =>
-        (this.source, pushback, position) =
-            (JavaCompat.RequireNonNull(source), new byte[1], 1);
 
     internal JavaPushbackInputStream(Stream source, int size)
     {
@@ -1021,12 +940,6 @@ internal sealed class JavaPushbackInputStream : Stream
         this.source = JavaCompat.RequireNonNull(source);
         pushback = new byte[size];
         position = size;
-    }
-
-    internal void Unread(int value)
-    {
-        if (position == 0) throw new IOException("Push back buffer is full");
-        pushback[--position] = unchecked((byte)value);
     }
 
     internal void Unread(byte[] values, int offset, int length)
@@ -1178,138 +1091,12 @@ public class JavaFilterOutputStream : JavaOutputStream
     }
 }
 
-internal sealed class JavaPipedOutputStream : Stream
-{
-    private readonly object sync = new();
-    private JavaPipe? pipe;
-    private bool closed;
-
-    internal void Connect(JavaPipedInputStream receiver)
-    {
-        ArgumentNullException.ThrowIfNull(receiver);
-        lock (sync)
-        {
-            if (closed) throw new IOException("Pipe is closed.");
-            if (pipe is not null) throw new IOException("Pipe is already connected.");
-            receiver.Pipe.ConnectWriter();
-            pipe = receiver.Pipe;
-        }
-    }
-
-    public override bool CanRead => false;
-    public override bool CanSeek => false;
-    public override bool CanWrite => !closed;
-    public override long Length => throw new NotSupportedException();
-    public override long Position
-    {
-        get => throw new NotSupportedException();
-        set => throw new NotSupportedException();
-    }
-
-    public override void Write(byte[] buffer, int offset, int count)
-    {
-        JavaPipe connected;
-        lock (sync)
-        {
-            if (closed) throw new IOException("Pipe is closed.");
-            connected = pipe ?? throw new IOException("Pipe is not connected.");
-        }
-        connected.Write(buffer, offset, count);
-    }
-
-    public override void Flush() { }
-    public override int Read(byte[] buffer, int offset, int count) =>
-        throw new NotSupportedException();
-    public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
-    public override void SetLength(long value) => throw new NotSupportedException();
-
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing)
-        {
-            JavaPipe? connected;
-            lock (sync)
-            {
-                if (closed) return;
-                closed = true;
-                connected = pipe;
-            }
-            connected?.CloseWriter();
-        }
-        base.Dispose(disposing);
-    }
-}
-
-internal sealed class JavaDataInputStream : IDisposable
-{
-    private readonly Stream input;
-
-    internal JavaDataInputStream(Stream input) =>
-        this.input = input ?? throw new ArgumentNullException(nameof(input));
-
-    internal byte readByte() => unchecked((byte)readUnsignedByte());
-
-    internal int readUnsignedByte()
-    {
-        var value = input.ReadByte();
-        if (value < 0) throw new EndOfStreamException();
-        return value;
-    }
-
-    internal short readShort() => unchecked((short)readUnsignedShort());
-
-    internal int readUnsignedShort() => (readUnsignedByte() << 8) | readUnsignedByte();
-
-    internal int readInt() => unchecked(
-        (readUnsignedByte() << 24) |
-        (readUnsignedByte() << 16) |
-        (readUnsignedByte() << 8) |
-        readUnsignedByte());
-
-    internal long readLong() => unchecked(
-        ((long)readUnsignedByte() << 56) |
-        ((long)readUnsignedByte() << 48) |
-        ((long)readUnsignedByte() << 40) |
-        ((long)readUnsignedByte() << 32) |
-        ((long)readUnsignedByte() << 24) |
-        ((long)readUnsignedByte() << 16) |
-        ((long)readUnsignedByte() << 8) |
-        (long)readUnsignedByte());
-
-    internal void readFully(byte[] destination) =>
-        readFully(destination, 0, destination.Length);
-
-    internal void readFully(byte[] destination, int offset, int length)
-    {
-        ArgumentNullException.ThrowIfNull(destination);
-        if (offset < 0 || length < 0 || offset > destination.Length - length)
-            throw new ArgumentOutOfRangeException();
-        var total = 0;
-        while (total < length)
-        {
-            var count = JavaCompat.InputStreamRead(input, destination, offset + total, length - total);
-            if (count <= 0) throw new EndOfStreamException();
-            total += count;
-        }
-    }
-
-    internal int available() => input.CanSeek
-        ? checked((int)Math.Min(int.MaxValue, Math.Max(0, input.Length - input.Position)))
-        : 0;
-
-    internal void close() => input.Dispose();
-    public void Dispose() => input.Dispose();
-}
-
 internal sealed class JavaDataOutputStream : Stream
 {
     private readonly Stream output;
 
     internal JavaDataOutputStream(Stream output) =>
         this.output = output ?? throw new ArgumentNullException(nameof(output));
-
-    internal void write(byte[] values) =>
-        JavaCompat.OutputStreamWrite(output, values);
 
     internal void write(byte[] values, int offset, int count) =>
         JavaCompat.OutputStreamWrite(output, values, offset, count);
@@ -1376,15 +1163,6 @@ internal sealed class JavaLineNumberReader : IDisposable
     public void Dispose() => reader.Dispose();
 }
 
-internal sealed class JavaPrintWriter
-{
-    private readonly TextWriter writer;
-    public JavaPrintWriter(TextWriter writer) => this.writer = writer;
-    public void Print(object? value) => writer.Write(value);
-    public void Println(object? value = null) => writer.WriteLine(value);
-    public void Flush() => writer.Flush();
-}
-
 
 internal static partial class JavaCompat
 {
@@ -1395,16 +1173,10 @@ internal static partial class JavaCompat
     internal static bool FileExists(JavaFile file) => file.Exists;
     internal static bool FileIsFile(JavaFile file) => file.IsFile;
     internal static bool FileIsDirectory(JavaFile file) => file.IsDirectory;
-    internal static string FileGetPath(JavaFile file) => file.Pathname;
-    internal static string FileGetName(JavaFile file) => file.Name;
     internal static string FileGetAbsolutePath(JavaFile file) => file.AbsolutePath;
-    internal static long FileLength(JavaFile file) => file.Length;
     internal static bool FileEquals(JavaFile file, object? other) => file.Equals(other);
     internal static JavaFile[]? FileListFiles(JavaFile file) => file.ListFiles();
-    internal static bool FileCanRead(JavaFile file) => FileQuery(file, FileCanRead);
     internal static bool FileCanWrite(JavaFile file) => FileQuery(file, FileCanWrite);
-    internal static bool FileIsHidden(JavaFile file) => file.Queryable &&
-        (IsWindows() ? FileQuery(file, FileIsHidden) : file.Name.StartsWith(".", StringComparison.Ordinal));
     private static bool FileQuery(JavaFile file, Func<FileInfo, bool> query)
     {
         if (!file.Queryable) return false;
@@ -1422,15 +1194,6 @@ internal static partial class JavaCompat
         catch (UnauthorizedAccessException) { return 0; }
     }
     internal static bool FileDelete(JavaFile file) => file.Exists && FileQuery(file, FileDelete);
-    internal static bool FileCreateNewFile(JavaFile file)
-    {
-        if (file.Invalid || file.Pathname.Length == 0) throw new IOException("Invalid or empty Java pathname.");
-        if (file.Exists) return false;
-        try { return FileCreateNewFile(file.ToFileInfo()); }
-        catch (global::System.ArgumentException error) { throw new IOException(error.Message, error); }
-        catch (NotSupportedException error) { throw new IOException(error.Message, error); }
-        catch (UnauthorizedAccessException error) { throw new IOException(error.Message, error); }
-    }
     internal static Stream OpenFileInput(JavaFile file) => OpenJavaFile(file, FileMode.Open, FileAccess.Read);
     internal static Stream OpenFileOutput(JavaFile file) => OpenJavaFile(file, FileMode.Create, FileAccess.Write);
     private static Stream OpenJavaFile(JavaFile file, FileMode mode, FileAccess access)
@@ -1442,8 +1205,6 @@ internal static partial class JavaCompat
         catch (DirectoryNotFoundException error) { throw new FileNotFoundException(error.Message, file.Pathname, error); }
     }
     internal static TextReader OpenFileReader(JavaFile file) => new StreamReader(OpenFileInput(file));
-    internal static StreamWriter NewFileWriter(JavaFile file) => new(OpenFileOutput(file));
-    internal static StreamWriter NewFileWriter(JavaFile file, Encoding encoding) => new(OpenFileOutput(file), encoding);
     internal static JavaPath FileToPath(JavaFile file)
     {
         if (file.Invalid) throw new ArgumentException("NUL character in Java pathname.", "path");
@@ -1474,11 +1235,6 @@ internal static partial class JavaCompat
     }
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Stream, StreamMark>
         StreamMarks = new();
-    internal static int ReaderRead(TextReader reader, char[] buffer, int index, int count)
-    {
-        try { var read = reader.Read(buffer, index, count); return read == 0 && count != 0 ? -1 : read; }
-        catch (global::System.ObjectDisposedException error) { throw new IOException(error.Message, error); }
-    }
     internal static bool ReaderReady(TextReader reader)
     {
         ArgumentNullException.ThrowIfNull(reader);
@@ -1498,71 +1254,16 @@ internal static partial class JavaCompat
         return CharsetForName(encodingName).GetString(stream.ToArray());
     }
 
-    internal static Stream OpenFileInput(FileInfo file)
-    {
-        ArgumentNullException.ThrowIfNull(file);
-        return OpenFileInput(file.FullName);
-    }
-
     internal static Stream OpenFileInput(string path)
     {
         ArgumentException.ThrowIfNullOrEmpty(path);
         return new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
     }
 
-    internal static TextReader OpenFileReader(FileInfo file)
-    {
-        ArgumentNullException.ThrowIfNull(file);
-        return new StreamReader(file.FullName);
-    }
-
-    internal static StreamReader NewInputStreamReader(Stream stream)
-    {
-        ArgumentNullException.ThrowIfNull(stream);
-        return new StreamReader(stream);
-    }
-
-    internal static StreamReader NewInputStreamReader(Stream stream, string charsetName)
-    {
-        ArgumentNullException.ThrowIfNull(stream);
-        ArgumentNullException.ThrowIfNull(charsetName);
-        return new StreamReader(stream, CharsetForName(charsetName));
-    }
-
-    internal static Stream OpenFileOutput(FileInfo file)
-    {
-        ArgumentNullException.ThrowIfNull(file);
-        return OpenFileOutput(file.FullName);
-    }
-
     internal static Stream OpenFileOutput(string path)
     {
         ArgumentException.ThrowIfNullOrEmpty(path);
         return new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.Read);
-    }
-
-    internal static long FileLastModified(FileInfo file)
-    {
-        ArgumentNullException.ThrowIfNull(file);
-        file.Refresh();
-        return file.Exists
-            ? new DateTimeOffset(file.LastWriteTimeUtc).ToUnixTimeMilliseconds()
-            : 0;
-    }
-
-    internal static FileInfo NewFileInfo(Uri uri)
-    {
-        ArgumentNullException.ThrowIfNull(uri);
-        if (!uri.IsAbsoluteUri || !uri.IsFile)
-            throw new ArgumentException("File URI must be absolute and use the file scheme.", nameof(uri));
-        return new FileInfo(uri.LocalPath);
-    }
-
-    internal static FileInfo NewFileInfo(string parent, string child)
-    {
-        ArgumentNullException.ThrowIfNull(parent);
-        ArgumentNullException.ThrowIfNull(child);
-        return new FileInfo(Path.Combine(parent, child));
     }
 
     internal static bool FileCanWrite(FileInfo file)
@@ -1593,24 +1294,6 @@ internal static partial class JavaCompat
         ArgumentNullException.ThrowIfNull(writer);
         writer.Write(unchecked((char)value));
     }
-
-    internal static bool FileEquals(FileInfo file, object? other)
-    {
-        ArgumentNullException.ThrowIfNull(file);
-        return other is FileInfo candidate &&
-            string.Equals(
-                file.ToString(),
-                candidate.ToString(),
-                IsWindows()
-                    ? StringComparison.OrdinalIgnoreCase
-                    : StringComparison.Ordinal);
-    }
-
-    internal static IOException NewIOException() => new();
-    internal static IOException NewIOException(string? message) => new(message);
-    internal static IOException NewIOException(Exception cause) => new(cause.Message, cause);
-    internal static IOException NewIOException(string? message, Exception? cause) => new(message, cause);
-    internal static FileNotFoundException NewFileNotFoundException() => new JavaFileNotFoundException();
     internal static void CheckStreamRange(byte[] buffer, int offset, int count)
     {
         ArgumentNullException.ThrowIfNull(buffer);
@@ -1639,14 +1322,6 @@ internal static partial class JavaCompat
     }
     internal static void OutputStreamWrite(Stream stream, int value) =>
         stream.WriteByte(unchecked((byte)value));
-    internal static void OutputStreamWrite(JavaDataOutputStream stream, byte[] values) =>
-        stream.write(values);
-    internal static void OutputStreamWrite(
-        JavaDataOutputStream stream,
-        byte[] values,
-        int offset,
-        int count) =>
-        stream.write(values, offset, count);
     internal static bool InputStreamMarkSupported(Stream stream) => stream.CanSeek;
     internal static void InputStreamMark(Stream stream, int _)
     {
@@ -1703,11 +1378,5 @@ internal static partial class JavaCompat
             ? byteArray.ReadJava(values, offset, count)
             : stream.Read(values, offset, count);
         return read <= 0 ? -1 : read;
-    }
-    internal static void MemoryStreamWriteTo(MemoryStream source, Stream destination)
-    {
-        if (!source.TryGetBuffer(out var contents))
-            contents = new ArraySegment<byte>(source.ToArray());
-        destination.Write(contents.Array!, contents.Offset, checked((int)source.Length));
     }
 }
