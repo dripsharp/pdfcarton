@@ -20,120 +20,97 @@ public class PDAnnotationMarkup
 
   }
 
-  public virtual string GetTitlePopup() {
-    return this.GetCOSObject().GetString(global::DripSharp.PdfCarton.Cos.COSName.T);
+  public virtual string TitlePopup {
+    get => this.COSObject.GetString(global::DripSharp.PdfCarton.Cos.COSName.T);
+    set => this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.T, value);
   }
 
-  public virtual void SetTitlePopup(string t) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.T, t);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup Popup {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary popup
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Popup);
+      return ((popup != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup(popup)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Popup, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup GetPopup() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary popup
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Popup);
-    return ((popup != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup(popup)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup)(default!));
+  public virtual float ConstantOpacity {
+    get => this.COSObject.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.Ca, (float)(1));
+    set => this.COSObject.SetFloat(global::DripSharp.PdfCarton.Cos.COSName.Ca, value);
   }
 
-  public virtual void SetPopup(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup popup) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Popup, popup);
-  }
-
-  public virtual float GetConstantOpacity() {
-    return this.GetCOSObject().GetFloat(global::DripSharp.PdfCarton.Cos.COSName.Ca, (float)(1));
-  }
-
-  public virtual void SetConstantOpacity(float ca) {
-    this.GetCOSObject().SetFloat(global::DripSharp.PdfCarton.Cos.COSName.Ca, ca);
-  }
-
-  public virtual string GetRichContents() {
-    global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Rc);
-    if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).GetString();
-    } else {
-      if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
-        return ((global::DripSharp.PdfCarton.Cos.COSStream)(@base!)).ToTextString();
+  public virtual string RichContents {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase @base
+        = this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Rc);
+      if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
+        return ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).String;
       } else {
-        return default!;
+        if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
+          return ((global::DripSharp.PdfCarton.Cos.COSStream)(@base!)).ToTextString();
+        } else {
+          return default!;
+        }
       }
     }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rc,
+        new global::DripSharp.PdfCarton.Cos.COSString(value));
   }
 
-  public virtual void SetRichContents(string rc) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rc,
-      new global::DripSharp.PdfCarton.Cos.COSString(rc));
+  public virtual global::System.DateTimeOffset? CreationDate {
+    get => this.COSObject.GetDate(global::DripSharp.PdfCarton.Cos.COSName.CreationDate);
+    set => this.COSObject.SetDate(global::DripSharp.PdfCarton.Cos.COSName.CreationDate, value);
   }
 
-  public virtual global::System.DateTimeOffset? GetCreationDate() {
-    return this.GetCOSObject().GetDate(global::DripSharp.PdfCarton.Cos.COSName.CreationDate);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation InReplyTo {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary @base
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Irt);
+      return ((@base != default!)
+        ? global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation.CreateAnnotation(@base)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Irt, value);
   }
 
-  public virtual void SetCreationDate(global::System.DateTimeOffset? creationDate) {
-    this.GetCOSObject().SetDate(global::DripSharp.PdfCarton.Cos.COSName.CreationDate, creationDate);
+  public virtual string Subject {
+    get => this.COSObject.GetString(global::DripSharp.PdfCarton.Cos.COSName.Subj);
+    set => this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.Subj, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation GetInReplyTo() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary @base
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Irt);
-    return ((@base != default!)
-      ? global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation.CreateAnnotation(@base)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation)(default!));
+  public virtual string ReplyType {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Rt,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup.RtReply);
+    set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Rt, value);
   }
 
-  public virtual void SetInReplyTo(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation irt) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Irt, irt);
+  public virtual string Intent {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.It);
+    set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.It, value);
   }
 
-  public virtual string GetSubject() {
-    return this.GetCOSObject().GetString(global::DripSharp.PdfCarton.Cos.COSName.Subj);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDExternalDataDictionary ExternalData {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary exData
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ExData);
+      return ((exData != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDExternalDataDictionary(exData)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDExternalDataDictionary)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ExData, value);
   }
 
-  public virtual void SetSubject(string subj) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.Subj, subj);
-  }
-
-  public virtual string GetReplyType() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Rt,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup.RtReply);
-  }
-
-  public virtual void SetReplyType(string rt) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Rt, rt);
-  }
-
-  public virtual string GetIntent() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.It);
-  }
-
-  public virtual void SetIntent(string it) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.It, it);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDExternalDataDictionary GetExternalData() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary exData
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ExData);
-    return ((exData != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDExternalDataDictionary(exData)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDExternalDataDictionary)(default!));
-  }
-
-  public virtual void SetExternalData(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDExternalDataDictionary externalData) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.ExData, externalData);
-  }
-
-  public virtual void SetBorderStyle(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bs, bs);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary GetBorderStyle() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary bs
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Bs);
-    return ((bs != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary(bs)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary BorderStyle {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary bs
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Bs);
+      return ((bs != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary(bs)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bs, value);
   }
 
   static PDAnnotationMarkup() {

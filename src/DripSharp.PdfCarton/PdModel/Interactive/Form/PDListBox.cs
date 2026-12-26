@@ -21,16 +21,14 @@ public sealed class PDListBox : global::DripSharp.PdfCarton.PdModel.Interactive.
 
   }
 
-  public int GetTopIndex() {
-    return this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.Ti, 0);
-  }
+  public int TopIndex => this.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Ti, 0);
 
   public void SetTopIndex(int? topIndex) {
     if ((topIndex != default!)) {
-      this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.Ti,
+      this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Ti,
         (int)(global::DripSharp.Runtime.JavaCompat.Unbox(topIndex)));
     } else {
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Ti);
+      this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Ti);
     }
   }
 

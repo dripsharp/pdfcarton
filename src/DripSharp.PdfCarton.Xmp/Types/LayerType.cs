@@ -12,44 +12,42 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "photoshop")]
 public class LayerType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string LayerName = "LayerName";
+  public const string LayerNameKey = "LayerName";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string LayerText = "LayerText";
+  public const string LayerTextKey = "LayerText";
 
   public LayerType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
     this.SetAttribute(new global::DripSharp.PdfCarton.Xmp.Types.Attribute(global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace,
       "parseType", "Resource"));
   }
 
-  public virtual string GetLayerName() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
-      = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.LayerType.LayerName,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
-    if ((absProp != default!)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(absProp!)).GetStringValue();
+  public virtual string LayerName {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
+        = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.LayerType.LayerNameKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+      if ((absProp != default!)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(absProp!)).StringValue;
+      }
+      return default!;
     }
-    return default!;
+    set => this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Types.LayerType.LayerNameKey,
+        value));
   }
 
-  public virtual void SetLayerName(string image) {
-    this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Types.LayerType.LayerName,
-      image));
-  }
-
-  public virtual string GetLayerText() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
-      = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.LayerType.LayerText,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
-    if ((absProp != default!)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(absProp!)).GetStringValue();
+  public virtual string LayerText {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
+        = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.LayerType.LayerTextKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+      if ((absProp != default!)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(absProp!)).StringValue;
+      }
+      return default!;
     }
-    return default!;
-  }
-
-  public virtual void SetLayerText(string image) {
-    this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Types.LayerType.LayerText,
-      image));
+    set => this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Types.LayerType.LayerTextKey,
+        value));
   }
 
   static LayerType() {

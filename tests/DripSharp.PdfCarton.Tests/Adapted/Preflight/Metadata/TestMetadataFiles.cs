@@ -55,14 +55,12 @@ public class TestMetadataFiles {
       global::DripSharp.PdfCarton.Preflight.ValidationResult result = default!;
       try {
         result
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Preflight.ValidationResult>(typeof(global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser),
-          "Validate", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)pdf });
+          = global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser.Validate(pdf);
       } catch (global::System.IO.IOException e) {
         global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
       }
       if ((result! != default!)) {
-        testResult = result!.IsValid();
+        testResult = result!.IsValid;
       }
     } else {
       global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");

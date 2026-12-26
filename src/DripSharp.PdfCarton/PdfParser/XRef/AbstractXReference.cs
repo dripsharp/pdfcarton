@@ -16,28 +16,24 @@ public abstract class AbstractXReference
     this.type = type;
   }
 
-  public new virtual global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceType GetType() {
-    return this.type;
-  }
+  public virtual global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceType Type => this.type;
 
-  public virtual long GetFirstColumnValue() {
-    return this.GetType().GetNumericValue();
-  }
+  public virtual long FirstColumnValue => this.Type.NumericValue;
 
   public virtual int CompareTo(global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry xReferenceEntry) {
-    if ((this.GetReferencedKey() == default!)) {
+    if ((this.ReferencedKey == default!)) {
       return unchecked(-1);
     } else {
-      if (((xReferenceEntry == default!) || (xReferenceEntry.GetReferencedKey() == default!))) {
+      if (((xReferenceEntry == default!) || (xReferenceEntry.ReferencedKey == default!))) {
         return 1;
       }
     }
-    return this.GetReferencedKey().CompareTo(xReferenceEntry.GetReferencedKey());
+    return this.ReferencedKey.CompareTo(xReferenceEntry.ReferencedKey);
   }
 
-  public abstract global::DripSharp.PdfCarton.Cos.COSObjectKey GetReferencedKey();
+  public abstract global::DripSharp.PdfCarton.Cos.COSObjectKey ReferencedKey { get; }
 
-  public abstract long GetSecondColumnValue();
+  public abstract long SecondColumnValue { get; }
 
-  public abstract long GetThirdColumnValue();
+  public abstract long ThirdColumnValue { get; }
 }

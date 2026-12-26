@@ -19,18 +19,12 @@ public class PDURIDictionary : global::DripSharp.PdfCarton.PdModel.Common.COSObj
     this.uriDictionary = dictionary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.uriDictionary;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.uriDictionary;
+
+  public virtual string Base {
+    get => this.COSObject.GetString("Base");
+    set => this.COSObject.SetString("Base", value);
   }
 
-  public virtual string GetBase() {
-    return this.GetCOSObject().GetString("Base");
-  }
-
-  public virtual void SetBase(string @base) {
-    this.GetCOSObject().SetString("Base", @base);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

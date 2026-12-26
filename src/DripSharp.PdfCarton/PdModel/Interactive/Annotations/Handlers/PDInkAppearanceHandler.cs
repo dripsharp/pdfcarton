@@ -24,14 +24,14 @@ public class PDInkAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationInk ink
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationInk)(this.GetAnnotation()!);
-    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = ink.GetColor();
-    if (((color == default!) || (color.GetComponents().Length == 0))) {
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationInk)(this.Annotation!);
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = ink.Color;
+    if (((color == default!) || (color.Components.Length == 0))) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
       = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(ink,
-      ink.GetBorderStyle());
+      ink.BorderStyle);
     if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(ab.width, (float)(0)) == 0)) {
       return;
     }
@@ -39,7 +39,7 @@ public class PDInkAppearanceHandler
     float minY = float.MaxValue;
     float maxX = float.Epsilon;
     float maxY = float.Epsilon;
-    foreach (float[] pathArray__70_22 in ink.GetInkList()) {
+    foreach (float[] pathArray__70_22 in ink.InkList) {
       int nPoints__72_17
         = global::DripSharp.Runtime.JavaCompat.IntegralDivide(pathArray__70_22.Length, 2);
       for (int i__73_22 = 0; (i__73_22 < nPoints__72_17); ++i__73_22) {
@@ -51,27 +51,27 @@ public class PDInkAppearanceHandler
         maxY = global::System.Math.Max(maxY, y__76_23);
       }
     }
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = ink.GetRectangle();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = ink.Rectangle;
     if ((rect == default!)) {
       return;
     }
-    rect.SetLowerLeftX(global::System.Math.Min((minX - (ab.width * 2)), rect.GetLowerLeftX()));
-    rect.SetLowerLeftY(global::System.Math.Min((minY - (ab.width * 2)), rect.GetLowerLeftY()));
-    rect.SetUpperRightX(global::System.Math.Max((maxX + (ab.width * 2)), rect.GetUpperRightX()));
-    rect.SetUpperRightY(global::System.Math.Max((maxY + (ab.width * 2)), rect.GetUpperRightY()));
-    ink.SetRectangle(rect);
+    rect.LowerLeftX = global::System.Math.Min((minX - (ab.width * 2)), rect.LowerLeftX);
+    rect.LowerLeftY = global::System.Math.Min((minY - (ab.width * 2)), rect.LowerLeftY);
+    rect.UpperRightX = global::System.Math.Max((maxX + (ab.width * 2)), rect.UpperRightX);
+    rect.UpperRightY = global::System.Math.Max((maxY + (ab.width * 2)), rect.UpperRightY);
+    ink.Rectangle = rect;
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
           = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_94_40_0 = null!;
         try {
-          this.SetOpacity(cs, ink.GetConstantOpacity());
+          this.SetOpacity(cs, ink.ConstantOpacity);
           cs.SetStrokingColor(color);
           if ((ab.dashArray != default!)) {
             cs.SetLineDashPattern(ab.dashArray, (float)(0));
           }
           cs.SetLineWidth(ab.width);
-          foreach (float[] pathArray__105_26 in ink.GetInkList()) {
+          foreach (float[] pathArray__105_26 in ink.InkList) {
             int nPoints__107_21
               = global::DripSharp.Runtime.JavaCompat.IntegralDivide(pathArray__105_26.Length, 2);
             for (int i__111_26 = 0; (i__111_26 < nPoints__107_21); ++i__111_26) {

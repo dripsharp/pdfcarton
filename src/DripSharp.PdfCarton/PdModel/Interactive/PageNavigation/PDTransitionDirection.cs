@@ -45,17 +45,13 @@ public class PDTransitionDirection {
     this.degrees = degrees;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSBase() {
-    return global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(this.degrees));
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSBase => global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(this.degrees));
 
   private sealed class Anonymous_50_9
   : global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection {
     public Anonymous_50_9(int baseArgument0) : base(baseArgument0) {}
 
-    public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSBase() {
-      return global::DripSharp.PdfCarton.Cos.COSName.None;
-    }
+    public override global::DripSharp.PdfCarton.Cos.COSBase COSBase => global::DripSharp.PdfCarton.Cos.COSName.None;
   }
 
   public static PDTransitionDirection[] Values()

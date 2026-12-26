@@ -16,17 +16,15 @@ public class Restore : global::DripSharp.PdfCarton.ContentStream.Operators.Opera
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
-    if ((context.GetGraphicsStackSize() > 1)) {
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
+    if ((context.GraphicsStackSize > 1)) {
       context.RestoreGraphicsState();
     } else {
       throw new global::DripSharp.PdfCarton.ContentStream.Operators.State.EmptyGraphicsStackException();
     }
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Restore;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Restore;
 
   static Restore() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

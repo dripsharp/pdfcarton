@@ -24,20 +24,20 @@ public class PDSquigglyAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquiggly annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquiggly)(this.GetAnnotation()!);
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquiggly)(this.Annotation!);
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.Rectangle;
     if ((rect == default!)) {
       return;
     }
-    float[] pathsArray = annotation.GetQuadPoints();
+    float[] pathsArray = annotation.QuadPoints;
     if ((pathsArray == default!)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
       = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(annotation,
-      annotation.GetBorderStyle());
-    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.GetColor();
-    if (((color == default!) || (color.GetComponents().Length == 0))) {
+      annotation.BorderStyle);
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.Color;
+    if (((color == default!) || (color.Components.Length == 0))) {
       return;
     }
     if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(ab.width, (float)(0)) == 0)) {
@@ -57,21 +57,21 @@ public class PDSquigglyAppearanceHandler
       maxX = global::System.Math.Max(maxX, x);
       maxY = global::System.Math.Max(maxY, y);
     }
-    rect.SetLowerLeftX(global::System.Math.Min((minX - ((float)(ab.width) / 2)),
-      rect.GetLowerLeftX()));
-    rect.SetLowerLeftY(global::System.Math.Min((minY - ((float)(ab.width) / 2)),
-      rect.GetLowerLeftY()));
-    rect.SetUpperRightX(global::System.Math.Max((maxX + ((float)(ab.width) / 2)),
-      rect.GetUpperRightX()));
-    rect.SetUpperRightY(global::System.Math.Max((maxY + ((float)(ab.width) / 2)),
-      rect.GetUpperRightY()));
-    annotation.SetRectangle(rect);
+    rect.LowerLeftX = global::System.Math.Min((minX - ((float)(ab.width) / 2)),
+      rect.LowerLeftX);
+    rect.LowerLeftY = global::System.Math.Min((minY - ((float)(ab.width) / 2)),
+      rect.LowerLeftY);
+    rect.UpperRightX = global::System.Math.Max((maxX + ((float)(ab.width) / 2)),
+      rect.UpperRightX);
+    rect.UpperRightY = global::System.Math.Max((maxY + ((float)(ab.width) / 2)),
+      rect.UpperRightY);
+    annotation.Rectangle = rect;
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
           = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_106_40_0 = null!;
         try {
-          this.SetOpacity(cs, annotation.GetConstantOpacity());
+          this.SetOpacity(cs, annotation.ConstantOpacity);
           cs.SetStrokingColor(color);
           for (int i__117_22 = 0;
             (i__117_22 < global::DripSharp.Runtime.JavaCompat.IntegralDivide(pathsArray.Length, 8));
@@ -84,11 +84,11 @@ public class PDSquigglyAppearanceHandler
               pathsArray[unchecked((unchecked((i__117_22 * 8)) + 5))]));
             global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject form
               = new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(this.CreateCOSStream());
-            form.SetBBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(-0.5F, -0.5F,
+            form.BBox = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(-0.5F, -0.5F,
               ((((float)((pathsArray[unchecked((unchecked((i__117_22 * 8)) + 2))]
               - pathsArray[unchecked((i__117_22 * 8))])) / (float)height) * 40.0F) + 0.5F),
-              (float)(13)));
-            form.SetResources(new global::DripSharp.PdfCarton.PdModel.PDResources());
+              (float)(13));
+            form.Resources = new global::DripSharp.PdfCarton.PdModel.PDResources();
             form.SetMatrix(global::DripSharp.PdfCarton.Drawing.PathHelpers.Translation((double)(0.5F),
               (double)(0.5F)));
             cs.DrawForm(form); {
@@ -98,11 +98,11 @@ public class PDSquigglyAppearanceHandler
               try {
                 global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern
                   = new global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern();
-                pattern.SetBBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(0),
-                  (float)(0), (float)(10), (float)(12)));
-                pattern.SetXStep((float)(10));
-                pattern.SetYStep((float)(13));
-                pattern.SetTilingType(global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern.TilingConstantSpacingFasterTiling);
+                pattern.BBox = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(0),
+                  (float)(0), (float)(10), (float)(12));
+                pattern.XStep = (float)(10);
+                pattern.YStep = (float)(13);
+                pattern.TilingType = global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern.TilingConstantSpacingFasterTiling;
                 pattern.SetPaintType(global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern.PaintUncolored);
                 {
                   global::DripSharp.PdfCarton.PdModel.PDPatternContentStream patternCS
@@ -126,12 +126,12 @@ public class PDSquigglyAppearanceHandler
                   }
                 }
                 global::DripSharp.PdfCarton.Cos.COSName patternName
-                  = form.GetResources().Add(pattern);
+                  = form.Resources.Add(pattern);
                 global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace patternColorSpace
                   = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern((global::DripSharp.PdfCarton.PdModel.PDResources)default!,
                   global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance);
                 global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor patternColor
-                  = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(color.GetComponents(),
+                  = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(color.Components,
                   patternName, patternColorSpace);
                 formCS.SetNonStrokingColor(patternColor);
                 formCS.AddRect((float)(0), (float)(0),

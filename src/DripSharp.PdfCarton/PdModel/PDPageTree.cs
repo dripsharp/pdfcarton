@@ -94,13 +94,13 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     // low. Pages added since then are in the count.
     return new global::DripSharp.PdfCarton.PdModel.PDPageTree.PageIterator(this.root, this,
       global::System.Math.Max(global::DripSharp.PdfCarton.PdfCartonSettings.AllowedPages,
-      this.GetCount()));
+      this.Count));
   }
 
   /// <summary>Throws when a file that was just read has more pages than allowed.</summary>
   internal void CheckNumberOfPages() {
     long allowed = global::DripSharp.PdfCarton.PdfCartonSettings.AllowedPages;
-    if ((this.GetCount() > allowed)) {
+    if ((this.Count > allowed)) {
       // Damaged files can claim millions of pages that they do not have.
       _ = new global::DripSharp.PdfCarton.PdModel.PDPageTree.PageIterator(this.root, this, allowed);
     }
@@ -186,18 +186,16 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
       }
     }
 
-    public bool HasNext() {
-      return !global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(this.queue);
-    }
+    public bool HasNext => !global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(this.queue);
 
     public global::DripSharp.PdfCarton.PdModel.PDPage Next() {
-      if (!(this.HasNext())) {
+      if (!(this.HasNext)) {
         throw new global::System.InvalidOperationException();
       }
       global::DripSharp.PdfCarton.Cos.COSDictionary next = this.queue.Poll()!;
       global::DripSharp.PdfCarton.PdModel.PDPageTree.SanitizeType(next);
       global::DripSharp.PdfCarton.PdModel.ResourceCache resourceCache = ((this.__outer.document
-        != default!) ? this.__outer.document.GetResourceCache()
+        != default!) ? this.__outer.document.ResourceCache
         : (global::DripSharp.PdfCarton.PdModel.ResourceCache)(default!));
       return new global::DripSharp.PdfCarton.PdModel.PDPage(next, resourceCache);
     }
@@ -215,7 +213,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
       0);
     global::DripSharp.PdfCarton.PdModel.PDPageTree.SanitizeType(dict);
     global::DripSharp.PdfCarton.PdModel.ResourceCache resourceCache = ((this.document != default!)
-      ? this.document.GetResourceCache()
+      ? this.document.ResourceCache
       : (global::DripSharp.PdfCarton.PdModel.ResourceCache)(default!));
     return new global::DripSharp.PdfCarton.PdModel.PDPage(dict, resourceCache);
   }
@@ -322,7 +320,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     internal bool found = default;
 
     internal SearchContext(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-      this.searched = page.GetCOSObject();
+      this.searched = page.COSObject;
     }
 
     internal void VisitPage(global::DripSharp.PdfCarton.Cos.COSDictionary current) {
@@ -331,13 +329,9 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     }
   }
 
-  public virtual int GetCount() {
-    return this.root.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Count, 0);
-  }
+  public virtual int Count => this.root.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Count, 0);
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.root;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.root;
 
   public virtual void Remove(int index) {
     global::DripSharp.PdfCarton.Cos.COSDictionary node = this.Get(unchecked((index + 1)), this.root,
@@ -346,7 +340,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
   }
 
   public virtual void Remove(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    this.Remove(page.GetCOSObject());
+    this.Remove(page.COSObject);
   }
 
   private void Remove(global::DripSharp.PdfCarton.Cos.COSDictionary node) {
@@ -368,7 +362,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
   }
 
   public virtual void Add(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary node = page.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary node = page.COSObject;
     node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent, this.root);
     global::DripSharp.PdfCarton.Cos.COSArray kids
       = this.root.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
@@ -385,7 +379,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
 
   public virtual void InsertBefore(global::DripSharp.PdfCarton.PdModel.PDPage newPage,
     global::DripSharp.PdfCarton.PdModel.PDPage nextPage) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary nextPageDict = nextPage.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary nextPageDict = nextPage.COSObject;
     global::DripSharp.PdfCarton.Cos.COSDictionary parentDict
       = nextPageDict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Parent,
       global::DripSharp.PdfCarton.Cos.COSName.P);
@@ -395,9 +389,9 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     for (int i = 0; (i < kids.Size()); ++i) {
       global::DripSharp.PdfCarton.Cos.COSDictionary pageDict
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(kids.GetObject(i)!);
-      if ((pageDict == nextPage.GetCOSObject())) {
-        kids.Add(i, newPage.GetCOSObject());
-        newPage.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent, parentDict);
+      if ((pageDict == nextPage.COSObject)) {
+        kids.Add(i, newPage.COSObject);
+        newPage.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent, parentDict);
         found = true;
         break;
       }
@@ -410,7 +404,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
 
   public virtual void InsertAfter(global::DripSharp.PdfCarton.PdModel.PDPage newPage,
     global::DripSharp.PdfCarton.PdModel.PDPage prevPage) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary prevPageDict = prevPage.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary prevPageDict = prevPage.COSObject;
     global::DripSharp.PdfCarton.Cos.COSDictionary parentDict
       = prevPageDict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Parent,
       global::DripSharp.PdfCarton.Cos.COSName.P);
@@ -420,9 +414,9 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     for (int i = 0; (i < kids.Size()); ++i) {
       global::DripSharp.PdfCarton.Cos.COSDictionary pageDict
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(kids.GetObject(i)!);
-      if ((pageDict == prevPage.GetCOSObject())) {
-        kids.Add(unchecked((i + 1)), newPage.GetCOSObject());
-        newPage.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent, parentDict);
+      if ((pageDict == prevPage.COSObject)) {
+        kids.Add(unchecked((i + 1)), newPage.COSObject);
+        newPage.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent, parentDict);
         found = true;
         break;
       }
@@ -446,8 +440,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDPageTree));
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 
   global::System.Collections.Generic.IEnumerator<global::DripSharp.PdfCarton.PdModel.PDPage> global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.PdModel.PDPage>.GetEnumerator() {return global::DripSharp.Runtime.JavaCompat.AsEnumerator(this.Iterator());
   }

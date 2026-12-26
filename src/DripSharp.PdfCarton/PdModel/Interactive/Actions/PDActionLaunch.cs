@@ -9,98 +9,83 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionLaunch : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "Launch";
+  public const string SubTypeValue = "Launch";
 
   public PDActionLaunch() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionLaunch.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionLaunch.SubTypeValue;
   }
 
   public PDActionLaunch(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification GetFile() {
-    return global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F));
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification File {
+    get => global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F));
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, value);
   }
 
-  public virtual void SetFile(global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification fs) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, fs);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDWindowsLaunchParams GetWinLaunchParams() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary win
-      = base.Action.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Win);
-    return ((win != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDWindowsLaunchParams(win)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDWindowsLaunchParams)(default!));
-  }
-
-  public virtual void SetWinLaunchParams(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDWindowsLaunchParams win) {
-    base.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Win, win);
-  }
-
-  public virtual string GetF() {
-    return base.Action.GetString(global::DripSharp.PdfCarton.Cos.COSName.F);
-  }
-
-  public virtual void SetF(string f) {
-    base.Action.SetString(global::DripSharp.PdfCarton.Cos.COSName.F, f);
-  }
-
-  public virtual string GetD() {
-    return base.Action.GetString(global::DripSharp.PdfCarton.Cos.COSName.D);
-  }
-
-  public virtual void SetD(string d) {
-    base.Action.SetString(global::DripSharp.PdfCarton.Cos.COSName.D, d);
-  }
-
-  public virtual string GetO() {
-    return base.Action.GetString(global::DripSharp.PdfCarton.Cos.COSName.O);
-  }
-
-  public virtual void SetO(string o) {
-    base.Action.SetString(global::DripSharp.PdfCarton.Cos.COSName.O, o);
-  }
-
-  public virtual string GetP() {
-    return base.Action.GetString(global::DripSharp.PdfCarton.Cos.COSName.P);
-  }
-
-  public virtual void SetP(string p) {
-    base.Action.SetString(global::DripSharp.PdfCarton.Cos.COSName.P, p);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.OpenMode GetOpenInNewWindow() {
-    global::DripSharp.PdfCarton.Cos.COSBase dictionaryObject
-      = this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.NewWindow);
-    if ((dictionaryObject is global::DripSharp.PdfCarton.Cos.COSBoolean)) {
-      global::DripSharp.PdfCarton.Cos.COSBoolean b
-        = (global::DripSharp.PdfCarton.Cos.COSBoolean)(dictionaryObject!);
-      return (b.GetValue()
-        ? global::DripSharp.PdfCarton.PdModel.Interactive.Actions.OpenMode.NewWindow
-        : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.OpenMode.SameWindow);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDWindowsLaunchParams WinLaunchParams {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary win
+        = base.action.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Win);
+      return ((win != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDWindowsLaunchParams(win)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDWindowsLaunchParams)(default!));
     }
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Actions.OpenMode.UserPreference;
+    set => base.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Win, value);
   }
 
-  public virtual void SetOpenInNewWindow(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.OpenMode value) {
-    if ((default! == value)) {
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.NewWindow);
-      return;
+  public virtual string F {
+    get => base.action.GetString(global::DripSharp.PdfCarton.Cos.COSName.F);
+    set => base.action.SetString(global::DripSharp.PdfCarton.Cos.COSName.F, value);
+  }
+
+  public virtual string D {
+    get => base.action.GetString(global::DripSharp.PdfCarton.Cos.COSName.D);
+    set => base.action.SetString(global::DripSharp.PdfCarton.Cos.COSName.D, value);
+  }
+
+  public virtual string O {
+    get => base.action.GetString(global::DripSharp.PdfCarton.Cos.COSName.O);
+    set => base.action.SetString(global::DripSharp.PdfCarton.Cos.COSName.O, value);
+  }
+
+  public virtual string P {
+    get => base.action.GetString(global::DripSharp.PdfCarton.Cos.COSName.P);
+    set => base.action.SetString(global::DripSharp.PdfCarton.Cos.COSName.P, value);
+  }
+
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.OpenMode OpenInNewWindow {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase dictionaryObject
+        = this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.NewWindow);
+      if ((dictionaryObject is global::DripSharp.PdfCarton.Cos.COSBoolean)) {
+        global::DripSharp.PdfCarton.Cos.COSBoolean b
+          = (global::DripSharp.PdfCarton.Cos.COSBoolean)(dictionaryObject!);
+        return (b.Value
+          ? global::DripSharp.PdfCarton.PdModel.Interactive.Actions.OpenMode.NewWindow
+          : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.OpenMode.SameWindow);
+      }
+      return global::DripSharp.PdfCarton.PdModel.Interactive.Actions.OpenMode.UserPreference;
     }
-    switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(value)) {
-      case 0:
-        this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.NewWindow);
-        break;
-      case 1:
-        this.GetCOSObject().SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.NewWindow, false);
-        break;
-      case 2:
-        this.GetCOSObject().SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.NewWindow, true);
-        break;
-      default:
-        break;
+    set {
+      if ((default! == value)) {
+        this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.NewWindow);
+        return;
+      }
+      switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(value)) {
+        case 0:
+          this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.NewWindow);
+          break;
+        case 1:
+          this.COSObject.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.NewWindow, false);
+          break;
+        case 2:
+          this.COSObject.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.NewWindow, true);
+          break;
+        default:
+          break;
+      }
     }
   }
 

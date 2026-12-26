@@ -18,7 +18,7 @@ public class SmallMap<K, V> : global::System.Collections.Generic.IDictionary<K, 
   }
 
   private int FindKey(object key) {
-    if ((this.IsEmpty() || (key == default!))) {
+    if ((this.IsEmpty || (key == default!))) {
       return unchecked(-1);
     }
     for (int aIdx = 0; (aIdx < this.mapArr.Length); aIdx += 2) {
@@ -30,7 +30,7 @@ public class SmallMap<K, V> : global::System.Collections.Generic.IDictionary<K, 
   }
 
   private int FindValue(object value) {
-    if ((this.IsEmpty() || (value == default!))) {
+    if ((this.IsEmpty || (value == default!))) {
       return unchecked(-1);
     }
     for (int aIdx = 1; (aIdx < this.mapArr.Length); aIdx += 2) {
@@ -45,9 +45,7 @@ public class SmallMap<K, V> : global::System.Collections.Generic.IDictionary<K, 
     return ((this.mapArr == default!) ? 0 : (this.mapArr.Length >> unchecked((int)(1))));
   }
 
-  public virtual bool IsEmpty() {
-    return ((this.mapArr == default!) || (this.mapArr.Length == 0));
-  }
+  public virtual bool IsEmpty => ((this.mapArr == default!) || (this.mapArr.Length == 0));
 
   public virtual bool ContainsKey(object key) {
     return (this.FindKey(key) >= 0);
@@ -157,7 +155,7 @@ public class SmallMap<K, V> : global::System.Collections.Generic.IDictionary<K, 
   }
 
   public virtual global::System.Collections.Generic.ISet<K> KeySet() {
-    if (this.IsEmpty()) {
+    if (this.IsEmpty) {
       return global::DripSharp.Runtime.JavaCompat.EmptySet<K>();
     }
     global::System.Collections.Generic.ISet<K> keys
@@ -169,7 +167,7 @@ public class SmallMap<K, V> : global::System.Collections.Generic.IDictionary<K, 
   }
 
   public virtual global::System.Collections.Generic.ICollection<V> Values() {
-    if (this.IsEmpty()) {
+    if (this.IsEmpty) {
       return global::DripSharp.Runtime.JavaCompat.EmptySet<V>();
     }
     global::System.Collections.Generic.IList<V> values
@@ -191,26 +189,17 @@ public class SmallMap<K, V> : global::System.Collections.Generic.IDictionary<K, 
       this.keyIdx = keyInMapIdx;
     }
 
-    public virtual K GetKey() {
-      return global::DripSharp.Runtime.JavaCompat.CastReference<K>(this.__outer.mapArr[this.keyIdx]);
-    }
-
-    public virtual V GetValue() {
-      return global::DripSharp.Runtime.JavaCompat.CastReference<V>(this.__outer.mapArr[unchecked((this.keyIdx
-        + 1))]);
-    }
-
     public override V SetValue(V value) {
       if ((value is null)) {
         throw new global::System.NullReferenceException("Key or value must not be null.");
       }
-      V oldValue = this.GetValue();
+      V oldValue = this.Value;
       this.__outer.mapArr[unchecked((this.keyIdx + 1))] = value;
       return oldValue;
     }
 
     public override int GetHashCode() {
-      return this.GetKey().GetHashCode();
+      return this.Key.GetHashCode();
     }
 
     public override bool Equals(object obj) {
@@ -219,20 +208,20 @@ public class SmallMap<K, V> : global::System.Collections.Generic.IDictionary<K, 
       }
       global::DripSharp.PdfCarton.Util.SmallMap<K, V>.SmallMapEntry other
         = (global::DripSharp.PdfCarton.Util.SmallMap<K, V>.SmallMapEntry)(obj!);
-      return (global::DripSharp.Runtime.JavaCompat.Equals(this.GetKey(), other.GetKey())
-        && global::DripSharp.Runtime.JavaCompat.Equals(this.GetValue(), other.GetValue()));
+      return (global::DripSharp.Runtime.JavaCompat.Equals(this.Key, other.Key)
+        && global::DripSharp.Runtime.JavaCompat.Equals(this.Value, other.Value));
     }
 
-    public override K Key => this.GetKey();
+    public override K Key => global::DripSharp.Runtime.JavaCompat.CastReference<K>(this.__outer.mapArr[this.keyIdx]);
 
-    public override V Value => this.GetValue();
+    public override V Value => global::DripSharp.Runtime.JavaCompat.CastReference<V>(this.__outer.mapArr[unchecked(this.keyIdx + 1)]);
 
     private readonly global::DripSharp.PdfCarton.Util.SmallMap<K, V> __outer;
   }
 
   internal virtual global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaMapEntry<K,
     V>> EntrySet() {
-    if (this.IsEmpty()) {
+    if (this.IsEmpty) {
       return global::DripSharp.Runtime.JavaCompat.EmptySet<global::DripSharp.Runtime.JavaMapEntry<K,
         V>>();
     }

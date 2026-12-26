@@ -34,7 +34,7 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
-    string opName = @operator.GetName();
+    string opName = @operator.Name;
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Preflight.Content.StubOperator.CHECK_NO_OPERANDS,
       opName)) {
       this.CheckNoOperands(arguments);
@@ -104,12 +104,12 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
         throw this.CreateInvalidArgumentsError();
       }
       if (((arg is global::DripSharp.PdfCarton.Cos.COSName)
-        && (((global::DripSharp.PdfCarton.Cos.COSName)(arg!)).GetName().Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNameSize))) {
+        && (((global::DripSharp.PdfCarton.Cos.COSName)(arg!)).Value.Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNameSize))) {
         throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNameTooLong,
           "A Name operand is too long");
       }
       if (((arg is global::DripSharp.PdfCarton.Cos.COSString)
-        && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(((global::DripSharp.PdfCarton.Cos.COSString)(arg!)).GetString(),
+        && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(((global::DripSharp.PdfCarton.Cos.COSString)(arg!)).String,
         global::System.Text.Encoding.UTF8).Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxStringLength))) {
         throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxLiteralTooLong,
           "A String operand is too long");
@@ -175,12 +175,12 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
       throw this.CreateInvalidArgumentsError();
     }
     if (((arg is global::DripSharp.PdfCarton.Cos.COSName)
-      && (((global::DripSharp.PdfCarton.Cos.COSName)(arg!)).GetName().Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNameSize))) {
+      && (((global::DripSharp.PdfCarton.Cos.COSName)(arg!)).Value.Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNameSize))) {
       throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNameTooLong,
         "A Name operand is too long");
     }
     if (((arg is global::DripSharp.PdfCarton.Cos.COSString)
-      && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(((global::DripSharp.PdfCarton.Cos.COSString)(arg!)).GetString(),
+      && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(((global::DripSharp.PdfCarton.Cos.COSString)(arg!)).String,
       global::System.Text.Encoding.UTF8).Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxStringLength))) {
       throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxLiteralTooLong,
         "A String operand is too long");
@@ -193,12 +193,12 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
       throw this.CreateInvalidArgumentsError();
     }
     if (((arg2 is global::DripSharp.PdfCarton.Cos.COSName)
-      && (((global::DripSharp.PdfCarton.Cos.COSName)(arg2!)).GetName().Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNameSize))) {
+      && (((global::DripSharp.PdfCarton.Cos.COSName)(arg2!)).Value.Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNameSize))) {
       throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNameTooLong,
         "A Name operand is too long");
     }
     if (((arg2 is global::DripSharp.PdfCarton.Cos.COSString)
-      && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(((global::DripSharp.PdfCarton.Cos.COSString)(arg2!)).GetString(),
+      && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(((global::DripSharp.PdfCarton.Cos.COSString)(arg2!)).String,
       global::System.Text.Encoding.UTF8).Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxStringLength))) {
       throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxLiteralTooLong,
         "A String operand is too long");
@@ -214,7 +214,7 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
   private global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException CreateInvalidArgumentsError() {
     global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException ex
       = new global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException("Invalid arguments");
-    ex.SetErrorCode(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxContentStreamInvalidArgument);
+    ex.ErrorCode = global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxContentStreamInvalidArgument;
     return ex;
   }
 
@@ -222,13 +222,11 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
     string details) {
     global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException ex
       = new global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException(details);
-    ex.SetErrorCode(errorCode);
+    ex.ErrorCode = errorCode;
     return ex;
   }
 
-  public override string GetName() {
-    return this.name;
-  }
+  public override string Name => this.name;
 
   static StubOperator() {
     CHECK_NO_OPERANDS

@@ -13,13 +13,13 @@ public class BuiltInEncoding : global::DripSharp.PdfCarton.PdModel.Font.Encoding
     global::DripSharp.Runtime.JavaCompat.ForEach(codeToName, this.Add);
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    throw new global::System.NotSupportedException("Built-in encodings cannot be serialized");
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject {
+    get {
+      throw new global::System.NotSupportedException("Built-in encodings cannot be serialized");
+    }
   }
 
-  public override string GetEncodingName() {
-    return "built-in (TTF)";
-  }
+  public override string EncodingName => "built-in (TTF)";
 
   static BuiltInEncoding() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding).TypeHandle);

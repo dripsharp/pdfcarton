@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class VerticalMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "vmtx";
+  public const string TableTag = "vmtx";
 
   private int[] advanceHeight = null!;
 
@@ -25,12 +25,12 @@ public class VerticalMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTab
 
   internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable vHeader = ttf.GetVerticalHeader();
+    global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable vHeader = ttf.VerticalHeader;
     if ((vHeader == default!)) {
       throw new global::System.IO.IOException("Could not get vhea table");
     }
-    this.numVMetrics = vHeader.GetNumberOfVMetrics();
-    int numGlyphs = ttf.GetNumberOfGlyphs();
+    this.numVMetrics = vHeader.NumberOfVMetrics;
+    int numGlyphs = ttf.NumberOfGlyphs;
     int bytesRead = 0;
     this.advanceHeight = new int[this.numVMetrics];
     this.topSideBearing = new short[this.numVMetrics];
@@ -39,20 +39,20 @@ public class VerticalMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTab
       this.topSideBearing[i__70_18] = data.ReadSignedShort();
       bytesRead += 4;
     }
-    if ((bytesRead < this.GetLength())) {
+    if ((bytesRead < this.Length)) {
       int numberNonVertical = unchecked((numGlyphs - this.numVMetrics));
       if ((numberNonVertical < 0)) {
         numberNonVertical = numGlyphs;
       }
       this.additionalTopSideBearing = new short[numberNonVertical];
       for (int i__88_22 = 0; (i__88_22 < numberNonVertical); i__88_22++) {
-        if ((bytesRead < this.GetLength())) {
+        if ((bytesRead < this.Length)) {
           this.additionalTopSideBearing[i__88_22] = data.ReadSignedShort();
           bytesRead += 2;
         }
       }
     }
-    base.Initialized = true;
+    base.initialized = true;
   }
 
   public virtual int GetTopSideBearing(int gid) {

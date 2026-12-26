@@ -18,7 +18,7 @@ public class HideAction : global::DripSharp.PdfCarton.Preflight.Actions.Abstract
 
   protected internal override bool InnerValid() {
     global::DripSharp.PdfCarton.Cos.COSBase t
-      = this.ActionDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.T);
+      = this.actionDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.T);
     if ((t == default!)) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey,
         "T entry is mandatory for the NamedActions"));
@@ -32,7 +32,7 @@ public class HideAction : global::DripSharp.PdfCarton.Preflight.Actions.Abstract
         "T entry type is invalid"));
       return false;
     }
-    bool h = this.ActionDictionary.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.H, true);
+    bool h = this.actionDictionary.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.H, true);
     if (h) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionHideHInvalid,
         "H entry is \"true\""));

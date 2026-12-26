@@ -22,14 +22,10 @@ public class ScriptTable {
     this.langSysTables = langSysTables;
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LangSysTable GetDefaultLangSysTable() {
-    return this.defaultLangSysTable;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LangSysTable DefaultLangSysTable => this.defaultLangSysTable;
 
   public virtual global::System.Collections.Generic.IDictionary<string,
-    global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LangSysTable> GetLangSysTables() {
-    return this.langSysTables;
-  }
+    global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LangSysTable> LangSysTables => this.langSysTables;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("ScriptTable[hasDefault=%s,langSysRecordsCount=%d]",

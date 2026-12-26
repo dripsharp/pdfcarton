@@ -40,7 +40,7 @@ public class TestPDNameTreeNode {
       global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(33)));
     global::DripSharp.Runtime.JavaCompat.MapPut(names, "Astatine",
       global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(85)));
-    this.node5.SetNames(names);
+    this.node5.Names = names;
     this.node24 = new global::DripSharp.PdfCarton.PdModel.Common.PDIntegerNameTreeNode();
     names = new global::DripSharp.Runtime.JavaTreeMap<string,
       global::DripSharp.PdfCarton.Cos.COSInteger>();
@@ -54,10 +54,10 @@ public class TestPDNameTreeNode {
       global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(30)));
     global::DripSharp.Runtime.JavaCompat.MapPut(names, "Zirconium",
       global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(40)));
-    this.node24.SetNames(names);
+    this.node24.Names = names;
     this.node2 = new global::DripSharp.PdfCarton.PdModel.Common.PDIntegerNameTreeNode();
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger>> kids
-      = this.node2.GetKids();
+      = this.node2.Kids;
     if ((kids == default!)) {
       kids
         = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger>>();
@@ -65,7 +65,7 @@ public class TestPDNameTreeNode {
     global::DripSharp.Runtime.JavaCompat.Add(kids, this.node5);
     this.node2.SetKids(kids);
     this.node4 = new global::DripSharp.PdfCarton.PdModel.Common.PDIntegerNameTreeNode();
-    kids = this.node4.GetKids();
+    kids = this.node4.Kids;
     if ((kids == default!)) {
       kids
         = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger>>();
@@ -73,7 +73,7 @@ public class TestPDNameTreeNode {
     global::DripSharp.Runtime.JavaCompat.Add(kids, this.node24);
     this.node4.SetKids(kids);
     this.node1 = new global::DripSharp.PdfCarton.PdModel.Common.PDIntegerNameTreeNode();
-    kids = this.node1.GetKids();
+    kids = this.node1.Kids;
     if ((kids == default!)) {
       kids
         = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.Cos.COSInteger>>();
@@ -84,20 +84,20 @@ public class TestPDNameTreeNode {
   }
 
   internal virtual void TestUpperLimit() {
-    global::DripSharp.Testing.JavaAssertions.Equal("Astatine", this.node5.GetUpperLimit(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Astatine", this.node2.GetUpperLimit(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Zirconium", this.node24.GetUpperLimit(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Zirconium", this.node4.GetUpperLimit(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal((object)default!, this.node1.GetUpperLimit(),
+    global::DripSharp.Testing.JavaAssertions.Equal("Astatine", this.node5.UpperLimit, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Astatine", this.node2.UpperLimit, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Zirconium", this.node24.UpperLimit, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Zirconium", this.node4.UpperLimit, null);
+    global::DripSharp.Testing.JavaAssertions.Equal((object)default!, this.node1.UpperLimit,
       null);
   }
 
   internal virtual void TestLowerLimit() {
-    global::DripSharp.Testing.JavaAssertions.Equal("Actinium", this.node5.GetLowerLimit(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Actinium", this.node2.GetLowerLimit(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Xenon", this.node24.GetLowerLimit(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Xenon", this.node4.GetLowerLimit(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal((object)default!, this.node1.GetLowerLimit(),
+    global::DripSharp.Testing.JavaAssertions.Equal("Actinium", this.node5.LowerLimit, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Actinium", this.node2.LowerLimit, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Xenon", this.node24.LowerLimit, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Xenon", this.node4.LowerLimit, null);
+    global::DripSharp.Testing.JavaAssertions.Equal((object)default!, this.node1.LowerLimit,
       null);
   }
 

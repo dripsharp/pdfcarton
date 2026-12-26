@@ -36,14 +36,10 @@ public abstract class FontContainer<T> : IFontContainer where T
     global::DripSharp.Runtime.JavaCompat.AddAll(this.ErrorBuffer, errors);
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> GetAllErrors() {
-    return this.ErrorBuffer;
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> AllErrors => this.ErrorBuffer;
 
-  public virtual bool IsValid() {
-    return (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.ErrorBuffer)
-      && this.IsEmbeddedFont());
-  }
+  public virtual bool IsValid => (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.ErrorBuffer)
+      && this.IsEmbeddedFont);
 
   public virtual bool ErrorsAleadyMerged() {
     return this.errorsAlreadyMerged;
@@ -53,9 +49,7 @@ public abstract class FontContainer<T> : IFontContainer where T
     this.errorsAlreadyMerged = errorsAlreadyMerged;
   }
 
-  public virtual bool IsEmbeddedFont() {
-    return this.EmbeddedFont;
-  }
+  public virtual bool IsEmbeddedFont => this.EmbeddedFont;
 
   public virtual void NotEmbedded() {
     this.EmbeddedFont = false;
@@ -71,7 +65,7 @@ public abstract class FontContainer<T> : IFontContainer where T
           = new global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphException(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsGlyphMissing,
           code,
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The character code ",
-          code), " in the font program \""), this.Font.GetName()),
+          code), " in the font program \""), this.Font.Name),
           "\" is missing from the Character Encoding"));
         this.MarkAsInvalid(code, e);
         throw e;
@@ -107,7 +101,7 @@ public abstract class FontContainer<T> : IFontContainer where T
         code,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Width (",
         foundWidth), ") of the character \""), code), "\" in the font program \""),
-        this.Font.GetName()), "\" is inconsistent with the width ("), expectedWidth),
+        this.Font.Name), "\" is inconsistent with the width ("), expectedWidth),
         ") in the PDF dictionary."));
       this.MarkAsInvalid(code, e);
       throw e;
@@ -132,11 +126,11 @@ public abstract class FontContainer<T> : IFontContainer where T
 public interface IFontContainer {
   void Push(global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error);
   void Push(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> errors);
-  global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> GetAllErrors();
-  bool IsValid();
+  global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> AllErrors { get; }
+  bool IsValid { get; }
   bool ErrorsAleadyMerged();
   void SetErrorsAlreadyMerged(bool errorsAlreadyMerged);
-  bool IsEmbeddedFont();
+  bool IsEmbeddedFont { get; }
   void NotEmbedded();
   void CheckGlyphWidth(int code);
   bool HasGlyph(int code);

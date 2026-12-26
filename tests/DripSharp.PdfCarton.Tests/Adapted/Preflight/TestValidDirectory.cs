@@ -9,21 +9,14 @@ public class TestValidDirectory {
     if ((target != default!)) {
       (global::DripSharp.Runtime.JavaCompat.@out).WriteLine(target);
       global::DripSharp.PdfCarton.Preflight.ValidationResult result
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Preflight.ValidationResult>(typeof(global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser),
-        "Validate", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)target });
-      global::DripSharp.Testing.JavaAssertions.True(result.IsValid(),
+        = global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser.Validate(target);
+      global::DripSharp.Testing.JavaAssertions.True(result.IsValid,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         global::DripSharp.Runtime.JavaCompat.Concat("Validation of ", target)));
     }
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public static global::System.Collections.Generic.ICollection<global::System.IO.FileInfo> InitializeParameters() {
-    return global::DripSharp.Runtime.JavaFileBridge.Export<global::System.Collections.Generic.ICollection<global::System.IO.FileInfo>>(__JavaFile_InitializeParameters());
-  }
-
-  internal static global::System.Collections.Generic.ICollection<global::DripSharp.Runtime.JavaFile> __JavaFile_InitializeParameters() {
     global::DripSharp.Runtime.JavaFile directory = default!;
     string pdfPath
       = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -50,15 +43,15 @@ public class TestValidDirectory {
         "System property 'pdfa.valid' not defined, will not run TestValidaDirectory"));
     }
     if ((directory! == default!)) {
-      global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaFile> data__81_24
-        = new global::System.Collections.Generic.List<global::DripSharp.Runtime.JavaFile>(1);
+      global::System.Collections.Generic.IList<global::System.IO.FileInfo> data__81_24
+        = new global::System.Collections.Generic.List<global::System.IO.FileInfo>(1);
       global::DripSharp.Runtime.JavaCompat.Add(data__81_24, default!);
       return data__81_24;
     } else {
       global::DripSharp.Runtime.JavaFile[] files
         = global::DripSharp.Runtime.JavaCompat.FileListFiles(directory!);
-      global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaFile> data__88_24
-        = new global::System.Collections.Generic.List<global::DripSharp.Runtime.JavaFile>(files.Length);
+      global::System.Collections.Generic.IList<global::System.IO.FileInfo> data__88_24
+        = new global::System.Collections.Generic.List<global::System.IO.FileInfo>(files.Length);
       foreach (global::DripSharp.Runtime.JavaFile file in files) {
         if (global::DripSharp.Runtime.JavaCompat.FileIsFile(file)) {
           global::DripSharp.Runtime.JavaCompat.Add(data__88_24, file);
@@ -69,7 +62,7 @@ public class TestValidDirectory {
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_13c6df9127953619() {
-    foreach (var value in __JavaFile_InitializeParameters()) {
+    foreach (var value in InitializeParameters()) {
       object[] row = ((object?)value is object[] values)
         ? values : new object[] { value! };
       yield return new object[] { global::DripSharp.PdfCarton.Tests.Support.TheoryArgument<object>(row[0]) };
@@ -80,7 +73,7 @@ public class TestValidDirectory {
   [Xunit.MemberData(nameof(__Data_13c6df9127953619))]
   public void __Upstream_0726210838_504f43fe4d81f900(object target) {
     try {
-      this.Validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(target));
+      this.Validate(global::DripSharp.PdfCarton.Tests.Support.ToJavaFile(target));
     } finally {
     }
   }

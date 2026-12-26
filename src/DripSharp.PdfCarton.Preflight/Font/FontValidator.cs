@@ -10,7 +10,7 @@ namespace DripSharp.PdfCarton.Preflight.Font;
 
 public abstract class FontValidator<T> : IFontValidator where T
 : global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer {
-  protected internal readonly T FontContainer = default!;
+  protected internal readonly T fontContainer = default!;
 
   protected internal readonly global::DripSharp.PdfCarton.Preflight.PreflightContext Context
     = null!;
@@ -21,7 +21,7 @@ public abstract class FontValidator<T> : IFontValidator where T
   public FontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.Cos.COSDictionary dict, T fContainer) : base() {
     this.Context = context;
-    this.FontContainer = fContainer;
+    this.fontContainer = fContainer;
     this.Context.AddFontContainer(dict, fContainer);
   }
 
@@ -31,21 +31,18 @@ public abstract class FontValidator<T> : IFontValidator where T
 
   protected internal virtual void CheckToUnicode() {}
 
-  public virtual T GetFontContainer() {
-    return this.FontContainer;
-  }
+  public virtual T FontContainer => this.fontContainer;
 
   void IFontValidator.CheckEncoding() => this.CheckEncoding();
 
   void IFontValidator.CheckToUnicode() => this.CheckToUnicode();
 
-  global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer IFontValidator.GetFontContainer()
-    => this.GetFontContainer();
+  global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer IFontValidator.FontContainer => this.FontContainer;
 }
 
 public interface IFontValidator {
   void Validate();
   void CheckEncoding();
   void CheckToUnicode();
-  global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer GetFontContainer();
+  global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer FontContainer { get; }
 }

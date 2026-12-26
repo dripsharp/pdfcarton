@@ -44,9 +44,9 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     do {
       comp = new global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp(bais);
       global::DripSharp.Runtime.JavaCompat.Add(this.components, comp);
-    } while (((comp.GetFlags() & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp.MoreComponents)
+    } while (((comp.Flags & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp.MoreComponents)
       != 0));
-    if (((comp.GetFlags() & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp.WeHaveInstructions)
+    if (((comp.Flags & global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp.WeHaveInstructions)
       != 0)) {
       this.ReadInstructions(bais, bais.ReadUnsignedShort());
     }
@@ -66,15 +66,15 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     int firstIndex = 0;
     int firstContour = 0;
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp comp in this.components) {
-      comp.SetFirstIndex(firstIndex);
-      comp.SetFirstContour(firstContour);
+      comp.FirstIndex = firstIndex;
+      comp.FirstContour = firstContour;
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription desc
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
-        comp.GetGlyphIndex());
+        comp.GlyphIndex);
       if ((desc != default!)) {
         desc.Resolve();
-        firstIndex += desc.GetPointCount();
-        firstContour += desc.GetContourCount();
+        firstIndex += desc.PointCount;
+        firstContour += desc.ContourCount;
       }
     }
     this.resolved = true;
@@ -86,9 +86,9 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     if ((c != default!)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
-        c.GetGlyphIndex());
-      return unchecked((gd.GetEndPtOfContours(unchecked((i - c.GetFirstContour())))
-        + c.GetFirstIndex()));
+        c.GlyphIndex);
+      return unchecked((gd.GetEndPtOfContours(unchecked((i - c.FirstContour)))
+        + c.FirstIndex));
     }
     return 0;
   }
@@ -98,8 +98,8 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     if ((c != default!)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
-        c.GetGlyphIndex());
-      return gd.GetFlags(unchecked((i - c.GetFirstIndex())));
+        c.GlyphIndex);
+      return gd.GetFlags(unchecked((i - c.FirstIndex)));
     }
     return unchecked((byte)(0));
   }
@@ -109,12 +109,12 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     if ((c != default!)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
-        c.GetGlyphIndex());
-      int n = unchecked((i - c.GetFirstIndex()));
+        c.GlyphIndex);
+      int n = unchecked((i - c.FirstIndex));
       int x = gd.GetXCoordinate(n);
       int y = gd.GetYCoordinate(n);
       return unchecked((short)(unchecked((short)(unchecked((c.ScaleX(x, y)
-        + c.GetXTranslate()))))));
+        + c.XTranslate))))));
     }
     return unchecked((short)(0));
   }
@@ -124,85 +124,83 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     if ((c != default!)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
-        c.GetGlyphIndex());
-      int n = unchecked((i - c.GetFirstIndex()));
+        c.GlyphIndex);
+      int n = unchecked((i - c.FirstIndex));
       int x = gd.GetXCoordinate(n);
       int y = gd.GetYCoordinate(n);
       return unchecked((short)(unchecked((short)(unchecked((c.ScaleY(x, y)
-        + c.GetYTranslate()))))));
+        + c.YTranslate))))));
     }
     return unchecked((short)(0));
   }
 
-  public override bool IsComposite() {
-    return true;
-  }
+  public override bool IsComposite => true;
 
-  public override int GetPointCount() {
-    if (!(this.resolved)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeDescript.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("getPointCount called on unresolved GlyfCompositeDescript"));
-    }
-    if ((this.pointCount < 0)) {
-      global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c
-        = global::DripSharp.Runtime.JavaCompat.ListGet(this.components,
-        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.components)
-        - 1)));
-      global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
-        = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
-        c.GetGlyphIndex());
-      if ((gd == default!)) {
+  public override int PointCount {
+    get {
+      if (!(this.resolved)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeDescript.LOG,
-          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("GlyphDescription for index ",
-          c.GetGlyphIndex()), " is null, returning 0")));
-        this.pointCount = 0;
-      } else {
-        this.pointCount = unchecked((c.GetFirstIndex() + gd.GetPointCount()));
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("getPointCount called on unresolved GlyfCompositeDescript"));
       }
+      if ((this.pointCount < 0)) {
+        global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c
+          = global::DripSharp.Runtime.JavaCompat.ListGet(this.components,
+          unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.components)
+          - 1)));
+        global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
+          = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
+          c.GlyphIndex);
+        if ((gd == default!)) {
+          global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeDescript.LOG,
+            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("GlyphDescription for index ",
+            c.GlyphIndex), " is null, returning 0")));
+          this.pointCount = 0;
+        } else {
+          this.pointCount = unchecked((c.FirstIndex + gd.PointCount));
+        }
+      }
+      return this.pointCount;
     }
-    return this.pointCount;
   }
 
-  public override int GetContourCount() {
-    if (!(this.resolved)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeDescript.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("getContourCount called on unresolved GlyfCompositeDescript"));
-    }
-    if ((this.contourCount < 0)) {
-      global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c
-        = global::DripSharp.Runtime.JavaCompat.ListGet(this.components,
-        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.components)
-        - 1)));
-      global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
-        = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
-        c.GetGlyphIndex());
-      if ((gd == default!)) {
+  public override int ContourCount {
+    get {
+      if (!(this.resolved)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeDescript.LOG,
-          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("missing glyph description for index ",
-          c.GetGlyphIndex())));
-        this.contourCount = 0;
-      } else {
-        this.contourCount = unchecked((c.GetFirstContour() + gd.GetContourCount()));
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("getContourCount called on unresolved GlyfCompositeDescript"));
       }
+      if ((this.contourCount < 0)) {
+        global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c
+          = global::DripSharp.Runtime.JavaCompat.ListGet(this.components,
+          unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.components)
+          - 1)));
+        global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
+          = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
+          c.GlyphIndex);
+        if ((gd == default!)) {
+          global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeDescript.LOG,
+            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("missing glyph description for index ",
+            c.GlyphIndex)));
+          this.contourCount = 0;
+        } else {
+          this.contourCount = unchecked((c.FirstContour + gd.ContourCount));
+        }
+      }
+      return this.contourCount;
     }
-    return this.contourCount;
   }
 
-  public virtual int GetComponentCount() {
-    return global::DripSharp.Runtime.JavaCompat.CollectionCount(this.components);
-  }
+  public virtual int ComponentCount => global::DripSharp.Runtime.JavaCompat.CollectionCount(this.components);
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp> GetComponents() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.components);
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp> Components => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.components);
 
   private global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp GetCompositeComp(int i) {
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c in this.components) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
-        c.GetGlyphIndex());
-      if ((((c.GetFirstIndex() <= i) && (gd != default!)) && (i < unchecked((c.GetFirstIndex()
-        + gd.GetPointCount()))))) {
+        c.GlyphIndex);
+      if ((((c.FirstIndex <= i) && (gd != default!)) && (i < unchecked((c.FirstIndex
+        + gd.PointCount))))) {
         return c;
       }
     }
@@ -213,9 +211,9 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp c in this.components) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription gd
         = global::DripSharp.Runtime.JavaCompat.MapGet(this.descriptions,
-        c.GetGlyphIndex());
-      if ((((c.GetFirstContour() <= i) && (gd != default!)) && (i < unchecked((c.GetFirstContour()
-        + gd.GetContourCount()))))) {
+        c.GlyphIndex);
+      if ((((c.FirstContour <= i) && (gd != default!)) && (i < unchecked((c.FirstContour
+        + gd.ContourCount))))) {
         return c;
       }
     }
@@ -225,12 +223,12 @@ public class GlyfCompositeDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfD
   private void InitDescriptions(int level) {
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeComp component in this.components) {
       try {
-        int index = component.GetGlyphIndex();
+        int index = component.GlyphIndex;
         global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData glyph = this.glyphTable.GetGlyph(index,
           level);
         if ((glyph != default!)) {
           global::DripSharp.Runtime.JavaCompat.MapPut(this.descriptions, index,
-            glyph.GetDescription());
+            glyph.Description);
         }
       } catch (global::System.IO.IOException e) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Fonts.Ttf.GlyfCompositeDescript.LOG,

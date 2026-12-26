@@ -40,7 +40,7 @@ public class TestFilters {
             }
           }
         }
-        foreach (global::DripSharp.PdfCarton.Filters.Filter filter in global::DripSharp.PdfCarton.Filters.FilterFactory.Instance.GetAllFilters()) {
+        foreach (global::DripSharp.PdfCarton.Filters.Filter filter in global::DripSharp.PdfCarton.Filters.FilterFactory.Instance.AllFilters) {
           if (((((filter is global::DripSharp.PdfCarton.Filters.DCTFilter)
             || (filter is global::DripSharp.PdfCarton.Filters.CCITTFaxFilter))
             || (filter is global::DripSharp.PdfCarton.Filters.JPXFilter))
@@ -61,14 +61,11 @@ public class TestFilters {
 
   internal virtual void TestPDFBOX4517() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "target/pdfs/PDFBOX-4517-cryptfilter.pdf")),
-          (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "userpassword1234") });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "target/pdfs/PDFBOX-4517-cryptfilter.pdf")), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "userpassword1234"));
       global::System.Exception __dripsharpPrimary_134_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, doc.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, doc.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_134_25_0) {
         __dripsharpPrimary_134_25_0 = __dripsharpCaught_134_25_0;
         throw;

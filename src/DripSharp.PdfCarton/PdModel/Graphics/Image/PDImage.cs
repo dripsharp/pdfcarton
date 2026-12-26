@@ -9,11 +9,11 @@
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
 public interface PDImage : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
-  public global::DripSharp.PdfCarton.Drawing.Bitmap GetImage();
+  public global::DripSharp.PdfCarton.Drawing.Bitmap Image { get; }
 
-  public global::DripSharp.PdfCarton.Drawing.Raster GetRawRaster();
+  public global::DripSharp.PdfCarton.Drawing.Raster RawRaster { get; }
 
-  public global::DripSharp.PdfCarton.Drawing.Bitmap GetRawImage();
+  public global::DripSharp.PdfCarton.Drawing.Bitmap RawImage { get; }
 
   public global::DripSharp.PdfCarton.Drawing.Bitmap GetImage(global::SkiaSharp.SKRectI region,
     int subsampling);
@@ -26,37 +26,44 @@ public interface PDImage : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
 
   public global::System.IO.Stream CreateInputStream(global::DripSharp.PdfCarton.Filters.DecodeOptions options);
 
-  public bool IsEmpty();
+  public bool IsEmpty { get; }
 
-  public bool IsStencil();
+  public bool IsStencil {
+    get;
+    set;
+  }
 
-  public void SetStencil(bool isStencil);
+  public int BitsPerComponent {
+    get;
+    set;
+  }
 
-  public int GetBitsPerComponent();
+  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace ColorSpace {
+    get;
+    set;
+  }
 
-  public void SetBitsPerComponent(int bitsPerComponent);
+  public int Height {
+    get;
+    set;
+  }
 
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetColorSpace();
+  public int Width {
+    get;
+    set;
+  }
 
-  public void SetColorSpace(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace);
+  public global::DripSharp.PdfCarton.Cos.COSArray Decode {
+    get;
+    set;
+  }
 
-  public int GetHeight();
+  public bool Interpolate {
+    get;
+    set;
+  }
 
-  public void SetHeight(int height);
+  public string Suffix { get; }
 
-  public int GetWidth();
-
-  public void SetWidth(int width);
-
-  public void SetDecode(global::DripSharp.PdfCarton.Cos.COSArray decode);
-
-  public global::DripSharp.PdfCarton.Cos.COSArray GetDecode();
-
-  public bool GetInterpolate();
-
-  public void SetInterpolate(bool value);
-
-  public string GetSuffix();
-
-  public new global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject();
+  public new global::DripSharp.PdfCarton.Cos.COSDictionary COSObject { get; }
 }

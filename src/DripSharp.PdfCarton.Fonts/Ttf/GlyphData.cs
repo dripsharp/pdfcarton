@@ -48,35 +48,19 @@ public class GlyphData {
     this.boundingBox = new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox();
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetBoundingBox() {
-    return this.boundingBox;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Util.BoundingBox BoundingBox => this.boundingBox;
 
-  public virtual short GetNumberOfContours() {
-    return this.numberOfContours;
-  }
+  public virtual short NumberOfContours => this.numberOfContours;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription GetDescription() {
-    return this.glyphDescription;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.GlyphDescription Description => this.glyphDescription;
 
-  public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetPath() {
-    return new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer(this.glyphDescription).GetPath();
-  }
+  public virtual global::DripSharp.PdfCarton.Drawing.Path2D Path => new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer(this.glyphDescription).GetPath();
 
-  public virtual short GetXMaximum() {
-    return this.xMax;
-  }
+  public virtual short XMaximum => this.xMax;
 
-  public virtual short GetXMinimum() {
-    return this.xMin;
-  }
+  public virtual short XMinimum => this.xMin;
 
-  public virtual short GetYMaximum() {
-    return this.yMax;
-  }
+  public virtual short YMaximum => this.yMax;
 
-  public virtual short GetYMinimum() {
-    return this.yMin;
-  }
+  public virtual short YMinimum => this.yMin;
 }

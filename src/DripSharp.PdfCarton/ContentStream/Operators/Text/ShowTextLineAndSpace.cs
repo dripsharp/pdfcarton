@@ -21,7 +21,7 @@ public class ShowTextLineAndSpace
       throw new global::DripSharp.PdfCarton.ContentStream.Operators.MissingOperandException(@operator,
         arguments);
     }
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetWordSpacing,
       global::DripSharp.Runtime.JavaCompat.SubList(arguments, 0, 1));
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetCharSpacing,
@@ -30,9 +30,7 @@ public class ShowTextLineAndSpace
       global::DripSharp.Runtime.JavaCompat.SubList(arguments, 2, 3));
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLineAndSpace;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLineAndSpace;
 
   static ShowTextLineAndSpace() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

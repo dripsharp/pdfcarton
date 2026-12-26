@@ -17,16 +17,14 @@ internal class RadialShadingPaint
 
   }
 
-  public override int GetTransparency() {
-    return 0;
-  }
+  public override int Transparency => 0;
 
   public override global::DripSharp.PdfCarton.Drawing.IPaintContext CreateContext(global::DripSharp.PdfCarton.Drawing.ColorModel cm,
     global::SkiaSharp.SKRectI deviceBounds, global::SkiaSharp.SKRect userBounds,
     global::SkiaSharp.SKMatrix xform, global::DripSharp.PdfCarton.Drawing.RenderingHints hints) {
     try {
-      return new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.RadialShadingContext(base.Shading,
-        cm, xform, base.Matrix, deviceBounds);
+      return new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.RadialShadingContext(base.shading,
+        cm, xform, base.matrix, deviceBounds);
     } catch (global::System.IO.IOException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.RadialShadingPaint.LOG,
         (global::System.Exception)e,

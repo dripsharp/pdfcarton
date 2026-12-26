@@ -22,24 +22,16 @@ public sealed class PDCIDSystemInfo : global::DripSharp.PdfCarton.PdModel.Common
     this.dictionary = dictionary;
   }
 
-  public string GetRegistry() {
-    return this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Registry);
-  }
+  public string Registry => this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Registry);
 
-  public string GetOrdering() {
-    return this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ordering);
-  }
+  public string Ordering => this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ordering);
 
-  public int GetSupplement() {
-    return this.dictionary.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Supplement);
-  }
+  public int Supplement => this.dictionary.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Supplement);
 
-  public global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.dictionary;
-  }
+  public global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.dictionary;
 
   public override string ToString() {
-    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.GetRegistry(),
-      "-"), this.GetOrdering()), "-"), this.GetSupplement());
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Registry,
+      "-"), this.Ordering), "-"), this.Supplement);
   }
 }

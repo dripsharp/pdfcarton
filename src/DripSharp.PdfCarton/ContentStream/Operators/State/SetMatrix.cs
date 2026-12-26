@@ -45,14 +45,12 @@ public class SetMatrix : global::DripSharp.PdfCarton.ContentStream.Operators.Ope
     global::DripSharp.PdfCarton.Util.Matrix matrix
       = new global::DripSharp.PdfCarton.Util.Matrix(a.FloatValue(), b.FloatValue(), c.FloatValue(),
       d.FloatValue(), e.FloatValue(), f.FloatValue());
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
-    context.SetTextMatrix(matrix);
-    context.SetTextLineMatrix(matrix.Clone());
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
+    context.TextMatrix = matrix;
+    context.TextLineMatrix = matrix.Clone();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetMatrix;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetMatrix;
 
   static SetMatrix() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

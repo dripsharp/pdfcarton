@@ -25,7 +25,7 @@ public class BeginMarkedContentSequenceWithProperties
       0) is global::DripSharp.PdfCarton.Cos.COSName))) {
       return;
     }
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     global::DripSharp.PdfCarton.Cos.COSName tag
       = (global::DripSharp.PdfCarton.Cos.COSName)(global::DripSharp.Runtime.JavaCompat.ListGet(operands,
       0)!);
@@ -34,9 +34,9 @@ public class BeginMarkedContentSequenceWithProperties
     global::DripSharp.PdfCarton.Cos.COSDictionary propDict = default!;
     if ((op1 is global::DripSharp.PdfCarton.Cos.COSName)) {
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList prop
-        = context.GetResources().GetProperties((global::DripSharp.PdfCarton.Cos.COSName)(op1!));
+        = context.Resources.GetProperties((global::DripSharp.PdfCarton.Cos.COSName)(op1!));
       if ((prop != default!)) {
-        propDict = prop.GetCOSObject();
+        propDict = prop.COSObject;
       }
     } else {
       if ((op1 is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
@@ -49,9 +49,7 @@ public class BeginMarkedContentSequenceWithProperties
     context.BeginMarkedContentSequence(tag, propDict!);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginMarkedContentSeq;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginMarkedContentSeq;
 
   static BeginMarkedContentSequenceWithProperties() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

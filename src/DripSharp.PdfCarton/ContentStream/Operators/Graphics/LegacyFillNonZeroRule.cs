@@ -15,9 +15,7 @@ public sealed class LegacyFillNonZeroRule
 
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.LegacyFillNonZero;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.LegacyFillNonZero;
 
   static LegacyFillNonZeroRule() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.FillNonZeroRule).TypeHandle);

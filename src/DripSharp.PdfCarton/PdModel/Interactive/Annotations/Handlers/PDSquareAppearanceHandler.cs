@@ -23,40 +23,40 @@ public class PDSquareAppearanceHandler
   }
 
   public override void GenerateNormalAppearance() {
-    float lineWidth = this.GetLineWidth();
+    float lineWidth = this.LineWidth;
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare)(this.GetAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare)(this.Annotation!);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream
           = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_60_40_0 = null!;
         try {
-          bool hasStroke = contentStream.SetStrokingColorOnDemand(this.GetColor());
+          bool hasStroke = contentStream.SetStrokingColorOnDemand(this.Color);
           bool hasBackground
-            = contentStream.SetNonStrokingColorOnDemand(annotation.GetInteriorColor());
-          this.SetOpacity(contentStream, annotation.GetConstantOpacity());
-          contentStream.SetBorderLine(lineWidth, annotation.GetBorderStyle(),
-            annotation.GetBorder());
+            = contentStream.SetNonStrokingColorOnDemand(annotation.InteriorColor);
+          this.SetOpacity(contentStream, annotation.ConstantOpacity);
+          contentStream.SetBorderLine(lineWidth, annotation.BorderStyle,
+            annotation.Border);
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary borderEffect
-            = annotation.GetBorderEffect();
+            = annotation.BorderEffect;
           if (((borderEffect != default!)
-            && global::DripSharp.Runtime.JavaCompat.Equals(borderEffect.GetStyle(),
+            && global::DripSharp.Runtime.JavaCompat.Equals(borderEffect.Style,
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary.StyleCloudy))) {
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder cloudyBorder
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder(contentStream,
-              (double)(borderEffect.GetIntensity()), (double)(lineWidth), this.GetRectangle());
-            cloudyBorder.CreateCloudyRectangle(annotation.GetRectDifference());
-            annotation.SetRectangle(cloudyBorder.GetRectangle());
-            annotation.SetRectDifference(cloudyBorder.GetRectDifference());
+              (double)(borderEffect.Intensity), (double)(lineWidth), this.Rectangle);
+            cloudyBorder.CreateCloudyRectangle(annotation.RectDifference);
+            annotation.Rectangle = cloudyBorder.Rectangle;
+            annotation.RectDifference = cloudyBorder.RectDifference;
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream
               = annotation.GetNormalAppearanceStream();
-            appearanceStream.SetBBox(cloudyBorder.GetBBox());
-            appearanceStream.SetMatrix(cloudyBorder.GetMatrix());
+            appearanceStream.BBox = cloudyBorder.BBox;
+            appearanceStream.SetMatrix(cloudyBorder.Matrix);
           } else {
             global::DripSharp.PdfCarton.PdModel.Common.PDRectangle borderBox
               = this.HandleBorderBox(annotation, lineWidth);
-            contentStream.AddRect(borderBox.GetLowerLeftX(), borderBox.GetLowerLeftY(),
-              borderBox.GetWidth(), borderBox.GetHeight());
+            contentStream.AddRect(borderBox.LowerLeftX, borderBox.LowerLeftY,
+              borderBox.Width, borderBox.Height);
           }
           contentStream.DrawShape(lineWidth, hasStroke, hasBackground);
         } catch (global::System.Exception __dripsharpCaught_60_40_0) {
@@ -77,22 +77,24 @@ public class PDSquareAppearanceHandler
 
   public override void GenerateDownAppearance() {}
 
-  internal virtual float GetLineWidth() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup)(this.GetAnnotation()!);
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs
-      = annotation.GetBorderStyle();
-    if ((bs != default!)) {
-      return bs.GetWidth();
-    }
-    global::DripSharp.PdfCarton.Cos.COSArray borderCharacteristics = annotation.GetBorder();
-    if ((borderCharacteristics.Size() >= 3)) {
-      global::DripSharp.PdfCarton.Cos.COSBase @base = borderCharacteristics.GetObject(2);
-      if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-        return ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue();
+  internal virtual float LineWidth {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup annotation
+        = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup)(this.Annotation!);
+      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs
+        = annotation.BorderStyle;
+      if ((bs != default!)) {
+        return bs.Width;
       }
+      global::DripSharp.PdfCarton.Cos.COSArray borderCharacteristics = annotation.Border;
+      if ((borderCharacteristics.Size() >= 3)) {
+        global::DripSharp.PdfCarton.Cos.COSBase @base = borderCharacteristics.GetObject(2);
+        if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
+          return ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue();
+        }
+      }
+      return 1;
     }
-    return 1;
   }
 
   static PDSquareAppearanceHandler() {

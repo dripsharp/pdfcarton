@@ -12,43 +12,51 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "pdfaProperty")]
 public class PDFAPropertyType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Name = "name";
+  public const string NameKey = "name";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Choice", "Simple")]
-  public const string Valuetype = "valueType";
+  public const string ValuetypeKey = "valueType";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Choice", "Simple")]
-  public const string Category = "category";
+  public const string CategoryKey = "category";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Description = "description";
+  public const string DescriptionKey = "description";
 
   public PDFAPropertyType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 
   }
 
-  public virtual string GetName() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.Name)!);
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual string Name {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.NameKey)!);
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
   }
 
-  public virtual string GetValueType() {
-    global::DripSharp.PdfCarton.Xmp.Types.ChoiceType tt
-      = (global::DripSharp.PdfCarton.Xmp.Types.ChoiceType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.Valuetype)!);
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual string ValueType {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.ChoiceType tt
+        = (global::DripSharp.PdfCarton.Xmp.Types.ChoiceType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.ValuetypeKey)!);
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
   }
 
-  public virtual string GetDescription() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.Description)!);
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual string Description {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.DescriptionKey)!);
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
   }
 
-  public virtual string GetCategory() {
-    global::DripSharp.PdfCarton.Xmp.Types.ChoiceType tt
-      = (global::DripSharp.PdfCarton.Xmp.Types.ChoiceType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.Category)!);
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual string Category {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.ChoiceType tt
+        = (global::DripSharp.PdfCarton.Xmp.Types.ChoiceType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFAPropertyType.CategoryKey)!);
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
   }
 
   static PDFAPropertyType() {

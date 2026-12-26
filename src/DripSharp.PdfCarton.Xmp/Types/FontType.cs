@@ -12,28 +12,28 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "stFnt")]
 public class FontType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Seq")]
-  public const string ChildFontFiles = "childFontFiles";
+  public const string ChildFontFilesKey = "childFontFiles";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Boolean", "Simple")]
-  public const string Composite = "composite";
+  public const string CompositeKey = "composite";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string FontFace = "fontFace";
+  public const string FontFaceKey = "fontFace";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string FontFamily = "fontFamily";
+  public const string FontFamilyKey = "fontFamily";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string FontFileName = "fontFileName";
+  public const string FontFileNameKey = "fontFileName";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string FontName = "fontName";
+  public const string FontNameKey = "fontName";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Choice", "Simple")]
-  public const string __field_FontType = "fontType";
+  public const string __field_FontTypeKey = "fontType";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string VersionString = "versionString";
+  public const string VersionStringKey = "versionString";
 
   public FontType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 

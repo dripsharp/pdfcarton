@@ -15,7 +15,5 @@ public class COSDocumentState {
     this.parsing = parsing;
   }
 
-  public virtual bool IsAcceptingUpdates() {
-    return !(this.parsing);
-  }
+  public virtual bool IsAcceptingUpdates => !(this.parsing);
 }

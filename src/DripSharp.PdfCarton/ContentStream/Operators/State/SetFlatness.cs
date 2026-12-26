@@ -26,12 +26,10 @@ public class SetFlatness : global::DripSharp.PdfCarton.ContentStream.Operators.O
     global::DripSharp.PdfCarton.Cos.COSNumber value
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(operands,
       0)!);
-    this.GetContext().GetGraphicsState().SetFlatness((double)(value.FloatValue()));
+    this.Context.GraphicsState.Flatness = (double)(value.FloatValue());
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetFlatness;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetFlatness;
 
   static SetFlatness() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

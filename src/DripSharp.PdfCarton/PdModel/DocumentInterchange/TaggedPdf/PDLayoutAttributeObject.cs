@@ -185,7 +185,7 @@ public class PDLayoutAttributeObject
   public const string GlyphOrientationVertical360Degrees = "360";
 
   public PDLayoutAttributeObject() {
-    this.SetOwner(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.OwnerLayout);
+    this.Owner = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.OwnerLayout;
   }
 
   public PDLayoutAttributeObject(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary)
@@ -193,38 +193,27 @@ public class PDLayoutAttributeObject
 
   }
 
-  public virtual string GetPlacement() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PLACEMENT,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PlacementInline);
+  public virtual string Placement {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PLACEMENT,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PlacementInline);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PLACEMENT,
+        value);
   }
 
-  public virtual void SetPlacement(string placement) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PLACEMENT,
-      placement);
+  public virtual string WritingMode {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WRITING_MODE,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WritingModeLrtb);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WRITING_MODE,
+        value);
   }
 
-  public virtual string GetWritingMode() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WRITING_MODE,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WritingModeLrtb);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma BackgroundColor {
+    get => this.GetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BACKGROUND_COLOR);
+    set => this.SetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BACKGROUND_COLOR,
+        value);
   }
 
-  public virtual void SetWritingMode(string writingMode) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WRITING_MODE,
-      writingMode);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma GetBackgroundColor() {
-    return this.GetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BACKGROUND_COLOR);
-  }
-
-  public virtual void SetBackgroundColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma backgroundColor) {
-    this.SetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BACKGROUND_COLOR,
-      backgroundColor);
-  }
-
-  public virtual object GetBorderColors() {
-    return this.GetColorOrFourColors(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_COLOR);
-  }
+  public virtual object BorderColors => this.GetColorOrFourColors(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_COLOR);
 
   public virtual void SetAllBorderColors(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma borderColor) {
     this.SetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_COLOR,
@@ -236,10 +225,8 @@ public class PDLayoutAttributeObject
       borderColors);
   }
 
-  public virtual object GetBorderStyle() {
-    return this.GetNameOrArrayOfName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_STYLE,
+  public virtual object BorderStyle => this.GetNameOrArrayOfName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_STYLE,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BorderStyleNone);
-  }
 
   public virtual void SetAllBorderStyles(string borderStyle) {
     this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_STYLE,
@@ -251,10 +238,8 @@ public class PDLayoutAttributeObject
       borderStyles);
   }
 
-  public virtual object GetBorderThickness() {
-    return this.GetNumberOrArrayOfNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_THICKNESS,
+  public virtual object BorderThickness => this.GetNumberOrArrayOfNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_THICKNESS,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDStandardAttributeObject.Unspecified);
-  }
 
   public virtual void SetAllBorderThicknesses(float borderThickness) {
     this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_THICKNESS,
@@ -271,10 +256,8 @@ public class PDLayoutAttributeObject
       borderThicknesses);
   }
 
-  public virtual object GetPadding() {
-    return this.GetNumberOrArrayOfNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PADDING,
+  public virtual object Padding => this.GetNumberOrArrayOfNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PADDING,
       0.0F);
-  }
 
   public virtual void SetAllPaddings(float padding) {
     this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PADDING,
@@ -291,23 +274,17 @@ public class PDLayoutAttributeObject
       paddings);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma GetColor() {
-    return this.GetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLOR);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma Color {
+    get => this.GetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLOR);
+    set => this.SetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLOR,
+        value);
   }
 
-  public virtual void SetColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma color) {
-    this.SetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLOR,
-      color);
-  }
-
-  public virtual float GetSpaceBefore() {
-    return this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.SPACE_BEFORE,
-      0.0F);
-  }
-
-  public virtual void SetSpaceBefore(float spaceBefore) {
-    this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.SPACE_BEFORE,
-      spaceBefore);
+  public virtual float SpaceBefore {
+    get => this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.SPACE_BEFORE,
+        0.0F);
+    set => this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.SPACE_BEFORE,
+        value);
   }
 
   public virtual void SetSpaceBefore(int spaceBefore) {
@@ -315,14 +292,11 @@ public class PDLayoutAttributeObject
       spaceBefore);
   }
 
-  public virtual float GetSpaceAfter() {
-    return this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.SPACE_AFTER,
-      0.0F);
-  }
-
-  public virtual void SetSpaceAfter(float spaceAfter) {
-    this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.SPACE_AFTER,
-      spaceAfter);
+  public virtual float SpaceAfter {
+    get => this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.SPACE_AFTER,
+        0.0F);
+    set => this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.SPACE_AFTER,
+        value);
   }
 
   public virtual void SetSpaceAfter(int spaceAfter) {
@@ -330,14 +304,11 @@ public class PDLayoutAttributeObject
       spaceAfter);
   }
 
-  public virtual float GetStartIndent() {
-    return this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.START_INDENT,
-      0.0F);
-  }
-
-  public virtual void SetStartIndent(float startIndent) {
-    this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.START_INDENT,
-      startIndent);
+  public virtual float StartIndent {
+    get => this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.START_INDENT,
+        0.0F);
+    set => this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.START_INDENT,
+        value);
   }
 
   public virtual void SetStartIndent(int startIndent) {
@@ -345,14 +316,11 @@ public class PDLayoutAttributeObject
       startIndent);
   }
 
-  public virtual float GetEndIndent() {
-    return this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.END_INDENT,
-      0.0F);
-  }
-
-  public virtual void SetEndIndent(float endIndent) {
-    this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.END_INDENT,
-      endIndent);
+  public virtual float EndIndent {
+    get => this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.END_INDENT,
+        0.0F);
+    set => this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.END_INDENT,
+        value);
   }
 
   public virtual void SetEndIndent(int endIndent) {
@@ -360,14 +328,11 @@ public class PDLayoutAttributeObject
       endIndent);
   }
 
-  public virtual float GetTextIndent() {
-    return this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_INDENT,
-      0.0F);
-  }
-
-  public virtual void SetTextIndent(float textIndent) {
-    this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_INDENT,
-      textIndent);
+  public virtual float TextIndent {
+    get => this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_INDENT,
+        0.0F);
+    set => this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_INDENT,
+        value);
   }
 
   public virtual void SetTextIndent(int textIndent) {
@@ -375,40 +340,36 @@ public class PDLayoutAttributeObject
       textIndent);
   }
 
-  public virtual string GetTextAlign() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_ALIGN,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TextAlignStart);
+  public virtual string TextAlign {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_ALIGN,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TextAlignStart);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_ALIGN,
+        value);
   }
 
-  public virtual void SetTextAlign(string textIndent) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_ALIGN,
-      textIndent);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetBBox() {
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Bbox);
-    if ((array != default!)) {
-      return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(array);
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle BBox {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Bbox);
+      if ((array != default!)) {
+        return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(array);
+      }
+      return default!;
     }
-    return default!;
+    set {
+      string name
+        = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BBOX;
+      global::DripSharp.PdfCarton.Cos.COSBase oldValue
+        = this.COSObject.GetDictionaryObject(name);
+      this.COSObject.SetItem(name, value);
+      global::DripSharp.PdfCarton.Cos.COSBase newValue = ((value == default!)
+        ? (global::DripSharp.PdfCarton.Cos.COSBase)(default!) : value.COSObject);
+      this.PotentiallyNotifyChanged(oldValue, newValue);
+    }
   }
 
-  public virtual void SetBBox(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox) {
-    string name
-      = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BBOX;
-    global::DripSharp.PdfCarton.Cos.COSBase oldValue
-      = this.GetCOSObject().GetDictionaryObject(name);
-    this.GetCOSObject().SetItem(name, bbox);
-    global::DripSharp.PdfCarton.Cos.COSBase newValue = ((bbox == default!)
-      ? (global::DripSharp.PdfCarton.Cos.COSBase)(default!) : bbox.GetCOSObject());
-    this.PotentiallyNotifyChanged(oldValue, newValue);
-  }
-
-  public virtual object GetWidth() {
-    return this.GetNumberOrName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WIDTH,
+  public virtual object Width => this.GetNumberOrName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WIDTH,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WidthAuto);
-  }
 
   public virtual void SetWidthAuto() {
     this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WIDTH,
@@ -425,10 +386,8 @@ public class PDLayoutAttributeObject
       width);
   }
 
-  public virtual object GetHeight() {
-    return this.GetNumberOrName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.HEIGHT,
+  public virtual object Height => this.GetNumberOrName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.HEIGHT,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.HeightAuto);
-  }
 
   public virtual void SetHeightAuto() {
     this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.HEIGHT,
@@ -445,30 +404,22 @@ public class PDLayoutAttributeObject
       height);
   }
 
-  public virtual string GetBlockAlign() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BLOCK_ALIGN,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BlockAlignBefore);
+  public virtual string BlockAlign {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BLOCK_ALIGN,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BlockAlignBefore);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BLOCK_ALIGN,
+        value);
   }
 
-  public virtual void SetBlockAlign(string blockAlign) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BLOCK_ALIGN,
-      blockAlign);
+  public virtual string InlineAlign {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.INLINE_ALIGN,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.InlineAlignStart);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.INLINE_ALIGN,
+        value);
   }
 
-  public virtual string GetInlineAlign() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.INLINE_ALIGN,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.InlineAlignStart);
-  }
-
-  public virtual void SetInlineAlign(string inlineAlign) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.INLINE_ALIGN,
-      inlineAlign);
-  }
-
-  public virtual object GetTBorderStyle() {
-    return this.GetNameOrArrayOfName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.T_BORDER_STYLE,
+  public virtual object TBorderStyle => this.GetNameOrArrayOfName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.T_BORDER_STYLE,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BorderStyleNone);
-  }
 
   public virtual void SetAllTBorderStyles(string tBorderStyle) {
     this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.T_BORDER_STYLE,
@@ -480,10 +431,8 @@ public class PDLayoutAttributeObject
       tBorderStyles);
   }
 
-  public virtual object GetTPadding() {
-    return this.GetNumberOrArrayOfNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.T_PADDING,
+  public virtual object TPadding => this.GetNumberOrArrayOfNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.T_PADDING,
       0.0F);
-  }
 
   public virtual void SetAllTPaddings(float tPadding) {
     this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.T_PADDING,
@@ -500,14 +449,11 @@ public class PDLayoutAttributeObject
       tPaddings);
   }
 
-  public virtual float GetBaselineShift() {
-    return this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BASELINE_SHIFT,
-      0.0F);
-  }
-
-  public virtual void SetBaselineShift(float baselineShift) {
-    this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BASELINE_SHIFT,
-      baselineShift);
+  public virtual float BaselineShift {
+    get => this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BASELINE_SHIFT,
+        0.0F);
+    set => this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BASELINE_SHIFT,
+        value);
   }
 
   public virtual void SetBaselineShift(int baselineShift) {
@@ -515,10 +461,8 @@ public class PDLayoutAttributeObject
       baselineShift);
   }
 
-  public virtual object GetLineHeight() {
-    return this.GetNumberOrName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.LINE_HEIGHT,
+  public virtual object LineHeight => this.GetNumberOrName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.LINE_HEIGHT,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.LineHeightNormal);
-  }
 
   public virtual void SetLineHeightNormal() {
     this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.LINE_HEIGHT,
@@ -540,22 +484,16 @@ public class PDLayoutAttributeObject
       lineHeight);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma GetTextDecorationColor() {
-    return this.GetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_COLOR);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma TextDecorationColor {
+    get => this.GetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_COLOR);
+    set => this.SetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_COLOR,
+        value);
   }
 
-  public virtual void SetTextDecorationColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma textDecorationColor) {
-    this.SetColor(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_COLOR,
-      textDecorationColor);
-  }
-
-  public virtual float GetTextDecorationThickness() {
-    return this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_THICKNESS);
-  }
-
-  public virtual void SetTextDecorationThickness(float textDecorationThickness) {
-    this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_THICKNESS,
-      textDecorationThickness);
+  public virtual float TextDecorationThickness {
+    get => this.GetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_THICKNESS);
+    set => this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_THICKNESS,
+        value);
   }
 
   public virtual void SetTextDecorationThickness(int textDecorationThickness) {
@@ -563,60 +501,43 @@ public class PDLayoutAttributeObject
       textDecorationThickness);
   }
 
-  public virtual string GetTextDecorationType() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_TYPE,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TextDecorationTypeNone);
+  public virtual string TextDecorationType {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_TYPE,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TextDecorationTypeNone);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_TYPE,
+        value);
   }
 
-  public virtual void SetTextDecorationType(string textDecorationType) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_TYPE,
-      textDecorationType);
+  public virtual string RubyAlign {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RUBY_ALIGN,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RubyAlignDistribute);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RUBY_ALIGN,
+        value);
   }
 
-  public virtual string GetRubyAlign() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RUBY_ALIGN,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RubyAlignDistribute);
+  public virtual string RubyPosition {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RUBY_POSITION,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RubyPositionBefore);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RUBY_POSITION,
+        value);
   }
 
-  public virtual void SetRubyAlign(string rubyAlign) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RUBY_ALIGN,
-      rubyAlign);
+  public virtual string GlyphOrientationVertical {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.GLYPH_ORIENTATION_VERTICAL,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.GlyphOrientationVerticalAuto);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.GLYPH_ORIENTATION_VERTICAL,
+        value);
   }
 
-  public virtual string GetRubyPosition() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RUBY_POSITION,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RubyPositionBefore);
+  public virtual int ColumnCount {
+    get => this.GetInteger(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_COUNT,
+        1);
+    set => this.SetInteger(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_COUNT,
+        value);
   }
 
-  public virtual void SetRubyPosition(string rubyPosition) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RUBY_POSITION,
-      rubyPosition);
-  }
-
-  public virtual string GetGlyphOrientationVertical() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.GLYPH_ORIENTATION_VERTICAL,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.GlyphOrientationVerticalAuto);
-  }
-
-  public virtual void SetGlyphOrientationVertical(string glyphOrientationVertical) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.GLYPH_ORIENTATION_VERTICAL,
-      glyphOrientationVertical);
-  }
-
-  public virtual int GetColumnCount() {
-    return this.GetInteger(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_COUNT,
-      1);
-  }
-
-  public virtual void SetColumnCount(int columnCount) {
-    this.SetInteger(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_COUNT,
-      columnCount);
-  }
-
-  public virtual object GetColumnGap() {
-    return this.GetNumberOrArrayOfNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_GAP,
+  public virtual object ColumnGap => this.GetNumberOrArrayOfNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_GAP,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDStandardAttributeObject.Unspecified);
-  }
 
   public virtual void SetColumnGap(float columnGap) {
     this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_GAP,
@@ -633,10 +554,8 @@ public class PDLayoutAttributeObject
       columnGaps);
   }
 
-  public virtual object GetColumnWidths() {
-    return this.GetNumberOrArrayOfNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_WIDTHS,
+  public virtual object ColumnWidths => this.GetNumberOrArrayOfNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_WIDTHS,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDStandardAttributeObject.Unspecified);
-  }
 
   public virtual void SetAllColumnWidths(float columnWidth) {
     this.SetNumber(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_WIDTHS,
@@ -657,19 +576,19 @@ public class PDLayoutAttributeObject
     global::System.Text.StringBuilder sb
       = new global::System.Text.StringBuilder().Append(base.ToString());
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PLACEMENT)) {
-      sb.Append(", Placement=").Append(this.GetPlacement());
+      sb.Append(", Placement=").Append(this.Placement);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WRITING_MODE)) {
-      sb.Append(", WritingMode=").Append(this.GetWritingMode());
+      sb.Append(", WritingMode=").Append(this.WritingMode);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BACKGROUND_COLOR)) {
-      sb.Append(", BackgroundColor=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.GetBackgroundColor()));
+      sb.Append(", BackgroundColor=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.BackgroundColor));
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_COLOR)) {
-      sb.Append(", BorderColor=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.GetBorderColors()));
+      sb.Append(", BorderColor=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.BorderColors));
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_STYLE)) {
-      object borderStyle = this.GetBorderStyle();
+      object borderStyle = this.BorderStyle;
       sb.Append(", BorderStyle=");
       if ((borderStyle is string[])) {
         sb.Append(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.ArrayToString((string[])(borderStyle!)));
@@ -678,7 +597,7 @@ public class PDLayoutAttributeObject
       }
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BORDER_THICKNESS)) {
-      object borderThickness = this.GetBorderThickness();
+      object borderThickness = this.BorderThickness;
       sb.Append(", BorderThickness=");
       if ((borderThickness is float[])) {
         sb.Append(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.ArrayToString((float[])(borderThickness!)));
@@ -687,7 +606,7 @@ public class PDLayoutAttributeObject
       }
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.PADDING)) {
-      object padding = this.GetPadding();
+      object padding = this.Padding;
       sb.Append(", Padding=");
       if ((padding is float[])) {
         sb.Append(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.ArrayToString((float[])(padding!)));
@@ -696,48 +615,48 @@ public class PDLayoutAttributeObject
       }
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLOR)) {
-      sb.Append(", Color=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.GetColor()));
+      sb.Append(", Color=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.Color));
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.SPACE_BEFORE)) {
       global::DripSharp.Runtime.JavaCompat.StringBuilderAppendInvariant(sb.Append(", SpaceBefore="),
-        this.GetSpaceBefore());
+        this.SpaceBefore);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.SPACE_AFTER)) {
       global::DripSharp.Runtime.JavaCompat.StringBuilderAppendInvariant(sb.Append(", SpaceAfter="),
-        this.GetSpaceAfter());
+        this.SpaceAfter);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.START_INDENT)) {
       global::DripSharp.Runtime.JavaCompat.StringBuilderAppendInvariant(sb.Append(", StartIndent="),
-        this.GetStartIndent());
+        this.StartIndent);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.END_INDENT)) {
       global::DripSharp.Runtime.JavaCompat.StringBuilderAppendInvariant(sb.Append(", EndIndent="),
-        this.GetEndIndent());
+        this.EndIndent);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_INDENT)) {
       global::DripSharp.Runtime.JavaCompat.StringBuilderAppendInvariant(sb.Append(", TextIndent="),
-        this.GetTextIndent());
+        this.TextIndent);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_ALIGN)) {
-      sb.Append(", TextAlign=").Append(this.GetTextAlign());
+      sb.Append(", TextAlign=").Append(this.TextAlign);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BBOX)) {
-      sb.Append(", BBox=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.GetBBox()));
+      sb.Append(", BBox=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.BBox));
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.WIDTH)) {
-      sb.Append(", Width=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.GetWidth()));
+      sb.Append(", Width=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.Width));
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.HEIGHT)) {
-      sb.Append(", Height=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.GetHeight()));
+      sb.Append(", Height=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.Height));
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BLOCK_ALIGN)) {
-      sb.Append(", BlockAlign=").Append(this.GetBlockAlign());
+      sb.Append(", BlockAlign=").Append(this.BlockAlign);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.INLINE_ALIGN)) {
-      sb.Append(", InlineAlign=").Append(this.GetInlineAlign());
+      sb.Append(", InlineAlign=").Append(this.InlineAlign);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.T_BORDER_STYLE)) {
-      object tBorderStyle = this.GetTBorderStyle();
+      object tBorderStyle = this.TBorderStyle;
       sb.Append(", TBorderStyle=");
       if ((tBorderStyle is string[])) {
         sb.Append(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.ArrayToString((string[])(tBorderStyle!)));
@@ -746,7 +665,7 @@ public class PDLayoutAttributeObject
       }
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.T_PADDING)) {
-      object tPadding = this.GetTPadding();
+      object tPadding = this.TPadding;
       sb.Append(", TPadding=");
       if ((tPadding is float[])) {
         sb.Append(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.ArrayToString((float[])(tPadding!)));
@@ -756,35 +675,35 @@ public class PDLayoutAttributeObject
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.BASELINE_SHIFT)) {
       global::DripSharp.Runtime.JavaCompat.StringBuilderAppendInvariant(sb.Append(", BaselineShift="),
-        this.GetBaselineShift());
+        this.BaselineShift);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.LINE_HEIGHT)) {
-      sb.Append(", LineHeight=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.GetLineHeight()));
+      sb.Append(", LineHeight=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.LineHeight));
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_COLOR)) {
-      sb.Append(", TextDecorationColor=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.GetTextDecorationColor()));
+      sb.Append(", TextDecorationColor=").Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.TextDecorationColor));
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_THICKNESS)) {
       global::DripSharp.Runtime.JavaCompat.StringBuilderAppendInvariant(sb.Append(", TextDecorationThickness="),
-        this.GetTextDecorationThickness());
+        this.TextDecorationThickness);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.TEXT_DECORATION_TYPE)) {
-      sb.Append(", TextDecorationType=").Append(this.GetTextDecorationType());
+      sb.Append(", TextDecorationType=").Append(this.TextDecorationType);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RUBY_ALIGN)) {
-      sb.Append(", RubyAlign=").Append(this.GetRubyAlign());
+      sb.Append(", RubyAlign=").Append(this.RubyAlign);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.RUBY_POSITION)) {
-      sb.Append(", RubyPosition=").Append(this.GetRubyPosition());
+      sb.Append(", RubyPosition=").Append(this.RubyPosition);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.GLYPH_ORIENTATION_VERTICAL)) {
-      sb.Append(", GlyphOrientationVertical=").Append(this.GetGlyphOrientationVertical());
+      sb.Append(", GlyphOrientationVertical=").Append(this.GlyphOrientationVertical);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_COUNT)) {
-      sb.Append(", ColumnCount=").Append(this.GetColumnCount());
+      sb.Append(", ColumnCount=").Append(this.ColumnCount);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_GAP)) {
-      object columnGap = this.GetColumnGap();
+      object columnGap = this.ColumnGap;
       sb.Append(", ColumnGap=");
       if ((columnGap is float[])) {
         sb.Append(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.ArrayToString((float[])(columnGap!)));
@@ -793,7 +712,7 @@ public class PDLayoutAttributeObject
       }
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject.COLUMN_WIDTHS)) {
-      object columnWidth = this.GetColumnWidths();
+      object columnWidth = this.ColumnWidths;
       sb.Append(", ColumnWidths=");
       if ((columnWidth is float[])) {
         sb.Append(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.ArrayToString((float[])(columnWidth!)));

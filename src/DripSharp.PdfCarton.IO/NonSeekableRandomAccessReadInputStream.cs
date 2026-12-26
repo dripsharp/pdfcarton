@@ -12,7 +12,7 @@ public class NonSeekableRandomAccessReadInputStream
 : global::DripSharp.PdfCarton.IO.RandomAccessRead {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  protected internal long Position = 0;
+  protected internal long position = 0;
 
   protected internal int CurrentBufferPointer = 0;
 
@@ -67,14 +67,16 @@ public class NonSeekableRandomAccessReadInputStream
     }
   }
 
-  public virtual long GetPosition() {
-    this.CheckClosed();
-    return this.Position;
+  public virtual long Position {
+    get {
+      this.CheckClosed();
+      return this.position;
+    }
   }
 
   public virtual int Read() {
     this.CheckClosed();
-    if (this.IsEOF()) {
+    if (this.IsEOF) {
       return unchecked(-1);
     }
     if (((this.CurrentBufferPointer
@@ -83,7 +85,7 @@ public class NonSeekableRandomAccessReadInputStream
       this.__field_isEOF = true;
       return unchecked(-1);
     }
-    this.Position++;
+    this.position++;
     return (this.buffers[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT][this.CurrentBufferPointer++] & 255);
   }
 
@@ -99,7 +101,7 @@ public class NonSeekableRandomAccessReadInputStream
     if ((length == 0)) {
       return 0;
     }
-    if (this.IsEOF()) {
+    if (this.IsEOF) {
       return unchecked(-1);
     }
     int numberOfBytesRead = 0;
@@ -113,7 +115,7 @@ public class NonSeekableRandomAccessReadInputStream
         global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.buffers[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT],
           this.CurrentBufferPointer, b, unchecked((numberOfBytesRead + offset)), bytes2Copy);
         this.CurrentBufferPointer += bytes2Copy;
-        this.Position += bytes2Copy;
+        this.position += bytes2Copy;
         numberOfBytesRead += bytes2Copy;
       } else {
         if (!(this.Fetch())) {
@@ -221,7 +223,7 @@ public class NonSeekableRandomAccessReadInputStream
   public virtual void Rewind(int bytes) {
     if ((this.CurrentBufferPointer >= bytes)) {
       this.CurrentBufferPointer -= bytes;
-      this.Position -= bytes;
+      this.position -= bytes;
       this.__field_isEOF = false;
     } else {
       if (((this.bufferBytes[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.LAST] > 0)
@@ -237,7 +239,7 @@ public class NonSeekableRandomAccessReadInputStream
         this.CurrentBufferPointer
           = unchecked((this.bufferBytes[global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream.CURRENT]
           - remainingBytesToRewind));
-        this.Position -= bytes;
+        this.position -= bytes;
         this.__field_isEOF = false;
       } else {
         throw new global::System.IO.IOException("not enough bytes available to perform the rewind operation");
@@ -252,13 +254,13 @@ public class NonSeekableRandomAccessReadInputStream
     }
   }
 
-  public virtual bool IsClosed() {
-    return this.__field_isClosed;
-  }
+  public virtual bool IsClosed => this.__field_isClosed;
 
-  public virtual bool IsEOF() {
-    this.CheckClosed();
-    return this.__field_isEOF;
+  public virtual bool IsEOF {
+    get {
+      this.CheckClosed();
+      return this.__field_isEOF;
+    }
   }
 
   public virtual global::DripSharp.PdfCarton.IO.RandomAccessReadView CreateView(long startPosition,

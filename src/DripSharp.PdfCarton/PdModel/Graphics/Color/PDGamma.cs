@@ -22,35 +22,22 @@ public sealed class PDGamma : global::DripSharp.PdfCarton.PdModel.Common.COSObje
     this.values = array;
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.values;
+  public global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.values;
+
+  public global::DripSharp.PdfCarton.Cos.COSArray COSArray => this.values;
+
+  public float R {
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(0)!)).FloatValue();
+    set => this.values.Set(0, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSArray GetCOSArray() {
-    return this.values;
+  public float G {
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(1)!)).FloatValue();
+    set => this.values.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public float GetR() {
-    return ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(0)!)).FloatValue();
-  }
-
-  public void SetR(float r) {
-    this.values.Set(0, new global::DripSharp.PdfCarton.Cos.COSFloat(r));
-  }
-
-  public float GetG() {
-    return ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(1)!)).FloatValue();
-  }
-
-  public void SetG(float g) {
-    this.values.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(g));
-  }
-
-  public float GetB() {
-    return ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(2)!)).FloatValue();
-  }
-
-  public void SetB(float b) {
-    this.values.Set(2, new global::DripSharp.PdfCarton.Cos.COSFloat(b));
+  public float B {
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(2)!)).FloatValue();
+    set => this.values.Set(2, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 }

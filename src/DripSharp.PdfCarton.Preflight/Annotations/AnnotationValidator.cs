@@ -26,21 +26,21 @@ public abstract class AnnotationValidator {
   }
 
   protected internal virtual bool CheckFlags() {
-    bool result = this.PdAnnot.IsPrinted();
-    result = (result && !(this.PdAnnot.IsHidden()));
-    result = (result && !(this.PdAnnot.IsInvisible()));
-    result = (result && !(this.PdAnnot.IsNoView()));
+    bool result = this.PdAnnot.IsPrinted;
+    result = (result && !(this.PdAnnot.IsHidden));
+    result = (result && !(this.PdAnnot.IsInvisible));
+    result = (result && !(this.PdAnnot.IsNoView));
     if (!result) {
       this.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotForbiddenFlag,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Flags of ",
-        this.PdAnnot.GetSubtype()), " annotation are invalid")));
+        this.PdAnnot.Subtype), " annotation are invalid")));
     }
     return result;
   }
 
   protected internal virtual bool CheckCA() {
     global::DripSharp.PdfCarton.Cos.COSBase ca
-      = this.PdAnnot.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ca);
+      = this.PdAnnot.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ca);
     if ((ca is global::DripSharp.PdfCarton.Cos.COSFloat)) {
       float caf = ((global::DripSharp.PdfCarton.Cos.COSFloat)(ca!)).FloatValue();
       if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(caf, 1.0F) != 0)) {
@@ -54,7 +54,7 @@ public abstract class AnnotationValidator {
   }
 
   protected internal virtual bool CheckColors() {
-    if (((this.PdAnnot.GetColor() != default!) && !(this.SearchRGBProfile()))) {
+    if (((this.PdAnnot.Color != default!) && !(this.SearchRGBProfile()))) {
       this.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotForbiddenColor,
         "Annotation uses a Color profile which isn't the same than the profile contained by the OutputIntent"));
       return false;
@@ -66,16 +66,16 @@ public abstract class AnnotationValidator {
     global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper iccpw
       = global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper.GetOrSearchICCProfile(this.Ctx);
     if ((iccpw != default!)) {
-      return iccpw.IsRGBColorSpace();
+      return iccpw.IsRGBColorSpace;
     }
     return false;
   }
 
   protected internal virtual bool CheckAP() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary ap
-      = this.PdAnnot.GetAppearance();
+      = this.PdAnnot.Appearance;
     if ((ap != default!)) {
-      global::DripSharp.PdfCarton.Cos.COSDictionary apDict = ap.GetCOSObject();
+      global::DripSharp.PdfCarton.Cos.COSDictionary apDict = ap.COSObject;
       if (((apDict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.D) != default!)
         || (apDict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.R) != default!))) {
         this.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotInvalidApContent,
@@ -91,7 +91,7 @@ public abstract class AnnotationValidator {
             = apDict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.N);
           global::DripSharp.PdfCarton.Cos.COSName subtype
             = this.AnnotDictionary.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
-          global::DripSharp.PdfCarton.Cos.COSBase ft = this.GetFieldType();
+          global::DripSharp.PdfCarton.Cos.COSBase ft = this.FieldType;
           if ((global::DripSharp.PdfCarton.Cos.COSName.Widget.Equals(subtype)
             && global::DripSharp.PdfCarton.Cos.COSName.Btn.Equals(ft))) {
             if ((apn is global::DripSharp.PdfCarton.Cos.COSStream)) {
@@ -103,7 +103,7 @@ public abstract class AnnotationValidator {
               return false;
             }
             if ((apn is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-              if ((this.PdAnnot.GetAppearanceState() == default!)) {
+              if ((this.PdAnnot.AppearanceState == default!)) {
                 this.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotInvalidApContent,
                   "The appearance state is required if the appearance contains a subdictionary"));
                 return false;
@@ -113,7 +113,7 @@ public abstract class AnnotationValidator {
                   "The N Appearance of a Btn widget must not be empty"));
                 return false;
               }
-              foreach (global::DripSharp.PdfCarton.Cos.COSBase __foreachValue_val in ((global::DripSharp.PdfCarton.Cos.COSDictionary)(apn!)).GetValues()) {
+              foreach (global::DripSharp.PdfCarton.Cos.COSBase __foreachValue_val in ((global::DripSharp.PdfCarton.Cos.COSDictionary)(apn!)).Values) {
                 global::DripSharp.PdfCarton.Cos.COSBase val = __foreachValue_val; {
                   if ((val is global::DripSharp.PdfCarton.Cos.COSObject)) {
                     val = ((global::DripSharp.PdfCarton.Cos.COSObject)(val!)).GetObject();
@@ -148,7 +148,7 @@ public abstract class AnnotationValidator {
       }
     } else {
       if (((this.PdAnnot is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget)
-        && (this.PdAnnot.GetAppearance() == default!))) {
+        && (this.PdAnnot.Appearance == default!))) {
         this.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotInvalidApContent,
           "widget annotation lacks an appearance dictionary"));
         return false;
@@ -200,7 +200,7 @@ public abstract class AnnotationValidator {
     if (!result) {
       this.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotMissingFields,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("A mandatory field for the ",
-        this.PdAnnot.GetSubtype()), " annotation is missing")));
+        this.PdAnnot.Subtype), " annotation is missing")));
     }
     return result;
   }
@@ -213,20 +213,22 @@ public abstract class AnnotationValidator {
     this.annotFact = fact;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSBase GetFieldType() {
-    global::DripSharp.PdfCarton.Cos.COSBase ft
-      = this.AnnotDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ft);
-    global::DripSharp.PdfCarton.Cos.COSDictionary parent = this.AnnotDictionary;
-    while ((ft == default!)) {
-      global::DripSharp.PdfCarton.Cos.COSBase parentBase
-        = parent.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Parent);
-      if ((parentBase is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-        parent = (global::DripSharp.PdfCarton.Cos.COSDictionary)(parentBase!);
-        ft = parent.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ft);
-      } else {
-        break;
+  private global::DripSharp.PdfCarton.Cos.COSBase FieldType {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase ft
+        = this.AnnotDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ft);
+      global::DripSharp.PdfCarton.Cos.COSDictionary parent = this.AnnotDictionary;
+      while ((ft == default!)) {
+        global::DripSharp.PdfCarton.Cos.COSBase parentBase
+          = parent.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Parent);
+        if ((parentBase is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
+          parent = (global::DripSharp.PdfCarton.Cos.COSDictionary)(parentBase!);
+          ft = parent.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ft);
+        } else {
+          break;
+        }
       }
+      return ft;
     }
-    return ft;
   }
 }

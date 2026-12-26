@@ -25,64 +25,62 @@ public class PDObjectReference : global::DripSharp.PdfCarton.PdModel.Common.COSO
     this.dictionary = theDictionary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.COSObjectable GetReferencedObject() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary objDictionary
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Obj);
-    if ((objDictionary == default!)) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.COSObjectable ReferencedObject {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary objDictionary
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Obj);
+      if ((objDictionary == default!)) {
+        return default!;
+      }
+      try {
+        if ((objDictionary is global::DripSharp.PdfCarton.Cos.COSStream)) {
+          global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject
+            = global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject.CreateXObject(objDictionary,
+            (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
+          if ((xobject != default!)) {
+            return xobject;
+          }
+        }
+        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
+          = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation.CreateAnnotation(objDictionary);
+        if ((!((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationUnknown))
+          || global::DripSharp.PdfCarton.Cos.COSName.Annot.Equals(objDictionary.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Type)))) {
+          return annotation;
+        }
+      } catch (global::System.IO.IOException exception) {
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDObjectReference.LOG,
+          (global::System.Exception)exception,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("Couldn't get the referenced object - returning null instead"));
+      }
       return default!;
     }
-    try {
-      if ((objDictionary is global::DripSharp.PdfCarton.Cos.COSStream)) {
-        global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject
-          = global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject.CreateXObject(objDictionary,
-          (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
-        if ((xobject != default!)) {
-          return xobject;
-        }
-      }
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
-        = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation.CreateAnnotation(objDictionary);
-      if ((!((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationUnknown))
-        || global::DripSharp.PdfCarton.Cos.COSName.Annot.Equals(objDictionary.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Type)))) {
-        return annotation;
-      }
-    } catch (global::System.IO.IOException exception) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDObjectReference.LOG,
-        (global::System.Exception)exception,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("Couldn't get the referenced object - returning null instead"));
-    }
-    return default!;
   }
 
   public virtual void SetReferencedObject(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Obj, annotation);
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Obj, annotation);
   }
 
   public virtual void SetReferencedObject(global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Obj, xobject);
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Obj, xobject);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDPage GetPage() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary pageDict
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Pg);
-    if ((pageDict != default!)) {
-      return new global::DripSharp.PdfCarton.PdModel.PDPage(pageDict);
+  public virtual global::DripSharp.PdfCarton.PdModel.PDPage Page {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary pageDict
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Pg);
+      if ((pageDict != default!)) {
+        return new global::DripSharp.PdfCarton.PdModel.PDPage(pageDict);
+      }
+      return default!;
     }
-    return default!;
-  }
-
-  public virtual void SetPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Pg, page);
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Pg, value);
   }
 
   static PDObjectReference() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDObjectReference));
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

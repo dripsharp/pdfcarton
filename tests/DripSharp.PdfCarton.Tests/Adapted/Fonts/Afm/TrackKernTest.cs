@@ -8,11 +8,11 @@ public class TrackKernTest {
   internal virtual void TestTrackKern() {
     global::DripSharp.PdfCarton.Fonts.Afm.TrackKern trackKern
       = new global::DripSharp.PdfCarton.Fonts.Afm.TrackKern(0, 1.0F, 1.0F, 10.0F, 10.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, trackKern.GetDegree(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1.0F, trackKern.GetMinPointSize(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(1.0F, trackKern.GetMinKern(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(10.0F, trackKern.GetMaxPointSize(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(10.0F, trackKern.GetMaxKern(), null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, trackKern.Degree, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1.0F, trackKern.MinPointSize, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(1.0F, trackKern.MinKern, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(10.0F, trackKern.MaxPointSize, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(10.0F, trackKern.MaxKern, null, 0.0F);
   }
 
   [Xunit.Fact]

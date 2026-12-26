@@ -326,8 +326,7 @@ public sealed class Raster
         : NumberOfBands == 4 ? [0xff0000, 0xff00, 0xff, unchecked((int)0xff000000)]
         : [0xff0000, 0xff00, 0xff];
 
-    public DataBuffer GetDataBuffer() =>
-        TransferType switch
+    public DataBuffer DataBuffer => TransferType switch
         {
             DrawingHelpers.DATA_BUFFER_TYPE_BYTE => new DataBufferByte(this),
             DrawingHelpers.DATA_BUFFER_TYPE_USHORT => new DataBufferUShort(this),
@@ -1012,19 +1011,20 @@ public sealed class Raster
     // view's samples move into a managed array once; for an image's retained
     // raster that array becomes the image's storage, as in Java
     // (DrawingHelpers.ExposeSamples).
-    internal byte[] GetByteData()
-    {
-        if (TransferType == DrawingHelpers.DATA_BUFFER_TYPE_BYTE &&
-            ExposedPixelArray() is byte[] pixels)
-            return pixels;
-        if (storage is null)
-        {
-            MaterializeStorage(DrawingHelpers.DATA_BUFFER_TYPE_BYTE);
-            if (storage is byte[] samples) DrawingHelpers.ExposeSamples(bitmap!, this, samples);
-        }
-        return storage as byte[]
-            ?? throw new InvalidOperationException("Raster is not byte-backed.");
-    }
+    internal byte[] ByteData {
+    get {
+          if (TransferType == DrawingHelpers.DATA_BUFFER_TYPE_BYTE &&
+              ExposedPixelArray() is byte[] pixels)
+              return pixels;
+          if (storage is null)
+          {
+              MaterializeStorage(DrawingHelpers.DATA_BUFFER_TYPE_BYTE);
+              if (storage is byte[] samples) DrawingHelpers.ExposeSamples(bitmap!, this, samples);
+          }
+          return storage as byte[]
+              ?? throw new InvalidOperationException("Raster is not byte-backed.");
+      }
+  }
 
     // DataBufferInt.getData(): the int storage itself. An array-backed raster
     // returns its array, and a view of an int-backed bitmap (Java's
@@ -1058,12 +1058,13 @@ public sealed class Raster
         return elements;
     }
 
-    internal short[] GetUShortData()
-    {
-        if (storage is null) MaterializeStorage(DrawingHelpers.DATA_BUFFER_TYPE_USHORT);
-        return storage as short[]
-            ?? throw new InvalidOperationException("Raster is not unsigned-short-backed.");
-    }
+    internal short[] UShortData {
+    get {
+          if (storage is null) MaterializeStorage(DrawingHelpers.DATA_BUFFER_TYPE_USHORT);
+          return storage as short[]
+              ?? throw new InvalidOperationException("Raster is not unsigned-short-backed.");
+      }
+  }
 
     private void MaterializeStorage(int dataType)
     {

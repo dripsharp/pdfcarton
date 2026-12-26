@@ -40,7 +40,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
 
   internal virtual void InitSubtable(global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable cmap,
     int numGlyphs, global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
-    data.Seek(unchecked((cmap.GetOffset() + this.subTableOffset)));
+    data.Seek(unchecked((cmap.Offset + this.subTableOffset)));
     int subtableFormat = data.ReadUnsignedShort();
     long length;
     long version;
@@ -291,7 +291,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     int reservedPad = data.ReadUnsignedShort();
     int[] startCount = data.ReadUnsignedShortArray(segCount);
     int[] idDelta = data.ReadUnsignedShortArray(segCount);
-    long idRangeOffsetPosition = data.GetCurrentPosition();
+    long idRangeOffsetPosition = data.CurrentPosition;
     int[] idRangeOffset = data.ReadUnsignedShortArray(segCount);
     this.characterCodeToGlyphId
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
@@ -381,7 +381,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.SubHeader(firstCode__508_17,
         entryCount__509_17, idDelta__510_19, idRangeOffset__511_17);
     }
-    long startGlyphIndexOffset = data.GetCurrentPosition();
+    long startGlyphIndexOffset = data.CurrentPosition;
     this.glyphIdToCharacterCode = this.NewGlyphIdToCharacterCode(numGlyphs);
     this.characterCodeToGlyphId
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>(numGlyphs);
@@ -395,10 +395,10 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     bool maxLoggingReached = false;
     for (int i__524_18 = 0; (i__524_18 <= maxSubHeaderIndex); ++i__524_18) {
       global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable.SubHeader sh = subHeaders[i__524_18];
-      int firstCode__527_17 = sh.GetFirstCode();
-      int idRangeOffset__528_17 = sh.GetIdRangeOffset();
-      int idDelta__529_17 = sh.GetIdDelta();
-      int entryCount__530_17 = sh.GetEntryCount();
+      int firstCode__527_17 = sh.FirstCode;
+      int idRangeOffset__528_17 = sh.IdRangeOffset;
+      int idDelta__529_17 = sh.IdDelta;
+      int entryCount__530_17 = sh.EntryCount;
       data.Seek(unchecked((startGlyphIndexOffset + idRangeOffset__528_17)));
       for (int j = 0; (j < entryCount__530_17); ++j) {
         int charCode = i__524_18;
@@ -455,20 +455,14 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
     return gidToCode;
   }
 
-  public virtual int GetPlatformEncodingId() {
-    return this.platformEncodingId;
+  public virtual int PlatformEncodingId {
+    get => this.platformEncodingId;
+    set => this.platformEncodingId = value;
   }
 
-  public virtual void SetPlatformEncodingId(int platformEncodingIdValue) {
-    this.platformEncodingId = platformEncodingIdValue;
-  }
-
-  public virtual int GetPlatformId() {
-    return this.platformId;
-  }
-
-  public virtual void SetPlatformId(int platformIdValue) {
-    this.platformId = platformIdValue;
+  public virtual int PlatformId {
+    get => this.platformId;
+    set => this.platformId = value;
   }
 
   public virtual int GetGlyphId(int characterCode) {
@@ -509,7 +503,7 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("{",
-      this.GetPlatformId()), " "), this.GetPlatformEncodingId()), "}");
+      this.PlatformId), " "), this.PlatformEncodingId), "}");
   }
 
   internal class SubHeader {
@@ -529,21 +523,13 @@ public class CmapSubtable : global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup {
       this.idRangeOffset = idRangeOffsetValue;
     }
 
-    internal int GetFirstCode() {
-      return this.firstCode;
-    }
+    internal int FirstCode => this.firstCode;
 
-    internal int GetEntryCount() {
-      return this.entryCount;
-    }
+    internal int EntryCount => this.entryCount;
 
-    internal short GetIdDelta() {
-      return this.idDelta;
-    }
+    internal short IdDelta => this.idDelta;
 
-    internal int GetIdRangeOffset() {
-      return this.idRangeOffset;
-    }
+    internal int IdRangeOffset => this.idRangeOffset;
   }
 
   static CmapSubtable() {

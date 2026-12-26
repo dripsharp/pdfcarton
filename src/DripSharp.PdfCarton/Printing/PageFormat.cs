@@ -47,13 +47,6 @@ public class Paper : ICloneable
     public double ImageableWidth => imageableWidth;
     public double ImageableHeight => imageableHeight;
 
-    public double GetWidth() => width;
-    public double GetHeight() => height;
-    public double GetImageableX() => imageableX;
-    public double GetImageableY() => imageableY;
-    public double GetImageableWidth() => imageableWidth;
-    public double GetImageableHeight() => imageableHeight;
-
     public void SetSize(double width, double height)
     {
         this.width = width;
@@ -89,37 +82,32 @@ public class PageFormat : ICloneable
     private Paper paper = new();
     private int orientation = PORTRAIT;
 
-    public void SetPaper(Paper paper)
-    {
-        if (paper is null)
-            throw new NullReferenceException();
-        this.paper = paper.Copy();
-    }
+    public Paper Paper {
+    get => paper.Copy();
+    set {
+          if (value is null)
+              throw new NullReferenceException();
+          this.paper = value.Copy();
+      }
+  }
+    public int Orientation {
+    get => orientation;
+    set {
+          if (value is not LANDSCAPE and not PORTRAIT and not REVERSE_LANDSCAPE)
+              throw new ArgumentException("Unknown page orientation.", nameof(value));
+          this.orientation = value;
+      }
+  }
 
-    public void SetOrientation(int orientation)
-    {
-        if (orientation is not LANDSCAPE and not PORTRAIT and not REVERSE_LANDSCAPE)
-            throw new ArgumentException("Unknown page orientation.", nameof(orientation));
-        this.orientation = orientation;
-    }
+    public double Width => orientation == PORTRAIT ? paper.Width : paper.Height;
 
-    public Paper GetPaper() => paper.Copy();
-    public int GetOrientation() => orientation;
+    public double Height => orientation == PORTRAIT ? paper.Height : paper.Width;
 
-    public double GetWidth() =>
-        orientation == PORTRAIT ? paper.Width : paper.Height;
+    public double ImageableWidth => orientation == PORTRAIT ? paper.ImageableWidth : paper.ImageableHeight;
 
-    public double GetHeight() =>
-        orientation == PORTRAIT ? paper.Height : paper.Width;
+    public double ImageableHeight => orientation == PORTRAIT ? paper.ImageableHeight : paper.ImageableWidth;
 
-    public double GetImageableWidth() =>
-        orientation == PORTRAIT ? paper.ImageableWidth : paper.ImageableHeight;
-
-    public double GetImageableHeight() =>
-        orientation == PORTRAIT ? paper.ImageableHeight : paper.ImageableWidth;
-
-    public double GetImageableX() =>
-        orientation switch
+    public double ImageableX => orientation switch
         {
             LANDSCAPE =>
                 paper.Height - paper.ImageableY - paper.ImageableHeight,
@@ -127,8 +115,7 @@ public class PageFormat : ICloneable
             _ => paper.ImageableX
         };
 
-    public double GetImageableY() =>
-        orientation switch
+    public double ImageableY => orientation switch
         {
             LANDSCAPE => paper.ImageableX,
             REVERSE_LANDSCAPE =>
@@ -136,8 +123,7 @@ public class PageFormat : ICloneable
             _ => paper.ImageableY
         };
 
-    public double[] GetMatrix() =>
-        orientation switch
+    public double[] Matrix => orientation switch
         {
             LANDSCAPE =>
                 [0d, -1d, 1d, 0d, 0d, paper.Height],

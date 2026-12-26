@@ -36,9 +36,9 @@ public class DomXmpParserTest {
           = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
         global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp = dxp.Parse(fis);
         global::DripSharp.Testing.JavaAssertions.Equal("A",
-          xmp.GetPDFAIdentificationSchema().GetConformance(), null);
+          xmp.PDFAIdentificationSchema.Conformance, null);
         global::DripSharp.Testing.JavaAssertions.Equal(3,
-          xmp.GetPDFAIdentificationSchema().GetPart(), null);
+          xmp.PDFAIdentificationSchema.Part, null);
       } catch (global::System.Exception __dripsharpCaught_86_26_0) {
         __dripsharpPrimary_86_26_0 = __dripsharpCaught_86_26_0;
         throw;
@@ -64,8 +64,8 @@ public class DomXmpParserTest {
       = xmpParser.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.Testing.JavaAssertions.Equal("B",
-      xmp.GetPDFAIdentificationSchema().GetConformance(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(3, xmp.GetPDFAIdentificationSchema().GetPart(),
+      xmp.PDFAIdentificationSchema.Conformance, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, xmp.PDFAIdentificationSchema.Part,
       null);
   }
 
@@ -116,16 +116,16 @@ public class DomXmpParserTest {
       = xmpParser.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema xmpMediaManagementSchema
-      = xmp.GetXMPMediaManagementSchema();
+      = xmp.XMPMediaManagementSchema;
     global::DripSharp.Testing.JavaAssertions.Equal("uidd:1f0e03977b90b6365a376454ffdf34a7",
-      xmpMediaManagementSchema.GetDocumentID(), null);
+      xmpMediaManagementSchema.DocumentID, null);
     global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty historyProperty
-      = xmpMediaManagementSchema.GetHistoryProperty();
+      = xmpMediaManagementSchema.HistoryProperty;
     global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType firstHistoryEntry
-      = (global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType)(global::DripSharp.Runtime.JavaCompat.Iterator(historyProperty.GetAllProperties()).Next()!);
-    global::DripSharp.Testing.JavaAssertions.Equal("created", firstHistoryEntry.GetAction(), null);
+      = (global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType)(global::DripSharp.Runtime.JavaCompat.Iterator(historyProperty.AllProperties).Next()!);
+    global::DripSharp.Testing.JavaAssertions.Equal("created", firstHistoryEntry.Action, null);
     global::DripSharp.Testing.JavaAssertions.Equal("iDRS PDF output engine 7",
-      firstHistoryEntry.GetParameters(), null);
+      firstHistoryEntry.Parameters, null);
   }
 
   internal virtual void TestPageTextSchema() {
@@ -156,27 +156,27 @@ public class DomXmpParserTest {
       = xmpParser.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema pageTextSchema
-      = xmp.GetPageTextSchema();
+      = xmp.PageTextSchema;
     global::DripSharp.PdfCarton.Xmp.Types.DimensionsType dim
       = (global::DripSharp.PdfCarton.Xmp.Types.DimensionsType)(pageTextSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.MaxPageSize))!);
+      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.MaxPageSizeKey))!);
     global::DripSharp.Testing.JavaAssertions.Equal("DimensionsType{4.0 x 3.0 inch}", dim.ToString(),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal("[NPages=IntegerType:7]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(pageTextSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.NPages))), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.NPagesKey))), null);
     global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema xmpMediaManagementSchema
-      = xmp.GetXMPMediaManagementSchema();
+      = xmp.XMPMediaManagementSchema;
     global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType derivedFromProperty
-      = xmpMediaManagementSchema.GetDerivedFromProperty();
+      = xmpMediaManagementSchema.DerivedFromProperty;
     global::DripSharp.Testing.JavaAssertions.Equal("uuid:b429d411-e628-45ca-b932-d2c77fbe6cd3",
-      xmpMediaManagementSchema.GetInstanceID(), null);
+      xmpMediaManagementSchema.InstanceID, null);
     global::DripSharp.Testing.JavaAssertions.Equal("proof:pdf",
-      xmpMediaManagementSchema.GetRenditionClass(), null);
+      xmpMediaManagementSchema.RenditionClass, null);
     global::DripSharp.Testing.JavaAssertions.Equal("adobe:docid:indd:db084a4d-dbb2-11dc-ac34-beb3cc4028ec",
-      xmpMediaManagementSchema.GetDocumentID(), null);
+      xmpMediaManagementSchema.DocumentID, null);
     global::DripSharp.Testing.JavaAssertions.Equal("adobe:docid:indd:fa7c6589-9f4a-11dc-9641-af983df728d7",
-      derivedFromProperty.GetDocumentID(), null);
+      derivedFromProperty.DocumentID, null);
   }
 
   internal virtual void TestPageTextSchema2() {
@@ -198,15 +198,15 @@ public class DomXmpParserTest {
       = xmpParser.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema pageTextSchema
-      = xmp.GetPageTextSchema();
+      = xmp.PageTextSchema;
     global::DripSharp.PdfCarton.Xmp.Types.DimensionsType dim
       = (global::DripSharp.PdfCarton.Xmp.Types.DimensionsType)(pageTextSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.MaxPageSize))!);
+      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.MaxPageSizeKey))!);
     global::DripSharp.Testing.JavaAssertions.Equal("DimensionsType{4.0 x 3.0 inch}", dim.ToString(),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal("[NPages=IntegerType:7]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(pageTextSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.NPages))), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.NPagesKey))), null);
   }
 
   internal virtual void TestPageTextSchema3() {
@@ -227,15 +227,15 @@ public class DomXmpParserTest {
       = xmpParser.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema pageTextSchema
-      = xmp.GetPageTextSchema();
+      = xmp.PageTextSchema;
     global::DripSharp.PdfCarton.Xmp.Types.DimensionsType dim
       = (global::DripSharp.PdfCarton.Xmp.Types.DimensionsType)(pageTextSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.MaxPageSize))!);
+      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.MaxPageSizeKey))!);
     global::DripSharp.Testing.JavaAssertions.Equal("DimensionsType{4.0 x 3.0 inch}", dim.ToString(),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal("[NPages=IntegerType:7]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(pageTextSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.NPages))), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.NPagesKey))), null);
   }
 
   internal virtual void TestPDFBox3882() { {
@@ -249,28 +249,28 @@ public class DomXmpParserTest {
           = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
         global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp = dxp.Parse(@is);
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> allProperties
-          = xmp.GetPDFExtensionSchema().GetSchemasProperty().GetAllProperties();
+          = xmp.PDFExtensionSchema.SchemasProperty.AllProperties;
         global::DripSharp.Testing.JavaAssertions.Equal(1,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(allProperties), null);
         global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType pdfExtensionSchema
           = (global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType)(global::DripSharp.Runtime.JavaCompat.ListGet(allProperties,
           0)!);
         global::DripSharp.Testing.JavaAssertions.Equal("http://www.sagemcom.com/documents/xmlns/dematbox",
-          pdfExtensionSchema.GetNamespaceURI(), null);
+          pdfExtensionSchema.NamespaceURI, null);
         global::DripSharp.Testing.JavaAssertions.Equal("dematbox",
-          pdfExtensionSchema.GetPrefixValue(), null);
+          pdfExtensionSchema.PrefixValue, null);
         global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema extensionSchema
           = xmp.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-          pdfExtensionSchema.GetNamespaceURI()));
-        global::DripSharp.Testing.JavaAssertions.Equal(pdfExtensionSchema.GetNamespaceURI(),
-          extensionSchema.GetNamespace(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(pdfExtensionSchema.GetPrefixValue(),
-          extensionSchema.GetPrefix(), null);
+          pdfExtensionSchema.NamespaceURI));
+        global::DripSharp.Testing.JavaAssertions.Equal(pdfExtensionSchema.NamespaceURI,
+          extensionSchema.Namespace, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(pdfExtensionSchema.PrefixValue,
+          extensionSchema.Prefix, null);
         global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty pageInfoProp
           = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(extensionSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "PageInfo"))!);
         global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType dst
-          = (global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType)(global::DripSharp.Runtime.JavaCompat.ListGet(pageInfoProp.GetAllProperties(),
+          = (global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType)(global::DripSharp.Runtime.JavaCompat.ListGet(pageInfoProp.AllProperties,
           0)!);
         global::DripSharp.Testing.JavaAssertions.Equal("[number=IntegerType:1]",
           global::DripSharp.Runtime.JavaCompat.StringValueOf(dst.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -344,11 +344,11 @@ public class DomXmpParserTest {
       = xmpParser.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema xmpMediaManagementSchema
-      = xmp.GetXMPMediaManagementSchema();
+      = xmp.XMPMediaManagementSchema;
     global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty historyProperty
-      = xmpMediaManagementSchema.GetHistoryProperty();
+      = xmpMediaManagementSchema.HistoryProperty;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> historyProperties
-      = historyProperty.GetAllProperties();
+      = historyProperty.AllProperties;
     global::DripSharp.Testing.JavaAssertions.Equal(3,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(historyProperties), null);
     global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType ret0
@@ -360,70 +360,70 @@ public class DomXmpParserTest {
     global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType ret2
       = (global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType)(global::DripSharp.Runtime.JavaCompat.ListGet(historyProperties,
       2)!);
-    global::DripSharp.Testing.JavaAssertions.Equal("created", ret0.GetAction(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("created", ret0.Action, null);
     global::DripSharp.Testing.JavaAssertions.Equal("xmp.iid:01801174072068118A6D9A879C818256",
-      ret0.GetInstanceID(), null);
+      ret0.InstanceID, null);
     global::DripSharp.Testing.JavaAssertions.Equal(2012,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret0.GetWhen(), 1), null);
+      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret0.When, 1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(52,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret0.GetWhen(), 12), null);
+      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret0.When, 12), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Adobe Photoshop CS5 Macintosh",
-      ret0.GetSoftwareAgent(), null);
+      ret0.SoftwareAgent, null);
     global::DripSharp.Testing.JavaAssertions.Equal("xmp.iid:02801174072068118A6D9A879C818256",
-      ret1.GetInstanceID(), null);
+      ret1.InstanceID, null);
     global::DripSharp.Testing.JavaAssertions.Equal("xmp.iid:03801174072068118A6D9A879C818256",
-      ret2.GetInstanceID(), null);
+      ret2.InstanceID, null);
     global::DripSharp.Testing.JavaAssertions.Equal(2012,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret1.GetWhen(), 1), null);
+      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret1.When, 1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(54,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret1.GetWhen(), 12), null);
+      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret1.When, 12), null);
     global::DripSharp.Testing.JavaAssertions.Equal(4,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret1.GetWhen(), 13), null);
+      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret1.When, 13), null);
     global::DripSharp.Testing.JavaAssertions.Equal(2012,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret2.GetWhen(), 1), null);
+      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret2.When, 1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(54,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret2.GetWhen(), 12), null);
+      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret2.When, 12), null);
     global::DripSharp.Testing.JavaAssertions.Equal(48,
-      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret2.GetWhen(), 13), null);
+      global::DripSharp.Runtime.JavaCompat.CalendarGet(ret2.When, 13), null);
     global::DripSharp.Testing.JavaAssertions.Equal("xmp.iid:49E997338D4911E1AB62EBF9B374B234",
-      xmpMediaManagementSchema.GetInstanceID(), null);
+      xmpMediaManagementSchema.InstanceID, null);
     global::DripSharp.Testing.JavaAssertions.Equal("xmp.did:49E997348D4911E1AB62EBF9B374B234",
-      xmpMediaManagementSchema.GetDocumentID(), null);
+      xmpMediaManagementSchema.DocumentID, null);
     global::DripSharp.Testing.JavaAssertions.Equal("xmp.did:01801174072068118A6D9A879C818256",
-      xmpMediaManagementSchema.GetOriginalDocumentID(), null);
+      xmpMediaManagementSchema.OriginalDocumentID, null);
     global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema photoshopSchema
-      = xmp.GetPhotoshopSchema();
+      = xmp.PhotoshopSchema;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.LayerType> textLayers
       = photoshopSchema.GetTextLayers();
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(textLayers), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Name1",
-      global::DripSharp.Runtime.JavaCompat.ListGet(textLayers, 0).GetLayerName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(textLayers, 0).LayerName, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Text1",
-      global::DripSharp.Runtime.JavaCompat.ListGet(textLayers, 0).GetLayerText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(textLayers, 0).LayerText, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Name2",
-      global::DripSharp.Runtime.JavaCompat.ListGet(textLayers, 1).GetLayerName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(textLayers, 1).LayerName, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Text2",
-      global::DripSharp.Runtime.JavaCompat.ListGet(textLayers, 1).GetLayerText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(textLayers, 1).LayerText, null);
     global::DripSharp.Testing.JavaAssertions.Equal("2012-04-30T12:54:48+00:00",
-      photoshopSchema.GetDateCreated(), null);
+      photoshopSchema.DateCreated, null);
     global::DripSharp.Testing.JavaAssertions.Equal("2012-05-03T09:34:50-04:00\tFile i1222b.jpg opened\n",
-      photoshopSchema.GetHistory(), null);
+      photoshopSchema.History, null);
     global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty ancestorsProperty
-      = photoshopSchema.GetDocumentAncestorsProperty();
+      = photoshopSchema.DocumentAncestorsProperty;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> ancestors
-      = ancestorsProperty.GetAllProperties();
+      = ancestorsProperty.AllProperties;
     global::DripSharp.Testing.JavaAssertions.Equal(3,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(ancestors), null);
     global::DripSharp.Testing.JavaAssertions.Equal("adobe:docid:photoshop:11d3ec5a-c131-11d8-9274-ec65c7d7e0c6",
       ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(global::DripSharp.Runtime.JavaCompat.ListGet(ancestors,
-      0)!)).GetStringValue(), null);
+      0)!)).StringValue, null);
     global::DripSharp.Testing.JavaAssertions.Equal("adobe:docid:photoshop:aadc7027-309c-11d8-9596-9cf45d2f630b",
       ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(global::DripSharp.Runtime.JavaCompat.ListGet(ancestors,
-      1)!)).GetStringValue(), null);
+      1)!)).StringValue, null);
     global::DripSharp.Testing.JavaAssertions.Equal("adobe:docid:photoshop:c7961c59-6e0f-11d8-87b7-d67539df12d8",
       ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(global::DripSharp.Runtime.JavaCompat.ListGet(ancestors,
-      2)!)).GetStringValue(), null);
+      2)!)).StringValue, null);
   }
 
   internal virtual void TestPDFBox5292() {
@@ -497,8 +497,8 @@ public class DomXmpParserTest {
       = xmpParser.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfaIdSchema
-      = xmp.GetPDFAIdentificationSchema();
-    global::DripSharp.Testing.JavaAssertions.Equal(2, pdfaIdSchema.GetPart(), null);
+      = xmp.PDFAIdentificationSchema;
+    global::DripSharp.Testing.JavaAssertions.Equal(2, pdfaIdSchema.Part, null);
     string dataValue = xmp.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "http://ns.example.org/default/1.0/")).GetUnqualifiedTextPropertyValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "Data"));
@@ -526,13 +526,13 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema
-      = xmp.GetDublinCoreSchema();
-    global::System.Collections.Generic.IList<string> subjects = dublinCoreSchema.GetSubjects();
+      = xmp.DublinCoreSchema;
+    global::System.Collections.Generic.IList<string> subjects = dublinCoreSchema.Subjects;
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(subjects), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Important subject",
@@ -563,15 +563,15 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema pageTextSchema
-      = xmp.GetPageTextSchema();
+      = xmp.PageTextSchema;
     global::DripSharp.PdfCarton.Xmp.Types.DimensionsType dim
       = (global::DripSharp.PdfCarton.Xmp.Types.DimensionsType)(pageTextSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.MaxPageSize))!);
+      global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema.MaxPageSizeKey))!);
     global::DripSharp.Testing.JavaAssertions.Equal("DimensionsType{null x null null}",
       dim.ToString(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("[X=TextType:4]",
@@ -605,11 +605,11 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
-    global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema adobePDFSchema = xmp.GetAdobePDFSchema();
+    global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema adobePDFSchema = xmp.AdobePDFSchema;
     global::DripSharp.PdfCarton.Xmp.Types.TextType tt
       = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(adobePDFSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "Author"))!);
@@ -636,12 +636,12 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.Testing.JavaAssertions.Equal("Value",
-      xmp.GetAdobePDFSchema().GetUnqualifiedTextPropertyValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+      xmp.AdobePDFSchema.GetUnqualifiedTextPropertyValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "Bad")), null);
   }
 
@@ -662,12 +662,12 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.Testing.JavaAssertions.Equal(0,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(xmp2.GetAllSchemas()), null);
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(xmp2.AllSchemas), null);
   }
 
   internal virtual void TestBadXPacketEnd1() {
@@ -760,10 +760,10 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Types.FlashType flash
       = (global::DripSharp.PdfCarton.Xmp.Types.FlashType)(xmp.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema)).GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.Flash))!);
+      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.FlashKey))!);
     global::DripSharp.Testing.JavaAssertions.Equal("[Fired=BooleanType:False]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(flash.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.FlashType.Fired))), null);
+      global::DripSharp.PdfCarton.Xmp.Types.FlashType.FiredKey))), null);
   }
 
   internal virtual void TestBadAttr2() {
@@ -789,7 +789,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
@@ -797,7 +797,7 @@ public class DomXmpParserTest {
       = (global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema)(xmp.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema))!);
     global::DripSharp.Testing.JavaAssertions.Equal("[Flash=TextType:1]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(exifSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.Flash))), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.FlashKey))), null);
   }
 
   internal virtual void TestBadAttr3() {
@@ -816,7 +816,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
@@ -834,14 +834,14 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser4
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser4.SetStrictParsing(false);
+    xmpParser4.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp4
       = xmpParser4.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema
-      = xmp4.GetDublinCoreSchema();
+      = xmp4.DublinCoreSchema;
     global::DripSharp.Testing.JavaAssertions.Equal("[creator=TextType:Creator]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(dublinCoreSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator))), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CreatorKey))), null);
   }
 
   internal virtual void TestBadAttr4() {
@@ -861,16 +861,16 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema2
-      = xmp2.GetDublinCoreSchema();
-    global::DripSharp.Testing.JavaAssertions.Equal("Coverage", dublinCoreSchema2.GetCoverage(),
+      = xmp2.DublinCoreSchema;
+    global::DripSharp.Testing.JavaAssertions.Equal("Coverage", dublinCoreSchema2.Coverage,
       null);
     global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema2.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator)), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CreatorKey)), null);
     global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer();
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
@@ -878,15 +878,15 @@ public class DomXmpParserTest {
     serializer.Serialize(xmp2, baos, true);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser3
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser3.SetStrictParsing(false);
+    xmpParser3.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp3
       = xmpParser3.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema3
-      = xmp3.GetDublinCoreSchema();
-    global::DripSharp.Testing.JavaAssertions.Equal("Coverage", dublinCoreSchema3.GetCoverage(),
+      = xmp3.DublinCoreSchema;
+    global::DripSharp.Testing.JavaAssertions.Equal("Coverage", dublinCoreSchema3.Coverage,
       null);
     global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema2.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator)), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CreatorKey)), null);
   }
 
   internal virtual void TestBadAttr5() {
@@ -905,16 +905,16 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema2
-      = xmp2.GetDublinCoreSchema();
-    global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema2.GetTitle(), null);
+      = xmp2.DublinCoreSchema;
+    global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema2.Title, null);
     global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema2.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Title)), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("COVER", dublinCoreSchema2.GetCoverage(), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TitleKey)), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("COVER", dublinCoreSchema2.Coverage, null);
     global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer();
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
@@ -922,15 +922,15 @@ public class DomXmpParserTest {
     serializer.Serialize(xmp2, baos, true);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser3
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser3.SetStrictParsing(false);
+    xmpParser3.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp3
       = xmpParser3.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema3
-      = xmp3.GetDublinCoreSchema();
-    global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema3.GetTitle(), null);
+      = xmp3.DublinCoreSchema;
+    global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema3.Title, null);
     global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema3.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Title)), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("COVER", dublinCoreSchema3.GetCoverage(), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TitleKey)), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("COVER", dublinCoreSchema3.Coverage, null);
   }
 
   internal virtual void TestBadSchema() {
@@ -1044,7 +1044,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
@@ -1071,7 +1071,7 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser4
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser4.SetStrictParsing(false);
+    xmpParser4.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp4
       = xmpParser4.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema4
@@ -1099,16 +1099,16 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema2
-      = xmp2.GetDublinCoreSchema();
-    global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema2.GetCreators(), null);
+      = xmp2.DublinCoreSchema;
+    global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema2.Creators, null);
     global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema2.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator)), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Cover", dublinCoreSchema2.GetCoverage(), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CreatorKey)), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Cover", dublinCoreSchema2.Coverage, null);
     global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer();
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
@@ -1116,15 +1116,15 @@ public class DomXmpParserTest {
     serializer.Serialize(xmp2, baos, true);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser3
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser3.SetStrictParsing(false);
+    xmpParser3.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp3
       = xmpParser3.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema3
-      = xmp3.GetDublinCoreSchema();
-    global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema3.GetCreators(), null);
+      = xmp3.DublinCoreSchema;
+    global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema3.Creators, null);
     global::DripSharp.Testing.JavaAssertions.Null(dublinCoreSchema3.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator)), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Cover", dublinCoreSchema3.GetCoverage(), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CreatorKey)), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Cover", dublinCoreSchema3.Coverage, null);
   }
 
   internal virtual void TestBadProp2() {
@@ -1150,16 +1150,16 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema xmpMediaManagementSchema
-      = xmp2.GetXMPMediaManagementSchema();
+      = xmp2.XMPMediaManagementSchema;
     global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType derived
-      = xmpMediaManagementSchema.GetDerivedFromProperty();
+      = xmpMediaManagementSchema.DerivedFromProperty;
     global::DripSharp.Testing.JavaAssertions.Equal("uuid:b2f88223-2723-430d-b93c-3503ccb0e34b",
-      derived.GetDocumentID(), null);
+      derived.DocumentID, null);
     global::DripSharp.Testing.JavaAssertions.Equal("[documentName=TextType:uuid:8705447f-b80d-4cc8-82f7-0ec27187edfe]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(derived.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "documentName"))), null);
@@ -1237,13 +1237,13 @@ public class DomXmpParserTest {
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s2,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema xmpMediaManagementSchema
-      = xmp2.GetXMPMediaManagementSchema();
+      = xmp2.XMPMediaManagementSchema;
     global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType derivedFromProperty
-      = xmpMediaManagementSchema.GetDerivedFromProperty();
+      = xmpMediaManagementSchema.DerivedFromProperty;
     global::DripSharp.Testing.JavaAssertions.Equal("uuid:6b838c4d-07e2-0611-2333-558805f93988",
-      derivedFromProperty.GetInstanceID(), null);
+      derivedFromProperty.InstanceID, null);
     global::DripSharp.Testing.JavaAssertions.Equal("uuid:6b838c4d-07e2-0611-2333-558805f93988",
-      derivedFromProperty.GetDocumentID(), null);
+      derivedFromProperty.DocumentID, null);
   }
 
   internal virtual void TestBadRdfNameSpace() {
@@ -1281,14 +1281,14 @@ public class DomXmpParserTest {
       = xmpParser.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema xmpMediaManagementSchema
-      = xmp2.GetXMPMediaManagementSchema();
+      = xmp2.XMPMediaManagementSchema;
     global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty historyProperty
-      = xmpMediaManagementSchema.GetHistoryProperty();
+      = xmpMediaManagementSchema.HistoryProperty;
     global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType firstHistoryEntry
-      = (global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType)(global::DripSharp.Runtime.JavaCompat.Iterator(historyProperty.GetAllProperties()).Next()!);
-    global::DripSharp.Testing.JavaAssertions.Equal("created", firstHistoryEntry.GetAction(), null);
+      = (global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType)(global::DripSharp.Runtime.JavaCompat.Iterator(historyProperty.AllProperties).Next()!);
+    global::DripSharp.Testing.JavaAssertions.Equal("created", firstHistoryEntry.Action, null);
     global::DripSharp.Testing.JavaAssertions.Equal("original PDF file",
-      firstHistoryEntry.GetParameters(), null);
+      firstHistoryEntry.Parameters, null);
   }
 
   internal virtual void TestLenientPdfaExtension() {
@@ -1356,18 +1356,18 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    global::DripSharp.Testing.JavaAssertions.True(xmpParser2.IsStrictParsing(), null);
-    xmpParser2.SetStrictParsing(false);
-    global::DripSharp.Testing.JavaAssertions.False(xmpParser2.IsStrictParsing(), null);
+    global::DripSharp.Testing.JavaAssertions.True(xmpParser2.IsStrictParsing, null);
+    xmpParser2.IsStrictParsing = false;
+    global::DripSharp.Testing.JavaAssertions.False(xmpParser2.IsStrictParsing, null);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema xmpMediaManagementSchema
-      = xmp2.GetXMPMediaManagementSchema();
+      = xmp2.XMPMediaManagementSchema;
     global::DripSharp.Testing.JavaAssertions.Equal("uuid:0b306144-6a43-dcbd-6b3e-c6b6b1df873d",
-      xmpMediaManagementSchema.GetInstanceID(), null);
+      xmpMediaManagementSchema.InstanceID, null);
     global::DripSharp.Testing.JavaAssertions.Equal("uuid:0b306144-6a43-dcbd-6b3e-c6b6b1df873d",
-      xmpMediaManagementSchema.GetDocumentID(), null);
+      xmpMediaManagementSchema.DocumentID, null);
   }
 
   internal virtual void TestNoProcessingInstruction() {
@@ -1407,34 +1407,34 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema
-      = xmp2.GetDublinCoreSchema();
-    global::DripSharp.Testing.JavaAssertions.Equal("image/tiff", dublinCoreSchema.GetFormat(),
+      = xmp2.DublinCoreSchema;
+    global::DripSharp.Testing.JavaAssertions.Equal("image/tiff", dublinCoreSchema.Format,
       null);
     global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema xmpMediaManagementSchema
-      = xmp2.GetXMPMediaManagementSchema();
+      = xmp2.XMPMediaManagementSchema;
     global::DripSharp.Testing.JavaAssertions.Equal("uuid:F1FEDA1D7D03DA11B0F6E4B4E63B0143",
-      xmpMediaManagementSchema.GetDocumentID(), null);
+      xmpMediaManagementSchema.DocumentID, null);
     global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema tiffSchema
       = (global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema)(xmp2.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema))!);
     global::DripSharp.Testing.JavaAssertions.Equal("[Orientation=IntegerType:1]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(tiffSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Orientation))), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.OrientationKey))), null);
     global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema photoshopSchema
-      = xmp2.GetPhotoshopSchema();
-    global::DripSharp.Testing.JavaAssertions.Equal(4, photoshopSchema.GetColorMode(), null);
+      = xmp2.PhotoshopSchema;
+    global::DripSharp.Testing.JavaAssertions.Equal(4, photoshopSchema.ColorMode, null);
     global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema exifSchema
       = (global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema)(xmp2.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema))!);
     global::DripSharp.Testing.JavaAssertions.Equal("[PixelXDimension=IntegerType:1525]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(exifSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.PixelXDimension))), null);
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmpBasicSchema = xmp2.GetXMPBasicSchema();
+      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.PixelXDimensionKey))), null);
+    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmpBasicSchema = xmp2.XMPBasicSchema;
     global::DripSharp.Testing.JavaAssertions.Equal("Adobe Photoshop CS2 Windows",
-      xmpBasicSchema.GetCreatorTool(), null);
+      xmpBasicSchema.CreatorTool, null);
     global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer();
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
@@ -1452,34 +1452,34 @@ public class DomXmpParserTest {
       " DocumentID="), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser3
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser3.SetStrictParsing(false);
+    xmpParser3.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp3
       = xmpParser3.Parse(baos.ToArray());
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema3
-      = xmp3.GetDublinCoreSchema();
-    global::DripSharp.Testing.JavaAssertions.Equal("image/tiff", dublinCoreSchema3.GetFormat(),
+      = xmp3.DublinCoreSchema;
+    global::DripSharp.Testing.JavaAssertions.Equal("image/tiff", dublinCoreSchema3.Format,
       null);
     global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema xmpMediaManagementSchema3
-      = xmp3.GetXMPMediaManagementSchema();
+      = xmp3.XMPMediaManagementSchema;
     global::DripSharp.Testing.JavaAssertions.Equal("uuid:F1FEDA1D7D03DA11B0F6E4B4E63B0143",
-      xmpMediaManagementSchema3.GetDocumentID(), null);
+      xmpMediaManagementSchema3.DocumentID, null);
     global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema tiffSchema3
       = (global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema)(xmp3.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema))!);
     global::DripSharp.Testing.JavaAssertions.Equal("[Orientation=IntegerType:1]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(tiffSchema3.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Orientation))), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.OrientationKey))), null);
     global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema photoshopSchema3
-      = xmp3.GetPhotoshopSchema();
-    global::DripSharp.Testing.JavaAssertions.Equal(4, photoshopSchema3.GetColorMode(), null);
+      = xmp3.PhotoshopSchema;
+    global::DripSharp.Testing.JavaAssertions.Equal(4, photoshopSchema3.ColorMode, null);
     global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema exifSchema3
       = (global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema)(xmp3.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema))!);
     global::DripSharp.Testing.JavaAssertions.Equal("[PixelXDimension=IntegerType:1525]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(exifSchema3.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.PixelXDimension))), null);
+      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.PixelXDimensionKey))), null);
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmpBasicSchema3
-      = xmp3.GetXMPBasicSchema();
+      = xmp3.XMPBasicSchema;
     global::DripSharp.Testing.JavaAssertions.Equal("Adobe Photoshop CS2 Windows",
-      xmpBasicSchema3.GetCreatorTool(), null);
+      xmpBasicSchema3.CreatorTool, null);
   }
 
   internal virtual void TestNoSchema() {
@@ -1583,13 +1583,13 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex), null);
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser2
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser2.SetStrictParsing(false);
+    xmpParser2.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp2
       = xmpParser2.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema photoshopSchema
-      = xmp2.GetPhotoshopSchema();
-    global::DripSharp.Testing.JavaAssertions.Null(photoshopSchema.GetHeadline(), null);
+      = xmp2.PhotoshopSchema;
+    global::DripSharp.Testing.JavaAssertions.Null(photoshopSchema.Headline, null);
     global::DripSharp.Testing.JavaAssertions.Equal("[headline=TextType:]",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(photoshopSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "headline"))), null);
@@ -1606,7 +1606,7 @@ public class DomXmpParserTest {
           = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
         global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp = xmpParser.Parse(@is);
         global::DripSharp.Testing.JavaAssertions.Equal(1,
-          xmp.GetPDFAIdentificationSchema().GetPart(), null);
+          xmp.PDFAIdentificationSchema.Part, null);
       } catch (global::System.Exception __dripsharpCaught_1513_26_0) {
         __dripsharpPrimary_1513_26_0 = __dripsharpCaught_1513_26_0;
         throw;
@@ -1642,13 +1642,13 @@ public class DomXmpParserTest {
           = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(epaSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "Classification"))!);
         global::DripSharp.Testing.JavaAssertions.Equal(4,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(classification.GetAllProperties()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(classification.AllProperties),
           null);
         global::DripSharp.PdfCarton.Xmp.Types.TextType class3
-          = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(global::DripSharp.Runtime.JavaCompat.ListGet(classification.GetAllProperties(),
+          = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(global::DripSharp.Runtime.JavaCompat.ListGet(classification.AllProperties,
           3)!);
         global::DripSharp.Testing.JavaAssertions.Equal("A61K 39/215 20060101ALI20160203BHEP",
-          class3.GetStringValue(), null);
+          class3.StringValue, null);
         global::DripSharp.Testing.JavaAssertions.Equal("CORONAVIRUS",
           epaSchema.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "Title"), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "de")), null);
@@ -1656,10 +1656,10 @@ public class DomXmpParserTest {
           = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(epaSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "DocumentStructure"))!);
         global::DripSharp.Testing.JavaAssertions.Equal(5,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentStructure.GetAllProperties()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentStructure.AllProperties),
           null);
         global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType struct4
-          = (global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType)(global::DripSharp.Runtime.JavaCompat.ListGet(documentStructure.GetAllProperties(),
+          = (global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType)(global::DripSharp.Runtime.JavaCompat.ListGet(documentStructure.AllProperties,
           4)!);
         global::DripSharp.Testing.JavaAssertions.Equal("[DocumentSection=TextType:cited-references]",
           global::DripSharp.Runtime.JavaCompat.StringValueOf(struct4.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -1692,13 +1692,13 @@ public class DomXmpParserTest {
           = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(epaSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "Classification"))!);
         global::DripSharp.Testing.JavaAssertions.Equal(4,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(classification.GetAllProperties()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(classification.AllProperties),
           null);
         class3
-          = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(global::DripSharp.Runtime.JavaCompat.ListGet(classification.GetAllProperties(),
+          = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(global::DripSharp.Runtime.JavaCompat.ListGet(classification.AllProperties,
           3)!);
         global::DripSharp.Testing.JavaAssertions.Equal("A61K 39/215 20060101ALI20160203BHEP",
-          class3.GetStringValue(), null);
+          class3.StringValue, null);
         global::DripSharp.Testing.JavaAssertions.Equal("CORONAVIRUS",
           epaSchema.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "Title"), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "de")), null);
@@ -1706,10 +1706,10 @@ public class DomXmpParserTest {
           = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(epaSchema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
           "DocumentStructure"))!);
         global::DripSharp.Testing.JavaAssertions.Equal(5,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentStructure.GetAllProperties()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentStructure.AllProperties),
           null);
         struct4
-          = (global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType)(global::DripSharp.Runtime.JavaCompat.ListGet(documentStructure.GetAllProperties(),
+          = (global::DripSharp.PdfCarton.Xmp.Types.DefinedStructuredType)(global::DripSharp.Runtime.JavaCompat.ListGet(documentStructure.AllProperties,
           4)!);
         global::DripSharp.Testing.JavaAssertions.Equal("[DocumentSection=TextType:cited-references]",
           global::DripSharp.Runtime.JavaCompat.StringValueOf(struct4.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -1751,12 +1751,12 @@ public class DomXmpParserTest {
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.PdfCarton.Xmp.Types.CFAPatternType cfa
       = (global::DripSharp.PdfCarton.Xmp.Types.CFAPatternType)(xmp.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema)).GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.CfaPattern))!);
+      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.CfaPatternKey))!);
     global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty ap
       = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(cfa.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.CFAPatternType.Values))!);
+      global::DripSharp.PdfCarton.Xmp.Types.CFAPatternType.ValuesKey))!);
     global::DripSharp.Testing.JavaAssertions.Equal("[1, 2, 0, 1]",
-      global::DripSharp.Runtime.JavaCompat.StringValueOf(ap.GetElementsAsString()), null);
+      global::DripSharp.Runtime.JavaCompat.StringValueOf(ap.ElementsAsString), null);
   }
 
   internal virtual void TestPDFBox6136() {
@@ -1845,13 +1845,13 @@ public class DomXmpParserTest {
       "</rdf:RDF><?xpacket end='r'?>");
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser.SetStrictParsing(false);
+    xmpParser.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp
       = xmpParser.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(s,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
     global::DripSharp.Testing.JavaAssertions.Equal("B",
-      xmp.GetPDFAIdentificationSchema().GetConformance(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, xmp.GetPDFAIdentificationSchema().GetPart(),
+      xmp.PDFAIdentificationSchema.Conformance, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, xmp.PDFAIdentificationSchema.Part,
       null);
   }
 

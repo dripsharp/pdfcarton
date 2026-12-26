@@ -27,12 +27,10 @@ public sealed class ShadingFill
       throw new global::DripSharp.PdfCarton.ContentStream.Operators.MissingOperandException(@operator,
         operands);
     }
-    this.GetGraphicsContext().ShadingFill((global::DripSharp.PdfCarton.Cos.COSName)(@base!));
+    this.GraphicsContext.ShadingFill((global::DripSharp.PdfCarton.Cos.COSName)(@base!));
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShadingFill;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShadingFill;
 
   static ShadingFill() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

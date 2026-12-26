@@ -80,7 +80,7 @@ public class PDFObjectStreamParserTest {
     global::DripSharp.PdfCarton.Cos.COSDocument cosDoc
       = new global::DripSharp.PdfCarton.Cos.COSDocument();
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-      long> xrefTable = cosDoc.GetXrefTable();
+      long> xrefTable = cosDoc.XrefTable;
     global::DripSharp.Runtime.JavaCompat.MapPut(xrefTable,
       new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(6), 0, 0), unchecked(-1L));
     global::DripSharp.Runtime.JavaCompat.MapPut(xrefTable,
@@ -129,7 +129,7 @@ public class PDFObjectStreamParserTest {
     global::DripSharp.PdfCarton.Cos.COSDocument cosDoc
       = new global::DripSharp.PdfCarton.Cos.COSDocument();
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-      long> xrefTable = cosDoc.GetXrefTable();
+      long> xrefTable = cosDoc.XrefTable;
     global::DripSharp.Runtime.JavaCompat.MapPut(xrefTable,
       new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(6), 0, 10), unchecked(-1L));
     global::DripSharp.Runtime.JavaCompat.MapPut(xrefTable,
@@ -168,7 +168,7 @@ public class PDFObjectStreamParserTest {
     global::DripSharp.PdfCarton.Cos.COSDocument cosDoc
       = new global::DripSharp.PdfCarton.Cos.COSDocument();
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-      long> xrefTable = cosDoc.GetXrefTable();
+      long> xrefTable = cosDoc.XrefTable;
     global::DripSharp.Runtime.JavaCompat.MapPut(xrefTable,
       new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(6), 0, 10), unchecked(-1L));
     global::DripSharp.Runtime.JavaCompat.MapPut(xrefTable,

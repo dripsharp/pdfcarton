@@ -15,15 +15,15 @@ internal sealed class SampledImageReader {
 
   public static global::DripSharp.PdfCarton.Drawing.Bitmap GetStencilImage(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage pdImage,
     global::DripSharp.PdfCarton.Drawing.IPaint paint) {
-    int width = pdImage.GetWidth();
-    int height = pdImage.GetHeight();
+    int width = pdImage.Width;
+    int height = pdImage.Height;
     global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(width, height);
     global::DripSharp.PdfCarton.Drawing.Bitmap masked
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width, height,
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
     global::DripSharp.PdfCarton.Drawing.Graphics2D g
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(masked);
-    g.SetPaint(paint);
+    g.Paint = paint;
     g.FillRect(0, 0, width, height);
     g.Dispose();
     global::DripSharp.PdfCarton.Drawing.Raster raster
@@ -85,13 +85,13 @@ internal sealed class SampledImageReader {
   private static global::SkiaSharp.SKRectI ClipRegion(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage pdImage,
     global::SkiaSharp.SKRectI region) {
     if ((region == default!)) {
-      return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.RectangleI(0, 0, pdImage.GetWidth(),
-        pdImage.GetHeight());
+      return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.RectangleI(0, 0, pdImage.Width,
+        pdImage.Height);
     } else {
       int x = global::System.Math.Max(0, region.Left);
       int y = global::System.Math.Max(0, region.Top);
-      int width = global::System.Math.Min(region.Width, unchecked((pdImage.GetWidth() - x)));
-      int height = global::System.Math.Min(region.Height, unchecked((pdImage.GetHeight() - y)));
+      int width = global::System.Math.Min(region.Width, unchecked((pdImage.Width - x)));
+      int height = global::System.Math.Min(region.Height, unchecked((pdImage.Height - y)));
       return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.RectangleI(x, y, width, height);
     }
   }
@@ -99,27 +99,27 @@ internal sealed class SampledImageReader {
   public static global::DripSharp.PdfCarton.Drawing.Bitmap GetRGBImage(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage pdImage,
     global::SkiaSharp.SKRectI region, int subsampling,
     global::DripSharp.PdfCarton.Cos.COSArray colorKey) {
-    if (pdImage.IsEmpty()) {
+    if (pdImage.IsEmpty) {
       throw new global::System.IO.IOException("Image stream is empty");
     }
     global::SkiaSharp.SKRectI clipped
       = global::DripSharp.PdfCarton.PdModel.Graphics.Image.SampledImageReader.ClipRegion(pdImage,
       region);
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-      = pdImage.GetColorSpace();
-    int numComponents = colorSpace.GetNumberOfComponents();
+      = pdImage.ColorSpace;
+    int numComponents = colorSpace.NumberOfComponents;
     int width
       = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Math.Ceiling((double)(((double)(clipped.Width)
       / subsampling))))));
     int height
       = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Math.Ceiling((double)(((double)(clipped.Height)
       / subsampling))))));
-    int bitsPerComponent = pdImage.GetBitsPerComponent();
-    if (((((width <= 0) || (height <= 0)) || (pdImage.GetWidth() <= 0)) || (pdImage.GetHeight()
+    int bitsPerComponent = pdImage.BitsPerComponent;
+    if (((((width <= 0) || (height <= 0)) || (pdImage.Width <= 0)) || (pdImage.Height
       <= 0))) {
       throw new global::System.IO.IOException("image width and height must be positive");
     }
-    global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(pdImage.GetWidth(), pdImage.GetHeight());
+    global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(pdImage.Width, pdImage.Height);
     try {
       if ((((bitsPerComponent == 1) && (colorKey == default!)) && (numComponents == 1))) {
         return global::DripSharp.PdfCarton.PdModel.Graphics.Image.SampledImageReader.From1Bit(pdImage,
@@ -128,7 +128,7 @@ internal sealed class SampledImageReader {
       global::DripSharp.PdfCarton.Drawing.Raster raster
         = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInterleavedRaster(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE,
         width, height, numComponents, new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0));
-      float[] defaultDecode = pdImage.GetColorSpace().GetDefaultDecode(8);
+      float[] defaultDecode = pdImage.ColorSpace.GetDefaultDecode(8);
       float[] decode
         = global::DripSharp.PdfCarton.PdModel.Graphics.Image.SampledImageReader.GetDecodeArray(pdImage);
       if ((((bitsPerComponent == 8) && (colorKey == default!))
@@ -144,19 +144,19 @@ internal sealed class SampledImageReader {
   }
 
   public static global::DripSharp.PdfCarton.Drawing.Raster GetRawRaster(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage pdImage) {
-    if (pdImage.IsEmpty()) {
+    if (pdImage.IsEmpty) {
       throw new global::System.IO.IOException("Image stream is empty");
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-      = pdImage.GetColorSpace();
-    int numComponents = colorSpace.GetNumberOfComponents();
-    int width = pdImage.GetWidth();
-    int height = pdImage.GetHeight();
-    int bitsPerComponent = pdImage.GetBitsPerComponent();
+      = pdImage.ColorSpace;
+    int numComponents = colorSpace.NumberOfComponents;
+    int width = pdImage.Width;
+    int height = pdImage.Height;
+    int bitsPerComponent = pdImage.BitsPerComponent;
     if (((width <= 0) || (height <= 0))) {
       throw new global::System.IO.IOException("image width and height must be positive");
     }
-    global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(pdImage.GetWidth(), pdImage.GetHeight());
+    global::DripSharp.PdfCarton.PdfCartonSettings.CheckImageSize(pdImage.Width, pdImage.Height);
     try {
       int dataBufferType = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE;
       if ((bitsPerComponent > 8)) {
@@ -176,9 +176,9 @@ internal sealed class SampledImageReader {
   private static void ReadRasterFromAny(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage pdImage,
     global::DripSharp.PdfCarton.Drawing.Raster raster) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-      = pdImage.GetColorSpace();
-    int numComponents = colorSpace.GetNumberOfComponents();
-    int bitsPerComponent = pdImage.GetBitsPerComponent();
+      = pdImage.ColorSpace;
+    int numComponents = colorSpace.NumberOfComponents;
+    int bitsPerComponent = pdImage.BitsPerComponent;
     float[] decode
       = global::DripSharp.PdfCarton.PdModel.Graphics.Image.SampledImageReader.GetDecodeArray(pdImage);
     global::DripSharp.PdfCarton.Filters.DecodeOptions options
@@ -190,9 +190,9 @@ internal sealed class SampledImageReader {
             = new global::DripSharp.PdfCarton.Imaging.ImageInputStream(imageStream);
           global::System.Exception __dripsharpPrimary_278_35_0 = null!;
           try {
-            int inputWidth = pdImage.GetWidth();
-            int scanWidth = pdImage.GetWidth();
-            int scanHeight = pdImage.GetHeight();
+            int inputWidth = pdImage.Width;
+            int scanWidth = pdImage.Width;
+            int scanHeight = pdImage.Height;
             float sampleMax = ((float)(global::System.Math.Pow((double)(2),
               (double)(bitsPerComponent))) - 1.0F);
             bool isIndexed
@@ -205,7 +205,7 @@ internal sealed class SampledImageReader {
             } else {
               padding = 0;
             }
-            bool isShort = (raster.GetDataBuffer().DataType
+            bool isShort = (raster.DataBuffer.DataType
               == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_USHORT);
             global::DripSharp.Runtime.JavaCompat.Assert(() => (!isIndexed || !isShort));
             byte[] srcColorValuesBytes = (isShort ? (byte[])(default!)
@@ -268,14 +268,14 @@ internal sealed class SampledImageReader {
     global::SkiaSharp.SKRectI clipped, int subsampling, int width, int height) {
     int currentSubsampling = subsampling;
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-      = pdImage.GetColorSpace();
+      = pdImage.ColorSpace;
     float[] decode
       = global::DripSharp.PdfCarton.PdModel.Graphics.Image.SampledImageReader.GetDecodeArray(pdImage);
     global::DripSharp.PdfCarton.Drawing.Bitmap bim = default!;
     global::DripSharp.PdfCarton.Drawing.Raster raster;
     global::DripSharp.PdfCarton.Filters.DecodeOptions options
       = new global::DripSharp.PdfCarton.Filters.DecodeOptions(currentSubsampling);
-    options.SetSourceRegion(clipped); {
+    options.SourceRegion = clipped; {
       global::System.IO.Stream iis = pdImage.CreateInputStream(options);
       global::System.Exception __dripsharpPrimary_377_26_0 = null!;
       try {
@@ -284,7 +284,7 @@ internal sealed class SampledImageReader {
         int starty;
         int scanWidth;
         int scanHeight;
-        if (options.IsFilterSubsampled()) {
+        if (options.IsFilterSubsampled) {
           inputWidth = width;
           startx = 0;
           starty = 0;
@@ -292,7 +292,7 @@ internal sealed class SampledImageReader {
           scanHeight = height;
           currentSubsampling = 1;
         } else {
-          inputWidth = pdImage.GetWidth();
+          inputWidth = pdImage.Width;
           startx = clipped.Left;
           starty = clipped.Top;
           scanWidth = clipped.Width;
@@ -308,7 +308,7 @@ internal sealed class SampledImageReader {
             width, height, 1, new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0));
         }
         byte[] output
-          = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)(raster.GetDataBuffer()!)).GetData();
+          = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)(raster.DataBuffer!)).Data;
         int idx = 0;
         bool nosubsampling = (currentSubsampling == 1);
         int stride = global::DripSharp.Runtime.JavaCompat.IntegralDivide(unchecked((inputWidth
@@ -362,7 +362,7 @@ internal sealed class SampledImageReader {
     int currentSubsampling = subsampling;
     global::DripSharp.PdfCarton.Filters.DecodeOptions options
       = new global::DripSharp.PdfCarton.Filters.DecodeOptions(currentSubsampling);
-    options.SetSourceRegion(clipped); {
+    options.SourceRegion = clipped; {
       global::System.IO.Stream input = pdImage.CreateInputStream(options);
       global::System.Exception __dripsharpPrimary_473_26_0 = null!;
       try {
@@ -371,7 +371,7 @@ internal sealed class SampledImageReader {
         int starty;
         int scanWidth;
         int scanHeight;
-        if (options.IsFilterSubsampled()) {
+        if (options.IsFilterSubsampled) {
           inputWidth = width;
           startx = 0;
           starty = 0;
@@ -379,15 +379,15 @@ internal sealed class SampledImageReader {
           scanHeight = height;
           currentSubsampling = 1;
         } else {
-          inputWidth = pdImage.GetWidth();
+          inputWidth = pdImage.Width;
           startx = clipped.Left;
           starty = clipped.Top;
           scanWidth = clipped.Width;
           scanHeight = clipped.Height;
         }
-        int numComponents = pdImage.GetColorSpace().GetNumberOfComponents();
+        int numComponents = pdImage.ColorSpace.NumberOfComponents;
         byte[] bank
-          = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)(raster.GetDataBuffer()!)).GetData();
+          = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)(raster.DataBuffer!)).Data;
         if ((((((startx == 0) && (starty == 0)) && (scanWidth == width)) && (scanHeight == height))
           && (currentSubsampling == 1))) {
           long inputResult__505_22 = global::DripSharp.PdfCarton.IO.IOUtils.PopulateBuffer(input,
@@ -400,7 +400,7 @@ internal sealed class SampledImageReader {
               unchecked((unchecked(((long)width * height)) * numComponents))), " bytes but only "),
               inputResult__505_22), " bytes read")));
           }
-          return pdImage.GetColorSpace().ToRGBImage(raster);
+          return pdImage.ColorSpace.ToRGBImage(raster);
         }
         byte[] tempBytes = new byte[unchecked((numComponents * inputWidth))];
         int i = 0;
@@ -431,7 +431,7 @@ internal sealed class SampledImageReader {
             }
           }
         }
-        return pdImage.GetColorSpace().ToRGBImage(raster);
+        return pdImage.ColorSpace.ToRGBImage(raster);
       } catch (global::System.Exception __dripsharpCaught_473_26_0) {
         __dripsharpPrimary_473_26_0 = __dripsharpCaught_473_26_0;
         throw;
@@ -446,14 +446,14 @@ internal sealed class SampledImageReader {
     global::SkiaSharp.SKRectI clipped, int subsampling, int width, int height) {
     int currentSubsampling = subsampling;
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-      = pdImage.GetColorSpace();
-    int numComponents = colorSpace.GetNumberOfComponents();
-    int bitsPerComponent = pdImage.GetBitsPerComponent();
+      = pdImage.ColorSpace;
+    int numComponents = colorSpace.NumberOfComponents;
+    int bitsPerComponent = pdImage.BitsPerComponent;
     float[] decode
       = global::DripSharp.PdfCarton.PdModel.Graphics.Image.SampledImageReader.GetDecodeArray(pdImage);
     global::DripSharp.PdfCarton.Filters.DecodeOptions options
       = new global::DripSharp.PdfCarton.Filters.DecodeOptions(currentSubsampling);
-    options.SetSourceRegion(clipped); {
+    options.SourceRegion = clipped; {
       global::System.IO.Stream imageStream = pdImage.CreateInputStream(options);
       global::System.Exception __dripsharpPrimary_571_26_0 = null!;
       try { {
@@ -466,7 +466,7 @@ internal sealed class SampledImageReader {
             int starty;
             int scanWidth;
             int scanHeight;
-            if (options.IsFilterSubsampled()) {
+            if (options.IsFilterSubsampled) {
               inputWidth = width;
               startx = 0;
               starty = 0;
@@ -474,7 +474,7 @@ internal sealed class SampledImageReader {
               scanHeight = height;
               currentSubsampling = 1;
             } else {
-              inputWidth = pdImage.GetWidth();
+              inputWidth = pdImage.Width;
               startx = clipped.Left;
               starty = clipped.Top;
               scanWidth = clipped.Width;
@@ -607,9 +607,9 @@ internal sealed class SampledImageReader {
   }
 
   private static float[] GetDecodeArray(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage pdImage) {
-    global::DripSharp.PdfCarton.Cos.COSArray cosDecode = pdImage.GetDecode();
+    global::DripSharp.PdfCarton.Cos.COSArray cosDecode = pdImage.Decode;
     if ((cosDecode != default!)) {
-      int numberOfComponents = pdImage.GetColorSpace().GetNumberOfComponents();
+      int numberOfComponents = pdImage.ColorSpace.NumberOfComponents;
       if ((cosDecode.Size() >= unchecked((numberOfComponents * 2)))) {
         bool error = false;
         float[] decode = new float[unchecked((numberOfComponents * 2))];
@@ -622,7 +622,7 @@ internal sealed class SampledImageReader {
             break;
           }
         }
-        if ((pdImage.IsStencil() && ((((decode[0] < 0) || (decode[0] > 1)) || (decode[1] < 0))
+        if ((pdImage.IsStencil && ((((decode[0] < 0) || (decode[0] > 1)) || (decode[1] < 0))
           || (decode[1] > 1)))) {
           error = true;
         }
@@ -634,7 +634,7 @@ internal sealed class SampledImageReader {
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("decode array ",
         cosDecode), " not compatible with color space, using default")));
     }
-    return pdImage.GetColorSpace().GetDefaultDecode(pdImage.GetBitsPerComponent());
+    return pdImage.ColorSpace.GetDefaultDecode(pdImage.BitsPerComponent);
   }
 
   static SampledImageReader() {

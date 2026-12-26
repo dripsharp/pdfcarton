@@ -47,7 +47,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
         } catch (global::DripSharp.Runtime.JavaNumberFormatException) {}
       }
     }
-    LineSeparator = global::System.Environment.NewLine;
+    DefaultLineSeparator = global::System.Environment.NewLine;
     MAX_Y_FOR_LINE_RESET_VALUE = -(float.MaxValue);
     EXPECTED_START_OF_NEXT_WORD_X_RESET_VALUE = -(float.MaxValue);
     MIN_Y_TOP_FOR_LINE_RESET_VALUE = float.MaxValue;
@@ -89,7 +89,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     }
   }
 
-  protected internal static readonly string LineSeparator;
+  protected internal static readonly string DefaultLineSeparator;
 
   private string lineSeparator;
 
@@ -147,7 +147,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
 
   private string actualText;
 
-  protected internal global::System.Collections.Generic.List<global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition>> CharactersByArticle;
+  protected internal global::System.Collections.Generic.List<global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition>> charactersByArticle;
 
   private readonly global::System.Collections.Generic.Dictionary<string,
     global::DripSharp.PdfCarton.Text.GlyphPositions> characterListMapping;
@@ -158,17 +158,17 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
 
   protected internal global::DripSharp.PdfCarton.PdModel.PDDocument Document = null!;
 
-  protected internal global::System.IO.TextWriter Output = null!;
+  protected internal global::System.IO.TextWriter output = null!;
 
   private bool inParagraph = default;
 
   public PDFTextStripper() {
-    this.lineSeparator = global::DripSharp.PdfCarton.Text.PDFTextStripper.LineSeparator;
+    this.lineSeparator = global::DripSharp.PdfCarton.Text.PDFTextStripper.DefaultLineSeparator;
     this.wordSeparator = " ";
     this.paragraphStart = "";
     this.paragraphEnd = "";
     this.pageStart = "";
-    this.pageEnd = global::DripSharp.PdfCarton.Text.PDFTextStripper.LineSeparator;
+    this.pageEnd = global::DripSharp.PdfCarton.Text.PDFTextStripper.DefaultLineSeparator;
     this.articleStart = "";
     this.articleEnd = "";
     this.currentPageNo = 1;
@@ -192,7 +192,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       = new global::DripSharp.Runtime.JavaDeque<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent>();
     this.firstActualTextPosition = false;
     this.actualText = default!;
-    this.CharactersByArticle
+    this.charactersByArticle
       = new global::System.Collections.Generic.List<global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition>>();
     this.characterListMapping = new global::System.Collections.Generic.Dictionary<string,
       global::DripSharp.PdfCarton.Text.GlyphPositions>();
@@ -212,7 +212,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
   private void ResetEngine() {
     this.currentPageNo = 1;
     this.Document = default!;
-    (this.CharactersByArticle).Clear();
+    (this.charactersByArticle).Clear();
     this.characterListMapping.Clear();
   }
 
@@ -220,16 +220,16 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     global::System.IO.TextWriter outputStream) {
     this.ResetEngine();
     this.Document = doc;
-    this.Output = outputStream;
-    if (this.GetAddMoreFormatting()) {
+    this.output = outputStream;
+    if (this.AddMoreFormatting) {
       this.paragraphEnd = this.lineSeparator;
       this.pageStart = this.lineSeparator;
       this.articleStart = this.lineSeparator;
       this.articleEnd = this.lineSeparator;
     }
-    this.StartDocument(this.Document);
-    this.ProcessPages(this.Document.GetPages());
-    this.EndDocument(this.Document);
+    this.OnStartDocument(this.Document);
+    this.ProcessPages(this.Document.Pages);
+    this.OnEndDocument(this.Document);
   }
 
   protected internal virtual void ProcessPages(global::DripSharp.PdfCarton.PdModel.PDPageTree pages) {
@@ -251,21 +251,21 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     }
     if ((((((this.startBookmarkPageNumber == unchecked(-1)) && (this.startBookmark != default!))
       && (this.endBookmarkPageNumber == unchecked(-1))) && (this.endBookmark != default!))
-      && (this.startBookmark.GetCOSObject() == this.endBookmark.GetCOSObject()))) {
+      && (this.startBookmark.COSObject == this.endBookmark.COSObject))) {
       this.startBookmarkPageNumber = 0;
       this.endBookmarkPageNumber = 0;
     }
     foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in pages) {
-      if (page.HasContents()) {
+      if (page.HasContents) {
         this.ProcessPage(page);
       }
       this.currentPageNo++;
     }
   }
 
-  protected internal virtual void StartDocument(global::DripSharp.PdfCarton.PdModel.PDDocument document) {}
+  protected internal virtual void OnStartDocument(global::DripSharp.PdfCarton.PdModel.PDDocument document) {}
 
-  protected internal virtual void EndDocument(global::DripSharp.PdfCarton.PdModel.PDDocument document) {}
+  protected internal virtual void OnEndDocument(global::DripSharp.PdfCarton.PdModel.PDDocument document) {}
 
   public override void ProcessPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
     using global::DripSharp.PdfCarton.PageBudget.Scope budget
@@ -274,7 +274,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       <= this.__field_endPage)) && ((this.startBookmarkPageNumber == unchecked(-1))
       || (this.currentPageNo >= this.startBookmarkPageNumber))) && ((this.endBookmarkPageNumber
       == unchecked(-1)) || (this.currentPageNo <= this.endBookmarkPageNumber)))) {
-      this.StartPage(page);
+      this.OnStartPage(page);
       int numberOfArticleSections = 1;
       if (this.shouldSeparateByBeads) {
         this.FillBeadRectangles(page);
@@ -283,18 +283,18 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
           * 2));
       }
       int originalSize
-        = global::DripSharp.Runtime.JavaCompat.CollectionCount(this.CharactersByArticle);
-      global::DripSharp.Runtime.JavaCompat.EnsureCapacity(this.CharactersByArticle,
+        = global::DripSharp.Runtime.JavaCompat.CollectionCount(this.charactersByArticle);
+      global::DripSharp.Runtime.JavaCompat.EnsureCapacity(this.charactersByArticle,
         numberOfArticleSections);
       int lastIndex = global::System.Math.Max(numberOfArticleSections, originalSize);
       for (int i = 0; (i < lastIndex); i++) {
         if ((i < originalSize)) {
-          global::DripSharp.Runtime.JavaCompat.ListGet(this.CharactersByArticle, i).Clear();
+          global::DripSharp.Runtime.JavaCompat.ListGet(this.charactersByArticle, i).Clear();
         } else {
           if ((numberOfArticleSections < originalSize)) {
-            global::DripSharp.Runtime.JavaCompat.ListRemove(this.CharactersByArticle, i);
+            global::DripSharp.Runtime.JavaCompat.ListRemove(this.charactersByArticle, i);
           } else {
-            global::DripSharp.Runtime.JavaCompat.Add(this.CharactersByArticle,
+            global::DripSharp.Runtime.JavaCompat.Add(this.charactersByArticle,
               new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.TextPosition>());
           }
         }
@@ -308,7 +308,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       this.characterListMapping.Clear();
       base.ProcessPage(page);
       this.WritePage();
-      this.EndPage(page);
+      this.OnEndPage(page);
       page.RemovePageResourceFromCache();
       budget.Complete();
     }
@@ -316,48 +316,48 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
 
   private void FillBeadRectangles(global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead> threadBeads
-      = page.GetThreadBeads();
+      = page.ThreadBeads;
     this.beadRectangles
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDRectangle>(global::DripSharp.Runtime.JavaCompat.CollectionCount(threadBeads));
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead bead in threadBeads) {
-      if (((bead == default!) || (bead.GetRectangle() == default!))) {
+      if (((bead == default!) || (bead.Rectangle == default!))) {
         global::DripSharp.Runtime.JavaCompat.Add(this.beadRectangles, default!);
         continue;
       }
-      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = bead.GetRectangle();
-      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = page.GetMediaBox();
-      float upperRightY = (mediaBox.GetUpperRightY() - rect.GetLowerLeftY());
-      float lowerLeftY = (mediaBox.GetUpperRightY() - rect.GetUpperRightY());
-      rect.SetLowerLeftY(lowerLeftY);
-      rect.SetUpperRightY(upperRightY);
-      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox = page.GetCropBox();
-      if (((global::DripSharp.Runtime.JavaCompat.CompareFloat(cropBox.GetLowerLeftX(), (float)(0))
-        != 0) || (global::DripSharp.Runtime.JavaCompat.CompareFloat(cropBox.GetLowerLeftY(),
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = bead.Rectangle;
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = page.MediaBox;
+      float upperRightY = (mediaBox.UpperRightY - rect.LowerLeftY);
+      float lowerLeftY = (mediaBox.UpperRightY - rect.UpperRightY);
+      rect.LowerLeftY = lowerLeftY;
+      rect.UpperRightY = upperRightY;
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox = page.CropBox;
+      if (((global::DripSharp.Runtime.JavaCompat.CompareFloat(cropBox.LowerLeftX, (float)(0))
+        != 0) || (global::DripSharp.Runtime.JavaCompat.CompareFloat(cropBox.LowerLeftY,
         (float)(0)) != 0))) {
-        rect.SetLowerLeftX((rect.GetLowerLeftX() - cropBox.GetLowerLeftX()));
-        rect.SetLowerLeftY((rect.GetLowerLeftY() - cropBox.GetLowerLeftY()));
-        rect.SetUpperRightX((rect.GetUpperRightX() - cropBox.GetLowerLeftX()));
-        rect.SetUpperRightY((rect.GetUpperRightY() - cropBox.GetLowerLeftY()));
+        rect.LowerLeftX = (rect.LowerLeftX - cropBox.LowerLeftX);
+        rect.LowerLeftY = (rect.LowerLeftY - cropBox.LowerLeftY);
+        rect.UpperRightX = (rect.UpperRightX - cropBox.LowerLeftX);
+        rect.UpperRightY = (rect.UpperRightY - cropBox.LowerLeftY);
       }
       global::DripSharp.Runtime.JavaCompat.Add(this.beadRectangles, rect);
     }
   }
 
-  protected internal virtual void StartArticle() {
-    this.StartArticle(true);
+  protected internal virtual void OnStartArticle() {
+    this.OnStartArticle(true);
   }
 
-  protected internal virtual void StartArticle(bool isLTR) {
-    (this.Output).Write(this.GetArticleStart());
+  protected internal virtual void OnStartArticle(bool isLTR) {
+    (this.output).Write(this.ArticleStart);
   }
 
-  protected internal virtual void EndArticle() {
-    (this.Output).Write(this.GetArticleEnd());
+  protected internal virtual void OnEndArticle() {
+    (this.output).Write(this.ArticleEnd);
   }
 
-  protected internal virtual void StartPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {}
+  protected internal virtual void OnStartPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {}
 
-  protected internal virtual void EndPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {}
+  protected internal virtual void OnEndPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {}
 
   private const float END_OF_LAST_TEXT_X_RESET_VALUE = unchecked(-1);
 
@@ -388,11 +388,11 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     global::DripSharp.PdfCarton.Text.PDFTextStripper.PositionWrapper spare = null;
     bool startOfPage = true;
     bool startOfArticle;
-    if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.CharactersByArticle)) {
+    if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.charactersByArticle)) {
       this.WritePageStart();
     }
-    foreach (global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition> textList in this.CharactersByArticle) {
-      if (this.GetSortByPosition()) {
+    foreach (global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition> textList in this.charactersByArticle) {
+      if (this.SortByPosition) {
         global::DripSharp.PdfCarton.Text.TextPositionComparator comparator
           = new global::DripSharp.PdfCarton.Text.TextPositionComparator();
         try {
@@ -403,18 +403,18 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
         }
         this.RemoveContainedSpaces(textList);
       }
-      this.StartArticle();
+      this.OnStartArticle();
       startOfArticle = true;
       global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem> line
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem>();
       global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Text.TextPosition> textIter
         = global::DripSharp.Runtime.JavaCompat.Iterator(textList);
       float previousAveCharWidth = unchecked(-1);
-      while (textIter.HasNext()) {
+      while (textIter.HasNext) {
         global::DripSharp.PdfCarton.Text.TextPosition position = textIter.Next()!;
-        string characterValue = position.GetUnicode();
+        string characterValue = position.Unicode;
         if ((global::DripSharp.Runtime.JavaCompat.Equals(" ", characterValue)
-          && this.GetIgnoreContentStreamSpaceGlyphs())) {
+          && this.IgnoreContentStreamSpaceGlyphs)) {
           continue;
         }
         global::DripSharp.PdfCarton.Text.PDFTextStripper.PositionWrapper current = spare;
@@ -425,36 +425,36 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
           current.Reset(position);
         }
         if (((lastPosition! != default!) && this.HasFontOrSizeChanged(position,
-          lastPosition!.GetTextPosition()))) {
+          lastPosition!.TextPosition))) {
           previousAveCharWidth = unchecked(-1);
         }
         float positionX;
         float positionY;
         float positionWidth;
         float positionHeight;
-        if (this.GetSortByPosition()) {
-          positionX = position.GetXDirAdj();
-          positionY = position.GetYDirAdj();
-          positionWidth = position.GetWidthDirAdj();
-          positionHeight = position.GetHeightDir();
+        if (this.SortByPosition) {
+          positionX = position.XDirAdj;
+          positionY = position.YDirAdj;
+          positionWidth = position.WidthDirAdj;
+          positionHeight = position.HeightDir;
         } else {
-          positionX = position.GetX();
-          positionY = position.GetY();
-          positionWidth = position.GetWidth();
-          positionHeight = position.GetHeight();
+          positionX = position.X;
+          positionY = position.Y;
+          positionWidth = position.Width;
+          positionHeight = position.Height;
         }
         int wordCharCount = position.IndividualWidthCount;
-        float wordSpacing = position.GetWidthOfSpace();
+        float wordSpacing = position.WidthOfSpace;
         float deltaSpace;
         if (((global::DripSharp.Runtime.JavaCompat.CompareFloat(wordSpacing, (float)(0)) == 0)
           || float.IsNaN(wordSpacing))) {
           deltaSpace = float.MaxValue;
         } else {
           if ((lastWordSpacing < 0)) {
-            deltaSpace = (wordSpacing * this.GetSpacingTolerance());
+            deltaSpace = (wordSpacing * this.SpacingTolerance);
           } else {
             deltaSpace = (((float)((wordSpacing + lastWordSpacing)) / (float)2.0F)
-              * this.GetSpacingTolerance());
+              * this.SpacingTolerance);
           }
         }
         float averageCharWidth;
@@ -464,7 +464,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
           averageCharWidth = ((float)((previousAveCharWidth + ((float)positionWidth
             / wordCharCount))) / (float)2.0F);
         }
-        float deltaCharWidth = (averageCharWidth * this.GetAverageCharTolerance());
+        float deltaCharWidth = (averageCharWidth * this.AverageCharTolerance);
         float expectedStartOfNextWordX
           = global::DripSharp.PdfCarton.Text.PDFTextStripper.EXPECTED_START_OF_NEXT_WORD_X_RESET_VALUE;
         if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(endOfLastTextX,
@@ -494,13 +494,13 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
           if ((((global::DripSharp.Runtime.JavaCompat.CompareFloat(expectedStartOfNextWordX,
             global::DripSharp.PdfCarton.Text.PDFTextStripper.EXPECTED_START_OF_NEXT_WORD_X_RESET_VALUE)
             != 0) && (expectedStartOfNextWordX < positionX)) && ((this.wordSeparator.Length == 0)
-            || ((lastPosition!.GetTextPosition().GetUnicode() != default!)
-            && !global::DripSharp.Runtime.JavaCompat.StringEndsWith(lastPosition!.GetTextPosition().GetUnicode(),
+            || ((lastPosition!.TextPosition.Unicode != default!)
+            && !global::DripSharp.Runtime.JavaCompat.StringEndsWith(lastPosition!.TextPosition.Unicode,
             this.wordSeparator))))) {
             line.Add(default);
           }
-          if ((global::System.Math.Abs((position.GetX()
-            - lastPosition!.GetTextPosition().GetX())) > (wordSpacing + deltaSpace))) {
+          if ((global::System.Math.Abs((position.X
+            - lastPosition!.TextPosition.X)) > (wordSpacing + deltaSpace))) {
             maxYForLine
               = global::DripSharp.PdfCarton.Text.PDFTextStripper.MAX_Y_FOR_LINE_RESET_VALUE;
             maxHeightForLine
@@ -538,7 +538,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
         this.WriteLine(this.Normalize(line));
         this.WriteParagraphEnd();
       }
-      this.EndArticle();
+      this.OnEndArticle();
     }
     this.WritePageEnd();
   }
@@ -548,22 +548,22 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     if ((last == default!)) {
       return false;
     }
-    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(current.GetFontSize(),
-      last.GetFontSize()) != 0)) {
+    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(current.FontSize,
+      last.FontSize) != 0)) {
       return true;
     }
-    if ((current.GetFont() == last.GetFont())) {
+    if ((current.Font == last.Font)) {
       return false;
     }
-    string currentFontName = current.GetFont().GetName();
-    string lastFontName = last.GetFont().GetName();
+    string currentFontName = current.Font.Name;
+    string lastFontName = last.Font.Name;
     if ((currentFontName != default!)) {
       return !global::DripSharp.Runtime.JavaCompat.Equals(currentFontName, lastFontName);
     }
     if ((lastFontName != default!)) {
       return true;
     }
-    return (current.GetFont().GetHashCode() != last.GetFont().GetHashCode());
+    return (current.Font.GetHashCode() != last.Font.GetHashCode());
   }
 
   private bool Overlap(float y1, float height1, float y2, float height2) {
@@ -574,13 +574,13 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
   private void RemoveContainedSpaces(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition> textList) {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Text.TextPosition> iterator
       = global::DripSharp.Runtime.JavaCompat.Iterator(textList);
-    if (!iterator.HasNext()) {
+    if (!iterator.HasNext) {
       return;
     }
     global::DripSharp.PdfCarton.Text.TextPosition previousPosition = iterator.Next()!;
-    while (iterator.HasNext()) {
+    while (iterator.HasNext) {
       global::DripSharp.PdfCarton.Text.TextPosition position = iterator.Next()!;
-      if ((global::DripSharp.Runtime.JavaCompat.Equals(" ", position.GetUnicode())
+      if ((global::DripSharp.Runtime.JavaCompat.Equals(" ", position.Unicode)
         && previousPosition.CompletelyContains(position))) {
         iterator.Remove();
       } else {
@@ -590,15 +590,15 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
   }
 
   protected internal virtual void WriteLineSeparator() {
-    (this.Output).Write(this.GetLineSeparator());
+    (this.output).Write(this.LineSeparator);
   }
 
   protected internal virtual void WriteWordSeparator() {
-    (this.Output).Write(this.GetWordSeparator());
+    (this.output).Write(this.WordSeparator);
   }
 
   protected internal virtual void WriteCharacters(global::DripSharp.PdfCarton.Text.TextPosition text) {
-    (this.Output).Write(text.GetUnicode());
+    (this.output).Write(text.Unicode);
   }
 
   protected internal virtual void WriteString(string text,
@@ -607,7 +607,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
   }
 
   protected internal virtual void WriteString(string text) {
-    (this.Output).Write(text);
+    (this.output).Write(text);
   }
 
   private bool Within(float first, float second, float variance) {
@@ -620,7 +620,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent.Create(tag,
       properties);
     global::DripSharp.Runtime.JavaCompat.DequePush(this.currentMarkedContents, markedContent);
-    this.actualText = markedContent.GetActualText();
+    this.actualText = markedContent.ActualText;
     if ((this.actualText != default!)) {
       this.actualText = global::DripSharp.Runtime.JavaCompat.ReplaceOrdinal(this.actualText,
         "\u00AD", "");
@@ -633,7 +633,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent markedContent
       = global::DripSharp.Runtime.JavaCompat.DequePeek(this.currentMarkedContents);
     if ((markedContent != default!)) {
-      if ((markedContent.GetActualText() != default!)) {
+      if ((markedContent.ActualText != default!)) {
         this.actualText = default!;
       }
       this.currentMarkedContents.Pop();
@@ -644,26 +644,26 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
   protected internal override void ProcessTextPosition(global::DripSharp.PdfCarton.Text.TextPosition text) {
     if ((this.actualText != default!)) {
       if (this.firstActualTextPosition) {
-        text.SetUnicode(this.actualText);
+        text.Unicode = this.actualText;
         this.CountCharacters(this.actualText.Length);
         this.firstActualTextPosition = false;
       } else {
-        text.SetUnicode("");
+        text.Unicode = "";
       }
     }
     bool showCharacter = true;
     if ((this.suppressDuplicateOverlappingText && (this.actualText == default!))) {
       showCharacter = false;
-      string textCharacter = text.GetUnicode();
-      float textX = text.GetX();
-      float textY = text.GetY();
+      string textCharacter = text.Unicode;
+      float textX = text.X;
+      float textY = text.Y;
       if (!this.characterListMapping.TryGetValue(textCharacter,
         out global::DripSharp.PdfCarton.Text.GlyphPositions sameTextCharacters)) {
         sameTextCharacters = ((this.spareGlyphPositions.Count > 0) ? this.spareGlyphPositions.Pop()
           : new global::DripSharp.PdfCarton.Text.GlyphPositions());
         this.characterListMapping.Add(textCharacter, sameTextCharacters);
       }
-      float tolerance = ((float)(((float)(text.GetWidth()) / textCharacter.Length)) / (float)3.0F);
+      float tolerance = ((float)(((float)(text.Width) / textCharacter.Length)) / (float)3.0F);
       if (!sameTextCharacters.HasNear(textX, textY, tolerance)) {
         sameTextCharacters.Add(textX, textY);
         showCharacter = true;
@@ -674,8 +674,8 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       int notFoundButFirstLeftAndAboveArticleDivisionIndex = unchecked(-1);
       int notFoundButFirstLeftArticleDivisionIndex = unchecked(-1);
       int notFoundButFirstAboveArticleDivisionIndex = unchecked(-1);
-      float x = text.GetX();
-      float y = text.GetY();
+      float x = text.X;
+      float y = text.Y;
       if (this.shouldSeparateByBeads) {
         for (int i = 0;
           ((i < global::DripSharp.Runtime.JavaCompat.CollectionCount(this.beadRectangles))
@@ -686,15 +686,15 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
             if (rect.Contains(x, y)) {
               foundArticleDivisionIndex = unchecked((unchecked((i * 2)) + 1));
             } else {
-              if ((((x < rect.GetLowerLeftX()) || (y < rect.GetUpperRightY()))
+              if ((((x < rect.LowerLeftX) || (y < rect.UpperRightY))
                 && (notFoundButFirstLeftAndAboveArticleDivisionIndex == unchecked(-1)))) {
                 notFoundButFirstLeftAndAboveArticleDivisionIndex = unchecked((i * 2));
               } else {
-                if (((x < rect.GetLowerLeftX()) && (notFoundButFirstLeftArticleDivisionIndex
+                if (((x < rect.LowerLeftX) && (notFoundButFirstLeftArticleDivisionIndex
                   == unchecked(-1)))) {
                   notFoundButFirstLeftArticleDivisionIndex = unchecked((i * 2));
                 } else {
-                  if (((y < rect.GetUpperRightY()) && (notFoundButFirstAboveArticleDivisionIndex
+                  if (((y < rect.UpperRightY) && (notFoundButFirstAboveArticleDivisionIndex
                     == unchecked(-1)))) {
                     notFoundButFirstAboveArticleDivisionIndex = unchecked((i * 2));
                   }
@@ -722,14 +722,14 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
               articleDivisionIndex = notFoundButFirstAboveArticleDivisionIndex;
             } else {
               articleDivisionIndex
-                = unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.CharactersByArticle)
+                = unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.charactersByArticle)
                 - 1));
             }
           }
         }
       }
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition> textList
-        = global::DripSharp.Runtime.JavaCompat.ListGet(this.CharactersByArticle,
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.charactersByArticle,
         articleDivisionIndex);
       if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(textList)) {
         global::DripSharp.Runtime.JavaCompat.Add(textList, text);
@@ -737,10 +737,10 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
         global::DripSharp.PdfCarton.Text.TextPosition previousTextPosition
           = global::DripSharp.Runtime.JavaCompat.ListGet(textList,
           unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(textList) - 1)));
-        if ((text.IsDiacritic() && previousTextPosition.Contains(text))) {
+        if ((text.IsDiacritic && previousTextPosition.Contains(text))) {
           previousTextPosition.MergeDiacritic(text);
         } else {
-          if ((previousTextPosition.IsDiacritic() && text.Contains(previousTextPosition))) {
+          if ((previousTextPosition.IsDiacritic && text.Contains(previousTextPosition))) {
             text.MergeDiacritic(previousTextPosition);
             global::DripSharp.Runtime.JavaCompat.ListRemove(textList,
               unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(textList) - 1)));
@@ -753,194 +753,130 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     }
   }
 
-  public virtual int GetStartPage() {
-    return this.__field_startPage;
-  }
-
-  public virtual void SetStartPage(int startPageValue) {
-    if ((startPageValue <= 0)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Text.PDFTextStripper.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Parameter must be 1-based, but is ",
-        startPageValue)));
+  public virtual int StartPage {
+    get => this.__field_startPage;
+    set {
+      if ((value <= 0)) {
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Text.PDFTextStripper.LOG,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Parameter must be 1-based, but is ",
+          value)));
+      }
+      this.__field_startPage = value;
     }
-    this.__field_startPage = startPageValue;
   }
 
-  public virtual int GetEndPage() {
-    return this.__field_endPage;
-  }
-
-  public virtual void SetEndPage(int endPageValue) {
-    if ((endPageValue <= 0)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Text.PDFTextStripper.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Parameter must be 1-based, but is ",
-        endPageValue)));
+  public virtual int EndPage {
+    get => this.__field_endPage;
+    set {
+      if ((value <= 0)) {
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Text.PDFTextStripper.LOG,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Parameter must be 1-based, but is ",
+          value)));
+      }
+      this.__field_endPage = value;
     }
-    this.__field_endPage = endPageValue;
   }
 
-  public virtual void SetLineSeparator(string separator) {
-    this.lineSeparator = separator;
+  public virtual string LineSeparator {
+    get => this.lineSeparator;
+    set => this.lineSeparator = value;
   }
 
-  public virtual string GetLineSeparator() {
-    return this.lineSeparator;
+  public virtual string WordSeparator {
+    get => this.wordSeparator;
+    set => this.wordSeparator = value;
   }
 
-  public virtual string GetWordSeparator() {
-    return this.wordSeparator;
+  public virtual bool SuppressDuplicateOverlappingText {
+    get => this.suppressDuplicateOverlappingText;
+    set => this.suppressDuplicateOverlappingText = value;
   }
 
-  public virtual void SetWordSeparator(string separator) {
-    this.wordSeparator = separator;
-  }
+  protected internal virtual int CurrentPageNo => this.currentPageNo;
 
-  public virtual bool GetSuppressDuplicateOverlappingText() {
-    return this.suppressDuplicateOverlappingText;
-  }
+  protected internal virtual global::System.IO.TextWriter Output => this.output;
 
-  protected internal virtual int GetCurrentPageNo() {
-    return this.currentPageNo;
-  }
+  protected internal virtual global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition>> CharactersByArticle => this.charactersByArticle;
 
-  protected internal virtual global::System.IO.TextWriter GetOutput() {
-    return this.Output;
-  }
-
-  protected internal virtual global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition>> GetCharactersByArticle() {
-    return this.CharactersByArticle;
-  }
-
-  public virtual void SetSuppressDuplicateOverlappingText(bool suppressDuplicateOverlappingTextValue) {
-    this.suppressDuplicateOverlappingText = suppressDuplicateOverlappingTextValue;
-  }
-
-  public virtual bool GetSeparateByBeads() {
-    return this.shouldSeparateByBeads;
-  }
+  public virtual bool SeparateByBeads => this.shouldSeparateByBeads;
 
   public virtual void SetShouldSeparateByBeads(bool aShouldSeparateByBeads) {
     this.shouldSeparateByBeads = aShouldSeparateByBeads;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem GetEndBookmark() {
-    return this.endBookmark;
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem EndBookmark {
+    get => this.endBookmark;
+    set => this.endBookmark = value;
   }
 
-  public virtual void SetEndBookmark(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem aEndBookmark) {
-    this.endBookmark = aEndBookmark;
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem StartBookmark {
+    get => this.startBookmark;
+    set => this.startBookmark = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem GetStartBookmark() {
-    return this.startBookmark;
+  public virtual bool AddMoreFormatting {
+    get => this.addMoreFormatting;
+    set => this.addMoreFormatting = value;
   }
 
-  public virtual void SetStartBookmark(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem aStartBookmark) {
-    this.startBookmark = aStartBookmark;
+  public virtual bool SortByPosition {
+    get => this.sortByPosition;
+    set => this.sortByPosition = value;
   }
 
-  public virtual bool GetAddMoreFormatting() {
-    return this.addMoreFormatting;
+  public virtual bool IgnoreContentStreamSpaceGlyphs {
+    get => this.ignoreContentStreamSpaceGlyphs;
+    set => this.ignoreContentStreamSpaceGlyphs = value;
   }
 
-  public virtual void SetAddMoreFormatting(bool newAddMoreFormatting) {
-    this.addMoreFormatting = newAddMoreFormatting;
+  public virtual float SpacingTolerance {
+    get => this.spacingTolerance;
+    set => this.spacingTolerance = value;
   }
 
-  public virtual bool GetSortByPosition() {
-    return this.sortByPosition;
+  public virtual float AverageCharTolerance {
+    get => this.averageCharTolerance;
+    set => this.averageCharTolerance = value;
   }
 
-  public virtual void SetSortByPosition(bool newSortByPosition) {
-    this.sortByPosition = newSortByPosition;
+  public virtual float IndentThreshold {
+    get => this.indentThreshold;
+    set => this.indentThreshold = value;
   }
 
-  public virtual bool GetIgnoreContentStreamSpaceGlyphs() {
-    return this.ignoreContentStreamSpaceGlyphs;
+  public virtual float DropThreshold {
+    get => this.dropThreshold;
+    set => this.dropThreshold = value;
   }
 
-  public virtual void SetIgnoreContentStreamSpaceGlyphs(bool newIgnoreContentStreamSpaceGlyphs) {
-    this.ignoreContentStreamSpaceGlyphs = newIgnoreContentStreamSpaceGlyphs;
+  public virtual string ParagraphStart {
+    get => this.paragraphStart;
+    set => this.paragraphStart = value;
   }
 
-  public virtual float GetSpacingTolerance() {
-    return this.spacingTolerance;
+  public virtual string ParagraphEnd {
+    get => this.paragraphEnd;
+    set => this.paragraphEnd = value;
   }
 
-  public virtual void SetSpacingTolerance(float spacingToleranceValue) {
-    this.spacingTolerance = spacingToleranceValue;
+  public virtual string PageStart {
+    get => this.pageStart;
+    set => this.pageStart = value;
   }
 
-  public virtual float GetAverageCharTolerance() {
-    return this.averageCharTolerance;
+  public virtual string PageEnd {
+    get => this.pageEnd;
+    set => this.pageEnd = value;
   }
 
-  public virtual void SetAverageCharTolerance(float averageCharToleranceValue) {
-    this.averageCharTolerance = averageCharToleranceValue;
+  public virtual string ArticleStart {
+    get => this.articleStart;
+    set => this.articleStart = value;
   }
 
-  public virtual float GetIndentThreshold() {
-    return this.indentThreshold;
-  }
-
-  public virtual void SetIndentThreshold(float indentThresholdValue) {
-    this.indentThreshold = indentThresholdValue;
-  }
-
-  public virtual float GetDropThreshold() {
-    return this.dropThreshold;
-  }
-
-  public virtual void SetDropThreshold(float dropThresholdValue) {
-    this.dropThreshold = dropThresholdValue;
-  }
-
-  public virtual string GetParagraphStart() {
-    return this.paragraphStart;
-  }
-
-  public virtual void SetParagraphStart(string s) {
-    this.paragraphStart = s;
-  }
-
-  public virtual string GetParagraphEnd() {
-    return this.paragraphEnd;
-  }
-
-  public virtual void SetParagraphEnd(string s) {
-    this.paragraphEnd = s;
-  }
-
-  public virtual string GetPageStart() {
-    return this.pageStart;
-  }
-
-  public virtual void SetPageStart(string pageStartValue) {
-    this.pageStart = pageStartValue;
-  }
-
-  public virtual string GetPageEnd() {
-    return this.pageEnd;
-  }
-
-  public virtual void SetPageEnd(string pageEndValue) {
-    this.pageEnd = pageEndValue;
-  }
-
-  public virtual string GetArticleStart() {
-    return this.articleStart;
-  }
-
-  public virtual void SetArticleStart(string articleStartValue) {
-    this.articleStart = articleStartValue;
-  }
-
-  public virtual string GetArticleEnd() {
-    return this.articleEnd;
-  }
-
-  public virtual void SetArticleEnd(string articleEndValue) {
-    this.articleEnd = articleEndValue;
+  public virtual string ArticleEnd {
+    get => this.articleEnd;
+    set => this.articleEnd = value;
   }
 
   private global::DripSharp.PdfCarton.Text.PDFTextStripper.PositionWrapper HandleLineSeparation(global::DripSharp.PdfCarton.Text.PDFTextStripper.PositionWrapper current,
@@ -950,9 +886,9 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     current.SetLineStart();
     this.IsParagraphSeparation(current, lastPosition, lastLineStartPosition, maxHeightForLine);
     lastLineStartPosition = current;
-    if (current.IsParagraphStart()) {
-      if (lastPosition.IsArticleStart()) {
-        if (lastPosition.IsLineStart()) {
+    if (current.IsParagraphStart) {
+      if (lastPosition.IsArticleStart) {
+        if (lastPosition.IsLineStart) {
           this.WriteLineSeparator();
         }
         this.WriteParagraphStart();
@@ -974,34 +910,34 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     if ((lastLineStartPosition == default!)) {
       result = true;
     } else {
-      float yGap = global::System.Math.Abs((position.GetTextPosition().GetYDirAdj()
-        - lastPosition.GetTextPosition().GetYDirAdj()));
-      float newYVal = this.MultiplyFloat(this.GetDropThreshold(), maxHeightForLine);
-      float xGap = (position.GetTextPosition().GetXDirAdj()
-        - lastLineStartPosition.GetTextPosition().GetXDirAdj());
-      float newXVal = this.MultiplyFloat(this.GetIndentThreshold(),
-        position.GetTextPosition().GetWidthOfSpace());
-      float positionWidth = this.MultiplyFloat(0.25F, position.GetTextPosition().GetWidth());
+      float yGap = global::System.Math.Abs((position.TextPosition.YDirAdj
+        - lastPosition.TextPosition.YDirAdj));
+      float newYVal = this.MultiplyFloat(this.DropThreshold, maxHeightForLine);
+      float xGap = (position.TextPosition.XDirAdj
+        - lastLineStartPosition.TextPosition.XDirAdj);
+      float newXVal = this.MultiplyFloat(this.IndentThreshold,
+        position.TextPosition.WidthOfSpace);
+      float positionWidth = this.MultiplyFloat(0.25F, position.TextPosition.Width);
       if ((yGap > newYVal)) {
         result = true;
       } else {
         if ((xGap > newXVal)) {
-          if (!(lastLineStartPosition.IsParagraphStart())) {
+          if (!(lastLineStartPosition.IsParagraphStart)) {
             result = true;
           } else {
             position.SetHangingIndent();
           }
         } else {
-          if ((xGap < -(position.GetTextPosition().GetWidthOfSpace()))) {
-            if (!(lastLineStartPosition.IsParagraphStart())) {
+          if ((xGap < -(position.TextPosition.WidthOfSpace))) {
+            if (!(lastLineStartPosition.IsParagraphStart)) {
               result = true;
             }
           } else {
             if ((global::System.Math.Abs(xGap) < positionWidth)) {
-              if (lastLineStartPosition.IsHangingIndent()) {
+              if (lastLineStartPosition.IsHangingIndent) {
                 position.SetHangingIndent();
               } else {
-                if (lastLineStartPosition.IsParagraphStart()) {
+                if (lastLineStartPosition.IsParagraphStart) {
                   global::System.Text.RegularExpressions.Regex liPattern
                     = this.MatchListItemPattern(lastLineStartPosition);
                   if ((liPattern != default!)) {
@@ -1038,7 +974,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       this.WriteParagraphEnd();
       this.inParagraph = false;
     }
-    (this.Output).Write(this.GetParagraphStart());
+    (this.output).Write(this.ParagraphStart);
     this.inParagraph = true;
   }
 
@@ -1046,44 +982,43 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     if (!(this.inParagraph)) {
       this.WriteParagraphStart();
     }
-    (this.Output).Write(this.GetParagraphEnd());
+    (this.output).Write(this.ParagraphEnd);
     this.inParagraph = false;
   }
 
   protected internal virtual void WritePageStart() {
-    (this.Output).Write(this.GetPageStart());
+    (this.output).Write(this.PageStart);
   }
 
   protected internal virtual void WritePageEnd() {
-    (this.Output).Write(this.GetPageEnd());
+    (this.output).Write(this.PageEnd);
   }
 
   private global::System.Text.RegularExpressions.Regex MatchListItemPattern(global::DripSharp.PdfCarton.Text.PDFTextStripper.PositionWrapper pw) {
-    global::DripSharp.PdfCarton.Text.TextPosition tp = pw.GetTextPosition();
-    string txt = tp.GetUnicode();
+    global::DripSharp.PdfCarton.Text.TextPosition tp = pw.TextPosition;
+    string txt = tp.Unicode;
     return global::DripSharp.PdfCarton.Text.PDFTextStripper.MatchPattern(txt,
-      this.GetListItemPatterns());
+      this.ListItemPatterns);
   }
 
   private static readonly string[] LIST_ITEM_EXPRESSIONS;
 
   private global::System.Collections.Generic.IList<global::System.Text.RegularExpressions.Regex> listOfPatterns;
 
-  protected internal virtual void SetListItemPatterns(global::System.Collections.Generic.IList<global::System.Text.RegularExpressions.Regex> patterns) {
-    this.listOfPatterns = patterns;
-  }
-
-  protected internal virtual global::System.Collections.Generic.IList<global::System.Text.RegularExpressions.Regex> GetListItemPatterns() {
-    if ((this.listOfPatterns == default!)) {
-      this.listOfPatterns
-        = new global::System.Collections.Generic.List<global::System.Text.RegularExpressions.Regex>(global::DripSharp.PdfCarton.Text.PDFTextStripper.LIST_ITEM_EXPRESSIONS.Length);
-      foreach (string expression in global::DripSharp.PdfCarton.Text.PDFTextStripper.LIST_ITEM_EXPRESSIONS) {
-        global::System.Text.RegularExpressions.Regex p
-          = global::DripSharp.Runtime.JavaCompat.CompileRegex(expression);
-        global::DripSharp.Runtime.JavaCompat.Add(this.listOfPatterns, p);
+  protected internal virtual global::System.Collections.Generic.IList<global::System.Text.RegularExpressions.Regex> ListItemPatterns {
+    get {
+      if ((this.listOfPatterns == default!)) {
+        this.listOfPatterns
+          = new global::System.Collections.Generic.List<global::System.Text.RegularExpressions.Regex>(global::DripSharp.PdfCarton.Text.PDFTextStripper.LIST_ITEM_EXPRESSIONS.Length);
+        foreach (string expression in global::DripSharp.PdfCarton.Text.PDFTextStripper.LIST_ITEM_EXPRESSIONS) {
+          global::System.Text.RegularExpressions.Regex p
+            = global::DripSharp.Runtime.JavaCompat.CompileRegex(expression);
+          global::DripSharp.Runtime.JavaCompat.Add(this.listOfPatterns, p);
+        }
       }
+      return this.listOfPatterns;
     }
-    return this.listOfPatterns;
+    set => this.listOfPatterns = value;
   }
 
   protected internal static global::System.Text.RegularExpressions.Regex MatchPattern(string @string,
@@ -1101,7 +1036,7 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     for (int i = 0; (i < numberOfStrings); i++) {
       global::DripSharp.PdfCarton.Text.PDFTextStripper.WordWithTextPositions word
         = global::DripSharp.Runtime.JavaCompat.ListGet(line, i);
-      this.WriteString(word.GetText(), word.GetTextPositions());
+      this.WriteString(word.Text, word.TextPositions);
       if ((i < unchecked((numberOfStrings - 1)))) {
         this.WriteWordSeparator();
       }
@@ -1281,13 +1216,13 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
     global::System.Text.StringBuilder lineBuilder,
     global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.TextPosition> wordPositions,
     global::DripSharp.PdfCarton.Text.PDFTextStripper.LineItem item) {
-    if (item.IsWordSeparator()) {
+    if (item.IsWordSeparator) {
       global::DripSharp.Runtime.JavaCompat.Add(normalized, this.CreateWord(lineBuilder.ToString(),
         new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.TextPosition>(wordPositions)));
       lineBuilder.Clear();
       wordPositions.Clear();
     } else {
-      global::DripSharp.PdfCarton.Text.TextPosition text = item.GetTextPosition();
+      global::DripSharp.PdfCarton.Text.TextPosition text = item.TextPosition;
       lineBuilder.Append(text.GetVisuallyOrderedUnicode());
       global::DripSharp.Runtime.JavaCompat.Add(wordPositions, text);
     }
@@ -1302,13 +1237,9 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       this.textPosition = textPosition;
     }
 
-    public global::DripSharp.PdfCarton.Text.TextPosition GetTextPosition() {
-      return this.textPosition;
-    }
+    public global::DripSharp.PdfCarton.Text.TextPosition TextPosition => this.textPosition;
 
-    public bool IsWordSeparator() {
-      return (this.textPosition == default!);
-    }
+    public bool IsWordSeparator => (this.textPosition == default!);
   }
 
   internal readonly struct WordWithTextPositions {
@@ -1323,13 +1254,9 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       this.textPositions = positions;
     }
 
-    public string GetText() {
-      return this.text;
-    }
+    public string Text => this.text;
 
-    public global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition> GetTextPositions() {
-      return this.textPositions;
-    }
+    public global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition> TextPositions => this.textPositions;
   }
 
   internal sealed class PositionWrapper {
@@ -1358,45 +1285,33 @@ public class PDFTextStripper : global::DripSharp.PdfCarton.Text.LegacyPDFStreamE
       this.position = position;
     }
 
-    public global::DripSharp.PdfCarton.Text.TextPosition GetTextPosition() {
-      return this.position;
-    }
+    public global::DripSharp.PdfCarton.Text.TextPosition TextPosition => this.position;
 
-    public bool IsLineStart() {
-      return this.__field_isLineStart;
-    }
+    public bool IsLineStart => this.__field_isLineStart;
 
     public void SetLineStart() {
       this.__field_isLineStart = true;
     }
 
-    public bool IsParagraphStart() {
-      return this.__field_isParagraphStart;
-    }
+    public bool IsParagraphStart => this.__field_isParagraphStart;
 
     public void SetParagraphStart() {
       this.__field_isParagraphStart = true;
     }
 
-    public bool IsArticleStart() {
-      return this.__field_isArticleStart;
-    }
+    public bool IsArticleStart => this.__field_isArticleStart;
 
     public void SetArticleStart() {
       this.__field_isArticleStart = true;
     }
 
-    public bool IsPageBreak() {
-      return this.__field_isPageBreak;
-    }
+    public bool IsPageBreak => this.__field_isPageBreak;
 
     public void SetPageBreak() {
       this.__field_isPageBreak = true;
     }
 
-    public bool IsHangingIndent() {
-      return this.__field_isHangingIndent;
-    }
+    public bool IsHangingIndent => this.__field_isHangingIndent;
 
     public void SetHangingIndent() {
       this.__field_isHangingIndent = true;

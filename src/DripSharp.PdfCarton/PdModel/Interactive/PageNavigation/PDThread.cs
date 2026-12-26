@@ -21,36 +21,33 @@ public class PDThread : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
       global::DripSharp.PdfCarton.Cos.COSName.Thread);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.thread;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.thread;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDDocumentInformation GetThreadInfo() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary info
-      = this.thread.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.I);
-    return ((info != default!) ? new global::DripSharp.PdfCarton.PdModel.PDDocumentInformation(info)
-      : (global::DripSharp.PdfCarton.PdModel.PDDocumentInformation)(default!));
-  }
-
-  public virtual void SetThreadInfo(global::DripSharp.PdfCarton.PdModel.PDDocumentInformation info) {
-    this.thread.SetItem(global::DripSharp.PdfCarton.Cos.COSName.I, info);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead GetFirstBead() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary bead
-      = this.thread.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.F);
-    return ((bead != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead(bead)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead)(default!));
-  }
-
-  public virtual void SetFirstBead(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead bead) {
-    if ((bead != default!)) {
-      bead.SetThread(this);
+  public virtual global::DripSharp.PdfCarton.PdModel.PDDocumentInformation ThreadInfo {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary info
+        = this.thread.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.I);
+      return ((info != default!) ? new global::DripSharp.PdfCarton.PdModel.PDDocumentInformation(info)
+        : (global::DripSharp.PdfCarton.PdModel.PDDocumentInformation)(default!));
     }
-    this.thread.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, bead);
+    set => this.thread.SetItem(global::DripSharp.PdfCarton.Cos.COSName.I, value);
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead FirstBead {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary bead
+        = this.thread.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.F);
+      return ((bead != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead(bead)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead)(default!));
+    }
+    set {
+      if ((value != default!)) {
+        value.Thread = this;
+      }
+      this.thread.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, value);
+    }
+  }
+
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

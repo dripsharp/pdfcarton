@@ -14,7 +14,7 @@ public class XObjFormValidator
 
   public XObjFormValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject xobj) : base(context,
-    xobj.GetCOSObject()) {
+    xobj.COSObject) {
     this.pdXObj = default!;
 
     this.pdXObj = xobj;
@@ -45,7 +45,7 @@ public class XObjFormValidator
   }
 
   protected internal virtual void ValidateXObjectContent() {
-    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = base.Context.GetValidationPath();
+    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = base.Context.ValidationPath;
     global::DripSharp.PdfCarton.Preflight.Content.PreflightContentStream csWrapper
       = new global::DripSharp.PdfCarton.Preflight.Content.PreflightContentStream(base.Context,
       vPath.GetClosestPathElement<global::DripSharp.PdfCarton.PdModel.PDPage>(typeof(global::DripSharp.PdfCarton.PdModel.PDPage)));
@@ -89,7 +89,7 @@ public class XObjFormValidator
   }
 
   protected internal virtual void ValidateXObjectResources() {
-    global::DripSharp.PdfCarton.PdModel.PDResources resources = this.pdXObj.GetResources();
+    global::DripSharp.PdfCarton.PdModel.PDResources resources = this.pdXObj.Resources;
     if ((resources != default!)) {
       global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(base.Context,
         resources, global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.ResourcesProcess);

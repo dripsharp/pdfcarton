@@ -19,13 +19,9 @@ public class ExecutionContext {
     this.operators = operatorSet;
   }
 
-  internal virtual global::DripSharp.Runtime.JavaStack<object> GetStack() {
-    return this.stack;
-  }
+  internal virtual global::DripSharp.Runtime.JavaStack<object> Stack => this.stack;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operators GetOperators() {
-    return this.operators;
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operators Operators => this.operators;
 
   public virtual global::System.IConvertible PopNumber() {
     return (global::System.IConvertible)(this.stack.Pop()!);

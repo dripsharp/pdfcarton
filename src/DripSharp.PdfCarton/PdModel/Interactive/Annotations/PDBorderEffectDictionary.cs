@@ -23,27 +23,18 @@ public class PDBorderEffectDictionary : global::DripSharp.PdfCarton.PdModel.Comm
     this.dictionary = dict;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
+
+  public virtual float Intensity {
+    get => this.COSObject.GetFloat("I", (float)(0));
+    set => this.COSObject.SetFloat("I", value);
   }
 
-  public virtual void SetIntensity(float i) {
-    this.GetCOSObject().SetFloat("I", i);
+  public virtual string Style {
+    get => this.COSObject.GetNameAsString("S",
+        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary.StyleSolid);
+    set => this.COSObject.SetName("S", value);
   }
 
-  public virtual float GetIntensity() {
-    return this.GetCOSObject().GetFloat("I", (float)(0));
-  }
-
-  public virtual void SetStyle(string s) {
-    this.GetCOSObject().SetName("S", s);
-  }
-
-  public virtual string GetStyle() {
-    return this.GetCOSObject().GetNameAsString("S",
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary.StyleSolid);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

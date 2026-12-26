@@ -9,45 +9,41 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionURI : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "URI";
+  public const string SubTypeValue = "URI";
 
   public PDActionURI() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI.SubTypeValue;
   }
 
   public PDActionURI(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public virtual string GetURI() {
-    global::DripSharp.PdfCarton.Cos.COSBase @base
-      = base.Action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Uri);
-    if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
-      byte[] bytes = ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).GetBytes();
-      if ((bytes.Length >= 2)) {
-        if ((((bytes[0] & 255) == 254) && ((bytes[1] & 255) == 255))) {
-          return base.Action.GetString(global::DripSharp.PdfCarton.Cos.COSName.Uri);
+  public virtual string URI {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase @base
+        = base.action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Uri);
+      if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
+        byte[] bytes = ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).GetBytes();
+        if ((bytes.Length >= 2)) {
+          if ((((bytes[0] & 255) == 254) && ((bytes[1] & 255) == 255))) {
+            return base.action.GetString(global::DripSharp.PdfCarton.Cos.COSName.Uri);
+          }
+          if ((((bytes[0] & 255) == 255) && ((bytes[1] & 255) == 254))) {
+            return base.action.GetString(global::DripSharp.PdfCarton.Cos.COSName.Uri);
+          }
         }
-        if ((((bytes[0] & 255) == 255) && ((bytes[1] & 255) == 254))) {
-          return base.Action.GetString(global::DripSharp.PdfCarton.Cos.COSName.Uri);
-        }
+        return global::DripSharp.Runtime.JavaCompat.NewString(bytes,
+          global::DripSharp.Runtime.JavaStandardCharsets.UTF8);
       }
-      return global::DripSharp.Runtime.JavaCompat.NewString(bytes,
-        global::DripSharp.Runtime.JavaStandardCharsets.UTF8);
+      return default!;
     }
-    return default!;
+    set => base.action.SetString(global::DripSharp.PdfCarton.Cos.COSName.Uri, value);
   }
 
-  public virtual void SetURI(string uri) {
-    base.Action.SetString(global::DripSharp.PdfCarton.Cos.COSName.Uri, uri);
-  }
-
-  public virtual bool ShouldTrackMousePosition() {
-    return this.Action.GetBoolean("IsMap", false);
-  }
-
-  public virtual void SetTrackMousePosition(bool value) {
-    this.Action.SetBoolean("IsMap", value);
+  public virtual bool ShouldTrackMousePosition {
+    get => this.action.GetBoolean("IsMap", false);
+    set => this.action.SetBoolean("IsMap", value);
   }
 
   static PDActionURI() {

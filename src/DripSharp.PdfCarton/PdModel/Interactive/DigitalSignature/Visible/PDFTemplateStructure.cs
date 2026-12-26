@@ -67,219 +67,139 @@ public class PDFTemplateStructure {
 
   private global::DripSharp.PdfCarton.Cos.COSDictionary widgetDictionary = null!;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDPage GetPage() {
-    return this.page;
+  public virtual global::DripSharp.PdfCarton.PdModel.PDPage Page {
+    get => this.page;
+    set => this.page = value;
   }
 
-  public virtual void SetPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    this.page = page;
+  public virtual global::DripSharp.PdfCarton.PdModel.PDDocument Template {
+    get => this.template;
+    set => this.template = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDDocument GetTemplate() {
-    return this.template;
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm AcroForm {
+    get => this.acroForm;
+    set => this.acroForm = value;
   }
 
-  public virtual void SetTemplate(global::DripSharp.PdfCarton.PdModel.PDDocument template) {
-    this.template = template;
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField SignatureField {
+    get => this.signatureField;
+    set => this.signatureField = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm GetAcroForm() {
-    return this.acroForm;
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature PdSignature {
+    get => this.pdSignature;
+    set => this.pdSignature = value;
   }
 
-  public virtual void SetAcroForm(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm) {
-    this.acroForm = acroForm;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary AcroFormDictionary {
+    get => this.acroFormDictionary;
+    set => this.acroFormDictionary = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField GetSignatureField() {
-    return this.signatureField;
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle SignatureRectangle {
+    get => this.signatureRectangle;
+    set => this.signatureRectangle = value;
   }
 
-  public virtual void SetSignatureField(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField signatureField) {
-    this.signatureField = signatureField;
+  public virtual global::SkiaSharp.SKMatrix AffineTransform {
+    get => this.affineTransform;
+    set => this.affineTransform = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature GetPdSignature() {
-    return this.pdSignature;
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray ProcSet {
+    get => this.procSet;
+    set => this.procSet = value;
   }
 
-  public virtual void SetPdSignature(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature pdSignature) {
-    this.pdSignature = pdSignature;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject Image {
+    get => this.image;
+    set => this.image = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetAcroFormDictionary() {
-    return this.acroFormDictionary;
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle FormatterRectangle {
+    get => this.formatterRectangle;
+    set => this.formatterRectangle = value;
   }
 
-  public virtual void SetAcroFormDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary acroFormDictionary) {
-    this.acroFormDictionary = acroFormDictionary;
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDStream HolderFormStream {
+    get => this.holderFormStream;
+    set => this.holderFormStream = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetSignatureRectangle() {
-    return this.signatureRectangle;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject HolderForm {
+    get => this.holderForm;
+    set => this.holderForm = value;
   }
 
-  public virtual void SetSignatureRectangle(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle signatureRectangle) {
-    this.signatureRectangle = signatureRectangle;
+  public virtual global::DripSharp.PdfCarton.PdModel.PDResources HolderFormResources {
+    get => this.holderFormResources;
+    set => this.holderFormResources = value;
   }
 
-  public virtual global::SkiaSharp.SKMatrix GetAffineTransform() {
-    return this.affineTransform;
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary AppearanceDictionary {
+    get => this.appearanceDictionary;
+    set => this.appearanceDictionary = value;
   }
 
-  public virtual void SetAffineTransform(global::SkiaSharp.SKMatrix affineTransform) {
-    this.affineTransform = affineTransform;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetProcSet() {
-    return this.procSet;
-  }
-
-  public virtual void SetProcSet(global::DripSharp.PdfCarton.Cos.COSArray procSet) {
-    this.procSet = procSet;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject GetImage() {
-    return this.image;
-  }
-
-  public virtual void SetImage(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image) {
-    this.image = image;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetFormatterRectangle() {
-    return this.formatterRectangle;
-  }
-
-  public virtual void SetFormatterRectangle(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle formatterRectangle) {
-    this.formatterRectangle = formatterRectangle;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDStream GetHolderFormStream() {
-    return this.holderFormStream;
-  }
-
-  public virtual void SetHolderFormStream(global::DripSharp.PdfCarton.PdModel.Common.PDStream holderFormStream) {
-    this.holderFormStream = holderFormStream;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject GetHolderForm() {
-    return this.holderForm;
-  }
-
-  public virtual void SetHolderForm(global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject holderForm) {
-    this.holderForm = holderForm;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.PDResources GetHolderFormResources() {
-    return this.holderFormResources;
-  }
-
-  public virtual void SetHolderFormResources(global::DripSharp.PdfCarton.PdModel.PDResources holderFormResources) {
-    this.holderFormResources = holderFormResources;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary GetAppearanceDictionary() {
-    return this.appearanceDictionary;
-  }
-
-  public virtual void SetAppearanceDictionary(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearanceDictionary) {
-    this.appearanceDictionary = appearanceDictionary;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDStream GetInnerFormStream() {
-    return this.innerFormStream;
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDStream InnerFormStream => this.innerFormStream;
 
   public virtual void SetInnterFormStream(global::DripSharp.PdfCarton.PdModel.Common.PDStream innerFormStream) {
     this.innerFormStream = innerFormStream;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDResources GetInnerFormResources() {
-    return this.innerFormResources;
+  public virtual global::DripSharp.PdfCarton.PdModel.PDResources InnerFormResources {
+    get => this.innerFormResources;
+    set => this.innerFormResources = value;
   }
 
-  public virtual void SetInnerFormResources(global::DripSharp.PdfCarton.PdModel.PDResources innerFormResources) {
-    this.innerFormResources = innerFormResources;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject InnerForm {
+    get => this.innerForm;
+    set => this.innerForm = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject GetInnerForm() {
-    return this.innerForm;
+  public virtual global::DripSharp.PdfCarton.Cos.COSName InnerFormName {
+    get => this.innerFormName;
+    set => this.innerFormName = value;
   }
 
-  public virtual void SetInnerForm(global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject innerForm) {
-    this.innerForm = innerForm;
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDStream ImageFormStream {
+    get => this.imageFormStream;
+    set => this.imageFormStream = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSName GetInnerFormName() {
-    return this.innerFormName;
+  public virtual global::DripSharp.PdfCarton.PdModel.PDResources ImageFormResources {
+    get => this.imageFormResources;
+    set => this.imageFormResources = value;
   }
 
-  public virtual void SetInnerFormName(global::DripSharp.PdfCarton.Cos.COSName innerFormName) {
-    this.innerFormName = innerFormName;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject ImageForm {
+    get => this.imageForm;
+    set => this.imageForm = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDStream GetImageFormStream() {
-    return this.imageFormStream;
+  public virtual global::DripSharp.PdfCarton.Cos.COSName ImageFormName {
+    get => this.imageFormName;
+    set => this.imageFormName = value;
   }
 
-  public virtual void SetImageFormStream(global::DripSharp.PdfCarton.PdModel.Common.PDStream imageFormStream) {
-    this.imageFormStream = imageFormStream;
+  public virtual global::DripSharp.PdfCarton.Cos.COSName ImageName {
+    get => this.imageName;
+    set => this.imageName = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDResources GetImageFormResources() {
-    return this.imageFormResources;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDocument VisualSignature {
+    get => this.visualSignature;
+    set => this.visualSignature = value;
   }
 
-  public virtual void SetImageFormResources(global::DripSharp.PdfCarton.PdModel.PDResources imageFormResources) {
-    this.imageFormResources = imageFormResources;
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> AcroFormFields {
+    get => this.acroFormFields;
+    set => this.acroFormFields = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject GetImageForm() {
-    return this.imageForm;
-  }
-
-  public virtual void SetImageForm(global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject imageForm) {
-    this.imageForm = imageForm;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSName GetImageFormName() {
-    return this.imageFormName;
-  }
-
-  public virtual void SetImageFormName(global::DripSharp.PdfCarton.Cos.COSName imageFormName) {
-    this.imageFormName = imageFormName;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSName GetImageName() {
-    return this.imageName;
-  }
-
-  public virtual void SetImageName(global::DripSharp.PdfCarton.Cos.COSName imageName) {
-    this.imageName = imageName;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSDocument GetVisualSignature() {
-    return this.visualSignature;
-  }
-
-  public virtual void SetVisualSignature(global::DripSharp.PdfCarton.Cos.COSDocument visualSignature) {
-    this.visualSignature = visualSignature;
-  }
-
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> GetAcroFormFields() {
-    return this.acroFormFields;
-  }
-
-  public virtual void SetAcroFormFields(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> acroFormFields) {
-    this.acroFormFields = acroFormFields;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetWidgetDictionary() {
-    return this.widgetDictionary;
-  }
-
-  public virtual void SetWidgetDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary widgetDictionary) {
-    this.widgetDictionary = widgetDictionary;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary WidgetDictionary {
+    get => this.widgetDictionary;
+    set => this.widgetDictionary = value;
   }
 }

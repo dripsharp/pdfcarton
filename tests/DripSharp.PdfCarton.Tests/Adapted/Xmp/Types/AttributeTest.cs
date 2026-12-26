@@ -13,18 +13,18 @@ public class AttributeTest {
       = new global::DripSharp.PdfCarton.Xmp.Types.Attribute(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       nsUri), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", localName),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", value));
-    global::DripSharp.Testing.JavaAssertions.Equal(nsUri, att.GetNamespace(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(localName, att.GetName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(value, att.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(nsUri, att.Namespace, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(localName, att.Name, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(value, att.Value, null);
     string nsUri2 = "nsUri2";
     string localName2 = "localName2";
     string value2 = "value2";
     att.SetNsURI(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", nsUri2));
-    att.SetName(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", localName2));
-    att.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", value2));
-    global::DripSharp.Testing.JavaAssertions.Equal(nsUri2, att.GetNamespace(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(localName2, att.GetName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(value2, att.GetValue(), null);
+    att.Name = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", localName2);
+    att.Value = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", value2);
+    global::DripSharp.Testing.JavaAssertions.Equal(nsUri2, att.Namespace, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(localName2, att.Name, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(value2, att.Value, null);
   }
 
   internal virtual void TestAttWithoutPrefix() {
@@ -35,14 +35,14 @@ public class AttributeTest {
       = new global::DripSharp.PdfCarton.Xmp.Types.Attribute(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       nsUri), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", localName),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", value));
-    global::DripSharp.Testing.JavaAssertions.Equal(nsUri, att.GetNamespace(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(localName, att.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(nsUri, att.Namespace, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(localName, att.Name, null);
     att
       = new global::DripSharp.PdfCarton.Xmp.Types.Attribute(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       nsUri), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", localName),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", value));
-    global::DripSharp.Testing.JavaAssertions.Equal(nsUri, att.GetNamespace(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(localName, att.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(nsUri, att.Namespace, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(localName, att.Name, null);
   }
 
   [Xunit.Fact]

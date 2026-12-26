@@ -8,40 +8,40 @@ public class ValidateXImage {
   public static void Validate(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage,
     int bpc, int width, int height, string format, string colorSpaceName) {
     global::DripSharp.Testing.JavaAssertions.NotNull(ximage, null);
-    global::DripSharp.PdfCarton.Cos.COSStream cosStream = ximage.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSStream cosStream = ximage.COSObject;
     global::DripSharp.Testing.JavaAssertions.NotNull(cosStream, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Xobject,
       cosStream.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Image,
       cosStream.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Subtype), null);
-    global::DripSharp.Testing.JavaAssertions.True((ximage.GetCOSObject().GetLength() > 0), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(bpc, ximage.GetBitsPerComponent(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(width, ximage.GetWidth(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(height, ximage.GetHeight(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(format, ximage.GetSuffix(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(colorSpaceName, ximage.GetColorSpace().GetName(),
+    global::DripSharp.Testing.JavaAssertions.True((ximage.COSObject.Length > 0), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(bpc, ximage.BitsPerComponent, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(width, ximage.Width, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(height, ximage.Height, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(format, ximage.Suffix, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(colorSpaceName, ximage.ColorSpace.Name,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(ximage.GetImage(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(ximage.GetWidth(),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(ximage.GetImage()), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(ximage.GetHeight(),
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(ximage.GetImage()), null);
-    global::DripSharp.PdfCarton.Drawing.Raster rawRaster = ximage.GetRawRaster();
+    global::DripSharp.Testing.JavaAssertions.NotNull(ximage.Image, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(ximage.Width,
+      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(ximage.Image), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(ximage.Height,
+      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(ximage.Image), null);
+    global::DripSharp.PdfCarton.Drawing.Raster rawRaster = ximage.RawRaster;
     global::DripSharp.Testing.JavaAssertions.NotNull(rawRaster, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(rawRaster.Width, ximage.GetWidth(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(rawRaster.Height, ximage.GetHeight(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(rawRaster.Width, ximage.Width, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(rawRaster.Height, ximage.Height, null);
     if (global::DripSharp.Runtime.JavaCompat.Equals(colorSpaceName, "ICCBased")) {
-      global::DripSharp.PdfCarton.Drawing.Bitmap rawImage = ximage.GetRawImage();
+      global::DripSharp.PdfCarton.Drawing.Bitmap rawImage = ximage.RawImage;
       global::DripSharp.Testing.JavaAssertions.NotNull(rawImage, null);
       global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(rawImage),
-        ximage.GetWidth(), null);
+        ximage.Width, null);
       global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(rawImage),
-        ximage.GetHeight(), null);
+        ximage.Height, null);
     }
     bool canEncode = true;
     bool writeOk;
     if ((global::DripSharp.Runtime.JavaCompat.Equals("jpg", format)
-      && (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(ximage.GetImage())
+      && (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(ximage.Image)
       == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB))) {
       global::DripSharp.PdfCarton.Imaging.ImageWriter writer
         = (global::DripSharp.PdfCarton.Imaging.ImageIO.GetImageWritersBySuffix(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -50,7 +50,7 @@ public class ValidateXImage {
       canEncode = true;
     }
     if (canEncode) {
-      writeOk = global::DripSharp.PdfCarton.Tests.Support.WriteImage(ximage.GetImage(),
+      writeOk = global::DripSharp.PdfCarton.Tests.Support.WriteImage(ximage.Image,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", format),
         new global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.NullOutputStream());
       global::DripSharp.Testing.JavaAssertions.True(writeOk, null);
@@ -104,18 +104,14 @@ public class ValidateXImage {
       }
     }
     global::DripSharp.Testing.JavaAssertions.Equal(1,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Count(document.GetPage(0).GetResources().GetXObjectNames()),
+      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Count(document.GetPage(0).Resources.XObjectNames),
       null);
-    global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+    document.Save(pdfFile);
     document.Dispose();
     document
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
     global::DripSharp.Testing.JavaAssertions.Equal(1,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Count(document.GetPage(0).GetResources().GetXObjectNames()),
+      global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Count(document.GetPage(0).Resources.XObjectNames),
       null);
     new global::DripSharp.PdfCarton.Rendering.PDFRenderer(document).RenderImage(0);
     document.Dispose();
@@ -163,7 +159,7 @@ public class ValidateXImage {
     if (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).ColorSpace.IsSrgb) {
       return image;
     }
-    if ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer().DataType
+    if ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).DataBuffer.DataType
       == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_USHORT)) {
       int width = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
       bool hasAlpha = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).HasAlpha;

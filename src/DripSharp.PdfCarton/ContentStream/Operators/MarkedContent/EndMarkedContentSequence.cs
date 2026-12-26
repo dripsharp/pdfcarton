@@ -17,12 +17,10 @@ public class EndMarkedContentSequence
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
-    this.GetContext().EndMarkedContentSequence();
+    this.Context.EndMarkedContentSequence();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.EndMarkedContent;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.EndMarkedContent;
 
   static EndMarkedContentSequence() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

@@ -87,9 +87,7 @@ public sealed class FilterFactory {
     return filter;
   }
 
-  internal global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Filters.Filter> GetAllFilters() {
-    return this.filters.Values;
-  }
+  internal global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Filters.Filter> AllFilters => this.filters.Values;
 
   static FilterFactory() {
     Instance = new global::DripSharp.PdfCarton.Filters.FilterFactory();

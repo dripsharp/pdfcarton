@@ -144,17 +144,17 @@ public class PDFStreamParserTest {
       global::DripSharp.Runtime.JavaCompat.CollectionCount(tokens), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImageData,
       ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-      0)!)).GetName(), null);
+      0)!)).Name, null);
     global::DripSharp.Testing.JavaAssertions.Equal(imageDataString.Length,
       ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-      0)!)).GetImageData().Length, null);
+      0)!)).ImageData.Length, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.StringGetBytes(imageDataString,
       global::System.Text.Encoding.UTF8),
       ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-      0)!)).GetImageData(), null);
+      0)!)).ImageData, null);
     global::DripSharp.Testing.JavaAssertions.Equal(opName,
       ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-      1)!)).GetName(), null);
+      1)!)).Name, null);
   }
 
   private void TestInlineImage1op(string s, string imageDataString) {
@@ -164,14 +164,14 @@ public class PDFStreamParserTest {
       global::DripSharp.Runtime.JavaCompat.CollectionCount(tokens), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImageData,
       ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-      0)!)).GetName(), null);
+      0)!)).Name, null);
     global::DripSharp.Testing.JavaAssertions.Equal(imageDataString.Length,
       ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-      0)!)).GetImageData().Length, null);
+      0)!)).ImageData.Length, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.StringGetBytes(imageDataString,
       global::System.Text.Encoding.UTF8),
       ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-      0)!)).GetImageData(), null);
+      0)!)).ImageData, null);
   }
 
   private global::System.Collections.Generic.IList<object> ParseTokenString(string s) {

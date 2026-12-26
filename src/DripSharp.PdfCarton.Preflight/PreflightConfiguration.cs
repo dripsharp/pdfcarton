@@ -119,9 +119,7 @@ public class PreflightConfiguration {
     return configuration;
   }
 
-  public virtual global::System.Collections.Generic.ICollection<string> GetProcessNames() {
-    return global::DripSharp.Runtime.JavaCompat.MapKeySet(this.processes);
-  }
+  public virtual global::System.Collections.Generic.ICollection<string> ProcessNames => global::DripSharp.Runtime.JavaCompat.MapKeySet(this.processes);
 
   public virtual global::DripSharp.PdfCarton.Preflight.Process.ValidationProcess GetInstanceOfProcess(string processName) {
     global::System.Type clazz = default!;
@@ -158,9 +156,7 @@ public class PreflightConfiguration {
     global::DripSharp.Runtime.JavaCompat.MapRemove(this.processes, processName);
   }
 
-  public virtual global::System.Collections.Generic.ICollection<string> GetPageValidationProcessNames() {
-    return global::DripSharp.Runtime.JavaCompat.MapKeySet(this.innerProcesses);
-  }
+  public virtual global::System.Collections.Generic.ICollection<string> PageValidationProcessNames => global::DripSharp.Runtime.JavaCompat.MapKeySet(this.innerProcesses);
 
   public virtual void ReplacePageProcess(string processName, global::System.Type process) {
     if ((process == default!)) {
@@ -174,51 +170,33 @@ public class PreflightConfiguration {
     global::DripSharp.Runtime.JavaCompat.MapRemove(this.innerProcesses, processName);
   }
 
-  public virtual bool IsErrorOnMissingProcess() {
-    return this.errorOnMissingProcess;
+  public virtual bool IsErrorOnMissingProcess {
+    get => this.errorOnMissingProcess;
+    set => this.errorOnMissingProcess = value;
   }
 
-  public virtual void SetErrorOnMissingProcess(bool errorOnMissingProcess) {
-    this.errorOnMissingProcess = errorOnMissingProcess;
+  public virtual bool IsLazyValidation {
+    get => this.lazyValidation;
+    set => this.lazyValidation = value;
   }
 
-  public virtual bool IsLazyValidation() {
-    return this.lazyValidation;
+  public virtual global::DripSharp.PdfCarton.Preflight.Annotations.AnnotationValidatorFactory AnnotFact {
+    get => this.annotFact;
+    set => this.annotFact = value;
   }
 
-  public virtual void SetLazyValidation(bool lazyValidation) {
-    this.lazyValidation = lazyValidation;
+  public virtual global::DripSharp.PdfCarton.Preflight.Actions.ActionManagerFactory ActionFact {
+    get => this.actionFact;
+    set => this.actionFact = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.Preflight.Annotations.AnnotationValidatorFactory GetAnnotFact() {
-    return this.annotFact;
+  public virtual global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory ColorSpaceHelperFact {
+    get => this.colorSpaceHelperFact;
+    set => this.colorSpaceHelperFact = value;
   }
 
-  public virtual void SetAnnotFact(global::DripSharp.PdfCarton.Preflight.Annotations.AnnotationValidatorFactory annotFact) {
-    this.annotFact = annotFact;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Preflight.Actions.ActionManagerFactory GetActionFact() {
-    return this.actionFact;
-  }
-
-  public virtual void SetActionFact(global::DripSharp.PdfCarton.Preflight.Actions.ActionManagerFactory actionFact) {
-    this.actionFact = actionFact;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory GetColorSpaceHelperFact() {
-    return this.colorSpaceHelperFact;
-  }
-
-  public virtual void SetColorSpaceHelperFact(global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory colorSpaceHelperFact) {
-    this.colorSpaceHelperFact = colorSpaceHelperFact;
-  }
-
-  public virtual int GetMaxErrors() {
-    return this.maxErrors;
-  }
-
-  public virtual void SetMaxErrors(int maxErrors) {
-    this.maxErrors = maxErrors;
+  public virtual int MaxErrors {
+    get => this.maxErrors;
+    set => this.maxErrors = value;
   }
 }

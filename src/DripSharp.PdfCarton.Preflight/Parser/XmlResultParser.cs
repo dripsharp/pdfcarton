@@ -9,24 +9,12 @@
 namespace DripSharp.PdfCarton.Preflight.Parser;
 
 public class XmlResultParser {
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public virtual global::System.Xml.XmlElement Validate(global::System.IO.FileInfo file) {
-    return __JavaFile_Validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
-  }
-
-  internal global::System.Xml.XmlElement __JavaFile_Validate(global::DripSharp.Runtime.JavaFile file) {
     return this.Validate(file, file.Name);
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public virtual global::System.Xml.XmlElement Validate(global::System.Xml.XmlDocument rdocument,
     global::System.IO.FileInfo file) {
-    return __JavaFile_Validate(rdocument,
-      global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
-  }
-
-  internal global::System.Xml.XmlElement __JavaFile_Validate(global::System.Xml.XmlDocument rdocument,
-    global::DripSharp.Runtime.JavaFile file) {
     return this.Validate(rdocument, file, file.Name);
   }
 
@@ -42,21 +30,19 @@ public class XmlResultParser {
 
   private global::System.Xml.XmlElement Validate(global::System.Xml.XmlDocument rdocument,
     global::DripSharp.Runtime.JavaFile file, string name) {
-    string pdfType = global::DripSharp.PdfCarton.Preflight.Format.PdfA1b.GetFname();
+    string pdfType = global::DripSharp.PdfCarton.Preflight.Format.PdfA1b.Fname;
     global::DripSharp.PdfCarton.Preflight.ValidationResult result;
     long before = global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     try {
       result
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Preflight.ValidationResult>(typeof(global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser),
-        "Validate", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        = global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser.Validate(file);
     } catch (global::System.Exception e) when (e is not global::System.TypeInitializationException) {
       long after__96_18 = global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
       return this.GenerateFailureResponse(rdocument, name, unchecked((after__96_18 - before)),
         pdfType, e);
     }
     long after__100_14 = global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-    if (result.IsValid()) {
+    if (result.IsValid) {
       global::System.Xml.XmlElement preflight__103_21 = this.GenerateResponseSkeleton(rdocument,
         name, unchecked((after__100_14 - before)));
       global::System.Xml.XmlElement valid = rdocument.CreateElement("isValid");
@@ -81,7 +67,7 @@ public class XmlResultParser {
     preflight.AppendChild(valid);
     global::System.Xml.XmlElement errors = rdocument.CreateElement("errors");
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError,
-      int> cleaned = this.CleanErrorList(result.GetErrorsList());
+      int> cleaned = this.CleanErrorList(result.ErrorsList);
     preflight.AppendChild(errors);
     int totalCount = 0;
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError,
@@ -93,14 +79,14 @@ public class XmlResultParser {
       totalCount += count;
       global::System.Xml.XmlElement code = rdocument.CreateElement("code");
       global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError ve = entry.Key;
-      code.InnerText = ve.GetErrorCode();
+      code.InnerText = ve.ErrorCode;
       error.AppendChild(code);
       global::System.Xml.XmlElement detail = rdocument.CreateElement("details");
-      detail.InnerText = ve.GetDetails();
+      detail.InnerText = ve.Details;
       error.AppendChild(detail);
-      if ((ve.GetPageNumber() != default!)) {
+      if ((ve.PageNumber != default!)) {
         global::System.Xml.XmlElement page = rdocument.CreateElement("page");
-        page.InnerText = global::DripSharp.Runtime.JavaCompat.StringValueOf(ve.GetPageNumber());
+        page.InnerText = global::DripSharp.Runtime.JavaCompat.StringValueOf(ve.PageNumber);
         error.AppendChild(page);
       }
       errors.AppendChild(error);

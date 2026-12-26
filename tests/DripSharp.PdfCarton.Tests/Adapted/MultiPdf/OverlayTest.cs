@@ -22,10 +22,8 @@ public class OverlayTest {
 
   internal virtual void TestRotatedOverlaysMap() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument baseDocument__73_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.IN_DIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "OverlayTestBaseRot0.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.IN_DIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "OverlayTestBaseRot0.pdf")));
       global::System.Exception __dripsharpPrimary_73_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocument doc
@@ -35,11 +33,9 @@ public class OverlayTest {
           for (int p = 0; (p < 4); ++p) {
             doc.ImportPage(baseDocument__73_25.GetPage(0));
           }
-          global::DripSharp.Runtime.JavaFileBridge.Call(doc, "Save",
-            new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-            new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
+          doc.Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
               global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              "OverlayTestBaseRot0_4Pages.pdf")) });
+              "OverlayTestBaseRot0_4Pages.pdf")));
         } catch (global::System.Exception __dripsharpCaught_74_25_0) {
           __dripsharpPrimary_74_25_0 = __dripsharpCaught_74_25_0;
           throw;
@@ -55,11 +51,9 @@ public class OverlayTest {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument baseDocument__84_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "OverlayTestBaseRot0_4Pages.pdf")) });
+          "OverlayTestBaseRot0_4Pages.pdf")));
       global::System.Exception __dripsharpPrimary_84_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.MultiPdf.Overlay overlay
@@ -89,26 +83,22 @@ public class OverlayTest {
             try {
               global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.PDDocument> documentList
                 = new global::DripSharp.PdfCarton.MultiPdf.Splitter().Split(overlayedResultPDF);
-              global::DripSharp.Runtime.JavaFileBridge.Call(global::DripSharp.Runtime.JavaCompat.ListGet(documentList,
-                0), "Save", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-                new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
+              global::DripSharp.Runtime.JavaCompat.ListGet(documentList,
+                0).Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
                   global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                  "Overlayed-with-rot0.pdf")) });
-              global::DripSharp.Runtime.JavaFileBridge.Call(global::DripSharp.Runtime.JavaCompat.ListGet(documentList,
-                1), "Save", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-                new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
+                  "Overlayed-with-rot0.pdf")));
+              global::DripSharp.Runtime.JavaCompat.ListGet(documentList,
+                1).Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
                   global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                  "Overlayed-with-rot90.pdf")) });
-              global::DripSharp.Runtime.JavaFileBridge.Call(global::DripSharp.Runtime.JavaCompat.ListGet(documentList,
-                2), "Save", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-                new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
+                  "Overlayed-with-rot90.pdf")));
+              global::DripSharp.Runtime.JavaCompat.ListGet(documentList,
+                2).Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
                   global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                  "Overlayed-with-rot180.pdf")) });
-              global::DripSharp.Runtime.JavaFileBridge.Call(global::DripSharp.Runtime.JavaCompat.ListGet(documentList,
-                3), "Save", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-                new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
+                  "Overlayed-with-rot180.pdf")));
+              global::DripSharp.Runtime.JavaCompat.ListGet(documentList,
+                3).Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
                   global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                  "Overlayed-with-rot270.pdf")) });
+                  "Overlayed-with-rot270.pdf")));
               this.CheckIdenticalRendering(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.IN_DIR,
                 global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
                 "Overlayed-with-rot0.pdf")),
@@ -165,12 +155,12 @@ public class OverlayTest {
         = new global::DripSharp.PdfCarton.MultiPdf.Overlay();
       global::System.Exception __dripsharpPrimary_118_22_0 = null!;
       try {
-        overlay.SetInputFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        overlay.InputFile = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.IN_DIR,
-          "/PDFBOX-6049-Source.pdf")));
-        overlay.SetDefaultOverlayFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "/PDFBOX-6049-Source.pdf"));
+        overlay.DefaultOverlayFile = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.IN_DIR,
-          "/PDFBOX-6049-Overlay.pdf")));
+          "/PDFBOX-6049-Overlay.pdf"));
         overlay.SetOverlayPosition(global::DripSharp.PdfCarton.MultiPdf.Overlay.Position.Foreground);
         overlay.SetAdjustRotation(true); {
           global::DripSharp.PdfCarton.PdModel.PDDocument resultDoc
@@ -206,10 +196,8 @@ public class OverlayTest {
 
   private void TestRotatedOverlay(int rotation) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument baseDocument
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.IN_DIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "OverlayTestBaseRot0.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.IN_DIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "OverlayTestBaseRot0.pdf")));
       global::System.Exception __dripsharpPrimary_136_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.MultiPdf.Overlay overlay
@@ -218,12 +206,10 @@ public class OverlayTest {
         try {
           overlay.SetInputPDF(baseDocument); {
             global::DripSharp.PdfCarton.PdModel.PDDocument overlayDocument
-              = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-              "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-              new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.IN_DIR,
+              = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.IN_DIR,
                 global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
                 global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("rot",
-                rotation), ".pdf"))) });
+                rotation), ".pdf"))));
             global::System.Exception __dripsharpPrimary_140_29_0 = null!;
             try {
               overlay.SetDefaultOverlayPDF(overlayDocument); {
@@ -232,12 +218,10 @@ public class OverlayTest {
                   string>());
                 global::System.Exception __dripsharpPrimary_143_33_0 = null!;
                 try {
-                  global::DripSharp.Runtime.JavaFileBridge.Call(overlayedResultPDF, "Save",
-                    new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-                    new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
+                  overlayedResultPDF.Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.OverlayTest.OUT_DIR,
                       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
                       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Overlayed-with-rot",
-                      rotation), ".pdf"))) });
+                      rotation), ".pdf"))));
                 } catch (global::System.Exception __dripsharpCaught_143_33_0) {
                   __dripsharpPrimary_143_33_0 = __dripsharpCaught_143_33_0;
                   throw;
@@ -284,20 +268,16 @@ public class OverlayTest {
   private void CheckIdenticalRendering(global::DripSharp.Runtime.JavaFile modelFile,
     global::DripSharp.Runtime.JavaFile resultFile) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument modelDocument
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)modelFile });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(modelFile);
       global::System.Exception __dripsharpPrimary_159_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocument resultDocument
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-          "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)resultFile });
+          = global::DripSharp.PdfCarton.Loader.LoadPDF(resultFile);
         global::System.Exception __dripsharpPrimary_160_25_0 = null!;
         try {
-          global::DripSharp.Testing.JavaAssertions.Equal(modelDocument.GetNumberOfPages(),
-            resultDocument.GetNumberOfPages(), null);
-          for (int page = 0; (page < modelDocument.GetNumberOfPages()); ++page) {
+          global::DripSharp.Testing.JavaAssertions.Equal(modelDocument.NumberOfPages,
+            resultDocument.NumberOfPages, null);
+          for (int page = 0; (page < modelDocument.NumberOfPages); ++page) {
             global::DripSharp.PdfCarton.Drawing.Bitmap modelImage
               = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(modelDocument).RenderImage(page);
             global::DripSharp.PdfCarton.Drawing.Bitmap resultImage
@@ -309,11 +289,11 @@ public class OverlayTest {
             global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(modelImage),
               global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(resultImage), null);
             global::DripSharp.PdfCarton.Drawing.DataBufferInt modelDataBuffer
-              = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(modelImage).GetDataBuffer()!);
+              = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(modelImage).DataBuffer!);
             global::DripSharp.PdfCarton.Drawing.DataBufferInt resultDataBuffer
-              = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(resultImage).GetDataBuffer()!);
-            global::DripSharp.Testing.JavaAssertions.Equal(modelDataBuffer.GetData(),
-              resultDataBuffer.GetData(), null);
+              = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(resultImage).DataBuffer!);
+            global::DripSharp.Testing.JavaAssertions.Equal(modelDataBuffer.Data,
+              resultDataBuffer.Data, null);
           }
         } catch (global::System.Exception __dripsharpCaught_160_25_0) {
           __dripsharpPrimary_160_25_0 = __dripsharpCaught_160_25_0;
@@ -345,7 +325,7 @@ public class OverlayTest {
           global::System.Exception __dripsharpPrimary_188_38_0 = null!;
           try {
             float fontHeight = 12;
-            float y = (page.GetMediaBox().GetHeight() - (fontHeight * 2));
+            float y = (page.MediaBox.Height - (fontHeight * 2));
             global::DripSharp.PdfCarton.PdModel.Font.PDFont font
               = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica);
             cs.SetFont(font, fontHeight);

@@ -22,14 +22,14 @@ public class PDIndexedTest {
       = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed.Create(baseColorspace, hival,
       lookupData);
     global::DripSharp.PdfCarton.Cos.COSArray indexedCOSArray
-      = (global::DripSharp.PdfCarton.Cos.COSArray)(pdIndexed.GetCOSObject()!);
+      = (global::DripSharp.PdfCarton.Cos.COSArray)(pdIndexed.COSObject!);
     global::DripSharp.Testing.JavaAssertions.Equal(hival,
       ((global::DripSharp.PdfCarton.Cos.COSNumber)(indexedCOSArray.GetObject(2)!)).IntValue(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "unexpected value for hival"));
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Indexed.GetName(),
-      pdIndexed.GetName(), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Indexed.Value,
+      pdIndexed.Name, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "unexpected value for name"));
-    global::DripSharp.Testing.JavaAssertions.Equal(baseColorspace, pdIndexed.GetBaseColorSpace(),
+    global::DripSharp.Testing.JavaAssertions.Equal(baseColorspace, pdIndexed.BaseColorSpace,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "unexpected value for base colorspace"));
     string lookupDataString
@@ -46,7 +46,7 @@ public class PDIndexedTest {
         global::DripSharp.PdfCarton.PdModel.PDResources resources
           = new global::DripSharp.PdfCarton.PdModel.PDResources();
         resources.Add(pdIndexed);
-        page.SetResources(resources);
+        page.Resources = resources;
         document.AddPage(page);
         global::DripSharp.Runtime.JavaByteArrayOutputStream baos
           = new global::DripSharp.Runtime.JavaByteArrayOutputStream();

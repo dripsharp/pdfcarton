@@ -36,7 +36,7 @@ public class FDFAnnotationLink : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnno
         if (((namedItem != default!) && (namedItem.Value != default!))) {
           global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI actionURI
             = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI();
-          actionURI.SetURI(namedItem.Value);
+          actionURI.URI = namedItem.Value;
           base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.A, actionURI);
         }
       }

@@ -39,23 +39,21 @@ public sealed class PDLineDashPattern : global::DripSharp.PdfCarton.PdModel.Comm
     this.phase = phase;
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    global::DripSharp.PdfCarton.Cos.COSArray cos = new global::DripSharp.PdfCarton.Cos.COSArray();
-    global::DripSharp.PdfCarton.Cos.COSArray patternArray
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    patternArray.SetFloatArray(this.array);
-    cos.Add(patternArray);
-    cos.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(this.phase)));
-    return cos;
+  public global::DripSharp.PdfCarton.Cos.COSBase COSObject {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray cos = new global::DripSharp.PdfCarton.Cos.COSArray();
+      global::DripSharp.PdfCarton.Cos.COSArray patternArray
+        = new global::DripSharp.PdfCarton.Cos.COSArray();
+      patternArray.SetFloatArray(this.array);
+      cos.Add(patternArray);
+      cos.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(this.phase)));
+      return cos;
+    }
   }
 
-  public int GetPhase() {
-    return this.phase;
-  }
+  public int Phase => this.phase;
 
-  public float[] GetDashArray() {
-    return global::DripSharp.Runtime.JavaCompat.Clone(this.array);
-  }
+  public float[] DashArray => global::DripSharp.Runtime.JavaCompat.Clone(this.array);
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("PDLineDashPattern{array=",

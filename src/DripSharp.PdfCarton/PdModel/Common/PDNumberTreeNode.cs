@@ -26,37 +26,37 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     this.valueType = valueClass;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.node;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.node;
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> GetKids() {
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> retval
-      = default!;
-    global::DripSharp.PdfCarton.Cos.COSArray kids
-      = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
-    if ((kids != default!)) {
-      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> pdObjects
-        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>(kids.Size());
-      for (int i = 0; (i < kids.Size()); i++) {
-        global::DripSharp.PdfCarton.Cos.COSBase @base = kids.GetObject(i);
-        global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode childNode;
-        if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-          childNode = this.CreateChildNode((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!));
-        } else {
-          global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode.LOG,
-            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Bad child node at position ",
-            i)));
-          childNode
-            = new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(this.valueType);
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> Kids {
+    get {
+      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> retval
+        = default!;
+      global::DripSharp.PdfCarton.Cos.COSArray kids
+        = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
+      if ((kids != default!)) {
+        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> pdObjects
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>(kids.Size());
+        for (int i = 0; (i < kids.Size()); i++) {
+          global::DripSharp.PdfCarton.Cos.COSBase @base = kids.GetObject(i);
+          global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode childNode;
+          if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
+            childNode = this.CreateChildNode((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!));
+          } else {
+            global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode.LOG,
+              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Bad child node at position ",
+              i)));
+            childNode
+              = new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(this.valueType);
+          }
+          global::DripSharp.Runtime.JavaCompat.Add(pdObjects, childNode);
         }
-        global::DripSharp.Runtime.JavaCompat.Add(pdObjects, childNode);
+        retval
+          = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>(pdObjects,
+          kids);
       }
-      retval
-        = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>(pdObjects,
-        kids);
+      return retval!;
     }
-    return retval!;
   }
 
   public virtual void SetKids(global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> kids) {
@@ -66,10 +66,10 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
       global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode lastKid
         = global::DripSharp.Runtime.JavaCompat.ListGet(kids,
         unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(kids) - 1)));
-      int? lowerLimit = firstKid.GetLowerLimit();
-      this.SetLowerLimit((int?)(lowerLimit));
-      int? upperLimit = lastKid.GetUpperLimit();
-      this.SetUpperLimit((int?)(upperLimit));
+      int? lowerLimit = firstKid.LowerLimit;
+      this.LowerLimit = (int?)(lowerLimit);
+      int? upperLimit = lastKid.UpperLimit;
+      this.UpperLimit = (int?)(upperLimit);
       this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Kids,
         new global::DripSharp.PdfCarton.Cos.COSArray(global::DripSharp.Runtime.JavaCompat.ToListValues<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>(kids)));
     } else {
@@ -93,21 +93,21 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSDictionary> searched) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::System.Collections.Generic.IDictionary<int,
-      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> numbers = this.GetNumbers();
+      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> numbers = this.Numbers;
     if ((numbers != default!)) {
       return global::DripSharp.Runtime.JavaCompat.MapGet(numbers, index);
     }
     object retval = default!;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> kids
-      = this.GetKids();
+      = this.Kids;
     if ((kids != default!)) {
       for (int i = 0; ((i < global::DripSharp.Runtime.JavaCompat.CollectionCount(kids)) && (retval!
         == default!)); i++) {
         global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode childNode
           = global::DripSharp.Runtime.JavaCompat.ListGet(kids, i);
-        if (((global::DripSharp.Runtime.JavaCompat.Unbox(childNode.GetLowerLimit()).CompareTo(global::DripSharp.Runtime.JavaCompat.Unbox(index))
+        if (((global::DripSharp.Runtime.JavaCompat.Unbox(childNode.LowerLimit).CompareTo(global::DripSharp.Runtime.JavaCompat.Unbox(index))
           <= 0)
-          && (global::DripSharp.Runtime.JavaCompat.Unbox(childNode.GetUpperLimit()).CompareTo(global::DripSharp.Runtime.JavaCompat.Unbox(index))
+          && (global::DripSharp.Runtime.JavaCompat.Unbox(childNode.UpperLimit).CompareTo(global::DripSharp.Runtime.JavaCompat.Unbox(index))
           >= 0) && searched.Add(childNode.node))) {
           retval = childNode.FindValue(index, searched);
         }
@@ -120,41 +120,75 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
   }
 
   public virtual global::System.Collections.Generic.IDictionary<int,
-    global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> GetNumbers() {
-    global::System.Collections.Generic.IDictionary<int,
-      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> indices = default!;
-    global::DripSharp.PdfCarton.Cos.COSArray numbersArray
-      = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Nums);
-    if ((numbersArray != default!)) {
-      int size = numbersArray.Size();
-      indices = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
-        global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>();
-      if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(size, 2) != 0)) {
-        global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode.LOG,
-          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Numbers array has odd size: ",
-          size)));
-      }
-      for (int i = 0; (unchecked((i + 1)) < size); i += 2) {
-        global::DripSharp.PdfCarton.Cos.COSBase @base = numbersArray.GetObject(i);
-        if (!((@base is global::DripSharp.PdfCarton.Cos.COSInteger))) {
-          global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode.LOG,
-            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("page labels ignored, index ",
-            i), " should be a number, but is "), @base)));
-          return default!;
+    global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> Numbers {
+    get {
+      global::System.Collections.Generic.IDictionary<int,
+        global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> indices = default!;
+      global::DripSharp.PdfCarton.Cos.COSArray numbersArray
+        = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Nums);
+      if ((numbersArray != default!)) {
+        int size = numbersArray.Size();
+        indices = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
+          global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>();
+        if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(size, 2) != 0)) {
+          global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode.LOG,
+            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Numbers array has odd size: ",
+            size)));
         }
-        global::DripSharp.PdfCarton.Cos.COSInteger key
-          = (global::DripSharp.PdfCarton.Cos.COSInteger)(@base!);
-        global::DripSharp.PdfCarton.Cos.COSBase cosValue = numbersArray.GetObject(unchecked((i
-          + 1)));
-        global::DripSharp.Runtime.JavaCompat.MapPut(indices!, key.IntValue(), ((cosValue
-          == default!) ? (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(default!)
-          : this.ConvertCOSToPD(cosValue)));
+        for (int i = 0; (unchecked((i + 1)) < size); i += 2) {
+          global::DripSharp.PdfCarton.Cos.COSBase @base = numbersArray.GetObject(i);
+          if (!((@base is global::DripSharp.PdfCarton.Cos.COSInteger))) {
+            global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode.LOG,
+              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("page labels ignored, index ",
+              i), " should be a number, but is "), @base)));
+            return default!;
+          }
+          global::DripSharp.PdfCarton.Cos.COSInteger key
+            = (global::DripSharp.PdfCarton.Cos.COSInteger)(@base!);
+          global::DripSharp.PdfCarton.Cos.COSBase cosValue = numbersArray.GetObject(unchecked((i
+            + 1)));
+          global::DripSharp.Runtime.JavaCompat.MapPut(indices!, key.IntValue(), ((cosValue
+            == default!) ? (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(default!)
+            : this.ConvertCOSToPD(cosValue)));
+        }
+        indices
+          = global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
+          global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(indices!));
       }
-      indices
-        = global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
-        global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(indices!));
+      return indices!;
     }
-    return indices!;
+    set {
+      if ((value == default!)) {
+        this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Nums,
+          (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)default!);
+        this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Limits,
+          (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)default!);
+      } else {
+        global::System.Collections.Generic.IList<int> keys
+          = new global::System.Collections.Generic.List<int>(global::DripSharp.Runtime.JavaCompat.MapKeySet(value));
+        global::DripSharp.Runtime.JavaCompat.SortList(keys);
+        global::DripSharp.PdfCarton.Cos.COSArray array
+          = new global::DripSharp.PdfCarton.Cos.COSArray();
+        foreach (int key in keys) {
+          array.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(key)));
+          global::DripSharp.PdfCarton.PdModel.Common.COSObjectable obj
+            = global::DripSharp.Runtime.JavaCompat.MapGet(value, key);
+          array.Add(((obj == default!)
+            ? (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(global::DripSharp.PdfCarton.Cos.COSNull.Null)
+            : obj));
+        }
+        int? lower = default!;
+        int? upper = default!;
+        if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(keys)) {
+          lower = global::DripSharp.Runtime.JavaCompat.ListGet(keys, 0);
+          upper = global::DripSharp.Runtime.JavaCompat.ListGet(keys,
+            unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(keys) - 1)));
+        }
+        this.UpperLimit = (int?)(upper!);
+        this.LowerLimit = (int?)(lower!);
+        this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Nums, array);
+      }
+    }
   }
 
   protected internal virtual global::DripSharp.PdfCarton.PdModel.Common.COSObjectable ConvertCOSToPD(global::DripSharp.PdfCarton.Cos.COSBase @base) {
@@ -171,89 +205,57 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     return new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(dic, this.valueType);
   }
 
-  public virtual void SetNumbers(global::System.Collections.Generic.IDictionary<int,
-    global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> numbers) {
-    if ((numbers == default!)) {
-      this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Nums,
-        (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)default!);
-      this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Limits,
-        (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)default!);
-    } else {
-      global::System.Collections.Generic.IList<int> keys
-        = new global::System.Collections.Generic.List<int>(global::DripSharp.Runtime.JavaCompat.MapKeySet(numbers));
-      global::DripSharp.Runtime.JavaCompat.SortList(keys);
-      global::DripSharp.PdfCarton.Cos.COSArray array
-        = new global::DripSharp.PdfCarton.Cos.COSArray();
-      foreach (int key in keys) {
-        array.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(key)));
-        global::DripSharp.PdfCarton.PdModel.Common.COSObjectable obj
-          = global::DripSharp.Runtime.JavaCompat.MapGet(numbers, key);
-        array.Add(((obj == default!)
-          ? (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(global::DripSharp.PdfCarton.Cos.COSNull.Null)
-          : obj));
+  public virtual int? UpperLimit {
+    get {
+      int? retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSArray arr
+        = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
+      if (((arr != default!) && (arr.Get(1) != default!))) {
+        retval = arr.GetInt(1);
       }
-      int? lower = default!;
-      int? upper = default!;
-      if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(keys)) {
-        lower = global::DripSharp.Runtime.JavaCompat.ListGet(keys, 0);
-        upper = global::DripSharp.Runtime.JavaCompat.ListGet(keys,
-          unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(keys) - 1)));
+      return retval!;
+    }
+    private set {
+      global::DripSharp.PdfCarton.Cos.COSArray arr
+        = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
+      if ((arr == default!)) {
+        arr = new global::DripSharp.PdfCarton.Cos.COSArray();
+        arr.Add((global::DripSharp.PdfCarton.Cos.COSBase)default!);
+        arr.Add((global::DripSharp.PdfCarton.Cos.COSBase)default!);
+        this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Limits, arr);
       }
-      this.SetUpperLimit((int?)(upper!));
-      this.SetLowerLimit((int?)(lower!));
-      this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Nums, array);
+      if ((value != default!)) {
+        arr.SetInt(1, (int)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
+      } else {
+        arr.Set(1, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
+      }
     }
   }
 
-  public virtual int? GetUpperLimit() {
-    int? retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSArray arr
-      = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
-    if (((arr != default!) && (arr.Get(1) != default!))) {
-      retval = arr.GetInt(1);
+  public virtual int? LowerLimit {
+    get {
+      int? retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSArray arr
+        = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
+      if (((arr != default!) && (arr.Get(0) != default!))) {
+        retval = arr.GetInt(0);
+      }
+      return retval!;
     }
-    return retval!;
-  }
-
-  private void SetUpperLimit(int? upper) {
-    global::DripSharp.PdfCarton.Cos.COSArray arr
-      = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
-    if ((arr == default!)) {
-      arr = new global::DripSharp.PdfCarton.Cos.COSArray();
-      arr.Add((global::DripSharp.PdfCarton.Cos.COSBase)default!);
-      arr.Add((global::DripSharp.PdfCarton.Cos.COSBase)default!);
-      this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Limits, arr);
-    }
-    if ((upper != default!)) {
-      arr.SetInt(1, (int)(global::DripSharp.Runtime.JavaCompat.Unbox(upper)));
-    } else {
-      arr.Set(1, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
-    }
-  }
-
-  public virtual int? GetLowerLimit() {
-    int? retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSArray arr
-      = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
-    if (((arr != default!) && (arr.Get(0) != default!))) {
-      retval = arr.GetInt(0);
-    }
-    return retval!;
-  }
-
-  private void SetLowerLimit(int? lower) {
-    global::DripSharp.PdfCarton.Cos.COSArray arr
-      = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
-    if ((arr == default!)) {
-      arr = new global::DripSharp.PdfCarton.Cos.COSArray();
-      arr.Add((global::DripSharp.PdfCarton.Cos.COSBase)default!);
-      arr.Add((global::DripSharp.PdfCarton.Cos.COSBase)default!);
-      this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Limits, arr);
-    }
-    if ((lower != default!)) {
-      arr.SetInt(0, (int)(global::DripSharp.Runtime.JavaCompat.Unbox(lower)));
-    } else {
-      arr.Set(0, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
+    private set {
+      global::DripSharp.PdfCarton.Cos.COSArray arr
+        = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Limits);
+      if ((arr == default!)) {
+        arr = new global::DripSharp.PdfCarton.Cos.COSArray();
+        arr.Add((global::DripSharp.PdfCarton.Cos.COSBase)default!);
+        arr.Add((global::DripSharp.PdfCarton.Cos.COSBase)default!);
+        this.node.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Limits, arr);
+      }
+      if ((value != default!)) {
+        arr.SetInt(0, (int)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
+      } else {
+        arr.Set(0, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
+      }
     }
   }
 
@@ -261,6 +263,5 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDNumberTreeNode));
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

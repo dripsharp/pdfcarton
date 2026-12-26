@@ -44,12 +44,11 @@ public sealed class RgbColor : IPaint, IEquatable<RgbColor>
         ColorModel colorModel, SKRectI deviceBounds, SKRect userBounds, SKMatrix transform,
         RenderingHints hints) => new SolidPaintContext(Value);
 
-    public int GetTransparency() =>
-        Alpha == byte.MaxValue
-            ? Transparency.OPAQUE
+    public int Transparency => Alpha == byte.MaxValue
+            ? Drawing.Transparency.OPAQUE
             : Alpha == 0
-                ? Transparency.BITMASK
-                : Transparency.TRANSLUCENT;
+                ? Drawing.Transparency.BITMASK
+                : Drawing.Transparency.TRANSLUCENT;
 
     public bool Equals(RgbColor? other) =>
         other is not null && Value == other.Value;
@@ -73,7 +72,7 @@ public sealed class RgbColor : IPaint, IEquatable<RgbColor>
 
         internal SolidPaintContext(SKColor color) => argb = unchecked((int)(uint)color);
 
-        public ColorModel GetColorModel() => colorModel;
+        public ColorModel ColorModel => colorModel;
 
         public Raster GetRaster(int x, int y, int width, int height)
         {

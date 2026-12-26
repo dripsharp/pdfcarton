@@ -12,13 +12,13 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "exif")]
 public class DeviceSettingsType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Columns = "Columns";
+  public const string ColumnsKey = "Columns";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Rows = "Rows";
+  public const string RowsKey = "Rows";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Seq")]
-  public const string Settings = "Settings";
+  public const string SettingsKey = "Settings";
 
   public DeviceSettingsType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 

@@ -70,7 +70,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   private global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AnnotationFilter annotationFilter;
 
   public PageDrawer(global::DripSharp.PdfCarton.Rendering.PageDrawerParameters parameters)
-  : base(parameters.GetPage()) {
+  : base(parameters.Page) {
     this.flipTG = false;
     this.clipWindingRule = unchecked(-1);
     this.linePath = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
@@ -88,33 +88,24 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
       => true);
 
-    this.renderer = parameters.GetRenderer();
-    this.subsamplingAllowed = parameters.IsSubsamplingAllowed();
-    this.destination = parameters.GetDestination();
-    this.renderingHints = parameters.GetRenderingHints();
+    this.renderer = parameters.Renderer;
+    this.subsamplingAllowed = parameters.IsSubsamplingAllowed;
+    this.destination = parameters.Destination;
+    this.renderingHints = parameters.RenderingHints;
     this.imageDownscalingOptimizationThreshold
-      = parameters.GetImageDownscalingOptimizationThreshold();
+      = parameters.ImageDownscalingOptimizationThreshold;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AnnotationFilter GetAnnotationFilter() {
-    return this.annotationFilter;
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AnnotationFilter AnnotationFilter {
+    get => this.annotationFilter;
+    set => this.annotationFilter = value;
   }
 
-  public virtual void SetAnnotationFilter(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AnnotationFilter annotationFilter) {
-    this.annotationFilter = annotationFilter;
-  }
+  public global::DripSharp.PdfCarton.Rendering.PDFRenderer Renderer => this.renderer;
 
-  public global::DripSharp.PdfCarton.Rendering.PDFRenderer GetRenderer() {
-    return this.renderer;
-  }
+  protected internal global::DripSharp.PdfCarton.Drawing.Graphics2D Graphics => this.graphics;
 
-  protected internal global::DripSharp.PdfCarton.Drawing.Graphics2D GetGraphics() {
-    return this.graphics;
-  }
-
-  protected internal global::DripSharp.PdfCarton.Drawing.Path2D GetLinePath() {
-    return this.linePath;
-  }
+  protected internal global::DripSharp.PdfCarton.Drawing.Path2D LinePath => this.linePath;
 
   private void SetRenderingHints() {
     this.graphics.AddRenderingHints(global::DripSharp.Runtime.JavaCompat.CastDictionary<object,
@@ -126,20 +117,20 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     using global::DripSharp.PdfCarton.PageBudget.Scope budget
       = global::DripSharp.PdfCarton.PageBudget.Begin();
     this.graphics = g;
-    this.xform = this.graphics.GetTransform();
+    this.xform = this.graphics.Transform;
     global::DripSharp.PdfCarton.Util.Matrix m
       = new global::DripSharp.PdfCarton.Util.Matrix(this.xform);
-    this.xformScalingFactorX = global::System.Math.Abs(m.GetScalingFactorX());
-    this.xformScalingFactorY = global::System.Math.Abs(m.GetScalingFactorY());
-    this.initialClip = this.graphics.GetClip();
+    this.xformScalingFactorX = global::System.Math.Abs(m.ScalingFactorX);
+    this.xformScalingFactorY = global::System.Math.Abs(m.ScalingFactorY);
+    this.initialClip = this.graphics.Clip;
     this.pageSize = pageSize;
     this.SetRenderingHints();
-    this.graphics.Translate((double)(0), (double)(pageSize.GetHeight()));
+    this.graphics.Translate((double)(0), (double)(pageSize.Height));
     this.graphics.Scale((double)(1), (double)(unchecked(-1)));
-    this.graphics.Translate((double)(-(pageSize.GetLowerLeftX())),
-      (double)(-(pageSize.GetLowerLeftY())));
-    this.ProcessPage(this.GetPage());
-    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation in this.GetPage().GetAnnotations(this.annotationFilter)) {
+    this.graphics.Translate((double)(-(pageSize.LowerLeftX)),
+      (double)(-(pageSize.LowerLeftY)));
+    this.ProcessPage(this.Page);
+    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation in this.Page.GetAnnotations(this.annotationFilter)) {
       global::DripSharp.PdfCarton.PageBudget.Check();
       this.ShowAnnotation(annotation);
     }
@@ -181,7 +172,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   protected internal virtual global::DripSharp.PdfCarton.Drawing.IPaint GetPaint(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-      = color.GetColorSpace();
+      = color.ColorSpace;
     if ((colorSpace == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Rendering.PageDrawer.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("colorSpace is null, will be rendered as transparency"));
@@ -189,11 +180,11 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     } else {
       if (((colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation)
         && global::DripSharp.Runtime.JavaCompat.Equals("None",
-        ((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation)(colorSpace!)).GetColorantName()))) {
+        ((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation)(colorSpace!)).ColorantName))) {
         return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ColorFromComponents(0, 0, 0, 0);
       } else {
         if (!((colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern))) {
-          float[] rgb = colorSpace.ToRGB(color.GetComponents());
+          float[] rgb = colorSpace.ToRGB(color.Components);
           return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ColorFromFractions(this.ClampColor(rgb[0]),
             this.ClampColor(rgb[1]), this.ClampColor(rgb[2]));
         } else {
@@ -204,27 +195,27 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
           if ((pattern is global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern)) {
             global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern tilingPattern
               = (global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern)(pattern!);
-            if ((tilingPattern.GetPaintType()
+            if ((tilingPattern.PaintType
               == global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern.PaintColored)) {
               return this.tilingPaintFactory.Create(tilingPattern,
                 (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace)default!,
                 (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor)default!, this.xform);
             } else {
               return this.tilingPaintFactory.Create(tilingPattern,
-                patternSpace.GetUnderlyingColorSpace(), color, this.xform);
+                patternSpace.UnderlyingColorSpace, color, this.xform);
             }
           } else {
             global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDShadingPattern shadingPattern
               = (global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDShadingPattern)(pattern!);
             global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shading
-              = shadingPattern.GetShading();
+              = shadingPattern.Shading;
             if ((shading == default!)) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Rendering.PageDrawer.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf("shadingPattern is null, will be filled with transparency"));
               return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ColorFromComponents(0, 0, 0, 0);
             }
-            return shading.ToPaint(global::DripSharp.PdfCarton.Util.Matrix.Concatenate(this.GetInitialMatrix(),
-              shadingPattern.GetMatrix()));
+            return shading.ToPaint(global::DripSharp.PdfCarton.Util.Matrix.Concatenate(this.InitialMatrix,
+              shadingPattern.Matrix));
           }
         }
       }
@@ -233,7 +224,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   protected internal void SetClip() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Drawing.Path2D> clippingPaths
-      = this.GetGraphicsState().GetCurrentClippingPaths();
+      = this.GraphicsState.CurrentClippingPaths;
     if ((clippingPaths != this.lastClips)) {
       this.TransferClip(this.graphics);
       if ((this.initialClip != default!)) {}
@@ -243,11 +234,11 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   protected internal virtual void TransferClip(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics) {
     global::DripSharp.PdfCarton.Drawing.Area clippingPath
-      = this.GetGraphicsState().GetCurrentClippingPath();
-    if (clippingPath.GetPathIterator((global::SkiaSharp.SKMatrix)default!).IsDone()) {
-      graphics.SetClip(new global::SkiaSharp.SKRectI());
+      = this.GraphicsState.GetCurrentClippingPath();
+    if (clippingPath.GetPathIterator((global::SkiaSharp.SKMatrix)default!).IsDone) {
+      graphics.Clip = new global::SkiaSharp.SKRectI();
     } else {
-      graphics.SetClip(clippingPath);
+      graphics.Clip = clippingPath;
     }
   }
 
@@ -266,10 +257,10 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   private void EndTextClip() {
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState state
-      = this.GetGraphicsState();
+      = this.GraphicsState;
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode renderingMode
-      = state.GetTextState().GetRenderingMode();
-    if ((renderingMode.IsClip()
+      = state.TextState.RenderingMode;
+    if ((renderingMode.IsClip
       && !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.textClippings))) {
       global::DripSharp.PdfCarton.Drawing.Path2D path
         = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_NON_ZERO,
@@ -287,7 +278,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     global::DripSharp.PdfCarton.Util.Vector displacement) {
     global::SkiaSharp.SKMatrix at = textRenderingMatrix.CreateAffineTransform();
     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ConcatenateInPlace(ref at,
-      font.GetFontMatrix().CreateAffineTransform());
+      font.FontMatrix.CreateAffineTransform());
     global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont vectorFont
       = (global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont)(font!);
     global::DripSharp.PdfCarton.Rendering.GlyphCache cache
@@ -304,37 +295,37 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     global::DripSharp.PdfCarton.PdModel.Font.PDFont font, int code,
     global::DripSharp.PdfCarton.Util.Vector displacement, global::SkiaSharp.SKMatrix at) {
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState state
-      = this.GetGraphicsState();
+      = this.GraphicsState;
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode renderingMode
-      = state.GetTextState().GetRenderingMode();
+      = state.TextState.RenderingMode;
     if ((path != default!)) {
-      if ((((!(font.IsEmbedded()) && !(font.IsVertical())) && !(font.IsStandard14()))
+      if ((((!(font.IsEmbedded) && !(font.IsVertical)) && !(font.IsStandard14))
         && font.HasExplicitWidth(code))) {
         float fontWidth = font.GetWidthFromFont(code);
-        if ((((displacement.GetX() > 0) && (fontWidth > 0)) && (global::System.Math.Abs((fontWidth
-          - (displacement.GetX() * 1000))) > 1.0E-4D))) {
-          float pdfWidth = (displacement.GetX() * 1000);
+        if ((((displacement.X > 0) && (fontWidth > 0)) && (global::System.Math.Abs((fontWidth
+          - (displacement.X * 1000))) > 1.0E-4D))) {
+          float pdfWidth = (displacement.X * 1000);
           global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ScaleInPlace(ref at,
             (double)(((float)pdfWidth / (float)fontWidth)), (double)(1));
         }
       }
       object glyph = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateTransformedShape(at, path);
-      if (this.IsContentRendered()) {
-        if (renderingMode.IsFill()) {
-          this.graphics.SetComposite(state.GetNonStrokingJavaComposite());
-          this.graphics.SetPaint(this.GetNonStrokingPaint());
+      if (this.IsContentRendered) {
+        if (renderingMode.IsFill) {
+          this.graphics.Composite = state.NonStrokingJavaComposite;
+          this.graphics.Paint = this.NonStrokingPaint;
           this.SetClip();
           this.graphics.Fill(glyph);
         }
-        if (renderingMode.IsStroke()) {
-          this.graphics.SetComposite(state.GetStrokingJavaComposite());
-          this.graphics.SetPaint(this.GetStrokingPaint());
-          this.graphics.SetStroke(this.GetStroke());
+        if (renderingMode.IsStroke) {
+          this.graphics.Composite = state.StrokingJavaComposite;
+          this.graphics.Paint = this.StrokingPaint;
+          this.graphics.Stroke = this.Stroke;
           this.SetClip();
           this.graphics.Draw(glyph);
         }
       }
-      if (renderingMode.IsClip()) {
+      if (renderingMode.IsClip) {
         global::DripSharp.Runtime.JavaCompat.Add(this.textClippings, glyph);
       }
     }
@@ -344,9 +335,9 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     global::DripSharp.PdfCarton.PdModel.Font.PDType3Font font, int code,
     global::DripSharp.PdfCarton.Util.Vector displacement) {
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState state
-      = this.GetGraphicsState();
+      = this.GraphicsState;
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode renderingMode
-      = state.GetTextState().GetRenderingMode();
+      = state.TextState.RenderingMode;
     if ((global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Neither
       != renderingMode)) {
       base.ShowType3Glyph(textRenderingMatrix, font, code, displacement);
@@ -369,19 +360,19 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   private global::DripSharp.PdfCarton.Drawing.IPaint ApplySoftMaskToPaint(global::DripSharp.PdfCarton.Drawing.IPaint parentPaint,
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask softMask) {
-    if (((softMask == default!) || (softMask.GetGroup() == default!))) {
+    if (((softMask == default!) || (softMask.Group == default!))) {
       return parentPaint;
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor backdropColor = default!;
-    global::DripSharp.PdfCarton.Cos.COSName subType = softMask.GetSubType();
+    global::DripSharp.PdfCarton.Cos.COSName subType = softMask.SubType;
     global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDTransparencyGroup form
-      = softMask.GetGroup();
+      = softMask.Group;
     if (global::DripSharp.PdfCarton.Cos.COSName.Luminosity.Equals(subType)) {
-      global::DripSharp.PdfCarton.Cos.COSArray backdropColorArray = softMask.GetBackdropColor();
+      global::DripSharp.PdfCarton.Cos.COSArray backdropColorArray = softMask.BackdropColor;
       if ((backdropColorArray != default!)) {
         global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-          = form.GetGroup().GetColorSpace(form.GetResources());
-        if (((colorSpace != default!) && (colorSpace.GetNumberOfComponents()
+          = form.Group.GetColorSpace(form.Resources);
+        if (((colorSpace != default!) && (colorSpace.NumberOfComponents
           == backdropColorArray.Size()))) {
           backdropColor
             = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(backdropColorArray,
@@ -391,8 +382,8 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     }
     global::DripSharp.PdfCarton.Rendering.PageDrawer.TransparencyGroup transparencyGroup
       = new global::DripSharp.PdfCarton.Rendering.PageDrawer.TransparencyGroup(form, true,
-      softMask.GetInitialTransformationMatrix(), backdropColor!, this);
-    global::DripSharp.PdfCarton.Drawing.Bitmap image = transparencyGroup.GetImage();
+      softMask.InitialTransformationMatrix, backdropColor!, this);
+    global::DripSharp.PdfCarton.Drawing.Bitmap image = transparencyGroup.Image;
     if ((image == default!)) {
       return parentPaint;
     }
@@ -415,9 +406,9 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       }
     }
     gray = this.AdjustImage(gray);
-    global::SkiaSharp.SKRect tpgBounds = transparencyGroup.GetBounds();
+    global::SkiaSharp.SKRect tpgBounds = transparencyGroup.Bounds;
     return new global::DripSharp.PdfCarton.Rendering.SoftMask(parentPaint, gray, tpgBounds,
-      backdropColor!, softMask.GetTransferFunction());
+      backdropColor!, softMask.TransferFunction);
   }
 
   private global::DripSharp.PdfCarton.Drawing.Bitmap AdjustImage(global::DripSharp.PdfCarton.Drawing.Bitmap gray) {
@@ -451,18 +442,22 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     return transformedGray;
   }
 
-  private global::DripSharp.PdfCarton.Drawing.IPaint GetStrokingPaint() {
-    global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState graphicsState
-      = this.GetGraphicsState();
-    return this.ApplySoftMaskToPaint(this.GetPaint(graphicsState.GetStrokingColor()),
-      graphicsState.GetSoftMask());
+  private global::DripSharp.PdfCarton.Drawing.IPaint StrokingPaint {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState graphicsState
+        = this.GraphicsState;
+      return this.ApplySoftMaskToPaint(this.GetPaint(graphicsState.StrokingColor),
+        graphicsState.SoftMask);
+    }
   }
 
-  protected internal global::DripSharp.PdfCarton.Drawing.IPaint GetNonStrokingPaint() {
-    global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState graphicsState
-      = this.GetGraphicsState();
-    return this.ApplySoftMaskToPaint(this.GetPaint(graphicsState.GetNonStrokingColor()),
-      graphicsState.GetSoftMask());
+  protected internal global::DripSharp.PdfCarton.Drawing.IPaint NonStrokingPaint {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState graphicsState
+        = this.GraphicsState;
+      return this.ApplySoftMaskToPaint(this.GetPaint(graphicsState.NonStrokingColor),
+        graphicsState.SoftMask);
+    }
   }
 
   private global::DripSharp.PdfCarton.Drawing.Bitmap scaledImage = default!;
@@ -470,35 +465,37 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   private global::System.WeakReference<global::DripSharp.PdfCarton.Drawing.Bitmap> scaledImageSource
     = default!;
 
-  private global::DripSharp.PdfCarton.Drawing.IStroke GetStroke() {
-    global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState state
-      = this.GetGraphicsState();
-    float lineWidth = this.TransformWidth(state.GetLineWidth());
-    if ((lineWidth < 0.25D)) {
-      lineWidth = 0.25F;
+  private global::DripSharp.PdfCarton.Drawing.IStroke Stroke {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState state
+        = this.GraphicsState;
+      float lineWidth = this.TransformWidth(state.LineWidth);
+      if ((lineWidth < 0.25D)) {
+        lineWidth = 0.25F;
+      }
+      global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern dashPattern
+        = state.LineDashPattern;
+      float[] dashArray = dashPattern.DashArray;
+      if (this.IsAllZeroDash(dashArray)) {
+        return new global::DripSharp.PdfCarton.Drawing.StrokeAdapter((p)
+          => new global::DripSharp.PdfCarton.Drawing.Area());
+      }
+      float phaseStart = dashPattern.Phase;
+      dashArray = this.GetDashArray(dashPattern);
+      phaseStart = this.TransformWidth(phaseStart);
+      int lineCap = global::System.Math.Min(2, global::System.Math.Max(0, state.LineCap));
+      int lineJoin = global::System.Math.Min(2, global::System.Math.Max(0, state.LineJoin));
+      float miterLimit = state.MiterLimit;
+      if ((miterLimit < 1)) {
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Rendering.PageDrawer.LOG,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Miter limit must be >= 1, value ",
+          miterLimit), " is ignored")));
+        miterLimit = 10;
+      }
+      phaseStart = global::System.Math.Min(phaseStart, (float)(short.MaxValue));
+      return new global::DripSharp.PdfCarton.Drawing.BasicStroke(lineWidth, lineCap, lineJoin, miterLimit,
+        dashArray, phaseStart);
     }
-    global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern dashPattern
-      = state.GetLineDashPattern();
-    float[] dashArray = dashPattern.GetDashArray();
-    if (this.IsAllZeroDash(dashArray)) {
-      return new global::DripSharp.PdfCarton.Drawing.StrokeAdapter((p)
-        => new global::DripSharp.PdfCarton.Drawing.Area());
-    }
-    float phaseStart = dashPattern.GetPhase();
-    dashArray = this.GetDashArray(dashPattern);
-    phaseStart = this.TransformWidth(phaseStart);
-    int lineCap = global::System.Math.Min(2, global::System.Math.Max(0, state.GetLineCap()));
-    int lineJoin = global::System.Math.Min(2, global::System.Math.Max(0, state.GetLineJoin()));
-    float miterLimit = state.GetMiterLimit();
-    if ((miterLimit < 1)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Rendering.PageDrawer.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Miter limit must be >= 1, value ",
-        miterLimit), " is ignored")));
-      miterLimit = 10;
-    }
-    phaseStart = global::System.Math.Min(phaseStart, (float)(short.MaxValue));
-    return new global::DripSharp.PdfCarton.Drawing.BasicStroke(lineWidth, lineCap, lineJoin, miterLimit,
-      dashArray, phaseStart);
   }
 
   private bool IsAllZeroDash(float[] dashArray) {
@@ -514,7 +511,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   }
 
   private float[] GetDashArray(global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern dashPattern) {
-    float[] dashArray = dashPattern.GetDashArray();
+    float[] dashArray = dashPattern.DashArray;
     if ((dashArray.Length == 0)) {
       return default!;
     }
@@ -535,10 +532,10 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   }
 
   public override void StrokePath() {
-    if (this.IsContentRendered()) {
-      this.graphics.SetComposite(this.GetGraphicsState().GetStrokingJavaComposite());
-      this.graphics.SetPaint(this.GetStrokingPaint());
-      this.graphics.SetStroke(this.GetStroke());
+    if (this.IsContentRendered) {
+      this.graphics.Composite = this.GraphicsState.StrokingJavaComposite;
+      this.graphics.Paint = this.StrokingPaint;
+      this.graphics.Stroke = this.Stroke;
       this.SetClip();
       this.graphics.Draw(this.linePath);
     }
@@ -547,8 +544,8 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   public override void FillPath(int windingRule) {
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState graphicsState
-      = this.GetGraphicsState();
-    this.graphics.SetComposite(graphicsState.GetNonStrokingJavaComposite());
+      = this.GraphicsState;
+    this.graphics.Composite = graphicsState.NonStrokingJavaComposite;
     this.SetClip();
     global::DripSharp.PdfCarton.Drawing.PathHelpers.SetWindingRule(this.linePath, windingRule);
     global::SkiaSharp.SKRect bounds = this.linePath.Bounds;
@@ -559,22 +556,22 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
         global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
     }
     object shape;
-    if ((graphicsState.GetNonStrokingColorSpace() is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)) {
+    if ((graphicsState.NonStrokingColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)) {
       global::DripSharp.PdfCarton.Drawing.Area area
         = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(this.linePath);
-      object clip = this.graphics.GetClip();
+      object clip = this.graphics.Clip;
       if ((clip != default!)) {
         area.Intersect(global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(clip));
       }
-      this.IntersectShadingBBox(graphicsState.GetNonStrokingColor(), area);
+      this.IntersectShadingBBox(graphicsState.NonStrokingColor, area);
       shape = area;
     } else {
       shape = this.linePath;
     }
-    if ((this.IsContentRendered()
+    if ((this.IsContentRendered
       && !(global::DripSharp.PdfCarton.Drawing.PathHelpers.ShapePathIterator(shape,
-      (global::SkiaSharp.SKMatrix)default!).IsDone()))) {
-      this.graphics.SetPaint(this.GetNonStrokingPaint());
+      (global::SkiaSharp.SKMatrix)default!).IsDone))) {
+      this.graphics.Paint = this.NonStrokingPaint;
       this.graphics.Fill(shape);
     }
     global::DripSharp.PdfCarton.Drawing.PathHelpers.ResetPath(this.linePath);
@@ -585,19 +582,19 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   private void IntersectShadingBBox(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color,
     global::DripSharp.PdfCarton.Drawing.Area area) {
-    if ((color.GetColorSpace() is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)) {
+    if ((color.ColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-        = color.GetColorSpace();
+        = color.ColorSpace;
       global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern pat
         = ((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)(colorSpace!)).GetPattern(color);
       if ((pat is global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDShadingPattern)) {
         global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shading
-          = ((global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDShadingPattern)(pat!)).GetShading();
-        global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = shading.GetBBox();
+          = ((global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDShadingPattern)(pat!)).Shading;
+        global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = shading.BBox;
         if ((bbox != default!)) {
           global::DripSharp.PdfCarton.Util.Matrix m
-            = global::DripSharp.PdfCarton.Util.Matrix.Concatenate(this.GetInitialMatrix(),
-            pat.GetMatrix());
+            = global::DripSharp.PdfCarton.Util.Matrix.Concatenate(this.InitialMatrix,
+            pat.Matrix);
           global::DripSharp.PdfCarton.Drawing.Area bboxArea
             = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(bbox.Transform(m));
           area.Intersect(bboxArea);
@@ -614,7 +611,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     int count = 0;
     int[] xs = new int[4];
     int[] ys = new int[4];
-    while (!(iter.IsDone())) {
+    while (!(iter.IsDone)) {
       switch (iter.CurrentSegment(coords)) {
         case var __case_904_22_0 when __case_904_22_0
           == global::DripSharp.PdfCarton.Drawing.PathIterator.SEG_MOVETO:
@@ -668,8 +665,8 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       global::DripSharp.PdfCarton.Drawing.PathHelpers.SetWindingRule(this.linePath,
         this.clipWindingRule);
       if (!(global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(this.linePath,
-        (global::SkiaSharp.SKMatrix)default!).IsDone())) {
-        this.GetGraphicsState().IntersectClippingPath(this.AdjustClip(this.linePath));
+        (global::SkiaSharp.SKMatrix)default!).IsDone)) {
+        this.GraphicsState.IntersectClippingPath(this.AdjustClip(this.linePath));
       }
       this.lastClips = default!;
       this.clipWindingRule = unchecked(-1);
@@ -688,9 +685,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     global::DripSharp.PdfCarton.Drawing.PathHelpers.CurveTo(this.linePath, x1, y1, x2, y2, x3, y3);
   }
 
-  public override global::DripSharp.PdfCarton.Drawing.Point2D GetCurrentPoint() {
-    return global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(this.linePath);
-  }
+  public override global::DripSharp.PdfCarton.Drawing.Point2D CurrentPoint => global::DripSharp.PdfCarton.Drawing.PathHelpers.CurrentPoint(this.linePath);
 
   public override void ClosePath() {
     global::DripSharp.PdfCarton.Drawing.PathHelpers.Close(this.linePath);
@@ -701,7 +696,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   }
 
   private global::DripSharp.PdfCarton.Drawing.Path2D AdjustClip(global::DripSharp.PdfCarton.Drawing.Path2D linePath) {
-    global::SkiaSharp.SKMatrix tx = this.graphics.GetTransform();
+    global::SkiaSharp.SKMatrix tx = this.graphics.Transform;
     int type = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransformType(tx);
     if (((type & ~((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_TRANSLATION | global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_FLIP)))
       == 0)) {
@@ -744,40 +739,40 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   public override void DrawImage(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage pdImage) {
     if (((pdImage is global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)
-      && this.IsHiddenOCG(((global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)(pdImage!)).GetOptionalContent()))) {
+      && this.IsHiddenOCG(((global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)(pdImage!)).OptionalContent))) {
       return;
     }
-    if (!(this.IsContentRendered())) {
+    if (!(this.IsContentRendered)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState graphicsState
-      = this.GetGraphicsState();
-    global::DripSharp.PdfCarton.Util.Matrix ctm = graphicsState.GetCurrentTransformationMatrix();
+      = this.GraphicsState;
+    global::DripSharp.PdfCarton.Util.Matrix ctm = graphicsState.CurrentTransformationMatrix;
     global::SkiaSharp.SKMatrix at = ctm.CreateAffineTransform();
-    if (!(pdImage.GetInterpolate())) {
+    if (!(pdImage.Interpolate)) {
       global::DripSharp.PdfCarton.Drawing.Bitmap bim;
       if (this.subsamplingAllowed) {
         bim = pdImage.GetImage((global::SkiaSharp.SKRectI)default!, this.GetSubsampling(pdImage,
           at));
       } else {
-        bim = pdImage.GetImage();
+        bim = pdImage.Image;
       }
       bool isScaledUp = ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(bim)
-        <= global::System.Math.Abs(global::DripSharp.Runtime.JavaCompat.MathRoundFloat((ctm.GetScalingFactorX()
+        <= global::System.Math.Abs(global::DripSharp.Runtime.JavaCompat.MathRoundFloat((ctm.ScalingFactorX
         * this.xformScalingFactorX))))
         || (global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim)
-        <= global::System.Math.Abs(global::DripSharp.Runtime.JavaCompat.MathRoundFloat((ctm.GetScalingFactorY()
+        <= global::System.Math.Abs(global::DripSharp.Runtime.JavaCompat.MathRoundFloat((ctm.ScalingFactorY
         * this.xformScalingFactorY)))));
       if (isScaledUp) {
         this.graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_INTERPOLATION,
           global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
       }
     }
-    this.graphics.SetComposite(graphicsState.GetNonStrokingJavaComposite());
+    this.graphics.Composite = graphicsState.NonStrokingJavaComposite;
     this.SetClip();
-    if (pdImage.IsStencil()) {
-      if ((graphicsState.GetNonStrokingColor().GetColorSpace() is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)) {
-        global::DripSharp.PdfCarton.Drawing.IPaint paint = this.GetNonStrokingPaint();
+    if (pdImage.IsStencil) {
+      if ((graphicsState.NonStrokingColor.ColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)) {
+        global::DripSharp.PdfCarton.Drawing.IPaint paint = this.NonStrokingPaint;
         global::SkiaSharp.SKRect unitRect
           = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((float)(0), (float)(0),
           (float)(1), (float)(1));
@@ -794,12 +789,12 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
         global::DripSharp.PdfCarton.Drawing.Graphics2D g
           = (global::DripSharp.PdfCarton.Drawing.Graphics2D)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(renderedPaint)!);
         g.Translate(-(bounds.Left), -(bounds.Top));
-        g.SetPaint(paint);
+        g.Paint = paint;
         g.SetRenderingHints(global::DripSharp.Runtime.JavaCompat.CastDictionary<object,
-          object>(this.graphics.GetRenderingHints()));
+          object>(this.graphics.RenderingHints));
         g.Fill(bounds);
         g.Dispose();
-        global::DripSharp.PdfCarton.Drawing.Bitmap mask = pdImage.GetImage();
+        global::DripSharp.PdfCarton.Drawing.Bitmap mask = pdImage.Image;
         global::SkiaSharp.SKMatrix imageTransform = at;
         int maskWidth = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(mask);
         int maskHeight = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(mask);
@@ -807,12 +802,12 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
           / maskWidth), ((double)-1.0D / maskHeight));
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TranslateInPlace(ref imageTransform,
           (double)(0), (double)(unchecked(-maskHeight)));
-        global::SkiaSharp.SKMatrix full = g.GetTransform();
+        global::SkiaSharp.SKMatrix full = g.Transform;
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ConcatenateInPlace(ref full, imageTransform);
         global::DripSharp.PdfCarton.Util.Matrix m
           = new global::DripSharp.PdfCarton.Util.Matrix(full);
-        double scaleX = global::System.Math.Abs(m.GetScalingFactorX());
-        double scaleY = global::System.Math.Abs(m.GetScalingFactorY());
+        double scaleX = global::System.Math.Abs(m.ScalingFactorX);
+        double scaleY = global::System.Math.Abs(m.ScalingFactorY);
         bool smallMask = ((maskWidth <= 8) && (maskHeight <= 8));
         if (((maskWidth == 1) && (maskHeight == 1))) {
           smallMask = false;
@@ -822,7 +817,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
             = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(maskWidth, maskHeight,
             global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
           mask = new global::DripSharp.PdfCarton.Drawing.LookupOp(this.GetInvLookupTable(),
-            this.graphics.GetRenderingHints()).Filter(mask, tmp);
+            this.graphics.RenderingHints).Filter(mask, tmp);
         }
         global::DripSharp.PdfCarton.Drawing.Bitmap renderedMask
           = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(w, h,
@@ -831,7 +826,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
           = (global::DripSharp.PdfCarton.Drawing.Graphics2D)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(renderedMask)!);
         g.Translate(-(bounds.Left), -(bounds.Top));
         g.SetRenderingHints(global::DripSharp.Runtime.JavaCompat.CastDictionary<object,
-          object>(this.graphics.GetRenderingHints()));
+          object>(this.graphics.RenderingHints));
         if (smallMask) {
           g.DrawImage(mask, imageTransform, (object)default!);
         } else {
@@ -875,7 +870,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
           (object)default!);
       } else {
         global::DripSharp.PdfCarton.Drawing.Bitmap image
-          = pdImage.GetStencilImage(this.GetNonStrokingPaint());
+          = pdImage.GetStencilImage(this.NonStrokingPaint);
         this.DrawBufferedImage(pdImage, image, at);
       }
     } else {
@@ -884,10 +879,10 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
         this.DrawBufferedImage(pdImage, pdImage.GetImage((global::SkiaSharp.SKRectI)default!,
           subsampling), at);
       } else {
-        this.DrawBufferedImage(pdImage, pdImage.GetImage(), at);
+        this.DrawBufferedImage(pdImage, pdImage.Image, at);
       }
     }
-    if (!(pdImage.GetInterpolate())) {
+    if (!(pdImage.Interpolate)) {
       this.SetRenderingHints();
     }
   }
@@ -897,8 +892,8 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     double scale
       = global::System.Math.Abs((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Determinant(at)
       * global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Determinant(this.xform)));
-    int imageWidth = pdImage.GetWidth();
-    int imageHeight = pdImage.GetHeight();
+    int imageWidth = pdImage.Width;
+    int imageHeight = pdImage.Height;
     int subsampling
       = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Math.Floor(global::System.Math.Sqrt((unchecked((imageWidth
       * imageHeight)) / (double)scale))))));
@@ -933,7 +928,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   private void DrawBufferedImage(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage pdImage,
     global::DripSharp.PdfCarton.Drawing.Bitmap image, global::SkiaSharp.SKMatrix at) {
-    global::SkiaSharp.SKMatrix originalTransform = this.graphics.GetTransform();
+    global::SkiaSharp.SKMatrix originalTransform = this.graphics.Transform;
     global::SkiaSharp.SKMatrix imageTransform = at;
     int width = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
     int height = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
@@ -942,10 +937,10 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TranslateInPlace(ref imageTransform, (double)(0),
       (double)(unchecked(-height)));
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask softMask
-      = this.GetGraphicsState().GetSoftMask();
+      = this.GraphicsState.SoftMask;
     bool hasImageMask
-      = (pdImage.GetCOSObject().ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Mask)
-      || pdImage.GetCOSObject().ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Smask));
+      = (pdImage.COSObject.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Mask)
+      || pdImage.COSObject.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Smask));
     if (((softMask != default!) && !hasImageMask)) {
       global::SkiaSharp.SKRect rectangle
         = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((float)(0), (float)(0),
@@ -953,12 +948,12 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       global::DripSharp.PdfCarton.Drawing.IPaint awtPaint
         = new global::DripSharp.PdfCarton.Drawing.TexturePaint(image, rectangle);
       awtPaint = this.ApplySoftMaskToPaint(awtPaint, softMask);
-      this.graphics.SetPaint(awtPaint);
-      this.graphics.Transform(imageTransform);
+      this.graphics.Paint = awtPaint;
+      this.graphics.ConcatTransform(imageTransform);
       this.graphics.Fill(rectangle);
-      this.graphics.SetTransform(originalTransform);
+      this.graphics.Transform = originalTransform;
     } else {
-      global::DripSharp.PdfCarton.Cos.COSBase transfer = this.GetGraphicsState().GetTransfer();
+      global::DripSharp.PdfCarton.Cos.COSBase transfer = this.GraphicsState.Transfer;
       if (((transfer is global::DripSharp.PdfCarton.Cos.COSArray)
         || (transfer is global::DripSharp.PdfCarton.Cos.COSDictionary))) {
         image = this.ApplyTransferFunction(image, transfer);
@@ -967,10 +962,10 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
         = new global::DripSharp.PdfCarton.Util.Matrix(imageTransform);
       global::DripSharp.PdfCarton.Util.Matrix graphicsTransformMatrix
         = new global::DripSharp.PdfCarton.Util.Matrix(originalTransform);
-      float scaleX = global::System.Math.Abs((imageTransformMatrix.GetScalingFactorX()
-        * graphicsTransformMatrix.GetScalingFactorX()));
-      float scaleY = global::System.Math.Abs((imageTransformMatrix.GetScalingFactorY()
-        * graphicsTransformMatrix.GetScalingFactorY()));
+      float scaleX = global::System.Math.Abs((imageTransformMatrix.ScalingFactorX
+        * graphicsTransformMatrix.ScalingFactorX));
+      float scaleY = global::System.Math.Abs((imageTransformMatrix.ScalingFactorY
+        * graphicsTransformMatrix.ScalingFactorY));
       if (((((scaleX < this.imageDownscalingOptimizationThreshold)
         || (scaleY < this.imageDownscalingOptimizationThreshold))
         && global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_RENDER_QUALITY,
@@ -996,18 +991,18 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
           * global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image))));
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.PreConcatenateInPlace(ref imageTransform,
           originalTransform);
-        this.graphics.SetTransform(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Identity());
+        this.graphics.Transform = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Identity();
         this.graphics.DrawImage(imageToDraw, imageTransform, (object)default!);
-        this.graphics.SetTransform(originalTransform);
+        this.graphics.Transform = originalTransform;
       } else {
         global::DripSharp.PdfCarton.Drawing.GraphicsConfiguration graphicsConfiguration
-          = this.graphics.GetDeviceConfiguration();
+          = this.graphics.DeviceConfiguration;
         int deviceType = global::DripSharp.PdfCarton.Drawing.GraphicsDevice.TYPE_RASTER_SCREEN;
         if ((graphicsConfiguration != default!)) {
           global::DripSharp.PdfCarton.Drawing.GraphicsDevice graphicsDevice
-            = graphicsConfiguration.GetDevice();
+            = graphicsConfiguration.Device;
           if ((graphicsDevice != default!)) {
-            deviceType = graphicsDevice.GetType();
+            deviceType = graphicsDevice.Type;
           }
         }
         if ((((deviceType == global::DripSharp.PdfCarton.Drawing.GraphicsDevice.TYPE_PRINTER)
@@ -1110,11 +1105,11 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   }
 
   public override void ShadingFill(global::DripSharp.PdfCarton.Cos.COSName shadingName) {
-    if (!(this.IsContentRendered())) {
+    if (!(this.IsContentRendered)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shading
-      = this.GetResources().GetShading(shadingName);
+      = this.Resources.GetShading(shadingName);
     if ((shading == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Rendering.PageDrawer.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("shading ",
@@ -1122,13 +1117,13 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState graphicsState
-      = this.GetGraphicsState();
-    global::DripSharp.PdfCarton.Util.Matrix ctm = graphicsState.GetCurrentTransformationMatrix();
-    this.graphics.SetComposite(graphicsState.GetNonStrokingJavaComposite());
-    object savedClip = this.graphics.GetClip();
-    this.graphics.SetClip((object)default!);
+      = this.GraphicsState;
+    global::DripSharp.PdfCarton.Util.Matrix ctm = graphicsState.CurrentTransformationMatrix;
+    this.graphics.Composite = graphicsState.NonStrokingJavaComposite;
+    object savedClip = this.graphics.Clip;
+    this.graphics.Clip = (object)default!;
     this.lastClips = default!;
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = shading.GetBBox();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = shading.BBox;
     global::DripSharp.PdfCarton.Drawing.Area area;
     global::DripSharp.PdfCarton.Drawing.Area currentClippingPath
       = graphicsState.GetCurrentClippingPath();
@@ -1153,11 +1148,11 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     }
     if (!(area.IsEmpty)) {
       global::DripSharp.PdfCarton.Drawing.IPaint paint = shading.ToPaint(ctm);
-      paint = this.ApplySoftMaskToPaint(paint, graphicsState.GetSoftMask());
-      this.graphics.SetPaint(paint);
+      paint = this.ApplySoftMaskToPaint(paint, graphicsState.SoftMask);
+      this.graphics.Paint = paint;
       this.graphics.Fill(area);
     }
-    this.graphics.SetClip(savedClip);
+    this.graphics.Clip = savedClip;
   }
 
   public override void ShowAnnotation(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation) {
@@ -1166,27 +1161,27 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearance
-      = annotation.GetAppearance();
-    if (((appearance == default!) || (appearance.GetNormalAppearance() == default!))) {
+      = annotation.Appearance;
+    if (((appearance == default!) || (appearance.NormalAppearance == default!))) {
       annotation.ConstructAppearances(this.renderer.Document);
     }
-    if ((annotation.IsNoRotate() && (this.GetCurrentPage().GetRotation() != 0))) {
-      appearance = annotation.GetAppearance();
+    if ((annotation.IsNoRotate && (this.CurrentPage.Rotation != 0))) {
+      appearance = annotation.Appearance;
       if ((appearance != default!)) {
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry appearanceEntry
-          = appearance.GetNormalAppearance();
-        if ((((appearanceEntry != default!) && appearanceEntry.IsStream())
-          && this.HasTransparency(appearanceEntry.GetAppearanceStream()))) {
+          = appearance.NormalAppearance;
+        if ((((appearanceEntry != default!) && appearanceEntry.IsStream)
+          && this.HasTransparency(appearanceEntry.AppearanceStream))) {
           annotation.ConstructAppearances();
         }
       }
-      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
-      global::SkiaSharp.SKMatrix savedTransform = this.graphics.GetTransform();
-      this.graphics.Rotate(global::DripSharp.Runtime.JavaCompat.ToRadians((double)(this.GetCurrentPage().GetRotation())),
-        (double)(rect.GetLowerLeftX()), (double)(rect.GetUpperRightY()));
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.Rectangle;
+      global::SkiaSharp.SKMatrix savedTransform = this.graphics.Transform;
+      this.graphics.Rotate(global::DripSharp.Runtime.JavaCompat.ToRadians((double)(this.CurrentPage.Rotation)),
+        (double)(rect.LowerLeftX), (double)(rect.UpperRightY));
       base.ShowAnnotation(annotation);
-      this.graphics.SetTransform(savedTransform);
-      annotation.SetAppearance(appearance);
+      this.graphics.Transform = savedTransform;
+      annotation.Appearance = appearance;
     } else {
       base.ShowAnnotation(annotation);
     }
@@ -1194,22 +1189,22 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   private bool ShouldSkipAnnotation(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation) {
     if (((this.destination == global::DripSharp.PdfCarton.Rendering.RenderDestination.Print)
-      && !(annotation.IsPrinted()))) {
+      && !(annotation.IsPrinted))) {
       return true;
     }
     if ((((this.destination == global::DripSharp.PdfCarton.Rendering.RenderDestination.View)
       || (this.destination == global::DripSharp.PdfCarton.Rendering.RenderDestination.Export))
-      && annotation.IsNoView())) {
+      && annotation.IsNoView)) {
       return true;
     }
-    if (annotation.IsHidden()) {
+    if (annotation.IsHidden) {
       return true;
     }
-    if ((annotation.IsInvisible()
+    if ((annotation.IsInvisible
       && (annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationUnknown))) {
       return true;
     }
-    return this.IsHiddenOCG(annotation.GetOptionalContent());
+    return this.IsHiddenOCG(annotation.OptionalContent);
   }
 
   // Each form is searched once: they can share others, many levels deep.
@@ -1220,14 +1215,14 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       return false;
     }
     searched ??= new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase>();
-    if (!(searched.Add(form.GetCOSObject()))) {
+    if (!(searched.Add(form.COSObject))) {
       return false;
     }
-    global::DripSharp.PdfCarton.PdModel.PDResources resources = form.GetResources();
+    global::DripSharp.PdfCarton.PdModel.PDResources resources = form.Resources;
     if ((resources == default!)) {
       return false;
     }
-    foreach (global::DripSharp.PdfCarton.Cos.COSName name in resources.GetXObjectNames()) {
+    foreach (global::DripSharp.PdfCarton.Cos.COSName name in resources.XObjectNames) {
       global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xObject = resources.GetXObject(name);
       if ((xObject is global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDTransparencyGroup)) {
         return true;
@@ -1241,10 +1236,10 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   }
 
   public override void ShowForm(global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject form) {
-    if (this.IsHiddenOCG(form.GetOptionalContent())) {
+    if (this.IsHiddenOCG(form.OptionalContent)) {
       return;
     }
-    if (this.IsContentRendered()) {
+    if (this.IsContentRendered) {
       global::DripSharp.PdfCarton.Drawing.Path2D savedLinePath = this.linePath;
       this.linePath = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
       base.ShowForm(form);
@@ -1258,34 +1253,34 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   protected internal virtual void ShowTransparencyGroupOnGraphics(global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDTransparencyGroup form,
     global::DripSharp.PdfCarton.Drawing.Graphics2D graphics) {
-    if (this.IsHiddenOCG(form.GetOptionalContent())) {
+    if (this.IsHiddenOCG(form.OptionalContent)) {
       return;
     }
-    if (!(this.IsContentRendered())) {
+    if (!(this.IsContentRendered)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState graphicsState
-      = this.GetGraphicsState();
+      = this.GraphicsState;
     global::DripSharp.PdfCarton.Rendering.PageDrawer.TransparencyGroup group
       = new global::DripSharp.PdfCarton.Rendering.PageDrawer.TransparencyGroup(form, false,
-      graphicsState.GetCurrentTransformationMatrix(),
+      graphicsState.CurrentTransformationMatrix,
       (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor)default!, this);
-    global::DripSharp.PdfCarton.Drawing.Bitmap image = group.GetImage();
+    global::DripSharp.PdfCarton.Drawing.Bitmap image = group.Image;
     if ((image == default!)) {
       return;
     }
     // Drawing a large one takes seconds.
     global::DripSharp.PdfCarton.PageBudget.Check();
-    graphics.SetComposite(graphicsState.GetNonStrokingJavaComposite());
+    graphics.Composite = graphicsState.NonStrokingJavaComposite;
     this.SetClip();
-    global::SkiaSharp.SKMatrix savedTransform = graphics.GetTransform();
+    global::SkiaSharp.SKMatrix savedTransform = graphics.Transform;
     global::SkiaSharp.SKMatrix transform = this.xform;
     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ScaleInPlace(ref transform, ((double)1.0D
       / (float)(this.xformScalingFactorX)), ((double)1.0D / (float)(this.xformScalingFactorY)));
-    graphics.SetTransform(transform);
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = group.GetBBox();
-    float x = (bbox.GetLowerLeftX() - this.pageSize.GetLowerLeftX());
-    float y = (this.pageSize.GetUpperRightY() - bbox.GetUpperRightY());
+    graphics.Transform = transform;
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = group.BBox;
+    float x = (bbox.LowerLeftX - this.pageSize.LowerLeftX);
+    float y = (this.pageSize.UpperRightY - bbox.UpperRightY);
     if (this.flipTG) {
       graphics.Translate(0, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image));
       graphics.Scale((double)(1), (double)(unchecked(-1)));
@@ -1294,7 +1289,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
         * this.xformScalingFactorY)));
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask softMask
-      = graphicsState.GetSoftMask();
+      = graphicsState.SoftMask;
     if ((softMask != default!)) {
       global::DripSharp.PdfCarton.Drawing.IPaint awtPaint
         = new global::DripSharp.PdfCarton.Drawing.TexturePaint(image,
@@ -1302,9 +1297,9 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
         (float)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image)),
         (float)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image))));
       awtPaint = this.ApplySoftMaskToPaint(awtPaint, softMask);
-      graphics.SetPaint(awtPaint);
+      graphics.Paint = awtPaint;
       graphics.Fill(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((float)(0), (float)(0),
-        (bbox.GetWidth() * this.xformScalingFactorX), (bbox.GetHeight()
+        (bbox.Width * this.xformScalingFactorX), (bbox.Height
         * this.xformScalingFactorY)));
     } else {
       try {
@@ -1316,7 +1311,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
           "try rendering into a BufferedImage instead")));
       }
     }
-    graphics.SetTransform(savedTransform);
+    graphics.Transform = savedTransform;
   }
 
   internal sealed class TransparencyGroup {
@@ -1347,8 +1342,8 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
         = this.__outer.lastClips;
       object savedInitialClip = this.__outer.initialClip;
       global::DripSharp.PdfCarton.Util.Matrix transform
-        = global::DripSharp.PdfCarton.Util.Matrix.Concatenate(ctm, form.GetMatrix());
-      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle formBBox = form.GetBBox();
+        = global::DripSharp.PdfCarton.Util.Matrix.Concatenate(ctm, form.Matrix);
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle formBBox = form.BBox;
       if ((formBBox == default!)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Rendering.PageDrawer.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf("transparency group ignored because BBox is null"));
@@ -1358,7 +1353,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
         = formBBox.Transform(transform);
       global::DripSharp.PdfCarton.Drawing.Area transformed
         = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateArea(transformedBox);
-      transformed.Intersect(this.__outer.GetGraphicsState().GetCurrentClippingPath());
+      transformed.Intersect(this.__outer.GraphicsState.GetCurrentClippingPath());
       global::SkiaSharp.SKRect clipRect = transformed.Bounds;
       if (clipRect.IsEmpty) {
         this.image = default!;
@@ -1402,14 +1397,14 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       }
       this.__outer.openGroupPixels += pixels;
       global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDTransparencyGroupAttributes group
-        = form.GetGroup();
-      if (this.IsGray(group.GetColorSpace(form.GetResources()))) {
+        = form.Group;
+      if (this.IsGray(group.GetColorSpace(form.Resources))) {
         this.image = this.Create2ByteGrayAlphaImage(this.width, this.height);
       } else {
         this.image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(this.width,
           this.height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
       }
-      bool needsBackdrop = ((!isSoftMask && !(group.IsIsolated()))
+      bool needsBackdrop = ((!isSoftMask && !(group.IsIsolated))
         && this.__outer.HasBlendMode(form,
         new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSBase>()));
       global::DripSharp.PdfCarton.Drawing.Bitmap backdropImage = default!;
@@ -1417,7 +1412,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       int backdropY = 0;
       if (needsBackdrop) {
         if (global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(this.__outer.transparencyGroupStack)) {
-          backdropImage = this.__outer.renderer.GetPageImage();
+          backdropImage = this.__outer.renderer.PageImage;
           if ((backdropImage! == default!)) {
             needsBackdrop = false;
           } else {
@@ -1443,14 +1438,14 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
         g = new global::DripSharp.PdfCarton.Rendering.GroupGraphics(this.image, g);
       }
       if ((isSoftMask && (backdropColor != default!))) {
-        g.SetBackground(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ColorFromRgb(backdropColor.ToRGB()));
+        g.Background = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ColorFromRgb(backdropColor.ToRGB());
         g.ClearRect(0, 0, this.width, this.height);
       }
       g.Translate(0, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(this.image));
       g.Scale((double)(1), (double)(unchecked(-1)));
       bool savedFlipTG = this.__outer.flipTG;
       this.__outer.flipTG = false;
-      g.Transform(this.__outer.xform);
+      g.ConcatTransform(this.__outer.xform);
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle pageSizeOriginal
         = this.__outer.pageSize;
       this.__outer.pageSize = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((this.minX
@@ -1518,7 +1513,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       }
       if ((colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)) {
         try {
-          return (((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(colorSpace!)).GetAlternateColorSpace() is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray);
+          return (((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(colorSpace!)).AlternateColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray);
         } catch (global::System.IO.IOException ex) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Rendering.PageDrawer.LOG,
             (global::System.Exception)ex,
@@ -1529,33 +1524,31 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       return false;
     }
 
-    internal global::DripSharp.PdfCarton.Drawing.Bitmap GetImage() {
-      return this.image;
-    }
+    internal global::DripSharp.PdfCarton.Drawing.Bitmap Image => this.image;
 
-    internal global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetBBox() {
-      return this.bbox;
-    }
+    internal global::DripSharp.PdfCarton.PdModel.Common.PDRectangle BBox => this.bbox;
 
-    internal global::SkiaSharp.SKRect GetBounds() {
-      global::SkiaSharp.SKRect r;
-      if (this.__outer.flipTG) {
-        r = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((double)(this.minX),
-          (double)(this.minY), (double)(this.width), (double)(this.height));
-      } else {
-        r = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((double)((this.minX
-          - (this.__outer.pageSize.GetLowerLeftX() * this.__outer.xformScalingFactorX))),
-          (double)(((((this.__outer.pageSize.GetLowerLeftY() + this.__outer.pageSize.GetHeight())
-          * this.__outer.xformScalingFactorY) - this.minY) - this.height)), (double)(this.width),
-          (double)(this.height));
+    internal global::SkiaSharp.SKRect Bounds {
+    get {
+        global::SkiaSharp.SKRect r;
+        if (this.__outer.flipTG) {
+          r = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((double)(this.minX),
+            (double)(this.minY), (double)(this.width), (double)(this.height));
+        } else {
+          r = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((double)((this.minX
+            - (this.__outer.pageSize.LowerLeftX * this.__outer.xformScalingFactorX))),
+            (double)(((((this.__outer.pageSize.LowerLeftY + this.__outer.pageSize.Height)
+            * this.__outer.xformScalingFactorY) - this.minY) - this.height)), (double)(this.width),
+            (double)(this.height));
+        }
+        global::SkiaSharp.SKMatrix adjustedTransform = this.__outer.xform;
+        global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ScaleInPlace(ref adjustedTransform,
+          ((double)1.0D / (float)(this.__outer.xformScalingFactorX)), ((double)1.0D
+          / (float)(this.__outer.xformScalingFactorY)));
+        return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformedShapeBounds(adjustedTransform,
+          r);
       }
-      global::SkiaSharp.SKMatrix adjustedTransform = this.__outer.xform;
-      global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ScaleInPlace(ref adjustedTransform,
-        ((double)1.0D / (float)(this.__outer.xformScalingFactorX)), ((double)1.0D
-        / (float)(this.__outer.xformScalingFactorY)));
-      return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformedShapeBounds(adjustedTransform,
-        r);
-    }
+  }
 
     private readonly global::DripSharp.PdfCarton.Rendering.PageDrawer __outer;
   }
@@ -1563,7 +1556,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   private bool HasBlendMode(global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDTransparencyGroup group,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> groupsDone) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    global::DripSharp.PdfCarton.Cos.COSStream groupCOSStream = group.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSStream groupCOSStream = group.COSObject;
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(groupsDone, groupCOSStream)) {
       return false;
     }
@@ -1573,25 +1566,25 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     if ((val != default!)) {
       return global::DripSharp.Runtime.JavaCompat.UnboxObject<bool>(val);
     }
-    global::DripSharp.PdfCarton.PdModel.PDResources resources = group.GetResources();
+    global::DripSharp.PdfCarton.PdModel.PDResources resources = group.Resources;
     if ((resources == default!)) {
       global::DripSharp.Runtime.JavaCompat.MapPut(this.blendModeMap, groupCOSStream, false);
       return false;
     }
-    foreach (global::DripSharp.PdfCarton.Cos.COSName name__2066_22 in resources.GetExtGStateNames()) {
+    foreach (global::DripSharp.PdfCarton.Cos.COSName name__2066_22 in resources.ExtGStateNames) {
       global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState extGState
         = resources.GetExtGState(name__2066_22);
       if ((extGState == default!)) {
         continue;
       }
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode blendMode
-        = extGState.GetBlendMode();
+        = extGState.BlendMode;
       if ((blendMode != global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal)) {
         global::DripSharp.Runtime.JavaCompat.MapPut(this.blendModeMap, groupCOSStream, true);
         return true;
       }
     }
-    foreach (global::DripSharp.PdfCarton.Cos.COSName name__2082_22 in resources.GetXObjectNames()) {
+    foreach (global::DripSharp.PdfCarton.Cos.COSName name__2082_22 in resources.XObjectNames) {
       global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xObject;
       try {
         xObject = resources.GetXObject(name__2082_22);
@@ -1629,9 +1622,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
     }
   }
 
-  private bool IsContentRendered() {
-    return (this.nestedHiddenOCGCount <= 0);
-  }
+  private bool IsContentRendered => (this.nestedHiddenOCGCount <= 0);
 
   private bool IsHiddenOCG(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList propertyList) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
@@ -1642,7 +1633,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup.RenderState printState
         = group.GetRenderState(this.destination);
       if ((printState == default!)) {
-        if (!(this.GetRenderer().IsGroupEnabled(group))) {
+        if (!(this.Renderer.IsGroupEnabled(group))) {
           return true;
         }
       } else {
@@ -1661,12 +1652,12 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
 
   private bool IsHiddenOCMD(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentMembershipDictionary ocmd) {
     global::DripSharp.PdfCarton.Cos.COSArray veArray
-      = ocmd.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Ve);
+      = ocmd.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Ve);
     if (((veArray != default!) && (veArray.Size() > 0))) {
       return this.IsHiddenVisibilityExpression(veArray);
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList> oCGs
-      = ocmd.GetOCGs();
+      = ocmd.OCGs;
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(oCGs)) {
       return false;
     }
@@ -1674,7 +1665,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       = new global::System.Collections.Generic.List<bool>(global::DripSharp.Runtime.JavaCompat.CollectionCount(oCGs));
     global::DripSharp.Runtime.JavaCompat.ForEach(oCGs, (prop)
       => global::DripSharp.Runtime.JavaCompat.Add(visibles, !(this.IsHiddenOCG(prop))));
-    global::DripSharp.PdfCarton.Cos.COSName visibilityPolicy = ocmd.GetVisibilityPolicy();
+    global::DripSharp.PdfCarton.Cos.COSName visibilityPolicy = ocmd.VisibilityPolicy;
     if (global::DripSharp.PdfCarton.Cos.COSName.AnyOff.Equals(visibilityPolicy)) {
       return global::DripSharp.Runtime.JavaCompat.AllValues(global::DripSharp.Runtime.JavaCompat.Stream(visibles),
         (v) => v);

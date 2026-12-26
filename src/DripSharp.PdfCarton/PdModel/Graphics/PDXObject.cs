@@ -24,15 +24,15 @@ public class PDXObject : global::DripSharp.PdfCarton.PdModel.Common.COSObjectabl
     global::DripSharp.PdfCarton.Cos.COSStream stream
       = (global::DripSharp.PdfCarton.Cos.COSStream)(@base!);
     string subtype = stream.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Cos.COSName.Image.GetName(),
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Cos.COSName.Image.Value,
       subtype)) {
       return new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject(new global::DripSharp.PdfCarton.PdModel.Common.PDStream(stream),
         resources);
     } else {
-      if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Cos.COSName.Form.GetName(),
+      if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Cos.COSName.Form.Value,
         subtype)) {
         global::DripSharp.PdfCarton.PdModel.ResourceCache cache = ((resources != default!)
-          ? resources.GetResourceCache()
+          ? resources.ResourceCache
           : (global::DripSharp.PdfCarton.PdModel.ResourceCache)(default!));
         global::DripSharp.PdfCarton.Cos.COSDictionary group
           = stream.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Group);
@@ -43,7 +43,7 @@ public class PDXObject : global::DripSharp.PdfCarton.PdModel.Common.COSObjectabl
         }
         return new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(stream, cache);
       } else {
-        if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Cos.COSName.Ps.GetName(),
+        if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Cos.COSName.Ps.Value,
           subtype)) {
           return new global::DripSharp.PdfCarton.PdModel.Graphics.PDPostScriptXObject(stream);
         } else {
@@ -58,36 +58,31 @@ public class PDXObject : global::DripSharp.PdfCarton.PdModel.Common.COSObjectabl
     global::DripSharp.PdfCarton.Cos.COSName subtype) {
     this.stream = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(stream);
     stream.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
-      global::DripSharp.PdfCarton.Cos.COSName.Xobject.GetName());
-    stream.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, subtype.GetName());
+      global::DripSharp.PdfCarton.Cos.COSName.Xobject.Value);
+    stream.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, subtype.Value);
   }
 
   protected internal PDXObject(global::DripSharp.PdfCarton.PdModel.Common.PDStream stream,
     global::DripSharp.PdfCarton.Cos.COSName subtype) {
     this.stream = stream;
-    stream.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
-      global::DripSharp.PdfCarton.Cos.COSName.Xobject.GetName());
-    stream.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
-      subtype.GetName());
+    stream.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
+      global::DripSharp.PdfCarton.Cos.COSName.Xobject.Value);
+    stream.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+      subtype.Value);
   }
 
   protected internal PDXObject(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Cos.COSName subtype) {
     this.stream = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(document);
-    this.stream.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
-      global::DripSharp.PdfCarton.Cos.COSName.Xobject.GetName());
-    this.stream.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
-      subtype.GetName());
+    this.stream.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
+      global::DripSharp.PdfCarton.Cos.COSName.Xobject.Value);
+    this.stream.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+      subtype.Value);
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSStream GetCOSObject() {
-    return this.stream.GetCOSObject();
-  }
+  public global::DripSharp.PdfCarton.Cos.COSStream COSObject => this.stream.COSObject;
 
-  public global::DripSharp.PdfCarton.PdModel.Common.PDStream GetStream() {
-    return this.stream;
-  }
+  public global::DripSharp.PdfCarton.PdModel.Common.PDStream Stream => this.stream;
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

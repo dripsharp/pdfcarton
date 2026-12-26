@@ -9,73 +9,63 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public abstract class PDAction : global::DripSharp.PdfCarton.PdModel.Common.PDDestinationOrAction {
-  public const string Type = "Action";
+  public const string TypeValue = "Action";
 
-  protected internal readonly global::DripSharp.PdfCarton.Cos.COSDictionary Action = null!;
+  protected internal readonly global::DripSharp.PdfCarton.Cos.COSDictionary action = null!;
 
   public PDAction() {
-    this.Action = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    this.SetType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction.Type);
+    this.action = new global::DripSharp.PdfCarton.Cos.COSDictionary();
+    this.Type = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction.TypeValue;
   }
 
   public PDAction(global::DripSharp.PdfCarton.Cos.COSDictionary a) {
-    this.Action = a;
+    this.action = a;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.Action;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.action;
+
+  public string Type {
+    get => this.action.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type);
+    protected internal set => this.action.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type, value);
   }
 
-  public new string GetType() {
-    return this.Action.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type);
+  public string SubType {
+    get => this.action.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.S);
+    protected internal set => this.action.SetName(global::DripSharp.PdfCarton.Cos.COSName.S, value);
   }
 
-  protected internal void SetType(string type) {
-    this.Action.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type, type);
-  }
-
-  public string GetSubType() {
-    return this.Action.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.S);
-  }
-
-  protected internal void SetSubType(string s) {
-    this.Action.SetName(global::DripSharp.PdfCarton.Cos.COSName.S, s);
-  }
-
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction> GetNext() {
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction> retval
-      = default!;
-    global::DripSharp.PdfCarton.Cos.COSBase next
-      = this.Action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Next);
-    if ((next is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-      global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction pdAction
-        = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction((global::DripSharp.PdfCarton.Cos.COSDictionary)(next!));
-      retval
-        = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(pdAction,
-        next, this.Action, global::DripSharp.PdfCarton.Cos.COSName.Next);
-    } else {
-      if ((next is global::DripSharp.PdfCarton.Cos.COSArray)) {
-        global::DripSharp.PdfCarton.Cos.COSArray array
-          = (global::DripSharp.PdfCarton.Cos.COSArray)(next!);
-        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction> actions
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(array.Size());
-        for (int i = 0; (i < array.Size()); i++) {
-          global::DripSharp.Runtime.JavaCompat.Add(actions,
-            global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction((global::DripSharp.PdfCarton.Cos.COSDictionary)(array.GetObject(i)!)));
-        }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction> Next {
+    get {
+      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction> retval
+        = default!;
+      global::DripSharp.PdfCarton.Cos.COSBase next
+        = this.action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Next);
+      if ((next is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
+        global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction pdAction
+          = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction((global::DripSharp.PdfCarton.Cos.COSDictionary)(next!));
         retval
-          = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(actions,
-          array);
+          = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(pdAction,
+          next, this.action, global::DripSharp.PdfCarton.Cos.COSName.Next);
+      } else {
+        if ((next is global::DripSharp.PdfCarton.Cos.COSArray)) {
+          global::DripSharp.PdfCarton.Cos.COSArray array
+            = (global::DripSharp.PdfCarton.Cos.COSArray)(next!);
+          global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction> actions
+            = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(array.Size());
+          for (int i = 0; (i < array.Size()); i++) {
+            global::DripSharp.Runtime.JavaCompat.Add(actions,
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction((global::DripSharp.PdfCarton.Cos.COSDictionary)(array.GetObject(i)!)));
+          }
+          retval
+            = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(actions,
+            array);
+        }
       }
+      return retval!;
     }
-    return retval!;
+    set => this.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Next,
+        new global::DripSharp.PdfCarton.Cos.COSArray(value));
   }
 
-  public virtual void SetNext(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction> next) {
-    this.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Next,
-      new global::DripSharp.PdfCarton.Cos.COSArray(next));
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

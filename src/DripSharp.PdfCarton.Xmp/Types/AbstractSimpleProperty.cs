@@ -26,29 +26,21 @@ public abstract class AbstractSimpleProperty : global::DripSharp.PdfCarton.Xmp.T
 
   public abstract void SetValue(object value);
 
-  public abstract string GetStringValue();
+  public abstract string StringValue { get; }
 
-  public virtual object GetValue() {
-    return ((object)(this.__DripSharpCovariantBridgeGetValue()));
-  }
+  public virtual object Value => ((object)(this.__DripSharpCovariantBridgeGetValue()));
 
-  public virtual object GetRawValue() {
-    return this.rawValue;
-  }
+  public virtual object RawValue => this.rawValue;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("[",
-      this.GetPropertyName()), "="), ((object)(this)).GetType().Name), ":"), this.GetStringValue()),
+      this.PropertyName), "="), ((object)(this)).GetType().Name), ":"), this.StringValue),
       "]");
   }
 
-  public override string GetNamespace() {
-    return this.@namespace;
-  }
+  public override string Namespace => this.@namespace;
 
-  public override string GetPrefix() {
-    return this.prefix;
-  }
+  public override string Prefix => this.prefix;
 
   static AbstractSimpleProperty() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractField).TypeHandle);

@@ -22,13 +22,11 @@ public class LayerUtility {
     this.cloner = new global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility(targetDoc);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDDocument GetDocument() {
-    return this.targetDoc;
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.PDDocument Document => this.targetDoc;
 
   public virtual void WrapInSaveRestore(global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Cos.COSStream saveGraphicsStateStream
-      = this.GetDocument().GetDocument().CreateCOSStream(); {
+      = this.Document.Document.CreateCOSStream(); {
       global::System.IO.Stream saveStream = saveGraphicsStateStream.CreateOutputStream();
       global::System.Exception __dripsharpPrimary_92_27_0 = null!;
       try {
@@ -43,7 +41,7 @@ public class LayerUtility {
       }
     }
     global::DripSharp.PdfCarton.Cos.COSStream restoreGraphicsStateStream
-      = this.GetDocument().GetDocument().CreateCOSStream(); {
+      = this.Document.Document.CreateCOSStream(); {
       global::System.IO.Stream restoreStream = restoreGraphicsStateStream.CreateOutputStream();
       global::System.Exception __dripsharpPrimary_98_27_0 = null!;
       try {
@@ -58,7 +56,7 @@ public class LayerUtility {
           __dripsharpPrimary_98_27_0);
       }
     }
-    global::DripSharp.PdfCarton.Cos.COSDictionary pageDictionary = page.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary pageDictionary = page.COSObject;
     global::DripSharp.PdfCarton.Cos.COSBase contents
       = pageDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
     if ((contents is global::DripSharp.PdfCarton.Cos.COSStream)) {
@@ -100,60 +98,60 @@ public class LayerUtility {
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
     global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject form
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(newStream);
-    global::DripSharp.PdfCarton.PdModel.PDResources pageRes = page.GetResources();
+    global::DripSharp.PdfCarton.PdModel.PDResources pageRes = page.Resources;
     global::DripSharp.PdfCarton.PdModel.PDResources formRes
       = new global::DripSharp.PdfCarton.PdModel.PDResources();
     this.cloner.CloneMerge(pageRes, formRes);
-    form.SetResources(formRes);
-    this.TransferDict(page.GetCOSObject(), form.GetCOSObject(),
+    form.Resources = formRes;
+    this.TransferDict(page.COSObject, form.COSObject,
       global::DripSharp.PdfCarton.MultiPdf.LayerUtility.PAGE_TO_FORM_FILTER);
-    global::DripSharp.PdfCarton.Util.Matrix matrix = form.GetMatrix();
+    global::DripSharp.PdfCarton.Util.Matrix matrix = form.Matrix;
     global::SkiaSharp.SKMatrix at = matrix.CreateAffineTransform();
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = page.GetMediaBox();
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox = page.GetCropBox();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = page.MediaBox;
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox = page.CropBox;
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle viewBox = ((cropBox != default!)
       ? cropBox : mediaBox);
-    int rotation = page.GetRotation();
+    int rotation = page.Rotation;
     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TranslateInPlace(ref at,
-      (double)((mediaBox.GetLowerLeftX() - viewBox.GetLowerLeftX())),
-      (double)((mediaBox.GetLowerLeftY() - viewBox.GetLowerLeftY())));
+      (double)((mediaBox.LowerLeftX - viewBox.LowerLeftX)),
+      (double)((mediaBox.LowerLeftY - viewBox.LowerLeftY)));
     switch (rotation) {
       case var __case_195_14_0 when __case_195_14_0 == 90:
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ScaleInPlace(ref at,
-          (double)(((float)(viewBox.GetWidth()) / (float)(viewBox.GetHeight()))),
-          (double)(((float)(viewBox.GetHeight()) / (float)(viewBox.GetWidth()))));
+          (double)(((float)(viewBox.Width) / (float)(viewBox.Height))),
+          (double)(((float)(viewBox.Height) / (float)(viewBox.Width))));
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TranslateInPlace(ref at, (double)(0),
-          (double)(viewBox.GetWidth()));
+          (double)(viewBox.Width));
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.QuadrantRotateInPlace(ref at, 3);
         break;
       case var __case_200_14_0 when __case_200_14_0 == 180:
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TranslateInPlace(ref at,
-          (double)(viewBox.GetWidth()), (double)(viewBox.GetHeight()));
+          (double)(viewBox.Width), (double)(viewBox.Height));
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.QuadrantRotateInPlace(ref at, 2);
         break;
       case var __case_204_14_0 when __case_204_14_0 == 270:
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ScaleInPlace(ref at,
-          (double)(((float)(viewBox.GetWidth()) / (float)(viewBox.GetHeight()))),
-          (double)(((float)(viewBox.GetHeight()) / (float)(viewBox.GetWidth()))));
+          (double)(((float)(viewBox.Width) / (float)(viewBox.Height))),
+          (double)(((float)(viewBox.Height) / (float)(viewBox.Width))));
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TranslateInPlace(ref at,
-          (double)(viewBox.GetHeight()), (double)(0));
+          (double)(viewBox.Height), (double)(0));
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.QuadrantRotateInPlace(ref at, 1);
         break;
       default:
         break;
     }
     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TranslateInPlace(ref at,
-      (double)(-(viewBox.GetLowerLeftX())), (double)(-(viewBox.GetLowerLeftY())));
+      (double)(-(viewBox.LowerLeftX)), (double)(-(viewBox.LowerLeftY)));
     if (!(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsIdentity(at))) {
       form.SetMatrix(at);
     }
     global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bbox
       = new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox();
-    bbox.SetLowerLeftX(viewBox.GetLowerLeftX());
-    bbox.SetLowerLeftY(viewBox.GetLowerLeftY());
-    bbox.SetUpperRightX(viewBox.GetUpperRightX());
-    bbox.SetUpperRightY(viewBox.GetUpperRightY());
-    form.SetBBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(bbox));
+    bbox.LowerLeftX = viewBox.LowerLeftX;
+    bbox.LowerLeftY = viewBox.LowerLeftY;
+    bbox.UpperRightX = viewBox.UpperRightX;
+    bbox.UpperRightY = viewBox.UpperRightY;
+    form.BBox = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(bbox);
     return form;
   }
 
@@ -161,20 +159,20 @@ public class LayerUtility {
     global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject form,
     global::SkiaSharp.SKMatrix transform, string layerName) {
     global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-      = this.targetDoc.GetDocumentCatalog();
+      = this.targetDoc.DocumentCatalog;
     global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties ocprops
-      = catalog.GetOCProperties();
+      = catalog.OCProperties;
     if ((ocprops == default!)) {
       ocprops
         = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties();
-      catalog.SetOCProperties(ocprops);
+      catalog.OCProperties = ocprops;
     }
     if (ocprops.HasGroup(layerName)) {
       throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Optional group (layer) already exists: ",
         layerName));
     }
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox = targetPage.GetCropBox();
-    if ((((cropBox.GetLowerLeftX() < 0) || (cropBox.GetLowerLeftY() < 0))
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox = targetPage.CropBox;
+    if ((((cropBox.LowerLeftX < 0) || (cropBox.LowerLeftY < 0))
       && global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsIdentity(transform))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.MultiPdf.LayerUtility.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Negative cropBox ",
@@ -212,7 +210,7 @@ public class LayerUtility {
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
       global::DripSharp.PdfCarton.Cos.COSBase> entry in orgDict.EntrySet()) {
       global::DripSharp.PdfCarton.Cos.COSName key = entry.Key;
-      if (global::DripSharp.Runtime.JavaCompat.CollectionContains(filter, key.GetName())) {
+      if (global::DripSharp.Runtime.JavaCompat.CollectionContains(filter, key.Value)) {
         targetDict.SetItem(key,
           this.cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSBase>(entry.Value));
       }
@@ -220,18 +218,18 @@ public class LayerUtility {
   }
 
   private void ImportOcProperties(global::DripSharp.PdfCarton.PdModel.PDDocument srcDoc) {
-    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog srcCatalog = srcDoc.GetDocumentCatalog();
+    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog srcCatalog = srcDoc.DocumentCatalog;
     global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties srcOCProperties
-      = srcCatalog.GetOCProperties();
+      = srcCatalog.OCProperties;
     if ((srcOCProperties == default!)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog dstCatalog
-      = this.targetDoc.GetDocumentCatalog();
+      = this.targetDoc.DocumentCatalog;
     global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties dstOCProperties
-      = dstCatalog.GetOCProperties();
+      = dstCatalog.OCProperties;
     if ((dstOCProperties == default!)) {
-      dstCatalog.SetOCProperties(new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties(this.cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSDictionary>(srcOCProperties.GetCOSObject())));
+      dstCatalog.OCProperties = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties(this.cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSDictionary>(srcOCProperties.COSObject));
     } else {
       this.cloner.CloneMerge(srcOCProperties, dstOCProperties);
     }

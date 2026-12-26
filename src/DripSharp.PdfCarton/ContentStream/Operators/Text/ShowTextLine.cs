@@ -16,16 +16,14 @@ public class ShowTextLine : global::DripSharp.PdfCarton.ContentStream.Operators.
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NextLine,
       (global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase>)default!);
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowText,
       arguments);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLine;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLine;
 
   static ShowTextLine() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

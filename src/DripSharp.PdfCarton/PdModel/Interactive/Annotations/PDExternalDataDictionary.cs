@@ -20,23 +20,15 @@ public class PDExternalDataDictionary : global::DripSharp.PdfCarton.PdModel.Comm
     this.dataDictionary = dictionary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dataDictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dataDictionary;
 
-  public new virtual string GetType() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type,
+  public virtual string Type => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type,
       "ExData");
+
+  public virtual string Subtype {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
+    set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, value);
   }
 
-  public virtual string GetSubtype() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
-  }
-
-  public virtual void SetSubtype(string subtype) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, subtype);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

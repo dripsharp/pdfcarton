@@ -32,21 +32,19 @@ public sealed class PDPattern
     base.Array.Add(colorSpace);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.Cos.COSName.Pattern.GetName();
-  }
+  public override string Name => global::DripSharp.PdfCarton.Cos.COSName.Pattern.Value;
 
-  public override int GetNumberOfComponents() {
-    throw new global::System.NotSupportedException();
+  public override int NumberOfComponents {
+    get {
+      throw new global::System.NotSupportedException();
+    }
   }
 
   public override float[] GetDefaultDecode(int bitsPerComponent) {
     throw new global::System.NotSupportedException();
   }
 
-  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInitialColor() {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern.EMPTY_PATTERN;
-  }
+  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InitialColor => global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern.EMPTY_PATTERN;
 
   public override float[] ToRGB(float[] value) {
     throw new global::System.NotSupportedException();
@@ -62,18 +60,16 @@ public sealed class PDPattern
 
   public global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern GetPattern(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern pattern
-      = this.resources.GetPattern(color.GetPatternName());
+      = this.resources.GetPattern(color.PatternName);
     if ((pattern == default!)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("pattern ",
-        color.GetPatternName()), " was not found"));
+        color.PatternName), " was not found"));
     } else {
       return pattern;
     }
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetUnderlyingColorSpace() {
-    return this.underlyingColorSpace;
-  }
+  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace UnderlyingColorSpace => this.underlyingColorSpace;
 
   public override string ToString() {
     return "Pattern";

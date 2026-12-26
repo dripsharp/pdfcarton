@@ -10,46 +10,6 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.OptionalContent;
 
 public class PDOptionalContentProperties
 : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
-  public sealed class BaseState {
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("ON")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
-    public static readonly global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState On
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState(global::DripSharp.PdfCarton.Cos.COSName.On);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("OFF")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
-    public static readonly global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState Off
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState(global::DripSharp.PdfCarton.Cos.COSName.OFF);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("UNCHANGED")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
-    public static readonly global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState Unchanged
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState(global::DripSharp.PdfCarton.Cos.COSName.Unchanged);
-
-    internal readonly global::DripSharp.PdfCarton.Cos.COSName name = null!;
-
-    internal BaseState(global::DripSharp.PdfCarton.Cos.COSName value) {
-      this.name = value;
-    }
-
-    public global::DripSharp.PdfCarton.Cos.COSName GetName() {
-      return this.name;
-    }
-
-    public static global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState ValueOf(global::DripSharp.PdfCarton.Cos.COSName state) {
-      if ((state == default!)) {
-        return global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState.On;
-      }
-      return global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState.ValueOf(state.GetName().ToUpper());
-    }
-
-    public static BaseState[] Values()
-      => global::DripSharp.Runtime.JavaCompat.EnumValues<BaseState>();
-    public static BaseState ValueOf(string name)
-      => global::DripSharp.Runtime.JavaCompat.EnumValueOf<BaseState>(name);
-
-    public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);
-  }
 
   private readonly global::DripSharp.PdfCarton.Cos.COSDictionary dict = null!;
 
@@ -67,33 +27,35 @@ public class PDOptionalContentProperties
     this.dict = props;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dict;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dict;
+
+  private global::DripSharp.PdfCarton.Cos.COSArray OCGs {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray ocgs
+        = this.dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Ocgs);
+      if ((ocgs == default!)) {
+        ocgs = new global::DripSharp.PdfCarton.Cos.COSArray();
+        this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ocgs, ocgs);
+      }
+      return ocgs;
+    }
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSArray GetOCGs() {
-    global::DripSharp.PdfCarton.Cos.COSArray ocgs
-      = this.dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Ocgs);
-    if ((ocgs == default!)) {
-      ocgs = new global::DripSharp.PdfCarton.Cos.COSArray();
-      this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ocgs, ocgs);
+  private global::DripSharp.PdfCarton.Cos.COSDictionary D {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary d
+        = this.dict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.D);
+      if ((d == default!)) {
+        d = new global::DripSharp.PdfCarton.Cos.COSDictionary();
+        d.SetString(global::DripSharp.PdfCarton.Cos.COSName.Name, "Top");
+        this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, d);
+      }
+      return d;
     }
-    return ocgs;
-  }
-
-  private global::DripSharp.PdfCarton.Cos.COSDictionary GetD() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary d
-      = this.dict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.D);
-    if ((d == default!)) {
-      d = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-      d.SetString(global::DripSharp.PdfCarton.Cos.COSName.Name, "Top");
-      this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, d);
-    }
-    return d;
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup GetGroup(string name) {
-    global::DripSharp.PdfCarton.Cos.COSArray ocgs = this.GetOCGs();
+    global::DripSharp.PdfCarton.Cos.COSArray ocgs = this.OCGs;
     foreach (global::DripSharp.PdfCarton.Cos.COSBase o in ocgs) {
       global::DripSharp.PdfCarton.Cos.COSDictionary ocg = this.ToDictionary(o);
       if ((ocg == default!)) {
@@ -108,13 +70,13 @@ public class PDOptionalContentProperties
   }
 
   public virtual void AddGroup(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup ocg) {
-    global::DripSharp.PdfCarton.Cos.COSArray ocgs = this.GetOCGs();
-    ocgs.Add(ocg.GetCOSObject());
+    global::DripSharp.PdfCarton.Cos.COSArray ocgs = this.OCGs;
+    ocgs.Add(ocg.COSObject);
     global::DripSharp.PdfCarton.Cos.COSArray order
-      = this.GetD().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Order);
+      = this.D.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Order);
     if ((order == default!)) {
       order = new global::DripSharp.PdfCarton.Cos.COSArray();
-      this.GetD().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Order, order);
+      this.D.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Order, order);
     }
     order.Add(ocg);
   }
@@ -122,7 +84,7 @@ public class PDOptionalContentProperties
   public virtual global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup> GetOptionalContentGroups() {
     global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup> coll
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup>();
-    global::DripSharp.PdfCarton.Cos.COSArray ocgs = this.GetOCGs();
+    global::DripSharp.PdfCarton.Cos.COSArray ocgs = this.OCGs;
     foreach (global::DripSharp.PdfCarton.Cos.COSBase @base in ocgs) {
       global::DripSharp.PdfCarton.Cos.COSDictionary dictionary = this.ToDictionary(@base);
       if ((dictionary != default!)) {
@@ -133,17 +95,18 @@ public class PDOptionalContentProperties
     return coll;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState GetBaseState() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary d = this.GetD();
-    global::DripSharp.PdfCarton.Cos.COSName name
-      = d.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.BaseState,
-      global::DripSharp.PdfCarton.Cos.COSName.On);
-    return global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState.ValueOf(name);
-  }
-
-  public virtual void SetBaseState(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState state) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary d = this.GetD();
-    d.SetItem(global::DripSharp.PdfCarton.Cos.COSName.BaseState, state.GetName());
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState BaseState {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary d = this.D;
+      global::DripSharp.PdfCarton.Cos.COSName name
+        = d.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.BaseState,
+        global::DripSharp.PdfCarton.Cos.COSName.On);
+      return global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState.ValueOf(name);
+    }
+    set {
+      global::DripSharp.PdfCarton.Cos.COSDictionary d = this.D;
+      d.SetItem(global::DripSharp.PdfCarton.Cos.COSName.BaseState, value.Name);
+    }
   }
 
   public virtual string[] GetGroupNames() {
@@ -178,7 +141,7 @@ public class PDOptionalContentProperties
 
   public virtual bool IsGroupEnabled(string groupName) {
     bool result = false;
-    global::DripSharp.PdfCarton.Cos.COSArray ocgs = this.GetOCGs();
+    global::DripSharp.PdfCarton.Cos.COSArray ocgs = this.OCGs;
     foreach (global::DripSharp.PdfCarton.Cos.COSBase o in ocgs) {
       global::DripSharp.PdfCarton.Cos.COSDictionary ocg = this.ToDictionary(o);
       if ((ocg == default!)) {
@@ -194,21 +157,21 @@ public class PDOptionalContentProperties
   }
 
   public virtual bool IsGroupEnabled(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup group) {
-    global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState baseState
-      = this.GetBaseState();
+    global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState baseState
+      = this.BaseState;
     bool enabled = (baseState
-      != global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState.Off);
+      != global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState.Off);
     if ((group == default!)) {
       return enabled;
     }
-    global::DripSharp.PdfCarton.Cos.COSDictionary d = this.GetD();
+    global::DripSharp.PdfCarton.Cos.COSDictionary d = this.D;
     global::DripSharp.PdfCarton.Cos.COSArray on
       = d.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.On);
     if ((on != default!)) {
       foreach (global::DripSharp.PdfCarton.Cos.COSBase o__332_26 in on) {
         global::DripSharp.PdfCarton.Cos.COSDictionary dictionary__334_31
           = this.ToDictionary(o__332_26);
-        if ((dictionary__334_31 == group.GetCOSObject())) {
+        if ((dictionary__334_31 == group.COSObject)) {
           return true;
         }
       }
@@ -219,7 +182,7 @@ public class PDOptionalContentProperties
       foreach (global::DripSharp.PdfCarton.Cos.COSBase o__345_26 in off) {
         global::DripSharp.PdfCarton.Cos.COSDictionary dictionary__347_31
           = this.ToDictionary(o__345_26);
-        if ((dictionary__347_31 == group.GetCOSObject())) {
+        if ((dictionary__347_31 == group.COSObject)) {
           return false;
         }
       }
@@ -242,7 +205,7 @@ public class PDOptionalContentProperties
 
   public virtual bool SetGroupEnabled(string groupName, bool enable) {
     bool result = false;
-    global::DripSharp.PdfCarton.Cos.COSArray ocgs = this.GetOCGs();
+    global::DripSharp.PdfCarton.Cos.COSArray ocgs = this.OCGs;
     foreach (global::DripSharp.PdfCarton.Cos.COSBase o in ocgs) {
       global::DripSharp.PdfCarton.Cos.COSDictionary ocg = this.ToDictionary(o);
       if ((ocg == default!)) {
@@ -260,7 +223,7 @@ public class PDOptionalContentProperties
 
   public virtual bool SetGroupEnabled(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup group,
     bool enable) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary d = this.GetD();
+    global::DripSharp.PdfCarton.Cos.COSDictionary d = this.D;
     global::DripSharp.PdfCarton.Cos.COSArray on
       = d.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.On);
     if ((on == default!)) {
@@ -278,7 +241,7 @@ public class PDOptionalContentProperties
       foreach (global::DripSharp.PdfCarton.Cos.COSBase o__430_26 in off) {
         global::DripSharp.PdfCarton.Cos.COSDictionary groupDictionary__432_31
           = this.ToDictionary(o__430_26);
-        if ((groupDictionary__432_31 == group.GetCOSObject())) {
+        if ((groupDictionary__432_31 == group.COSObject)) {
           off.Remove(o__430_26);
           on.Add(o__430_26);
           found = true;
@@ -289,7 +252,7 @@ public class PDOptionalContentProperties
       foreach (global::DripSharp.PdfCarton.Cos.COSBase o__445_26 in on) {
         global::DripSharp.PdfCarton.Cos.COSDictionary groupDictionary__447_31
           = this.ToDictionary(o__445_26);
-        if ((groupDictionary__447_31 == group.GetCOSObject())) {
+        if ((groupDictionary__447_31 == group.COSObject)) {
           on.Remove(o__445_26);
           off.Add(o__445_26);
           found = true;
@@ -299,14 +262,52 @@ public class PDOptionalContentProperties
     }
     if (!found) {
       if (enable) {
-        on.Add(group.GetCOSObject());
+        on.Add(group.COSObject);
       } else {
-        off.Add(group.GetCOSObject());
+        off.Add(group.COSObject);
       }
     }
     return found;
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
+}
+
+public sealed class OptionalContentBaseState {
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ON")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
+  public static readonly global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState On
+    = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState(global::DripSharp.PdfCarton.Cos.COSName.On);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("OFF")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
+  public static readonly global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState Off
+    = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState(global::DripSharp.PdfCarton.Cos.COSName.OFF);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("UNCHANGED")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
+  public static readonly global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState Unchanged
+    = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState(global::DripSharp.PdfCarton.Cos.COSName.Unchanged);
+
+  internal readonly global::DripSharp.PdfCarton.Cos.COSName name = null!;
+
+  internal OptionalContentBaseState(global::DripSharp.PdfCarton.Cos.COSName value) {
+    this.name = value;
+  }
+
+  public global::DripSharp.PdfCarton.Cos.COSName Name => this.name;
+
+  public static global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState ValueOf(global::DripSharp.PdfCarton.Cos.COSName state) {
+    if ((state == default!)) {
+      return global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState.On;
+    }
+    return global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState.ValueOf(state.Value.ToUpper());
+  }
+
+  public static global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState[] Values()
+    => global::DripSharp.Runtime.JavaCompat.EnumValues<global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState>();
+  public static global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState ValueOf(string name)
+    => global::DripSharp.Runtime.JavaCompat.EnumValueOf<global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState>(name);
+
+  public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);
 }

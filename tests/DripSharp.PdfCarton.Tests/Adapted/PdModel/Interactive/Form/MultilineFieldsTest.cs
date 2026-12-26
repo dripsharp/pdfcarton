@@ -20,12 +20,10 @@ public class MultilineFieldsTest {
 
   internal virtual void SetUp() {
     this.document
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.IN_DIR,
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.IN_DIR,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.NAME_OF_PDF)) });
-    this.acroForm = this.document.GetDocumentCatalog().GetAcroForm();
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.NAME_OF_PDF)));
+    this.acroForm = this.document.DocumentCatalog.AcroForm;
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.OUT_DIR);
   }
 
@@ -94,16 +92,10 @@ public class MultilineFieldsTest {
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.NAME_OF_PDF));
-    global::DripSharp.Runtime.JavaFileBridge.Call(this.document, "Save",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)file });
-    if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
-      "DoTestFile", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(string) }, new object[] { (global::DripSharp.Runtime.JavaFile)file,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.IN_DIR)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.OUT_DIR)) }))) {
+    this.document.Save(file);
+    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(file, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.OUT_DIR))))) {
       global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
         file), " failed or is not identical to expected rendering in "),
@@ -114,13 +106,11 @@ public class MultilineFieldsTest {
 
   internal virtual void TestMultilineAuto() {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.IN_DIR,
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.IN_DIR,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        "PDFBOX3812-acrobat-multiline-auto.pdf")) });
+        "PDFBOX3812-acrobat-multiline-auto.pdf")));
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-      = document.GetDocumentCatalog().GetAcroForm();
+      = document.DocumentCatalog.AcroForm;
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField fieldMultiline
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Multiline"))!);
@@ -160,18 +150,16 @@ public class MultilineFieldsTest {
   internal virtual void TestMultilineBreak() {
     string TEST_PDF = "PDFBOX-3835-input-acrobat-wrap.pdf"; {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.IN_DIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", TEST_PDF)) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.MultilineFieldsTest.IN_DIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", TEST_PDF)));
       global::System.Exception __dripsharpPrimary_144_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm localAcroForm
-          = document.GetDocumentCatalog().GetAcroForm();
+          = document.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField fieldInput
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(localAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "filled"))!);
-        string fieldValue = fieldInput.GetValue();
+        string fieldValue = fieldInput.Value;
         global::System.Collections.Generic.IList<string> acrobatLines
           = this.GetTextLinesFromAppearanceStream(fieldInput);
         fieldInput.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -200,13 +188,13 @@ public class MultilineFieldsTest {
 
   private float GetFontSizeFromAppearanceStream(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-      = global::DripSharp.Runtime.JavaCompat.ListGet(field.GetWidgets(), 0);
+      = global::DripSharp.Runtime.JavaCompat.ListGet(field.Widgets, 0);
     global::DripSharp.PdfCarton.PdfParser.PDFStreamParser parser
       = new global::DripSharp.PdfCarton.PdfParser.PDFStreamParser(widget.GetNormalAppearanceStream());
     object token = parser.ParseNextToken();
     while ((token != default!)) {
       if (((token is global::DripSharp.PdfCarton.Cos.COSName)
-        && global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.Cos.COSName)(token!)).GetName(),
+        && global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.Cos.COSName)(token!)).Value,
         "Helv"))) {
         token = parser.ParseNextToken();
         if (((token != default!) && (token is global::DripSharp.PdfCarton.Cos.COSNumber))) {
@@ -220,7 +208,7 @@ public class MultilineFieldsTest {
 
   private global::System.Collections.Generic.IList<string> GetTextLinesFromAppearanceStream(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-      = global::DripSharp.Runtime.JavaCompat.ListGet(field.GetWidgets(), 0);
+      = global::DripSharp.Runtime.JavaCompat.ListGet(field.Widgets, 0);
     global::DripSharp.PdfCarton.PdfParser.PDFStreamParser parser
       = new global::DripSharp.PdfCarton.PdfParser.PDFStreamParser(widget.GetNormalAppearanceStream());
     object token = parser.ParseNextToken();
@@ -229,7 +217,7 @@ public class MultilineFieldsTest {
     while ((token != default!)) {
       if ((token is global::DripSharp.PdfCarton.Cos.COSString)) {
         global::DripSharp.Runtime.JavaCompat.Add(lines,
-          ((global::DripSharp.PdfCarton.Cos.COSString)(token!)).GetString());
+          ((global::DripSharp.PdfCarton.Cos.COSString)(token!)).String);
       }
       token = parser.ParseNextToken();
     }

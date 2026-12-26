@@ -12,76 +12,72 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "xmpGImg")]
 public class ThumbnailType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Choice", "Simple")]
-  public const string Format = "format";
+  public const string FormatKey = "format";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Height = "height";
+  public const string HeightKey = "height";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Width = "width";
+  public const string WidthKey = "width";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Image = "image";
+  public const string ImageKey = "image";
 
   public ThumbnailType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
     this.SetAttribute(new global::DripSharp.PdfCarton.Xmp.Types.Attribute(global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace,
       "parseType", "Resource"));
   }
 
-  public virtual int? GetHeight() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
-      = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.Height,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType));
-    if ((absProp != default!)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(absProp!)).GetValue();
+  public virtual int? Height {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
+        = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.HeightKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType));
+      if ((absProp != default!)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(absProp!)).Value;
+      }
+      return default!;
     }
-    return default!;
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.HeightKey, value);
   }
 
-  public virtual void SetHeight(int? height) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.Height, height);
-  }
-
-  public virtual int? GetWidth() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
-      = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.Width,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType));
-    if ((absProp != default!)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(absProp!)).GetValue();
+  public virtual int? Width {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
+        = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.WidthKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType));
+      if ((absProp != default!)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(absProp!)).Value;
+      }
+      return default!;
     }
-    return default!;
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.WidthKey, value);
   }
 
-  public virtual void SetWidth(int? width) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.Width, width);
-  }
-
-  public virtual string GetImage() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
-      = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.Image,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
-    if ((absProp != default!)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(absProp!)).GetStringValue();
+  public virtual string Image {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
+        = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.ImageKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+      if ((absProp != default!)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(absProp!)).StringValue;
+      }
+      return default!;
     }
-    return default!;
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.ImageKey, value);
   }
 
-  public virtual void SetImage(string image) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.Image, image);
-  }
-
-  public virtual string GetFormat() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
-      = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.Format,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.ChoiceType));
-    if ((absProp != default!)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(absProp!)).GetStringValue();
+  public virtual string Format {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp
+        = this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.FormatKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.ChoiceType));
+      if ((absProp != default!)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(absProp!)).StringValue;
+      }
+      return default!;
     }
-    return default!;
-  }
-
-  public virtual void SetFormat(string format) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.Format, format);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ThumbnailType.FormatKey, value);
   }
 
   static ThumbnailType() {

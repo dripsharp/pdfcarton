@@ -11,8 +11,8 @@ namespace DripSharp.PdfCarton.Preflight.Process.Reflect;
 public class AnnotationValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
-    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.GetValidationPath();
-    if (vPath.IsEmpty()) {
+    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.ValidationPath;
+    if (vPath.IsEmpty) {
       return;
     } else {
       if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.Cos.COSDictionary)))) {
@@ -21,9 +21,9 @@ public class AnnotationValidationProcess
       } else {
         global::DripSharp.PdfCarton.Cos.COSDictionary annotDict
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(vPath.Peek()!);
-        global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.GetConfig();
+        global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.Config;
         global::DripSharp.PdfCarton.Preflight.Annotations.AnnotationValidatorFactory factory
-          = config.GetAnnotFact();
+          = config.AnnotFact;
         global::DripSharp.PdfCarton.Preflight.Annotations.AnnotationValidator annotValidator
           = factory.GetAnnotationValidator(context, annotDict);
         if ((annotValidator != default!)) {

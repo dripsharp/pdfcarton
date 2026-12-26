@@ -16,24 +16,20 @@ public abstract class ProtectionPolicy {
 
   private bool preferAES = false;
 
-  public virtual void SetEncryptionKeyLength(int l) {
-    if ((((l != 40) && (l != 128)) && (l != 256))) {
-      throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid key length '",
-        l), "' value must be 40, 128 or 256!"));
+  public virtual int EncryptionKeyLength {
+    get => this.encryptionKeyLength;
+    set {
+      if ((((value != 40) && (value != 128)) && (value != 256))) {
+        throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid key length '",
+          value), "' value must be 40, 128 or 256!"));
+      }
+      this.encryptionKeyLength = unchecked((short)(unchecked((short)(value))));
     }
-    this.encryptionKeyLength = unchecked((short)(unchecked((short)(l))));
   }
 
-  public virtual int GetEncryptionKeyLength() {
-    return this.encryptionKeyLength;
-  }
-
-  public virtual bool IsPreferAES() {
-    return this.preferAES;
-  }
-
-  public virtual void SetPreferAES(bool preferAES) {
-    this.preferAES = preferAES;
+  public virtual bool IsPreferAES {
+    get => this.preferAES;
+    set => this.preferAES = value;
   }
 
   public ProtectionPolicy() {}

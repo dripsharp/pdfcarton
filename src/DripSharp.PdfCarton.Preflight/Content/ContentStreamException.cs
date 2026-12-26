@@ -25,12 +25,9 @@ public class ContentStreamException
     this.errorCode = "";
   }
 
-  public virtual string GetErrorCode() {
-    return this.errorCode;
-  }
-
-  public virtual void SetErrorCode(string errorCode) {
-    this.errorCode = errorCode;
+  public virtual string ErrorCode {
+    get => this.errorCode;
+    set => this.errorCode = value;
   }
 
   static ContentStreamException() {

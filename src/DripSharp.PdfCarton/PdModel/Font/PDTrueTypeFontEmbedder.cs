@@ -20,22 +20,22 @@ internal sealed class PDTrueTypeFontEmbedder
     dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.Cos.COSName.TrueType);
     global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList glyphList
-      = global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.GetAdobeGlyphList();
+      = global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.AdobeGlyphList;
     this.fontEncoding = encoding;
-    dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Encoding, encoding.GetCOSObject());
-    base.FontDescriptor.SetSymbolic(false);
-    base.FontDescriptor.SetNonSymbolic(true);
-    dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.FontDesc, base.FontDescriptor);
+    dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Encoding, encoding.COSObject);
+    base.fontDescriptor.IsSymbolic = false;
+    base.fontDescriptor.IsNonSymbolic = true;
+    dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.FontDesc, base.fontDescriptor);
     this.SetWidths(dict, glyphList);
   }
 
   private void SetWidths(global::DripSharp.PdfCarton.Cos.COSDictionary font,
     global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList glyphList) {
-    float scaling = ((float)1000.0F / base.Ttf.GetHeader().GetUnitsPerEm());
+    float scaling = ((float)1000.0F / base.Ttf.Header.UnitsPerEm);
     global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable hmtx
-      = base.Ttf.GetHorizontalMetrics();
+      = base.Ttf.HorizontalMetrics;
     global::System.Collections.Generic.IDictionary<int, string> codeToName
-      = this.GetFontEncoding().GetCodeToNameMap();
+      = this.FontEncoding.CodeToNameMap;
     global::System.Collections.Generic.ISet<int> codes
       = global::DripSharp.Runtime.JavaCompat.MapKeySet(codeToName);
     int firstChar
@@ -70,9 +70,7 @@ internal sealed class PDTrueTypeFontEmbedder
       global::DripSharp.PdfCarton.Cos.COSArray.OfCOSIntegers(widths));
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding GetFontEncoding() {
-    return this.fontEncoding;
-  }
+  public global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding FontEncoding => this.fontEncoding;
 
   protected internal override void BuildSubset(global::System.IO.Stream ttfSubset, string tag,
     global::System.Collections.Generic.IDictionary<int, int> gidToCid) {

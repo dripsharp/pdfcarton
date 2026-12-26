@@ -71,11 +71,11 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     if (vertical) {
       ttf.EnableVerticalSubstitutions();
     }
-    this.gsubData = ttf.GetGsubData();
-    this.cmapLookup = ttf.GetUnicodeCmapLookup();
+    this.gsubData = ttf.GsubData;
+    this.cmapLookup = ttf.UnicodeCmapLookup;
     this.embedder = new global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2Embedder(document,
       base.Dict, ttf, embedSubset, this, vertical);
-    this.descendantFont = this.embedder.GetCIDFont();
+    this.descendantFont = this.embedder.CIDFont;
     this.ReadEncoding();
     this.FetchCMapUCS2();
     if (closeTTF) {
@@ -88,15 +88,8 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     }
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public static global::DripSharp.PdfCarton.PdModel.Font.PDType0Font Load(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::System.IO.FileInfo file) {
-    return __JavaFile_Load(doc,
-      global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
-  }
-
-  internal static global::DripSharp.PdfCarton.PdModel.Font.PDType0Font __JavaFile_Load(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
-    global::DripSharp.Runtime.JavaFile file) {
     return global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.Load(doc,
       new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file), true, false);
   }
@@ -127,15 +120,8 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       false);
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public static global::DripSharp.PdfCarton.PdModel.Font.PDType0Font LoadVertical(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::System.IO.FileInfo file) {
-    return __JavaFile_LoadVertical(doc,
-      global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
-  }
-
-  internal static global::DripSharp.PdfCarton.PdModel.Font.PDType0Font __JavaFile_LoadVertical(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
-    global::DripSharp.Runtime.JavaFile file) {
     return global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.Load(doc,
       new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file), true, true);
   }
@@ -196,7 +182,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       global::DripSharp.PdfCarton.Cos.COSName encodingName
         = (global::DripSharp.PdfCarton.Cos.COSName)(encoding!);
       this.cMap
-        = global::DripSharp.PdfCarton.PdModel.Font.CMapManager.GetPredefinedCMap(encodingName.GetName());
+        = global::DripSharp.PdfCarton.PdModel.Font.CMapManager.GetPredefinedCMap(encodingName.Value);
       this.isCMapPredefined = true;
     } else {
       if ((encoding != default!)) {
@@ -204,20 +190,20 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
         if ((this.cMap == default!)) {
           throw new global::System.IO.IOException("Missing required CMap");
         } else {
-          if (!(this.cMap.HasCIDMappings())) {
+          if (!(this.cMap.HasCIDMappings)) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Invalid Encoding CMap in font ",
-              this.GetName())));
+              this.Name)));
           }
         }
       }
     }
     global::DripSharp.PdfCarton.PdModel.Font.PDCIDSystemInfo ros
-      = this.descendantFont.GetCIDSystemInfo();
+      = this.descendantFont.CIDSystemInfo;
     if ((ros != default!)) {
-      string ordering = ros.GetOrdering();
+      string ordering = ros.Ordering;
       this.isDescendantCJK = (global::DripSharp.Runtime.JavaCompat.Equals("Adobe",
-        ros.GetRegistry()) && (((global::DripSharp.Runtime.JavaCompat.Equals("GB1", ordering)
+        ros.Registry) && (((global::DripSharp.Runtime.JavaCompat.Equals("GB1", ordering)
         || global::DripSharp.Runtime.JavaCompat.Equals("CNS1", ordering))
         || global::DripSharp.Runtime.JavaCompat.Equals("Japan1", ordering))
         || global::DripSharp.Runtime.JavaCompat.Equals("Korea1", ordering)));
@@ -232,15 +218,15 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       string strName = default!;
       if (this.isDescendantCJK) {
         global::DripSharp.PdfCarton.PdModel.Font.PDCIDSystemInfo cidSystemInfo
-          = this.descendantFont.GetCIDSystemInfo();
+          = this.descendantFont.CIDSystemInfo;
         if ((cidSystemInfo != default!)) {
           strName
-            = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(cidSystemInfo.GetRegistry(),
-            "-"), cidSystemInfo.GetOrdering()), "-"), cidSystemInfo.GetSupplement());
+            = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(cidSystemInfo.Registry,
+            "-"), cidSystemInfo.Ordering), "-"), cidSystemInfo.Supplement);
         }
       } else {
         if ((name != default!)) {
-          strName = name.GetName();
+          strName = name.Value;
         }
       }
       if ((strName! != default!)) {
@@ -248,47 +234,33 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
           global::DripSharp.PdfCarton.Fonts.Cmap.CMap prdCMap
             = global::DripSharp.PdfCarton.PdModel.Font.CMapManager.GetPredefinedCMap(strName!);
           string ucs2Name
-            = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(prdCMap.GetRegistry(),
-            "-"), prdCMap.GetOrdering()), "-UCS2");
+            = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(prdCMap.Registry,
+            "-"), prdCMap.Ordering), "-UCS2");
           this.cMapUCS2
             = global::DripSharp.PdfCarton.PdModel.Font.CMapManager.GetPredefinedCMap(ucs2Name);
         } catch (global::System.IO.IOException ex) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.LOG,
             (global::System.Exception)ex,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Could not get ",
-            strName!), " UC2 map for font "), this.GetName())));
+            strName!), " UC2 map for font "), this.Name)));
         }
       }
     }
   }
 
-  public virtual string GetBaseFont() {
-    return base.Dict.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.BaseFont);
-  }
+  public virtual string BaseFont => base.Dict.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.BaseFont);
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont GetDescendantFont() {
-    return this.descendantFont;
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont DescendantFont => this.descendantFont;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Cmap.CMap GetCMap() {
-    return this.cMap;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Cmap.CMap CMap => this.cMap;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Cmap.CMap GetCMapUCS2() {
-    return this.cMapUCS2;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Cmap.CMap CMapUCS2 => this.cMapUCS2;
 
-  public override global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor GetFontDescriptor() {
-    return this.descendantFont.GetFontDescriptor();
-  }
+  public override global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor FontDescriptor => this.descendantFont.FontDescriptor;
 
-  public override global::DripSharp.PdfCarton.Util.Matrix GetFontMatrix() {
-    return this.descendantFont.GetFontMatrix();
-  }
+  public override global::DripSharp.PdfCarton.Util.Matrix FontMatrix => this.descendantFont.FontMatrix;
 
-  public override bool IsVertical() {
-    return ((this.cMap != default!) && (this.cMap.GetWMode() == 1));
-  }
+  public override bool IsVertical => ((this.cMap != default!) && (this.cMap.WMode == 1));
 
   public override float GetHeight(int code) {
     return this.descendantFont.GetHeight(code);
@@ -302,16 +274,14 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     return this.descendantFont.HasExplicitWidth(code);
   }
 
-  public override float GetAverageFontWidth() {
-    return this.descendantFont.GetAverageFontWidth();
-  }
+  public override float AverageFontWidth => this.descendantFont.AverageFontWidth;
 
   public override global::DripSharp.PdfCarton.Util.Vector GetPositionVector(int code) {
     return this.descendantFont.GetPositionVector(code).Scale((unchecked(-1) / (float)1000.0F));
   }
 
   public override global::DripSharp.PdfCarton.Util.Vector GetDisplacement(int code) {
-    if (this.IsVertical()) {
+    if (this.IsVertical) {
       return new global::DripSharp.PdfCarton.Util.Vector((float)(0),
         ((float)(this.descendantFont.GetVerticalDisplacementVectorY(code)) / (float)1000.0F));
     } else {
@@ -331,16 +301,14 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     return this.descendantFont.GetWidthFromFont(code);
   }
 
-  public override bool IsEmbedded() {
-    return this.descendantFont.IsEmbedded();
-  }
+  public override bool IsEmbedded => this.descendantFont.IsEmbedded;
 
   public override string ToUnicode(int code) {
     string unicode = base.ToUnicode(code);
     if ((unicode != default!)) {
       return unicode;
     }
-    if (((this.GetToUnicodeCMap() != default!) && !(this.isCMapPredefined))) {
+    if (((this.ToUnicodeCMap != default!) && !(this.isCMapPredefined))) {
       return global::DripSharp.Runtime.JavaCompat.CodePointToString(unchecked((char)(unchecked((char)(code)))));
     }
     if (((this.isCMapPredefined || this.isDescendantCJK) && (this.cMapUCS2 != default!))) {
@@ -349,13 +317,13 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     }
     if ((this.descendantFont is global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font
-        = ((global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2)(this.descendantFont!)).GetTrueTypeFont();
+        = ((global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2)(this.descendantFont!)).TrueTypeFont;
       if ((font != default!)) {
         try {
           global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmap = font.GetUnicodeCmapLookup(false);
           if ((cmap != default!)) {
             int gid;
-            if (this.descendantFont.IsEmbedded()) {
+            if (this.descendantFont.IsEmbedded) {
               gid = this.descendantFont.CodeToGID(code);
             } else {
               gid = this.descendantFont.CodeToCID(code);
@@ -379,19 +347,15 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
         this.CodeToCID(code));
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("No Unicode mapping for ",
-        cid__612_20), " ("), code), ") in font "), this.GetName())));
+        cid__612_20), " ("), code), ") in font "), this.Name)));
       this.noUnicode.Add(code);
     }
     return default!;
   }
 
-  public override string GetName() {
-    return this.GetBaseFont();
-  }
+  public override string Name => this.BaseFont;
 
-  public override global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetBoundingBox() {
-    return this.descendantFont.GetBoundingBox();
-  }
+  public override global::DripSharp.PdfCarton.Fonts.Util.BoundingBox BoundingBox => this.descendantFont.BoundingBox;
 
   public override int ReadCode(global::System.IO.Stream @in) {
     if ((this.cMap == default!)) {
@@ -408,21 +372,17 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     return this.descendantFont.CodeToGID(code);
   }
 
-  public override bool IsStandard14() {
-    return false;
-  }
+  public override bool IsStandard14 => false;
 
-  public override bool IsDamaged() {
-    return this.descendantFont.IsDamaged();
-  }
+  public override bool IsDamaged => this.descendantFont.IsDamaged;
 
   public override string ToString() {
     string descendant = default!;
-    if ((this.GetDescendantFont() != default!)) {
-      descendant = ((object)(this.GetDescendantFont())).GetType().Name;
+    if ((this.DescendantFont != default!)) {
+      descendant = ((object)(this.DescendantFont)).GetType().Name;
     }
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(((object)(this)).GetType().Name,
-      "/"), descendant!), ", PostScript name: "), this.GetBaseFont());
+      "/"), descendant!), ", PostScript name: "), this.BaseFont);
   }
 
   public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetPath(int code) {
@@ -437,17 +397,13 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     return this.descendantFont.HasGlyph(code);
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData GetGsubData() {
-    return this.gsubData;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData GsubData => this.gsubData;
 
   public virtual byte[] EncodeGlyphId(int glyphId) {
     return this.descendantFont.EncodeGlyphId(glyphId);
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup GetCmapLookup() {
-    return this.cmapLookup;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup CmapLookup => this.cmapLookup;
 
   static PDType0Font() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.PDFont).TypeHandle);

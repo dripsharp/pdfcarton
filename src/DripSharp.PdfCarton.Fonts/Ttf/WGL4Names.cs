@@ -72,11 +72,13 @@ public sealed class WGL4Names {
       : (string)(default!));
   }
 
-  public static string[] GetAllNames() {
-    string[] glyphNames
-      = new string[global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs];
-    global::DripSharp.Runtime.JavaCompat.ArrayCopy(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.MAC_GLYPH_NAMES,
-      0, glyphNames, 0, global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs);
-    return glyphNames;
+  public static string[] AllNames {
+    get {
+      string[] glyphNames
+        = new string[global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs];
+      global::DripSharp.Runtime.JavaCompat.ArrayCopy(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.MAC_GLYPH_NAMES,
+        0, glyphNames, 0, global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs);
+      return glyphNames;
+    }
   }
 }

@@ -24,15 +24,15 @@ public abstract class FontDescriptorHelper<T> where T
   static FontDescriptorHelper() { {
       global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS
         = new global::System.Collections.Generic.HashSet<string>();
-      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.Flags.GetName());
-      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.ItalicAngle.GetName());
-      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.CapHeight.GetName());
-      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.FontBbox.GetName());
-      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.Ascent.GetName());
-      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.Descent.GetName());
-      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.StemV.GetName());
-      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.FontName.GetName());
-      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.Type.GetName());
+      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.Flags.Value);
+      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.ItalicAngle.Value);
+      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.CapHeight.Value);
+      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.FontBbox.Value);
+      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.Ascent.Value);
+      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.Descent.Value);
+      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.StemV.Value);
+      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.FontName.Value);
+      global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.MANDATORYFIELDS.Add(global::DripSharp.PdfCarton.Cos.COSName.Type.Value);
     }
   }
 
@@ -44,15 +44,15 @@ public abstract class FontDescriptorHelper<T> where T
   }
 
   public virtual void Validate() {
-    global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd = this.Font.GetFontDescriptor();
+    global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd = this.Font.FontDescriptor;
     bool isStandard14 = false;
     if ((this.Font is global::DripSharp.PdfCarton.PdModel.Font.PDFont)) {
-      isStandard14 = ((global::DripSharp.PdfCarton.PdModel.Font.PDFont)(this.Font!)).IsStandard14();
+      isStandard14 = ((global::DripSharp.PdfCarton.PdModel.Font.PDFont)(this.Font!)).IsStandard14;
     }
     if ((fd != default!)) {
       this.FontDescriptor = fd;
       if (!isStandard14) {
-        this.CheckMandatoryFields(this.FontDescriptor.GetCOSObject());
+        this.CheckMandatoryFields(this.FontDescriptor.COSObject);
       }
       if (this.HasOnlyOneFontFile(this.FontDescriptor)) {
         global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile
@@ -64,18 +64,18 @@ public abstract class FontDescriptorHelper<T> where T
       } else {
         if (this.FontFileNotEmbedded(this.FontDescriptor)) {
           this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsFontFilexInvalid,
-            global::DripSharp.Runtime.JavaCompat.Concat(this.FontDescriptor.GetFontName(),
+            global::DripSharp.Runtime.JavaCompat.Concat(this.FontDescriptor.FontName,
             ": FontFile entry is missing from FontDescriptor")));
           this.FContainer.NotEmbedded();
         } else {
           this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsFontFilexInvalid,
-            global::DripSharp.Runtime.JavaCompat.Concat(this.FontDescriptor.GetFontName(),
+            global::DripSharp.Runtime.JavaCompat.Concat(this.FontDescriptor.FontName,
             ": They is more than one FontFile")));
         }
       }
     } else {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDescriptorInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": FontDescriptor is null or is an AFM Descriptor")));
       this.FContainer.NotEmbedded();
     }
@@ -97,14 +97,14 @@ public abstract class FontDescriptorHelper<T> where T
         = fDescriptor.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type);
       if (!(global::DripSharp.PdfCarton.Cos.COSName.FontDesc.Equals(type))) {
         this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDescriptorInvalid,
-          global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+          global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
           ": /Type in FontDescriptor must be /FontDescriptor, but is "), type)));
         result = false;
       }
     }
     if ((missingFields.Length > 0)) {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDescriptorInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": some mandatory fields are missing from the FontDescriptor: "), missingFields), ".")));
       result = false;
     }
@@ -114,16 +114,16 @@ public abstract class FontDescriptorHelper<T> where T
   public abstract global::DripSharp.PdfCarton.PdModel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor);
 
   protected internal virtual bool HasOnlyOneFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff1 = fontDescriptor.GetFontFile();
-    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff2 = fontDescriptor.GetFontFile2();
-    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff3 = fontDescriptor.GetFontFile3();
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff1 = fontDescriptor.FontFile;
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff2 = fontDescriptor.FontFile2;
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff3 = fontDescriptor.FontFile3;
     return (((ff1 != default!) ^ (ff2 != default!)) ^ (ff3 != default!));
   }
 
   protected internal virtual bool FontFileNotEmbedded(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff1 = fontDescriptor.GetFontFile();
-    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff2 = fontDescriptor.GetFontFile2();
-    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff3 = fontDescriptor.GetFontFile3();
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff1 = fontDescriptor.FontFile;
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff2 = fontDescriptor.FontFile2;
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff3 = fontDescriptor.FontFile3;
     return (((ff1 == default!) && (ff2 == default!)) && (ff3 == default!));
   }
 
@@ -133,7 +133,7 @@ public abstract class FontDescriptorHelper<T> where T
   protected internal virtual void CheckFontFileMetaData(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor,
     global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile) {
     try {
-      global::DripSharp.PdfCarton.PdModel.Common.PDMetadata metadata = fontFile.GetMetadata();
+      global::DripSharp.PdfCarton.PdModel.Common.PDMetadata metadata = fontFile.Metadata;
       if ((metadata != default!)) {
         byte[] mdAsBytes = this.GetMetaDataStreamAsBytes(metadata);
         try {
@@ -148,15 +148,15 @@ public abstract class FontDescriptorHelper<T> where T
           fontMDval.AnalyseRights(xmpMeta, fontDescriptor, ve);
           this.FContainer.Push(ve);
         } catch (global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException e) {
-          if ((e.GetErrorType()
-            == global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoValueType)) {
+          if ((e.ErrorType
+            == global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoValueType)) {
             this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataUnknownValuetype,
               global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e), e));
           } else {
-            if ((e.GetErrorType()
-              == global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadEnd)) {
+            if ((e.ErrorType
+              == global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadEnd)) {
               this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataFormatXpacket,
-                global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+                global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
                 ": Unable to parse font metadata due to : "),
                 global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), e));
             } else {
@@ -168,7 +168,7 @@ public abstract class FontDescriptorHelper<T> where T
       }
     } catch (global::System.InvalidOperationException e) {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataFormatUnknown,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The Metadata entry doesn't reference a stream object"), e));
     }
   }
@@ -189,7 +189,7 @@ public abstract class FontDescriptorHelper<T> where T
       }
     } catch (global::System.IO.IOException e) {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataFormatStream,
-        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": Unable to read font metadata due to : "),
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), e));
       return default!;

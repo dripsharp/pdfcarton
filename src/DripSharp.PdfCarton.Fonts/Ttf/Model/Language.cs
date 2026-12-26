@@ -45,9 +45,7 @@ public sealed class Language {
     this.scriptNames = scriptNames;
   }
 
-  public string[] GetScriptNames() {
-    return this.scriptNames;
-  }
+  public string[] ScriptNames => this.scriptNames;
 
   public static Language[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<Language>();

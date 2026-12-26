@@ -15,14 +15,12 @@ public class TrueTypeCollection : global::System.IDisposable {
 
   private readonly long[] fontOffsets = null!;
 
-  internal TrueTypeCollection(global::DripSharp.Runtime.JavaFile file)
+  public TrueTypeCollection(global::System.IO.FileInfo file)
   : this(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.CreateBufferedDataStream(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file),
     true)) {
 
   }
 
-  public TrueTypeCollection(global::System.IO.FileInfo file)
-  : this(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file)) {}
 
   public TrueTypeCollection(global::System.IO.Stream stream)
   : this(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.CreateBufferedDataStream(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(stream),
@@ -71,14 +69,7 @@ public class TrueTypeCollection : global::System.IDisposable {
     }
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public static void ProcessAllFontHeaders(global::System.IO.FileInfo ttcFile,
-    global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.TrueTypeFontHeadersProcessor trueTypeFontProcessor) {
-    __JavaFile_ProcessAllFontHeaders(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(ttcFile),
-      trueTypeFontProcessor);
-  }
-
-  internal static void __JavaFile_ProcessAllFontHeaders(global::DripSharp.Runtime.JavaFile ttcFile,
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.TrueTypeFontHeadersProcessor trueTypeFontProcessor) { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead read
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(ttcFile);
@@ -145,7 +136,7 @@ public class TrueTypeCollection : global::System.IDisposable {
   public virtual global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont GetFontByName(string name) {
     for (int i = 0; (i < this.numFonts); i++) {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.GetFontAtIndex(i);
-      if (global::DripSharp.Runtime.JavaCompat.Equals(font.GetName(), name)) {
+      if (global::DripSharp.Runtime.JavaCompat.Equals(font.Name, name)) {
         return font;
       }
     }

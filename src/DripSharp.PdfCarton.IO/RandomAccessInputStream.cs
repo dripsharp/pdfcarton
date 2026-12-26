@@ -32,7 +32,7 @@ public class RandomAccessInputStream : global::DripSharp.PdfCarton.IO.InputStrea
 
   internal override int Read() {
     this.RestorePosition();
-    if (this.input.IsEOF()) {
+    if (this.input.IsEOF) {
       return unchecked(-1);
     }
     int b = this.input.Read();
@@ -41,14 +41,14 @@ public class RandomAccessInputStream : global::DripSharp.PdfCarton.IO.InputStrea
     } else {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.IO.RandomAccessInputStream.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("read() returns -1, assumed position: ",
-        this.position), ", actual position: "), this.input.GetPosition())));
+        this.position), ", actual position: "), this.input.Position)));
     }
     return b;
   }
 
   internal override int ReadBytes(byte[] b, int off, int len) {
     this.RestorePosition();
-    if (this.input.IsEOF()) {
+    if (this.input.IsEOF) {
       return unchecked(-1);
     }
     int n = this.input.Read(b, off, len);
@@ -57,7 +57,7 @@ public class RandomAccessInputStream : global::DripSharp.PdfCarton.IO.InputStrea
     } else {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.IO.RandomAccessInputStream.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("read() returns -1, assumed position: ",
-        this.position), ", actual position: "), this.input.GetPosition())));
+        this.position), ", actual position: "), this.input.Position)));
     }
     return n;
   }

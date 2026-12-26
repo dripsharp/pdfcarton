@@ -31,7 +31,7 @@ internal abstract class PatchMeshesShadingContext
     int[][] array
       = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<int>(unchecked((deviceBounds.Width
       + 1)), unchecked((deviceBounds.Height + 1)));
-    int initialValue = ((this.GetBackground() != default!) ? this.GetRgbBackground()
+    int initialValue = ((this.Background != default!) ? this.RgbBackground
       : unchecked(-1));
     for (int i = 0; (i < unchecked((deviceBounds.Width + 1))); i++) {
       global::DripSharp.Runtime.JavaCompat.Fill(array[i], initialValue);
@@ -48,9 +48,7 @@ internal abstract class PatchMeshesShadingContext
     base.Dispose();
   }
 
-  protected internal override bool IsDataEmpty() {
-    return global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.patchList);
-  }
+  protected internal override bool IsDataEmpty => global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.patchList);
 
   static PatchMeshesShadingContext() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.TriangleBasedShadingContext).TypeHandle);

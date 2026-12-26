@@ -18,13 +18,13 @@ public class ScratchFileBufferTest {
         byte[] bytes = new byte[global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE];
         for (int i = 0; (i < global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.NUM_ITERATIONS);
           i++) {
-          long p0 = scratchFileBuffer.GetPosition();
+          long p0 = scratchFileBuffer.Position;
           scratchFileBuffer.Write(bytes);
-          long p1 = scratchFileBuffer.GetPosition();
+          long p1 = scratchFileBuffer.Position;
           global::DripSharp.Testing.JavaAssertions.Equal((long)(global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE),
             unchecked((p1 - p0)), null);
           scratchFileBuffer.Write(bytes);
-          long p2 = scratchFileBuffer.GetPosition();
+          long p2 = scratchFileBuffer.Position;
           global::DripSharp.Testing.JavaAssertions.Equal((long)(global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE),
             unchecked((p2 - p1)), null);
           scratchFileBuffer.Seek((long)(0));
@@ -90,9 +90,9 @@ public class ScratchFileBufferTest {
         global::DripSharp.PdfCarton.IO.RandomAccess scratchFileBuffer1 = scratchFile.CreateBuffer();
         scratchFileBuffer1.Write(bytes);
         scratchFileBuffer1.Seek((long)(0));
-        global::DripSharp.Testing.JavaAssertions.False(scratchFileBuffer1.IsEOF(), null);
+        global::DripSharp.Testing.JavaAssertions.False(scratchFileBuffer1.IsEOF, null);
         scratchFileBuffer1.Seek((long)(global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE));
-        global::DripSharp.Testing.JavaAssertions.True(scratchFileBuffer1.IsEOF(), null);
+        global::DripSharp.Testing.JavaAssertions.True(scratchFileBuffer1.IsEOF, null);
       } catch (global::System.Exception __dripsharpCaught_96_26_0) {
         __dripsharpPrimary_96_26_0 = __dripsharpCaught_96_26_0;
         throw;
@@ -139,13 +139,13 @@ public class ScratchFileBufferTest {
         scratchFileBuffer4.Write(bytes);
         scratchFileBuffer1.Dispose();
         scratchFileBuffer3.Dispose();
-        global::DripSharp.Testing.JavaAssertions.True(scratchFileBuffer1.IsClosed(), null);
-        global::DripSharp.Testing.JavaAssertions.False(scratchFileBuffer2.IsClosed(), null);
-        global::DripSharp.Testing.JavaAssertions.True(scratchFileBuffer3.IsClosed(), null);
-        global::DripSharp.Testing.JavaAssertions.False(scratchFileBuffer4.IsClosed(), null);
+        global::DripSharp.Testing.JavaAssertions.True(scratchFileBuffer1.IsClosed, null);
+        global::DripSharp.Testing.JavaAssertions.False(scratchFileBuffer2.IsClosed, null);
+        global::DripSharp.Testing.JavaAssertions.True(scratchFileBuffer3.IsClosed, null);
+        global::DripSharp.Testing.JavaAssertions.False(scratchFileBuffer4.IsClosed, null);
         scratchFile.Dispose();
-        global::DripSharp.Testing.JavaAssertions.True(scratchFileBuffer2.IsClosed(), null);
-        global::DripSharp.Testing.JavaAssertions.True(scratchFileBuffer4.IsClosed(), null);
+        global::DripSharp.Testing.JavaAssertions.True(scratchFileBuffer2.IsClosed, null);
+        global::DripSharp.Testing.JavaAssertions.True(scratchFileBuffer4.IsClosed, null);
       } catch (global::System.Exception __dripsharpCaught_124_26_0) {
         __dripsharpPrimary_124_26_0 = __dripsharpCaught_124_26_0;
         throw;

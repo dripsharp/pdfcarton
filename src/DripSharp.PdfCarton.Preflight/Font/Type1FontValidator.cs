@@ -12,7 +12,7 @@ public class Type1FontValidator
 : global::DripSharp.PdfCarton.Preflight.Font.SimpleFontValidator<global::DripSharp.PdfCarton.Preflight.Font.Container.Type1Container> {
   public Type1FontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont font) : base(context, font,
-    font.GetCOSObject(),
+    font.COSObject,
     new global::DripSharp.PdfCarton.Preflight.Font.Container.Type1Container(font)) {
 
   }
@@ -20,7 +20,7 @@ public class Type1FontValidator
   protected internal override void CreateFontDescriptorHelper() {
     base.DescriptorHelper
       = new global::DripSharp.PdfCarton.Preflight.Font.Descriptor.Type1DescriptorHelper(base.Context,
-      (global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont)(base.Font!), base.FontContainer);
+      (global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont)(base.Font!), base.fontContainer);
   }
 
   protected internal override void CheckEncoding() {
@@ -35,11 +35,11 @@ public class Type1FontValidator
           || encodingName.Equals(global::DripSharp.PdfCarton.Cos.COSName.WinAnsiEncoding))
           || encodingName.Equals(global::DripSharp.PdfCarton.Cos.COSName.PdfDocEncoding))
           || encodingName.Equals(global::DripSharp.PdfCarton.Cos.COSName.StandardEncoding)))) {
-          base.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsEncoding));
+          base.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsEncoding));
         }
       } else {
         if (!((encoding is global::DripSharp.PdfCarton.Cos.COSDictionary))) {
-          base.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsEncoding));
+          base.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsEncoding));
         }
       }
     }

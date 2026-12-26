@@ -38,14 +38,14 @@ public class GsubWorkerForAalt : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.Gsub
 
   private global::System.Collections.Generic.IList<int> ApplyGsubFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature,
     global::System.Collections.Generic.IList<int> originalGlyphs) {
-    if (global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(scriptFeature.GetAllGlyphIdsForSubstitution())) {
+    if (global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(scriptFeature.AllGlyphIdsForSubstitution)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForAalt.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("getAllGlyphIdsForSubstitution() for ",
-        scriptFeature.GetName()), " is empty")));
+        scriptFeature.Name), " is empty")));
       return originalGlyphs;
     }
     global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphArraySplitter glyphArraySplitter
-      = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphArraySplitterRegexImpl(scriptFeature.GetAllGlyphIdsForSubstitution());
+      = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphArraySplitterRegexImpl(scriptFeature.AllGlyphIdsForSubstitution);
     global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<int>> tokens
       = glyphArraySplitter.Split(originalGlyphs);
     global::System.Collections.Generic.IList<int> gsubProcessedGlyphs

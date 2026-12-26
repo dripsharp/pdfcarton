@@ -94,7 +94,7 @@ public sealed class FileTypeDetector {
       throw new global::System.IO.IOException("Stream must support mark/reset");
     }
     int maxByteCount
-      = global::DripSharp.PdfCarton.Util.FileTypes.FileTypeDetector.root.GetMaxDepth();
+      = global::DripSharp.PdfCarton.Util.FileTypes.FileTypeDetector.root.MaxDepth;
     global::DripSharp.Runtime.JavaCompat.InputStreamMark(inputStream, maxByteCount);
     byte[] bytes = new byte[maxByteCount];
     int bytesRead = global::DripSharp.Runtime.JavaCompat.InputStreamRead(inputStream, bytes);

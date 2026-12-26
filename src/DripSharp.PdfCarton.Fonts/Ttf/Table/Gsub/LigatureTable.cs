@@ -21,17 +21,11 @@ public class LigatureTable {
     this.componentGlyphIDs = componentGlyphIDs;
   }
 
-  public virtual int GetLigatureGlyph() {
-    return this.ligatureGlyph;
-  }
+  public virtual int LigatureGlyph => this.ligatureGlyph;
 
-  public virtual int GetComponentCount() {
-    return this.componentCount;
-  }
+  public virtual int ComponentCount => this.componentCount;
 
-  public virtual int[] GetComponentGlyphIDs() {
-    return this.componentGlyphIDs;
-  }
+  public virtual int[] ComponentGlyphIDs => this.componentGlyphIDs;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%s[ligatureGlyph=%d, componentCount=%d]",

@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "name";
+  public const string TableTag = "name";
 
   private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord> nameRecords
     = null!;
@@ -34,14 +34,14 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
   internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
     this.Read(ttf, data, false);
-    base.Initialized = true;
+    base.initialized = true;
   }
 
   internal override void ReadHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders outHeaders) {
     this.Read(ttf, data, true);
-    outHeaders.SetName(this.psName);
+    outHeaders.Name = this.psName;
     outHeaders.SetFontFamily(this.fontFamily, this.fontSubFamily);
   }
 
@@ -62,15 +62,15 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
       }
     }
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord nr__90_25 in this.nameRecords) {
-      if ((nr__90_25.GetStringOffset() > this.GetLength())) {
-        nr__90_25.SetString((string)default!);
+      if ((nr__90_25.StringOffset > this.Length)) {
+        nr__90_25.String = (string)default!;
         continue;
       }
-      data.Seek(unchecked((unchecked((unchecked((this.GetOffset() + unchecked((2L * 3))))
-        + unchecked((unchecked((numberOfNameRecords * 2L)) * 6)))) + nr__90_25.GetStringOffset())));
+      data.Seek(unchecked((unchecked((unchecked((this.Offset + unchecked((2L * 3))))
+        + unchecked((unchecked((numberOfNameRecords * 2L)) * 6)))) + nr__90_25.StringOffset)));
       global::System.Text.Encoding charset = this.GetCharset(nr__90_25);
-      string @string = data.ReadString(nr__90_25.GetStringLength(), charset);
-      nr__90_25.SetString(@string);
+      string @string = data.ReadString(nr__90_25.StringLength, charset);
+      nr__90_25.String = @string;
     }
     this.lookupTable = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
       global::System.Collections.Generic.IDictionary<int,
@@ -82,8 +82,8 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
   }
 
   private global::System.Text.Encoding GetCharset(global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord nr) {
-    int platform = nr.GetPlatformId();
-    int encoding = nr.GetPlatformEncodingId();
+    int platform = nr.PlatformId;
+    int encoding = nr.PlatformEncodingId;
     global::System.Text.Encoding charset
       = global::DripSharp.Runtime.JavaStandardCharsets.ISO88591;
     if (((platform == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.PlatformWindows)
@@ -118,22 +118,22 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
         global::System.Collections.Generic.IDictionary<int,
         global::System.Collections.Generic.IDictionary<int, string>>> platformLookup
         = global::DripSharp.Runtime.JavaCompat.ComputeIfAbsent(this.lookupTable,
-        nr.GetNameId(), (k)
+        nr.NameId, (k)
         => global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
         global::System.Collections.Generic.IDictionary<int,
         global::System.Collections.Generic.IDictionary<int, string>>>());
       global::System.Collections.Generic.IDictionary<int,
         global::System.Collections.Generic.IDictionary<int, string>> encodingLookup
         = global::DripSharp.Runtime.JavaCompat.ComputeIfAbsent(platformLookup,
-        nr.GetPlatformId(), (k)
+        nr.PlatformId, (k)
         => global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
         global::System.Collections.Generic.IDictionary<int, string>>());
       global::System.Collections.Generic.IDictionary<int, string> languageLookup
         = global::DripSharp.Runtime.JavaCompat.ComputeIfAbsent(encodingLookup,
-        nr.GetPlatformEncodingId(), (k)
+        nr.PlatformEncodingId, (k)
         => global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, string>(1));
       global::DripSharp.Runtime.JavaCompat.MapPut(languageLookup,
-        nr.GetLanguageId(), nr.GetString());
+        nr.LanguageId, nr.String);
     }
   }
 
@@ -159,11 +159,11 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
   }
 
   private static bool IsUsefulForOnlyHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord nr) {
-    int nameId = nr.GetNameId();
+    int nameId = nr.NameId;
     if ((((nameId == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.NamePostscriptName) || (nameId
       == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.NameFontFamilyName)) || (nameId
       == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.NameFontSubFamilyName))) {
-      int languageId = nr.GetLanguageId();
+      int languageId = nr.LanguageId;
       return ((languageId == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.LanguageUnicode)
         || (languageId == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.LanguageWindowsEnUs));
     }
@@ -213,21 +213,13 @@ public class NamingTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     return global::DripSharp.Runtime.JavaCompat.MapGet(languages, languageId);
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord> GetNameRecords() {
-    return this.nameRecords;
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord> NameRecords => this.nameRecords;
 
-  public virtual string GetFontFamily() {
-    return this.fontFamily;
-  }
+  public virtual string FontFamily => this.fontFamily;
 
-  public virtual string GetFontSubFamily() {
-    return this.fontSubFamily;
-  }
+  public virtual string FontSubFamily => this.fontSubFamily;
 
-  public virtual string GetPostScriptName() {
-    return this.psName;
-  }
+  public virtual string PostScriptName => this.psName;
 
   static NamingTable() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable).TypeHandle);

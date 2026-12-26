@@ -14,21 +14,15 @@ public class SetStrokingColor : global::DripSharp.PdfCarton.ContentStream.Operat
 
   }
 
-  protected internal override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetColor() {
-    return this.GetContext().GetGraphicsState().GetStrokingColor();
-  }
+  protected internal override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor Color => this.Context.GraphicsState.StrokingColor;
 
   protected internal override void ApplyColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
-    this.GetContext().GetGraphicsState().SetStrokingColor(color);
+    this.Context.GraphicsState.StrokingColor = color;
   }
 
-  protected internal override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetColorSpace() {
-    return this.GetContext().GetGraphicsState().GetStrokingColorSpace();
-  }
+  protected internal override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace ColorSpace => this.Context.GraphicsState.StrokingColorSpace;
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColor;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColor;
 
   static SetStrokingColor() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Color.SetColor).TypeHandle);

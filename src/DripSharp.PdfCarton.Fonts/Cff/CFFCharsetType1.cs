@@ -23,9 +23,7 @@ public class CFFCharsetType1 : global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset 
   private readonly global::System.Collections.Generic.IDictionary<int, string> gidToName
     = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, string>(250);
 
-  public virtual bool IsCIDFont() {
-    return false;
-  }
+  public virtual bool IsCIDFont => false;
 
   public virtual void AddSID(int gid, int sid, string name) {
     global::DripSharp.Runtime.JavaCompat.MapPut(this.sidOrCidToGid, sid, gid);

@@ -24,7 +24,7 @@ internal sealed class CMapManager {
     global::DripSharp.PdfCarton.Fonts.Cmap.CMap targetCmap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().ParsePredefined(cMapName);
     global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.PdModel.Font.CMapManager.CMAP_CACHE,
-      targetCmap.GetName(), targetCmap);
+      targetCmap.Name, targetCmap);
     return targetCmap;
   }
 

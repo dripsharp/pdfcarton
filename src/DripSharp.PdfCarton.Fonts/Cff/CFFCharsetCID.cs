@@ -17,9 +17,7 @@ internal class CFFCharsetCID : global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset 
   private readonly global::System.Collections.Generic.IDictionary<int, int> gidToCid
     = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>();
 
-  public virtual bool IsCIDFont() {
-    return true;
-  }
+  public virtual bool IsCIDFont => true;
 
   public virtual void AddSID(int gid, int sid, string name) {
     throw new global::System.InvalidOperationException(global::DripSharp.PdfCarton.Fonts.Cff.CFFCharsetCID.EXCEPTION_MESSAGE);

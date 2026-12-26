@@ -41,45 +41,29 @@ public class BoundingBox {
       3), global::System.Globalization.CultureInfo.InvariantCulture);
   }
 
-  public virtual float GetLowerLeftX() {
-    return this.lowerLeftX;
+  public virtual float LowerLeftX {
+    get => this.lowerLeftX;
+    set => this.lowerLeftX = value;
   }
 
-  public virtual void SetLowerLeftX(float lowerLeftXValue) {
-    this.lowerLeftX = lowerLeftXValue;
+  public virtual float LowerLeftY {
+    get => this.lowerLeftY;
+    set => this.lowerLeftY = value;
   }
 
-  public virtual float GetLowerLeftY() {
-    return this.lowerLeftY;
+  public virtual float UpperRightX {
+    get => this.upperRightX;
+    set => this.upperRightX = value;
   }
 
-  public virtual void SetLowerLeftY(float lowerLeftYValue) {
-    this.lowerLeftY = lowerLeftYValue;
+  public virtual float UpperRightY {
+    get => this.upperRightY;
+    set => this.upperRightY = value;
   }
 
-  public virtual float GetUpperRightX() {
-    return this.upperRightX;
-  }
+  public virtual float Width => (this.UpperRightX - this.LowerLeftX);
 
-  public virtual void SetUpperRightX(float upperRightXValue) {
-    this.upperRightX = upperRightXValue;
-  }
-
-  public virtual float GetUpperRightY() {
-    return this.upperRightY;
-  }
-
-  public virtual void SetUpperRightY(float upperRightYValue) {
-    this.upperRightY = upperRightYValue;
-  }
-
-  public virtual float GetWidth() {
-    return (this.GetUpperRightX() - this.GetLowerLeftX());
-  }
-
-  public virtual float GetHeight() {
-    return (this.GetUpperRightY() - this.GetLowerLeftY());
-  }
+  public virtual float Height => (this.UpperRightY - this.LowerLeftY);
 
   public virtual bool Contains(float x, float y) {
     return ((((x >= this.lowerLeftX) && (x <= this.upperRightX)) && (y >= this.lowerLeftY)) && (y
@@ -88,7 +72,7 @@ public class BoundingBox {
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("[",
-      this.GetLowerLeftX()), ","), this.GetLowerLeftY()), ","), this.GetUpperRightX()), ","),
-      this.GetUpperRightY()), "]");
+      this.LowerLeftX), ","), this.LowerLeftY), ","), this.UpperRightX), ","),
+      this.UpperRightY), "]");
   }
 }

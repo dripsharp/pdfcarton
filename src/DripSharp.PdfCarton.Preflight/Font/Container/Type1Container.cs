@@ -15,9 +15,9 @@ public class Type1Container
   }
 
   public override bool HasGlyph(int code) {
-    if (base.Font.IsEmbedded()) {
-      string name = base.Font.GetEncoding().GetName(code);
-      return base.Font.GetFontBoxFont().HasGlyph(name);
+    if (base.Font.IsEmbedded) {
+      string name = base.Font.Encoding.GetName(code);
+      return base.Font.FontBoxFont.HasGlyph(name);
     }
     return false;
   }

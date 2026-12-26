@@ -20,7 +20,7 @@ public class UnmodifiableCOSDictionaryTest {
       => unmodifiableCOSDictionary.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.A, 0, true),
       null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(unmodifiableCOSDictionary)).SetNeedToBeUpdated(true),
+      => ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(unmodifiableCOSDictionary)).IsNeedToBeUpdated = true,
       null);
   }
 

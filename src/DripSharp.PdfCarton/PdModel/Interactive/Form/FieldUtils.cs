@@ -23,13 +23,9 @@ public sealed class FieldUtils {
       this.value = theValue;
     }
 
-    public virtual string GetKey() {
-      return this.key;
-    }
+    public virtual string Key => this.key;
 
-    public virtual string GetValue() {
-      return this.value;
-    }
+    public virtual string Value => this.value;
 
     public override string ToString() {
       return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("(",
@@ -70,7 +66,7 @@ public sealed class FieldUtils {
       global::System.Collections.Generic.IList<string> array
         = new global::System.Collections.Generic.List<string>(1);
       global::DripSharp.Runtime.JavaCompat.Add(array,
-        ((global::DripSharp.PdfCarton.Cos.COSString)(items!)).GetString());
+        ((global::DripSharp.PdfCarton.Cos.COSString)(items!)).String);
       return array;
     } else {
       if ((items is global::DripSharp.PdfCarton.Cos.COSArray)) {
@@ -79,7 +75,7 @@ public sealed class FieldUtils {
         foreach (global::DripSharp.PdfCarton.Cos.COSBase entry in (global::DripSharp.PdfCarton.Cos.COSArray)(items!)) {
           if ((entry is global::DripSharp.PdfCarton.Cos.COSString)) {
             global::DripSharp.Runtime.JavaCompat.Add(entryList,
-              ((global::DripSharp.PdfCarton.Cos.COSString)(entry!)).GetString());
+              ((global::DripSharp.PdfCarton.Cos.COSString)(entry!)).String);
           } else {
             if ((entry is global::DripSharp.PdfCarton.Cos.COSArray)) {
               global::DripSharp.PdfCarton.Cos.COSArray cosArray
@@ -87,7 +83,7 @@ public sealed class FieldUtils {
               if (((cosArray.Size() >= unchecked((pairIdx + 1)))
                 && (cosArray.Get(pairIdx) is global::DripSharp.PdfCarton.Cos.COSString))) {
                 global::DripSharp.Runtime.JavaCompat.Add(entryList,
-                  ((global::DripSharp.PdfCarton.Cos.COSString)(cosArray.Get(pairIdx)!)).GetString());
+                  ((global::DripSharp.PdfCarton.Cos.COSString)(cosArray.Get(pairIdx)!)).String);
               }
             }
           }
@@ -101,9 +97,9 @@ public sealed class FieldUtils {
   static FieldUtils() {
     BY_VALUE_COMPARATOR
       = global::DripSharp.Runtime.JavaCompat.ComparatorComparing<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue,
-      string>((value0) => value0.GetValue());
+      string>((value0) => value0.Value);
     BY_KEY_COMPARATOR
       = global::DripSharp.Runtime.JavaCompat.ComparatorComparing<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue,
-      string>((value0) => value0.GetKey());
+      string>((value0) => value0.Key);
   }
 }

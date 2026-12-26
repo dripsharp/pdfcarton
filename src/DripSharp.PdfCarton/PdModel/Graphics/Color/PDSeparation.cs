@@ -51,13 +51,13 @@ public class PDSeparation : global::DripSharp.PdfCarton.PdModel.Graphics.Color.P
       resources);
     this.__field_tintTransform
       = global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction.Create(base.Array.GetObject(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation.TINT_TRANSFORM));
-    int numberOfOutputParameters = this.__field_tintTransform.GetNumberOfOutputParameters();
+    int numberOfOutputParameters = this.__field_tintTransform.NumberOfOutputParameters;
     if (((numberOfOutputParameters > 0)
-      && (numberOfOutputParameters < this.alternateColorSpace.GetNumberOfComponents()))) {
+      && (numberOfOutputParameters < this.alternateColorSpace.NumberOfComponents))) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The tint transform function has less output parameters (",
-        this.__field_tintTransform.GetNumberOfOutputParameters()),
+        this.__field_tintTransform.NumberOfOutputParameters),
         ") than the alternate colorspace "), this.alternateColorSpace), " ("),
-        this.alternateColorSpace.GetNumberOfComponents()), ")"));
+        this.alternateColorSpace.NumberOfComponents), ")"));
     }
   }
 
@@ -66,21 +66,15 @@ public class PDSeparation : global::DripSharp.PdfCarton.PdModel.Graphics.Color.P
 
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.Cos.COSName.Separation.GetName();
-  }
+  public override string Name => global::DripSharp.PdfCarton.Cos.COSName.Separation.Value;
 
-  public override int GetNumberOfComponents() {
-    return 1;
-  }
+  public override int NumberOfComponents => 1;
 
   public override float[] GetDefaultDecode(int bitsPerComponent) {
     return new float[] { 0, 1 };
   }
 
-  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInitialColor() {
-    return this.initialColor;
-  }
+  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InitialColor => this.initialColor;
 
   public override float[] ToRGB(float[] value) {
     if ((this.toRGBMap == default!)) {
@@ -104,13 +98,13 @@ public class PDSeparation : global::DripSharp.PdfCarton.PdModel.Graphics.Color.P
     } else {
       if ((this.alternateColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)) {
         global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace iccAlternateColorSpace
-          = ((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(this.alternateColorSpace!)).GetAlternateColorSpace();
+          = ((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(this.alternateColorSpace!)).AlternateColorSpace;
         if ((iccAlternateColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDLab)) {
           return this.ToRGBImage2(raster);
         }
       }
     }
-    int numAltComponents = this.alternateColorSpace.GetNumberOfComponents();
+    int numAltComponents = this.alternateColorSpace.NumberOfComponents;
     global::DripSharp.PdfCarton.Drawing.Raster altRaster
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBandedRaster(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE,
       raster.Width, raster.Height, numAltComponents, new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0));
@@ -186,28 +180,26 @@ public class PDSeparation : global::DripSharp.PdfCarton.PdModel.Graphics.Color.P
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_GRAY));
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetAlternateColorSpace() {
-    return this.alternateColorSpace;
-  }
-
-  public virtual string GetColorantName() {
-    global::DripSharp.PdfCarton.Cos.COSName name
-      = (global::DripSharp.PdfCarton.Cos.COSName)(base.Array.GetObject(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation.COLORANT_NAMES)!);
-    return name.GetName();
-  }
-
-  public virtual void SetColorantName(string name) {
-    base.Array.Set(1, global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(name));
-  }
-
-  public virtual void SetAlternateColorSpace(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace) {
-    this.alternateColorSpace = colorSpace;
-    global::DripSharp.PdfCarton.Cos.COSBase space = default!;
-    if ((colorSpace != default!)) {
-      space = colorSpace.GetCOSObject();
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace AlternateColorSpace {
+    get => this.alternateColorSpace;
+    set {
+      this.alternateColorSpace = value;
+      global::DripSharp.PdfCarton.Cos.COSBase space = default!;
+      if ((value != default!)) {
+        space = value.COSObject;
+      }
+      base.Array.Set(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation.ALTERNATE_CS,
+        space!);
     }
-    base.Array.Set(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation.ALTERNATE_CS,
-      space!);
+  }
+
+  public virtual string ColorantName {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSName name
+        = (global::DripSharp.PdfCarton.Cos.COSName)(base.Array.GetObject(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation.COLORANT_NAMES)!);
+      return name.Value;
+    }
+    set => base.Array.Set(1, global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(value));
   }
 
   public virtual void SetTintTransform(global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction tint) {
@@ -217,8 +209,8 @@ public class PDSeparation : global::DripSharp.PdfCarton.PdModel.Graphics.Color.P
   }
 
   public override string ToString() {
-    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.GetName(),
-      "{"), "\""), this.GetColorantName()), "\""), " "), this.alternateColorSpace.GetName()), " "),
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Name,
+      "{"), "\""), this.ColorantName), "\""), " "), this.alternateColorSpace.Name), " "),
       this.__field_tintTransform), "}");
   }
 

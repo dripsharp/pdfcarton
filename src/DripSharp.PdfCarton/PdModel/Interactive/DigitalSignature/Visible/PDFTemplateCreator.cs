@@ -18,73 +18,71 @@ public class PDFTemplateCreator {
     this.pdfBuilder = templateBuilder;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDFTemplateStructure GetPdfStructure() {
-    return this.pdfBuilder.GetStructure();
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDFTemplateStructure PdfStructure => this.pdfBuilder.Structure;
 
   public virtual global::System.IO.Stream BuildPDF(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner properties) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDFTemplateCreator.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf("pdf building has been started"));
     global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDFTemplateStructure pdfStructure
-      = this.pdfBuilder.GetStructure();
+      = this.pdfBuilder.Structure;
     this.pdfBuilder.CreateProcSetArray();
     this.pdfBuilder.CreatePage(properties);
-    global::DripSharp.PdfCarton.PdModel.PDPage page = pdfStructure.GetPage();
+    global::DripSharp.PdfCarton.PdModel.PDPage page = pdfStructure.Page;
     this.pdfBuilder.CreateTemplate(page); {
-      global::DripSharp.PdfCarton.PdModel.PDDocument template = pdfStructure.GetTemplate();
+      global::DripSharp.PdfCarton.PdModel.PDDocument template = pdfStructure.Template;
       global::System.Exception __dripsharpPrimary_91_25_0 = null!;
       try {
         this.pdfBuilder.CreateAcroForm(template);
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = pdfStructure.GetAcroForm();
+          = pdfStructure.AcroForm;
         this.pdfBuilder.CreateSignatureField(acroForm);
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField pdSignatureField
-          = pdfStructure.GetSignatureField();
+          = pdfStructure.SignatureField;
         this.pdfBuilder.CreateSignature(pdSignatureField, page, "");
         this.pdfBuilder.CreateAcroFormDictionary(acroForm, pdSignatureField);
-        this.pdfBuilder.CreateAffineTransform(properties.GetTransform());
-        global::SkiaSharp.SKMatrix transform = pdfStructure.GetAffineTransform();
+        this.pdfBuilder.CreateAffineTransform(properties.Transform);
+        global::SkiaSharp.SKMatrix transform = pdfStructure.AffineTransform;
         this.pdfBuilder.CreateSignatureRectangle(pdSignatureField, properties);
-        this.pdfBuilder.CreateFormatterRectangle(properties.GetFormatterRectangleParameters());
+        this.pdfBuilder.CreateFormatterRectangle(properties.FormatterRectangleParameters);
         global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox
-          = pdfStructure.GetFormatterRectangle();
-        this.pdfBuilder.CreateSignatureImage(template, properties.GetImage());
+          = pdfStructure.FormatterRectangle;
+        this.pdfBuilder.CreateSignatureImage(template, properties.Image);
         this.pdfBuilder.CreateHolderFormStream(template);
         global::DripSharp.PdfCarton.PdModel.Common.PDStream holderFormStream
-          = pdfStructure.GetHolderFormStream();
+          = pdfStructure.HolderFormStream;
         this.pdfBuilder.CreateHolderFormResources();
         global::DripSharp.PdfCarton.PdModel.PDResources holderFormResources
-          = pdfStructure.GetHolderFormResources();
+          = pdfStructure.HolderFormResources;
         this.pdfBuilder.CreateHolderForm(holderFormResources, holderFormStream, bbox);
-        this.pdfBuilder.CreateAppearanceDictionary(pdfStructure.GetHolderForm(), pdSignatureField);
+        this.pdfBuilder.CreateAppearanceDictionary(pdfStructure.HolderForm, pdSignatureField);
         this.pdfBuilder.CreateInnerFormStream(template);
         this.pdfBuilder.CreateInnerFormResource();
         global::DripSharp.PdfCarton.PdModel.PDResources innerFormResource
-          = pdfStructure.GetInnerFormResources();
-        this.pdfBuilder.CreateInnerForm(innerFormResource, pdfStructure.GetInnerFormStream(), bbox);
+          = pdfStructure.InnerFormResources;
+        this.pdfBuilder.CreateInnerForm(innerFormResource, pdfStructure.InnerFormStream, bbox);
         global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject innerForm
-          = pdfStructure.GetInnerForm();
+          = pdfStructure.InnerForm;
         this.pdfBuilder.InsertInnerFormToHolderResources(innerForm, holderFormResources);
         this.pdfBuilder.CreateImageFormStream(template);
         global::DripSharp.PdfCarton.PdModel.Common.PDStream imageFormStream
-          = pdfStructure.GetImageFormStream();
+          = pdfStructure.ImageFormStream;
         this.pdfBuilder.CreateImageFormResources();
         global::DripSharp.PdfCarton.PdModel.PDResources imageFormResources
-          = pdfStructure.GetImageFormResources();
+          = pdfStructure.ImageFormResources;
         this.pdfBuilder.CreateImageForm(imageFormResources, innerFormResource, imageFormStream,
-          bbox, transform, pdfStructure.GetImage());
+          bbox, transform, pdfStructure.Image);
         this.pdfBuilder.CreateBackgroundLayerForm(innerFormResource, bbox);
         this.pdfBuilder.InjectProcSetArray(innerForm, page, innerFormResource, imageFormResources,
-          holderFormResources, pdfStructure.GetProcSet());
-        global::DripSharp.PdfCarton.Cos.COSName imageFormName = pdfStructure.GetImageFormName();
-        global::DripSharp.PdfCarton.Cos.COSName imageName = pdfStructure.GetImageName();
-        global::DripSharp.PdfCarton.Cos.COSName innerFormName = pdfStructure.GetInnerFormName();
+          holderFormResources, pdfStructure.ProcSet);
+        global::DripSharp.PdfCarton.Cos.COSName imageFormName = pdfStructure.ImageFormName;
+        global::DripSharp.PdfCarton.Cos.COSName imageName = pdfStructure.ImageName;
+        global::DripSharp.PdfCarton.Cos.COSName innerFormName = pdfStructure.InnerFormName;
         this.pdfBuilder.InjectAppearanceStreams(holderFormStream, imageFormStream, imageFormStream,
           imageFormName, imageName, innerFormName, properties);
         this.pdfBuilder.CreateVisualSignature(template);
         this.pdfBuilder.CreateWidgetDictionary(pdSignatureField, holderFormResources);
         global::System.IO.Stream @in
-          = this.GetVisualSignatureAsStream(pdfStructure.GetVisualSignature());
+          = this.GetVisualSignatureAsStream(pdfStructure.VisualSignature);
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDFTemplateCreator.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("stream returning started, size= ",
           global::DripSharp.Runtime.JavaCompat.InputStreamAvailable(@in))));

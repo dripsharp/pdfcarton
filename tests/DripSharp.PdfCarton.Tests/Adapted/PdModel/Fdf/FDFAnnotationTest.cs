@@ -11,13 +11,11 @@ public class FDFAnnotationTest {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "xfdf-test-document-annotations.xml"))); {
       global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument fdfDoc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadXFDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)f });
+        = global::DripSharp.PdfCarton.Loader.LoadXFDF(f);
       global::System.Exception __dripsharpPrimary_46_26_0 = null!;
       try {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotation> fdfAnnots
-          = fdfDoc.GetCatalog().GetFDF().GetAnnotations();
+          = fdfDoc.Catalog.FDF.Annotations;
         global::DripSharp.Testing.JavaAssertions.Equal(18,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(fdfAnnots), null);
         bool testedPDFBox4345andPDFBox3646 = false;
@@ -26,7 +24,7 @@ public class FDFAnnotationTest {
             global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationFreeText annotationFreeText
               = (global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationFreeText)(ann!);
             if (global::DripSharp.Runtime.JavaCompat.Equals("P&1 P&2 P&3",
-              annotationFreeText.GetContents())) {
+              annotationFreeText.Contents)) {
               testedPDFBox4345andPDFBox3646 = true;
               global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<body style=\"font:12pt Helvetica; ",
                 "color:#D66C00;\" xfa:APIVersion=\"Acrobat:7.0.8\" "),
@@ -35,7 +33,7 @@ public class FDFAnnotationTest {
                 "          <p dir=\"ltr\">P&amp;1 <span style=\"text-"),
                 "decoration:word;font-family:Helvetica\">P&amp;2</span> "), "P&amp;3</p>\n"),
                 "        </body>"),
-                global::DripSharp.Runtime.JavaCompat.StringTrim(annotationFreeText.GetRichContents()),
+                global::DripSharp.Runtime.JavaCompat.StringTrim(annotationFreeText.RichContents),
                 null);
             }
           }
@@ -74,13 +72,13 @@ public class FDFAnnotationTest {
       global::System.Exception __dripsharpPrimary_111_26_0 = null!;
       try {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotation> fdfAnnots
-          = fdfDoc.GetCatalog().GetFDF().GetAnnotations();
+          = fdfDoc.Catalog.FDF.Annotations;
         global::DripSharp.Testing.JavaAssertions.Equal(1,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(fdfAnnots), null);
         global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotation annot
           = global::DripSharp.Runtime.JavaCompat.ListGet(fdfAnnots, 0);
-        global::DripSharp.Testing.JavaAssertions.NotNull(annot.GetBorderStyle(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(0.0F, annot.GetBorderStyle().GetWidth(),
+        global::DripSharp.Testing.JavaAssertions.NotNull(annot.BorderStyle, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(0.0F, annot.BorderStyle.Width,
           null, 0.01F);
       } catch (global::System.Exception __dripsharpCaught_111_26_0) {
         __dripsharpPrimary_111_26_0 = __dripsharpCaught_111_26_0;

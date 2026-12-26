@@ -13,8 +13,8 @@ public class FDFFieldTest {
     global::DripSharp.PdfCarton.PdModel.Fdf.FDFField field
       = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField();
     field.SetValue(testCOSString);
-    global::DripSharp.Testing.JavaAssertions.Equal(testCOSString, field.GetCOSValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(testString, field.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(testCOSString, field.COSValue, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(testString, field.Value, null);
   }
 
   internal virtual void TestTextAsCOSStreamValue() {
@@ -26,7 +26,7 @@ public class FDFFieldTest {
     global::DripSharp.PdfCarton.PdModel.Fdf.FDFField field
       = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField();
     field.SetValue(stream);
-    global::DripSharp.Testing.JavaAssertions.Equal(testString, field.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(testString, field.Value, null);
   }
 
   internal virtual void TestCOSNameValue() {
@@ -37,8 +37,8 @@ public class FDFFieldTest {
     global::DripSharp.PdfCarton.PdModel.Fdf.FDFField field
       = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField();
     field.SetValue(testCOSSName);
-    global::DripSharp.Testing.JavaAssertions.Equal(testCOSSName, field.GetCOSValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(testString, field.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(testCOSSName, field.COSValue, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(testString, field.Value, null);
   }
 
   internal virtual void TestCOSArrayValue() {
@@ -51,8 +51,8 @@ public class FDFFieldTest {
     global::DripSharp.PdfCarton.PdModel.Fdf.FDFField field
       = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField();
     field.SetValue(testCOSArray);
-    global::DripSharp.Testing.JavaAssertions.Equal(testCOSArray, field.GetCOSValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(testList, field.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(testCOSArray, field.COSValue, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(testList, field.Value, null);
   }
 
   private global::DripSharp.PdfCarton.Cos.COSStream CreateStream(byte[] testString,

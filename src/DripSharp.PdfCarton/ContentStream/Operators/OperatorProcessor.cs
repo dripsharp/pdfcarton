@@ -15,14 +15,12 @@ public abstract class OperatorProcessor {
     this.context = context;
   }
 
-  protected internal global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine GetContext() {
-    return this.context;
-  }
+  protected internal global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine Context => this.context;
 
   public abstract void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands);
 
-  public abstract string GetName();
+  public abstract string Name { get; }
 
   public virtual bool CheckArrayTypesClass(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands,
     global::System.Type clazz) {

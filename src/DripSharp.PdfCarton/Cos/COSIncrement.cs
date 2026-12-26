@@ -49,23 +49,23 @@ public class COSIncrement
 
   private bool Collect(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    global::DripSharp.PdfCarton.Cos.COSUpdateState updateState = dictionary.GetUpdateState();
+    global::DripSharp.PdfCarton.Cos.COSUpdateState updateState = dictionary.UpdateState;
     if (((!(this.IsExcluded(dictionary)) && !(this.Contains(dictionary)))
-      && updateState.IsUpdated())) {
+      && updateState.IsUpdated)) {
       this.Add(dictionary);
     }
     bool childDemandsParentUpdate = false;
-    foreach (global::DripSharp.PdfCarton.Cos.COSBase entry in dictionary.GetValues()) {
+    foreach (global::DripSharp.PdfCarton.Cos.COSBase entry in dictionary.Values) {
       if ((!((entry is global::DripSharp.PdfCarton.Cos.COSUpdateInfo)) || this.Contains(entry))) {
         continue;
       }
       global::DripSharp.PdfCarton.Cos.COSUpdateInfo updatableEntry
         = (global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(entry!);
       global::DripSharp.PdfCarton.Cos.COSUpdateState entryUpdateState
-        = updatableEntry.GetUpdateState();
+        = updatableEntry.UpdateState;
       this.UpdateDifferentOrigin(entryUpdateState);
-      if ((((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(updatableEntry)).IsNeedToBeUpdated()
-        && ((!((entry is global::DripSharp.PdfCarton.Cos.COSObject)) && entry.IsDirect())
+      if ((((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(updatableEntry)).IsNeedToBeUpdated
+        && ((!((entry is global::DripSharp.PdfCarton.Cos.COSObject)) && entry.IsDirect)
         || (entry is global::DripSharp.PdfCarton.Cos.COSArray)))) {
         this.Exclude(entry);
         childDemandsParentUpdate = true;
@@ -84,14 +84,14 @@ public class COSIncrement
 
   private bool Collect(global::DripSharp.PdfCarton.Cos.COSArray array) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    global::DripSharp.PdfCarton.Cos.COSUpdateState updateState = array.GetUpdateState();
-    bool childDemandsParentUpdate = updateState.IsUpdated();
+    global::DripSharp.PdfCarton.Cos.COSUpdateState updateState = array.UpdateState;
+    bool childDemandsParentUpdate = updateState.IsUpdated;
     foreach (global::DripSharp.PdfCarton.Cos.COSBase entry in array) {
       if ((!((entry is global::DripSharp.PdfCarton.Cos.COSUpdateInfo)) || this.Contains(entry))) {
         continue;
       }
       global::DripSharp.PdfCarton.Cos.COSUpdateState entryUpdateState
-        = ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(entry!)).GetUpdateState();
+        = ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(entry!)).UpdateState;
       this.UpdateDifferentOrigin(entryUpdateState);
       childDemandsParentUpdate = (this.Collect(entry) || childDemandsParentUpdate);
     }
@@ -104,27 +104,27 @@ public class COSIncrement
       return;
     }
     this.AddProcessedObject(@object);
-    global::DripSharp.PdfCarton.Cos.COSUpdateState updateState = @object.GetUpdateState();
+    global::DripSharp.PdfCarton.Cos.COSUpdateState updateState = @object.UpdateState;
     this.UpdateDifferentOrigin(updateState);
     global::DripSharp.PdfCarton.Cos.COSUpdateInfo actual = default!;
-    if ((updateState.IsUpdated() || @object.IsDereferenced())) {
+    if ((updateState.IsUpdated || @object.IsDereferenced)) {
       global::DripSharp.PdfCarton.Cos.COSBase @base = @object.GetObject();
       if ((@base is global::DripSharp.PdfCarton.Cos.COSUpdateInfo)) {
         actual = (global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(@base!);
       }
     }
-    if (((actual! == default!) || this.Contains(actual!.GetCOSObject()))) {
+    if (((actual! == default!) || this.Contains(actual!.COSObject))) {
       return;
     }
     bool childDemandsParentUpdate = false;
-    global::DripSharp.PdfCarton.Cos.COSUpdateState actualUpdateState = actual!.GetUpdateState();
-    if (actualUpdateState.IsUpdated()) {
+    global::DripSharp.PdfCarton.Cos.COSUpdateState actualUpdateState = actual!.UpdateState;
+    if (actualUpdateState.IsUpdated) {
       childDemandsParentUpdate = true;
     }
-    this.Exclude(actual!.GetCOSObject());
-    childDemandsParentUpdate = (this.Collect(actual!.GetCOSObject()) || childDemandsParentUpdate);
-    if ((updateState.IsUpdated() || childDemandsParentUpdate)) {
-      this.Add(actual!.GetCOSObject());
+    this.Exclude(actual!.COSObject);
+    childDemandsParentUpdate = (this.Collect(actual!.COSObject) || childDemandsParentUpdate);
+    if ((updateState.IsUpdated || childDemandsParentUpdate)) {
+      this.Add(actual!.COSObject);
     }
   }
 
@@ -137,8 +137,8 @@ public class COSIncrement
 
   private void UpdateDifferentOrigin(global::DripSharp.PdfCarton.Cos.COSUpdateState updateState) {
     if ((((this.incrementOrigin != default!) && (updateState != default!))
-      && (this.incrementOrigin.GetUpdateState().GetOriginDocumentState()
-      != updateState.GetOriginDocumentState()))) {
+      && (this.incrementOrigin.UpdateState.OriginDocumentState
+      != updateState.OriginDocumentState))) {
       updateState.Update();
     }
   }
@@ -167,16 +167,18 @@ public class COSIncrement
     return global::DripSharp.Runtime.JavaCompat.CollectionContains(this.excluded, @base);
   }
 
-  public virtual global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> GetObjects() {
-    if ((!(this.initialized) && (this.incrementOrigin != default!))) {
-      this.Collect(this.incrementOrigin.GetCOSObject());
-      this.initialized = true;
+  public virtual global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> Objects {
+    get {
+      if ((!(this.initialized) && (this.incrementOrigin != default!))) {
+        this.Collect(this.incrementOrigin.COSObject);
+        this.initialized = true;
+      }
+      return this.objects;
     }
-    return this.objects;
   }
 
   internal virtual global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Cos.COSBase> Iterator() {
-    return global::DripSharp.Runtime.JavaCompat.Iterator(this.GetObjects());
+    return global::DripSharp.Runtime.JavaCompat.Iterator(this.Objects);
   }
 
   global::System.Collections.Generic.IEnumerator<global::DripSharp.PdfCarton.Cos.COSBase> global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSBase>.GetEnumerator() {return global::DripSharp.Runtime.JavaCompat.AsEnumerator(this.Iterator());

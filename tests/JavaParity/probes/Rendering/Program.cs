@@ -89,10 +89,9 @@ internal static class Program
             {
                 child.SetClip(8, 8, 38, 34);
                 child.Translate(5, 3);
-                child.SetComposite(
-                    AlphaComposite.GetInstance(
+                child.Composite = AlphaComposite.GetInstance(
                         AlphaComposite.SRC_OVER,
-                        0.5f));
+                        0.5f);
                 child.SetColor(new SKColor(20, 190, 70, 230));
                 child.FillOval(4, 5, 31, 27);
             }
@@ -107,11 +106,10 @@ internal static class Program
             tile.SetPixel(1, 0, new SKColor(240, 210, 20, 255));
             tile.SetPixel(0, 1, new SKColor(240, 210, 20, 255));
             tile.SetPixel(1, 1, new SKColor(20, 40, 220, 255));
-            graphics.SetComposite(
-                AlphaComposite.GetInstance(
+            graphics.Composite = AlphaComposite.GetInstance(
                     AlphaComposite.SRC_OVER,
-                    1f));
-            graphics.SetPaint(new TexturePaint(PdfCartonImage.FromSKBitmap(tile), new SKRect(0, 0, 8, 8)));
+                    1f);
+            graphics.Paint = new TexturePaint(PdfCartonImage.FromSKBitmap(tile), new SKRect(0, 0, 8, 8));
             using (var triangleBuilder = new SKPathBuilder())
             {
                 triangleBuilder.MoveTo(4, 56);
@@ -123,14 +121,13 @@ internal static class Program
             }
 
             graphics.SetColor(new SKColor(25, 25, 25, 255));
-            graphics.SetStroke(
-                new BasicStroke(
+            graphics.Stroke = new BasicStroke(
                     2.5f,
                     BasicStroke.CAP_ROUND,
                     BasicStroke.JOIN_BEVEL,
                     10f,
                     new[] { 5f, 3f },
-                    1f));
+                    1f);
             graphics.DrawLine(2, 27, 58, 27);
 
             using var stamp = new SKBitmap(
@@ -164,14 +161,14 @@ internal static class Program
             resourceRoot,
             fixture.RelativePath.Replace('/', Path.DirectorySeparatorChar));
         using var document = Loader.LoadPDF(new FileInfo(path));
-        if (fixture.PageIndex >= document.GetNumberOfPages())
+        if (fixture.PageIndex >= document.NumberOfPages)
         {
             throw new InvalidOperationException(
                 $"Fixture {fixture.Id} does not contain page {fixture.PageIndex}.");
         }
         var page = document.GetPage(fixture.PageIndex);
-        var cropBox = page.GetCropBox();
-        var annotations = page.GetAnnotations().Count;
+        var cropBox = page.CropBox;
+        var annotations = page.Annotations.Count;
         var renderer = new PDFRenderer(document);
         var image = renderer.RenderImage(
             fixture.PageIndex,
@@ -183,12 +180,12 @@ internal static class Program
                 "\t",
                 "structure",
                 fixture.Id,
-                document.GetNumberOfPages().ToString(CultureInfo.InvariantCulture),
+                document.NumberOfPages.ToString(CultureInfo.InvariantCulture),
                 fixture.PageIndex.ToString(CultureInfo.InvariantCulture),
-                page.GetRotation().ToString(CultureInfo.InvariantCulture),
+                page.Rotation.ToString(CultureInfo.InvariantCulture),
                 annotations.ToString(CultureInfo.InvariantCulture),
-                cropBox.GetWidth().ToString("F3", CultureInfo.InvariantCulture),
-                cropBox.GetHeight().ToString("F3", CultureInfo.InvariantCulture)));
+                cropBox.Width.ToString("F3", CultureInfo.InvariantCulture),
+                cropBox.Height.ToString("F3", CultureInfo.InvariantCulture)));
     }
 
     private static void WriteImage(

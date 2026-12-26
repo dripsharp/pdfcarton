@@ -14,14 +14,12 @@ public class TestFDF {
 
   internal virtual void TestPDFBox5894() { {
       global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument fdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadFDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "target/pdfs/PDFBOX-5894.fdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadFDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "target/pdfs/PDFBOX-5894.fdf")));
       global::System.Exception __dripsharpPrimary_69_26_0 = null!;
       try {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObject> objectsByType
-          = fdf.GetDocument().GetObjectsByType(global::DripSharp.PdfCarton.Cos.COSName.Annot);
+          = fdf.Document.GetObjectsByType(global::DripSharp.PdfCarton.Cos.COSName.Annot);
         global::DripSharp.Testing.JavaAssertions.Equal(4,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(objectsByType), null);
         foreach (global::DripSharp.PdfCarton.Cos.COSObject obj in objectsByType) {
@@ -41,43 +39,39 @@ public class TestFDF {
 
   private void CheckFields(string name) { {
       global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument fdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadFDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.TestFDF),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", name))) });
+        = global::DripSharp.PdfCarton.Loader.LoadFDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.TestFDF),
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", name))));
       global::System.Exception __dripsharpPrimary_83_26_0 = null!;
       try {
         fdf.SaveXFDF(new global::System.IO.StreamWriter(new global::DripSharp.Runtime.JavaByteArrayOutputStream(),
           global::System.Text.Encoding.UTF8, 1024, false));
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> fields
-          = fdf.GetCatalog().GetFDF().GetFields();
+          = fdf.Catalog.FDF.Fields;
         global::DripSharp.Testing.JavaAssertions.Equal(2,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(fields), null);
         global::DripSharp.Testing.JavaAssertions.Equal("Field1",
-          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 0).GetPartialFieldName(), null);
+          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 0).PartialFieldName, null);
         global::DripSharp.Testing.JavaAssertions.Equal("Field2",
-          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 1).GetPartialFieldName(), null);
+          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 1).PartialFieldName, null);
         global::DripSharp.Testing.JavaAssertions.Equal("Test1",
-          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 0).GetValue(), null);
+          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 0).Value, null);
         global::DripSharp.Testing.JavaAssertions.Equal("Test2",
-          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 1).GetValue(), null); {
+          global::DripSharp.Runtime.JavaCompat.ListGet(fields, 1).Value, null); {
           global::DripSharp.PdfCarton.PdModel.PDDocument pdf
-            = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-            "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-            new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.TestFDF),
+            = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.TestFDF),
               global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              "/org/apache/pdfbox/pdfparser/SimpleForm2Fields.pdf"))) });
+              "/org/apache/pdfbox/pdfparser/SimpleForm2Fields.pdf"))));
           global::System.Exception __dripsharpPrimary_95_29_0 = null!;
           try {
             global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-              = pdf.GetDocumentCatalog().GetAcroForm();
+              = pdf.DocumentCatalog.AcroForm;
             acroForm.ImportFDF(fdf);
             global::DripSharp.Testing.JavaAssertions.Equal("Test1",
               acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              "Field1")).GetValueAsString(), null);
+              "Field1")).ValueAsString, null);
             global::DripSharp.Testing.JavaAssertions.Equal("Test2",
               acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              "Field2")).GetValueAsString(), null);
+              "Field2")).ValueAsString, null);
           } catch (global::System.Exception __dripsharpCaught_95_29_0) {
             __dripsharpPrimary_95_29_0 = __dripsharpCaught_95_29_0;
             throw;

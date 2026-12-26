@@ -15,7 +15,7 @@ public sealed class ReleaseSmokeXmpTests
         var metadata = new DomXmpParser().Parse(input);
         Assert.False(input.CanRead);
 
-        var dublinCore = metadata.GetDublinCoreSchema();
+        var dublinCore = metadata.DublinCoreSchema;
         Assert.NotNull(dublinCore);
         Assert.Equal(
             "PdfCarton consumer fixture",
@@ -32,6 +32,6 @@ public sealed class ReleaseSmokeXmpTests
         var reparsed = new DomXmpParser().Parse(new MemoryStream(bytes));
         Assert.Equal(
             "PdfCarton release smoke",
-            reparsed.GetDublinCoreSchema()!.GetTitle("en-US"));
+            reparsed.DublinCoreSchema!.GetTitle("en-US"));
     }
 }

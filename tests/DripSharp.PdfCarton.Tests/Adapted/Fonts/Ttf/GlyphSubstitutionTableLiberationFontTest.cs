@@ -31,12 +31,12 @@ public class GlyphSubstitutionTableLiberationFontTest {
   }
 
   internal virtual void GetGsubDataDefault() {
-    global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData = this.font.GetGsubData();
-    global::DripSharp.Testing.JavaAssertions.Equal("latn", gsubData.GetActiveScriptName(), null);
+    global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData = this.font.GsubData;
+    global::DripSharp.Testing.JavaAssertions.Equal("latn", gsubData.ActiveScriptName, null);
   }
 
   internal virtual void GetGsubDataForUnsupportedScriptTag() {
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable gsub = this.font.GetGsub();
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable gsub = this.font.Gsub;
     global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData
       = gsub.GetGsubData(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "<some_non_existent_script_tag>"));
@@ -44,7 +44,7 @@ public class GlyphSubstitutionTableLiberationFontTest {
   }
 
   internal virtual void TestGetGsubDataForCyrillic() {
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable gsub = this.font.GetGsub();
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable gsub = this.font.Gsub;
     string cyrillicScriptTag = "cyrl";
     global::System.Collections.Generic.IList<string> expectedFeatures
       = global::DripSharp.Runtime.JavaCompat.AsList<string>("subs", "sups");
@@ -53,32 +53,32 @@ public class GlyphSubstitutionTableLiberationFontTest {
       cyrillicScriptTag));
     global::DripSharp.Testing.JavaAssertions.NotNull(cyrillicGsubData, null);
     global::DripSharp.Testing.JavaAssertions.Equal(cyrillicScriptTag,
-      cyrillicGsubData.GetActiveScriptName(), null);
+      cyrillicGsubData.ActiveScriptName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(new global::System.Collections.Generic.HashSet<string>(expectedFeatures),
-      cyrillicGsubData.GetSupportedFeatures(), null);
+      cyrillicGsubData.SupportedFeatures, null);
   }
 
   internal virtual void GetSupportedScriptTags() {
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable gsub = this.font.GetGsub();
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable gsub = this.font.Gsub;
     global::System.Collections.Generic.IList<string> expectedSet
       = global::DripSharp.Runtime.JavaCompat.AsList<string>("DFLT", "bopo", "copt", "cyrl", "grek",
       "hebr", "latn");
     global::System.Collections.Generic.ISet<string> supportedScriptTags
-      = gsub.GetSupportedScriptTags();
+      = gsub.SupportedScriptTags;
     global::DripSharp.Testing.JavaAssertions.Equal(new global::System.Collections.Generic.HashSet<string>(expectedSet),
       supportedScriptTags, null);
   }
 
   internal virtual void CheckGsubDataLoadingForAllSupportedScripts(string scriptTag) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable gsub = this.font.GetGsub();
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable gsub = this.font.Gsub;
     global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData
       = gsub.GetGsubData(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", scriptTag));
     global::DripSharp.Testing.JavaAssertions.NotNull(gsubData, null);
     global::DripSharp.Testing.JavaAssertions.NotSame(global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubDataStatics.NoDataFound,
       gsubData, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language.Unspecified,
-      gsubData.GetLanguage(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(scriptTag, gsubData.GetActiveScriptName(), null);
+      gsubData.Language, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(scriptTag, gsubData.ActiveScriptName, null);
   }
 
   [Xunit.Theory(DisplayName = "GSUB data is loaded for all scripts supported by the font")]

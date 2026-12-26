@@ -14,13 +14,13 @@ public class PDSignatureField
 
   public PDSignatureField(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm)
   : base(acroForm) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ft,
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ft,
       global::DripSharp.PdfCarton.Cos.COSName.Sig);
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget firstWidget
-      = global::DripSharp.Runtime.JavaCompat.ListGet(this.GetWidgets(), 0);
-    firstWidget.SetLocked(true);
-    firstWidget.SetPrinted(true);
-    this.SetPartialName(this.GeneratePartialName());
+      = global::DripSharp.Runtime.JavaCompat.ListGet(this.Widgets, 0);
+    firstWidget.IsLocked = true;
+    firstWidget.IsPrinted = true;
+    this.PartialName = this.GeneratePartialName();
   }
 
   internal PDSignatureField(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm,
@@ -34,8 +34,8 @@ public class PDSignatureField
     string fieldName = "Signature";
     global::System.Collections.Generic.ISet<string> nameSet
       = new global::System.Collections.Generic.HashSet<string>();
-    global::DripSharp.Runtime.JavaCompat.ForEach(this.GetAcroForm().GetFieldTree(), (field)
-      => nameSet.Add(field.GetPartialName()));
+    global::DripSharp.Runtime.JavaCompat.ForEach(this.AcroForm.FieldTree, (field)
+      => nameSet.Add(field.PartialName));
     int i = 1;
     while (global::DripSharp.Runtime.JavaCompat.CollectionContains(nameSet,
       global::DripSharp.Runtime.JavaCompat.Concat(fieldName, i))) {
@@ -44,70 +44,71 @@ public class PDSignatureField
     return global::DripSharp.Runtime.JavaCompat.Concat(fieldName, i);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature GetSignature() {
-    return this.GetValue();
-  }
-
-  public virtual void SetValue(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature value) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.V, value);
-    this.ApplyChange();
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature Signature => this.Value;
 
   public override void SetValue(string value) {
     throw new global::System.NotSupportedException(global::DripSharp.Runtime.JavaCompat.Concat("Signature fields don't support setting the value as String ",
       "- use setValue(PDSignature value) instead"));
   }
 
-  public virtual void SetDefaultValue(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature value) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dv, value);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature Value {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary value
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.V);
+      return ((value != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature(value)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature)(default!));
+    }
+    set {
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.V, value);
+      this.ApplyChange();
+    }
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature GetValue() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary value
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.V);
-    return ((value != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature(value)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature DefaultValue {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary value
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Dv);
+      return ((value != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature(value)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dv, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature GetDefaultValue() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary value
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Dv);
-    return ((value != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature(value)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature)(default!));
+  public override string ValueAsString {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature signature
+        = this.Value;
+      return ((signature != default!) ? global::DripSharp.Runtime.JavaCompat.StringValueOf(signature)
+        : "");
+    }
   }
 
-  public override string GetValueAsString() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature signature
-      = this.GetValue();
-    return ((signature != default!) ? global::DripSharp.Runtime.JavaCompat.StringValueOf(signature)
-      : "");
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValue GetSeedValue() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Sv);
-    return ((dict != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValue(dict)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValue)(default!));
-  }
-
-  public virtual void SetSeedValue(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValue sv) {
-    if ((sv != default!)) {
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Sv, sv);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValue SeedValue {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary dict
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Sv);
+      return ((dict != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValue(dict)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSeedValue)(default!));
+    }
+    set {
+      if ((value != default!)) {
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Sv, value);
+      }
     }
   }
 
   internal override void ConstructAppearances() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-      = global::DripSharp.Runtime.JavaCompat.ListGet(this.GetWidgets(), 0);
+      = global::DripSharp.Runtime.JavaCompat.ListGet(this.Widgets, 0);
     if ((widget != default!)) {
-      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle = widget.GetRectangle();
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle = widget.Rectangle;
       if (((((rectangle == default!)
-        || ((global::DripSharp.Runtime.JavaCompat.CompareFloat(rectangle.GetHeight(), (float)(0))
-        == 0) && (global::DripSharp.Runtime.JavaCompat.CompareFloat(rectangle.GetWidth(),
-        (float)(0)) == 0))) || widget.IsNoView()) || widget.IsHidden())) {
+        || ((global::DripSharp.Runtime.JavaCompat.CompareFloat(rectangle.Height, (float)(0))
+        == 0) && (global::DripSharp.Runtime.JavaCompat.CompareFloat(rectangle.Width,
+        (float)(0)) == 0))) || widget.IsNoView) || widget.IsHidden)) {
         return;
       }
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField.LOG,

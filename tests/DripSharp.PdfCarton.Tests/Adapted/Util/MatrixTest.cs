@@ -15,17 +15,17 @@ public class MatrixTest {
 
   internal virtual void TestGetScalingFactor() {
     global::DripSharp.PdfCarton.Util.Matrix m1 = new global::DripSharp.PdfCarton.Util.Matrix();
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), m1.GetScalingFactorX(), null,
+    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), m1.ScalingFactorX, null,
       (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), m1.GetScalingFactorY(), null,
+    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), m1.ScalingFactorY, null,
       (float)(0));
     global::DripSharp.PdfCarton.Util.Matrix m2
       = new global::DripSharp.PdfCarton.Util.Matrix((float)(2), (float)(4), (float)(4), (float)(2),
       (float)(0), (float)(0));
     global::DripSharp.Testing.JavaAssertions.Equal((float)((float)(global::System.Math.Sqrt((double)(20)))),
-      m2.GetScalingFactorX(), null, (float)(0));
+      m2.ScalingFactorX, null, (float)(0));
     global::DripSharp.Testing.JavaAssertions.Equal((float)((float)(global::System.Math.Sqrt((double)(20)))),
-      m2.GetScalingFactorY(), null, (float)(0));
+      m2.ScalingFactorY, null, (float)(0));
   }
 
   internal virtual void TestCreateMatrixUsingInvalidInput() {
@@ -161,7 +161,7 @@ public class MatrixTest {
     global::DripSharp.PdfCarton.Util.Matrix m
       = new global::DripSharp.PdfCarton.Util.Matrix((float)(2), (float)(4), (float)(4), (float)(2),
       (float)(15), (float)(30));
-    float[][] values = m.GetValues();
+    float[][] values = m.Values;
     global::DripSharp.Testing.JavaAssertions.Equal((float)(2), values[0][0], null, (float)(0));
     global::DripSharp.Testing.JavaAssertions.Equal((float)(4), values[0][1], null, (float)(0));
     global::DripSharp.Testing.JavaAssertions.Equal((float)(0), values[0][2], null, (float)(0));

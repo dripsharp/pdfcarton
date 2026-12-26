@@ -7,10 +7,10 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 public class TestAbstractStructuredType {
   public class MyStructuredType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
     [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-    public const string Mytext = "my-text";
+    public const string MytextKey = "my-text";
 
     [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
-    public const string Mydate = "my-date";
+    public const string MydateKey = "my-date";
 
     internal MyStructuredType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata,
       string namespaceURI, string fieldPrefix) : base(metadata,
@@ -36,11 +36,11 @@ public class TestAbstractStructuredType {
 
   internal virtual void Validate() {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyNs,
-      this.St.GetNamespace(), null);
+      this.St.Namespace, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyPrefix,
-      this.St.GetPrefix(), null);
+      this.St.Prefix, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyPrefix,
-      this.St.GetPrefix(), null);
+      this.St.Prefix, null);
   }
 
   internal virtual void TestNonExistingProperty() {
@@ -50,39 +50,39 @@ public class TestAbstractStructuredType {
 
   internal virtual void TestNotValuatedPropertyProperty() {
     global::DripSharp.Testing.JavaAssertions.Null(this.St.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mytext)),
+      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.MytextKey)),
       null);
   }
 
   internal virtual void TestValuatedTextProperty() {
     string s = "my value";
     this.St.AddSimpleProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mytext), s);
+      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.MytextKey), s);
     global::DripSharp.Testing.JavaAssertions.Equal(s,
       this.St.GetPropertyValueAsString(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mytext)),
+      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.MytextKey)),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(this.St.GetPropertyValueAsString(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mydate)),
+      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.MydateKey)),
       null);
     global::DripSharp.Testing.JavaAssertions.NotNull(this.St.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mytext)),
+      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.MytextKey)),
       null);
   }
 
   internal virtual void TestValuatedDateProperty() {
     global::System.DateTimeOffset? c = global::System.DateTimeOffset.Now;
     this.St.AddSimpleProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mydate), c);
+      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.MydateKey), c);
     global::DripSharp.Testing.JavaAssertions.Equal(c,
       this.St.GetDatePropertyAsCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mydate)),
+      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.MydateKey)),
       null);
     global::DripSharp.Testing.JavaAssertions.Null(this.St.GetDatePropertyAsCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mytext)),
+      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.MytextKey)),
       null);
     global::DripSharp.Testing.JavaAssertions.NotNull(this.St.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.Mydate)),
+      global::DripSharp.PdfCarton.Xmp.Types.TestAbstractStructuredType.MyStructuredType.MydateKey)),
       null);
   }
 

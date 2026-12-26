@@ -26,19 +26,15 @@ public class TextType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
     }
   }
 
-  public override string GetStringValue() {
-    return this.textValue;
-  }
+  public override string StringValue => this.textValue;
 
-  public override object GetValue() {
-    return this.textValue;
-  }
+  public override object Value => this.textValue;
 
   static TextType() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty).TypeHandle);
   }
 
   protected override object __DripSharpCovariantBridgeGetValue() {
-    return this.GetValue();
+    return this.Value;
   }
 }

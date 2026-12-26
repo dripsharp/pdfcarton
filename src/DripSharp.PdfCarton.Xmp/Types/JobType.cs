@@ -12,13 +12,13 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "stJob")]
 public class JobType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Id = "id";
+  public const string IdKey = "id";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Name = "name";
+  public const string NameKey = "name";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URL", "Simple")]
-  public const string Url = "url";
+  public const string UrlKey = "url";
 
   public JobType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : this(metadata,
     (string)default!) {
@@ -27,31 +27,22 @@ public class JobType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredT
 
   public JobType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata, string fieldPrefix)
   : base(metadata, (string)default!, fieldPrefix, (string)default!) {
-    this.AddNamespace(this.GetNamespace(), this.GetPrefix());
+    this.AddNamespace(this.Namespace, this.Prefix);
   }
 
-  public virtual void SetId(string id) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.JobType.Id, id);
+  public virtual string Id {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.JobType.IdKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.JobType.IdKey, value);
   }
 
-  public virtual void SetName(string name) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.JobType.Name, name);
+  public virtual string Name {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.JobType.NameKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.JobType.NameKey, value);
   }
 
-  public virtual void SetUrl(string name) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.JobType.Url, name);
-  }
-
-  public virtual string GetId() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.JobType.Id);
-  }
-
-  public virtual string GetName() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.JobType.Name);
-  }
-
-  public virtual string GetUrl() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.JobType.Url);
+  public virtual string Url {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.JobType.UrlKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.JobType.UrlKey, value);
   }
 
   static JobType() {

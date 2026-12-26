@@ -20,10 +20,10 @@ public class PDGraphicsState {
     = new global::DripSharp.PdfCarton.Util.Matrix();
 
   private global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor strokingColor
-    = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetInitialColor();
+    = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.InitialColor;
 
   private global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor nonStrokingColor
-    = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetInitialColor();
+    = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.InitialColor;
 
   private global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace strokingColorSpace
     = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance;
@@ -82,159 +82,104 @@ public class PDGraphicsState {
       global::DripSharp.PdfCarton.Drawing.PathHelpers.CreateDoublePath(page.ToGeneralPath()));
   }
 
-  public virtual global::DripSharp.PdfCarton.Util.Matrix GetCurrentTransformationMatrix() {
-    return this.currentTransformationMatrix;
+  public virtual global::DripSharp.PdfCarton.Util.Matrix CurrentTransformationMatrix {
+    get => this.currentTransformationMatrix;
+    set => this.currentTransformationMatrix = value;
   }
 
-  public virtual void SetCurrentTransformationMatrix(global::DripSharp.PdfCarton.Util.Matrix value) {
-    this.currentTransformationMatrix = value;
+  public virtual float LineWidth {
+    get => this.lineWidth;
+    set => this.lineWidth = value;
   }
 
-  public virtual float GetLineWidth() {
-    return this.lineWidth;
+  public virtual int LineCap {
+    get => this.lineCap;
+    set => this.lineCap = value;
   }
 
-  public virtual void SetLineWidth(float value) {
-    this.lineWidth = value;
+  public virtual int LineJoin {
+    get => this.lineJoin;
+    set => this.lineJoin = value;
   }
 
-  public virtual int GetLineCap() {
-    return this.lineCap;
+  public virtual float MiterLimit {
+    get => this.miterLimit;
+    set => this.miterLimit = value;
   }
 
-  public virtual void SetLineCap(int value) {
-    this.lineCap = value;
+  public virtual bool IsStrokeAdjustment {
+    get => this.strokeAdjustment;
+    set => this.strokeAdjustment = value;
   }
 
-  public virtual int GetLineJoin() {
-    return this.lineJoin;
+  public virtual double AlphaConstant {
+    get => this.alphaConstant;
+    set => this.alphaConstant = value;
   }
 
-  public virtual void SetLineJoin(int value) {
-    this.lineJoin = value;
+  public virtual double NonStrokeAlphaConstant {
+    get => this.nonStrokingAlphaConstant;
+    set => this.nonStrokingAlphaConstant = value;
   }
 
-  public virtual float GetMiterLimit() {
-    return this.miterLimit;
+  public virtual bool IsAlphaSource {
+    get => this.alphaSource;
+    set => this.alphaSource = value;
   }
 
-  public virtual void SetMiterLimit(float value) {
-    this.miterLimit = value;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask SoftMask {
+    get => this.softMask;
+    set => this.softMask = value;
   }
 
-  public virtual bool IsStrokeAdjustment() {
-    return this.strokeAdjustment;
-  }
-
-  public virtual void SetStrokeAdjustment(bool value) {
-    this.strokeAdjustment = value;
-  }
-
-  public virtual double GetAlphaConstant() {
-    return this.alphaConstant;
-  }
-
-  public virtual void SetAlphaConstant(double value) {
-    this.alphaConstant = value;
-  }
-
-  public virtual double GetNonStrokeAlphaConstant() {
-    return this.nonStrokingAlphaConstant;
-  }
-
-  public virtual void SetNonStrokeAlphaConstant(double value) {
-    this.nonStrokingAlphaConstant = value;
-  }
-
-  public virtual bool IsAlphaSource() {
-    return this.alphaSource;
-  }
-
-  public virtual void SetAlphaSource(bool value) {
-    this.alphaSource = value;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask GetSoftMask() {
-    return this.softMask;
-  }
-
-  public virtual void SetSoftMask(global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask softMask) {
-    this.softMask = softMask;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode GetBlendMode() {
-    return this.blendMode;
-  }
-
-  public virtual void SetBlendMode(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode blendMode) {
-    if ((blendMode == default!)) {
-      throw new global::System.ArgumentException("blendMode parameter cannot be null");
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode BlendMode {
+    get => this.blendMode;
+    set {
+      if ((value == default!)) {
+        throw new global::System.ArgumentException("blendMode parameter cannot be null");
+      }
+      this.blendMode = value;
     }
-    this.blendMode = blendMode;
   }
 
-  public virtual bool IsOverprint() {
-    return this.overprint;
+  public virtual bool IsOverprint {
+    get => this.overprint;
+    set => this.overprint = value;
   }
 
-  public virtual void SetOverprint(bool value) {
-    this.overprint = value;
+  public virtual bool IsNonStrokingOverprint {
+    get => this.nonStrokingOverprint;
+    set => this.nonStrokingOverprint = value;
   }
 
-  public virtual bool IsNonStrokingOverprint() {
-    return this.nonStrokingOverprint;
+  public virtual int OverprintMode {
+    get => this.overprintMode;
+    set => this.overprintMode = value;
   }
 
-  public virtual void SetNonStrokingOverprint(bool value) {
-    this.nonStrokingOverprint = value;
+  public virtual double Flatness {
+    get => this.flatness;
+    set => this.flatness = value;
   }
 
-  public virtual int GetOverprintMode() {
-    return this.overprintMode;
+  public virtual double Smoothness {
+    get => this.smoothness;
+    set => this.smoothness = value;
   }
 
-  public virtual void SetOverprintMode(int value) {
-    this.overprintMode = value;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDTextState TextState {
+    get => this.textState;
+    set => this.textState = value;
   }
 
-  public virtual double GetFlatness() {
-    return this.flatness;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern LineDashPattern {
+    get => this.lineDashPattern;
+    set => this.lineDashPattern = value;
   }
 
-  public virtual void SetFlatness(double value) {
-    this.flatness = value;
-  }
-
-  public virtual double GetSmoothness() {
-    return this.smoothness;
-  }
-
-  public virtual void SetSmoothness(double value) {
-    this.smoothness = value;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDTextState GetTextState() {
-    return this.textState;
-  }
-
-  public virtual void SetTextState(global::DripSharp.PdfCarton.PdModel.Graphics.State.PDTextState value) {
-    this.textState = value;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern GetLineDashPattern() {
-    return this.lineDashPattern;
-  }
-
-  public virtual void SetLineDashPattern(global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern value) {
-    this.lineDashPattern = value;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent GetRenderingIntent() {
-    return this.renderingIntent;
-  }
-
-  public virtual void SetRenderingIntent(global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent value) {
-    this.renderingIntent = value;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent RenderingIntent {
+    get => this.renderingIntent;
+    set => this.renderingIntent = value;
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState Clone() {
@@ -259,36 +204,24 @@ public class PDGraphicsState {
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetStrokingColor() {
-    return this.strokingColor;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor StrokingColor {
+    get => this.strokingColor;
+    set => this.strokingColor = value;
   }
 
-  public virtual void SetStrokingColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
-    this.strokingColor = color;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor NonStrokingColor {
+    get => this.nonStrokingColor;
+    set => this.nonStrokingColor = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetNonStrokingColor() {
-    return this.nonStrokingColor;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace StrokingColorSpace {
+    get => this.strokingColorSpace;
+    set => this.strokingColorSpace = value;
   }
 
-  public virtual void SetNonStrokingColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
-    this.nonStrokingColor = color;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetStrokingColorSpace() {
-    return this.strokingColorSpace;
-  }
-
-  public virtual void SetStrokingColorSpace(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace) {
-    this.strokingColorSpace = colorSpace;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetNonStrokingColorSpace() {
-    return this.nonStrokingColorSpace;
-  }
-
-  public virtual void SetNonStrokingColorSpace(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace) {
-    this.nonStrokingColorSpace = colorSpace;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace NonStrokingColorSpace {
+    get => this.nonStrokingColorSpace;
+    set => this.nonStrokingColorSpace = value;
   }
 
   public virtual void IntersectClippingPath(global::DripSharp.PdfCarton.Drawing.Path2D path) {
@@ -352,41 +285,26 @@ public class PDGraphicsState {
     return clippingArea;
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Drawing.Path2D> GetCurrentClippingPaths() {
-    return this.clippingPaths;
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Drawing.Path2D> CurrentClippingPaths => this.clippingPaths;
 
-  public virtual global::DripSharp.PdfCarton.Drawing.IComposite GetStrokingJavaComposite() {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendComposite.GetInstance(this.blendMode,
+  public virtual global::DripSharp.PdfCarton.Drawing.IComposite StrokingJavaComposite => global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendComposite.GetInstance(this.blendMode,
       (float)((float)(this.alphaConstant)));
-  }
 
-  public virtual global::DripSharp.PdfCarton.Drawing.IComposite GetNonStrokingJavaComposite() {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendComposite.GetInstance(this.blendMode,
+  public virtual global::DripSharp.PdfCarton.Drawing.IComposite NonStrokingJavaComposite => global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendComposite.GetInstance(this.blendMode,
       (float)((float)(this.nonStrokingAlphaConstant)));
+
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase Transfer {
+    get => this.transfer;
+    set => this.transfer = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetTransfer() {
-    return this.transfer;
+  public virtual global::DripSharp.PdfCarton.Util.Matrix TextLineMatrix {
+    get => this.textLineMatrix;
+    set => this.textLineMatrix = value;
   }
 
-  public virtual void SetTransfer(global::DripSharp.PdfCarton.Cos.COSBase transfer) {
-    this.transfer = transfer;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Util.Matrix GetTextLineMatrix() {
-    return this.textLineMatrix;
-  }
-
-  public virtual void SetTextLineMatrix(global::DripSharp.PdfCarton.Util.Matrix value) {
-    this.textLineMatrix = value;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Util.Matrix GetTextMatrix() {
-    return this.textMatrix;
-  }
-
-  public virtual void SetTextMatrix(global::DripSharp.PdfCarton.Util.Matrix value) {
-    this.textMatrix = value;
+  public virtual global::DripSharp.PdfCarton.Util.Matrix TextMatrix {
+    get => this.textMatrix;
+    set => this.textMatrix = value;
   }
 }

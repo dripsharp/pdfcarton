@@ -22,17 +22,11 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     this.charStream = charStream;
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSStream GetCOSObject() {
-    return this.charStream;
-  }
+  public global::DripSharp.PdfCarton.Cos.COSStream COSObject => this.charStream;
 
-  public global::DripSharp.PdfCarton.PdModel.Font.PDType3Font GetFont() {
-    return this.font;
-  }
+  public global::DripSharp.PdfCarton.PdModel.Font.PDType3Font Font => this.font;
 
-  public global::DripSharp.PdfCarton.PdModel.Common.PDStream GetContentStream() {
-    return new global::DripSharp.PdfCarton.PdModel.Common.PDStream(this.charStream);
-  }
+  public global::DripSharp.PdfCarton.PdModel.Common.PDStream ContentStream => new global::DripSharp.PdfCarton.PdModel.Common.PDStream(this.charStream);
 
   public global::System.IO.Stream GetContents() {
     return new global::DripSharp.PdfCarton.IO.RandomAccessInputStream(this.GetContentsForRandomAccess());
@@ -42,20 +36,20 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     return this.charStream.CreateView();
   }
 
-  public global::DripSharp.PdfCarton.PdModel.PDResources GetResources() {
-    if (this.charStream.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Resources)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("Using resources dictionary found in charproc entry"));
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("This should have been in the font or in the page dictionary"));
-      return new global::DripSharp.PdfCarton.PdModel.PDResources(this.charStream.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Resources));
+  public global::DripSharp.PdfCarton.PdModel.PDResources Resources {
+    get {
+      if (this.charStream.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Resources)) {
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc.LOG,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("Using resources dictionary found in charproc entry"));
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc.LOG,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("This should have been in the font or in the page dictionary"));
+        return new global::DripSharp.PdfCarton.PdModel.PDResources(this.charStream.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Resources));
+      }
+      return this.font.Resources;
     }
-    return this.font.GetResources();
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetBBox() {
-    return this.font.GetFontBBox();
-  }
+  public global::DripSharp.PdfCarton.PdModel.Common.PDRectangle BBox => this.font.FontBBox;
 
   public global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetGlyphBBox() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments
@@ -65,7 +59,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     object token = parser.ParseNextToken();
     while ((token != default!)) {
       if ((token is global::DripSharp.PdfCarton.ContentStream.Operators.Operator)) {
-        if ((global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(token!)).GetName(),
+        if ((global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(token!)).Name,
           "d1") && (global::DripSharp.Runtime.JavaCompat.CollectionCount(arguments) == 6))) {
           for (int i = 0; (i < 6); ++i) {
             if (!((global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
@@ -96,9 +90,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     return default!;
   }
 
-  public global::DripSharp.PdfCarton.Util.Matrix GetMatrix() {
-    return this.font.GetFontMatrix();
-  }
+  public global::DripSharp.PdfCarton.Util.Matrix Matrix => this.font.FontMatrix;
 
   public float GetWidth() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments
@@ -121,8 +113,8 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
 
   private float ParseWidth(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
-    if ((global::DripSharp.Runtime.JavaCompat.Equals(@operator.GetName(), "d0")
-      || global::DripSharp.Runtime.JavaCompat.Equals(@operator.GetName(), "d1"))) {
+    if ((global::DripSharp.Runtime.JavaCompat.Equals(@operator.Name, "d0")
+      || global::DripSharp.Runtime.JavaCompat.Equals(@operator.Name, "d1"))) {
       global::DripSharp.PdfCarton.Cos.COSBase obj
         = global::DripSharp.Runtime.JavaCompat.ListGet(arguments, 0);
       if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
@@ -140,8 +132,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PDType3CharProc));
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 
   public global::DripSharp.PdfCarton.IO.RandomAccessRead GetContentsForStreamParsing() {
     return this.GetContentsForRandomAccess();

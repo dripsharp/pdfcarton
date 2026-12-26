@@ -66,26 +66,20 @@ public sealed class RenderingMode {
     return this.value;
   }
 
-  public bool IsFill() {
-    return ((((this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Fill)
+  public bool IsFill => ((((this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Fill)
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.FillStroke))
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.FillClip))
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.FillStrokeClip));
-  }
 
-  public bool IsStroke() {
-    return ((((this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Stroke)
+  public bool IsStroke => ((((this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Stroke)
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.FillStroke))
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.StrokeClip))
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.FillStrokeClip));
-  }
 
-  public bool IsClip() {
-    return ((((this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.FillClip)
+  public bool IsClip => ((((this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.FillClip)
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.StrokeClip))
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.FillStrokeClip))
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.NeitherClip));
-  }
 
   public static RenderingMode[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<RenderingMode>();

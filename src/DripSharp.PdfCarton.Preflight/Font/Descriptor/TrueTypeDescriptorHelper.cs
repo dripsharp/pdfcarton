@@ -20,19 +20,19 @@ public class TrueTypeDescriptorHelper
   }
 
   public override global::DripSharp.PdfCarton.PdModel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile = fontDescriptor.GetFontFile2();
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile = fontDescriptor.FontFile2;
     global::DripSharp.PdfCarton.Cos.COSStream stream = ((fontFile == default!)
-      ? (global::DripSharp.PdfCarton.Cos.COSStream)(default!) : fontFile.GetCOSObject());
+      ? (global::DripSharp.PdfCarton.Cos.COSStream)(default!) : fontFile.COSObject);
     if ((stream == default!)) {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsFontFilexInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(fontDescriptor.GetFontName(),
+        global::DripSharp.Runtime.JavaCompat.Concat(fontDescriptor.FontName,
         ": The FontFile2 is missing")));
       this.FContainer.NotEmbedded();
       return default!;
     }
     if ((stream.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length1) <= 0)) {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsFontFilexInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(fontDescriptor.GetFontName(),
+        global::DripSharp.Runtime.JavaCompat.Concat(fontDescriptor.FontName,
         ": The FontFile entry /Length1 is invalid")));
       return default!;
     }
@@ -41,22 +41,22 @@ public class TrueTypeDescriptorHelper
 
   protected internal override void ProcessFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor,
     global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile) {
-    if (base.Font.IsDamaged()) {
+    if (base.Font.IsDamaged) {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsTruetypeDamaged,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The FontFile can't be read")));
     } else {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
-        = this.pdTrueTypeFont.GetTrueTypeFont();
+        = this.pdTrueTypeFont.TrueTypeFont;
       try {
-        if ((this.pdTrueTypeFont.IsSymbolic() && (ttf.GetCmap().GetCmaps().Length != 1))) {
+        if ((this.pdTrueTypeFont.IsSymbolic && (ttf.Cmap.Cmaps.Length != 1))) {
           this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsEncoding,
-            global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+            global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
             ": Symbolic TrueType font has more than one 'cmap' entry")));
         }
       } catch (global::System.IO.IOException) {
         this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsTruetypeDamaged,
-          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
           ": The TTF 'cmap' could not be read")));
       }
     }

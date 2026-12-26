@@ -19,13 +19,9 @@ public class LookupListTable {
     this.lookups = lookups;
   }
 
-  public virtual int GetLookupCount() {
-    return this.lookupCount;
-  }
+  public virtual int LookupCount => this.lookupCount;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupTable[] GetLookups() {
-    return this.lookups;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupTable[] Lookups => this.lookups;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%s[lookupCount=%d]",

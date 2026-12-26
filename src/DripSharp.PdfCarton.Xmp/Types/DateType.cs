@@ -21,9 +21,7 @@ public class DateType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
     this.dateValue = value;
   }
 
-  public new virtual global::System.DateTimeOffset? GetValue() {
-    return this.dateValue;
-  }
+  public new virtual global::System.DateTimeOffset? Value => this.dateValue;
 
   private bool IsGoodType(object value) {
     if ((value is global::System.DateTimeOffset?)) {
@@ -57,11 +55,13 @@ public class DateType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
     }
   }
 
-  public override string GetStringValue() {
-    if ((this.dateValue == default!)) {
-      return default!;
+  public override string StringValue {
+    get {
+      if ((this.dateValue == default!)) {
+        return default!;
+      }
+      return global::DripSharp.PdfCarton.Xmp.DateConverter.ToISO8601(this.dateValue);
     }
-    return global::DripSharp.PdfCarton.Xmp.DateConverter.ToISO8601(this.dateValue);
   }
 
   private void SetValueFromString(string value) {
@@ -77,6 +77,6 @@ public class DateType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
   }
 
   protected override object __DripSharpCovariantBridgeGetValue() {
-    return this.GetValue();
+    return this.Value;
   }
 }

@@ -11,8 +11,8 @@ namespace DripSharp.PdfCarton.Preflight.Process.Reflect;
 public class ExtGStateValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
-    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.GetValidationPath();
-    if (vPath.IsEmpty()) {
+    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.ValidationPath;
+    if (vPath.IsEmpty) {
       return;
     }
     if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.Cos.COSDictionary)))) {

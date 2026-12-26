@@ -17,16 +17,14 @@ public sealed class CloseFillEvenOddAndStrokePath
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ClosePath,
       operands);
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.FillEvenOddAndStroke,
       operands);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CloseFillEvenOddAndStroke;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CloseFillEvenOddAndStroke;
 
   static CloseFillEvenOddAndStrokePath() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

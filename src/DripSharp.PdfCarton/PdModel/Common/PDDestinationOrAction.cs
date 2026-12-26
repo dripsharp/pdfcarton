@@ -9,16 +9,3 @@
 namespace DripSharp.PdfCarton.PdModel.Common;
 
 public interface PDDestinationOrAction : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {}
-
-public sealed class __PDDestinationOrActionFunctionalAdapter
-: global::DripSharp.PdfCarton.PdModel.Common.PDDestinationOrAction {
-  private readonly global::System.Func<global::DripSharp.PdfCarton.Cos.COSBase> implementation;
-
-  public __PDDestinationOrActionFunctionalAdapter(global::System.Func<global::DripSharp.PdfCarton.Cos.COSBase> implementation) {
-    this.implementation = implementation;
-  }
-
-  public global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.implementation();
-  }
-}

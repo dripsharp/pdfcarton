@@ -231,17 +231,17 @@ public sealed class FastPathTests
         if (expected is { } value)
         {
             Assert.Equal(value, parser.ReadLong());
-            Assert.Equal(end, source.GetPosition());
+            Assert.Equal(end, source.Position);
             source.Seek(0);
         }
         else
         {
             Assert.Throws<IOException>(() => parser.ReadLong());
-            Assert.Equal(end, source.GetPosition());
+            Assert.Equal(end, source.Position);
         }
         if (expected <= int.MaxValue) Assert.Equal(expected, parser.ReadInt());
         else Assert.Throws<IOException>(() => parser.ReadInt());
-        Assert.Equal(expected <= int.MaxValue ? end : 0, source.GetPosition());
+        Assert.Equal(expected <= int.MaxValue ? end : 0, source.Position);
     }
 
     [Fact]
@@ -253,12 +253,12 @@ public sealed class FastPathTests
             {
                 var text = new string((char)('A' + index % 26), index % 90) + index;
                 var name = COSName.GetPDFName(Encoding.UTF8.GetBytes(text).AsSpan());
-                Assert.Equal(text, name.GetName());
+                Assert.Equal(text, name.Value);
                 Assert.Same(COSName.GetPDFName(text), name);
             }
         Assert.Same(COSName.GetPDFName("é"), COSName.GetPDFName(Encoding.UTF8.GetBytes("é").AsSpan()));
         Assert.Same(COSName.Type, COSName.GetPDFName("Type"u8));
-        Assert.Equal("", COSName.GetPDFName(ReadOnlySpan<byte>.Empty).GetName());
+        Assert.Equal("", COSName.GetPDFName(ReadOnlySpan<byte>.Empty).Value);
     }
 
     [Fact]
@@ -366,7 +366,7 @@ public sealed class FastPathTests
 
         static void Check(CMap map, Dictionary<(int Length, int Code), string> strings, Dictionary<string, byte[]> codes)
         {
-            Assert.True(map.HasUnicodeMappings());
+            Assert.True(map.HasUnicodeMappings);
             for (var length = 1; length <= 3; length++)
                 for (var code = 0; code < 66_000; code += length == 1 ? 1 : 7)
                     Assert.Equal(strings.GetValueOrDefault((length, code)), map.ToUnicode(code, length));
@@ -388,13 +388,13 @@ public sealed class FastPathTests
         Assert.NotSame(run, TextPosition.Run.For(run, 0, 600, 800, matrix, 6, 1, null, 12, 12));
         var second = new TextPosition(run, matrix, 25, 20, 5, "b", 98);
 
-        Assert.Equal((10f, 20f), (first.GetX(), second.GetX()));
-        Assert.Equal(new Matrix(2, 0, 0, 3, 10, 20), first.GetTextMatrix());
-        Assert.Equal([97], first.GetCharacterCodes());
+        Assert.Equal((10f, 20f), (first.X, second.X));
+        Assert.Equal(new Matrix(2, 0, 0, 3, 10, 20), first.TextMatrix);
+        Assert.Equal([97], first.CharacterCodes);
         // A caller may change the matrix, and then the position has moved.
-        first.GetTextMatrix().Translate(100, 0);
-        Assert.Equal(210f, first.GetTextMatrix().GetTranslateX());
-        Assert.Equal(20f, second.GetTextMatrix().GetTranslateX());
+        first.TextMatrix.Translate(100, 0);
+        Assert.Equal(210f, first.TextMatrix.TranslateX);
+        Assert.Equal(20f, second.TextMatrix.TranslateX);
     }
 
     private sealed class MatrixKeeper : PDFTextStripper
@@ -416,7 +416,7 @@ public sealed class FastPathTests
         var stripper = new MatrixKeeper();
 
         Assert.Equal("abcd", stripper.GetText(document).Trim());
-        Assert.Equal([10f, 16f, 22f, 28f], stripper.Matrices.Select(matrix => matrix.GetTranslateX()));
+        Assert.Equal([10f, 16f, 22f, 28f], stripper.Matrices.Select(matrix => matrix.TranslateX));
     }
 
     [Fact]
@@ -607,7 +607,7 @@ public sealed class FastPathTests
     {
         var triangle = new ShadedTriangle([new(x0, y0), new(x1, y1), new(x2, y2)], [[1, 0, 0], [0, 1, 0], [0, 0, 1]]);
 
-        Assert.Equal(degree, triangle.GetDeg());
+        Assert.Equal(degree, triangle.Deg);
         Assert.True(triangle.Contains(x0, y0) && triangle.Contains(x1, y1) && triangle.Contains(x2, y2));
         Assert.False(triangle.Contains(-1, 3) || triangle.Contains(41, 3) || triangle.Contains(35, 25));
         if (degree != 3) return;

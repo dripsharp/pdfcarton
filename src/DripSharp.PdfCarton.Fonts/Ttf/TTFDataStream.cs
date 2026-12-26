@@ -53,7 +53,7 @@ internal abstract class TTFDataStream : global::System.IDisposable {
     long byte4 = this.Read();
     if ((byte4 < 0)) {
       throw new global::System.IO.EndOfStreamException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("EOF at ",
-        this.GetCurrentPosition()), ", b1: "), byte1), ", b2: "), byte2), ", b3: "), byte3),
+        this.CurrentPosition), ", b1: "), byte1), ", b2: "), byte2), ", b3: "), byte3),
         ", b4: "), byte4));
     }
     return unchecked((unchecked((unchecked(((byte1 << unchecked((int)(24)))
@@ -65,7 +65,7 @@ internal abstract class TTFDataStream : global::System.IDisposable {
     int b2 = this.Read();
     if (((b1 | b2) < 0)) {
       throw new global::System.IO.EndOfStreamException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("EOF at ",
-        this.GetCurrentPosition()), ", b1: "), b1), ", b2: "), b2));
+        this.CurrentPosition), ", b1: "), b1), ", b2: "), b2));
     }
     return unchecked(((b1 << unchecked((int)(8))) + b2));
   }
@@ -136,11 +136,11 @@ internal abstract class TTFDataStream : global::System.IDisposable {
     return default!;
   }
 
-  public abstract long GetCurrentPosition();
+  public abstract long CurrentPosition { get; }
 
   public abstract global::System.IO.Stream GetOriginalData();
 
-  public abstract long GetOriginalDataSize();
+  public abstract long OriginalDataSize { get; }
 
   static TTFDataStream() {
     TIMEZONE_UTC = global::DripSharp.Runtime.JavaCompat.GetTimeZone("UTC");

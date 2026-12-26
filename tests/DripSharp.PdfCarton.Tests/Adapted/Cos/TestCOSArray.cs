@@ -27,9 +27,9 @@ public class TestCOSArray {
 
   internal virtual void TestConvertString2COSNameAndBack() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
-      = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSNames(global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Cos.COSName.A.GetName(),
-      global::DripSharp.PdfCarton.Cos.COSName.B.GetName(),
-      global::DripSharp.PdfCarton.Cos.COSName.C.GetName()));
+      = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSNames(global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Cos.COSName.A.Value,
+      global::DripSharp.PdfCarton.Cos.COSName.B.Value,
+      global::DripSharp.PdfCarton.Cos.COSName.C.Value));
     global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.A,
       cosArray.Get(0), null);
@@ -41,11 +41,11 @@ public class TestCOSArray {
       = cosArray.ToCOSNameStringList();
     global::DripSharp.Testing.JavaAssertions.Equal(3,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(cosNameStringList), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.A.GetName(),
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.A.Value,
       global::DripSharp.Runtime.JavaCompat.ListGet(cosNameStringList, 0), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.B.GetName(),
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.B.Value,
       global::DripSharp.Runtime.JavaCompat.ListGet(cosNameStringList, 1), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.C.GetName(),
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.C.Value,
       global::DripSharp.Runtime.JavaCompat.ListGet(cosNameStringList, 2), null);
   }
 

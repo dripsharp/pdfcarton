@@ -78,21 +78,15 @@ public class PDDeviceCMYK : global::DripSharp.PdfCarton.PdModel.Graphics.Color.P
     }
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.Cos.COSName.Devicecmyk.GetName();
-  }
+  public override string Name => global::DripSharp.PdfCarton.Cos.COSName.Devicecmyk.Value;
 
-  public override int GetNumberOfComponents() {
-    return 4;
-  }
+  public override int NumberOfComponents => 4;
 
   public override float[] GetDefaultDecode(int bitsPerComponent) {
     return new float[] { 0, 1, 0, 1, 0, 1, 0, 1 };
   }
 
-  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInitialColor() {
-    return this.initialColor;
-  }
+  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InitialColor => this.initialColor;
 
   public override float[] ToRGB(float[] value) {
     this.Init();

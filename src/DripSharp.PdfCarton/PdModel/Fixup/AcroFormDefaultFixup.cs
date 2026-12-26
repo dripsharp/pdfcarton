@@ -17,9 +17,9 @@ public class AcroFormDefaultFixup : global::DripSharp.PdfCarton.PdModel.Fixup.Ab
   public override void Apply() {
     new global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormDefaultsProcessor(base.Document).Process();
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-      = base.Document.GetDocumentCatalog().GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
-    if (((acroForm != default!) && acroForm.GetNeedAppearances())) {
-      if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(acroForm.GetFields())) {
+      = base.Document.DocumentCatalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
+    if (((acroForm != default!) && acroForm.NeedAppearances)) {
+      if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(acroForm.Fields)) {
         new global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor(base.Document).Process();
       }
       new global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormGenerateAppearancesProcessor(base.Document).Process();

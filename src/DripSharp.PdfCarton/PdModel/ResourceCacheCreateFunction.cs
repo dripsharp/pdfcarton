@@ -11,16 +11,3 @@ namespace DripSharp.PdfCarton.PdModel;
 public interface ResourceCacheCreateFunction {
   public global::DripSharp.PdfCarton.PdModel.ResourceCache Create();
 }
-
-public sealed class __ResourceCacheCreateFunctionFunctionalAdapter
-: global::DripSharp.PdfCarton.PdModel.ResourceCacheCreateFunction {
-  private readonly global::System.Func<global::DripSharp.PdfCarton.PdModel.ResourceCache> implementation;
-
-  public __ResourceCacheCreateFunctionFunctionalAdapter(global::System.Func<global::DripSharp.PdfCarton.PdModel.ResourceCache> implementation) {
-    this.implementation = implementation;
-  }
-
-  public global::DripSharp.PdfCarton.PdModel.ResourceCache Create() {
-    return this.implementation();
-  }
-}

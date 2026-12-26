@@ -13,26 +13,23 @@ public class PDSeedValueMDP {
 
   public PDSeedValueMDP() {
     this.dictionary = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    this.dictionary.SetDirect(true);
+    this.dictionary.IsDirect = true;
   }
 
   public PDSeedValueMDP(global::DripSharp.PdfCarton.Cos.COSDictionary dict) {
     this.dictionary = dict;
-    this.dictionary.SetDirect(true);
+    this.dictionary.IsDirect = true;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
 
-  public virtual int GetP() {
-    return this.dictionary.GetInt(global::DripSharp.PdfCarton.Cos.COSName.P);
-  }
-
-  public virtual void SetP(int p) {
-    if (((p < 0) || (p > 3))) {
-      throw new global::System.ArgumentException("Only values between 0 and 3 nare allowed.");
+  public virtual int P {
+    get => this.dictionary.GetInt(global::DripSharp.PdfCarton.Cos.COSName.P);
+    set {
+      if (((value < 0) || (value > 3))) {
+        throw new global::System.ArgumentException("Only values between 0 and 3 nare allowed.");
+      }
+      this.dictionary.SetInt(global::DripSharp.PdfCarton.Cos.COSName.P, value);
     }
-    this.dictionary.SetInt(global::DripSharp.PdfCarton.Cos.COSName.P, p);
   }
 }

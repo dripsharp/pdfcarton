@@ -63,7 +63,7 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
   public PDFPrintable(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Printing.Scaling scaling, bool showPageBorder, float dpi,
     bool center, global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer) {
-    this.pageTree = document.GetPages();
+    this.pageTree = document.Pages;
     this.renderer = renderer;
     this.scaling = scaling;
     this.showPageBorder = showPageBorder;
@@ -71,25 +71,19 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
     this.center = center;
   }
 
-  public bool IsSubsamplingAllowed() {
-    return this.subsamplingAllowed;
+  public bool IsSubsamplingAllowed {
+    get => this.subsamplingAllowed;
+    set => this.subsamplingAllowed = value;
   }
 
-  public void SetSubsamplingAllowed(bool subsamplingAllowed) {
-    this.subsamplingAllowed = subsamplingAllowed;
-  }
-
-  public global::DripSharp.PdfCarton.Drawing.RenderingHints GetRenderingHints() {
-    return this.renderingHints;
-  }
-
-  public void SetRenderingHints(global::DripSharp.PdfCarton.Drawing.RenderingHints renderingHints) {
-    this.renderingHints = renderingHints;
+  public global::DripSharp.PdfCarton.Drawing.RenderingHints RenderingHints {
+    get => this.renderingHints;
+    set => this.renderingHints = value;
   }
 
   public int Print(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics,
     global::DripSharp.PdfCarton.Printing.PageFormat pageFormat, int pageIndex) {
-    if (((pageIndex < 0) || (pageIndex >= this.pageTree.GetCount()))) {
+    if (((pageIndex < 0) || (pageIndex >= this.pageTree.Count))) {
       return global::DripSharp.PdfCarton.Printing.PrintConstants.NO_SUCH_PAGE;
     }
     global::DripSharp.PdfCarton.Drawing.Graphics2D printerGraphics
@@ -98,8 +92,8 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
     try {
       float rasterDpi = this.dpi;
       if ((rasterDpi == global::DripSharp.PdfCarton.Printing.PDFPrintable.RasterizeDpiAuto)) {
-        global::SkiaSharp.SKMatrix transform = graphics2D.GetTransform();
-        rasterDpi = (new global::DripSharp.PdfCarton.Util.Matrix(transform).GetScalingFactorX()
+        global::SkiaSharp.SKMatrix transform = graphics2D.Transform;
+        rasterDpi = (new global::DripSharp.PdfCarton.Util.Matrix(transform).ScalingFactorX
           * 72.0F);
         if (global::DripSharp.PdfCarton.Printing.PDFPrintable.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Printing.PDFPrintable.LOG,
@@ -110,12 +104,12 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
       global::DripSharp.PdfCarton.PdModel.PDPage page = this.pageTree.Get(pageIndex);
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox
         = global::DripSharp.PdfCarton.Printing.PDFPrintable.GetRotatedCropBox(page);
-      double imageableWidth = pageFormat.GetImageableWidth();
-      double imageableHeight = pageFormat.GetImageableHeight();
+      double imageableWidth = pageFormat.ImageableWidth;
+      double imageableHeight = pageFormat.ImageableHeight;
       double scale = 1;
       if ((this.scaling != global::DripSharp.PdfCarton.Printing.Scaling.ActualSize)) {
-        double scaleX = ((double)imageableWidth / (float)(cropBox.GetWidth()));
-        double scaleY = ((double)imageableHeight / (float)(cropBox.GetHeight()));
+        double scaleX = ((double)imageableWidth / (float)(cropBox.Width));
+        double scaleY = ((double)imageableHeight / (float)(cropBox.Height));
         scale = global::System.Math.Min(scaleX, scaleY);
         if (((scale > 1) && (this.scaling
           == global::DripSharp.PdfCarton.Printing.Scaling.ShrinkToFit))) {
@@ -126,10 +120,10 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
           scale = 1;
         }
       }
-      graphics2D.Translate(pageFormat.GetImageableX(), pageFormat.GetImageableY());
+      graphics2D.Translate(pageFormat.ImageableX, pageFormat.ImageableY);
       if (this.center) {
-        double dx = ((double)((imageableWidth - (cropBox.GetWidth() * scale))) / 2);
-        double dy = ((double)((imageableHeight - (cropBox.GetHeight() * scale))) / 2);
+        double dx = ((double)((imageableWidth - (cropBox.Width * scale))) / 2);
+        double dy = ((double)((imageableHeight - (cropBox.Height * scale))) / 2);
         if (((dx >= 0) && (dy >= 0))) {
           graphics2D.Translate(dx, dy);
         } else {
@@ -138,7 +132,7 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
             dx), ","), dy), ")")));
         }
       }
-      global::SkiaSharp.SKMatrix printerBorderTransform = printerGraphics.GetTransform();
+      global::SkiaSharp.SKMatrix printerBorderTransform = printerGraphics.Transform;
       double borderScale = scale;
       global::DripSharp.PdfCarton.Drawing.Bitmap image = default!;
       if ((rasterDpi > 0)) {
@@ -159,29 +153,29 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
         printerGraphics.Scale(((double)scale / (float)dpiScale), ((double)scale / (float)dpiScale));
         scale = dpiScale;
       }
-      graphics2D.SetBackground(global::DripSharp.PdfCarton.Drawing.RgbColor.White);
-      this.renderer.SetSubsamplingAllowed(this.subsamplingAllowed);
-      this.renderer.SetRenderingHints(this.renderingHints);
+      graphics2D.Background = global::DripSharp.PdfCarton.Drawing.RgbColor.White;
+      this.renderer.IsSubsamplingAllowed = this.subsamplingAllowed;
+      this.renderer.RenderingHints = this.renderingHints;
       this.renderer.RenderPageToGraphics(pageIndex, graphics2D, (float)((float)scale),
         (float)((float)scale), global::DripSharp.PdfCarton.Rendering.RenderDestination.Print);
       if ((image! != default!)) {
-        printerGraphics.SetBackground(global::DripSharp.PdfCarton.Drawing.RgbColor.White);
+        printerGraphics.Background = global::DripSharp.PdfCarton.Drawing.RgbColor.White;
         printerGraphics.ClearRect(0, 0,
           global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image!),
           global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image!));
         printerGraphics.DrawImage(image!, 0, 0, (object)default!);
       }
       if (this.showPageBorder) {
-        printerGraphics.SetTransform(printerBorderTransform);
+        printerGraphics.Transform = printerBorderTransform;
         printerGraphics.SetClip(0, 0,
           (int)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(imageableWidth)))),
           (int)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(imageableHeight)))));
         printerGraphics.Scale(borderScale, borderScale);
-        printerGraphics.SetColor(global::DripSharp.PdfCarton.Drawing.RgbColor.Gray);
-        printerGraphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.5F));
+        printerGraphics.Color = global::DripSharp.PdfCarton.Drawing.RgbColor.Gray;
+        printerGraphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.5F);
         printerGraphics.DrawRect(0, 0,
-          (int)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(cropBox.GetWidth())))),
-          (int)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(cropBox.GetHeight())))));
+          (int)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(cropBox.Width)))),
+          (int)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(cropBox.Height)))));
       }
       return global::DripSharp.PdfCarton.Printing.PrintConstants.PAGE_EXISTS;
     } catch (global::System.IO.IOException e) {
@@ -195,22 +189,22 @@ public sealed class PDFPrintable : global::DripSharp.PdfCarton.Printing.IPrintab
   }
 
   internal static global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetRotatedCropBox(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox = page.GetCropBox();
-    int rotationAngle = page.GetRotation();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle cropBox = page.CropBox;
+    int rotationAngle = page.Rotation;
     if (((rotationAngle == 90) || (rotationAngle == 270))) {
-      return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(cropBox.GetLowerLeftY(),
-        cropBox.GetLowerLeftX(), cropBox.GetHeight(), cropBox.GetWidth());
+      return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(cropBox.LowerLeftY,
+        cropBox.LowerLeftX, cropBox.Height, cropBox.Width);
     } else {
       return cropBox;
     }
   }
 
   internal static global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetRotatedMediaBox(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = page.GetMediaBox();
-    int rotationAngle = page.GetRotation();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = page.MediaBox;
+    int rotationAngle = page.Rotation;
     if (((rotationAngle == 90) || (rotationAngle == 270))) {
-      return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(mediaBox.GetLowerLeftY(),
-        mediaBox.GetLowerLeftX(), mediaBox.GetHeight(), mediaBox.GetWidth());
+      return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(mediaBox.LowerLeftY,
+        mediaBox.LowerLeftX, mediaBox.Height, mediaBox.Width);
     } else {
       return mediaBox;
     }

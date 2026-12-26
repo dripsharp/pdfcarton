@@ -13,7 +13,7 @@ public class IndexToLocationTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTab
 
   private const short LONG_OFFSETS = unchecked((short)(1));
 
-  public const string Tag = "loca";
+  public const string TableTag = "loca";
 
   private long[] offsets = null!;
 
@@ -21,38 +21,35 @@ public class IndexToLocationTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTab
 
   internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable head = ttf.GetHeader();
+    global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable head = ttf.Header;
     if ((head == default!)) {
       throw new global::System.IO.IOException("Could not get head table");
     }
-    int numGlyphs = ttf.GetNumberOfGlyphs();
+    int numGlyphs = ttf.NumberOfGlyphs;
     this.offsets = new long[unchecked((numGlyphs + 1))];
     for (int i = 0; (i < unchecked((numGlyphs + 1))); i++) {
-      if (((int)(head.GetIndexToLocFormat())
+      if (((int)(head.IndexToLocFormat)
         == (int)(global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable.SHORT_OFFSETS))) {
         this.offsets[i] = unchecked((data.ReadUnsignedShort() * 2L));
       } else {
-        if (((int)(head.GetIndexToLocFormat())
+        if (((int)(head.IndexToLocFormat)
           == (int)(global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable.LONG_OFFSETS))) {
           this.offsets[i] = data.ReadUnsignedInt();
         } else {
           throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error:TTF.loca unknown offset format: ",
-            head.GetIndexToLocFormat()));
+            head.IndexToLocFormat));
         }
       }
     }
     if ((((numGlyphs == 1) && (this.offsets[0] == 0)) && (this.offsets[1] == 0))) {
       throw new global::System.IO.IOException("The font has no glyphs");
     }
-    base.Initialized = true;
+    base.initialized = true;
   }
 
-  public virtual long[] GetOffsets() {
-    return this.offsets;
-  }
-
-  public virtual void SetOffsets(long[] offsetsValue) {
-    this.offsets = offsetsValue;
+  public virtual long[] Offsets {
+    get => this.offsets;
+    set => this.offsets = value;
   }
 
   static IndexToLocationTable() {

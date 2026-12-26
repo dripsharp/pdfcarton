@@ -18,71 +18,71 @@ public sealed class PDActionFactory {
       if ((type != default!)) {
         switch (type) {
           case var __case_56_26_0 when global::System.Object.Equals(__case_56_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript(action);
             break;
           case var __case_59_26_0 when global::System.Object.Equals(__case_59_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo(action);
             break;
           case var __case_62_26_0 when global::System.Object.Equals(__case_62_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionLaunch.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionLaunch.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionLaunch(action);
             break;
           case var __case_65_26_0 when global::System.Object.Equals(__case_65_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo(action);
             break;
           case var __case_68_26_0 when global::System.Object.Equals(__case_68_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI.SubTypeValue):
             retval = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI(action);
             break;
           case var __case_71_26_0 when global::System.Object.Equals(__case_71_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionNamed.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionNamed.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionNamed(action);
             break;
           case var __case_74_26_0 when global::System.Object.Equals(__case_74_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSound.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSound.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSound(action);
             break;
           case var __case_77_26_0 when global::System.Object.Equals(__case_77_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionMovie.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionMovie.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionMovie(action);
             break;
           case var __case_80_26_0 when global::System.Object.Equals(__case_80_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionImportData.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionImportData.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionImportData(action);
             break;
           case var __case_83_26_0 when global::System.Object.Equals(__case_83_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionResetForm.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionResetForm.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionResetForm(action);
             break;
           case var __case_86_26_0 when global::System.Object.Equals(__case_86_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionHide.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionHide.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionHide(action);
             break;
           case var __case_89_26_0 when global::System.Object.Equals(__case_89_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSubmitForm.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSubmitForm.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSubmitForm(action);
             break;
           case var __case_92_26_0 when global::System.Object.Equals(__case_92_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionThread.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionThread.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionThread(action);
             break;
           case var __case_95_26_0 when global::System.Object.Equals(__case_95_26_0,
-              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionEmbeddedGoTo.SubType):
+              global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionEmbeddedGoTo.SubTypeValue):
             retval
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionEmbeddedGoTo(action);
             break;

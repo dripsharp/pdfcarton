@@ -19,7 +19,7 @@ public class AcroFormGenerateAppearancesProcessor
 
   public override void Process() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-      = base.Document.GetDocumentCatalog().GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
+      = base.Document.DocumentCatalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
     if ((acroForm != default!)) {
       try {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormGenerateAppearancesProcessor.LOG,

@@ -45,17 +45,19 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
   }
 
   protected internal virtual global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-    long> GetBFCOSObjectOffsets() {
-    if (!(this.__field_bfSearchTriggered)) {
-      this.__field_bfSearchTriggered = true;
-      this.BfSearchForObjects();
+    long> BFCOSObjectOffsets {
+    get {
+      if (!(this.__field_bfSearchTriggered)) {
+        this.__field_bfSearchTriggered = true;
+        this.BfSearchForObjects();
+      }
+      return this.bfSearchCOSObjectKeyOffsets;
     }
-    return this.bfSearchCOSObjectKeyOffsets;
   }
 
   private void BfSearchForObjects() {
     long lastEOFMarker = this.BfSearchForLastEOFMarker();
-    long originOffset = base.Source.GetPosition();
+    long originOffset = base.Source.Position;
     long currentOffset
       = global::DripSharp.PdfCarton.PdfParser.BruteForceParser.MINIMUM_SEARCH_OFFSET;
     long lastObjectId = long.MinValue;
@@ -110,7 +112,7 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
         if (((nextChar == (int)'e') && this.IsString(endobjString))) {
           currentOffset += endobjString.Length;
           base.Source.Seek(currentOffset);
-          if (base.Source.IsEOF()) {
+          if (base.Source.IsEOF) {
             endOfObjFound = true;
           } else {
             if (this.IsString(endobjRemainingString)) {
@@ -120,7 +122,7 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
           }
         }
       }
-    } while (((currentOffset < lastEOFMarker) && !(base.Source.IsEOF())));
+    } while (((currentOffset < lastEOFMarker) && !(base.Source.IsEOF)));
     if ((((lastEOFMarker < long.MaxValue) || endOfObjFound) && (lastObjOffset > 0))) {
       global::DripSharp.Runtime.JavaCompat.MapPut(this.bfSearchCOSObjectKeyOffsets,
         new global::DripSharp.PdfCarton.Cos.COSObjectKey(lastObjectId, lastGenID), lastObjOffset);
@@ -190,12 +192,12 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
   protected internal virtual void BfSearchForObjStreams(global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver trailerResolver,
     global::DripSharp.PdfCarton.PdModel.Encryption.ISecurityHandler securityHandler) {
     this.SecurityHandler = securityHandler;
-    long originOffset = base.Source.GetPosition();
+    long originOffset = base.Source.Position;
     global::System.Collections.Generic.IDictionary<long,
       global::DripSharp.PdfCarton.Cos.COSObjectKey> bfSearchForObjStreamOffsets
       = this.BfSearchForObjStreamOffsets();
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-      long> bfCOSObjectOffsets = this.GetBFCOSObjectOffsets();
+      long> bfCOSObjectOffsets = this.BFCOSObjectOffsets;
     global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaMapEntry<long,
       global::DripSharp.PdfCarton.Cos.COSObjectKey>> entries
       = global::DripSharp.Runtime.JavaCompat.MapEntrySet(bfSearchForObjStreamOffsets);
@@ -229,7 +231,7 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
         global::System.Collections.Generic.IDictionary<long, int> objectNumbers
           = objStreamParser.ReadObjectNumbers();
         global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-          long> xrefOffset = trailerResolver.GetXrefTable();
+          long> xrefOffset = trailerResolver.XrefTable;
         foreach (long objNumber in global::DripSharp.Runtime.JavaCompat.MapKeySet(objectNumbers)) {
           global::DripSharp.PdfCarton.Cos.COSObjectKey objKey
             = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(objNumber), 0);
@@ -266,7 +268,7 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
   }
 
   private bool BfSearchForTrailer(global::DripSharp.PdfCarton.Cos.COSDictionary trailer) {
-    long originOffset = base.Source.GetPosition();
+    long originOffset = base.Source.Position;
     base.Source.Seek(global::DripSharp.PdfCarton.PdfParser.BruteForceParser.MINIMUM_SEARCH_OFFSET);
     long trailerOffset
       = this.FindString(global::DripSharp.PdfCarton.PdfParser.BruteForceParser.TRAILER_MARKER);
@@ -326,7 +328,7 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
     global::DripSharp.PdfCarton.Cos.COSObject rootObject = default!;
     global::DripSharp.PdfCarton.Cos.COSObject infoObject = default!;
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-      long> entrySet in global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.GetBFCOSObjectOffsets())) {
+      long> entrySet in global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.BFCOSObjectOffsets)) {
       global::DripSharp.PdfCarton.Cos.COSObjectKey currentKey = entrySet.Key;
       global::DripSharp.PdfCarton.Cos.COSObject cosObject
         = base.Document.GetObjectFromPool(currentKey);
@@ -355,14 +357,14 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
 
   private global::DripSharp.PdfCarton.Cos.COSObject CompareCOSObjects(global::DripSharp.PdfCarton.Cos.COSObject newObject,
     long? newOffset, global::DripSharp.PdfCarton.Cos.COSObject currentObject) {
-    if (((currentObject != default!) && (currentObject.GetKey() != default!))) {
-      global::DripSharp.PdfCarton.Cos.COSObjectKey currentKey = currentObject.GetKey();
-      global::DripSharp.PdfCarton.Cos.COSObjectKey newKey = newObject.GetKey();
-      if ((currentKey.GetNumber() == newKey.GetNumber())) {
-        return ((currentKey.GetGeneration() < newKey.GetGeneration()) ? newObject : currentObject);
+    if (((currentObject != default!) && (currentObject.Key != default!))) {
+      global::DripSharp.PdfCarton.Cos.COSObjectKey currentKey = currentObject.Key;
+      global::DripSharp.PdfCarton.Cos.COSObjectKey newKey = newObject.Key;
+      if ((currentKey.Number == newKey.Number)) {
+        return ((currentKey.Generation < newKey.Generation) ? newObject : currentObject);
       }
       long? currentOffset
-        = global::DripSharp.Runtime.JavaCompat.MapGetNullable(base.Document.GetXrefTable(),
+        = global::DripSharp.Runtime.JavaCompat.MapGetNullable(base.Document.XrefTable,
         currentKey);
       return (((currentOffset != default!)
         && (global::DripSharp.Runtime.JavaCompat.Unbox(newOffset) > global::DripSharp.Runtime.JavaCompat.Unbox(currentOffset)))
@@ -373,7 +375,7 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
 
   private long BfSearchForLastEOFMarker() {
     long lastEOFMarker = unchecked(-1);
-    long originOffset = base.Source.GetPosition();
+    long originOffset = base.Source.Position;
     base.Source.Seek(global::DripSharp.PdfCarton.PdfParser.BruteForceParser.MINIMUM_SEARCH_OFFSET);
     long tempMarker
       = this.FindString(global::DripSharp.PdfCarton.PdfParser.BruteForceParser.EOF_MARKER);
@@ -435,7 +437,7 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
                   }
                   if ((length > 0)) {
                     base.Source.Read();
-                    newOffset = base.Source.GetPosition();
+                    newOffset = base.Source.Position;
                     long objNumber = this.ReadObjectNumber();
                     int genNumber = this.ReadGenerationNumber();
                     global::DripSharp.PdfCarton.Cos.COSObjectKey streamObjectKey
@@ -516,7 +518,7 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
                   }
                   if ((length > 0)) {
                     base.Source.Read();
-                    newOffset = base.Source.GetPosition();
+                    newOffset = base.Source.Position;
                   }
                 }
               }
@@ -571,7 +573,7 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
     while ((readChar != unchecked(-1))) {
       if ((readChar == (int)(@string[counter]))) {
         if ((counter == 0)) {
-          position = unchecked((base.Source.GetPosition() - 1));
+          position = unchecked((base.Source.Position - 1));
         }
         counter++;
         if ((counter == stringLength)) {
@@ -595,17 +597,17 @@ public class BruteForceParser : global::DripSharp.PdfCarton.PdfParser.COSParser 
     trailerResolver.Reset();
     trailerResolver.NextXrefObj((long)(0),
       global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.XRefType.Table);
-    global::DripSharp.Runtime.JavaCompat.ForEach(this.GetBFCOSObjectOffsets(),
+    global::DripSharp.Runtime.JavaCompat.ForEach(this.BFCOSObjectOffsets,
       trailerResolver.SetXRef);
     trailerResolver.SetStartxref((long)(0));
-    base.Document.GetXrefTable().Clear();
-    base.Document.AddXRefTable(trailerResolver.GetXrefTable());
+    base.Document.XrefTable.Clear();
+    base.Document.AddXRefTable(trailerResolver.XrefTable);
     long maxValue
-      = global::DripSharp.Runtime.JavaCompat.ReduceOptional(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Stream(global::DripSharp.Runtime.JavaCompat.MapKeySet(base.Document.GetXrefTable())),
-      (value0) => value0.GetNumber()), global::System.Math.Max).OrElse(0L);
-    base.Document.SetHighestXRefObjectNumber((long)(maxValue));
-    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = trailerResolver.GetTrailer();
-    base.Document.SetTrailer(trailer);
+      = global::DripSharp.Runtime.JavaCompat.ReduceOptional(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Stream(global::DripSharp.Runtime.JavaCompat.MapKeySet(base.Document.XrefTable)),
+      (value0) => value0.Number), global::System.Math.Max).OrElse(0L);
+    base.Document.HighestXRefObjectNumber = (long)(maxValue);
+    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = trailerResolver.Trailer;
+    base.Document.Trailer = trailer;
     bool searchForObjStreamsDone = false;
     if ((!(this.BfSearchForTrailer(trailer)) && !(this.SearchForTrailerItems(trailer)))) {
       this.BfSearchForObjStreams(trailerResolver, securityHandler);

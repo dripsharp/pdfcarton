@@ -23,20 +23,12 @@ public class SignatureOptions : global::System.IDisposable {
     this.pageNo = 0;
   }
 
-  public virtual void SetPage(int pageNo) {
-    this.pageNo = pageNo;
+  public virtual int Page {
+    get => this.pageNo;
+    set => this.pageNo = value;
   }
 
-  public virtual int GetPage() {
-    return this.pageNo;
-  }
-
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public virtual void SetVisualSignature(global::System.IO.FileInfo file) {
-    __JavaFile_SetVisualSignature(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
-  }
-
-  internal void __JavaFile_SetVisualSignature(global::DripSharp.Runtime.JavaFile file) {
     this.InitFromRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file));
   }
 
@@ -48,24 +40,21 @@ public class SignatureOptions : global::System.IDisposable {
     this.pdfSource = rar;
     global::DripSharp.PdfCarton.PdfParser.PDFParser parser
       = new global::DripSharp.PdfCarton.PdfParser.PDFParser(this.pdfSource);
-    this.visualSignature = parser.Parse().GetDocument();
+    this.visualSignature = parser.Parse().Document;
   }
 
   public virtual void SetVisualSignature(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties visSignatureProperties) {
-    this.SetVisualSignature(visSignatureProperties.GetVisibleSignature());
+    this.SetVisualSignature(visSignatureProperties.VisibleSignature);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDocument GetVisualSignature() {
-    return this.visualSignature;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDocument VisualSignature => this.visualSignature;
 
-  public virtual int GetPreferredSignatureSize() {
-    return this.preferredSignatureSize;
-  }
-
-  public virtual void SetPreferredSignatureSize(int size) {
-    if ((size > 0)) {
-      this.preferredSignatureSize = size;
+  public virtual int PreferredSignatureSize {
+    get => this.preferredSignatureSize;
+    set {
+      if ((value > 0)) {
+        this.preferredSignatureSize = value;
+      }
     }
   }
 

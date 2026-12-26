@@ -16,9 +16,9 @@ public sealed class PDTransition : global::DripSharp.PdfCarton.PdModel.Common.PD
 
   public PDTransition(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle style)
   : base() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
-      global::DripSharp.PdfCarton.Cos.COSName.Trans.GetName());
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.S,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
+      global::DripSharp.PdfCarton.Cos.COSName.Trans.Value);
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.S,
       global::DripSharp.Runtime.JavaCompat.EnumName(style));
   }
 
@@ -26,69 +26,56 @@ public sealed class PDTransition : global::DripSharp.PdfCarton.PdModel.Common.PD
 
   }
 
-  public string GetStyle() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.S,
+  public string Style => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.S,
       global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.R));
-  }
 
-  public string GetDimension() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Dm,
+  public string Dimension => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Dm,
       global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDimension.H));
-  }
 
   public void SetDimension(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDimension dimension) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Dm,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Dm,
       global::DripSharp.Runtime.JavaCompat.EnumName(dimension));
   }
 
-  public string GetMotion() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.M,
+  public string Motion => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.M,
       global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionMotion.I));
-  }
 
   public void SetMotion(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionMotion motion) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.M,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.M,
       global::DripSharp.Runtime.JavaCompat.EnumName(motion));
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSBase GetDirection() {
-    global::DripSharp.PdfCarton.Cos.COSBase item
-      = this.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Di);
-    if ((item == default!)) {
-      return global::DripSharp.PdfCarton.Cos.COSInteger.Zero;
+  public global::DripSharp.PdfCarton.Cos.COSBase Direction {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase item
+        = this.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Di);
+      if ((item == default!)) {
+        return global::DripSharp.PdfCarton.Cos.COSInteger.Zero;
+      }
+      return item;
     }
-    return item;
   }
 
   public void SetDirection(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection direction) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Di, direction.GetCOSBase());
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Di, direction.COSBase);
   }
 
-  public float GetDuration() {
-    return this.GetCOSObject().GetFloat(global::DripSharp.PdfCarton.Cos.COSName.D, (float)(1));
+  public float Duration {
+    get => this.COSObject.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.D, (float)(1));
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D,
+        new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public void SetDuration(float duration) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.D,
-      new global::DripSharp.PdfCarton.Cos.COSFloat(duration));
+  public float FlyScale {
+    get => this.COSObject.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.Ss, (float)(1));
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ss,
+        new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public float GetFlyScale() {
-    return this.GetCOSObject().GetFloat(global::DripSharp.PdfCarton.Cos.COSName.Ss, (float)(1));
-  }
-
-  public void SetFlyScale(float scale) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ss,
-      new global::DripSharp.PdfCarton.Cos.COSFloat(scale));
-  }
-
-  public bool IsFlyAreaOpaque() {
-    return this.GetCOSObject().GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.B, false);
-  }
-
-  public void SetFlyAreaOpaque(bool opaque) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.B,
-      global::DripSharp.PdfCarton.Cos.COSBoolean.GetBoolean(opaque));
+  public bool IsFlyAreaOpaque {
+    get => this.COSObject.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.B, false);
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.B,
+        global::DripSharp.PdfCarton.Cos.COSBoolean.GetBoolean(value));
   }
 
   static PDTransition() {

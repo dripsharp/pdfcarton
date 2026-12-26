@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 public abstract class PDAnnotationSquareCircle
 : global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup {
   protected internal PDAnnotationSquareCircle(string subType) {
-    this.SetSubtype(subType);
+    this.Subtype = subType;
   }
 
   protected internal PDAnnotationSquareCircle(global::DripSharp.PdfCarton.Cos.COSDictionary dict)
@@ -21,36 +21,31 @@ public abstract class PDAnnotationSquareCircle
 
   public abstract override void ConstructAppearances();
 
-  public virtual void SetInteriorColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor ic) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ic, ic.ToCOSArray());
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InteriorColor {
+    get => this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ic, value.ToCOSArray());
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInteriorColor() {
-    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary BorderEffect {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary borderEffect
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Be);
+      return ((borderEffect != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary(borderEffect)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Be, value);
   }
 
-  public virtual void SetBorderEffect(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary be) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Be, be);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary GetBorderEffect() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary borderEffect
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Be);
-    return ((borderEffect != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary(borderEffect)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary)(default!));
-  }
-
-  public virtual void SetRectDifference(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rd) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, rd);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetRectDifference() {
-    global::DripSharp.PdfCarton.Cos.COSArray difference
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
-    return ((difference != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(difference)
-      : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle RectDifference {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray difference
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
+      return ((difference != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(difference)
+        : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, value);
   }
 
   public virtual void SetRectDifferences(float difference) {
@@ -65,13 +60,15 @@ public abstract class PDAnnotationSquareCircle
     margins.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(differenceTop));
     margins.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(differenceRight));
     margins.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(differenceBottom));
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, margins);
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, margins);
   }
 
-  public virtual float[] GetRectDifferences() {
-    global::DripSharp.PdfCarton.Cos.COSArray margin
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
-    return ((margin != default!) ? margin.ToFloatArray() : new float[] {  });
+  public virtual float[] RectDifferences {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray margin
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
+      return ((margin != default!) ? margin.ToFloatArray() : new float[] {  });
+    }
   }
 
   static PDAnnotationSquareCircle() {

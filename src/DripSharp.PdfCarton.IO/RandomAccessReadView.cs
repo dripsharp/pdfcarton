@@ -33,9 +33,11 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
     this.closeInput = closeInput;
   }
 
-  public virtual long GetPosition() {
-    this.CheckClosed();
-    return this.currentPosition;
+  public virtual long Position {
+    get {
+      this.CheckClosed();
+      return this.currentPosition;
+    }
   }
 
   public virtual void Seek(long newOffset) {
@@ -50,7 +52,7 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
   }
 
   public virtual int Read() {
-    if (this.IsEOF()) {
+    if (this.IsEOF) {
       return unchecked(-1);
     }
     this.RestorePosition();
@@ -62,7 +64,7 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
   }
 
   public virtual int Read(byte[] b, int off, int len) {
-    if (this.IsEOF()) {
+    if (this.IsEOF) {
       return unchecked(-1);
     }
     this.RestorePosition();
@@ -84,9 +86,7 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
     this.randomAccessRead = default!;
   }
 
-  public virtual bool IsClosed() {
-    return ((this.randomAccessRead == default!) || this.randomAccessRead.IsClosed());
-  }
+  public virtual bool IsClosed => ((this.randomAccessRead == default!) || this.randomAccessRead.IsClosed);
 
   public virtual void Rewind(int bytes) {
     this.CheckClosed();
@@ -95,9 +95,11 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
     this.currentPosition -= bytes;
   }
 
-  public virtual bool IsEOF() {
-    this.CheckClosed();
-    return (this.currentPosition >= this.streamLength);
+  public virtual bool IsEOF {
+    get {
+      this.CheckClosed();
+      return (this.currentPosition >= this.streamLength);
+    }
   }
 
   private void RestorePosition() {
@@ -105,7 +107,7 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
   }
 
   private void CheckClosed() {
-    if (this.IsClosed()) {
+    if (this.IsClosed) {
       throw new global::System.IO.IOException("RandomAccessReadView already closed");
     }
   }
@@ -117,7 +119,7 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
   }
 
   public virtual int Available() {
-    return (int)(global::System.Math.Min(unchecked((this.Length() - this.GetPosition())),
+    return (int)(global::System.Math.Min(unchecked((this.Length() - this.Position)),
       (long)(int.MaxValue)));
   }
 
@@ -138,7 +140,7 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
   }
 
   public virtual void ReadFully(byte[] b, int offset, int length) {
-    if ((unchecked((this.Length() - this.GetPosition())) < length)) {
+    if ((unchecked((this.Length() - this.Position)) < length)) {
       throw new global::System.IO.EndOfStreamException("Premature end of buffer reached");
     }
     int bytesReadTotal = 0;
@@ -153,6 +155,6 @@ public class RandomAccessReadView : global::DripSharp.PdfCarton.IO.RandomAccessR
   }
 
   public virtual void Skip(int length) {
-    this.Seek(unchecked((this.GetPosition() + length)));
+    this.Seek(unchecked((this.Position + length)));
   }
 }

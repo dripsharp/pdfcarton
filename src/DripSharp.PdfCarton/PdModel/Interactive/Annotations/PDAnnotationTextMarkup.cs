@@ -11,8 +11,8 @@ namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 public class PDAnnotationTextMarkup
 : global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup {
   protected internal PDAnnotationTextMarkup(string subType) {
-    this.SetSubtype(subType);
-    this.SetQuadPoints(new float[0]);
+    this.Subtype = subType;
+    this.QuadPoints = new float[0];
   }
 
   protected internal PDAnnotationTextMarkup(global::DripSharp.PdfCarton.Cos.COSDictionary field)
@@ -20,17 +20,18 @@ public class PDAnnotationTextMarkup
 
   }
 
-  public void SetQuadPoints(float[] quadPoints) {
-    global::DripSharp.PdfCarton.Cos.COSArray newQuadPoints
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    newQuadPoints.SetFloatArray(quadPoints);
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints, newQuadPoints);
-  }
-
-  public virtual float[] GetQuadPoints() {
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints);
-    return ((array != default!) ? array.ToFloatArray() : (float[])(default!));
+  public virtual float[] QuadPoints {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints);
+      return ((array != default!) ? array.ToFloatArray() : (float[])(default!));
+    }
+    set {
+      global::DripSharp.PdfCarton.Cos.COSArray newQuadPoints
+        = new global::DripSharp.PdfCarton.Cos.COSArray();
+      newQuadPoints.SetFloatArray(value);
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints, newQuadPoints);
+    }
   }
 
   static PDAnnotationTextMarkup() {

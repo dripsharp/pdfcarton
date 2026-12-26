@@ -22,9 +22,7 @@ public class XMPSchemaFactory {
     this.propDef = propDef;
   }
 
-  public virtual string GetNamespace() {
-    return this.@namespace;
-  }
+  public virtual string Namespace => this.@namespace;
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.PropertyType GetPropertyType(string name) {
     return this.propDef.GetPropertyType(name);
@@ -63,7 +61,5 @@ public class XMPSchemaFactory {
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription GetPropertyDefinition() {
-    return this.propDef;
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription PropertyDefinition => this.propDef;
 }

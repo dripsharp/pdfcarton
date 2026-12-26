@@ -97,33 +97,31 @@ public class EndstreamFilterStreamTest {
 
   internal virtual void TestPDFBox2079EmbeddedFile() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "src/test/resources/org/apache/pdfbox/pdfparser"),
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "embedded_zip.pdf")) });
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "embedded_zip.pdf")));
       global::System.Exception __dripsharpPrimary_111_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.GetDocumentCatalog();
-        global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = catalog.GetNames();
+        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.DocumentCatalog;
+        global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = catalog.Names;
         global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode node
-          = names.GetEmbeddedFiles();
+          = names.EmbeddedFiles;
         global::System.Collections.Generic.IDictionary<string,
           global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification> map
-          = node.GetNames();
+          = node.Names;
         global::DripSharp.Testing.JavaAssertions.Equal(1,
           global::DripSharp.Runtime.JavaCompat.MapCount(map), null);
         global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification spec
           = global::DripSharp.Runtime.JavaCompat.MapGet(map, "My first attachment");
         global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile file
-          = spec.GetEmbeddedFile();
+          = spec.EmbeddedFile;
         global::System.IO.Stream input = file.CreateInputStream();
         global::DripSharp.Runtime.JavaFile d
           = global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "target/test-output"));
         global::DripSharp.PdfCarton.Tests.Support.Mkdirs(d);
         global::DripSharp.Runtime.JavaFile f = global::DripSharp.Runtime.JavaCompat.NewJavaFile(d,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", spec.GetFile())); {
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", spec.File)); {
           global::System.IO.Stream os = global::DripSharp.Runtime.JavaCompat.OpenFileOutput(f);
           global::System.Exception __dripsharpPrimary_125_31_0 = null!;
           try {

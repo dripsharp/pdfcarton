@@ -9,135 +9,55 @@
 namespace DripSharp.PdfCarton.Fonts.Type1;
 
 internal class Token {
-  internal sealed class Kind {
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("NONE")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind None
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("STRING")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind String
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind STRING;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("NAME")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind Name
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind NAME;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("LITERAL")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(3)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind Literal
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind LITERAL;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("REAL")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(4)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind Real
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind REAL;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("INTEGER")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(5)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind Integer
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind INTEGER;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("START_ARRAY")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(6)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind StartArray
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind START_ARRAY;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("END_ARRAY")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(7)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind EndArray
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind END_ARRAY;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("START_PROC")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(8)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind StartProc
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind START_PROC;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("END_PROC")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(9)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind EndProc
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind END_PROC;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("START_DICT")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(10)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind StartDict
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind CHARSTRING;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("END_DICT")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(11)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind EndDict
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind START_DICT;
 
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("CHARSTRING")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(12)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind Charstring
-      = new global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind();
-
-    private Kind() {}
-
-    public static Kind[] Values()
-      => global::DripSharp.Runtime.JavaCompat.EnumValues<Kind>();
-    public static Kind ValueOf(string name)
-      => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Kind>(name);
-
-    public override string ToString()
-      => global::DripSharp.Runtime.JavaCompat.EnumName(this);
-  }
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind STRING;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind NAME;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind LITERAL;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind REAL;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind INTEGER;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind START_ARRAY;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind END_ARRAY;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind START_PROC;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind END_PROC;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind CHARSTRING;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind START_DICT;
-
-  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind END_DICT;
+  internal static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind END_DICT;
 
   private string text = null!;
 
   private byte[] data = null!;
 
-  private readonly global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind kind = null!;
+  private readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind kind = null!;
 
-  internal Token(string text, global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind type) {
+  internal Token(string text, global::DripSharp.PdfCarton.Fonts.Type1.TokenKind type) {
     this.text = text;
     this.kind = type;
   }
 
-  internal Token(char character, global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind type) {
+  internal Token(char character, global::DripSharp.PdfCarton.Fonts.Type1.TokenKind type) {
     this.text = global::DripSharp.Runtime.JavaCompat.CodePointToString(character);
     this.kind = type;
   }
 
-  internal Token(byte[] data, global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind type) {
+  internal Token(byte[] data, global::DripSharp.PdfCarton.Fonts.Type1.TokenKind type) {
     this.data = data;
     this.kind = type;
   }
 
-  public virtual string GetText() {
-    return this.text;
-  }
+  public virtual string Text => this.text;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind GetKind() {
-    return this.kind;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Type1.TokenKind Kind => this.kind;
 
   public virtual int IntValue() {
     return unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ParseFloat(this.text))));
@@ -151,9 +71,7 @@ internal class Token {
     return global::DripSharp.Runtime.JavaCompat.Equals(this.text, "true");
   }
 
-  public virtual byte[] GetData() {
-    return this.data;
-  }
+  public virtual byte[] Data => this.data;
 
   public override string ToString() {
     if ((this.kind == global::DripSharp.PdfCarton.Fonts.Type1.Token.CHARSTRING)) {
@@ -166,17 +84,94 @@ internal class Token {
   }
 
   static Token() {
-    STRING = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.String;
-    NAME = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.Name;
-    LITERAL = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.Literal;
-    REAL = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.Real;
-    INTEGER = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.Integer;
-    START_ARRAY = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.StartArray;
-    END_ARRAY = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.EndArray;
-    START_PROC = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.StartProc;
-    END_PROC = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.EndProc;
-    CHARSTRING = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.Charstring;
-    START_DICT = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.StartDict;
-    END_DICT = global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind.EndDict;
+    STRING = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.String;
+    NAME = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.Name;
+    LITERAL = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.Literal;
+    REAL = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.Real;
+    INTEGER = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.Integer;
+    START_ARRAY = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.StartArray;
+    END_ARRAY = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.EndArray;
+    START_PROC = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.StartProc;
+    END_PROC = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.EndProc;
+    CHARSTRING = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.Charstring;
+    START_DICT = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.StartDict;
+    END_DICT = global::DripSharp.PdfCarton.Fonts.Type1.TokenKind.EndDict;
   }
+}
+
+internal sealed class TokenKind {
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("NONE")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind None
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("STRING")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind String
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("NAME")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind Name
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("LITERAL")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(3)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind Literal
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("REAL")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(4)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind Real
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("INTEGER")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(5)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind Integer
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("START_ARRAY")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(6)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind StartArray
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("END_ARRAY")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(7)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind EndArray
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("START_PROC")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(8)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind StartProc
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("END_PROC")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(9)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind EndProc
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("START_DICT")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(10)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind StartDict
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("END_DICT")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(11)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind EndDict
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("CHARSTRING")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(12)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Type1.TokenKind Charstring
+    = new global::DripSharp.PdfCarton.Fonts.Type1.TokenKind();
+
+  private TokenKind() {}
+
+  public static global::DripSharp.PdfCarton.Fonts.Type1.TokenKind[] Values()
+    => global::DripSharp.Runtime.JavaCompat.EnumValues<global::DripSharp.PdfCarton.Fonts.Type1.TokenKind>();
+  public static global::DripSharp.PdfCarton.Fonts.Type1.TokenKind ValueOf(string name)
+    => global::DripSharp.Runtime.JavaCompat.EnumValueOf<global::DripSharp.PdfCarton.Fonts.Type1.TokenKind>(name);
+
+  public override string ToString()
+    => global::DripSharp.Runtime.JavaCompat.EnumName(this);
 }

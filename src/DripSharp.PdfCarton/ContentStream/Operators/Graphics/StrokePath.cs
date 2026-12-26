@@ -17,12 +17,10 @@ public sealed class StrokePath
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
-    this.GetGraphicsContext().StrokePath();
+    this.GraphicsContext.StrokePath();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokePath;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokePath;
 
   static StrokePath() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

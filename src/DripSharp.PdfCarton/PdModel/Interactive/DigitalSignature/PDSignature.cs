@@ -37,9 +37,7 @@ public class PDSignature : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
     this.dictionary = dict;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
 
   public virtual void SetType(global::DripSharp.PdfCarton.Cos.COSName type) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type, type);
@@ -53,90 +51,79 @@ public class PDSignature : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.SubFilter, subfilter);
   }
 
-  public virtual void SetName(string name) {
-    this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Name, name);
+  public virtual string Filter => this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Filter);
+
+  public virtual string SubFilter => this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.SubFilter);
+
+  public virtual string Name {
+    get => this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Name);
+    set => this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Name, value);
   }
 
-  public virtual void SetLocation(string location) {
-    this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Location, location);
+  public virtual string Location {
+    get => this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Location);
+    set => this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Location, value);
   }
 
-  public virtual void SetReason(string reason) {
-    this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Reason, reason);
+  public virtual string Reason {
+    get => this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Reason);
+    set => this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Reason, value);
   }
 
-  public virtual void SetContactInfo(string contactInfo) {
-    this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.ContactInfo, contactInfo);
+  public virtual string ContactInfo {
+    get => this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.ContactInfo);
+    set => this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.ContactInfo, value);
   }
 
-  public virtual void SetSignDate(global::System.DateTimeOffset? cal) {
-    this.dictionary.SetDate(global::DripSharp.PdfCarton.Cos.COSName.M, cal);
+  public virtual global::System.DateTimeOffset? SignDate {
+    get => this.dictionary.GetDate(global::DripSharp.PdfCarton.Cos.COSName.M);
+    set => this.dictionary.SetDate(global::DripSharp.PdfCarton.Cos.COSName.M, value);
   }
 
-  public virtual string GetFilter() {
-    return this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Filter);
-  }
-
-  public virtual string GetSubFilter() {
-    return this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.SubFilter);
-  }
-
-  public virtual string GetName() {
-    return this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Name);
-  }
-
-  public virtual string GetLocation() {
-    return this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Location);
-  }
-
-  public virtual string GetReason() {
-    return this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Reason);
-  }
-
-  public virtual string GetContactInfo() {
-    return this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.ContactInfo);
-  }
-
-  public virtual global::System.DateTimeOffset? GetSignDate() {
-    return this.dictionary.GetDate(global::DripSharp.PdfCarton.Cos.COSName.M);
-  }
-
-  public virtual void SetByteRange(int[] range) {
-    if ((range.Length != 4)) {
-      return;
+  public virtual int[] ByteRange {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray byteRange
+        = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Byterange);
+      if ((byteRange == default!)) {
+        return new int[0];
+      }
+      int[] ary = new int[byteRange.Size()];
+      for (int i = 0; (i < ary.Length); ++i) {
+        ary[i] = byteRange.GetInt(i);
+      }
+      return ary;
     }
-    global::DripSharp.PdfCarton.Cos.COSArray ary = new global::DripSharp.PdfCarton.Cos.COSArray();
-    foreach (int i in range) {
-      ary.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)));
+    set {
+      if ((value.Length != 4)) {
+        return;
+      }
+      global::DripSharp.PdfCarton.Cos.COSArray ary = new global::DripSharp.PdfCarton.Cos.COSArray();
+      foreach (int i in value) {
+        ary.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)));
+      }
+      this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Byterange, ary);
+      ary.IsDirect = true;
     }
-    this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Byterange, ary);
-    ary.SetDirect(true);
   }
 
-  public virtual int[] GetByteRange() {
-    global::DripSharp.PdfCarton.Cos.COSArray byteRange
-      = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Byterange);
-    if ((byteRange == default!)) {
-      return new int[0];
+  public virtual byte[] Contents {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase @base
+        = this.dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
+      if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
+        return ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).GetBytes();
+      }
+      return new byte[0];
     }
-    int[] ary = new int[byteRange.Size()];
-    for (int i = 0; (i < ary.Length); ++i) {
-      ary[i] = byteRange.GetInt(i);
+    set {
+      global::DripSharp.PdfCarton.Cos.COSString @string
+        = new global::DripSharp.PdfCarton.Cos.COSString(value, true);
+      this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Contents, @string);
     }
-    return ary;
-  }
-
-  public virtual byte[] GetContents() {
-    global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
-    if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).GetBytes();
-    }
-    return new byte[0];
   }
 
   public virtual byte[] GetContents(global::System.IO.Stream pdfFile) {
-    int[] byteRange = this.GetByteRange();
+    int[] byteRange = this.ByteRange;
     int begin = unchecked((unchecked((byteRange[0] + byteRange[1])) + 1));
     int len = unchecked((byteRange[2] - begin));
     return this.GetConvertedContents(new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.COSFilterInputStream(pdfFile,
@@ -144,7 +131,7 @@ public class PDSignature : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
   }
 
   public virtual byte[] GetContents(byte[] pdfFile) {
-    int[] byteRange = this.GetByteRange();
+    int[] byteRange = this.ByteRange;
     int begin = unchecked((unchecked((byteRange[0] + byteRange[1])) + 1));
     int len = unchecked((unchecked((byteRange[2] - begin)) - 1));
     return this.GetConvertedContents(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(pdfFile,
@@ -175,16 +162,10 @@ public class PDSignature : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
       global::DripSharp.Runtime.JavaCompat.CharsetName(global::DripSharp.Runtime.JavaStandardCharsets.ISO88591))).GetBytes();
   }
 
-  public virtual void SetContents(byte[] bytes) {
-    global::DripSharp.PdfCarton.Cos.COSString @string
-      = new global::DripSharp.PdfCarton.Cos.COSString(bytes, true);
-    this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Contents, @string);
-  }
-
   public virtual byte[] GetSignedContent(global::System.IO.Stream pdfFile) { {
       global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.COSFilterInputStream fis
         = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.COSFilterInputStream(pdfFile,
-        this.GetByteRange());
+        this.ByteRange);
       global::System.Exception __dripsharpPrimary_414_35_0 = null!;
       try {
         return fis.ToByteArray();
@@ -200,7 +181,7 @@ public class PDSignature : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
   public virtual byte[] GetSignedContent(byte[] pdfFile) { {
       global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.COSFilterInputStream fis
         = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.COSFilterInputStream(pdfFile,
-        this.GetByteRange());
+        this.ByteRange);
       global::System.Exception __dripsharpPrimary_433_35_0 = null!;
       try {
         return fis.ToByteArray();
@@ -213,20 +194,19 @@ public class PDSignature : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuild GetPropBuild() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuild propBuild
-      = default!;
-    global::DripSharp.PdfCarton.Cos.COSDictionary propBuildDic
-      = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.PropBuild);
-    if ((propBuildDic != default!)) {
-      propBuild
-        = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuild(propBuildDic);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuild PropBuild {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuild propBuild
+        = default!;
+      global::DripSharp.PdfCarton.Cos.COSDictionary propBuildDic
+        = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.PropBuild);
+      if ((propBuildDic != default!)) {
+        propBuild
+          = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuild(propBuildDic);
+      }
+      return propBuild!;
     }
-    return propBuild!;
-  }
-
-  public virtual void SetPropBuild(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuild propBuild) {
-    this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.PropBuild, propBuild);
+    set => this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.PropBuild, value);
   }
 
   static PDSignature() {
@@ -241,6 +221,5 @@ public class PDSignature : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
     SubfilterAdbePkcs7Sha1 = global::DripSharp.PdfCarton.Cos.COSName.AdbePkcs7Sha1;
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

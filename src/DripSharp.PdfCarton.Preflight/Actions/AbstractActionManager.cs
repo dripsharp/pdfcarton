@@ -13,7 +13,7 @@ public abstract class AbstractActionManager {
 
   private string aaKey = default!;
 
-  protected internal global::DripSharp.PdfCarton.Cos.COSDictionary ActionDictionary = default!;
+  protected internal global::DripSharp.PdfCarton.Cos.COSDictionary actionDictionary = default!;
 
   protected internal global::DripSharp.PdfCarton.Preflight.PreflightContext Context = default!;
 
@@ -21,26 +21,20 @@ public abstract class AbstractActionManager {
     global::DripSharp.PdfCarton.Cos.COSDictionary adict,
     global::DripSharp.PdfCarton.Preflight.PreflightContext ctx, string aaKey) {
     this.actionFact = amFact;
-    this.ActionDictionary = adict;
+    this.actionDictionary = adict;
     this.aaKey = aaKey;
     this.Context = ctx;
   }
 
-  public virtual bool IsAdditionalAction() {
-    return (this.aaKey != default!);
-  }
+  public virtual bool IsAdditionalAction => (this.aaKey != default!);
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetActionDictionary() {
-    return this.ActionDictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary ActionDictionary => this.actionDictionary;
 
-  public virtual string GetAdditionalActionKey() {
-    return this.aaKey;
-  }
+  public virtual string AdditionalActionKey => this.aaKey;
 
   protected internal virtual bool ValidNextActions() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.Actions.AbstractActionManager> lActions
-      = this.actionFact.GetNextActions(this.Context, this.ActionDictionary);
+      = this.actionFact.GetNextActions(this.Context, this.actionDictionary);
     foreach (global::DripSharp.PdfCarton.Preflight.Actions.AbstractActionManager nAction in lActions) {
       if (!(nAction.InnerValid())) {
         return false;
@@ -56,7 +50,7 @@ public abstract class AbstractActionManager {
 
   public virtual bool Valid(bool additionalActionAuth) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    if ((this.IsAdditionalAction() && !additionalActionAuth)) {
+    if ((this.IsAdditionalAction && !additionalActionAuth)) {
       this.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionForbiddenAdditionalAction,
         "Additional Action are forbidden"));
       return false;

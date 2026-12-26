@@ -72,11 +72,11 @@ public class PDDocument : global::System.IDisposable {
 
   public PDDocument(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
     this.document = new global::DripSharp.PdfCarton.Cos.COSDocument(streamCacheCreateFunction);
-    this.document.GetDocumentState().SetParsing(false);
+    this.document.DocumentState.SetParsing(false);
     this.pdfSource = default!;
     global::DripSharp.PdfCarton.Cos.COSDictionary trailer
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    this.document.SetTrailer(trailer);
+    this.document.Trailer = trailer;
     global::DripSharp.PdfCarton.Cos.COSDictionary rootDictionary
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     trailer.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Root, rootDictionary);
@@ -111,13 +111,13 @@ public class PDDocument : global::System.IDisposable {
     global::DripSharp.PdfCarton.IO.RandomAccessRead source,
     global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission) {
     this.document = doc;
-    this.document.GetDocumentState().SetParsing(false);
+    this.document.DocumentState.SetParsing(false);
     this.pdfSource = source;
     this.accessPermission = permission;
   }
 
   public virtual void AddPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    this.GetPages().Add(page);
+    this.Pages.Add(page);
   }
 
   public virtual void AddSignature(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature sigObject) {
@@ -145,37 +145,37 @@ public class PDDocument : global::System.IDisposable {
       throw new global::System.InvalidOperationException("Only one signature may be added in a document");
     }
     this.signatureAdded = true;
-    int preferredSignatureSize = options.GetPreferredSignatureSize();
+    int preferredSignatureSize = options.PreferredSignatureSize;
     if ((preferredSignatureSize > 0)) {
-      sigObject.SetContents(new byte[preferredSignatureSize]);
+      sigObject.Contents = new byte[preferredSignatureSize];
     } else {
-      sigObject.SetContents(new byte[global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.SignatureOptions.DefaultSignatureSize]);
+      sigObject.Contents = new byte[global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.SignatureOptions.DefaultSignatureSize];
     }
-    sigObject.SetByteRange(global::DripSharp.PdfCarton.PdModel.PDDocument.RESERVE_BYTE_RANGE);
+    sigObject.ByteRange = global::DripSharp.PdfCarton.PdModel.PDDocument.RESERVE_BYTE_RANGE;
     this.signInterface = signatureInterface;
-    global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree = this.GetPages();
-    int pageCount = pageTree.GetCount();
+    global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree = this.Pages;
+    int pageCount = pageTree.Count;
     if ((pageCount == 0)) {
       throw new global::System.InvalidOperationException("Cannot sign an empty document");
     }
-    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = this.GetDocumentCatalog();
+    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = this.DocumentCatalog;
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
       = catalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
-    ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(catalog.GetCOSObject())).SetNeedToBeUpdated(true);
+    ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(catalog.COSObject)).IsNeedToBeUpdated = true;
     if ((acroForm == default!)) {
       acroForm = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this);
-      catalog.SetAcroForm(acroForm);
+      catalog.AcroForm = acroForm;
     } else {
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(acroForm.GetCOSObject())).SetNeedToBeUpdated(true);
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(acroForm.COSObject)).IsNeedToBeUpdated = true;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField signatureField = default!;
     global::DripSharp.PdfCarton.Cos.COSArray fieldArray
-      = acroForm.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Fields);
+      = acroForm.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Fields);
     if ((fieldArray != default!)) {
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(fieldArray)).SetNeedToBeUpdated(true);
-      signatureField = this.FindSignatureField(acroForm.GetFieldIterator(), sigObject);
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(fieldArray)).IsNeedToBeUpdated = true;
+      signatureField = this.FindSignatureField(acroForm.FieldIterator, sigObject);
     } else {
-      acroForm.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Fields,
+      acroForm.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Fields,
         new global::DripSharp.PdfCarton.Cos.COSArray());
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget firstWidget;
@@ -183,30 +183,30 @@ public class PDDocument : global::System.IDisposable {
     if ((signatureField! == default!)) {
       signatureField
         = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField(acroForm);
-      signatureField!.SetValue(sigObject);
-      firstWidget = global::DripSharp.Runtime.JavaCompat.ListGet(signatureField!.GetWidgets(), 0);
-      int startIndex = global::System.Math.Min(global::System.Math.Max(options.GetPage(), 0),
+      signatureField!.Value = sigObject;
+      firstWidget = global::DripSharp.Runtime.JavaCompat.ListGet(signatureField!.Widgets, 0);
+      int startIndex = global::System.Math.Min(global::System.Math.Max(options.Page, 0),
         unchecked((pageCount - 1)));
       page = pageTree.Get(startIndex);
-      firstWidget.SetPage(page);
+      firstWidget.Page = page;
     } else {
-      firstWidget = global::DripSharp.Runtime.JavaCompat.ListGet(signatureField!.GetWidgets(), 0);
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(sigObject.GetCOSObject())).SetNeedToBeUpdated(true);
+      firstWidget = global::DripSharp.Runtime.JavaCompat.ListGet(signatureField!.Widgets, 0);
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(sigObject.COSObject)).IsNeedToBeUpdated = true;
       page = default!;
     }
-    firstWidget.SetPrinted(true);
+    firstWidget.IsPrinted = true;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> acroFormFields
-      = acroForm.GetFields();
-    acroForm.GetCOSObject().SetDirect(true);
-    acroForm.SetSignaturesExist(true);
-    acroForm.SetAppendOnly(true);
-    bool checkFields = this.CheckSignatureField(acroForm.GetFieldIterator(), signatureField!);
+      = acroForm.Fields;
+    acroForm.COSObject.IsDirect = true;
+    acroForm.IsSignaturesExist = true;
+    acroForm.IsAppendOnly = true;
+    bool checkFields = this.CheckSignatureField(acroForm.FieldIterator, signatureField!);
     if (checkFields) {
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(signatureField!.GetCOSObject())).SetNeedToBeUpdated(true);
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(signatureField!.COSObject)).IsNeedToBeUpdated = true;
     } else {
       global::DripSharp.Runtime.JavaCompat.Add(acroFormFields, signatureField!);
     }
-    global::DripSharp.PdfCarton.Cos.COSDocument visualSignature = options.GetVisualSignature();
+    global::DripSharp.PdfCarton.Cos.COSDocument visualSignature = options.VisualSignature;
     if ((visualSignature == default!)) {
       this.PrepareNonVisibleSignature(firstWidget);
     } else {
@@ -214,34 +214,34 @@ public class PDDocument : global::System.IDisposable {
     }
     if ((page != default!)) {
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
-        = page.GetAnnotations();
+        = page.Annotations;
       if (!((((checkFields
         && (annotations is global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>))
         && (acroFormFields is global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>))
         && global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<object>)(annotations!)).ToList(),
         ((global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<object>)(acroFormFields!)).ToList())))) {
         if (this.CheckSignatureAnnotation(annotations, firstWidget)) {
-          ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(firstWidget.GetCOSObject())).SetNeedToBeUpdated(true);
+          ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(firstWidget.COSObject)).IsNeedToBeUpdated = true;
         } else {
           global::DripSharp.Runtime.JavaCompat.Add(annotations, firstWidget);
         }
       }
-      page.SetAnnotations(annotations);
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(page.GetCOSObject())).SetNeedToBeUpdated(true);
+      page.Annotations = annotations;
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(page.COSObject)).IsNeedToBeUpdated = true;
     }
   }
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField FindSignatureField(global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fieldIterator,
     global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature sigObject) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField signatureField = default!;
-    while (fieldIterator.HasNext()) {
+    while (fieldIterator.HasNext) {
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField pdField = fieldIterator.Next()!;
       if ((pdField is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField)) {
         global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature signature
-          = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField)(pdField!)).GetSignature();
+          = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField)(pdField!)).Signature;
         if (((signature != default!)
-          && global::DripSharp.Runtime.JavaCompat.Equals(signature.GetCOSObject(),
-          sigObject.GetCOSObject()))) {
+          && global::DripSharp.Runtime.JavaCompat.Equals(signature.COSObject,
+          sigObject.COSObject))) {
           signatureField
             = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField)(pdField!);
           break;
@@ -253,11 +253,11 @@ public class PDDocument : global::System.IDisposable {
 
   private bool CheckSignatureField(global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fieldIterator,
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField signatureField) {
-    while (fieldIterator.HasNext()) {
+    while (fieldIterator.HasNext) {
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field = fieldIterator.Next()!;
       if (((field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField)
-        && global::DripSharp.Runtime.JavaCompat.Equals(field.GetCOSObject(),
-        signatureField.GetCOSObject()))) {
+        && global::DripSharp.Runtime.JavaCompat.Equals(field.COSObject,
+        signatureField.COSObject))) {
         return true;
       }
     }
@@ -267,8 +267,8 @@ public class PDDocument : global::System.IDisposable {
   private bool CheckSignatureAnnotation(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget) {
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation in annotations) {
-      if (global::DripSharp.Runtime.JavaCompat.Equals(annotation.GetCOSObject(),
-        widget.GetCOSObject())) {
+      if (global::DripSharp.Runtime.JavaCompat.Equals(annotation.COSObject,
+        widget.COSObject)) {
         return true;
       }
     }
@@ -276,14 +276,14 @@ public class PDDocument : global::System.IDisposable {
   }
 
   private void PrepareNonVisibleSignature(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget firstWidget) {
-    firstWidget.SetRectangle(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle());
+    firstWidget.Rectangle = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle();
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearanceDictionary
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary();
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream(this);
-    appearanceStream.SetBBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle());
+    appearanceStream.BBox = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle();
     appearanceDictionary.SetNormalAppearance(appearanceStream);
-    firstWidget.SetAppearance(appearanceDictionary);
+    firstWidget.Appearance = appearanceDictionary;
   }
 
   private void PrepareVisibleSignature(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget firstWidget,
@@ -292,7 +292,7 @@ public class PDDocument : global::System.IDisposable {
     bool annotFound = false;
     bool sigFieldFound = false;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObject> cosObjects
-      = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Stream(global::DripSharp.Runtime.JavaCompat.MapKeySet(visualSignature.GetXrefTable())),
+      = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Stream(global::DripSharp.Runtime.JavaCompat.MapKeySet(visualSignature.XrefTable)),
       visualSignature.GetObjectFromPool));
     foreach (global::DripSharp.PdfCarton.Cos.COSObject cosObject in cosObjects) {
       global::DripSharp.PdfCarton.Cos.COSBase @base = cosObject.GetObject();
@@ -325,13 +325,13 @@ public class PDDocument : global::System.IDisposable {
   private void AssignSignatureRectangle(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget firstWidget,
     global::DripSharp.PdfCarton.Cos.COSDictionary annotDict) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle existingRectangle
-      = firstWidget.GetRectangle();
-    if (((existingRectangle == default!) || (existingRectangle.GetCOSArray().Size() != 4))) {
+      = firstWidget.Rectangle;
+    if (((existingRectangle == default!) || (existingRectangle.COSArray.Size() != 4))) {
       global::DripSharp.PdfCarton.Cos.COSArray rectArray
         = annotDict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rect);
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
         = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(rectArray);
-      firstWidget.SetRectangle(rect);
+      firstWidget.Rectangle = rect;
     }
   }
 
@@ -339,8 +339,8 @@ public class PDDocument : global::System.IDisposable {
     global::DripSharp.PdfCarton.Cos.COSDictionary apDict) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary ap
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary(apDict);
-    apDict.SetDirect(true);
-    firstWidget.SetAppearance(ap);
+    apDict.IsDirect = true;
+    firstWidget.Appearance = ap;
   }
 
   private void AssignAcroFormDefaultResource(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm,
@@ -349,49 +349,49 @@ public class PDDocument : global::System.IDisposable {
       = newDict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Dr);
     if ((newDR != default!)) {
       global::DripSharp.PdfCarton.PdModel.PDResources defaultResources
-        = acroForm.GetDefaultResources();
+        = acroForm.DefaultResources;
       if ((defaultResources == default!)) {
-        acroForm.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dr, newDR);
-        newDR.SetDirect(true);
-        ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(newDR)).SetNeedToBeUpdated(true);
+        acroForm.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dr, newDR);
+        newDR.IsDirect = true;
+        ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(newDR)).IsNeedToBeUpdated = true;
       } else {
-        global::DripSharp.PdfCarton.Cos.COSDictionary oldDR = defaultResources.GetCOSObject();
+        global::DripSharp.PdfCarton.Cos.COSDictionary oldDR = defaultResources.COSObject;
         global::DripSharp.PdfCarton.Cos.COSDictionary newXObject
           = newDR.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Xobject);
         global::DripSharp.PdfCarton.Cos.COSDictionary oldXObject
           = oldDR.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Xobject);
         if (((newXObject != default!) && (oldXObject != default!))) {
           oldXObject.AddAll(newXObject);
-          ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(oldDR)).SetNeedToBeUpdated(true);
+          ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(oldDR)).IsNeedToBeUpdated = true;
         }
       }
     }
   }
 
   public virtual void RemovePage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    this.GetPages().Remove(page);
+    this.Pages.Remove(page);
   }
 
   public virtual void RemovePage(int pageNumber) {
-    this.GetPages().Remove(pageNumber);
+    this.Pages.Remove(pageNumber);
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.PDPage ImportPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.PdModel.PDPage importedPage
-      = new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.Cos.COSDictionary(page.GetCOSObject()),
+      = new global::DripSharp.PdfCarton.PdModel.PDPage(new global::DripSharp.PdfCarton.Cos.COSDictionary(page.COSObject),
       this.resourceCache);
-    importedPage.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Parent);
+    importedPage.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Parent);
     global::DripSharp.PdfCarton.PdModel.Common.PDStream dest
       = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(this, page.GetContents(),
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
     importedPage.SetContents(dest);
-    importedPage.GetCOSObject().ResetImportedObjectKeys();
+    importedPage.COSObject.ResetImportedObjectKeys();
     this.AddPage(importedPage);
-    importedPage.SetCropBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(page.GetCropBox().GetCOSArray()));
-    importedPage.SetMediaBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(page.GetMediaBox().GetCOSArray()));
-    importedPage.SetRotation(page.GetRotation());
-    if (((page.GetResources() != default!)
-      && !(page.GetCOSObject().ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Resources)))) {
+    importedPage.CropBox = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(page.CropBox.COSArray);
+    importedPage.MediaBox = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(page.MediaBox.COSArray);
+    importedPage.Rotation = page.Rotation;
+    if (((page.Resources != default!)
+      && !(page.COSObject.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Resources)))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.PDDocument.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("inherited resources of source document are not imported to destination page"));
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.PDDocument.LOG,
@@ -400,80 +400,83 @@ public class PDDocument : global::System.IDisposable {
     return importedPage;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDocument GetDocument() {
-    return this.document;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDocument Document => this.document;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDDocumentInformation GetDocumentInformation() {
-    if ((this.documentInformation == default!)) {
-      global::DripSharp.PdfCarton.Cos.COSDictionary trailer = this.document.GetTrailer();
-      global::DripSharp.PdfCarton.Cos.COSDictionary infoDic
-        = trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Info);
-      if ((infoDic == default!)) {
-        infoDic = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-        trailer.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Info, infoDic);
+  public virtual global::DripSharp.PdfCarton.PdModel.PDDocumentInformation DocumentInformation {
+    get {
+      if ((this.documentInformation == default!)) {
+        global::DripSharp.PdfCarton.Cos.COSDictionary trailer = this.document.Trailer;
+        global::DripSharp.PdfCarton.Cos.COSDictionary infoDic
+          = trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Info);
+        if ((infoDic == default!)) {
+          infoDic = new global::DripSharp.PdfCarton.Cos.COSDictionary();
+          trailer.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Info, infoDic);
+        }
+        this.documentInformation
+          = new global::DripSharp.PdfCarton.PdModel.PDDocumentInformation(infoDic);
       }
-      this.documentInformation
-        = new global::DripSharp.PdfCarton.PdModel.PDDocumentInformation(infoDic);
+      return this.documentInformation;
     }
-    return this.documentInformation;
+    set {
+      this.documentInformation = value;
+      this.document.Trailer.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Info,
+        value.COSObject);
+    }
   }
 
-  public virtual void SetDocumentInformation(global::DripSharp.PdfCarton.PdModel.PDDocumentInformation info) {
-    this.documentInformation = info;
-    this.document.GetTrailer().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Info,
-      info.GetCOSObject());
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog GetDocumentCatalog() {
-    if ((this.documentCatalog == default!)) {
-      global::DripSharp.PdfCarton.Cos.COSDictionary trailer = this.document.GetTrailer();
-      global::DripSharp.PdfCarton.Cos.COSDictionary dictionary
-        = trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Root);
-      if ((dictionary != default!)) {
-        this.documentCatalog = new global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog(this,
-          dictionary);
-      } else {
-        this.documentCatalog = new global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog(this);
+  public virtual global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog DocumentCatalog {
+    get {
+      if ((this.documentCatalog == default!)) {
+        global::DripSharp.PdfCarton.Cos.COSDictionary trailer = this.document.Trailer;
+        global::DripSharp.PdfCarton.Cos.COSDictionary dictionary
+          = trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Root);
+        if ((dictionary != default!)) {
+          this.documentCatalog = new global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog(this,
+            dictionary);
+        } else {
+          this.documentCatalog = new global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog(this);
+        }
       }
+      return this.documentCatalog;
     }
-    return this.documentCatalog;
   }
 
-  public virtual bool IsEncrypted() {
-    return this.document.IsEncrypted();
-  }
+  public virtual bool IsEncrypted => this.document.IsEncrypted;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption GetEncryption() {
-    if (((this.encryption == default!) && this.IsEncrypted())) {
-      this.encryption
-        = new global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption(this.document.GetEncryptionDictionary());
+  public virtual global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption Encryption {
+    get {
+      if (((this.encryption == default!) && this.IsEncrypted)) {
+        this.encryption
+          = new global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption(this.document.EncryptionDictionary);
+      }
+      return this.encryption;
     }
-    return this.encryption;
   }
 
   public virtual void SetEncryptionDictionary(global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption encryption) {
     this.encryption = encryption;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature GetLastSignatureDictionary() {
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature> signatureDictionaries
-      = this.GetSignatureDictionaries();
-    int size = global::DripSharp.Runtime.JavaCompat.CollectionCount(signatureDictionaries);
-    if ((size > 0)) {
-      return global::DripSharp.Runtime.JavaCompat.ListGet(signatureDictionaries, unchecked((size
-        - 1)));
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature LastSignatureDictionary {
+    get {
+      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature> signatureDictionaries
+        = this.GetSignatureDictionaries();
+      int size = global::DripSharp.Runtime.JavaCompat.CollectionCount(signatureDictionaries);
+      if ((size > 0)) {
+        return global::DripSharp.Runtime.JavaCompat.ListGet(signatureDictionaries, unchecked((size
+          - 1)));
+      }
+      return default!;
     }
-    return default!;
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField> GetSignatureFields() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField> fields
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField>();
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-      = this.GetDocumentCatalog().GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
+      = this.DocumentCatalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
     if ((acroForm != default!)) {
-      foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in acroForm.GetFieldTree()) {
+      foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in acroForm.FieldTree) {
         if ((field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField)) {
           global::DripSharp.Runtime.JavaCompat.Add(fields,
             (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField)(field!));
@@ -488,7 +491,7 @@ public class PDDocument : global::System.IDisposable {
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature>();
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField field in this.GetSignatureFields()) {
       global::DripSharp.PdfCarton.Cos.COSDictionary value
-        = field.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.V);
+        = field.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.V);
       if ((value != default!)) {
         global::DripSharp.Runtime.JavaCompat.Add(signatures,
           new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature(value));
@@ -501,27 +504,14 @@ public class PDDocument : global::System.IDisposable {
     this.fontsToClose.Add(ttf);
   }
 
-  internal virtual global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.PdModel.Font.PDFont> GetFontsToSubset() {
-    return this.fontsToSubset;
-  }
+  internal virtual global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.PdModel.Font.PDFont> FontsToSubset => this.fontsToSubset;
 
   public virtual void Save(string fileName) {
-    global::DripSharp.Runtime.JavaFileBridge.Call(this, "Save",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(fileName) });
+    this.Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(fileName));
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public virtual void Save(global::System.IO.FileInfo file) {
-    __JavaFile_Save(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
-  }
-
-  internal void __JavaFile_Save(global::DripSharp.Runtime.JavaFile file) {
-    global::DripSharp.Runtime.JavaFileBridge.Call(this, "Save",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo),
-        typeof(global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)file,
-        (global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters)(global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.DefaultCompression) });
+    this.Save(file, global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.DefaultCompression);
   }
 
   public virtual void Save(global::System.IO.Stream output) {
@@ -529,16 +519,9 @@ public class PDDocument : global::System.IDisposable {
       global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.DefaultCompression);
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public virtual void Save(global::System.IO.FileInfo file,
     global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters compressParameters) {
-    __JavaFile_Save(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
-      compressParameters);
-  }
-
-  internal void __JavaFile_Save(global::DripSharp.Runtime.JavaFile file,
-    global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters compressParameters) {
-    if ((global::DripSharp.Runtime.JavaCompat.FileExists(file) && (file.Length > 0))) {
+    if ((global::DripSharp.Runtime.JavaCompat.FileExists(file) && (((global::DripSharp.Runtime.JavaFile)file).Length > 0))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.PDDocument.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("You are overwriting the existing file ",
         file.Name), ", this will produce a corrupted file if you're also reading from it")));
@@ -560,21 +543,17 @@ public class PDDocument : global::System.IDisposable {
 
   public virtual void Save(string fileName,
     global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters compressParameters) {
-    global::DripSharp.Runtime.JavaFileBridge.Call(this, "Save",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo),
-        typeof(global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(fileName),
-        (global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters)compressParameters });
+    this.Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(fileName), compressParameters);
   }
 
   public virtual void Save(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters compressParameters) {
-    if (this.document.IsClosed()) {
+    if (this.document.IsClosed) {
       throw new global::System.IO.IOException("Cannot save a document which has been closed");
     }
-    this.document.SetIsXRefStream(((compressParameters != default!)
+    this.document.IsXRefStream = ((compressParameters != default!)
       && (global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.NoCompression
-      != compressParameters)));
+      != compressParameters));
     this.SubsetDesignatedFonts();
     global::DripSharp.PdfCarton.PdfWriter.COSWriter writer
       = new global::DripSharp.PdfCarton.PdfWriter.COSWriter(output, compressParameters);
@@ -618,14 +597,14 @@ public class PDDocument : global::System.IDisposable {
       = default!;
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature sig in this.GetSignatureDictionaries()) {
       foundSignature = sig;
-      if (((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(sig.GetCOSObject())).IsNeedToBeUpdated()) {
+      if (((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(sig.COSObject)).IsNeedToBeUpdated) {
         break;
       }
     }
     if ((foundSignature! == default!)) {
       throw new global::System.InvalidOperationException("document does not contain signature fields");
     }
-    int[] byteRange = foundSignature!.GetByteRange();
+    int[] byteRange = foundSignature!.ByteRange;
     if (!global::DripSharp.Runtime.JavaCompat.ArrayEquals(byteRange,
       global::DripSharp.PdfCarton.PdModel.PDDocument.RESERVE_BYTE_RANGE)) {
       throw new global::System.InvalidOperationException(global::DripSharp.Runtime.JavaCompat.Concat("signature reserve byte range has been changed ",
@@ -640,19 +619,15 @@ public class PDDocument : global::System.IDisposable {
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.PDPage GetPage(int pageIndex) {
-    return this.GetDocumentCatalog().GetPages().Get(pageIndex);
+    return this.DocumentCatalog.Pages.Get(pageIndex);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDPageTree GetPages() {
-    return this.GetDocumentCatalog().GetPages();
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.PDPageTree Pages => this.DocumentCatalog.Pages;
 
-  public virtual int GetNumberOfPages() {
-    return this.GetDocumentCatalog().GetPages().GetCount();
-  }
+  public virtual int NumberOfPages => this.DocumentCatalog.Pages.Count;
 
   public virtual void Dispose() {
-    if (!(this.document.IsClosed())) {
+    if (!(this.document.IsClosed)) {
       global::System.IO.IOException firstException = default!;
       if ((this.signingSupport != default!)) {
         firstException
@@ -677,13 +652,13 @@ public class PDDocument : global::System.IDisposable {
   }
 
   public virtual void Protect(global::DripSharp.PdfCarton.PdModel.Encryption.ProtectionPolicy policy) {
-    if (this.IsAllSecurityToBeRemoved()) {
+    if (this.IsAllSecurityToBeRemoved) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.PDDocument.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("do not call setAllSecurityToBeRemoved(true) before calling protect(), ",
         "as protect() implies setAllSecurityToBeRemoved(false)")));
-      this.SetAllSecurityToBeRemoved(false);
+      this.IsAllSecurityToBeRemoved = false;
     }
-    if (!(this.IsEncrypted())) {
+    if (!(this.IsEncrypted)) {
       this.encryption = new global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption();
     }
     global::DripSharp.PdfCarton.PdModel.Encryption.ISecurityHandler securityHandler
@@ -692,75 +667,69 @@ public class PDDocument : global::System.IDisposable {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("No security handler for policy ",
         policy));
     }
-    this.GetEncryption().SetSecurityHandler(securityHandler);
+    this.Encryption.SecurityHandler = securityHandler;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission GetCurrentAccessPermission() {
-    if ((this.accessPermission == default!)) {
-      this.accessPermission
-        = global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.GetOwnerAccessPermission();
-    }
-    return this.accessPermission;
-  }
-
-  public virtual bool IsAllSecurityToBeRemoved() {
-    return this.allSecurityToBeRemoved;
-  }
-
-  public virtual void SetAllSecurityToBeRemoved(bool removeAllSecurity) {
-    this.allSecurityToBeRemoved = removeAllSecurity;
-  }
-
-  public virtual long? GetDocumentId() {
-    return this.documentId;
-  }
-
-  public virtual void SetDocumentId(long? docId) {
-    this.documentId = docId;
-  }
-
-  public virtual float GetVersion() {
-    float headerVersionFloat = this.GetDocument().GetVersion();
-    if ((headerVersionFloat >= 1.4F)) {
-      string catalogVersion = this.GetDocumentCatalog().GetVersion();
-      float catalogVersionFloat = unchecked(-1);
-      if ((catalogVersion != default!)) {
-        try {
-          catalogVersionFloat = global::DripSharp.Runtime.JavaCompat.ParseFloat(catalogVersion);
-        } catch (global::DripSharp.Runtime.JavaNumberFormatException exception) {
-          global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.PDDocument.LOG,
-            (global::System.Exception)exception,
-            global::DripSharp.Runtime.JavaCompat.StringValueOf("Can't extract the version number of the document catalog."));
-        }
+  public virtual global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission CurrentAccessPermission {
+    get {
+      if ((this.accessPermission == default!)) {
+        this.accessPermission
+          = global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission.OwnerAccessPermission;
       }
-      return global::System.Math.Max(catalogVersionFloat, headerVersionFloat);
-    } else {
-      return headerVersionFloat;
+      return this.accessPermission;
     }
   }
 
-  public virtual void SetVersion(float newVersion) {
-    float currentVersion = this.GetVersion();
-    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(newVersion, currentVersion) == 0)) {
-      return;
+  public virtual bool IsAllSecurityToBeRemoved {
+    get => this.allSecurityToBeRemoved;
+    set => this.allSecurityToBeRemoved = value;
+  }
+
+  public virtual long? DocumentId {
+    get => this.documentId;
+    set => this.documentId = value;
+  }
+
+  public virtual float Version {
+    get {
+      float headerVersionFloat = this.Document.Version;
+      if ((headerVersionFloat >= 1.4F)) {
+        string catalogVersion = this.DocumentCatalog.Version;
+        float catalogVersionFloat = unchecked(-1);
+        if ((catalogVersion != default!)) {
+          try {
+            catalogVersionFloat = global::DripSharp.Runtime.JavaCompat.ParseFloat(catalogVersion);
+          } catch (global::DripSharp.Runtime.JavaNumberFormatException exception) {
+            global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.PDDocument.LOG,
+              (global::System.Exception)exception,
+              global::DripSharp.Runtime.JavaCompat.StringValueOf("Can't extract the version number of the document catalog."));
+          }
+        }
+        return global::System.Math.Max(catalogVersionFloat, headerVersionFloat);
+      } else {
+        return headerVersionFloat;
+      }
     }
-    if ((newVersion < currentVersion)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.PDDocument.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("It's not allowed to downgrade the version of a pdf."));
-      return;
-    }
-    if ((this.GetDocument().GetVersion() >= 1.4F)) {
-      this.GetDocumentCatalog().SetVersion(global::DripSharp.Runtime.JavaCompat.StringValueOf(newVersion));
-    } else {
-      this.GetDocument().SetVersion(newVersion);
+    set {
+      float currentVersion = this.Version;
+      if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(value, currentVersion) == 0)) {
+        return;
+      }
+      if ((value < currentVersion)) {
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.PDDocument.LOG,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("It's not allowed to downgrade the version of a pdf."));
+        return;
+      }
+      if ((this.Document.Version >= 1.4F)) {
+        this.DocumentCatalog.Version = global::DripSharp.Runtime.JavaCompat.StringValueOf(value);
+      } else {
+        this.Document.Version = value;
+      }
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.ResourceCache GetResourceCache() {
-    return this.resourceCache;
-  }
-
-  public virtual void SetResourceCache(global::DripSharp.PdfCarton.PdModel.ResourceCache resourceCache) {
-    this.resourceCache = resourceCache;
+  public virtual global::DripSharp.PdfCarton.PdModel.ResourceCache ResourceCache {
+    get => this.resourceCache;
+    set => this.resourceCache = value;
   }
 }

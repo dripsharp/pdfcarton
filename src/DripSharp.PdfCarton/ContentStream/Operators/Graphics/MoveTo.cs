@@ -36,15 +36,13 @@ public sealed class MoveTo
     global::DripSharp.PdfCarton.Cos.COSNumber y
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(base1!);
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
-      = this.GetGraphicsContext();
+      = this.GraphicsContext;
     global::DripSharp.PdfCarton.Drawing.Point2D pos = context.TransformedPoint(x.FloatValue(),
       y.FloatValue());
     context.MoveTo((float)(pos.X), (float)(pos.Y));
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MoveTo;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MoveTo;
 
   static MoveTo() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

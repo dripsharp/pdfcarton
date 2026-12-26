@@ -56,9 +56,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
     return global::DripSharp.Runtime.JavaCompat.CollectionCount(this.actual);
   }
 
-  public virtual bool IsEmpty() {
-    return global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.actual);
-  }
+  public virtual bool IsEmpty => global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.actual);
 
   public virtual bool Contains(object o) {
     return global::DripSharp.Runtime.JavaCompat.CollectionContains(this.actual, o);
@@ -85,7 +83,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
       this.array.Add(new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.Runtime.JavaCompat.CastReference<string>(o)));
     } else {
       if ((this.array != default!)) {
-        this.array.Add((global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(o)).GetCOSObject());
+        this.array.Add((global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(o)).COSObject);
       }
     }
     return global::DripSharp.Runtime.JavaCompat.Add(this.actual, o);
@@ -160,7 +158,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
                 if ((next is global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)) {
                   global::DripSharp.PdfCarton.PdModel.Common.COSObjectable @object
                     = (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(next!);
-                  array!.Add(@object.GetCOSObject());
+                  array!.Add(@object.COSObject);
                 } else {
                   if ((next == default!)) {
                     array!.Add(global::DripSharp.PdfCarton.Cos.COSNull.Null);
@@ -189,7 +187,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
         } else {
           global::DripSharp.PdfCarton.PdModel.Common.COSObjectable cos
           = global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(next);
-          global::DripSharp.Runtime.JavaCompat.Add(cosObjects, cos.GetCOSObject());
+          global::DripSharp.Runtime.JavaCompat.Add(cosObjects, cos.COSObject);
         }
       });
     return cosObjects;
@@ -198,7 +196,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
   public virtual bool RemoveAll(global::System.Collections.Generic.ICollection<object> c) {
     global::DripSharp.Runtime.JavaCompat.ForEach(c, (item) => {
         global::DripSharp.PdfCarton.Cos.COSBase itemCOSBase
-        = (global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(item)).GetCOSObject();
+        = (global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(item)).COSObject;
         for (int i = unchecked((this.array.Size() - 1)); (i >= 0); i--) {
           if (global::DripSharp.Runtime.JavaCompat.Equals(itemCOSBase, this.array.GetObject(i))) {
             this.array.Remove(i);
@@ -212,7 +210,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
   public virtual bool RetainAll(global::System.Collections.Generic.ICollection<object> c) {
     global::DripSharp.Runtime.JavaCompat.ForEach(c, (item) => {
         global::DripSharp.PdfCarton.Cos.COSBase itemCOSBase
-        = (global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(item)).GetCOSObject();
+        = (global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(item)).COSObject;
         for (int i = unchecked((this.array.Size() - 1)); (i >= 0); i--) {
           if (!global::DripSharp.Runtime.JavaCompat.Equals(itemCOSBase, this.array.GetObject(i))) {
             this.array.Remove(i);
@@ -256,7 +254,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
       this.array.Set(index, item);
     } else {
       global::DripSharp.PdfCarton.Cos.COSBase cosObject
-        = (global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(element)).GetCOSObject();
+        = (global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(element)).COSObject;
       if (((this.parentDict != default!) && (index == 0))) {
         this.parentDict.SetItem(this.dictKey, cosObject);
       }
@@ -279,7 +277,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
         new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.Runtime.JavaCompat.CastReference<string>(element)));
     } else {
       this.array.Add(index,
-        (global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(element)).GetCOSObject());
+        (global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(element)).COSObject);
     }
   }
 

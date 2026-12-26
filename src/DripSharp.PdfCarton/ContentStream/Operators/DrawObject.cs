@@ -29,16 +29,16 @@ public class DrawObject : global::DripSharp.PdfCarton.ContentStream.Operators.Op
     }
     global::DripSharp.PdfCarton.Cos.COSName name
       = (global::DripSharp.PdfCarton.Cos.COSName)(base0!);
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
-    if (context.GetResources().IsImageXObject(name)) {
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
+    if (context.Resources.IsImageXObject(name)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject
-      = context.GetResources().GetXObject(name);
+      = context.Resources.GetXObject(name);
     if ((xobject is global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)) {
       try {
         context.IncreaseLevel();
-        if ((context.GetLevel() > 50)) {
+        if ((context.Level > 50)) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.ContentStream.Operators.DrawObject.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf("recursion is too deep, skipping form XObject"));
           return;
@@ -54,9 +54,7 @@ public class DrawObject : global::DripSharp.PdfCarton.ContentStream.Operators.Op
     }
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.DrawObject;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.DrawObject;
 
   static DrawObject() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

@@ -18,11 +18,7 @@ public class Ligature {
     this.liga = ligature;
   }
 
-  public virtual string GetLigature() {
-    return this.liga;
-  }
+  public virtual string LigatureName => this.liga;
 
-  public virtual string GetSuccessor() {
-    return this.successor;
-  }
+  public virtual string Successor => this.successor;
 }

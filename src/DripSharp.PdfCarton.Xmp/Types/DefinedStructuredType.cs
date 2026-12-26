@@ -37,9 +37,7 @@ public class DefinedStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstr
   }
 
   public virtual global::System.Collections.Generic.IDictionary<string,
-    global::DripSharp.PdfCarton.Xmp.Types.PropertyType> GetDefinedProperties() {
-    return this.definedProperties;
-  }
+    global::DripSharp.PdfCarton.Xmp.Types.PropertyType> DefinedProperties => this.definedProperties;
 
   static DefinedStructuredType() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType).TypeHandle);

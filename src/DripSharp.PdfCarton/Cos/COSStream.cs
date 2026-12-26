@@ -40,19 +40,21 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
   }
 
   private void CheckClosed() {
-    if (((this.randomAccess != default!) && this.randomAccess.IsClosed())) {
+    if (((this.randomAccess != default!) && this.randomAccess.IsClosed)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("COSStream has been closed and cannot be read. ",
         "Perhaps its enclosing PDDocument has been closed?"));
     }
   }
 
-  private global::DripSharp.PdfCarton.IO.RandomAccessStreamCache GetStreamCache() {
-    if ((this.streamCache == default!)) {
-      this.streamCache
-        = global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache().Create();
-      this.closeStreamCache = true;
+  private global::DripSharp.PdfCarton.IO.RandomAccessStreamCache StreamCache {
+    get {
+      if ((this.streamCache == default!)) {
+        this.streamCache
+          = global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache().Create();
+        this.closeStreamCache = true;
+      }
+      return this.streamCache;
     }
-    return this.streamCache;
   }
 
   public virtual global::System.IO.Stream CreateRawInputStream() {
@@ -120,13 +122,13 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
     if ((this.randomAccess != default!)) {
       this.randomAccess.Clear();
     } else {
-      this.randomAccess = this.GetStreamCache().CreateBuffer();
+      this.randomAccess = this.StreamCache.CreateBuffer();
     }
     global::System.IO.Stream randomOut
       = new global::DripSharp.PdfCarton.IO.RandomAccessOutputStream(this.randomAccess);
     global::System.IO.Stream cosOut
       = new global::DripSharp.PdfCarton.Cos.COSOutputStream(this.GetFilterList(), this, randomOut,
-      this.GetStreamCache());
+      this.StreamCache);
     this.isWriting = true;
     return new Anonymous_237_16(cosOut, this);
   }
@@ -159,7 +161,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
     if ((this.randomAccess != default!)) {
       this.randomAccess.Clear();
     } else {
-      this.randomAccess = this.GetStreamCache().CreateBuffer();
+      this.randomAccess = this.StreamCache.CreateBuffer();
     }
     global::System.IO.Stream @out
       = new global::DripSharp.PdfCarton.IO.RandomAccessOutputStream(this.randomAccess);
@@ -189,7 +191,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
 
   private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filters.Filter> GetFilterList() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Filters.Filter> filterList;
-    global::DripSharp.PdfCarton.Cos.COSBase filters = this.GetFilters();
+    global::DripSharp.PdfCarton.Cos.COSBase filters = this.Filters;
     if ((filters is global::DripSharp.PdfCarton.Cos.COSName)) {
       filterList
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Filters.Filter>(1);
@@ -220,17 +222,17 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
     return filterList;
   }
 
-  public virtual long GetLength() {
-    if (this.isWriting) {
-      throw new global::System.InvalidOperationException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("There is an open OutputStream associated with this ",
-        "COSStream. It must be closed before querying the "), "length of this COSStream."));
+  public virtual long Length {
+    get {
+      if (this.isWriting) {
+        throw new global::System.InvalidOperationException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("There is an open OutputStream associated with this ",
+          "COSStream. It must be closed before querying the "), "length of this COSStream."));
+      }
+      return this.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length, 0);
     }
-    return this.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length, 0);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetFilters() {
-    return this.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Filter);
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase Filters => this.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Filter);
 
   public virtual string ToTextString() {
     try { {
@@ -240,7 +242,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
           byte[] array = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(input);
           global::DripSharp.PdfCarton.Cos.COSString @string
             = new global::DripSharp.PdfCarton.Cos.COSString(array);
-          return @string.GetString();
+          return @string.String;
         } catch (global::System.Exception __dripsharpCaught_365_26_0) {
           __dripsharpPrimary_365_26_0 = __dripsharpCaught_365_26_0;
           throw;
@@ -281,9 +283,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
     }
   }
 
-  public virtual bool HasData() {
-    return ((this.randomAccess != default!) || (this.randomAccessReadView != default!));
-  }
+  public virtual bool HasData => ((this.randomAccess != default!) || (this.randomAccessReadView != default!));
 
   static COSStream() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.COSDictionary).TypeHandle);

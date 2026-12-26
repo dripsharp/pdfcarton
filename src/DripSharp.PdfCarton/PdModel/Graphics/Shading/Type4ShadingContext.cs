@@ -20,7 +20,7 @@ internal class Type4ShadingContext
   : base(shading, cm, xform, matrix) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Type4ShadingContext.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf("Type4ShadingContext"));
-    this.bitsPerFlag = shading.GetBitsPerFlag();
+    this.bitsPerFlag = shading.BitsPerFlag;
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Type4ShadingContext.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("bitsPerFlag: ",
       this.bitsPerFlag)));

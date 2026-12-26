@@ -9,15 +9,15 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf.Model;
 
 public interface GsubData {
-  public global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language GetLanguage();
+  public global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language Language { get; }
 
-  public string GetActiveScriptName();
+  public string ActiveScriptName { get; }
 
   public bool IsFeatureSupported(string featureName);
 
   public global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature GetFeature(string featureName);
 
-  public global::System.Collections.Generic.ISet<string> GetSupportedFeatures();
+  public global::System.Collections.Generic.ISet<string> SupportedFeatures { get; }
 }
 
 public static class GsubDataStatics {
@@ -31,20 +31,26 @@ public static class GsubDataStatics {
       throw new global::System.NotSupportedException();
     }
 
-    public global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language GetLanguage() {
-      throw new global::System.NotSupportedException();
-    }
+    public global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language Language {
+    get {
+        throw new global::System.NotSupportedException();
+      }
+  }
 
     public global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature GetFeature(string featureName) {
       throw new global::System.NotSupportedException();
     }
 
-    public string GetActiveScriptName() {
-      throw new global::System.NotSupportedException();
-    }
+    public string ActiveScriptName {
+    get {
+        throw new global::System.NotSupportedException();
+      }
+  }
 
-    public global::System.Collections.Generic.ISet<string> GetSupportedFeatures() {
-      throw new global::System.NotSupportedException();
-    }
+    public global::System.Collections.Generic.ISet<string> SupportedFeatures {
+    get {
+        throw new global::System.NotSupportedException();
+      }
+  }
   }
 }

@@ -40,7 +40,7 @@ public class TestSynchronizedMetadataValidation {
 
   internal virtual void InitNewDocumentInformation() {
     this.Doc = new global::DripSharp.PdfCarton.PdModel.PDDocument();
-    this.Dico = this.Doc.GetDocumentInformation();
+    this.Dico = this.Doc.DocumentInformation;
     this.Metadata = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
   }
 
@@ -75,26 +75,26 @@ public class TestSynchronizedMetadataValidation {
 
   internal virtual void TestEmptyXMP() {
     this.InitValues();
-    this.Dico.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
-    this.Dico.SetAuthor(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Author));
-    this.Dico.SetSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Subject));
-    this.Dico.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Keywords));
-    this.Dico.SetCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator));
-    this.Dico.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Producer));
-    this.Dico.SetCreationDate(this.CreationDate);
-    this.Dico.SetModificationDate(this.ModifyDate);
+    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title);
+    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Author);
+    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Subject);
+    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Keywords);
+    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Creator);
+    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Producer);
+    this.Dico.CreationDate = this.CreationDate;
+    this.Dico.ModificationDate = this.ModifyDate;
     try {
       this.Ve
         = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
         this.Metadata);
       foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError valid in this.Ve) {
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataMismatch,
-          valid.GetErrorCode(), null);
+          valid.ErrorCode, null);
       }
     } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -107,19 +107,19 @@ public class TestSynchronizedMetadataValidation {
     this.Metadata.CreateAndAddDublinCoreSchema();
     this.Metadata.CreateAndAddAdobePDFSchema();
     this.Metadata.CreateAndAddXMPBasicSchema();
-    this.Dico.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
-    this.Dico.SetAuthor(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Author));
-    this.Dico.SetSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Subject));
-    this.Dico.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Keywords));
-    this.Dico.SetCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator));
-    this.Dico.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Producer));
-    this.Dico.SetCreationDate(this.CreationDate);
-    this.Dico.SetModificationDate(this.ModifyDate);
+    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title);
+    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Author);
+    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Subject);
+    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Keywords);
+    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Creator);
+    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Producer);
+    this.Dico.CreationDate = this.CreationDate;
+    this.Dico.ModificationDate = this.ModifyDate;
     try {
       this.Ve
         = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
@@ -135,13 +135,13 @@ public class TestSynchronizedMetadataValidation {
   internal virtual void TestNullArrayValue() {
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
       = this.Metadata.CreateAndAddDublinCoreSchema();
-    this.Dico.SetAuthor(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoAuthor"));
+    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "dicoAuthor");
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
         dc.AddCreator((string)default!);
       }, null);
-    this.Dico.SetSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoSubj"));
+    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "dicoSubj");
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
         dc.AddSubject((string)default!);
       }, null);
@@ -164,36 +164,36 @@ public class TestSynchronizedMetadataValidation {
       = this.Metadata.CreateAndAddAdobePDFSchema();
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp
       = this.Metadata.CreateAndAddXMPBasicSchema();
-    this.Dico.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoTitle"));
+    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "dicoTitle");
     dc.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPTitle"));
-    this.Dico.SetAuthor(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoAuthor"));
+    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "dicoAuthor");
     dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPAuthor"));
     dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "2ndCreator"));
-    this.Dico.SetSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoSubj"));
+    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "dicoSubj");
     dc.AddSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPSubj"));
     dc.AddSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "2ndSubj"));
-    this.Dico.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoKeywords"));
-    pdf.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPkeywords"));
-    this.Dico.SetCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoCreator"));
-    xmp.SetCreatorTool(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "XMPCreator"));
-    this.Dico.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoProducer"));
-    pdf.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPProducer"));
-    this.Dico.SetCreationDate(global::System.DateTimeOffset.Now);
+    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "DicoKeywords");
+    pdf.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPkeywords");
+    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "DicoCreator");
+    xmp.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "XMPCreator");
+    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "DicoProducer");
+    pdf.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPProducer");
+    this.Dico.CreationDate = global::System.DateTimeOffset.Now;
     global::System.DateTimeOffset? XMPCreate
       = global::DripSharp.PdfCarton.Tests.Support.GregorianCalendar(2008, 11, 5);
-    xmp.SetCreateDate(XMPCreate);
-    this.Dico.SetModificationDate(global::System.DateTimeOffset.Now);
+    xmp.CreateDate = XMPCreate;
+    this.Dico.ModificationDate = global::System.DateTimeOffset.Now;
     global::System.DateTimeOffset? XMPModify
       = global::DripSharp.PdfCarton.Tests.Support.GregorianCalendar(2009, 10, 15);
-    xmp.SetModifyDate(XMPModify);
+    xmp.ModifyDate = XMPModify;
     try {
       this.Ve
         = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
@@ -213,34 +213,34 @@ public class TestSynchronizedMetadataValidation {
       = this.Metadata.CreateAndAddAdobePDFSchema();
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp
       = this.Metadata.CreateAndAddXMPBasicSchema();
-    this.Dico.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoTitle"));
+    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "dicoTitle");
     dc.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPTitle"));
-    this.Dico.SetAuthor(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoAuthor"));
+    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "dicoAuthor");
     dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPAuthor"));
-    this.Dico.SetSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "dicoSubj"));
+    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "dicoSubj");
     dc.AddSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPSubj"));
-    this.Dico.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoKeywords"));
-    pdf.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPkeywords"));
-    this.Dico.SetCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoCreator"));
-    xmp.SetCreatorTool(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "XMPCreator"));
-    this.Dico.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "DicoProducer"));
-    pdf.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPProducer"));
-    this.Dico.SetCreationDate(global::System.DateTimeOffset.Now);
+    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "DicoKeywords");
+    pdf.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPkeywords");
+    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "DicoCreator");
+    xmp.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "XMPCreator");
+    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "DicoProducer");
+    pdf.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "XMPProducer");
+    this.Dico.CreationDate = global::System.DateTimeOffset.Now;
     global::System.DateTimeOffset? XMPCreate
       = global::DripSharp.PdfCarton.Tests.Support.GregorianCalendar(2008, 11, 5);
-    xmp.SetCreateDate(XMPCreate);
-    this.Dico.SetModificationDate(global::System.DateTimeOffset.Now);
+    xmp.CreateDate = XMPCreate;
+    this.Dico.ModificationDate = global::System.DateTimeOffset.Now;
     global::System.DateTimeOffset? XMPModify
       = global::DripSharp.PdfCarton.Tests.Support.GregorianCalendar(2009, 10, 15);
-    xmp.SetModifyDate(XMPModify);
+    xmp.ModifyDate = XMPModify;
     try {
       this.Ve
         = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
@@ -261,30 +261,30 @@ public class TestSynchronizedMetadataValidation {
       = this.Metadata.CreateAndAddXMPBasicSchema();
     global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf
       = this.Metadata.CreateAndAddAdobePDFSchema();
-    this.Dico.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
+    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title);
     dc.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
-    this.Dico.SetAuthor(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Author));
+    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Author);
     dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Author));
-    this.Dico.SetSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Subject));
+    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Subject);
     dc.AddDescription(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Subject));
-    this.Dico.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Keywords));
-    pdf.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Keywords));
-    this.Dico.SetCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator));
-    xmp.SetCreatorTool(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator));
-    this.Dico.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Producer));
-    pdf.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Producer));
-    this.Dico.SetCreationDate(this.CreationDate);
-    xmp.SetCreateDate(this.CreationDate);
-    this.Dico.SetModificationDate(this.ModifyDate);
-    xmp.SetModifyDate(this.ModifyDate);
+    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Keywords);
+    pdf.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Keywords);
+    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Creator);
+    xmp.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Creator);
+    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Producer);
+    pdf.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Producer);
+    this.Dico.CreationDate = this.CreationDate;
+    xmp.CreateDate = this.CreationDate;
+    this.Dico.ModificationDate = this.ModifyDate;
+    xmp.ModifyDate = this.ModifyDate;
     try {
       this.Ve
         = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
@@ -318,37 +318,37 @@ public class TestSynchronizedMetadataValidation {
       = new global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema(this.Metadata,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "pdftest"));
     this.Metadata.AddSchema(pdf);
-    this.Dico.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
+    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title);
     dc.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
-    this.Dico.SetAuthor(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Author));
+    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Author);
     dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Author));
-    this.Dico.SetSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Subject));
+    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Subject);
     dc.AddDescription(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Subject));
-    this.Dico.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Keywords));
-    pdf.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Keywords));
-    this.Dico.SetCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator));
-    xmp.SetCreatorTool(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator));
-    this.Dico.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Producer));
-    pdf.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Producer));
-    this.Dico.SetCreationDate(this.CreationDate);
-    xmp.SetCreateDate(this.CreationDate);
-    this.Dico.SetModificationDate(this.ModifyDate);
-    xmp.SetModifyDate(this.ModifyDate);
+    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Keywords);
+    pdf.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Keywords);
+    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Creator);
+    xmp.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Creator);
+    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Producer);
+    pdf.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Producer);
+    this.Dico.CreationDate = this.CreationDate;
+    xmp.CreateDate = this.CreationDate;
+    this.Dico.ModificationDate = this.ModifyDate;
+    xmp.ModifyDate = this.ModifyDate;
     try {
       this.Ve
         = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
         this.Metadata);
       foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError valid in this.Ve) {
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataWrongNsPrefix,
-          valid.GetErrorCode(), null);
+          valid.ErrorCode, null);
       }
     } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException e) {
       throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
@@ -376,34 +376,34 @@ public class TestSynchronizedMetadataValidation {
       = new global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema(this.Metadata,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "pdftest"));
     this.Metadata.AddSchema(pdf2);
-    dc2.SetCoverage(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "tmpcover"));
-    xmp2.SetCreatorTool(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "tmpcreator"));
-    pdf2.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "tmpkeys"));
-    this.Dico.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
+    dc2.Coverage = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "tmpcover");
+    xmp2.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "tmpcreator");
+    pdf2.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "tmpkeys");
+    this.Dico.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title);
     dc.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Title));
-    this.Dico.SetAuthor(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Author));
+    this.Dico.Author = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Author);
     dc.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Author));
-    this.Dico.SetSubject(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Subject));
+    this.Dico.Subject = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Subject);
     dc.AddDescription(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", "x-default"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Subject));
-    this.Dico.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Keywords));
-    pdf.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Keywords));
-    this.Dico.SetCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator));
-    xmp.SetCreatorTool(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Creator));
-    this.Dico.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      this.Producer));
-    pdf.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Producer));
-    this.Dico.SetCreationDate(this.CreationDate);
-    xmp.SetCreateDate(this.CreationDate);
-    this.Dico.SetModificationDate(this.ModifyDate);
-    xmp.SetModifyDate(this.ModifyDate);
+    this.Dico.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Keywords);
+    pdf.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Keywords);
+    this.Dico.Creator = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Creator);
+    xmp.CreatorTool = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Creator);
+    this.Dico.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      this.Producer);
+    pdf.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", this.Producer);
+    this.Dico.CreationDate = this.CreationDate;
+    xmp.CreateDate = this.CreationDate;
+    this.Dico.ModificationDate = this.ModifyDate;
+    xmp.ModifyDate = this.ModifyDate;
     try {
       this.Ve
         = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,
@@ -426,10 +426,10 @@ public class TestSynchronizedMetadataValidation {
       "2018-08-17T09:58:37Z"));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp
       = this.Metadata.CreateAndAddXMPBasicSchema();
-    this.Dico.SetCreationDate(cal1);
-    xmp.SetCreateDate(cal2);
-    this.Dico.SetModificationDate(cal1);
-    xmp.SetModifyDate(cal2);
+    this.Dico.CreationDate = cal1;
+    xmp.CreateDate = cal2;
+    this.Dico.ModificationDate = cal1;
+    xmp.ModifyDate = cal2;
     try {
       this.Ve
         = global::DripSharp.PdfCarton.Preflight.Metadata.TestSynchronizedMetadataValidation.Sync.ValidateMetadataSynchronization(this.Doc,

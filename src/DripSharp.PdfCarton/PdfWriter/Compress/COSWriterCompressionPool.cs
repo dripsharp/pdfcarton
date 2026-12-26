@@ -38,8 +38,8 @@ public class COSWriterCompressionPool {
     this.parameters = ((parameters != default!) ? parameters
       : new global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters());
     this.objectPool
-      = new global::DripSharp.PdfCarton.PdfWriter.Compress.COSObjectPool(document.GetDocument().GetHighestXRefObjectNumber());
-    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = document.GetDocument().GetTrailer();
+      = new global::DripSharp.PdfCarton.PdfWriter.Compress.COSObjectPool(document.Document.HighestXRefObjectNumber);
+    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = document.Document.Trailer;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> cosBaseList
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSBase>();
     global::DripSharp.PdfCarton.Cos.COSDictionary root
@@ -75,10 +75,10 @@ public class COSWriterCompressionPool {
         return current;
       }
     }
-    if ((((((key != default!) && (key.GetGeneration() != 0))
-      || (current is global::DripSharp.PdfCarton.Cos.COSStream)) || ((this.document.GetEncryption()
-      != default!) && (current == this.document.GetEncryption().GetCOSObject()))) || (current
-      == this.document.GetDocument().GetTrailer().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Root)))) {
+    if ((((((key != default!) && (key.Generation != 0))
+      || (current is global::DripSharp.PdfCarton.Cos.COSStream)) || ((this.document.Encryption
+      != default!) && (current == this.document.Encryption.COSObject))) || (current
+      == this.document.Document.Trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Root)))) {
       global::DripSharp.PdfCarton.Cos.COSObjectKey actualKey__144_26 = this.objectPool.Put(key,
         current);
       if ((actualKey__144_26 == default!)) {
@@ -86,7 +86,7 @@ public class COSWriterCompressionPool {
       }
       if ((!(actualKey__144_26.Equals(key))
         && (@base is global::DripSharp.PdfCarton.Cos.COSObject))) {
-        @base.SetKey(actualKey__144_26);
+        @base.Key = actualKey__144_26;
       }
       global::DripSharp.Runtime.JavaCompat.Add(this.topLevelObjects, actualKey__144_26);
       return current;
@@ -98,7 +98,7 @@ public class COSWriterCompressionPool {
     }
     if ((!(actualKey__160_22.Equals(key))
       && (@base is global::DripSharp.PdfCarton.Cos.COSObject))) {
-      @base.SetKey(actualKey__160_22);
+      @base.Key = actualKey__160_22;
     }
     global::DripSharp.Runtime.JavaCompat.Add(this.objectStreamObjects, actualKey__160_22);
     return current;
@@ -119,14 +119,14 @@ public class COSWriterCompressionPool {
   private void AddStructure(global::DripSharp.PdfCarton.Cos.COSBase current,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> next) {
     global::DripSharp.PdfCarton.Cos.COSBase @base = current;
-    if ((!(current.IsDirect()) && ((current is global::DripSharp.PdfCarton.Cos.COSDictionary)
+    if ((!(current.IsDirect) && ((current is global::DripSharp.PdfCarton.Cos.COSDictionary)
       || (current is global::DripSharp.PdfCarton.Cos.COSArray)))) {
-      @base = this.AddObjectToPool(@base.GetKey(), current);
+      @base = this.AddObjectToPool(@base.Key, current);
     } else {
       if ((current is global::DripSharp.PdfCarton.Cos.COSObject)) {
         @base = ((global::DripSharp.PdfCarton.Cos.COSObject)(current!)).GetObject();
         if ((@base != default!)) {
-          @base = this.AddObjectToPool(current.GetKey(), current);
+          @base = this.AddObjectToPool(current.Key, current);
         }
       }
     }
@@ -138,7 +138,7 @@ public class COSWriterCompressionPool {
         }
       }
     } else if (@base is global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
-      foreach (global::DripSharp.PdfCarton.Cos.COSBase element in dictionary.GetValues()) {
+      foreach (global::DripSharp.PdfCarton.Cos.COSBase element in dictionary.Values) {
         if ((this.FilterElement(element) && this.queued.Add(element))) {
           next.Add(element);
         }
@@ -150,14 +150,14 @@ public class COSWriterCompressionPool {
     if ((element is global::DripSharp.PdfCarton.Cos.COSObject)) {
       global::DripSharp.PdfCarton.Cos.COSObject cosObject
         = (global::DripSharp.PdfCarton.Cos.COSObject)(element!);
-      global::DripSharp.PdfCarton.Cos.COSObjectKey objectKey = cosObject.GetKey();
+      global::DripSharp.PdfCarton.Cos.COSObjectKey objectKey = cosObject.Key;
       global::DripSharp.PdfCarton.Cos.COSBase @object = cosObject.GetObject();
       if (((objectKey != default!) && this.objectPool.Contains(objectKey))) {
         if (global::DripSharp.Runtime.JavaCompat.Equals(this.objectPool.GetObject(objectKey),
           @object)) {
           return false;
         }
-        cosObject.SetKey((global::DripSharp.PdfCarton.Cos.COSObjectKey)default!);
+        cosObject.Key = (global::DripSharp.PdfCarton.Cos.COSObjectKey)default!;
       }
       return (@object != default!);
     } else {
@@ -170,13 +170,9 @@ public class COSWriterCompressionPool {
     return false;
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> GetTopLevelObjects() {
-    return this.topLevelObjects;
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> TopLevelObjects => this.topLevelObjects;
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> GetObjectStreamObjects() {
-    return this.objectStreamObjects;
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> ObjectStreamObjects => this.objectStreamObjects;
 
   public virtual bool Contains(global::DripSharp.PdfCarton.Cos.COSBase @object) {
     return this.objectPool.Contains(@object);
@@ -190,9 +186,7 @@ public class COSWriterCompressionPool {
     return this.objectPool.GetObject(key);
   }
 
-  public virtual long GetHighestXRefObjectNumber() {
-    return this.objectPool.GetHighestXRefObjectNumber();
-  }
+  public virtual long HighestXRefObjectNumber => this.objectPool.HighestXRefObjectNumber;
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdfWriter.Compress.COSWriterObjectStream> CreateObjectStreams() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdfWriter.Compress.COSWriterObjectStream> objectStreams
@@ -203,7 +197,7 @@ public class COSWriterCompressionPool {
       global::DripSharp.PdfCarton.Cos.COSObjectKey key
         = global::DripSharp.Runtime.JavaCompat.ListGet(this.objectStreamObjects, i);
       if (((objectStream! == default!) || (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(i,
-        this.parameters.GetObjectStreamSize()) == 0))) {
+        this.parameters.ObjectStreamSize) == 0))) {
         objectStream
           = new global::DripSharp.PdfCarton.PdfWriter.Compress.COSWriterObjectStream(this);
         global::DripSharp.Runtime.JavaCompat.Add(objectStreams, objectStream!);

@@ -11,16 +11,3 @@ namespace DripSharp.PdfCarton.Preflight.Graphic;
 public interface ColorSpaceHelper {
   public void Validate();
 }
-
-public sealed class __ColorSpaceHelperFunctionalAdapter
-: global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelper {
-  private readonly global::System.Action implementation;
-
-  public __ColorSpaceHelperFunctionalAdapter(global::System.Action implementation) {
-    this.implementation = implementation;
-  }
-
-  public void Validate() {
-    this.implementation();
-  }
-}

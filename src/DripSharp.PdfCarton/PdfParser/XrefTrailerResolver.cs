@@ -62,33 +62,35 @@ public class XrefTrailerResolver {
 
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  public global::DripSharp.PdfCarton.Cos.COSDictionary GetFirstTrailer() {
-    if (global::DripSharp.Runtime.JavaCompat.MapIsEmpty(this.bytePosToXrefMap)) {
-      return default!;
+  public global::DripSharp.PdfCarton.Cos.COSDictionary FirstTrailer {
+    get {
+      if (global::DripSharp.Runtime.JavaCompat.MapIsEmpty(this.bytePosToXrefMap)) {
+        return default!;
+      }
+      global::System.Collections.Generic.ISet<long> offsets
+        = global::DripSharp.Runtime.JavaCompat.MapKeySet(this.bytePosToXrefMap);
+      global::System.Collections.Generic.ISet<long> sortedOffset
+        = new global::System.Collections.Generic.SortedSet<long>(offsets);
+      return global::DripSharp.Runtime.JavaCompat.MapGet(this.bytePosToXrefMap,
+        global::DripSharp.Runtime.JavaCompat.SortedFirst(sortedOffset)).Trailer;
     }
-    global::System.Collections.Generic.ISet<long> offsets
-      = global::DripSharp.Runtime.JavaCompat.MapKeySet(this.bytePosToXrefMap);
-    global::System.Collections.Generic.ISet<long> sortedOffset
-      = new global::System.Collections.Generic.SortedSet<long>(offsets);
-    return global::DripSharp.Runtime.JavaCompat.MapGet(this.bytePosToXrefMap,
-      global::DripSharp.Runtime.JavaCompat.SortedFirst(sortedOffset)).Trailer;
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSDictionary GetLastTrailer() {
-    if (global::DripSharp.Runtime.JavaCompat.MapIsEmpty(this.bytePosToXrefMap)) {
-      return default!;
+  public global::DripSharp.PdfCarton.Cos.COSDictionary LastTrailer {
+    get {
+      if (global::DripSharp.Runtime.JavaCompat.MapIsEmpty(this.bytePosToXrefMap)) {
+        return default!;
+      }
+      global::System.Collections.Generic.ISet<long> offsets
+        = global::DripSharp.Runtime.JavaCompat.MapKeySet(this.bytePosToXrefMap);
+      global::System.Collections.Generic.ISet<long> sortedOffset
+        = new global::System.Collections.Generic.SortedSet<long>(offsets);
+      return global::DripSharp.Runtime.JavaCompat.MapGet(this.bytePosToXrefMap,
+        global::DripSharp.Runtime.JavaCompat.SortedLast(sortedOffset)).Trailer;
     }
-    global::System.Collections.Generic.ISet<long> offsets
-      = global::DripSharp.Runtime.JavaCompat.MapKeySet(this.bytePosToXrefMap);
-    global::System.Collections.Generic.ISet<long> sortedOffset
-      = new global::System.Collections.Generic.SortedSet<long>(offsets);
-    return global::DripSharp.Runtime.JavaCompat.MapGet(this.bytePosToXrefMap,
-      global::DripSharp.Runtime.JavaCompat.SortedLast(sortedOffset)).Trailer;
   }
 
-  public int GetTrailerCount() {
-    return global::DripSharp.Runtime.JavaCompat.MapCount(this.bytePosToXrefMap);
-  }
+  public int TrailerCount => global::DripSharp.Runtime.JavaCompat.MapCount(this.bytePosToXrefMap);
 
   public virtual void NextXrefObj(long startBytePos,
     global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.XRefType type) {
@@ -99,17 +101,15 @@ public class XrefTrailerResolver {
     this.curXrefTrailerObj.xrefType = type;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.XRefType GetXrefType() {
-    return ((this.resolvedXrefTrailer == default!)
+  public virtual global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.XRefType XrefType => ((this.resolvedXrefTrailer == default!)
       ? (global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.XRefType)(default!)
       : this.resolvedXrefTrailer.xrefType);
-  }
 
   public virtual void SetXRef(global::DripSharp.PdfCarton.Cos.COSObjectKey objKey, long offset) {
     if ((this.curXrefTrailerObj == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Cannot add XRef entry for '",
-        objKey.GetNumber()), "' because XRef start was not signalled.")));
+        objKey.Number), "' because XRef start was not signalled.")));
       return;
     }
     if (!global::DripSharp.Runtime.JavaCompat.MapContainsKey(this.curXrefTrailerObj.xrefTable,
@@ -118,18 +118,7 @@ public class XrefTrailerResolver {
     }
   }
 
-  public virtual void SetTrailer(global::DripSharp.PdfCarton.Cos.COSDictionary trailer) {
-    if ((this.curXrefTrailerObj == default!)) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("Cannot add trailer because XRef start was not signalled."));
-      return;
-    }
-    this.curXrefTrailerObj.Trailer = trailer;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCurrentTrailer() {
-    return this.curXrefTrailerObj.Trailer;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary CurrentTrailer => this.curXrefTrailerObj.Trailer;
 
   public virtual void SetStartxref(long startxrefBytePosValue) {
     if ((this.resolvedXrefTrailer != default!)) {
@@ -186,18 +175,24 @@ public class XrefTrailerResolver {
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetTrailer() {
-    return ((this.resolvedXrefTrailer == default!)
-      ? (global::DripSharp.PdfCarton.Cos.COSDictionary)(default!)
-      : this.resolvedXrefTrailer.Trailer);
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary Trailer {
+    get => ((this.resolvedXrefTrailer == default!)
+        ? (global::DripSharp.PdfCarton.Cos.COSDictionary)(default!)
+        : this.resolvedXrefTrailer.Trailer);
+    set {
+      if ((this.curXrefTrailerObj == default!)) {
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.LOG,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("Cannot add trailer because XRef start was not signalled."));
+        return;
+      }
+      this.curXrefTrailerObj.Trailer = value;
+    }
   }
 
   public virtual global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-    long> GetXrefTable() {
-    return ((this.resolvedXrefTrailer == default!)
+    long> XrefTable => ((this.resolvedXrefTrailer == default!)
       ? (global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
       long>)(default!) : this.resolvedXrefTrailer.xrefTable);
-  }
 
   public virtual global::System.Collections.Generic.ISet<long> GetContainedObjectNumbers(int objstmObjNr) {
     if ((this.resolvedXrefTrailer == default!)) {
@@ -209,7 +204,7 @@ public class XrefTrailerResolver {
     global::DripSharp.Runtime.JavaCompat.ForEach(this.resolvedXrefTrailer.xrefTable, (key, value)
       => {
         if ((value == cmpVal)) {
-          refObjNrs.Add(key.GetNumber());
+          refObjNrs.Add(key.Number);
         }
       });
     return refObjNrs;

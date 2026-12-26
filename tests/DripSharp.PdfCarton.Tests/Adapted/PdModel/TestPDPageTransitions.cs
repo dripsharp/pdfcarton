@@ -7,21 +7,19 @@ namespace DripSharp.PdfCarton.PdModel;
 public class TestPDPageTransitions {
   internal virtual void ReadTransitions() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "/org/apache/pdfbox/pdmodel/interactive/pagenavigation/transitions_test.pdf"))) });
+          "/org/apache/pdfbox/pdmodel/interactive/pagenavigation/transitions_test.pdf"))));
       global::System.Exception __dripsharpPrimary_43_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition firstTransition
-          = doc.GetPages().Get(0).GetTransition();
+          = doc.Pages.Get(0).Transition;
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.Glitter),
-          firstTransition.GetStyle(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((float)(2), firstTransition.GetDuration(),
+          firstTransition.Style, null);
+        global::DripSharp.Testing.JavaAssertions.Equal((float)(2), firstTransition.Duration,
           null, (float)(0));
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.TopLeftToBottomRight.GetCOSBase(),
-          firstTransition.GetDirection(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.TopLeftToBottomRight.COSBase,
+          firstTransition.Direction, null);
       } catch (global::System.Exception __dripsharpCaught_43_25_0) {
         __dripsharpPrimary_43_25_0 = __dripsharpCaught_43_25_0;
         throw;
@@ -44,7 +42,7 @@ public class TestPDPageTransitions {
         global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
           = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.Fly);
         transition.SetDirection(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.None);
-        transition.SetFlyScale(0.5F);
+        transition.FlyScale = 0.5F;
         page__62_20.SetTransition(transition, (float)(2));
         document.Save(baos);
       } catch (global::System.Exception __dripsharpCaught_60_25_0) {
@@ -58,16 +56,16 @@ public class TestPDPageTransitions {
         = global::DripSharp.PdfCarton.Loader.LoadPDF(baos.ToArray());
       global::System.Exception __dripsharpPrimary_72_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.PdModel.PDPage page__74_20 = doc.GetPages().Get(0);
+        global::DripSharp.PdfCarton.PdModel.PDPage page__74_20 = doc.Pages.Get(0);
         global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition loadedTransition
-          = page__74_20.GetTransition();
+          = page__74_20.Transition;
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.Fly),
-          loadedTransition.GetStyle(), null);
+          loadedTransition.Style, null);
         global::DripSharp.Testing.JavaAssertions.Equal((float)(2),
-          page__74_20.GetCOSObject().GetFloat(global::DripSharp.PdfCarton.Cos.COSName.Dur), null,
+          page__74_20.COSObject.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.Dur), null,
           (float)(0));
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.None.GetCOSBase(),
-          loadedTransition.GetDirection(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.None.COSBase,
+          loadedTransition.Direction, null);
       } catch (global::System.Exception __dripsharpCaught_72_25_0) {
         __dripsharpPrimary_72_25_0 = __dripsharpCaught_72_25_0;
         throw;

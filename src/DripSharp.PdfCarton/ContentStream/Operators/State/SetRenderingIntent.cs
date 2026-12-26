@@ -26,12 +26,10 @@ public class SetRenderingIntent
     if (!((@base is global::DripSharp.PdfCarton.Cos.COSName))) {
       return;
     }
-    this.GetContext().GetGraphicsState().SetRenderingIntent(global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.FromString(((global::DripSharp.PdfCarton.Cos.COSName)(@base!)).GetName()));
+    this.Context.GraphicsState.RenderingIntent = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.FromString(((global::DripSharp.PdfCarton.Cos.COSName)(@base!)).Value);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetRenderingintent;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetRenderingintent;
 
   static SetRenderingIntent() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

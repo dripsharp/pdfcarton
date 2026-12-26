@@ -13,7 +13,7 @@ public class PDOptionalContentGroup
   public PDOptionalContentGroup(string name) {
     this.Dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
       global::DripSharp.PdfCarton.Cos.COSName.Ocg);
-    this.SetName(name);
+    this.Name = name;
   }
 
   public PDOptionalContentGroup(global::DripSharp.PdfCarton.Cos.COSDictionary dict) : base(dict) {
@@ -45,12 +45,10 @@ public class PDOptionalContentGroup
       if ((state == default!)) {
         return default!;
       }
-      return global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup.RenderState.ValueOf(state.GetName().ToUpper());
+      return global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup.RenderState.ValueOf(state.Value.ToUpper());
     }
 
-    public global::DripSharp.PdfCarton.Cos.COSName GetName() {
-      return this.name;
-    }
+    public global::DripSharp.PdfCarton.Cos.COSName Name => this.name;
 
     public static RenderState[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<RenderState>();
@@ -60,12 +58,9 @@ public class PDOptionalContentGroup
     public override string ToString() => global::DripSharp.Runtime.JavaCompat.EnumName(this);
   }
 
-  public virtual string GetName() {
-    return base.Dict.GetString(global::DripSharp.PdfCarton.Cos.COSName.Name);
-  }
-
-  public void SetName(string name) {
-    base.Dict.SetString(global::DripSharp.PdfCarton.Cos.COSName.Name, name);
+  public virtual string Name {
+    get => base.Dict.GetString(global::DripSharp.PdfCarton.Cos.COSName.Name);
+    set => base.Dict.SetString(global::DripSharp.PdfCarton.Cos.COSName.Name, value);
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup.RenderState GetRenderState(global::DripSharp.PdfCarton.Rendering.RenderDestination destination) {
@@ -100,7 +95,7 @@ public class PDOptionalContentGroup
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(base.ToString()!,
-      " ("), this.GetName()), ")");
+      " ("), this.Name), ")");
   }
 
   static PDOptionalContentGroup() {

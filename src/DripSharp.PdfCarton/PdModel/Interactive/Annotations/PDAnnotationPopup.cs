@@ -15,7 +15,7 @@ public class PDAnnotationPopup
   public const string SubType = "Popup";
 
   public PDAnnotationPopup() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup.SubType);
   }
 
@@ -23,37 +23,33 @@ public class PDAnnotationPopup
 
   }
 
-  public virtual void SetOpen(bool open) {
-    this.GetCOSObject().SetBoolean("Open", open);
+  public virtual bool Open {
+    get => this.COSObject.GetBoolean("Open", false);
+    set => this.COSObject.SetBoolean("Open", value);
   }
 
-  public virtual bool GetOpen() {
-    return this.GetCOSObject().GetBoolean("Open", false);
-  }
-
-  public virtual void SetParent(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup annot) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent,
-      annot.GetCOSObject());
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup GetParent() {
-    try {
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation ann
-        = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation.CreateAnnotation(this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Parent,
-        global::DripSharp.PdfCarton.Cos.COSName.P));
-      if (!((ann is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup))) {
-        global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup.LOG,
-          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("parent annotation is of type ",
-          ((object)(ann)).GetType().Name), " but should be of type PDAnnotationMarkup")));
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup Parent {
+    get {
+      try {
+        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation ann
+          = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation.CreateAnnotation(this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Parent,
+          global::DripSharp.PdfCarton.Cos.COSName.P));
+        if (!((ann is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup))) {
+          global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup.LOG,
+            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("parent annotation is of type ",
+            ((object)(ann)).GetType().Name), " but should be of type PDAnnotationMarkup")));
+          return default!;
+        }
+        return (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup)(ann!);
+      } catch (global::System.IO.IOException ioe) {
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup.LOG,
+          (global::System.Exception)ioe,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf("An exception while trying to get the parent markup - ignoring"));
         return default!;
       }
-      return (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationMarkup)(ann!);
-    } catch (global::System.IO.IOException ioe) {
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPopup.LOG,
-        (global::System.Exception)ioe,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf("An exception while trying to get the parent markup - ignoring"));
-      return default!;
     }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent,
+        value.COSObject);
   }
 
   static PDAnnotationPopup() {

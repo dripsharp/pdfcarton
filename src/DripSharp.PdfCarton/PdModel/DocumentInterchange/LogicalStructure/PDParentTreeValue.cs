@@ -19,9 +19,7 @@ public class PDParentTreeValue : global::DripSharp.PdfCarton.PdModel.Common.COSO
     this.obj = obj;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.obj.GetCOSObject();
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.obj.COSObject;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.StringValueOf(this.obj);

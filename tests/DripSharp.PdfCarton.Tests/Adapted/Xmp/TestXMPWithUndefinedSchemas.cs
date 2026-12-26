@@ -14,7 +14,7 @@ public class TestXMPWithUndefinedSchemas {
     string propertyValue) {
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser builder
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    builder.SetStrictParsing(false);
+    builder.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp; {
       global::System.IO.Stream @is
         = global::DripSharp.PdfCarton.Tests.Support.ResourceStream(((object)(this)).GetType(),
@@ -29,7 +29,7 @@ public class TestXMPWithUndefinedSchemas {
         global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_56_26_0);
       }
     }
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(rxmp.GetAllSchemas()),
+    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(rxmp.AllSchemas),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "There should be a least one schema"));
     global::DripSharp.Testing.JavaAssertions.NotNull(rxmp.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -43,7 +43,7 @@ public class TestXMPWithUndefinedSchemas {
       @namespace), "} should have a property {"), propertyName), "} ")));
     global::DripSharp.Testing.JavaAssertions.Equal(rxmp.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       @namespace)).GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      propertyName)).GetPropertyName(), propertyName,
+      propertyName)).PropertyName, propertyName,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The schema for {",
       @namespace), "} should have a property {"), propertyName), "} ")));

@@ -30,9 +30,7 @@ public sealed class XReferenceType {
     this.numericValue = numericValue;
   }
 
-  public int GetNumericValue() {
-    return this.numericValue;
-  }
+  public int NumericValue => this.numericValue;
 
   public static XReferenceType[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<XReferenceType>();

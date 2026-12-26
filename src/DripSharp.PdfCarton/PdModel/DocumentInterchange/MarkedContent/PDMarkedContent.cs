@@ -26,58 +26,42 @@ public class PDMarkedContent {
 
   public PDMarkedContent(global::DripSharp.PdfCarton.Cos.COSName tag,
     global::DripSharp.PdfCarton.Cos.COSDictionary properties) {
-    this.tag = ((tag == default!) ? (string)(default!) : tag.GetName());
+    this.tag = ((tag == default!) ? (string)(default!) : tag.Value);
     this.properties = properties;
     this.contents = new global::System.Collections.Generic.List<object>();
   }
 
-  public virtual string GetTag() {
-    return this.tag;
-  }
+  public virtual string Tag => this.tag;
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetProperties() {
-    return this.properties;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary Properties => this.properties;
 
-  public virtual int GetMCID() {
-    return ((this.GetProperties() == default!) ? unchecked(-1)
-      : this.GetProperties().GetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid));
-  }
+  public virtual int MCID => ((this.Properties == default!) ? unchecked(-1)
+      : this.Properties.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid));
 
-  public virtual string GetLanguage() {
-    return ((this.GetProperties() == default!) ? (string)(default!)
-      : this.GetProperties().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Lang));
-  }
+  public virtual string Language => ((this.Properties == default!) ? (string)(default!)
+      : this.Properties.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Lang));
 
-  public virtual string GetActualText() {
-    return ((this.GetProperties() == default!) ? (string)(default!)
-      : this.GetProperties().GetString(global::DripSharp.PdfCarton.Cos.COSName.ActualText));
-  }
+  public virtual string ActualText => ((this.Properties == default!) ? (string)(default!)
+      : this.Properties.GetString(global::DripSharp.PdfCarton.Cos.COSName.ActualText));
 
-  public virtual string GetAlternateDescription() {
-    return ((this.GetProperties() == default!) ? (string)(default!)
-      : this.GetProperties().GetString(global::DripSharp.PdfCarton.Cos.COSName.Alt));
-  }
+  public virtual string AlternateDescription => ((this.Properties == default!) ? (string)(default!)
+      : this.Properties.GetString(global::DripSharp.PdfCarton.Cos.COSName.Alt));
 
-  public virtual string GetExpandedForm() {
-    return ((this.GetProperties() == default!) ? (string)(default!)
-      : this.GetProperties().GetString(global::DripSharp.PdfCarton.Cos.COSName.E));
-  }
+  public virtual string ExpandedForm => ((this.Properties == default!) ? (string)(default!)
+      : this.Properties.GetString(global::DripSharp.PdfCarton.Cos.COSName.E));
 
-  public virtual global::System.Collections.Generic.IList<object> GetContents() {
-    return this.contents;
-  }
+  public virtual global::System.Collections.Generic.IList<object> Contents => this.contents;
 
   public virtual void AddText(global::DripSharp.PdfCarton.Text.TextPosition text) {
-    global::DripSharp.Runtime.JavaCompat.Add(this.GetContents(), text);
+    global::DripSharp.Runtime.JavaCompat.Add(this.Contents, text);
   }
 
   public virtual void AddMarkedContent(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent markedContent) {
-    global::DripSharp.Runtime.JavaCompat.Add(this.GetContents(), markedContent);
+    global::DripSharp.Runtime.JavaCompat.Add(this.Contents, markedContent);
   }
 
   public virtual void AddXObject(global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject) {
-    global::DripSharp.Runtime.JavaCompat.Add(this.GetContents(), xobject);
+    global::DripSharp.Runtime.JavaCompat.Add(this.Contents, xobject);
   }
 
   public override string ToString() {

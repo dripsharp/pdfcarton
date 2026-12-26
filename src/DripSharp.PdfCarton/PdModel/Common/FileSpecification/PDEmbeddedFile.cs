@@ -10,7 +10,7 @@ namespace DripSharp.PdfCarton.PdModel.Common.FileSpecification;
 
 public class PDEmbeddedFile : global::DripSharp.PdfCarton.PdModel.Common.PDStream {
   public PDEmbeddedFile(global::DripSharp.PdfCarton.PdModel.PDDocument document) : base(document) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
       global::DripSharp.PdfCarton.Cos.COSName.EmbeddedFile);
   }
 
@@ -20,125 +20,113 @@ public class PDEmbeddedFile : global::DripSharp.PdfCarton.PdModel.Common.PDStrea
 
   public PDEmbeddedFile(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::System.IO.Stream str) : base(doc, str) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
       global::DripSharp.PdfCarton.Cos.COSName.EmbeddedFile);
   }
 
   public PDEmbeddedFile(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::System.IO.Stream input, global::DripSharp.PdfCarton.Cos.COSName filter) : base(doc,
     input, filter) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
       global::DripSharp.PdfCarton.Cos.COSName.EmbeddedFile);
   }
 
-  public virtual void SetSubtype(string mimeType) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, mimeType);
+  public virtual string Subtype {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
+    set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, value);
   }
 
-  public virtual string GetSubtype() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
+  public virtual int Size {
+    get => this.COSObject.GetEmbeddedInt(global::DripSharp.PdfCarton.Cos.COSName.Params,
+        global::DripSharp.PdfCarton.Cos.COSName.Size);
+    set => this.COSObject.SetEmbeddedInt(global::DripSharp.PdfCarton.Cos.COSName.Params,
+        global::DripSharp.PdfCarton.Cos.COSName.Size, value);
   }
 
-  public virtual int GetSize() {
-    return this.GetCOSObject().GetEmbeddedInt(global::DripSharp.PdfCarton.Cos.COSName.Params,
-      global::DripSharp.PdfCarton.Cos.COSName.Size);
+  public virtual global::System.DateTimeOffset? CreationDate {
+    get => this.COSObject.GetEmbeddedDate(global::DripSharp.PdfCarton.Cos.COSName.Params,
+        global::DripSharp.PdfCarton.Cos.COSName.CreationDate);
+    set => this.COSObject.SetEmbeddedDate(global::DripSharp.PdfCarton.Cos.COSName.Params,
+        global::DripSharp.PdfCarton.Cos.COSName.CreationDate, value);
   }
 
-  public virtual void SetSize(int size) {
-    this.GetCOSObject().SetEmbeddedInt(global::DripSharp.PdfCarton.Cos.COSName.Params,
-      global::DripSharp.PdfCarton.Cos.COSName.Size, size);
+  public virtual global::System.DateTimeOffset? ModDate {
+    get => this.COSObject.GetEmbeddedDate(global::DripSharp.PdfCarton.Cos.COSName.Params,
+        global::DripSharp.PdfCarton.Cos.COSName.ModDate);
+    set => this.COSObject.SetEmbeddedDate(global::DripSharp.PdfCarton.Cos.COSName.Params,
+        global::DripSharp.PdfCarton.Cos.COSName.ModDate, value);
   }
 
-  public virtual global::System.DateTimeOffset? GetCreationDate() {
-    return this.GetCOSObject().GetEmbeddedDate(global::DripSharp.PdfCarton.Cos.COSName.Params,
-      global::DripSharp.PdfCarton.Cos.COSName.CreationDate);
+  public virtual string CheckSum {
+    get => this.COSObject.GetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Params,
+        global::DripSharp.PdfCarton.Cos.COSName.CheckSum);
+    set => this.COSObject.SetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Params,
+        global::DripSharp.PdfCarton.Cos.COSName.CheckSum, value);
   }
 
-  public virtual void SetCreationDate(global::System.DateTimeOffset? creation) {
-    this.GetCOSObject().SetEmbeddedDate(global::DripSharp.PdfCarton.Cos.COSName.Params,
-      global::DripSharp.PdfCarton.Cos.COSName.CreationDate, creation);
-  }
-
-  public virtual global::System.DateTimeOffset? GetModDate() {
-    return this.GetCOSObject().GetEmbeddedDate(global::DripSharp.PdfCarton.Cos.COSName.Params,
-      global::DripSharp.PdfCarton.Cos.COSName.ModDate);
-  }
-
-  public virtual void SetModDate(global::System.DateTimeOffset? mod) {
-    this.GetCOSObject().SetEmbeddedDate(global::DripSharp.PdfCarton.Cos.COSName.Params,
-      global::DripSharp.PdfCarton.Cos.COSName.ModDate, mod);
-  }
-
-  public virtual string GetCheckSum() {
-    return this.GetCOSObject().GetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Params,
-      global::DripSharp.PdfCarton.Cos.COSName.CheckSum);
-  }
-
-  public virtual void SetCheckSum(string checksum) {
-    this.GetCOSObject().SetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Params,
-      global::DripSharp.PdfCarton.Cos.COSName.CheckSum, checksum);
-  }
-
-  public virtual string GetMacSubtype() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary @params
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
-    return ((@params != default!)
-      ? @params.GetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
-      global::DripSharp.PdfCarton.Cos.COSName.Subtype) : (string)(default!));
-  }
-
-  public virtual void SetMacSubtype(string macSubtype) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary @params
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
-    if (((@params == default!) && (macSubtype != default!))) {
-      @params = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Params, @params);
+  public virtual string MacSubtype {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary @params
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
+      return ((@params != default!)
+        ? @params.GetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
+        global::DripSharp.PdfCarton.Cos.COSName.Subtype) : (string)(default!));
     }
-    if ((@params != default!)) {
-      @params.SetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
-        global::DripSharp.PdfCarton.Cos.COSName.Subtype, macSubtype);
+    set {
+      global::DripSharp.PdfCarton.Cos.COSDictionary @params
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
+      if (((@params == default!) && (value != default!))) {
+        @params = new global::DripSharp.PdfCarton.Cos.COSDictionary();
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Params, @params);
+      }
+      if ((@params != default!)) {
+        @params.SetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
+          global::DripSharp.PdfCarton.Cos.COSName.Subtype, value);
+      }
     }
   }
 
-  public virtual string GetMacCreator() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary @params
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
-    return ((@params != default!)
-      ? @params.GetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
-      global::DripSharp.PdfCarton.Cos.COSName.Creator) : (string)(default!));
+  public virtual string MacCreator {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary @params
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
+      return ((@params != default!)
+        ? @params.GetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
+        global::DripSharp.PdfCarton.Cos.COSName.Creator) : (string)(default!));
+    }
+    set {
+      global::DripSharp.PdfCarton.Cos.COSDictionary @params
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
+      if (((@params == default!) && (value != default!))) {
+        @params = new global::DripSharp.PdfCarton.Cos.COSDictionary();
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Params, @params);
+      }
+      if ((@params != default!)) {
+        @params.SetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
+          global::DripSharp.PdfCarton.Cos.COSName.Creator, value);
+      }
+    }
   }
 
-  public virtual void SetMacCreator(string macCreator) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary @params
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
-    if (((@params == default!) && (macCreator != default!))) {
-      @params = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Params, @params);
+  public virtual string MacResFork {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary @params
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
+      return ((@params != default!)
+        ? @params.GetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
+        global::DripSharp.PdfCarton.Cos.COSName.ResFork) : (string)(default!));
     }
-    if ((@params != default!)) {
-      @params.SetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
-        global::DripSharp.PdfCarton.Cos.COSName.Creator, macCreator);
-    }
-  }
-
-  public virtual string GetMacResFork() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary @params
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
-    return ((@params != default!)
-      ? @params.GetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
-      global::DripSharp.PdfCarton.Cos.COSName.ResFork) : (string)(default!));
-  }
-
-  public virtual void SetMacResFork(string macResFork) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary @params
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
-    if (((@params == default!) && (macResFork != default!))) {
-      @params = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Params, @params);
-    }
-    if ((@params != default!)) {
-      @params.SetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
-        global::DripSharp.PdfCarton.Cos.COSName.ResFork, macResFork);
+    set {
+      global::DripSharp.PdfCarton.Cos.COSDictionary @params
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Params);
+      if (((@params == default!) && (value != default!))) {
+        @params = new global::DripSharp.PdfCarton.Cos.COSDictionary();
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Params, @params);
+      }
+      if ((@params != default!)) {
+        @params.SetEmbeddedString(global::DripSharp.PdfCarton.Cos.COSName.Mac,
+          global::DripSharp.PdfCarton.Cos.COSName.ResFork, value);
+      }
     }
   }
 

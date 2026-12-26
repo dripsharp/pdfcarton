@@ -28,8 +28,8 @@ internal class TilingPaintFactory {
     global::SkiaSharp.SKMatrix xform) {
     global::DripSharp.PdfCarton.Drawing.IPaint paint = default!;
     global::DripSharp.PdfCarton.Rendering.TilingPaintFactory.TilingPaintParameter tilingPaintParameter
-      = new global::DripSharp.PdfCarton.Rendering.TilingPaintFactory.TilingPaintParameter(this.drawer.GetInitialMatrix(),
-      pattern.GetCOSObject(), colorSpace, color, xform);
+      = new global::DripSharp.PdfCarton.Rendering.TilingPaintFactory.TilingPaintParameter(this.drawer.InitialMatrix,
+      pattern.COSObject, colorSpace, color, xform);
     global::DripSharp.Runtime.JavaWeakReference<global::DripSharp.PdfCarton.Drawing.IPaint> weakRef
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.weakCache, tilingPaintParameter);
     if ((weakRef != default!)) {
@@ -92,8 +92,8 @@ internal class TilingPaintFactory {
       if (((this.color != default!) && (other.color == default!))) {
         return false;
       }
-      if (((this.color != default!) && (this.color.GetColorSpace()
-        != other.color.GetColorSpace()))) {
+      if (((this.color != default!) && (this.color.ColorSpace
+        != other.color.ColorSpace))) {
         return false;
       }
       try {

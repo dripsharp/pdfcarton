@@ -20,13 +20,9 @@ public class StandardEncoding : global::DripSharp.PdfCarton.PdModel.Font.Encodin
     }
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return global::DripSharp.PdfCarton.Cos.COSName.StandardEncoding;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject => global::DripSharp.PdfCarton.Cos.COSName.StandardEncoding;
 
-  public override string GetEncodingName() {
-    return "StandardEncoding";
-  }
+  public override string EncodingName => "StandardEncoding";
 
   static StandardEncoding() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding).TypeHandle);

@@ -22,7 +22,7 @@ internal sealed class CryptFilter : global::DripSharp.PdfCarton.Filters.Filter {
       return new global::DripSharp.PdfCarton.Filters.DecodeResult(parameters);
     }
     throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unsupported crypt filter ",
-      encryptionName.GetName()));
+      encryptionName.Value));
   }
 
   public override void Encode(global::System.IO.Stream input, global::System.IO.Stream encoded,
@@ -36,7 +36,7 @@ internal sealed class CryptFilter : global::DripSharp.PdfCarton.Filters.Filter {
       identityFilter.Encode(input, encoded, parameters);
     } else {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unsupported crypt filter ",
-        encryptionName.GetName()));
+        encryptionName.Value));
     }
   }
 

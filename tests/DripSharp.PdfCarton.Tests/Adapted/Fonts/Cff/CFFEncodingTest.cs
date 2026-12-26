@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.Fonts.Cff;
 public class CFFEncodingTest {
   internal virtual void TestCFFExpertEncoding() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertEncoding cffExpertEncoding
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertEncoding.GetInstance();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertEncoding.Instance;
     global::DripSharp.Testing.JavaAssertions.Equal(".notdef", cffExpertEncoding.GetName(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal("space", cffExpertEncoding.GetName(32), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Psmall", cffExpertEncoding.GetName(112), null);
@@ -26,7 +26,7 @@ public class CFFEncodingTest {
 
   internal virtual void TestCFFStandardEncoding() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding cffStandardEncoding
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding.GetInstance();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding.Instance;
     global::DripSharp.Testing.JavaAssertions.Equal(".notdef", cffStandardEncoding.GetName(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal("space", cffStandardEncoding.GetName(32), null);
     global::DripSharp.Testing.JavaAssertions.Equal("p", cffStandardEncoding.GetName(112), null);

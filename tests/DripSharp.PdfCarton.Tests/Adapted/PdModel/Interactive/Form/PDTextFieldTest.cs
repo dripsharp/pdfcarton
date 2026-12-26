@@ -18,26 +18,26 @@ public class PDTextFieldTest {
   internal virtual void CreateDefaultTextField() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField textField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
-    global::DripSharp.Testing.JavaAssertions.Equal(textField.GetFieldType(),
-      textField.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Tx", textField.GetFieldType(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(textField.FieldType,
+      textField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Tx", textField.FieldType, null);
   }
 
   internal virtual void CreateWidgetForGet() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
-    global::DripSharp.Testing.JavaAssertions.Null(textField.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type),
+    global::DripSharp.Testing.JavaAssertions.Null(textField.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type),
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(textField.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
+    global::DripSharp.Testing.JavaAssertions.Null(textField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
       null);
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-      = global::DripSharp.Runtime.JavaCompat.ListGet(textField.GetWidgets(), 0);
+      = global::DripSharp.Runtime.JavaCompat.ListGet(textField.Widgets, 0);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
-      textField.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
+      textField.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget.SubType,
-      textField.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
+      textField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(widget.GetCOSObject(), textField.GetCOSObject(),
+    global::DripSharp.Testing.JavaAssertions.Equal(widget.COSObject, textField.COSObject,
       null);
   }
 

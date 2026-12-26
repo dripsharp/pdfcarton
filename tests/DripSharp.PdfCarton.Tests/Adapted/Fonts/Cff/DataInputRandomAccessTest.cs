@@ -18,7 +18,7 @@ public class DataInputRandomAccessTest {
       dataInput.ReadBytes(1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)0xFF),
         unchecked((byte)(2)), unchecked((byte)0xFD) }, dataInput.ReadBytes(3), null);
-    dataInput.SetPosition(6);
+    dataInput.Position = 6;
     global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)(6)),
         unchecked((byte)0xF9), unchecked((byte)(8)) }, dataInput.ReadBytes(3), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
@@ -37,11 +37,11 @@ public class DataInputRandomAccessTest {
     global::DripSharp.Testing.JavaAssertions.Equal(0, (int)((sbyte)(dataInput.ReadByte())), null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), (int)((sbyte)(dataInput.ReadByte())),
       null);
-    dataInput.SetPosition(6);
+    dataInput.Position = 6;
     global::DripSharp.Testing.JavaAssertions.Equal(6, (int)((sbyte)(dataInput.ReadByte())), null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-7), (int)((sbyte)(dataInput.ReadByte())),
       null);
-    dataInput.SetPosition(unchecked((dataInput.Length() - 1)));
+    dataInput.Position = unchecked((dataInput.Length() - 1));
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-9), (int)((sbyte)(dataInput.ReadByte())),
       null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
@@ -57,10 +57,10 @@ public class DataInputRandomAccessTest {
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data));
     global::DripSharp.Testing.JavaAssertions.Equal(0, dataInput.ReadUnsignedByte(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(255, dataInput.ReadUnsignedByte(), null);
-    dataInput.SetPosition(6);
+    dataInput.Position = 6;
     global::DripSharp.Testing.JavaAssertions.Equal(6, dataInput.ReadUnsignedByte(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(249, dataInput.ReadUnsignedByte(), null);
-    dataInput.SetPosition(unchecked((dataInput.Length() - 1)));
+    dataInput.Position = unchecked((dataInput.Length() - 1));
     global::DripSharp.Testing.JavaAssertions.Equal(247, dataInput.ReadUnsignedByte(), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => { dataInput.ReadUnsignedByte(); }, null);
@@ -74,12 +74,12 @@ public class DataInputRandomAccessTest {
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputRandomAccessRead(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(data));
     global::DripSharp.Testing.JavaAssertions.Equal(10, dataInput.Length(), null);
-    global::DripSharp.Testing.JavaAssertions.True(dataInput.HasRemaining(), null);
+    global::DripSharp.Testing.JavaAssertions.True(dataInput.HasRemaining, null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => dataInput.SetPosition(unchecked(-1)), null);
+      => dataInput.Position = unchecked(-1), null);
     int length = dataInput.Length();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => dataInput.SetPosition(length), null);
+      => dataInput.Position = length, null);
   }
 
   internal virtual void TestPeek() {

@@ -37,15 +37,13 @@ public class ComplexPropertyContainer {
     global::DripSharp.Runtime.JavaCompat.Add(this.properties, obj);
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> GetAllProperties() {
-    return this.properties;
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> AllProperties => this.properties;
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> GetPropertiesByLocalName(string localName) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> list
-      = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(this.GetAllProperties()),
+      = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(this.AllProperties),
       (abstractField)
-      => global::DripSharp.Runtime.JavaCompat.Equals(abstractField.GetPropertyName(),
+      => global::DripSharp.Runtime.JavaCompat.Equals(abstractField.PropertyName,
       localName)));
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(list)) {
       return default!;
@@ -58,8 +56,8 @@ public class ComplexPropertyContainer {
     global::DripSharp.PdfCarton.Xmp.Types.AbstractField prop2) {
     if (global::DripSharp.Runtime.JavaCompat.Equals(((object)(prop1)).GetType(),
       ((object)(prop2)).GetType())) {
-      string pn1 = prop1.GetPropertyName();
-      string pn2 = prop2.GetPropertyName();
+      string pn1 = prop1.PropertyName;
+      string pn2 = prop2.PropertyName;
       if ((pn1 == default!)) {
         return (pn2 == default!);
       } else {
@@ -73,9 +71,9 @@ public class ComplexPropertyContainer {
 
   public virtual bool ContainsProperty(global::DripSharp.PdfCarton.Xmp.Types.AbstractField property) {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> it
-      = global::DripSharp.Runtime.JavaCompat.Iterator(this.GetAllProperties());
+      = global::DripSharp.Runtime.JavaCompat.Iterator(this.AllProperties);
     global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp;
-    while (it.HasNext()) {
+    while (it.HasNext) {
       tmp = it.Next()!;
       if (this.IsSameProperty(tmp, property)) {
         return true;

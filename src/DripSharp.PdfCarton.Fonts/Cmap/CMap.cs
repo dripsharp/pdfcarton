@@ -67,14 +67,10 @@ public class CMap {
 
   internal CMap() {}
 
-  public virtual bool HasCIDMappings() {
-    return (!global::DripSharp.Runtime.JavaCompat.MapIsEmpty(this.codeToCid)
+  public virtual bool HasCIDMappings => (!global::DripSharp.Runtime.JavaCompat.MapIsEmpty(this.codeToCid)
       || !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.codeToCidRanges));
-  }
 
-  public virtual bool HasUnicodeMappings() {
-    return (this.codeRuns.Count > 0);
-  }
+  public virtual bool HasUnicodeMappings => (this.codeRuns.Count > 0);
 
   public virtual string ToUnicode(int code) {
     string unicode = ((code < 256) ? this.ToUnicode(code, 1) : (string)(default!));
@@ -164,7 +160,7 @@ public class CMap {
   }
 
   public virtual int ToCID(byte[] code) {
-    if (((!(this.HasCIDMappings()) || (code.Length < this.minCidLength))
+    if (((!(this.HasCIDMappings) || (code.Length < this.minCidLength))
       || (code.Length > this.maxCidLength))) {
       return 0;
     }
@@ -180,7 +176,7 @@ public class CMap {
   }
 
   public virtual int ToCID(int code) {
-    if (!(this.HasCIDMappings())) {
+    if (!(this.HasCIDMappings)) {
       return 0;
     }
     int cid = 0;
@@ -192,7 +188,7 @@ public class CMap {
   }
 
   public virtual int ToCID(int code, int length) {
-    if (((!(this.HasCIDMappings()) || (length < this.minCidLength))
+    if (((!(this.HasCIDMappings) || (length < this.minCidLength))
       || (length > this.maxCidLength))) {
       return 0;
     }
@@ -345,14 +341,14 @@ public class CMap {
 
   internal virtual void AddCodespaceRange(global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange range) {
     global::DripSharp.Runtime.JavaCompat.Add(this.codespaceRanges, range);
-    this.maxCodeLength = global::System.Math.Max(this.maxCodeLength, range.GetCodeLength());
-    this.minCodeLength = global::System.Math.Min(this.minCodeLength, range.GetCodeLength());
+    this.maxCodeLength = global::System.Math.Max(this.maxCodeLength, range.CodeLength);
+    this.minCodeLength = global::System.Math.Min(this.minCodeLength, range.CodeLength);
   }
 
   internal virtual void UseCmap(global::DripSharp.PdfCarton.Fonts.Cmap.CMap cmap) {
     global::DripSharp.Runtime.JavaCompat.ForEach(cmap.codespaceRanges,
       this.AddCodespaceRange);
-    if (cmap.HasUnicodeMappings()) {
+    if (cmap.HasUnicodeMappings) {
       this.UseStrings(cmap);
     }
     global::DripSharp.Runtime.JavaCompat.ForEach(cmap.codeToCid, (key, value) => {
@@ -438,65 +434,42 @@ public class CMap {
     }
   }
 
-  public virtual int GetWMode() {
-    return this.wmode;
+  public virtual int WMode {
+    get => this.wmode;
+    set => this.wmode = value;
   }
 
-  public virtual void SetWMode(int newWMode) {
-    this.wmode = newWMode;
+  public virtual string Name {
+    get => this.cmapName;
+    set => this.cmapName = value;
   }
 
-  public virtual string GetName() {
-    return this.cmapName;
+  public virtual string Version {
+    get => this.cmapVersion;
+    set => this.cmapVersion = value;
   }
 
-  public virtual void SetName(string name) {
-    this.cmapName = name;
+  public virtual int Type {
+    get => this.cmapType;
+    set => this.cmapType = value;
   }
 
-  public virtual string GetVersion() {
-    return this.cmapVersion;
+  public virtual string Registry {
+    get => this.registry;
+    set => this.registry = value;
   }
 
-  public virtual void SetVersion(string version) {
-    this.cmapVersion = version;
+  public virtual string Ordering {
+    get => this.ordering;
+    set => this.ordering = value;
   }
 
-  public new virtual int GetType() {
-    return this.cmapType;
+  public virtual int Supplement {
+    get => this.supplement;
+    set => this.supplement = value;
   }
 
-  public virtual void SetType(int type) {
-    this.cmapType = type;
-  }
-
-  public virtual string GetRegistry() {
-    return this.registry;
-  }
-
-  public virtual void SetRegistry(string newRegistry) {
-    this.registry = newRegistry;
-  }
-
-  public virtual string GetOrdering() {
-    return this.ordering;
-  }
-
-  public virtual void SetOrdering(string newOrdering) {
-    this.ordering = newOrdering;
-  }
-
-  public virtual int GetSupplement() {
-    return this.supplement;
-  }
-
-  public virtual void SetSupplement(int newSupplement) {
-    this.supplement = newSupplement;
-  }
-
-  public virtual int GetSpaceMapping() {
-    return this.spaceMapping;
-  }
+  public virtual int SpaceMapping => this.spaceMapping;
 
   public override string ToString() {
     return this.cmapName;

@@ -21,17 +21,11 @@ public class FeatureTable {
     this.lookupListIndices = lookupListIndices;
   }
 
-  public virtual int GetFeatureParams() {
-    return this.featureParams;
-  }
+  public virtual int FeatureParams => this.featureParams;
 
-  public virtual int GetLookupIndexCount() {
-    return this.lookupIndexCount;
-  }
+  public virtual int LookupIndexCount => this.lookupIndexCount;
 
-  public virtual int[] GetLookupListIndices() {
-    return this.lookupListIndices;
-  }
+  public virtual int[] LookupListIndices => this.lookupListIndices;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("FeatureTable[lookupListIndicesCount=%d]",

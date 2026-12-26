@@ -27,7 +27,7 @@ public class WidgetAnnotationValidator
   }
 
   protected internal virtual bool CheckAAField() {
-    if ((this.PdWidget.GetActions() != default!)) {
+    if ((this.PdWidget.Actions != default!)) {
       base.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotForbiddenAa));
       return false;
     }

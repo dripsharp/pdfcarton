@@ -13,9 +13,9 @@ public class GsubWorkerForAaltTest {
         "src/test/resources/otf/FoglihtenNo07.otf")));
       global::System.Exception __dripsharpPrimary_48_27_0 = null!;
       try {
-        cmapLookup = ttf.GetUnicodeCmapLookup();
+        cmapLookup = ttf.UnicodeCmapLookup;
         gsubWorkerForAlt
-          = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForAalt(ttf.GetGsubData());
+          = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForAalt(ttf.GsubData);
       } catch (global::System.Exception __dripsharpCaught_48_27_0) {
         __dripsharpPrimary_48_27_0 = __dripsharpCaught_48_27_0;
         throw;

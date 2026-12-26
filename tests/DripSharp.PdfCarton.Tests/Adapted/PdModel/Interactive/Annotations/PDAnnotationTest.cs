@@ -9,9 +9,9 @@ public class PDAnnotationTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget();
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
-      annotation.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
+      annotation.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget.SubType,
-      annotation.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
+      annotation.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
       null);
   }
 
@@ -23,11 +23,11 @@ public class PDAnnotationTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(acroForm);
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
-      = global::DripSharp.Runtime.JavaCompat.ListGet(textField.GetWidgets(), 0);
+      = global::DripSharp.Runtime.JavaCompat.ListGet(textField.Widgets, 0);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
-      annotation.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
+      annotation.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget.SubType,
-      annotation.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
+      annotation.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
       null);
   }
 

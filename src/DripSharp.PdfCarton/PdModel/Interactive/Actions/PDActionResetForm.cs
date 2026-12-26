@@ -9,30 +9,24 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionResetForm : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "ResetForm";
+  public const string SubTypeValue = "ResetForm";
 
   public PDActionResetForm() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionResetForm.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionResetForm.SubTypeValue;
   }
 
   public PDActionResetForm(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetFields() {
-    return base.Action.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Fields);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray Fields {
+    get => base.action.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Fields);
+    set => this.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Fields, value);
   }
 
-  public virtual void SetFields(global::DripSharp.PdfCarton.Cos.COSArray array) {
-    this.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Fields, array);
-  }
-
-  public virtual int GetFlags() {
-    return this.Action.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Flags, 0);
-  }
-
-  public virtual void SetFlags(int flags) {
-    this.Action.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Flags, flags);
+  public virtual int Flags {
+    get => this.action.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Flags, 0);
+    set => this.action.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Flags, value);
   }
 
   static PDActionResetForm() {

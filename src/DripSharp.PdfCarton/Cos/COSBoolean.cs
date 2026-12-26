@@ -23,13 +23,9 @@ public sealed class COSBoolean : global::DripSharp.PdfCarton.Cos.COSBase {
     this.value = aValue;
   }
 
-  public bool GetValue() {
-    return this.value;
-  }
+  public bool Value => this.value;
 
-  public bool? GetValueAsObject() {
-    return (this.value ? (bool?)(true) : (bool?)(false));
-  }
+  public bool? ValueAsObject => (this.value ? (bool?)(true) : (bool?)(false));
 
   public static global::DripSharp.PdfCarton.Cos.COSBoolean GetBoolean(bool value) {
     return (value ? global::DripSharp.PdfCarton.Cos.COSBoolean.True

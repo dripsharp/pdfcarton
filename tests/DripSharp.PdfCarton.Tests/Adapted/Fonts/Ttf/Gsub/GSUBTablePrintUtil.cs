@@ -16,17 +16,17 @@ public class GSUBTablePrintUtil {
       global::System.Collections.Generic.IList<int>> rawGSubTableData
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
       global::System.Collections.Generic.IList<int>>();
-    foreach (string featureName__52_21 in gsubData.GetSupportedFeatures()) {
+    foreach (string featureName__52_21 in gsubData.SupportedFeatures) {
       global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature__54_27
         = gsubData.GetFeature(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         featureName__52_21));
-      foreach (global::System.Collections.Generic.IList<int> glyphsToBeReplaced__55_32 in scriptFeature__54_27.GetAllGlyphIdsForSubstitution()) {
+      foreach (global::System.Collections.Generic.IList<int> glyphsToBeReplaced__55_32 in scriptFeature__54_27.AllGlyphIdsForSubstitution) {
         global::DripSharp.Runtime.JavaCompat.MapPut(rawGSubTableData,
           global::DripSharp.Runtime.JavaCompat.Unbox(scriptFeature__54_27.GetReplacementForGlyphs(glyphsToBeReplaced__55_32)),
           glyphsToBeReplaced__55_32);
       }
     }
-    foreach (string featureName__63_21 in gsubData.GetSupportedFeatures()) {
+    foreach (string featureName__63_21 in gsubData.SupportedFeatures) {
       global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("******************      ",
         featureName__63_21), "      ******************")));
@@ -34,7 +34,7 @@ public class GSUBTablePrintUtil {
         = gsubData.GetFeature(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         featureName__63_21));
       int index = 0;
-      foreach (global::System.Collections.Generic.IList<int> glyphsToBeReplaced__69_32 in scriptFeature__67_27.GetAllGlyphIdsForSubstitution()) {
+      foreach (global::System.Collections.Generic.IList<int> glyphsToBeReplaced__69_32 in scriptFeature__67_27.AllGlyphIdsForSubstitution) {
         string unicodeText = this.GetUnicodeString(rawGSubTableData, cmap,
           glyphsToBeReplaced__69_32);
         global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",

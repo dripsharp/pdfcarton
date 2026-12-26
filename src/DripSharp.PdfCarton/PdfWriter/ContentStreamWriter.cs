@@ -58,14 +58,14 @@ public class ContentStreamWriter {
 
   private void WriteObject(global::DripSharp.PdfCarton.ContentStream.Operators.Operator op) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    if (global::DripSharp.Runtime.JavaCompat.Equals(op.GetName(),
+    if (global::DripSharp.Runtime.JavaCompat.Equals(op.Name,
       global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImage)) {
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
         global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImage,
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
         global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriter.Eol);
-      global::DripSharp.PdfCarton.Cos.COSDictionary dic = op.GetImageParameters();
+      global::DripSharp.PdfCarton.Cos.COSDictionary dic = op.ImageParameters;
       foreach (global::DripSharp.PdfCarton.Cos.COSName key in dic.KeySet()) {
         global::DripSharp.PdfCarton.Cos.COSBase value = dic.GetDictionaryObject(key);
         key.WritePDF(this.output);
@@ -80,7 +80,7 @@ public class ContentStreamWriter {
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
         global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriter.Eol);
-      global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output, op.GetImageData());
+      global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output, op.ImageData);
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
         global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriter.Eol);
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
@@ -90,7 +90,7 @@ public class ContentStreamWriter {
         global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriter.Eol);
     } else {
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
-        global::DripSharp.Runtime.JavaCompat.StringGetBytes(op.GetName(),
+        global::DripSharp.Runtime.JavaCompat.StringGetBytes(op.Name,
         global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
         global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriter.Eol);

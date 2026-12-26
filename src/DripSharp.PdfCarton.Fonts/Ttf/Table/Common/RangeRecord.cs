@@ -21,17 +21,11 @@ public class RangeRecord {
     this.startCoverageIndex = startCoverageIndex;
   }
 
-  public virtual int GetStartGlyphID() {
-    return this.startGlyphID;
-  }
+  public virtual int StartGlyphID => this.startGlyphID;
 
-  public virtual int GetEndGlyphID() {
-    return this.endGlyphID;
-  }
+  public virtual int EndGlyphID => this.endGlyphID;
 
-  public virtual int GetStartCoverageIndex() {
-    return this.startCoverageIndex;
-  }
+  public virtual int StartCoverageIndex => this.startCoverageIndex;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("RangeRecord[startGlyphID=%d,endGlyphID=%d,startCoverageIndex=%d]",

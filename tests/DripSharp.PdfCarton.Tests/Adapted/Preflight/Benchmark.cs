@@ -41,17 +41,15 @@ public class Benchmark {
         global::DripSharp.Runtime.JavaCompat.IntegralRemainder(i__74_18, size));
       long startLTime = global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
       global::DripSharp.PdfCarton.Preflight.ValidationResult result
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Preflight.ValidationResult>(typeof(global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser),
-        "Validate", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file });
-      if (!(result.IsValid())) {
+        = global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser.Validate(file);
+      if (!(result.IsValid)) {
         resFile.Write(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(file),
           " isn't PDF/A\n")));
-        foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error in result.GetErrorsList()) {
+        foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error in result.ErrorsList) {
           resFile.Write(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-            global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(error.GetErrorCode(),
-            " : "), error.GetDetails()), "\n")));
+            global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(error.ErrorCode,
+            " : "), error.Details), "\n")));
         }
       }
       long endLTime = global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();

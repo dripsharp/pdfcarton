@@ -41,34 +41,26 @@ public abstract class PDAbstractPattern : global::DripSharp.PdfCarton.PdModel.Co
   public PDAbstractPattern() {
     this.patternDictionary = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     this.patternDictionary.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
-      global::DripSharp.PdfCarton.Cos.COSName.Pattern.GetName());
+      global::DripSharp.PdfCarton.Cos.COSName.Pattern.Value);
   }
 
   public PDAbstractPattern(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
     this.patternDictionary = dictionary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.patternDictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.patternDictionary;
 
   public virtual void SetPaintType(int paintType) {
     this.patternDictionary.SetInt(global::DripSharp.PdfCarton.Cos.COSName.PaintType, paintType);
   }
 
-  public new virtual string GetType() {
-    return global::DripSharp.PdfCarton.Cos.COSName.Pattern.GetName();
-  }
+  public virtual string Type => global::DripSharp.PdfCarton.Cos.COSName.Pattern.Value;
 
-  public virtual void SetPatternType(int patternType) {
-    this.patternDictionary.SetInt(global::DripSharp.PdfCarton.Cos.COSName.PatternType, patternType);
-  }
+  public abstract int PatternType { get; }
 
-  public abstract int GetPatternType();
+  public virtual void SetPatternType(int value) => this.patternDictionary.SetInt(global::DripSharp.PdfCarton.Cos.COSName.PatternType, value);
 
-  public virtual global::DripSharp.PdfCarton.Util.Matrix GetMatrix() {
-    return global::DripSharp.PdfCarton.Util.Matrix.CreateMatrix(this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Matrix));
-  }
+  public virtual global::DripSharp.PdfCarton.Util.Matrix Matrix => global::DripSharp.PdfCarton.Util.Matrix.CreateMatrix(this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Matrix));
 
   public virtual void SetMatrix(global::SkiaSharp.SKMatrix transform) {
     global::DripSharp.PdfCarton.Cos.COSArray matrix
@@ -78,9 +70,8 @@ public abstract class PDAbstractPattern : global::DripSharp.PdfCarton.PdModel.Co
     foreach (double v in values) {
       matrix.Add(new global::DripSharp.PdfCarton.Cos.COSFloat((float)((float)v)));
     }
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Matrix, matrix);
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Matrix, matrix);
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

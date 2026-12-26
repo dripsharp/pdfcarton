@@ -28,41 +28,27 @@ public class PDFourColours : global::DripSharp.PdfCarton.PdModel.Common.COSObjec
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma GetBeforeColour() {
-    return this.GetColourByIndex(0);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma BeforeColour {
+    get => this.GetColourByIndex(0);
+    set => this.SetColourByIndex(0, value);
   }
 
-  public virtual void SetBeforeColour(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma colour) {
-    this.SetColourByIndex(0, colour);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma AfterColour {
+    get => this.GetColourByIndex(1);
+    set => this.SetColourByIndex(1, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma GetAfterColour() {
-    return this.GetColourByIndex(1);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma StartColour {
+    get => this.GetColourByIndex(2);
+    set => this.SetColourByIndex(2, value);
   }
 
-  public virtual void SetAfterColour(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma colour) {
-    this.SetColourByIndex(1, colour);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma EndColour {
+    get => this.GetColourByIndex(3);
+    set => this.SetColourByIndex(3, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma GetStartColour() {
-    return this.GetColourByIndex(2);
-  }
-
-  public virtual void SetStartColour(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma colour) {
-    this.SetColourByIndex(2, colour);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma GetEndColour() {
-    return this.GetColourByIndex(3);
-  }
-
-  public virtual void SetEndColour(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma colour) {
-    this.SetColourByIndex(3, colour);
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.array;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.array;
 
   private global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma GetColourByIndex(int index) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma retval = default!;
@@ -80,7 +66,7 @@ public class PDFourColours : global::DripSharp.PdfCarton.PdModel.Common.COSObjec
     if ((colour == default!)) {
       @base = global::DripSharp.PdfCarton.Cos.COSNull.Null;
     } else {
-      @base = colour.GetCOSArray();
+      @base = colour.COSArray;
     }
     this.array.Set(index, @base);
   }

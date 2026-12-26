@@ -19,9 +19,7 @@ internal class RandomAccessReadUnbufferedDataStream
     this.randomAccessRead = randomAccessRead;
   }
 
-  public override long GetCurrentPosition() {
-    return this.randomAccessRead.GetPosition();
-  }
+  public override long CurrentPosition => this.randomAccessRead.Position;
 
   public override void Dispose() {
     this.randomAccessRead.Dispose();
@@ -56,13 +54,11 @@ internal class RandomAccessReadUnbufferedDataStream
       this.length));
   }
 
-  public override long GetOriginalDataSize() {
-    return this.length;
-  }
+  public override long OriginalDataSize => this.length;
 
   public override global::DripSharp.PdfCarton.IO.RandomAccessRead CreateSubView(long length) {
     try {
-      return this.randomAccessRead.CreateView(this.randomAccessRead.GetPosition(), length);
+      return this.randomAccessRead.CreateView(this.randomAccessRead.Position, length);
     } catch (global::System.IO.IOException) {
       global::DripSharp.Runtime.JavaCompat.Assert(() => false, ()
         => global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Please implement ",
@@ -92,7 +88,7 @@ internal class RandomAccessReadUnbufferedDataStream
     }
 
     internal override long Skip(long n) {
-      this.randomAccessRead.Seek(unchecked((this.randomAccessRead.GetPosition() + n)));
+      this.randomAccessRead.Seek(unchecked((this.randomAccessRead.Position + n)));
       return n;
     }
 

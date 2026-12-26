@@ -25,8 +25,8 @@ public class ShowTextAdjusted
     if (!((@base is global::DripSharp.PdfCarton.Cos.COSArray))) {
       return;
     }
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
-    if ((context.GetTextMatrix() == default!)) {
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
+    if ((context.TextMatrix == default!)) {
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSArray array
@@ -34,9 +34,7 @@ public class ShowTextAdjusted
     context.ShowTextStrings(array);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextAdjusted;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextAdjusted;
 
   static ShowTextAdjusted() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

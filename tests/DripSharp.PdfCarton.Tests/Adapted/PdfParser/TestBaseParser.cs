@@ -14,7 +14,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.BaseParser baseParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSString cosString = baseParser.ParseCOSString();
-    global::DripSharp.Testing.JavaAssertions.Equal("Test", cosString.GetString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Test", cosString.String, null);
     string output = "(Test";
     inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
       unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
@@ -23,7 +23,7 @@ public class TestBaseParser {
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
-    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.String, null);
     inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
       unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
       unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(13)),
@@ -31,7 +31,7 @@ public class TestBaseParser {
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
-    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.String, null);
     inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
       unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
       unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(13)),
@@ -39,7 +39,7 @@ public class TestBaseParser {
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
-    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.String, null);
     inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
       unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
       unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(10)),
@@ -47,7 +47,7 @@ public class TestBaseParser {
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
-    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.String, null);
     inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
       unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
       unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(13)),
@@ -55,7 +55,7 @@ public class TestBaseParser {
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
-    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.String, null);
     inputBytes = new byte[] { unchecked((byte)('(')), unchecked((byte)('(')),
       unchecked((byte)('T')), unchecked((byte)('e')), unchecked((byte)('s')),
       unchecked((byte)('t')), unchecked((byte)(')')), unchecked((byte)(13)),
@@ -63,7 +63,7 @@ public class TestBaseParser {
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     baseParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     cosString = baseParser.ParseCOSString();
-    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.GetString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(output, cosString.String, null);
   }
 
   internal virtual void TestBaseParserStackOverflow() {
@@ -95,7 +95,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name1", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name1", name.Value, null);
   }
 
   internal virtual void TestTable4Example_ASomewhatLongerName() {
@@ -107,7 +107,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("ASomewhatLongerName", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("ASomewhatLongerName", name.Value, null);
   }
 
   internal virtual void TestTable4Example_WithSpecialCharacters() {
@@ -120,7 +120,7 @@ public class TestBaseParser {
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
     global::DripSharp.Testing.JavaAssertions.Equal("A;Name_With-Various***Characters?",
-      name.GetName(), null);
+      name.Value, null);
   }
 
   internal virtual void TestTable4Example_Numeric() {
@@ -131,7 +131,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("1.2", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("1.2", name.Value, null);
   }
 
   internal virtual void TestTable4Example_DollarSigns() {
@@ -142,7 +142,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("$$", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("$$", name.Value, null);
   }
 
   internal virtual void TestTable4Example_AtPattern() {
@@ -153,7 +153,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("@pattern", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("@pattern", name.Value, null);
   }
 
   internal virtual void TestTable4Example_DotNotdef() {
@@ -164,7 +164,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal(".notdef", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(".notdef", name.Value, null);
   }
 
   internal virtual void TestTable4Example_HexEncodedSpace() {
@@ -175,7 +175,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("lime Green", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("lime Green", name.Value, null);
   }
 
   internal virtual void TestTable4Example_HexEncodedParentheses() {
@@ -187,7 +187,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("paired()parentheses", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("paired()parentheses", name.Value, null);
   }
 
   internal virtual void TestTable4Example_HexEncodedNumberSign() {
@@ -199,7 +199,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("The_Key_of_F#_Minor", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("The_Key_of_F#_Minor", name.Value, null);
   }
 
   internal virtual void TestTable4Example_HexEncodedLetter() {
@@ -210,7 +210,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("AB", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("AB", name.Value, null);
   }
 
   internal virtual void TestTable4Example_EmptyName() {
@@ -221,7 +221,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("", name.Value, null);
   }
 
   internal virtual void TestNullCharacterTermination() {
@@ -235,7 +235,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name", name.Value, null);
   }
 
   internal virtual void TestInvalidHexSequence() {
@@ -246,7 +246,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name#GG", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name#GG", name.Value, null);
   }
 
   internal virtual void TestHexEscapeLowercase() {
@@ -257,7 +257,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name/Test", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name/Test", name.Value, null);
   }
 
   internal virtual void TestHexEscapeUppercase() {
@@ -268,7 +268,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name/Test", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name/Test", name.Value, null);
   }
 
   internal virtual void TestNameTerminationByDelimiters() {
@@ -279,49 +279,49 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name1", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name1", name.Value, null);
     inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name2<",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     cosParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name2", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name2", name.Value, null);
     inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name3[",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     cosParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name3", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name3", name.Value, null);
     inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name4]",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     cosParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name4", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name4", name.Value, null);
     inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name5(",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     cosParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name5", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name5", name.Value, null);
     inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name6)",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     cosParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name6", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name6", name.Value, null);
     inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name7/",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     cosParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name7", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name7", name.Value, null);
     inputBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes("/Name8%",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     buffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(inputBytes);
     cosParser = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("Name8", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Name8", name.Value, null);
   }
 
   internal virtual void TestASCIIRegularCharacters() {
@@ -333,7 +333,7 @@ public class TestBaseParser {
     global::DripSharp.PdfCarton.PdfParser.COSParser cosParser
       = new global::DripSharp.PdfCarton.PdfParser.COSParser(buffer);
     global::DripSharp.PdfCarton.Cos.COSName name = cosParser.ParseCOSName();
-    global::DripSharp.Testing.JavaAssertions.Equal("!\"$'*+-._:;=@~^`|\\", name.GetName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("!\"$'*+-._:;=@~^`|\\", name.Value, null);
   }
 
   internal virtual void TestUTF8InNames() {

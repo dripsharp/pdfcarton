@@ -9,22 +9,19 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionNamed : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "Named";
+  public const string SubTypeValue = "Named";
 
   public PDActionNamed() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionNamed.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionNamed.SubTypeValue;
   }
 
   public PDActionNamed(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public virtual string GetN() {
-    return base.Action.GetNameAsString("N");
-  }
-
-  public virtual void SetN(string name) {
-    base.Action.SetName("N", name);
+  public virtual string N {
+    get => base.action.GetNameAsString("N");
+    set => base.action.SetName("N", value);
   }
 
   static PDActionNamed() {

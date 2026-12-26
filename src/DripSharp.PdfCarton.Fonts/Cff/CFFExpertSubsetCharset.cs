@@ -60,9 +60,7 @@ public sealed class CFFExpertSubsetCharset : global::DripSharp.PdfCarton.Fonts.C
     }
   }
 
-  public static global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertSubsetCharset GetInstance() {
-    return global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertSubsetCharset.INSTANCE;
-  }
+  public static global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertSubsetCharset Instance => global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertSubsetCharset.INSTANCE;
 
   private static readonly global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertSubsetCharset INSTANCE;
 

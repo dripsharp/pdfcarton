@@ -12,13 +12,13 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
   "pdf")]
 public class AdobePDFSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Keywords = "Keywords";
+  public const string KeywordsKey = "Keywords";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string PdfVersion = "PDFVersion";
+  public const string PdfVersionKey = "PDFVersion";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Producer = "Producer";
+  public const string ProducerKey = "Producer";
 
   public AdobePDFSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 
@@ -29,89 +29,89 @@ public class AdobePDFSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
 
   }
 
-  public virtual void SetKeywords(string value) {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType keywords
-      = this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.Keywords, value);
-    this.AddProperty(keywords);
-  }
-
-  public virtual void SetKeywordsProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType keywords) {
-    this.AddProperty(keywords);
-  }
-
-  public virtual void SetPDFVersion(string value) {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType version
-      = this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.PdfVersion,
-      value);
-    this.AddProperty(version);
-  }
-
-  public virtual void SetPDFVersionProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType version) {
-    this.AddProperty(version);
-  }
-
-  public virtual void SetProducer(string value) {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType producer
-      = this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.Producer, value);
-    this.AddProperty(producer);
-  }
-
-  public virtual void SetProducerProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType producer) {
-    this.AddProperty(producer);
-  }
-
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetKeywordsProperty() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.Keywords);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-      return (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!);
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType KeywordsProperty {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.KeywordsKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
+        return (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!);
+      }
+      return default!;
     }
-    return default!;
+    set => this.AddProperty(value);
   }
 
-  public virtual string GetKeywords() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.Keywords);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).GetStringValue();
+  public virtual string Keywords {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.KeywordsKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).StringValue;
+      }
+      return default!;
     }
-    return default!;
+    set {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType keywords
+        = this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.KeywordsKey, value);
+      this.AddProperty(keywords);
+    }
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetPDFVersionProperty() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.PdfVersion);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-      return (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!);
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType PDFVersionProperty {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.PdfVersionKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
+        return (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!);
+      }
+      return default!;
     }
-    return default!;
+    set => this.AddProperty(value);
   }
 
-  public virtual string GetPDFVersion() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.PdfVersion);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).GetStringValue();
+  public virtual string PDFVersion {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.PdfVersionKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).StringValue;
+      }
+      return default!;
     }
-    return default!;
+    set {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType version
+        = this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.PdfVersionKey,
+        value);
+      this.AddProperty(version);
+    }
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetProducerProperty() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.Producer);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-      return (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!);
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType ProducerProperty {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.ProducerKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
+        return (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!);
+      }
+      return default!;
     }
-    return default!;
+    set => this.AddProperty(value);
   }
 
-  public virtual string GetProducer() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.Producer);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).GetStringValue();
+  public virtual string Producer {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.ProducerKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).StringValue;
+      }
+      return default!;
     }
-    return default!;
+    set {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType producer
+        = this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.ProducerKey, value);
+      this.AddProperty(producer);
+    }
   }
 
   static AdobePDFSchema() {

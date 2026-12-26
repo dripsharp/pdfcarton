@@ -34,10 +34,8 @@ public abstract class Encoding {
     return ".notdef";
   }
 
-  public virtual global::System.Collections.Generic.IDictionary<int, string> GetCodeToNameMap() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
+  public virtual global::System.Collections.Generic.IDictionary<int, string> CodeToNameMap => global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
       string>(this.codeToName));
-  }
 
   public Encoding() {}
 }

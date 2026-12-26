@@ -20,15 +20,13 @@ public class CoverageTableFormat2
     this.rangeRecords = rangeRecords;
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.RangeRecord[] GetRangeRecords() {
-    return this.rangeRecords;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.RangeRecord[] RangeRecords => this.rangeRecords;
 
   private static int[] GetRangeRecordsAsArray(global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.RangeRecord[] rangeRecords) {
     global::System.Collections.Generic.IList<int> glyphIds
       = new global::System.Collections.Generic.List<int>();
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.RangeRecord rangeRecord in rangeRecords) {
-      for (int glyphId = rangeRecord.GetStartGlyphID(); (glyphId <= rangeRecord.GetEndGlyphID());
+      for (int glyphId = rangeRecord.StartGlyphID; (glyphId <= rangeRecord.EndGlyphID);
         glyphId++) {
         global::DripSharp.Runtime.JavaCompat.Add(glyphIds, glyphId);
       }
@@ -45,7 +43,7 @@ public class CoverageTableFormat2
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("CoverageTableFormat2[coverageFormat=%d]",
-      this.GetCoverageFormat());
+      this.CoverageFormat);
   }
 
   static CoverageTableFormat2() {

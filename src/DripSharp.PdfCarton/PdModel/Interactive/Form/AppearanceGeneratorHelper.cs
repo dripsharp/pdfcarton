@@ -39,35 +39,35 @@ internal class AppearanceGeneratorHelper {
     this.field = field;
     this.ValidateAndEnsureAcroFormResources();
     try {
-      this.defaultAppearance = field.GetDefaultAppearanceString();
+      this.defaultAppearance = field.DefaultAppearanceString;
     } catch (global::System.IO.IOException ex) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Could not process default appearance string '",
-        field.GetDefaultAppearance()), "' for field '"), field.GetFullyQualifiedName()), "': "),
+        field.DefaultAppearance), "' for field '"), field.FullyQualifiedName), "': "),
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ex)), ex);
     }
   }
 
   private void ValidateAndEnsureAcroFormResources() {
     global::DripSharp.PdfCarton.PdModel.PDResources acroFormResources
-      = this.field.GetAcroForm().GetDefaultResources();
+      = this.field.AcroForm.DefaultResources;
     if ((acroFormResources == default!)) {
       return;
     }
-    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.field.GetWidgets()) {
+    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.field.Widgets) {
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream stream
         = widget.GetNormalAppearanceStream();
       if ((stream == default!)) {
         continue;
       }
-      global::DripSharp.PdfCarton.PdModel.PDResources widgetResources = stream.GetResources();
+      global::DripSharp.PdfCarton.PdModel.PDResources widgetResources = stream.Resources;
       if ((widgetResources == default!)) {
         continue;
       }
       global::DripSharp.PdfCarton.Cos.COSDictionary widgetFontDict
-        = widgetResources.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Font);
+        = widgetResources.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Font);
       global::DripSharp.PdfCarton.Cos.COSDictionary acroFormFontDict
-        = acroFormResources.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Font);
-      foreach (global::DripSharp.PdfCarton.Cos.COSName fontResourceName in widgetResources.GetFontNames()) {
+        = acroFormResources.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Font);
+      foreach (global::DripSharp.PdfCarton.Cos.COSName fontResourceName in widgetResources.FontNames) {
         try {
           if ((acroFormResources.GetFont(fontResourceName) == default!)) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.LOG,
@@ -87,53 +87,53 @@ internal class AppearanceGeneratorHelper {
   public virtual void SetAppearanceValue(string apValue) {
     this.value = this.GetFormattedValue(apValue);
     if (((this.field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)
-      && !(((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsMultiline()))) {
+      && !(((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsMultiline))) {
       this.value
         = global::DripSharp.Runtime.JavaCompat.RegexMatcher(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.PATTERN,
         this.value).ReplaceAll(" ");
     }
-    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.field.GetWidgets()) {
-      if (widget.GetCOSObject().ContainsKey("PMD")) {
+    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.field.Widgets) {
+      if (widget.COSObject.ContainsKey("PMD")) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("widget of field ",
-          this.field.GetFullyQualifiedName()),
+          this.field.FullyQualifiedName),
           " is a PaperMetaData widget, no appearance stream created")));
         continue;
       }
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString acroFormAppearance
         = this.defaultAppearance;
-      if ((widget.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Da)
+      if ((widget.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Da)
         != default!)) {
         this.defaultAppearance = this.GetWidgetDefaultAppearanceString(widget);
       }
-      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = widget.GetRectangle();
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = widget.Rectangle;
       if ((rect == default!)) {
-        widget.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Ap);
+        widget.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Ap);
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("widget of field ",
-          this.field.GetFullyQualifiedName()), " has no rectangle, no appearance stream created")));
+          this.field.FullyQualifiedName), " has no rectangle, no appearance stream created")));
         continue;
       }
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary appearanceDict
-        = widget.GetAppearance();
+        = widget.Appearance;
       if ((appearanceDict == default!)) {
         appearanceDict
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary();
-        widget.SetAppearance(appearanceDict);
+        widget.Appearance = appearanceDict;
       }
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry appearance
-        = appearanceDict.GetNormalAppearance();
+        = appearanceDict.NormalAppearance;
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream;
       if (global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.IsValidAppearanceStream(appearance)) {
-        appearanceStream = appearance.GetAppearanceStream();
+        appearanceStream = appearance.AppearanceStream;
       } else {
         appearanceStream = this.PrepareNormalAppearanceStream(widget);
         appearanceDict.SetNormalAppearance(appearanceStream);
       }
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary appearanceCharacteristics
-        = widget.GetAppearanceCharacteristics();
+        = widget.AppearanceCharacteristics;
       if (((appearanceCharacteristics != default!)
-        || (appearanceStream.GetContentStream().GetLength() == 0))) {
+        || (appearanceStream.ContentStream.Length == 0))) {
         this.InitializeAppearanceContent(widget, appearanceCharacteristics, appearanceStream);
       }
       this.SetAppearanceContent(widget, appearanceStream);
@@ -143,14 +143,14 @@ internal class AppearanceGeneratorHelper {
 
   private string GetFormattedValue(string apValue) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDFormFieldAdditionalActions actions
-      = this.field.GetActions();
+      = this.field.Actions;
     if ((actions == default!)) {
       return apValue;
     }
-    global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction actionF = actions.GetF();
+    global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction actionF = actions.F;
     if ((actionF != default!)) {
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.ScriptingHandler scriptingHandler
-        = this.field.GetAcroForm().GetScriptingHandler();
+        = this.field.AcroForm.ScriptingHandler;
       if ((scriptingHandler != default!)) {
         return scriptingHandler.Format((global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript)(actionF!),
           apValue);
@@ -166,55 +166,55 @@ internal class AppearanceGeneratorHelper {
     if ((appearance == default!)) {
       return false;
     }
-    if (!(appearance.IsStream())) {
+    if (!(appearance.IsStream)) {
       return false;
     }
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox
-      = appearance.GetAppearanceStream().GetBBox();
+      = appearance.AppearanceStream.BBox;
     if ((bbox == default!)) {
       return false;
     }
-    return ((global::System.Math.Abs(bbox.GetWidth()) > 0)
-      && (global::System.Math.Abs(bbox.GetHeight()) > 0));
+    return ((global::System.Math.Abs(bbox.Width) > 0)
+      && (global::System.Math.Abs(bbox.Height) > 0));
   }
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream PrepareNormalAppearanceStream(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream(this.field.GetAcroForm().GetDocument());
+      = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream(this.field.AcroForm.Document);
     int rotation = this.ResolveRotation(widget);
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = widget.GetRectangle();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = widget.Rectangle;
     global::DripSharp.PdfCarton.Util.Matrix matrix
       = global::DripSharp.PdfCarton.Util.Matrix.GetRotateInstance(global::DripSharp.Runtime.JavaCompat.ToRadians((double)(rotation)),
       (float)(0), (float)(0));
-    global::DripSharp.PdfCarton.Drawing.Point2D point2D = matrix.TransformPoint(rect.GetWidth(),
-      rect.GetHeight());
+    global::DripSharp.PdfCarton.Drawing.Point2D point2D = matrix.TransformPoint(rect.Width,
+      rect.Height);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox
       = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(global::System.Math.Abs((float)((float)(point2D.X))),
       global::System.Math.Abs((float)((float)(point2D.Y))));
-    appearanceStream.SetBBox(bbox);
+    appearanceStream.BBox = bbox;
     global::SkiaSharp.SKMatrix at = this.CalculateMatrix(bbox, rotation);
     if (!(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.IsIdentity(at))) {
       appearanceStream.SetMatrix(at);
     }
-    appearanceStream.SetFormType(1);
-    appearanceStream.SetResources(new global::DripSharp.PdfCarton.PdModel.PDResources());
+    appearanceStream.FormType = 1;
+    appearanceStream.Resources = new global::DripSharp.PdfCarton.PdModel.PDResources();
     return appearanceStream;
   }
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString GetWidgetDefaultAppearanceString(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget) {
     global::DripSharp.PdfCarton.Cos.COSString da
-      = (global::DripSharp.PdfCarton.Cos.COSString)(widget.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Da)!);
+      = (global::DripSharp.PdfCarton.Cos.COSString)(widget.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Da)!);
     global::DripSharp.PdfCarton.PdModel.PDResources dr
-      = this.field.GetAcroForm().GetDefaultResources();
+      = this.field.AcroForm.DefaultResources;
     return new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString(da,
       dr);
   }
 
   private int ResolveRotation(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary characteristicsDictionary
-      = widget.GetAppearanceCharacteristics();
+      = widget.AppearanceCharacteristics;
     if ((characteristicsDictionary != default!)) {
-      return characteristicsDictionary.GetRotation();
+      return characteristicsDictionary.Rotation;
     }
     return 0;
   }
@@ -233,26 +233,26 @@ internal class AppearanceGeneratorHelper {
         try {
           if ((appearanceCharacteristics != default!)) {
             global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor backgroundColour
-              = appearanceCharacteristics.GetBackground();
+              = appearanceCharacteristics.Background;
             if ((backgroundColour != default!)) {
               contents.SetNonStrokingColor(backgroundColour);
               global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox__380_33
                 = this.ResolveBoundingBox(widget, appearanceStream);
-              contents.AddRect(bbox__380_33.GetLowerLeftX(), bbox__380_33.GetLowerLeftY(),
-                bbox__380_33.GetWidth(), bbox__380_33.GetHeight());
+              contents.AddRect(bbox__380_33.LowerLeftX, bbox__380_33.LowerLeftY,
+                bbox__380_33.Width, bbox__380_33.Height);
               contents.Fill();
             }
             float lineWidth = 0.0F;
             global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor borderColour
-              = appearanceCharacteristics.GetBorderColour();
+              = appearanceCharacteristics.BorderColour;
             if ((borderColour != default!)) {
               contents.SetStrokingColor(borderColour);
               lineWidth = 1.0F;
             }
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary borderStyle
-              = widget.GetBorderStyle();
-            if (((borderStyle != default!) && (borderStyle.GetWidth() > 0))) {
-              lineWidth = borderStyle.GetWidth();
+              = widget.BorderStyle;
+            if (((borderStyle != default!) && (borderStyle.Width > 0))) {
+              lineWidth = borderStyle.Width;
             }
             if (((lineWidth > 0) && (borderColour != default!))) {
               if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(lineWidth, (float)(1)) != 0)) {
@@ -264,22 +264,22 @@ internal class AppearanceGeneratorHelper {
                 = this.ApplyPadding(bbox__404_33,
                 global::System.Math.Max(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.DEFAULT_PADDING,
                 ((float)lineWidth / 2)));
-              contents.AddRect(clipRect__405_33.GetLowerLeftX(), clipRect__405_33.GetLowerLeftY(),
-                clipRect__405_33.GetWidth(), clipRect__405_33.GetHeight());
+              contents.AddRect(clipRect__405_33.LowerLeftX, clipRect__405_33.LowerLeftY,
+                clipRect__405_33.Width, clipRect__405_33.Height);
               contents.CloseAndStroke();
             }
             if (((borderColour != default!) && this.ShallComb())) {
               int maxLen
-                = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).GetMaxLen();
+                = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).MaxLen;
               global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox__413_33
                 = this.ResolveBoundingBox(widget, appearanceStream);
               global::DripSharp.PdfCarton.PdModel.Common.PDRectangle clipRect__414_33
                 = this.ApplyPadding(bbox__413_33,
                 global::System.Math.Max(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.DEFAULT_PADDING,
                 ((float)lineWidth / 2)));
-              float lowerLeft = clipRect__414_33.GetLowerLeftX();
-              float height = clipRect__414_33.GetHeight();
-              float combWidth = ((float)(bbox__413_33.GetWidth()) / maxLen);
+              float lowerLeft = clipRect__414_33.LowerLeftX;
+              float height = clipRect__414_33.Height;
+              float combWidth = ((float)(bbox__413_33.Width) / maxLen);
               for (int i = 0; (i < unchecked((maxLen - 1))); i++) {
                 contents.MoveTo((combWidth + (combWidth * i)), height);
                 contents.LineTo((combWidth + (combWidth * i)), lowerLeft);
@@ -356,30 +356,30 @@ internal class AppearanceGeneratorHelper {
         global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox
           = this.ResolveBoundingBox(widget, appearanceStream);
         float borderWidth = 0;
-        if ((widget.GetBorderStyle() != default!)) {
-          borderWidth = widget.GetBorderStyle().GetWidth();
+        if ((widget.BorderStyle != default!)) {
+          borderWidth = widget.BorderStyle.Width;
         }
         float padding = global::System.Math.Max(1.0F, borderWidth);
         global::DripSharp.PdfCarton.PdModel.Common.PDRectangle clipRect = this.ApplyPadding(bbox,
           padding);
-        float clipRectLowerLeftY = clipRect.GetLowerLeftY();
-        float clipRectHeight = clipRect.GetHeight();
+        float clipRectLowerLeftY = clipRect.LowerLeftY;
+        float clipRectHeight = clipRect.Height;
         global::DripSharp.PdfCarton.PdModel.Common.PDRectangle contentRect
           = this.ApplyPadding(clipRect, padding);
         contents.SaveGraphicsState();
-        contents.AddRect(clipRect.GetLowerLeftX(), clipRectLowerLeftY, clipRect.GetWidth(),
+        contents.AddRect(clipRect.LowerLeftX, clipRectLowerLeftY, clipRect.Width,
           clipRectHeight);
         contents.Clip();
-        global::DripSharp.PdfCarton.PdModel.Font.PDFont font = this.defaultAppearance.GetFont();
+        global::DripSharp.PdfCarton.PdModel.Font.PDFont font = this.defaultAppearance.Font;
         if ((font == default!)) {
           throw new global::System.ArgumentException("font is null, check whether /DA entry is incomplete or incorrect");
         }
-        if (((font.GetName() != default!)
-          && global::DripSharp.Runtime.JavaCompat.StringContains(font.GetName(), "+"))) {
+        if (((font.Name != default!)
+          && global::DripSharp.Runtime.JavaCompat.StringContains(font.Name, "+"))) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Font '",
-            this.defaultAppearance.GetFontName().GetName()), "' of field '"),
-            this.field.GetFullyQualifiedName()), "' contains subsetted font '"), font.GetName()),
+            this.defaultAppearance.FontName.Value), "' of field '"),
+            this.field.FullyQualifiedName), "' contains subsetted font '"), font.Name),
             "'")));
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("This may bring trouble with PDField.setValue(), PDAcroForm.flatten() or ",
@@ -390,9 +390,9 @@ internal class AppearanceGeneratorHelper {
             global::DripSharp.Runtime.JavaCompat.StringValueOf("PDFont font = PDType0Font.load(doc, new FileInputStream(fontfile), false);"));
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("acroForm.getDefaultResources().put(COSName.getPDFName(\"",
-            this.defaultAppearance.GetFontName().GetName()), "\", font);")));
+            this.defaultAppearance.FontName.Value), "\", font);")));
         }
-        float fontSize = this.defaultAppearance.GetFontSize();
+        float fontSize = this.defaultAppearance.FontSize;
         if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(fontSize, (float)(0)) == 0)) {
           fontSize = this.CalculateFontSize(font, contentRect);
         }
@@ -404,12 +404,12 @@ internal class AppearanceGeneratorHelper {
         float y;
         float fontScaleY = ((float)fontSize
           / global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.FONTSCALE);
-        float fontBoundingBoxAtSize = (font.GetBoundingBox().GetHeight() * fontScaleY);
+        float fontBoundingBoxAtSize = (font.BoundingBox.Height * fontScaleY);
         float fontCapAtSize;
         float fontDescentAtSize;
-        if ((font.GetFontDescriptor() != default!)) {
-          fontCapAtSize = (font.GetFontDescriptor().GetCapHeight() * fontScaleY);
-          fontDescentAtSize = (font.GetFontDescriptor().GetDescent() * fontScaleY);
+        if ((font.FontDescriptor != default!)) {
+          fontCapAtSize = (font.FontDescriptor.CapHeight * fontScaleY);
+          fontDescentAtSize = (font.FontDescriptor.Descent * fontScaleY);
         } else {
           float fontCapHeight = this.ResolveCapHeight(font);
           float fontDescent = this.ResolveDescent(font);
@@ -420,24 +420,24 @@ internal class AppearanceGeneratorHelper {
           fontDescentAtSize = (fontDescent * fontScaleY);
         }
         if (((this.field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)
-          && ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsMultiline())) {
-          y = (contentRect.GetUpperRightY() - fontBoundingBoxAtSize);
+          && ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsMultiline)) {
+          y = (contentRect.UpperRightY - fontBoundingBoxAtSize);
         } else {
           if ((fontCapAtSize > clipRectHeight)) {
             y = (clipRectLowerLeftY + -fontDescentAtSize);
           } else {
             y = (clipRectLowerLeftY + ((float)((clipRectHeight - fontCapAtSize)) / 2));
             if (((y - clipRectLowerLeftY) < -fontDescentAtSize)) {
-              float contentRectLowerLeftY = contentRect.GetLowerLeftY();
+              float contentRectLowerLeftY = contentRect.LowerLeftY;
               float fontDescentBased = (-fontDescentAtSize + contentRectLowerLeftY);
-              float fontCapBased = ((contentRect.GetHeight() - contentRectLowerLeftY)
+              float fontCapBased = ((contentRect.Height - contentRectLowerLeftY)
                 - fontCapAtSize);
               y = global::System.Math.Min(fontDescentBased, global::System.Math.Max(y,
                 fontCapBased));
             }
           }
         }
-        float x = contentRect.GetLowerLeftX();
+        float x = contentRect.LowerLeftX;
         if (this.ShallComb()) {
           this.InsertGeneratedCombAppearance(contents, appearanceStream, font, fontSize);
         } else {
@@ -449,11 +449,11 @@ internal class AppearanceGeneratorHelper {
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText(this.value);
             global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceStyle appearanceStyle
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceStyle();
-            appearanceStyle.SetFont(font);
-            appearanceStyle.SetFontSize(fontSize);
-            appearanceStyle.SetLeading((font.GetBoundingBox().GetHeight() * fontScaleY));
+            appearanceStyle.Font = font;
+            appearanceStyle.FontSize = fontSize;
+            appearanceStyle.Leading = (font.BoundingBox.Height * fontScaleY);
             global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainTextFormatter formatter
-              = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainTextFormatter.Builder(contents).Style(appearanceStyle).Text(textContent).Width(contentRect.GetWidth()).WrapLines(this.IsMultiLine()).InitialOffset(x,
+              = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainTextFormatter.Builder(contents).Style(appearanceStyle).Text(textContent).Width(contentRect.Width).WrapLines(this.IsMultiLine).InitialOffset(x,
               y).TextAlign(this.GetTextAlign(widget)).Build();
             formatter.Format();
           }
@@ -470,8 +470,8 @@ internal class AppearanceGeneratorHelper {
   }
 
   private int GetTextAlign(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget) {
-    return widget.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.Q,
-      this.field.GetQ());
+    return widget.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Q,
+      this.field.Q);
   }
 
   private global::SkiaSharp.SKMatrix CalculateMatrix(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox,
@@ -483,14 +483,14 @@ internal class AppearanceGeneratorHelper {
     float ty = 0;
     switch (rotation) {
       case var __case_664_18_0 when __case_664_18_0 == 90:
-        tx = bbox.GetUpperRightY();
+        tx = bbox.UpperRightY;
         break;
       case var __case_667_18_0 when __case_667_18_0 == 180:
-        tx = bbox.GetUpperRightY();
-        ty = bbox.GetUpperRightX();
+        tx = bbox.UpperRightY;
+        ty = bbox.UpperRightX;
         break;
       case var __case_671_18_0 when __case_671_18_0 == 270:
-        ty = bbox.GetUpperRightX();
+        ty = bbox.UpperRightX;
         break;
       default:
         break;
@@ -501,19 +501,17 @@ internal class AppearanceGeneratorHelper {
     return matrix.CreateAffineTransform();
   }
 
-  private bool IsMultiLine() {
-    return ((this.field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)
-      && ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsMultiline());
-  }
+  private bool IsMultiLine => ((this.field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)
+      && ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsMultiline);
 
   private bool ShallComb() {
     return ((((((this.field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)
-      && ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsComb())
-      && (((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).GetMaxLen()
+      && ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsComb)
+      && (((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).MaxLen
       != unchecked(-1)))
-      && !(((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsMultiline()))
-      && !(((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsPassword()))
-      && !(((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsFileSelect()));
+      && !(((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsMultiline))
+      && !(((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsPassword))
+      && !(((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).IsFileSelect));
   }
 
   private void InsertGeneratedCombAppearance(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contents,
@@ -523,15 +521,15 @@ internal class AppearanceGeneratorHelper {
       return;
     }
     int maxLen
-      = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).GetMaxLen();
-    int quadding = this.field.GetQ();
+      = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(this.field!)).MaxLen;
+    int quadding = this.field.Q;
     int numChars = global::System.Math.Min(this.value.Length, maxLen);
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bBox = appearanceStream.GetBBox();
-    float combWidth = ((float)(bBox.GetWidth()) / maxLen);
-    float ascentAtFontSize = (((float)(font.GetFontDescriptor().GetAscent())
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bBox = appearanceStream.BBox;
+    float combWidth = ((float)(bBox.Width) / maxLen);
+    float ascentAtFontSize = (((float)(font.FontDescriptor.Ascent)
       / global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.FONTSCALE)
       * fontSize);
-    float baselineOffset = (bBox.GetLowerLeftY() + ((float)((bBox.GetHeight() - ascentAtFontSize))
+    float baselineOffset = (bBox.LowerLeftY + ((float)((bBox.Height - ascentAtFontSize))
       / 2));
     float prevCharWidth = 0.0F;
     float firstCharWidth
@@ -575,9 +573,9 @@ internal class AppearanceGeneratorHelper {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDListBox listBox
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDListBox)(this.field!);
     global::System.Collections.Generic.IList<int?> indexEntries
-      = global::DripSharp.Runtime.JavaCompat.CastList<int?>(listBox.GetSelectedOptionsIndex());
-    global::System.Collections.Generic.IList<string> values = listBox.GetValue();
-    global::System.Collections.Generic.IList<string> options = listBox.GetOptionsExportValues();
+      = global::DripSharp.Runtime.JavaCompat.CastList<int?>(listBox.SelectedOptionsIndex);
+    global::System.Collections.Generic.IList<string> values = listBox.Value;
+    global::System.Collections.Generic.IList<string> options = listBox.OptionsExportValues;
     if (((!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(values)
       && !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(options))
       && global::DripSharp.Runtime.JavaCompat.ListIsEmpty(indexEntries))) {
@@ -588,18 +586,18 @@ internal class AppearanceGeneratorHelper {
           global::DripSharp.Runtime.JavaCompat.ListIndexOf(options, v));
       }
     }
-    int topIndex = listBox.GetTopIndex();
-    float highlightBoxHeight = ((float)((font.GetBoundingBox().GetHeight() * fontSize))
+    int topIndex = listBox.TopIndex;
+    float highlightBoxHeight = ((float)((font.BoundingBox.Height * fontSize))
       / global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.FONTSCALE);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle paddingEdge
-      = this.ApplyPadding(appearanceStream.GetBBox(), (float)(1));
+      = this.ApplyPadding(appearanceStream.BBox, (float)(1));
     foreach (int selectedIndex in indexEntries) {
       contents.SetNonStrokingColor(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.HIGHLIGHT_COLOR[0],
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.HIGHLIGHT_COLOR[1],
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.HIGHLIGHT_COLOR[2]);
-      contents.AddRect(paddingEdge.GetLowerLeftX(), ((paddingEdge.GetUpperRightY()
+      contents.AddRect(paddingEdge.LowerLeftX, ((paddingEdge.UpperRightY
         - (highlightBoxHeight * unchecked((unchecked((selectedIndex - topIndex)) + 1)))) + 2),
-        paddingEdge.GetWidth(), highlightBoxHeight);
+        paddingEdge.Width, highlightBoxHeight);
       contents.Fill();
     }
     contents.SetNonStrokingColor(0.0F);
@@ -610,11 +608,11 @@ internal class AppearanceGeneratorHelper {
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle contentRect,
     global::DripSharp.PdfCarton.PdModel.Font.PDFont font, float fontSize) {
     contents.SetNonStrokingColor(0.0F);
-    int q = this.field.GetQ();
+    int q = this.field.Q;
     if (((q == global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDVariableText.QuaddingCentered)
       || (q
       == global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDVariableText.QuaddingRight))) {
-      float fieldWidth = appearanceStream.GetBBox().GetWidth();
+      float fieldWidth = appearanceStream.BBox.Width;
       float stringWidth = (((float)(font.GetStringWidth(this.value))
         / global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.FONTSCALE)
         * fontSize);
@@ -631,13 +629,13 @@ internal class AppearanceGeneratorHelper {
       }
     }
     global::System.Collections.Generic.IList<string> options
-      = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDListBox)(this.field!)).GetOptionsDisplayValues();
+      = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDListBox)(this.field!)).OptionsDisplayValues;
     int numOptions = global::DripSharp.Runtime.JavaCompat.CollectionCount(options);
-    float yTextPos = contentRect.GetUpperRightY();
+    float yTextPos = contentRect.UpperRightY;
     int topIndex
-      = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDListBox)(this.field!)).GetTopIndex();
-    float ascent = font.GetFontDescriptor().GetAscent();
-    float height = font.GetBoundingBox().GetHeight();
+      = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDListBox)(this.field!)).TopIndex;
+    float ascent = font.FontDescriptor.Ascent;
+    float height = font.BoundingBox.Height;
     for (int i = topIndex; (i < numOptions); i++) {
       if ((i == topIndex)) {
         yTextPos = (yTextPos - (((float)ascent
@@ -649,7 +647,7 @@ internal class AppearanceGeneratorHelper {
           * fontSize));
         contents.BeginText();
       }
-      contents.NewLineAtOffset(contentRect.GetLowerLeftX(), yTextPos);
+      contents.NewLineAtOffset(contentRect.LowerLeftX, yTextPos);
       contents.ShowText(global::DripSharp.Runtime.JavaCompat.ListGet(options, i));
       if ((i != unchecked((numOptions - 1)))) {
         contents.EndText();
@@ -659,7 +657,7 @@ internal class AppearanceGeneratorHelper {
 
   private void WriteToStream(byte[] data,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream) { {
-      global::System.IO.Stream @out = appearanceStream.GetCOSObject().CreateOutputStream();
+      global::System.IO.Stream @out = appearanceStream.COSObject.CreateOutputStream();
       global::System.Exception __dripsharpPrimary_877_27_0 = null!;
       try {
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, data);
@@ -674,28 +672,28 @@ internal class AppearanceGeneratorHelper {
 
   private float CalculateFontSize(global::DripSharp.PdfCarton.PdModel.Font.PDFont font,
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle contentRect) {
-    float fontSize = this.defaultAppearance.GetFontSize();
+    float fontSize = this.defaultAppearance.FontSize;
     if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(fontSize, (float)(0)) == 0)) {
-      if (this.IsMultiLine()) {
+      if (this.IsMultiLine) {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText textContent
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText(this.value);
-        if ((textContent.GetParagraphs() != default!)) {
-          float width__902_27 = (contentRect.GetWidth() - contentRect.GetLowerLeftX());
+        if ((textContent.Paragraphs != default!)) {
+          float width__902_27 = (contentRect.Width - contentRect.LowerLeftX);
           float fs
             = global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.MINIMUM_FONT_SIZE;
           while ((fs
             <= global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.DEFAULT_FONT_SIZE)) {
             int numLines = 0;
-            foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText.Paragraph paragraph in textContent.GetParagraphs()) {
+            foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText.Paragraph paragraph in textContent.Paragraphs) {
               numLines
                 += global::DripSharp.Runtime.JavaCompat.CollectionCount(paragraph.GetLines(font, fs,
                 width__902_27));
             }
             float fontScaleY = ((float)fs
               / global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.FONTSCALE);
-            float leading = (font.GetBoundingBox().GetHeight() * fontScaleY);
+            float leading = (font.BoundingBox.Height * fontScaleY);
             float height__915_31 = (leading * numLines);
-            if ((height__915_31 > contentRect.GetHeight())) {
+            if ((height__915_31 > contentRect.Height)) {
               return global::System.Math.Max((fs - 1),
                 global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.MINIMUM_FONT_SIZE);
             }
@@ -706,22 +704,22 @@ internal class AppearanceGeneratorHelper {
         }
         return global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.DEFAULT_FONT_SIZE;
       } else {
-        global::DripSharp.PdfCarton.Util.Matrix fontMatrix = font.GetFontMatrix();
+        global::DripSharp.PdfCarton.Util.Matrix fontMatrix = font.FontMatrix;
         float yScalingFactor
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.FONTSCALE
-          * fontMatrix.GetScaleY());
+          * fontMatrix.ScaleY);
         float xScalingFactor
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.FONTSCALE
-          * fontMatrix.GetScaleX());
-        float width__937_23 = (font.GetStringWidth(this.value) * fontMatrix.GetScaleX());
-        float widthBasedFontSize = (((float)(contentRect.GetWidth()) / (float)width__937_23)
+          * fontMatrix.ScaleX);
+        float width__937_23 = (font.GetStringWidth(this.value) * fontMatrix.ScaleX);
+        float widthBasedFontSize = (((float)(contentRect.Width) / (float)width__937_23)
           * xScalingFactor);
-        float height__941_23 = ((font.GetFontDescriptor().GetCapHeight() +
-          -(font.GetFontDescriptor().GetDescent())) * fontMatrix.GetScaleY());
+        float height__941_23 = ((font.FontDescriptor.CapHeight +
+          -(font.FontDescriptor.Descent)) * fontMatrix.ScaleY);
         if ((height__941_23 <= 0)) {
-          height__941_23 = (font.GetBoundingBox().GetHeight() * fontMatrix.GetScaleY());
+          height__941_23 = (font.BoundingBox.Height * fontMatrix.ScaleY);
         }
-        float heightBasedFontSize = (((float)(contentRect.GetHeight()) / (float)height__941_23)
+        float heightBasedFontSize = (((float)(contentRect.Height) / (float)height__941_23)
           * yScalingFactor);
         if (float.IsInfinity(widthBasedFontSize)) {
           return heightBasedFontSize;
@@ -748,17 +746,17 @@ internal class AppearanceGeneratorHelper {
         = (global::DripSharp.PdfCarton.PdModel.Font.PDType3Font)(font!);
       global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc = t3Font.GetCharProc(code);
       if ((charProc != default!)) {
-        global::DripSharp.PdfCarton.Fonts.Util.BoundingBox fontBBox = t3Font.GetBoundingBox();
+        global::DripSharp.PdfCarton.Fonts.Util.BoundingBox fontBBox = t3Font.BoundingBox;
         global::DripSharp.PdfCarton.PdModel.Common.PDRectangle glyphBBox = charProc.GetGlyphBBox();
         if ((glyphBBox != default!)) {
-          glyphBBox.SetLowerLeftX(global::System.Math.Max(fontBBox.GetLowerLeftX(),
-            glyphBBox.GetLowerLeftX()));
-          glyphBBox.SetLowerLeftY(global::System.Math.Max(fontBBox.GetLowerLeftY(),
-            glyphBBox.GetLowerLeftY()));
-          glyphBBox.SetUpperRightX(global::System.Math.Min(fontBBox.GetUpperRightX(),
-            glyphBBox.GetUpperRightX()));
-          glyphBBox.SetUpperRightY(global::System.Math.Min(fontBBox.GetUpperRightY(),
-            glyphBBox.GetUpperRightY()));
+          glyphBBox.LowerLeftX = global::System.Math.Max(fontBBox.LowerLeftX,
+            glyphBBox.LowerLeftX);
+          glyphBBox.LowerLeftY = global::System.Math.Max(fontBBox.LowerLeftY,
+            glyphBBox.LowerLeftY);
+          glyphBBox.UpperRightX = global::System.Math.Min(fontBBox.UpperRightX,
+            glyphBBox.UpperRightX);
+          glyphBBox.UpperRightY = global::System.Math.Min(fontBBox.UpperRightY,
+            glyphBBox.UpperRightY);
           path = glyphBBox.ToGeneralPath();
         }
       }
@@ -771,7 +769,7 @@ internal class AppearanceGeneratorHelper {
         if ((font is global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont)) {
           global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont simpleFont
             = (global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont)(font!);
-          string name = simpleFont.GetEncoding().GetName(code);
+          string name = simpleFont.Encoding.GetName(code);
           path = simpleFont.GetPath(name);
         } else {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper.LOG,
@@ -788,18 +786,18 @@ internal class AppearanceGeneratorHelper {
 
   private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle ResolveBoundingBox(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget fieldWidget,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle boundingBox = appearanceStream.GetBBox();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle boundingBox = appearanceStream.BBox;
     if ((boundingBox == default!)) {
-      boundingBox = fieldWidget.GetRectangle().CreateRetranslatedRectangle();
+      boundingBox = fieldWidget.Rectangle.CreateRetranslatedRectangle();
     }
     return boundingBox;
   }
 
   private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle ApplyPadding(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle box,
     float padding) {
-    return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((box.GetLowerLeftX()
-      + padding), (box.GetLowerLeftY() + padding), (box.GetWidth() - (2 * padding)),
-      (box.GetHeight() - (2 * padding)));
+    return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((box.LowerLeftX
+      + padding), (box.LowerLeftY + padding), (box.Width - (2 * padding)),
+      (box.Height - (2 * padding)));
   }
 
   static AppearanceGeneratorHelper() {

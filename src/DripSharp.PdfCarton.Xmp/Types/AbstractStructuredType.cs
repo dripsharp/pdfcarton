@@ -55,30 +55,24 @@ public abstract class AbstractStructuredType
     this.prefix = ((fieldPrefix == default!) ? this.preferedPrefix : fieldPrefix);
   }
 
-  public override string GetNamespace() {
-    return this.@namespace;
-  }
+  public override string Namespace => this.@namespace;
 
   public void SetNamespace(string ns) {
     this.@namespace = ns;
   }
 
-  public override string GetPrefix() {
-    return this.prefix;
-  }
+  public override string Prefix => this.prefix;
 
   public void SetPrefix(string pf) {
     this.prefix = pf;
   }
 
-  public string GetPreferedPrefix() {
-    return this.preferedPrefix;
-  }
+  public string PreferedPrefix => this.preferedPrefix;
 
   protected internal virtual void AddSimpleProperty(string propertyName, object value) {
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = this.GetMetadata().GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = this.Metadata.TypeMapping;
     global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty asp
-      = tm.InstanciateSimpleField(((object)(this)).GetType(), (string)default!, this.GetPrefix(),
+      = tm.InstanciateSimpleField(((object)(this)).GetType(), (string)default!, this.Prefix,
       propertyName, value);
     this.AddProperty(asp);
   }
@@ -86,7 +80,7 @@ public abstract class AbstractStructuredType
   protected internal virtual string GetPropertyValueAsString(string fieldName) {
     global::DripSharp.PdfCarton.Xmp.Types.AbstractField absProp = this.GetProperty(fieldName);
     if ((absProp is global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)(absProp!)).GetStringValue();
+      return ((global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)(absProp!)).StringValue;
     }
     return default!;
   }
@@ -96,7 +90,7 @@ public abstract class AbstractStructuredType
       = (global::DripSharp.PdfCarton.Xmp.Types.DateType)(this.GetFirstEquivalentProperty(fieldName,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType))!);
     if ((absProp != default!)) {
-      return absProp.GetValue();
+      return absProp.Value;
     } else {
       return default!;
     }
@@ -104,14 +98,14 @@ public abstract class AbstractStructuredType
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType CreateTextType(string propertyName,
     string value) {
-    return this.GetMetadata().GetTypeMapping().CreateText(this.GetNamespace(), this.GetPrefix(),
+    return this.Metadata.TypeMapping.CreateText(this.Namespace, this.Prefix,
       propertyName, value);
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty CreateArrayProperty(string propertyName,
     global::DripSharp.PdfCarton.Xmp.Types.Cardinality type) {
-    return this.GetMetadata().GetTypeMapping().CreateArrayProperty(this.GetNamespace(),
-      this.GetPrefix(), propertyName, type);
+    return this.Metadata.TypeMapping.CreateArrayProperty(this.Namespace,
+      this.Prefix, propertyName, type);
   }
 
   static AbstractStructuredType() {

@@ -823,7 +823,7 @@ internal static class PdfCartonJpegSamples
         {
             var raster = new Raster(
                 DrawingHelpers.DATA_BUFFER_TYPE_BYTE, width, height, components.Length);
-            var output = MemoryMarshal.AsBytes(raster.GetByteData().AsSpan());
+            var output = MemoryMarshal.AsBytes(raster.ByteData.AsSpan());
             var bands = components.Length;
             var row = new byte[width + 2 * 8 * maxH];
             var smoothing = UseBlockSmoothing();

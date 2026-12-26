@@ -10,14 +10,14 @@ namespace DripSharp.PdfCarton.PdModel.Common;
 
 public class PDMetadata : global::DripSharp.PdfCarton.PdModel.Common.PDStream {
   public PDMetadata(global::DripSharp.PdfCarton.PdModel.PDDocument document) : base(document) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Type, "Metadata");
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, "XML");
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type, "Metadata");
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, "XML");
   }
 
   public PDMetadata(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::System.IO.Stream str) : base(doc, str) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Type, "Metadata");
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, "XML");
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type, "Metadata");
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, "XML");
   }
 
   public PDMetadata(global::DripSharp.PdfCarton.Cos.COSStream str) : base(str) {

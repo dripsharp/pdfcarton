@@ -24,7 +24,7 @@ internal class PDType1FontEmbedder {
     this.type1 = global::DripSharp.PdfCarton.Fonts.Type1.Type1Font.CreateWithPFB(pfbBytes);
     if ((encoding == default!)) {
       this.fontEncoding
-        = global::DripSharp.PdfCarton.PdModel.Font.Encodings.Type1Encoding.FromFontBox(this.type1.GetEncoding());
+        = global::DripSharp.PdfCarton.PdModel.Font.Encodings.Type1Encoding.FromFontBox(this.type1.Encoding);
     } else {
       this.fontEncoding = encoding;
     }
@@ -33,13 +33,13 @@ internal class PDType1FontEmbedder {
     global::DripSharp.PdfCarton.PdModel.Common.PDStream fontStream
       = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(doc, pfbParser.GetInputStream(),
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    for (int i = 0; (i < pfbParser.GetLengths().Length); i++) {
-      fontStream.GetCOSObject().SetInt(global::DripSharp.Runtime.JavaCompat.Concat("Length",
-        unchecked((i + 1))), pfbParser.GetLengths()[i]);
+    for (int i = 0; (i < pfbParser.Lengths.Length); i++) {
+      fontStream.COSObject.SetInt(global::DripSharp.Runtime.JavaCompat.Concat("Length",
+        unchecked((i + 1))), pfbParser.Lengths[i]);
     }
-    fd.SetFontFile(fontStream);
+    fd.FontFile = fontStream;
     dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.FontDesc, fd);
-    dict.SetName(global::DripSharp.PdfCarton.Cos.COSName.BaseFont, this.type1.GetName());
+    dict.SetName(global::DripSharp.PdfCarton.Cos.COSName.BaseFont, this.type1.Name);
     global::System.Collections.Generic.IList<int> widths
       = new global::System.Collections.Generic.List<int>(256);
     for (int code = 0; (code <= 255); code++) {
@@ -56,54 +56,48 @@ internal class PDType1FontEmbedder {
 
   internal static global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor BuildFontDescriptor(global::DripSharp.PdfCarton.Fonts.Type1.Type1Font type1) {
     bool isSymbolic
-      = (type1.GetEncoding() is global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding);
-    global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bbox = type1.GetFontBBox();
+      = (type1.Encoding is global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding);
+    global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bbox = type1.FontBBox;
     global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd
       = new global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor();
-    fd.SetFontName(type1.GetName());
-    fd.SetFontFamily(type1.GetFamilyName());
-    fd.SetNonSymbolic(!isSymbolic);
-    fd.SetSymbolic(isSymbolic);
-    fd.SetFontBoundingBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(bbox));
-    fd.SetItalicAngle(type1.GetItalicAngle());
-    fd.SetAscent(bbox.GetUpperRightY());
-    fd.SetDescent(bbox.GetLowerLeftY());
-    fd.SetCapHeight(global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(type1.GetBlueValues(),
-      2), global::System.Globalization.CultureInfo.InvariantCulture));
-    fd.SetStemV((float)(0));
+    fd.FontName = type1.Name;
+    fd.FontFamily = type1.FamilyName;
+    fd.IsNonSymbolic = !isSymbolic;
+    fd.IsSymbolic = isSymbolic;
+    fd.FontBoundingBox = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(bbox);
+    fd.ItalicAngle = type1.ItalicAngle;
+    fd.Ascent = bbox.UpperRightY;
+    fd.Descent = bbox.LowerLeftY;
+    fd.CapHeight = global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(type1.BlueValues,
+      2), global::System.Globalization.CultureInfo.InvariantCulture);
+    fd.StemV = (float)(0);
     return fd;
   }
 
   internal static global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor BuildFontDescriptor(global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics metrics) {
-    bool isSymbolic = global::DripSharp.Runtime.JavaCompat.Equals(metrics.GetEncodingScheme(),
+    bool isSymbolic = global::DripSharp.Runtime.JavaCompat.Equals(metrics.EncodingScheme,
       "FontSpecific");
     global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd
       = new global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor();
-    fd.SetFontName(metrics.GetFontName());
-    fd.SetFontFamily(metrics.GetFamilyName());
-    fd.SetNonSymbolic(!isSymbolic);
-    fd.SetSymbolic(isSymbolic);
-    fd.SetFontBoundingBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(metrics.GetFontBBox()));
-    fd.SetItalicAngle(metrics.GetItalicAngle());
-    fd.SetAscent(metrics.GetAscender());
-    fd.SetDescent(metrics.GetDescender());
-    fd.SetCapHeight(metrics.GetCapHeight());
-    fd.SetXHeight(metrics.GetXHeight());
-    fd.SetAverageWidth(metrics.GetAverageCharacterWidth());
-    fd.SetCharacterSet(metrics.GetCharacterSet());
-    fd.SetStemV((float)(0));
+    fd.FontName = metrics.FontName;
+    fd.FontFamily = metrics.FamilyName;
+    fd.IsNonSymbolic = !isSymbolic;
+    fd.IsSymbolic = isSymbolic;
+    fd.FontBoundingBox = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(metrics.FontBBox);
+    fd.ItalicAngle = metrics.ItalicAngle;
+    fd.Ascent = metrics.Ascender;
+    fd.Descent = metrics.Descender;
+    fd.CapHeight = metrics.CapHeight;
+    fd.XHeight = metrics.XHeight;
+    fd.AverageWidth = metrics.AverageCharacterWidth;
+    fd.SetCharacterSet(metrics.CharacterSet);
+    fd.StemV = (float)(0);
     return fd;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding GetFontEncoding() {
-    return this.fontEncoding;
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding FontEncoding => this.fontEncoding;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList GetGlyphList() {
-    return global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.GetAdobeGlyphList();
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList GlyphList => global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.AdobeGlyphList;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Type1.Type1Font GetType1Font() {
-    return this.type1;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Type1.Type1Font Type1Font => this.type1;
 }

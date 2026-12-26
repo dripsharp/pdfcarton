@@ -24,20 +24,20 @@ public class PDStrikeoutAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationStrikeout annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationStrikeout)(this.GetAnnotation()!);
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationStrikeout)(this.Annotation!);
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.Rectangle;
     if ((rect == default!)) {
       return;
     }
-    float[] pathsArray = annotation.GetQuadPoints();
+    float[] pathsArray = annotation.QuadPoints;
     if ((pathsArray == default!)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
       = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(annotation,
-      annotation.GetBorderStyle());
-    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.GetColor();
-    if (((color == default!) || (color.GetComponents().Length == 0))) {
+      annotation.BorderStyle);
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.Color;
+    if (((color == default!) || (color.Components.Length == 0))) {
       return;
     }
     if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(ab.width, (float)(0)) == 0)) {
@@ -57,21 +57,21 @@ public class PDStrikeoutAppearanceHandler
       maxX = global::System.Math.Max(maxX, x);
       maxY = global::System.Math.Max(maxY, y);
     }
-    rect.SetLowerLeftX(global::System.Math.Min((minX - ((float)(ab.width) / 2)),
-      rect.GetLowerLeftX()));
-    rect.SetLowerLeftY(global::System.Math.Min((minY - ((float)(ab.width) / 2)),
-      rect.GetLowerLeftY()));
-    rect.SetUpperRightX(global::System.Math.Max((maxX + ((float)(ab.width) / 2)),
-      rect.GetUpperRightX()));
-    rect.SetUpperRightY(global::System.Math.Max((maxY + ((float)(ab.width) / 2)),
-      rect.GetUpperRightY()));
-    annotation.SetRectangle(rect);
+    rect.LowerLeftX = global::System.Math.Min((minX - ((float)(ab.width) / 2)),
+      rect.LowerLeftX);
+    rect.LowerLeftY = global::System.Math.Min((minY - ((float)(ab.width) / 2)),
+      rect.LowerLeftY);
+    rect.UpperRightX = global::System.Math.Max((maxX + ((float)(ab.width) / 2)),
+      rect.UpperRightX);
+    rect.UpperRightY = global::System.Math.Max((maxY + ((float)(ab.width) / 2)),
+      rect.UpperRightY);
+    annotation.Rectangle = rect;
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
           = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_94_40_0 = null!;
         try {
-          this.SetOpacity(cs, annotation.GetConstantOpacity());
+          this.SetOpacity(cs, annotation.ConstantOpacity);
           cs.SetStrokingColor(color);
           if ((ab.dashArray != default!)) {
             cs.SetLineDashPattern(ab.dashArray, (float)(0));

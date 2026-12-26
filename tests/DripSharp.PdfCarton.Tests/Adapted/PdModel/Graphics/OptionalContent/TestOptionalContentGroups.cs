@@ -19,14 +19,14 @@ public class TestOptionalContentGroups {
         global::DripSharp.PdfCarton.PdModel.PDPage page
           = new global::DripSharp.PdfCarton.PdModel.PDPage();
         doc.AddPage(page);
-        global::DripSharp.PdfCarton.PdModel.PDResources resources = page.GetResources();
+        global::DripSharp.PdfCarton.PdModel.PDResources resources = page.Resources;
         if ((resources == default!)) {
           resources = new global::DripSharp.PdfCarton.PdModel.PDResources();
-          page.SetResources(resources);
+          page.Resources = resources;
         }
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties ocprops
           = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties();
-        doc.GetDocumentCatalog().SetOCProperties(ocprops);
+        doc.DocumentCatalog.OCProperties = ocprops;
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup background
           = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "background"));
@@ -125,28 +125,26 @@ public class TestOptionalContentGroups {
       this.TestOCGGeneration();
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
       global::System.Exception __dripsharpPrimary_176_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1.6F, doc.GetVersion(), null);
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.GetDocumentCatalog();
+        global::DripSharp.Testing.JavaAssertions.Equal(1.6F, doc.Version, null);
+        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.DocumentCatalog;
         global::DripSharp.PdfCarton.PdModel.PDPage page = doc.GetPage(0);
-        global::DripSharp.PdfCarton.PdModel.PDResources resources = page.GetResources();
+        global::DripSharp.PdfCarton.PdModel.PDResources resources = page.Resources;
         global::DripSharp.PdfCarton.Cos.COSName mc0
           = global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "oc1"));
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup ocg
           = (global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup)(resources.GetProperties(mc0)!);
         global::DripSharp.Testing.JavaAssertions.NotNull(ocg, null);
-        global::DripSharp.Testing.JavaAssertions.Equal("background", ocg.GetName(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("background", ocg.Name, null);
         global::DripSharp.Testing.JavaAssertions.Null(resources.GetProperties(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "inexistent"))), null);
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties ocgs
-          = catalog.GetOCProperties();
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties.BaseState.On,
-          ocgs.GetBaseState(), null);
+          = catalog.OCProperties;
+        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState.On,
+          ocgs.BaseState, null);
         global::System.Collections.Generic.ISet<string> names
           = new global::System.Collections.Generic.HashSet<string>(global::DripSharp.Runtime.JavaCompat.AsList<string>(ocgs.GetGroupNames()));
         global::DripSharp.Testing.JavaAssertions.Equal(3, names.Count, null);
@@ -165,7 +163,7 @@ public class TestOptionalContentGroups {
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup background
           = ocgs.GetGroup(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "background"));
-        global::DripSharp.Testing.JavaAssertions.Equal(ocg.GetName(), background.GetName(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(ocg.Name, background.Name, null);
         global::DripSharp.Testing.JavaAssertions.Null(ocgs.GetGroup(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "inexistent")), null);
         global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup> coll
@@ -174,7 +172,7 @@ public class TestOptionalContentGroups {
           global::DripSharp.Runtime.JavaCompat.CollectionCount(coll), null);
         global::System.Collections.Generic.HashSet<string> nameSet
           = global::DripSharp.Runtime.JavaCompat.SetOfValues<string>(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Stream(coll),
-          (value0) => value0.GetName()));
+          (value0) => value0.Name));
         global::DripSharp.Testing.JavaAssertions.True(nameSet.Contains("background"), null);
         global::DripSharp.Testing.JavaAssertions.True(nameSet.Contains("enabled"), null);
         global::DripSharp.Testing.JavaAssertions.True(nameSet.Contains("disabled"), null);
@@ -182,35 +180,35 @@ public class TestOptionalContentGroups {
           = new global::DripSharp.PdfCarton.Text.PDFMarkedContentExtractor();
         extractor.ProcessPage(page);
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent> markedContents
-          = extractor.GetMarkedContents();
+          = extractor.MarkedContents;
         global::DripSharp.Testing.JavaAssertions.Equal("OC",
-          global::DripSharp.Runtime.JavaCompat.ListGet(markedContents, 0).GetTag(), null);
+          global::DripSharp.Runtime.JavaCompat.ListGet(markedContents, 0).Tag, null);
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup ocg1
           = (global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup)(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList.Create(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
-          0).GetProperties())!);
-        global::DripSharp.Testing.JavaAssertions.Equal("background", ocg1.GetName(), null);
+          0).Properties)!);
+        global::DripSharp.Testing.JavaAssertions.Equal("background", ocg1.Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat("PDF 1.5: Optional Content Groups",
           "You should see a green textline, but no red text line."),
           this.TextPositionListToString(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
-          0).GetContents()), null);
+          0).Contents), null);
         global::DripSharp.Testing.JavaAssertions.Equal("OC",
-          global::DripSharp.Runtime.JavaCompat.ListGet(markedContents, 1).GetTag(), null);
+          global::DripSharp.Runtime.JavaCompat.ListGet(markedContents, 1).Tag, null);
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup ocg2
           = (global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup)(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList.Create(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
-          1).GetProperties())!);
-        global::DripSharp.Testing.JavaAssertions.Equal("enabled", ocg2.GetName(), null);
+          1).Properties)!);
+        global::DripSharp.Testing.JavaAssertions.Equal("enabled", ocg2.Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal("This is from an enabled layer. If you see this, that's good.",
           this.TextPositionListToString(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
-          1).GetContents()), null);
+          1).Contents), null);
         global::DripSharp.Testing.JavaAssertions.Equal("OC",
-          global::DripSharp.Runtime.JavaCompat.ListGet(markedContents, 2).GetTag(), null);
+          global::DripSharp.Runtime.JavaCompat.ListGet(markedContents, 2).Tag, null);
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup ocg3
           = (global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup)(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList.Create(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
-          2).GetProperties())!);
-        global::DripSharp.Testing.JavaAssertions.Equal("disabled", ocg3.GetName(), null);
+          2).Properties)!);
+        global::DripSharp.Testing.JavaAssertions.Equal("disabled", ocg3.Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal("This is from a disabled layer. If you see this, that's NOT good!",
           this.TextPositionListToString(global::DripSharp.Runtime.JavaCompat.ListGet(markedContents,
-          2).GetContents()), null);
+          2).Contents), null);
       } catch (global::System.Exception __dripsharpCaught_176_25_0) {
         __dripsharpPrimary_176_25_0 = __dripsharpCaught_176_25_0;
         throw;
@@ -225,7 +223,7 @@ public class TestOptionalContentGroups {
     foreach (object o in contents) {
       global::DripSharp.PdfCarton.Text.TextPosition tp
         = (global::DripSharp.PdfCarton.Text.TextPosition)(o!);
-      sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", tp.GetUnicode()));
+      sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", tp.Unicode));
     }
     return sb.ToString();
   }
@@ -238,14 +236,14 @@ public class TestOptionalContentGroups {
         global::DripSharp.PdfCarton.PdModel.PDPage page
           = new global::DripSharp.PdfCarton.PdModel.PDPage();
         doc.AddPage(page);
-        global::DripSharp.PdfCarton.PdModel.PDResources resources = page.GetResources();
+        global::DripSharp.PdfCarton.PdModel.PDResources resources = page.Resources;
         if ((resources == default!)) {
           resources = new global::DripSharp.PdfCarton.PdModel.PDResources();
-          page.SetResources(resources);
+          page.Resources = resources;
         }
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties ocprops
           = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties();
-        doc.GetDocumentCatalog().SetOCProperties(ocprops);
+        doc.DocumentCatalog.OCProperties = ocprops;
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup visible
           = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "layer"));
@@ -325,14 +323,14 @@ public class TestOptionalContentGroups {
           = new global::DripSharp.PdfCarton.PdModel.PDPage();
         doc__339_25.AddPage(page__342_20);
         global::DripSharp.PdfCarton.PdModel.PDResources resources__344_25
-          = page__342_20.GetResources();
+          = page__342_20.Resources;
         if ((resources__344_25 == default!)) {
           resources__344_25 = new global::DripSharp.PdfCarton.PdModel.PDResources();
-          page__342_20.SetResources(resources__344_25);
+          page__342_20.Resources = resources__344_25;
         }
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties ocprops
           = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties();
-        doc__339_25.GetDocumentCatalog().SetOCProperties(ocprops);
+        doc__339_25.DocumentCatalog.OCProperties = ocprops;
         global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup background
           = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentGroup(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "background"));
@@ -415,7 +413,7 @@ public class TestOptionalContentGroups {
               __dripsharpPrimary_379_38_0);
           }
         }
-        doc__339_25.GetDocumentCatalog().SetPageMode(global::DripSharp.PdfCarton.PdModel.PageMode.UseOptionalContent);
+        doc__339_25.DocumentCatalog.PageMode = global::DripSharp.PdfCarton.PdModel.PageMode.UseOptionalContent;
         global::DripSharp.Runtime.JavaFile targetFile
           = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.TestOptionalContentGroups.testResultsDir,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -438,10 +436,10 @@ public class TestOptionalContentGroups {
           = new global::DripSharp.PdfCarton.PdModel.PDPage();
         doc__430_25.AddPage(page__432_20);
         global::DripSharp.PdfCarton.PdModel.PDResources resources__434_25
-          = page__432_20.GetResources();
+          = page__432_20.Resources;
         if ((resources__434_25 == default!)) {
           resources__434_25 = new global::DripSharp.PdfCarton.PdModel.PDResources();
-          page__432_20.SetResources(resources__434_25);
+          page__432_20.Resources = resources__434_25;
         } {
           global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream__441_38
             = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(doc__430_25, page__432_20,
@@ -489,18 +487,16 @@ public class TestOptionalContentGroups {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__465_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.TestOptionalContentGroups.testResultsDir,
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.TestOptionalContentGroups.testResultsDir,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "ocg-generation-same-name-off.pdf")) });
+          "ocg-generation-same-name-off.pdf")));
       global::System.Exception __dripsharpPrimary_465_25_0 = null!;
       try {
-        doc__465_25.GetDocumentCatalog().GetOCProperties().SetGroupEnabled(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        doc__465_25.DocumentCatalog.OCProperties.SetGroupEnabled(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "background"), false);
-        doc__465_25.GetDocumentCatalog().GetOCProperties().SetGroupEnabled(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        doc__465_25.DocumentCatalog.OCProperties.SetGroupEnabled(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "science"), false);
-        doc__465_25.GetDocumentCatalog().GetOCProperties().SetGroupEnabled(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        doc__465_25.DocumentCatalog.OCProperties.SetGroupEnabled(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "alternative"), true);
         actualImage
           = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc__465_25).RenderImage(0,
@@ -519,10 +515,10 @@ public class TestOptionalContentGroups {
       }
     }
     global::DripSharp.PdfCarton.Drawing.DataBufferInt expectedData
-      = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(expectedImage).GetDataBuffer()!);
+      = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(expectedImage).DataBuffer!);
     global::DripSharp.PdfCarton.Drawing.DataBufferInt actualData
-      = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(actualImage).GetDataBuffer()!);
-    global::DripSharp.Testing.JavaAssertions.Equal(expectedData.GetData(), actualData.GetData(),
+      = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(actualImage).DataBuffer!);
+    global::DripSharp.Testing.JavaAssertions.Equal(expectedData.Data, actualData.Data,
       null);
   }
 

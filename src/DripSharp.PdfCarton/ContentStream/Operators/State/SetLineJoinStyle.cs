@@ -28,12 +28,10 @@ public class SetLineJoinStyle
     int lineJoinStyle
       = ((global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
       0)!)).IntValue();
-    this.GetContext().GetGraphicsState().SetLineJoin(lineJoinStyle);
+    this.Context.GraphicsState.LineJoin = lineJoinStyle;
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetLineJoinstyle;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetLineJoinstyle;
 
   static SetLineJoinStyle() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

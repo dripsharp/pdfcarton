@@ -21,7 +21,7 @@ public abstract class PDDestination
           = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
         global::DripSharp.PdfCarton.Cos.COSName type
           = (global::DripSharp.PdfCarton.Cos.COSName)(array.GetObject(1)!);
-        string typeString = type.GetName();
+        string typeString = type.Value;
         switch (typeString) {
           case var __case_62_22_0 when global::System.Object.Equals(__case_62_22_0,
               global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitDestination.Type):
@@ -56,7 +56,7 @@ public abstract class PDDestination
             break;
           default:
             throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unknown destination type: ",
-              type.GetName()));
+              type.Value));
         }
       } else {
         if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
@@ -76,7 +76,7 @@ public abstract class PDDestination
     return retval!;
   }
 
-  public abstract global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject();
+  public abstract global::DripSharp.PdfCarton.Cos.COSBase COSObject { get; }
 
   public PDDestination() {}
 }

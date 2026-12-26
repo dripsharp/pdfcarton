@@ -20,23 +20,23 @@ public class PfbParserTest {
         global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_44_26_0);
       }
     }
-    global::DripSharp.Testing.JavaAssertions.Equal("1.10", font.GetVersion(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("OpenSans-Regular", font.GetFontName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Open Sans Regular", font.GetFullName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Open Sans", font.GetFamilyName(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("1.10", font.Version, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("OpenSans-Regular", font.FontName, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Open Sans Regular", font.FullName, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Open Sans", font.FamilyName, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Digitized data copyright (c) 2010-2011, Google Corporation.",
-      font.GetNotice(), null);
-    global::DripSharp.Testing.JavaAssertions.False(font.IsFixedPitch(), null);
-    global::DripSharp.Testing.JavaAssertions.False(font.IsForceBold(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), font.GetItalicAngle(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Book", font.GetWeight(), null);
-    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding>(font.GetEncoding(),
+      font.Notice, null);
+    global::DripSharp.Testing.JavaAssertions.False(font.IsFixedPitch, null);
+    global::DripSharp.Testing.JavaAssertions.False(font.IsForceBold, null);
+    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), font.ItalicAngle, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Book", font.Weight, null);
+    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding>(font.Encoding,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(4498, font.GetASCIISegment().Length, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(95911, font.GetBinarySegment().Length, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(4498, font.ASCIISegment.Length, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(95911, font.BinarySegment.Length, null);
     global::DripSharp.Testing.JavaAssertions.Equal(938,
-      global::DripSharp.Runtime.JavaCompat.MapCount(font.GetCharStringsDict()), null);
-    foreach (string s in global::DripSharp.Runtime.JavaCompat.MapKeySet(font.GetCharStringsDict())) {
+      global::DripSharp.Runtime.JavaCompat.MapCount(font.CharStringsDict), null);
+    foreach (string s in global::DripSharp.Runtime.JavaCompat.MapKeySet(font.CharStringsDict)) {
       global::DripSharp.Testing.JavaAssertions.NotNull(font.GetPath(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
         s)), null);
       global::DripSharp.Testing.JavaAssertions.True(font.HasGlyph(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -59,25 +59,25 @@ public class PfbParserTest {
         global::DripSharp.Runtime.JavaCompat.CloseResource(@is, __dripsharpPrimary_77_26_0);
       }
     }
-    global::DripSharp.Testing.JavaAssertions.Equal("Version 2.33", font.GetVersion(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("DejaVuSerifCondensed", font.GetFontName(),
+    global::DripSharp.Testing.JavaAssertions.Equal("Version 2.33", font.Version, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("DejaVuSerifCondensed", font.FontName,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal("DejaVu Serif Condensed", font.GetFullName(),
+    global::DripSharp.Testing.JavaAssertions.Equal("DejaVu Serif Condensed", font.FullName,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal("DejaVu Serif Condensed", font.GetFamilyName(),
+    global::DripSharp.Testing.JavaAssertions.Equal("DejaVu Serif Condensed", font.FamilyName,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal("Copyright [c] 2003 by Bitstream, Inc. All Rights Reserved.",
-      font.GetNotice(), null);
-    global::DripSharp.Testing.JavaAssertions.False(font.IsFixedPitch(), null);
-    global::DripSharp.Testing.JavaAssertions.False(font.IsForceBold(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), font.GetItalicAngle(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Book", font.GetWeight(), null);
-    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding>(font.GetEncoding(),
+      font.Notice, null);
+    global::DripSharp.Testing.JavaAssertions.False(font.IsFixedPitch, null);
+    global::DripSharp.Testing.JavaAssertions.False(font.IsForceBold, null);
+    global::DripSharp.Testing.JavaAssertions.Equal((float)(0), font.ItalicAngle, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Book", font.Weight, null);
+    global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Encodings.BuiltInEncoding>(font.Encoding,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(5959, font.GetASCIISegment().Length, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1056090, font.GetBinarySegment().Length, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(5959, font.ASCIISegment.Length, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1056090, font.BinarySegment.Length, null);
     global::DripSharp.Testing.JavaAssertions.Equal(3399,
-      global::DripSharp.Runtime.JavaCompat.MapCount(font.GetCharStringsDict()), null);
+      global::DripSharp.Runtime.JavaCompat.MapCount(font.CharStringsDict), null);
   }
 
   internal virtual void TestEmpty() {

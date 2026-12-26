@@ -18,7 +18,7 @@ public class GoToRemoteAction : global::DripSharp.PdfCarton.Preflight.Actions.Go
 
   protected internal override bool InnerValid() {
     global::DripSharp.PdfCarton.Cos.COSBase dest
-      = this.ActionDictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.D);
+      = this.actionDictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.D);
     if ((dest == default!)) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey,
         "/D entry is mandatory for the GoToActions"));
@@ -33,7 +33,7 @@ public class GoToRemoteAction : global::DripSharp.PdfCarton.Preflight.Actions.Go
       return false;
     }
     global::DripSharp.PdfCarton.Cos.COSBase f
-      = this.ActionDictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.F);
+      = this.actionDictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.F);
     if ((f == default!)) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey,
         "/F entry is mandatory for the GoToRemoteActions"));

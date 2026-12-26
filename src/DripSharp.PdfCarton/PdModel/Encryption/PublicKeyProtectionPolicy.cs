@@ -30,21 +30,14 @@ public sealed class PublicKeyProtectionPolicy
 
   public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient> Recipients => this.recipients;
 
-  internal global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient> GetRecipientsIterator() {
-    return global::DripSharp.Runtime.JavaCompat.Iterator(this.recipients);
+  internal global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient> RecipientsIterator => global::DripSharp.Runtime.JavaCompat.Iterator(this.recipients);
+
+  public global::System.Security.Cryptography.X509Certificates.X509Certificate2 DecryptionCertificate {
+    get => this.decryptionCertificate;
+    set => this.decryptionCertificate = value;
   }
 
-  public global::System.Security.Cryptography.X509Certificates.X509Certificate2 GetDecryptionCertificate() {
-    return this.decryptionCertificate;
-  }
-
-  public void SetDecryptionCertificate(global::System.Security.Cryptography.X509Certificates.X509Certificate2 decryptionCertificate) {
-    this.decryptionCertificate = decryptionCertificate;
-  }
-
-  public int GetNumberOfRecipients() {
-    return global::DripSharp.Runtime.JavaCompat.CollectionCount(this.recipients);
-  }
+  public int NumberOfRecipients => global::DripSharp.Runtime.JavaCompat.CollectionCount(this.recipients);
 
   static PublicKeyProtectionPolicy() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Encryption.ProtectionPolicy).TypeHandle);

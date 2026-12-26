@@ -9,11 +9,11 @@
 namespace DripSharp.PdfCarton.Fonts;
 
 public interface FontBoxFont {
-  public string GetName();
+  public string Name { get; }
 
-  public global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetFontBBox();
+  public global::DripSharp.PdfCarton.Fonts.Util.BoundingBox FontBBox { get; }
 
-  public global::System.Collections.Generic.IList<global::System.IConvertible> GetFontMatrix();
+  public global::System.Collections.Generic.IList<global::System.IConvertible> FontMatrix { get; }
 
   public global::DripSharp.PdfCarton.Drawing.Path2D GetPath(string name);
 

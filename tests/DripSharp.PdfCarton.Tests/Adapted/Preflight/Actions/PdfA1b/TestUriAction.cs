@@ -9,8 +9,8 @@ public class TestUriAction
   protected internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI CreateAction() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI action
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI();
-    action.SetURI(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "http://www.apache.org"));
+    action.URI = global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "http://www.apache.org");
     return action;
   }
 
@@ -29,20 +29,20 @@ public class TestUriAction
   internal virtual void TestInvalidURI() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI action
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI();
-    action.GetCOSObject().SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Uri, true);
+    action.COSObject.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Uri, true);
     this.Valid(action, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionInvalidType));
   }
 
   internal virtual void TestNextValid() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI action = this.CreateAction();
-    action.SetNext(global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(this.CreateAction()));
+    action.Next = global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(this.CreateAction());
     this.Valid(action, true);
   }
 
   internal virtual void TestNextInvalid() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI action = this.CreateAction();
-    action.SetNext(global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript()));
+    action.Next = global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript());
     this.Valid(action, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionForbiddenActionsExplicitlyForbidden));
   }

@@ -23,14 +23,14 @@ internal class Type1ShadingContext
     global::DripSharp.PdfCarton.Drawing.ColorModel colorModel, global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix) : base(shading, colorModel, xform, matrix) {
     this.type1ShadingType = shading;
-    if ((shading.GetDomain() != default!)) {
-      this.domain = shading.GetDomain().ToFloatArray();
+    if ((shading.Domain != default!)) {
+      this.domain = shading.Domain.ToFloatArray();
     } else {
       this.domain = new float[] { 0, 1, 0, 1 };
     }
     try {
       this.rat
-        = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInverse(shading.GetMatrix().CreateAffineTransform());
+        = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInverse(shading.Matrix.CreateAffineTransform());
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ConcatenateInPlace(ref this.rat,
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInverse(matrix.CreateAffineTransform()));
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ConcatenateInPlace(ref this.rat,
@@ -51,7 +51,7 @@ internal class Type1ShadingContext
 
   public override global::DripSharp.PdfCarton.Drawing.Raster GetRaster(int x, int y, int w, int h) {
     global::DripSharp.PdfCarton.Drawing.Raster raster
-      = this.GetColorModel().CreateCompatibleWritableRaster(w, h);
+      = this.ColorModel.CreateCompatibleWritableRaster(w, h);
     int[] data = new int[unchecked((unchecked((w * h)) * 4))];
     float[] values = new float[2];
     for (int j = 0; (j < h); j++) {
@@ -65,14 +65,14 @@ internal class Type1ShadingContext
           0, 1);
         if (((((values[0] < this.domain[0]) || (values[0] > this.domain[1]))
           || (values[1] < this.domain[2])) || (values[1] > this.domain[3]))) {
-          if ((this.GetBackground() == default!)) {
+          if ((this.Background == default!)) {
             continue;
           }
           useBackground = true;
         }
         float[] tmpValues;
         if (useBackground) {
-          tmpValues = this.GetBackground();
+          tmpValues = this.Background;
         } else {
           try {
             tmpValues = this.type1ShadingType.EvalFunction(values);
@@ -84,7 +84,7 @@ internal class Type1ShadingContext
           }
         }
         global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace shadingColorSpace
-          = this.GetShadingColorSpace();
+          = this.ShadingColorSpace;
         if ((shadingColorSpace != default!)) {
           try {
             tmpValues = shadingColorSpace.ToRGB(tmpValues);
@@ -111,9 +111,7 @@ internal class Type1ShadingContext
     return raster;
   }
 
-  public virtual float[] GetDomain() {
-    return this.domain;
-  }
+  public virtual float[] Domain => this.domain;
 
   static Type1ShadingContext() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadingContext).TypeHandle);

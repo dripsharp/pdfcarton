@@ -39,12 +39,9 @@ public class PDFMarkedContentExtractor : global::DripSharp.PdfCarton.Text.Legacy
     this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.MarkedContentPointWithProperties(this));
   }
 
-  public virtual bool IsSuppressDuplicateOverlappingText() {
-    return this.suppressDuplicateOverlappingText;
-  }
-
-  public virtual void SetSuppressDuplicateOverlappingText(bool suppressDuplicateOverlappingText) {
-    this.suppressDuplicateOverlappingText = suppressDuplicateOverlappingText;
+  public virtual bool IsSuppressDuplicateOverlappingText {
+    get => this.suppressDuplicateOverlappingText;
+    set => this.suppressDuplicateOverlappingText = value;
   }
 
   private bool Within(float first, float second, float variance) {
@@ -89,19 +86,19 @@ public class PDFMarkedContentExtractor : global::DripSharp.PdfCarton.Text.Legacy
     bool showCharacter = true;
     if (this.suppressDuplicateOverlappingText) {
       showCharacter = false;
-      string textCharacter = text.GetUnicode();
-      float textX = text.GetX();
-      float textY = text.GetY();
+      string textCharacter = text.Unicode;
+      float textX = text.X;
+      float textY = text.Y;
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Text.TextPosition> sameTextCharacters
         = global::DripSharp.Runtime.JavaCompat.ComputeIfAbsent(this.characterListMapping,
         textCharacter, (k)
         => new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Text.TextPosition>());
       bool suppressCharacter = false;
-      float tolerance = ((float)(((float)(text.GetWidth()) / textCharacter.Length)) / (float)3.0F);
+      float tolerance = ((float)(((float)(text.Width) / textCharacter.Length)) / (float)3.0F);
       foreach (global::DripSharp.PdfCarton.Text.TextPosition sameTextCharacter in sameTextCharacters) {
-        string charCharacter = sameTextCharacter.GetUnicode();
-        float charX = sameTextCharacter.GetX();
-        float charY = sameTextCharacter.GetY();
+        string charCharacter = sameTextCharacter.Unicode;
+        float charX = sameTextCharacter.X;
+        float charY = sameTextCharacter.Y;
         if ((((charCharacter != default!) && this.Within(charX, textX, tolerance))
           && this.Within(charY, textY, tolerance))) {
           suppressCharacter = true;
@@ -119,9 +116,7 @@ public class PDFMarkedContentExtractor : global::DripSharp.PdfCarton.Text.Legacy
     }
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent> GetMarkedContents() {
-    return this.markedContents;
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent> MarkedContents => this.markedContents;
 
   static PDFMarkedContentExtractor() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Text.LegacyPDFStreamEngine).TypeHandle);

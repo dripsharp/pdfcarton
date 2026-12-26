@@ -12,7 +12,7 @@ public sealed class MissingOperandException : global::System.IO.IOException {
   public MissingOperandException(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands)
   : base(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Operator ",
-    @operator.GetName()), " has too few operands: "), operands)) {
+    @operator.Name), " has too few operands: "), operands)) {
 
   }
 }

@@ -23,30 +23,32 @@ internal class PDOutlineItemIterator
     this.startingItem = startingItem;
   }
 
-  public virtual bool HasNext() {
-    if ((this.startingItem == default!)) {
-      return false;
+  public virtual bool HasNext {
+    get {
+      if ((this.startingItem == default!)) {
+        return false;
+      }
+      if ((this.currentItem == default!)) {
+        return true;
+      }
+      global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem sibling
+        = this.currentItem.NextSibling;
+      return ((sibling != default!)
+        && !global::DripSharp.Runtime.JavaCompat.CollectionContains(this.visited,
+        sibling.COSObject));
     }
-    if ((this.currentItem == default!)) {
-      return true;
-    }
-    global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem sibling
-      = this.currentItem.GetNextSibling();
-    return ((sibling != default!)
-      && !global::DripSharp.Runtime.JavaCompat.CollectionContains(this.visited,
-      sibling.GetCOSObject()));
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem Next() {
-    if (!(this.HasNext())) {
+    if (!(this.HasNext)) {
       throw new global::System.InvalidOperationException();
     }
     if ((this.currentItem == default!)) {
       this.currentItem = this.startingItem;
     } else {
-      this.currentItem = this.currentItem.GetNextSibling();
+      this.currentItem = this.currentItem.NextSibling;
     }
-    this.visited.Add(this.currentItem.GetCOSObject());
+    this.visited.Add(this.currentItem.COSObject);
     return this.currentItem;
   }
 

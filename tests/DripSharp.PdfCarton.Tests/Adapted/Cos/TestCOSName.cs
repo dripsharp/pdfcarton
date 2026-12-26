@@ -18,7 +18,7 @@ public class TestCOSName {
         global::DripSharp.PdfCarton.PdModel.PDPage page
           = new global::DripSharp.PdfCarton.PdModel.PDPage();
         document__47_25.AddPage(page);
-        document__47_25.GetDocumentCatalog().GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        document__47_25.DocumentCatalog.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           special)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", special));
         document__47_25.Save(baos);
       } catch (global::System.Exception __dripsharpCaught_47_25_0) {
@@ -34,7 +34,7 @@ public class TestCOSName {
       global::System.Exception __dripsharpPrimary_55_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Cos.COSDictionary catalogDict
-          = document__55_25.GetDocumentCatalog().GetCOSObject();
+          = document__55_25.DocumentCatalog.COSObject;
         global::DripSharp.Testing.JavaAssertions.True(catalogDict.ContainsKey(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           special)), null);
         global::DripSharp.Testing.JavaAssertions.Equal(special,
@@ -54,19 +54,17 @@ public class TestCOSName {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Cos.TestCOSName.TARGETPDFDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-6178.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Cos.TestCOSName.TARGETPDFDIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-6178.pdf")));
       global::System.Exception __dripsharpPrimary_73_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
-          = document.GetDocumentCatalog().GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!).GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          = document.DocumentCatalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!).GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Geschlecht"));
         field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "m\u00E4nnlich"));
-        global::DripSharp.Runtime.JavaCompat.ForEach(global::DripSharp.Runtime.JavaCompat.ListGet(field.GetWidgets(),
-          0).GetAppearance().GetNormalAppearance().GetCOSObject().KeySet(), (k) => {
+        global::DripSharp.Runtime.JavaCompat.ForEach(global::DripSharp.Runtime.JavaCompat.ListGet(field.Widgets,
+          0).Appearance.NormalAppearance.COSObject.KeySet(), (k) => {
             try {
               k.WritePDF(baos);
             } catch (global::System.IO.IOException) {}
@@ -91,17 +89,15 @@ public class TestCOSName {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Cos.TestCOSName.TARGETPDFDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-6178-1.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Cos.TestCOSName.TARGETPDFDIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-6178-1.pdf")));
       global::System.Exception __dripsharpPrimary_105_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
-          = document.GetDocumentCatalog().GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!).GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          = document.DocumentCatalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!).GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Geschlecht"));
-        global::DripSharp.Runtime.JavaCompat.ForEach(global::DripSharp.Runtime.JavaCompat.ListGet(field.GetWidgets(),
-          0).GetAppearance().GetNormalAppearance().GetCOSObject().KeySet(), (k) => {
+        global::DripSharp.Runtime.JavaCompat.ForEach(global::DripSharp.Runtime.JavaCompat.ListGet(field.Widgets,
+          0).Appearance.NormalAppearance.COSObject.KeySet(), (k) => {
             try {
               k.WritePDF(baos);
             } catch (global::System.IO.IOException) {}

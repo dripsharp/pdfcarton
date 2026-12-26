@@ -24,20 +24,20 @@ public sealed class LosslessFactory {
         = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PredictorEncoder(document,
         image).Encode();
       if ((pdImageXObject != default!)) {
-        if ((((pdImageXObject.GetColorSpace()
+        if ((((pdImageXObject.ColorSpace
           == global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance)
-          && (pdImageXObject.GetBitsPerComponent() < 16))
+          && (pdImageXObject.BitsPerComponent < 16))
           && (unchecked((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image)
           * global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image))) <= unchecked((50
           * 50))))) {
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject pdImageXObjectClassic
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromRGBImage(image,
             document);
-          if ((pdImageXObjectClassic.GetCOSObject().GetLength() < pdImageXObject.GetCOSObject().GetLength())) {
-            pdImageXObject.GetCOSObject().Dispose();
+          if ((pdImageXObjectClassic.COSObject.Length < pdImageXObject.COSObject.Length)) {
+            pdImageXObject.COSObject.Dispose();
             return pdImageXObjectClassic;
           } else {
-            pdImageXObjectClassic.GetCOSObject().Dispose();
+            pdImageXObjectClassic.COSObject.Dispose();
           }
         }
         return pdImageXObject;
@@ -166,7 +166,7 @@ public sealed class LosslessFactory {
         alphaImageData, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image), apbc,
         global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
-      pdImage.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Smask, pdMask);
+      pdImage.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Smask, pdMask);
     }
     return pdImage;
   }
@@ -498,7 +498,7 @@ public sealed class LosslessFactory {
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased pdProfile
             = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased(this.document); {
             global::System.IO.Stream outputStream
-              = pdProfile.GetPDStream().CreateOutputStream(global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
+              = pdProfile.PDStream.CreateOutputStream(global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
             global::System.Exception __dripsharpPrimary_587_39_0 = null!;
             try {
               global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(outputStream,
@@ -511,9 +511,9 @@ public sealed class LosslessFactory {
                 __dripsharpPrimary_587_39_0);
             }
           }
-          pdProfile.GetPDStream().GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.N,
+          pdProfile.PDStream.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.N,
             srcCspace.NumberOfComponents);
-          pdProfile.GetPDStream().GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Alternate,
+          pdProfile.PDStream.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Alternate,
             ((srcCspaceType == global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_GRAY)
             ? (global::DripSharp.PdfCarton.Cos.COSBase)(global::DripSharp.PdfCarton.Cos.COSName.Devicegray)
             : ((srcCspaceType == global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_CMYK)
@@ -536,7 +536,7 @@ public sealed class LosslessFactory {
         global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(w)));
       decodeParms.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Colors,
         global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(srcCspace.NumberOfComponents)));
-      imageXObject.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms,
+      imageXObject.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms,
         decodeParms);
       if ((global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetTransparency(this.image)
         != global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE)) {
@@ -547,7 +547,7 @@ public sealed class LosslessFactory {
           global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(this.image), unchecked((8
           * this.bytesPerComponent)),
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
-        imageXObject.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Smask, pdMask);
+        imageXObject.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Smask, pdMask);
       }
       return imageXObject;
     }

@@ -19,10 +19,6 @@ public class COSUpdateState {
     this.updateInfo = updateInfo;
   }
 
-  public virtual void SetOriginDocumentState(global::DripSharp.PdfCarton.Cos.COSDocumentState originDocumentState) {
-    this.SetOriginDocumentState(originDocumentState, false);
-  }
-
   private void SetOriginDocumentState(global::DripSharp.PdfCarton.Cos.COSDocumentState originDocumentState,
     bool dereferencing) {
     if (((this.originDocumentState != default!) || (originDocumentState == default!))) {
@@ -35,9 +31,9 @@ public class COSUpdateState {
     if ((this.updateInfo is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
       global::DripSharp.PdfCarton.Cos.COSDictionary dictionary
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(this.updateInfo!);
-      foreach (global::DripSharp.PdfCarton.Cos.COSBase entry__133_25 in dictionary.GetValues()) {
+      foreach (global::DripSharp.PdfCarton.Cos.COSBase entry__133_25 in dictionary.Values) {
         if ((entry__133_25 is global::DripSharp.PdfCarton.Cos.COSUpdateInfo)) {
-          ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(entry__133_25!)).GetUpdateState().SetOriginDocumentState(originDocumentState,
+          ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(entry__133_25!)).UpdateState.SetOriginDocumentState(originDocumentState,
             dereferencing);
         }
       }
@@ -47,7 +43,7 @@ public class COSUpdateState {
           = (global::DripSharp.PdfCarton.Cos.COSArray)(this.updateInfo!);
         foreach (global::DripSharp.PdfCarton.Cos.COSBase entry__144_25 in array) {
           if ((entry__144_25 is global::DripSharp.PdfCarton.Cos.COSUpdateInfo)) {
-            ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(entry__144_25!)).GetUpdateState().SetOriginDocumentState(originDocumentState,
+            ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(entry__144_25!)).UpdateState.SetOriginDocumentState(originDocumentState,
               dereferencing);
           }
         }
@@ -55,10 +51,10 @@ public class COSUpdateState {
         if ((this.updateInfo is global::DripSharp.PdfCarton.Cos.COSObject)) {
           global::DripSharp.PdfCarton.Cos.COSObject @object
             = (global::DripSharp.PdfCarton.Cos.COSObject)(this.updateInfo!);
-          if (@object.IsDereferenced()) {
+          if (@object.IsDereferenced) {
             global::DripSharp.PdfCarton.Cos.COSBase reference = @object.GetObject();
             if ((reference is global::DripSharp.PdfCarton.Cos.COSUpdateInfo)) {
-              ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(reference!)).GetUpdateState().SetOriginDocumentState(originDocumentState,
+              ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(reference!)).UpdateState.SetOriginDocumentState(originDocumentState,
                 dereferencing);
             }
           }
@@ -67,25 +63,22 @@ public class COSUpdateState {
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDocumentState GetOriginDocumentState() {
-    return this.originDocumentState;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDocumentState OriginDocumentState {
+    get => this.originDocumentState;
+    set => this.SetOriginDocumentState(value, false);
   }
 
-  internal virtual bool IsAcceptingUpdates() {
-    return ((this.originDocumentState != default!)
-      && this.originDocumentState.IsAcceptingUpdates());
-  }
+  internal virtual bool IsAcceptingUpdates => ((this.originDocumentState != default!)
+      && this.originDocumentState.IsAcceptingUpdates);
 
-  public virtual bool IsUpdated() {
-    return this.updated;
-  }
+  public virtual bool IsUpdated => this.updated;
 
   internal virtual void Update() {
     this.Update(true);
   }
 
   internal virtual void Update(bool updated) {
-    if (this.IsAcceptingUpdates()) {
+    if (this.IsAcceptingUpdates) {
       this.updated = updated;
     }
   }
@@ -93,7 +86,7 @@ public class COSUpdateState {
   internal virtual void Update(global::DripSharp.PdfCarton.Cos.COSBase child) {
     this.Update();
     if ((child is global::DripSharp.PdfCarton.Cos.COSUpdateInfo)) {
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(child!)).GetUpdateState().SetOriginDocumentState(this.originDocumentState);
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(child!)).UpdateState.OriginDocumentState = this.originDocumentState;
     }
   }
 
@@ -108,14 +101,14 @@ public class COSUpdateState {
     }
     foreach (global::DripSharp.PdfCarton.Cos.COSBase child in children) {
       if ((child is global::DripSharp.PdfCarton.Cos.COSUpdateInfo)) {
-        ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(child!)).GetUpdateState().SetOriginDocumentState(this.originDocumentState);
+        ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(child!)).UpdateState.OriginDocumentState = this.originDocumentState;
       }
     }
   }
 
   internal virtual void DereferenceChild(global::DripSharp.PdfCarton.Cos.COSBase child) {
     if ((child is global::DripSharp.PdfCarton.Cos.COSUpdateInfo)) {
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(child!)).GetUpdateState().SetOriginDocumentState(this.originDocumentState,
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(child!)).UpdateState.SetOriginDocumentState(this.originDocumentState,
         true);
     }
   }

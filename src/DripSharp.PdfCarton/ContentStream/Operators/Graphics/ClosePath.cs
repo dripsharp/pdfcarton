@@ -20,8 +20,8 @@ public sealed class ClosePath
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
-      = this.GetGraphicsContext();
-    if ((context.GetCurrentPoint() == default!)) {
+      = this.GraphicsContext;
+    if ((context.CurrentPoint == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.ClosePath.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("ClosePath without initial MoveTo"));
       return;
@@ -29,9 +29,7 @@ public sealed class ClosePath
     context.ClosePath();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ClosePath;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ClosePath;
 
   static ClosePath() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

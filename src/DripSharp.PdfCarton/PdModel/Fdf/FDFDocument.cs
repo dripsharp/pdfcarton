@@ -18,12 +18,12 @@ public class FDFDocument : global::System.IDisposable {
   public FDFDocument() {
     this.fdfSource = default!;
     this.document = new global::DripSharp.PdfCarton.Cos.COSDocument();
-    this.document.GetDocumentState().SetParsing(false);
-    this.document.SetVersion(1.2F);
-    this.document.SetTrailer(new global::DripSharp.PdfCarton.Cos.COSDictionary());
+    this.document.DocumentState.SetParsing(false);
+    this.document.Version = 1.2F;
+    this.document.Trailer = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog catalog
       = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog();
-    this.SetCatalog(catalog);
+    this.Catalog = catalog;
   }
 
   public FDFDocument(global::DripSharp.PdfCarton.Cos.COSDocument doc) : this(doc,
@@ -34,7 +34,7 @@ public class FDFDocument : global::System.IDisposable {
   public FDFDocument(global::DripSharp.PdfCarton.Cos.COSDocument doc,
     global::DripSharp.PdfCarton.IO.RandomAccessRead source) {
     this.document = doc;
-    this.document.GetDocumentState().SetParsing(false);
+    this.document.DocumentState.SetParsing(false);
     this.fdfSource = source;
   }
 
@@ -46,45 +46,39 @@ public class FDFDocument : global::System.IDisposable {
     }
     global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog cat
       = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog(xfdf);
-    this.SetCatalog(cat);
+    this.Catalog = cat;
   }
 
   public virtual void WriteXML(global::System.IO.TextWriter output) {
     output.Write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
     output.Write("<xfdf xmlns=\"http://ns.adobe.com/xfdf/\" xml:space=\"preserve\">\n");
-    this.GetCatalog().WriteXML(output);
+    this.Catalog.WriteXML(output);
     output.Write("</xfdf>\n");
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDocument GetDocument() {
-    return this.document;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDocument Document => this.document;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog GetCatalog() {
-    global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = this.document.GetTrailer();
-    global::DripSharp.PdfCarton.Cos.COSDictionary root
-      = trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Root);
-    if ((root == default!)) {
-      retval = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog();
-      this.SetCatalog(retval!);
-    } else {
-      retval = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog(root);
+  public virtual global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog Catalog {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSDictionary trailer = this.document.Trailer;
+      global::DripSharp.PdfCarton.Cos.COSDictionary root
+        = trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Root);
+      if ((root == default!)) {
+        retval = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog();
+        this.Catalog = retval!;
+      } else {
+        retval = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog(root);
+      }
+      return retval!;
     }
-    return retval!;
+    set {
+      global::DripSharp.PdfCarton.Cos.COSDictionary trailer = this.document.Trailer;
+      trailer.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Root, value);
+    }
   }
 
-  public void SetCatalog(global::DripSharp.PdfCarton.PdModel.Fdf.FDFCatalog cat) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = this.document.GetTrailer();
-    trailer.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Root, cat);
-  }
-
-  [global::DripSharp.Runtime.JavaFileBoundary]
-  public virtual void Save(global::System.IO.FileInfo fileName) {
-    __JavaFile_Save(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(fileName));
-  }
-
-  internal void __JavaFile_Save(global::DripSharp.Runtime.JavaFile fileName) { {
+  public virtual void Save(global::System.IO.FileInfo fileName) { {
       global::System.IO.Stream fos = global::DripSharp.Runtime.JavaCompat.OpenFileOutput(fileName);
       global::System.Exception __dripsharpPrimary_188_31_0 = null!;
       try {
@@ -99,9 +93,7 @@ public class FDFDocument : global::System.IDisposable {
   }
 
   public virtual void Save(string fileName) {
-    global::DripSharp.Runtime.JavaFileBridge.Call(this, "Save",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(fileName) });
+    this.Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(fileName));
   }
 
   public virtual void Save(global::System.IO.Stream output) {
@@ -110,12 +102,7 @@ public class FDFDocument : global::System.IDisposable {
     writer.Write(this);
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
-  public virtual void SaveXFDF(global::System.IO.FileInfo fileName) {
-    __JavaFile_SaveXFDF(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(fileName));
-  }
-
-  internal void __JavaFile_SaveXFDF(global::DripSharp.Runtime.JavaFile fileName) { {
+  public virtual void SaveXFDF(global::System.IO.FileInfo fileName) { {
       global::System.IO.TextWriter writer
         = new global::System.IO.StreamWriter(global::DripSharp.Runtime.JavaCompat.OpenFileOutput(fileName),
         global::DripSharp.Runtime.JavaStandardCharsets.UTF8);
@@ -132,9 +119,7 @@ public class FDFDocument : global::System.IDisposable {
   }
 
   public virtual void SaveXFDF(string fileName) {
-    global::DripSharp.Runtime.JavaFileBridge.Call(this, "SaveXFDF",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(fileName) });
+    this.SaveXFDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(fileName));
   }
 
   public virtual void SaveXFDF(global::System.IO.TextWriter output) {
@@ -148,7 +133,7 @@ public class FDFDocument : global::System.IDisposable {
   }
 
   public virtual void Dispose() {
-    if (!(this.document.IsClosed())) {
+    if (!(this.document.IsClosed)) {
       global::System.IO.IOException firstException = default!;
       firstException = global::DripSharp.PdfCarton.IO.IOUtils.CloseAndLogException(this.document,
         global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument.LOG, "COSDocument", firstException!);

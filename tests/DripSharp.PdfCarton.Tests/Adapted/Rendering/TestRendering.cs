@@ -42,9 +42,7 @@ public class TestRendering {
       global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", fileName)); {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
       global::System.Exception __dripsharpPrimary_71_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer
@@ -62,16 +60,11 @@ public class TestRendering {
   internal virtual void RenderAndCompare(string fileName) {
     global::DripSharp.PdfCarton.Tests.Support.Mkdirs(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.PdfCarton.Rendering.TestRendering.OUTPUT_DIR)));
-    if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
-      "DoTestFile", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(string) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", fileName)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.Rendering.TestRendering.OUTPUT_DIR) }))) {
+        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", fileName)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.PdfCarton.Rendering.TestRendering.INPUT_DIR), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.PdfCarton.Rendering.TestRendering.OUTPUT_DIR)))) {
       global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
     }
   }

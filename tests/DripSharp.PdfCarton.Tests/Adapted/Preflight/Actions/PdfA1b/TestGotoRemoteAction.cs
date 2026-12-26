@@ -9,9 +9,9 @@ public class TestGotoRemoteAction
   internal virtual void TestGoto_OK() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo();
-    gotoAction.SetD(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "ADest")));
-    gotoAction.SetFile(new Anonymous_39_28());
+    gotoAction.D = global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "ADest"));
+    gotoAction.File = new Anonymous_39_28();
     this.Valid(gotoAction, true);
   }
 
@@ -19,23 +19,20 @@ public class TestGotoRemoteAction
   : global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification {
     public Anonymous_39_28() {}
 
-    public override global::DripSharp.PdfCarton.Cos.COSName GetCOSObject() {
-      return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+    public override global::DripSharp.PdfCarton.Cos.COSName COSObject => global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         "ADest"));
-    }
 
-    public override void SetFile(string file) {}
-
-    public override string GetFile() {
-      return "pouey";
-    }
+    public override string File {
+    get => "pouey";
+    set {}
+  }
   }
 
   internal virtual void TestGoto_KO_InvalidContent() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo();
-    gotoAction.SetD(new global::DripSharp.PdfCarton.Cos.COSDictionary());
-    gotoAction.SetFile(new Anonymous_66_28());
+    gotoAction.D = new global::DripSharp.PdfCarton.Cos.COSDictionary();
+    gotoAction.File = new Anonymous_66_28();
     this.Valid(gotoAction, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionInvalidType));
   }
@@ -44,22 +41,19 @@ public class TestGotoRemoteAction
   : global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification {
     public Anonymous_66_28() {}
 
-    public override global::DripSharp.PdfCarton.Cos.COSName GetCOSObject() {
-      return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+    public override global::DripSharp.PdfCarton.Cos.COSName COSObject => global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         "ADest"));
-    }
 
-    public override void SetFile(string file) {}
-
-    public override string GetFile() {
-      return "pouey";
-    }
+    public override string File {
+    get => "pouey";
+    set {}
+  }
   }
 
   internal virtual void TestGoto_KO_MissingD() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo();
-    gotoAction.SetFile(new Anonymous_92_28());
+    gotoAction.File = new Anonymous_92_28();
     this.Valid(gotoAction, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey));
   }
@@ -68,23 +62,20 @@ public class TestGotoRemoteAction
   : global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification {
     public Anonymous_92_28() {}
 
-    public override global::DripSharp.PdfCarton.Cos.COSName GetCOSObject() {
-      return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+    public override global::DripSharp.PdfCarton.Cos.COSName COSObject => global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         "ADest"));
-    }
 
-    public override void SetFile(string file) {}
-
-    public override string GetFile() {
-      return "pouey";
-    }
+    public override string File {
+    get => "pouey";
+    set {}
+  }
   }
 
   internal virtual void TestGoto_KO_MissingF() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo();
-    gotoAction.SetD(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-      "ADest")));
+    gotoAction.D = global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+      "ADest"));
     this.Valid(gotoAction, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey));
   }

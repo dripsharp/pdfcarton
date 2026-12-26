@@ -10,26 +10,22 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.Shading;
 
 internal abstract class ShadingPaint<T> : global::DripSharp.PdfCarton.Drawing.IPaint where T
 : global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading {
-  protected internal readonly T Shading = default!;
+  protected internal readonly T shading = default!;
 
-  protected internal readonly global::DripSharp.PdfCarton.Util.Matrix Matrix = null!;
+  protected internal readonly global::DripSharp.PdfCarton.Util.Matrix matrix = null!;
 
   internal ShadingPaint(T shading, global::DripSharp.PdfCarton.Util.Matrix matrix) {
-    this.Shading = shading;
-    this.Matrix = matrix;
+    this.shading = shading;
+    this.matrix = matrix;
   }
 
-  public virtual T GetShading() {
-    return this.Shading;
-  }
+  public virtual T Shading => this.shading;
 
-  public virtual global::DripSharp.PdfCarton.Util.Matrix GetMatrix() {
-    return this.Matrix;
-  }
+  public virtual global::DripSharp.PdfCarton.Util.Matrix Matrix => this.matrix;
 
   public abstract global::DripSharp.PdfCarton.Drawing.IPaintContext CreateContext(global::DripSharp.PdfCarton.Drawing.ColorModel colorModel,
     global::SkiaSharp.SKRectI deviceBounds, global::SkiaSharp.SKRect userBounds,
     global::SkiaSharp.SKMatrix transform, global::DripSharp.PdfCarton.Drawing.RenderingHints hints);
 
-  public abstract int GetTransparency();
+  public abstract int Transparency { get; }
 }

@@ -36,7 +36,7 @@ public class Type2CharStringParser {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes);
-    while (input.HasRemaining()) {
+    while (input.HasRemaining) {
       if ((++glyphData.steps > Type1CharStringParser.MaxSteps)) {
         throw new global::System.IO.IOException("Charstring is too long");
       }
@@ -110,8 +110,8 @@ public class Type2CharStringParser {
       unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(glyphData.sequence)
       - 1)));
     if (((lastItem is global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)
-      && (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Ret
-      == ((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(lastItem!)).GetType2KeyWord()))) {
+      && (global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.Ret
+      == ((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(lastItem!)).Type2KeyWord))) {
       global::DripSharp.Runtime.JavaCompat.ListRemove(glyphData.sequence,
         unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(glyphData.sequence)
         - 1)));
@@ -225,10 +225,10 @@ public class Type2CharStringParser {
   }
 
   static Type2CharStringParser() {
-    CALLSUBR = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callsubr.GetHashValue();
+    CALLSUBR = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callsubr.HashValue;
     CALLGSUBR
-      = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callgsubr.GetHashValue();
-    HINTMASK = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hintmask.GetHashValue();
-    CNTRMASK = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Cntrmask.GetHashValue();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callgsubr.HashValue;
+    HINTMASK = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hintmask.HashValue;
+    CNTRMASK = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Cntrmask.HashValue;
   }
 }

@@ -16,7 +16,7 @@ public class PDAnnotationCaret
     = null!;
 
   public PDAnnotationCaret() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCaret.SubType);
   }
 
@@ -36,13 +36,15 @@ public class PDAnnotationCaret
     margins.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(differenceTop));
     margins.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(differenceRight));
     margins.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(differenceBottom));
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, margins);
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, margins);
   }
 
-  public virtual float[] GetRectDifferences() {
-    global::DripSharp.PdfCarton.Cos.COSArray margin
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
-    return ((margin != default!) ? margin.ToFloatArray() : new float[] {  });
+  public virtual float[] RectDifferences {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray margin
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
+      return ((margin != default!) ? margin.ToFloatArray() : new float[] {  });
+    }
   }
 
   public virtual void SetCustomAppearanceHandler(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAppearanceHandler appearanceHandler) {

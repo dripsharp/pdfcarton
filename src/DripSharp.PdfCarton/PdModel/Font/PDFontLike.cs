@@ -9,13 +9,13 @@
 namespace DripSharp.PdfCarton.PdModel.Font;
 
 public interface PDFontLike {
-  public string GetName();
+  public string Name { get; }
 
-  public global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor GetFontDescriptor();
+  public global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor FontDescriptor { get; }
 
-  public global::DripSharp.PdfCarton.Util.Matrix GetFontMatrix();
+  public global::DripSharp.PdfCarton.Util.Matrix FontMatrix { get; }
 
-  public global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetBoundingBox();
+  public global::DripSharp.PdfCarton.Fonts.Util.BoundingBox BoundingBox { get; }
 
   public global::DripSharp.PdfCarton.Util.Vector GetPositionVector(int code);
 
@@ -27,9 +27,9 @@ public interface PDFontLike {
 
   public float GetWidthFromFont(int code);
 
-  public bool IsEmbedded();
+  public bool IsEmbedded { get; }
 
-  public bool IsDamaged();
+  public bool IsDamaged { get; }
 
-  public float GetAverageFontWidth();
+  public float AverageFontWidth { get; }
 }

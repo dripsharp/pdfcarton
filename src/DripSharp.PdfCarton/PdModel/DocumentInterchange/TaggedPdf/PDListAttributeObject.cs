@@ -12,7 +12,7 @@ public class PDListAttributeObject
 : global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDStandardAttributeObject {
   public const string OwnerList = "List";
 
-  protected internal const string ListNumbering = "ListNumbering";
+  protected internal const string ListNumberingKey = "ListNumbering";
 
   public const string ListNumberingCircle = "Circle";
 
@@ -33,7 +33,7 @@ public class PDListAttributeObject
   public const string ListNumberingUpperRoman = "UpperRoman";
 
   public PDListAttributeObject() {
-    this.SetOwner(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDListAttributeObject.OwnerList);
+    this.Owner = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDListAttributeObject.OwnerList;
   }
 
   public PDListAttributeObject(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary)
@@ -41,21 +41,18 @@ public class PDListAttributeObject
 
   }
 
-  public virtual string GetListNumbering() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDListAttributeObject.ListNumbering,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDListAttributeObject.ListNumberingNone);
-  }
-
-  public virtual void SetListNumbering(string listNumbering) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDListAttributeObject.ListNumbering,
-      listNumbering);
+  public virtual string ListNumbering {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDListAttributeObject.ListNumberingKey,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDListAttributeObject.ListNumberingNone);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDListAttributeObject.ListNumberingKey,
+        value);
   }
 
   public override string ToString() {
     global::System.Text.StringBuilder sb
       = new global::System.Text.StringBuilder().Append(base.ToString());
-    if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDListAttributeObject.ListNumbering)) {
-      sb.Append(", ListNumbering=").Append(this.GetListNumbering());
+    if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDListAttributeObject.ListNumberingKey)) {
+      sb.Append(", ListNumbering=").Append(this.ListNumbering);
     }
     return sb.ToString();
   }

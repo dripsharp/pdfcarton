@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "CFF ";
+  public const string TableTag = "CFF ";
 
   private global::DripSharp.PdfCarton.Fonts.Cff.CFFFont cffFont = null!;
 
@@ -19,19 +19,19 @@ public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
 
   internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
-    byte[] bytes = data.Read((int)((int)(this.GetLength())));
+    byte[] bytes = data.Read((int)((int)(this.Length)));
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser parser
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser();
     this.cffFont = global::DripSharp.Runtime.JavaCompat.ListGet(parser.Parse(bytes,
       new global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.CFFBytesource(ttf)), 0);
-    base.Initialized = true;
+    base.initialized = true;
   }
 
   internal override void ReadHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders outHeaders) { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead subReader
-        = data.CreateSubView(this.GetLength());
+        = data.CreateSubView(this.Length);
       global::System.Exception __dripsharpPrimary_65_31_0 = null!;
       try {
         global::DripSharp.PdfCarton.IO.RandomAccessRead reader;
@@ -40,7 +40,7 @@ public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
         } else {
           global::DripSharp.Runtime.JavaCompat.Assert(() => false, ()
             => "It is inefficient to read TTFDataStream into an array");
-          byte[] bytes = data.Read((int)((int)(this.GetLength())));
+          byte[] bytes = data.Read((int)((int)(this.Length)));
           reader = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(bytes);
         }
         new global::DripSharp.PdfCarton.Fonts.Cff.CFFParser().ParseFirstSubFontROS(reader,
@@ -55,9 +55,7 @@ public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Cff.CFFFont GetFont() {
-    return this.cffFont;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Cff.CFFFont Font => this.cffFont;
 
   internal class CFFBytesource : global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ByteSource {
     internal readonly global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf = null!;
@@ -67,8 +65,8 @@ public class CFFTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     }
 
     public virtual byte[] GetBytes() {
-      return this.ttf.GetTableBytes(global::DripSharp.Runtime.JavaCompat.MapGet(this.ttf.GetTableMap(),
-        global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.Tag));
+      return this.ttf.GetTableBytes(global::DripSharp.Runtime.JavaCompat.MapGet(this.ttf.TableMap,
+        global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.TableTag));
     }
   }
 

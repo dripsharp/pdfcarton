@@ -27,13 +27,13 @@ public sealed class ReleaseSmokePreflightTests
                    (PreflightDocument)new PreflightParser(input).Parse())
             {
                 ValidationResult result = document.Validate();
-                Assert.False(result.IsValid());
-                Assert.NotEmpty(result.GetErrorsList());
+                Assert.False(result.IsValid);
+                Assert.NotEmpty(result.ErrorsList);
                 Assert.All(
-                    result.GetErrorsList(),
-                    error => Assert.False(string.IsNullOrWhiteSpace(error.GetErrorCode())));
+                    result.ErrorsList,
+                    error => Assert.False(string.IsNullOrWhiteSpace(error.ErrorCode)));
             }
-            Assert.True(input.IsClosed());
+            Assert.True(input.IsClosed);
         }
         finally
         {

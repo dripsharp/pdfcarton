@@ -338,7 +338,7 @@ public sealed class DateConverter {
     if ((text == default!)) {
       return default!;
     }
-    return global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(text.GetString());
+    return global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(text.String);
   }
 
   public static global::System.DateTimeOffset? ToCalendar(string text) {

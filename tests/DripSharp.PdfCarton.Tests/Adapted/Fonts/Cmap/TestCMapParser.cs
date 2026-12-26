@@ -191,12 +191,12 @@ public class TestCMapParser {
     global::DripSharp.Testing.JavaAssertions.NotNull(cMap,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Failed to parse predefined CMap Adobe-Korea1-UCS2"));
-    global::DripSharp.Testing.JavaAssertions.Equal("Adobe-Korea1-UCS2", cMap.GetName(),
+    global::DripSharp.Testing.JavaAssertions.Equal("Adobe-Korea1-UCS2", cMap.Name,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "wrong CMap name"));
-    global::DripSharp.Testing.JavaAssertions.Equal(0, cMap.GetWMode(),
+    global::DripSharp.Testing.JavaAssertions.Equal(0, cMap.WMode,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "wrong WMode"));
-    global::DripSharp.Testing.JavaAssertions.False(cMap.HasCIDMappings(), null);
-    global::DripSharp.Testing.JavaAssertions.True(cMap.HasUnicodeMappings(), null);
+    global::DripSharp.Testing.JavaAssertions.False(cMap.HasCIDMappings, null);
+    global::DripSharp.Testing.JavaAssertions.True(cMap.HasUnicodeMappings, null);
     cMap
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser().ParsePredefined(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Identity-V"));
@@ -210,7 +210,7 @@ public class TestCMapParser {
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "src/test/resources/cmap"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "Identitybfrange"))));
-    global::DripSharp.Testing.JavaAssertions.Equal("Adobe-Identity-UCS", cMap.GetName(),
+    global::DripSharp.Testing.JavaAssertions.Equal("Adobe-Identity-UCS", cMap.Name,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "wrong CMap name"));
     byte[] bytes = new byte[] { unchecked((byte)(0)), unchecked((byte)(65)) };
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.NewString(bytes,

@@ -26,21 +26,13 @@ public class LookupTable {
     this.subTables = subTables;
   }
 
-  public virtual int GetLookupType() {
-    return this.lookupType;
-  }
+  public virtual int LookupType => this.lookupType;
 
-  public virtual int GetLookupFlag() {
-    return this.lookupFlag;
-  }
+  public virtual int LookupFlag => this.lookupFlag;
 
-  public virtual int GetMarkFilteringSet() {
-    return this.markFilteringSet;
-  }
+  public virtual int MarkFilteringSet => this.markFilteringSet;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupSubTable[] GetSubTables() {
-    return this.subTables;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupSubTable[] SubTables => this.subTables;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("LookupTable[lookupType=%d,lookupFlag=%d,markFilteringSet=%d]",

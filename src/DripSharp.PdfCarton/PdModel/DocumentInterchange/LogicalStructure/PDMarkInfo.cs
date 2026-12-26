@@ -19,16 +19,11 @@ public class PDMarkInfo : global::DripSharp.PdfCarton.PdModel.Common.COSObjectab
     this.dictionary = dic;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
 
-  public virtual bool IsMarked() {
-    return this.dictionary.GetBoolean("Marked", false);
-  }
-
-  public virtual void SetMarked(bool value) {
-    this.dictionary.SetBoolean("Marked", value);
+  public virtual bool IsMarked {
+    get => this.dictionary.GetBoolean("Marked", false);
+    set => this.dictionary.SetBoolean("Marked", value);
   }
 
   public virtual bool UsesUserProperties() {
@@ -39,14 +34,10 @@ public class PDMarkInfo : global::DripSharp.PdfCarton.PdModel.Common.COSObjectab
     this.dictionary.SetBoolean("UserProperties", userProps);
   }
 
-  public virtual bool IsSuspect() {
-    return this.dictionary.GetBoolean("Suspects", false);
+  public virtual bool IsSuspect {
+    get => this.dictionary.GetBoolean("Suspects", false);
+    set => this.dictionary.SetBoolean("Suspects", false);
   }
 
-  public virtual void SetSuspect(bool suspect) {
-    this.dictionary.SetBoolean("Suspects", false);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

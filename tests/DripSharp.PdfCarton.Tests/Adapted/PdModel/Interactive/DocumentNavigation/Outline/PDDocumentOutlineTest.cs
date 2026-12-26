@@ -14,13 +14,13 @@ public class PDDocumentOutlineTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem secondLevelChild
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     firstLevelChild.AddLast(secondLevelChild);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, secondLevelChild.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), firstLevelChild.GetOpenCount(),
+    global::DripSharp.Testing.JavaAssertions.Equal(0, secondLevelChild.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), firstLevelChild.OpenCount,
       null);
-    global::DripSharp.Testing.JavaAssertions.False((outline.GetOpenCount() < 0),
+    global::DripSharp.Testing.JavaAssertions.False((outline.OpenCount < 0),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat("Outlines count cannot be ",
-      outline.GetOpenCount())));
+      outline.OpenCount)));
   }
 
   internal virtual void OutlinesCount() {
@@ -29,16 +29,16 @@ public class PDDocumentOutlineTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem root
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     outline.AddLast(root);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, outline.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, outline.OpenCount, null);
     root.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, outline.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, outline.OpenCount, null);
     root.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, outline.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, outline.OpenCount, null);
     root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(2, root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(3, outline.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, outline.OpenCount, null);
   }
 
   [Xunit.Fact]

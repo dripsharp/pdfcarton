@@ -15,9 +15,9 @@ public interface PDContentStream {
 
   public global::DripSharp.PdfCarton.IO.RandomAccessRead GetContentsForStreamParsing();
 
-  public global::DripSharp.PdfCarton.PdModel.PDResources GetResources();
+  public global::DripSharp.PdfCarton.PdModel.PDResources Resources { get; }
 
-  public global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetBBox();
+  public global::DripSharp.PdfCarton.PdModel.Common.PDRectangle BBox { get; }
 
-  public global::DripSharp.PdfCarton.Util.Matrix GetMatrix();
+  public global::DripSharp.PdfCarton.Util.Matrix Matrix { get; }
 }

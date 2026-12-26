@@ -12,12 +12,12 @@ public class SynchronizedMetaDataValidation {
   protected internal virtual void AnalyzeTitleProperty(global::DripSharp.PdfCarton.PdModel.PDDocumentInformation dico,
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
-    string title = dico.GetTitle();
+    string title = dico.Title;
     if ((title != default!)) {
       title = this.RemoveTrailingNul(title);
       if ((dc != default!)) {
         try {
-          if ((dc.GetTitle() != default!)) {
+          if ((dc.Title != default!)) {
             if ((dc.GetTitle("x-default") != default!)) {
               if (!global::DripSharp.Runtime.JavaCompat.Equals(dc.GetTitle("x-default"), title)) {
                 global::DripSharp.Runtime.JavaCompat.Add(ve,
@@ -25,11 +25,11 @@ public class SynchronizedMetaDataValidation {
               }
             } else {
               global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> it
-                = global::DripSharp.Runtime.JavaCompat.Iterator(dc.GetTitleProperty().GetContainer().GetAllProperties());
-              if (it.HasNext()) {
+                = global::DripSharp.Runtime.JavaCompat.Iterator(dc.TitleProperty.Container.AllProperties);
+              if (it.HasNext) {
                 global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp = it.Next()!;
                 if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-                  if (!global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).GetStringValue(),
+                  if (!global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).StringValue,
                     title)) {
                     global::DripSharp.Runtime.JavaCompat.Add(ve,
                       this.UnsynchronizedMetaDataError("Title"));
@@ -61,20 +61,20 @@ public class SynchronizedMetaDataValidation {
   protected internal virtual void AnalyzeAuthorProperty(global::DripSharp.PdfCarton.PdModel.PDDocumentInformation dico,
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
-    string author = dico.GetAuthor();
+    string author = dico.Author;
     if ((author != default!)) {
       author = this.RemoveTrailingNul(author);
       if ((dc != default!)) {
-        if ((dc.GetCreatorsProperty() != default!)) {
-          if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(dc.GetCreators()) != 1)) {
+        if ((dc.CreatorsProperty != default!)) {
+          if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(dc.Creators) != 1)) {
             global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("Author",
               "In XMP metadata, Author(s) must be represented by a single entry in a text array (dc:creator) "));
           } else {
-            if ((global::DripSharp.Runtime.JavaCompat.ListGet(dc.GetCreators(), 0) == default!)) {
+            if ((global::DripSharp.Runtime.JavaCompat.ListGet(dc.Creators, 0) == default!)) {
               global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("Author",
                 "Property is defined as null"));
             } else {
-              if (!global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaCompat.ListGet(dc.GetCreators(),
+              if (!global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaCompat.ListGet(dc.Creators,
                 0), author)) {
                 global::DripSharp.Runtime.JavaCompat.Add(ve,
                   this.UnsynchronizedMetaDataError("Author"));
@@ -95,11 +95,11 @@ public class SynchronizedMetaDataValidation {
   protected internal virtual void AnalyzeSubjectProperty(global::DripSharp.PdfCarton.PdModel.PDDocumentInformation dico,
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
-    string subject = dico.GetSubject();
+    string subject = dico.Subject;
     if ((subject != default!)) {
       subject = this.RemoveTrailingNul(subject);
       if ((dc != default!)) {
-        if ((dc.GetDescriptionProperty() != default!)) {
+        if ((dc.DescriptionProperty != default!)) {
           try {
             if ((dc.GetDescription("x-default") == default!)) {
               global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("Subject",
@@ -129,15 +129,15 @@ public class SynchronizedMetaDataValidation {
   protected internal virtual void AnalyzeKeywordsProperty(global::DripSharp.PdfCarton.PdModel.PDDocumentInformation dico,
     global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
-    string keyword = dico.GetKeywords();
+    string keyword = dico.Keywords;
     if ((keyword != default!)) {
       keyword = this.RemoveTrailingNul(keyword);
       if ((pdf != default!)) {
-        if ((pdf.GetKeywordsProperty() == default!)) {
+        if ((pdf.KeywordsProperty == default!)) {
           global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("Keywords",
             "Property is not defined"));
         } else {
-          if (!global::DripSharp.Runtime.JavaCompat.Equals(pdf.GetKeywords(), keyword)) {
+          if (!global::DripSharp.Runtime.JavaCompat.Equals(pdf.Keywords, keyword)) {
             global::DripSharp.Runtime.JavaCompat.Add(ve,
               this.UnsynchronizedMetaDataError("Keywords"));
           }
@@ -152,15 +152,15 @@ public class SynchronizedMetaDataValidation {
   protected internal virtual void AnalyzeProducerProperty(global::DripSharp.PdfCarton.PdModel.PDDocumentInformation dico,
     global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
-    string producer = dico.GetProducer();
+    string producer = dico.Producer;
     if ((producer != default!)) {
       producer = this.RemoveTrailingNul(producer);
       if ((pdf != default!)) {
-        if ((pdf.GetProducerProperty() == default!)) {
+        if ((pdf.ProducerProperty == default!)) {
           global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("Producer",
             "Property is not defined"));
         } else {
-          if (!global::DripSharp.Runtime.JavaCompat.Equals(pdf.GetProducer(), producer)) {
+          if (!global::DripSharp.Runtime.JavaCompat.Equals(pdf.Producer, producer)) {
             global::DripSharp.Runtime.JavaCompat.Add(ve,
               this.UnsynchronizedMetaDataError("Producer"));
           }
@@ -175,15 +175,15 @@ public class SynchronizedMetaDataValidation {
   protected internal virtual void AnalyzeCreatorToolProperty(global::DripSharp.PdfCarton.PdModel.PDDocumentInformation dico,
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
-    string creatorTool = dico.GetCreator();
+    string creatorTool = dico.Creator;
     if ((creatorTool != default!)) {
       creatorTool = this.RemoveTrailingNul(creatorTool);
       if ((xmp != default!)) {
-        if ((xmp.GetCreatorToolProperty() == default!)) {
+        if ((xmp.CreatorToolProperty == default!)) {
           global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("CreatorTool",
             "Property is not defined"));
         } else {
-          if (!global::DripSharp.Runtime.JavaCompat.Equals(xmp.GetCreatorTool(), creatorTool)) {
+          if (!global::DripSharp.Runtime.JavaCompat.Equals(xmp.CreatorTool, creatorTool)) {
             global::DripSharp.Runtime.JavaCompat.Add(ve,
               this.UnsynchronizedMetaDataError("CreatorTool"));
           }
@@ -198,12 +198,12 @@ public class SynchronizedMetaDataValidation {
   protected internal virtual void AnalyzeCreationDateProperty(global::DripSharp.PdfCarton.PdModel.PDDocumentInformation dico,
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
-    global::System.DateTimeOffset? creationDate = dico.GetCreationDate();
+    global::System.DateTimeOffset? creationDate = dico.CreationDate;
     global::DripSharp.PdfCarton.Cos.COSBase item
-      = dico.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.CreationDate);
+      = dico.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.CreationDate);
     if (((creationDate != default!) && this.IsValidPDFDateFormat(item))) {
       if ((xmp != default!)) {
-        global::System.DateTimeOffset? xmpCreationDate = xmp.GetCreateDate();
+        global::System.DateTimeOffset? xmpCreationDate = xmp.CreateDate;
         if ((xmpCreationDate == default!)) {
           global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("CreationDate",
             "Property is not defined"));
@@ -213,7 +213,7 @@ public class SynchronizedMetaDataValidation {
             global::DripSharp.Runtime.JavaCompat.Add(ve,
               this.UnsynchronizedMetaDataError("CreationDate"));
           } else {
-            if ((this.HasTimeZone(xmp.GetCreateDateProperty().GetRawValue())
+            if ((this.HasTimeZone(xmp.CreateDateProperty.RawValue)
               != this.HasTimeZone(dico.GetPropertyStringValue("CreationDate")))) {
               global::DripSharp.Runtime.JavaCompat.Add(ve,
                 this.UnsynchronizedMetaDataError("CreationDate"));
@@ -230,12 +230,12 @@ public class SynchronizedMetaDataValidation {
   protected internal virtual void AnalyzeModifyDateProperty(global::DripSharp.PdfCarton.PdModel.PDDocumentInformation dico,
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
-    global::System.DateTimeOffset? modifyDate = dico.GetModificationDate();
+    global::System.DateTimeOffset? modifyDate = dico.ModificationDate;
     global::DripSharp.PdfCarton.Cos.COSBase item
-      = dico.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.ModDate);
+      = dico.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.ModDate);
     if (((modifyDate != default!) && this.IsValidPDFDateFormat(item))) {
       if ((xmp != default!)) {
-        global::System.DateTimeOffset? xmpModifyDate = xmp.GetModifyDate();
+        global::System.DateTimeOffset? xmpModifyDate = xmp.ModifyDate;
         if ((xmpModifyDate == default!)) {
           global::DripSharp.Runtime.JavaCompat.Add(ve, this.AbsentXMPPropertyError("ModifyDate",
             "Property is not defined"));
@@ -245,7 +245,7 @@ public class SynchronizedMetaDataValidation {
             global::DripSharp.Runtime.JavaCompat.Add(ve,
               this.UnsynchronizedMetaDataError("ModificationDate"));
           } else {
-            if ((this.HasTimeZone(xmp.GetModifyDateProperty().GetRawValue())
+            if ((this.HasTimeZone(xmp.ModifyDateProperty.RawValue)
               != this.HasTimeZone(dico.GetPropertyStringValue("ModDate")))) {
               global::DripSharp.Runtime.JavaCompat.Add(ve,
                 this.UnsynchronizedMetaDataError("ModificationDate"));
@@ -267,18 +267,18 @@ public class SynchronizedMetaDataValidation {
       throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException("Document provided is null");
     } else {
       global::DripSharp.PdfCarton.PdModel.PDDocumentInformation dico
-        = document.GetDocumentInformation();
+        = document.DocumentInformation;
       if ((metadata == default!)) {
         throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException("Metadata provided are null");
       } else {
-        global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc = metadata.GetDublinCoreSchema();
+        global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc = metadata.DublinCoreSchema;
         this.AnalyzeTitleProperty(dico, dc, ve);
         this.AnalyzeAuthorProperty(dico, dc, ve);
         this.AnalyzeSubjectProperty(dico, dc, ve);
-        global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf = metadata.GetAdobePDFSchema();
+        global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf = metadata.AdobePDFSchema;
         this.AnalyzeKeywordsProperty(dico, pdf, ve);
         this.AnalyzeProducerProperty(dico, pdf, ve);
-        global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp = metadata.GetXMPBasicSchema();
+        global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmp = metadata.XMPBasicSchema;
         this.AnalyzeCreatorToolProperty(dico, xmp, ve);
         this.AnalyzeCreationDateProperty(dico, xmp, ve);
         this.AnalyzeModifyDateProperty(dico, xmp, ve);
@@ -356,7 +356,7 @@ public class SynchronizedMetaDataValidation {
 
   private bool IsValidPDFDateFormat(global::DripSharp.PdfCarton.Cos.COSBase item) {
     if ((item is global::DripSharp.PdfCarton.Cos.COSString)) {
-      string date = ((global::DripSharp.PdfCarton.Cos.COSString)(item!)).GetString();
+      string date = ((global::DripSharp.PdfCarton.Cos.COSString)(item!)).String;
       if (global::DripSharp.Runtime.JavaCompat.StringMatches(date,
         "D:\\d{4}(\\d{2}(\\d{2}(\\d{2}(\\d{2}(\\d{2}([\\+\\-Z](\\d{2}'\\d{2}')?)?)?)?)?)?)?")) {
         return true;

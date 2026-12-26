@@ -94,9 +94,7 @@ public sealed class CFFExpertCharset : global::DripSharp.PdfCarton.Fonts.Cff.CFF
     }
   }
 
-  public static global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset GetInstance() {
-    return global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset.INSTANCE;
-  }
+  public static global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset Instance => global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset.INSTANCE;
 
   private static readonly global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset INSTANCE;
 

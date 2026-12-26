@@ -32,7 +32,7 @@ public class JPEGFactoryTest {
             global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8,
               344, 287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
               global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
+              global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
             global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
               ximage,
               global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
@@ -80,7 +80,7 @@ public class JPEGFactoryTest {
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, 343,
             287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceCMYK.Instance.GetName()));
+            global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceCMYK.Instance.Name));
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
             ximage,
             global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
@@ -122,7 +122,7 @@ public class JPEGFactoryTest {
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, 344,
             287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
+            global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
             ximage,
             global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
@@ -163,7 +163,7 @@ public class JPEGFactoryTest {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, 344,
           287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
           ximage, global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpegrgb.pdf"));
@@ -195,7 +195,7 @@ public class JPEGFactoryTest {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, 344,
           287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
           ximage, global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg256.pdf"));
@@ -253,13 +253,13 @@ public class JPEGFactoryTest {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, width,
           height, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
-        global::DripSharp.Testing.JavaAssertions.NotNull(ximage.GetSoftMask(), null);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.GetSoftMask(),
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
+        global::DripSharp.Testing.JavaAssertions.NotNull(ximage.SoftMask, null);
+        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.SoftMask,
           8, width, height, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
-        global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.GetSoftMask().GetImage()) > global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
+        global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.SoftMask.Image) > global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
           10)), null);
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
           ximage, global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
@@ -318,13 +318,13 @@ public class JPEGFactoryTest {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, width,
           height, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
-        global::DripSharp.Testing.JavaAssertions.NotNull(ximage.GetSoftMask(), null);
-        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.GetSoftMask(),
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
+        global::DripSharp.Testing.JavaAssertions.NotNull(ximage.SoftMask, null);
+        global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage.SoftMask,
           8, width, height, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
-        global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.GetSoftMask().GetImage()) > global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
+        global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.ColorCount(ximage.SoftMask.Image) > global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),
           10)), null);
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
           ximage, global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
@@ -383,8 +383,8 @@ public class JPEGFactoryTest {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, width,
           height, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
-        global::DripSharp.Testing.JavaAssertions.Null(ximage.GetSoftMask(), null);
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
+        global::DripSharp.Testing.JavaAssertions.Null(ximage.SoftMask, null);
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document,
           ximage, global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpeg-ushort555rgb.pdf"));
@@ -410,7 +410,7 @@ public class JPEGFactoryTest {
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage, 8, 500, 500,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "jpg"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.GetName()));
+      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance.Name));
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.DoWritePDF(document, ximage,
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactoryTest.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-5196-lotus.pdf"));
@@ -422,17 +422,15 @@ public class JPEGFactoryTest {
   private void CheckJpegStream(global::DripSharp.Runtime.JavaFile testResultsDir, string filename,
     global::System.IO.Stream expected) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(testResultsDir,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(testResultsDir,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)));
       global::System.Exception __dripsharpPrimary_331_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject img
-          = (global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)(doc.GetPage(0).GetResources().GetXObject(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          = (global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)(doc.GetPage(0).Resources.GetXObject(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Im1")))!); {
           global::System.IO.Stream dctStream
-            = img.CreateInputStream(global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Cos.COSName.DctDecode.GetName()));
+            = img.CreateInputStream(global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Cos.COSName.DctDecode.Value));
           global::System.Exception __dripsharpPrimary_335_30_0 = null!;
           try {
             global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(expected),

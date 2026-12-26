@@ -80,9 +80,7 @@ public sealed class COSInteger : global::DripSharp.PdfCarton.Cos.COSNumber {
     return this.value;
   }
 
-  public bool IsValid() {
-    return this.__field_isValid;
-  }
+  public bool IsValid => this.__field_isValid;
 
   public override void Accept(global::DripSharp.PdfCarton.Cos.ICOSVisitor visitor) {
     visitor.VisitFromInt(this);

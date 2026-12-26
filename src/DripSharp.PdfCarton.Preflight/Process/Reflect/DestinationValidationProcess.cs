@@ -11,8 +11,8 @@ namespace DripSharp.PdfCarton.Preflight.Process.Reflect;
 public class DestinationValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = ctx.GetValidationPath();
-    if (vPath.IsEmpty()) {
+    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = ctx.ValidationPath;
+    if (vPath.IsEmpty) {
       return;
     }
     if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.Cos.COSBase)))) {

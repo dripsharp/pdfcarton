@@ -34,7 +34,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
     global::DripSharp.PdfCarton.Xmp.Types.Cardinality card) {
     this.metadata = metadata;
     this.schemaClass = schemaClass;
-    this.typeMapping = metadata.GetTypeMapping();
+    this.typeMapping = metadata.TypeMapping;
     this.fieldName = fieldName;
     this.type = type;
     this.cardinality = card;
@@ -49,7 +49,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
         = this.CalculateSimpleGetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
         this.fieldName));
       global::System.Reflection.MethodInfo get__83_20
-        = global::DripSharp.Runtime.JavaCompat.GetMethod(this.schemaClass,
+        = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getter__82_20));
       object result__84_20 = get__83_20.Invoke(schema, new object?[] {  });
       global::DripSharp.Testing.JavaAssertions.Null(result__84_20, null);
@@ -58,7 +58,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
         = this.CalculateArrayGetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
         this.fieldName));
       global::System.Reflection.MethodInfo get__91_20
-        = global::DripSharp.Runtime.JavaCompat.GetMethod(this.schemaClass,
+        = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getter__90_20));
       object result__92_20 = get__91_20.Invoke(schema, new object?[] {  });
       global::DripSharp.Testing.JavaAssertions.Null(result__92_20, null);
@@ -129,11 +129,11 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
     switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(this.cardinality)) {
       case 2:
         schema.AddUnqualifiedSequenceValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-          property.GetPropertyName()), property);
+          property.PropertyName), property);
         break;
       case 1:
         schema.AddBagValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-          property.GetPropertyName()), property);
+          property.PropertyName), property);
         break;
       default:
         throw new global::System.Exception(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -189,26 +189,26 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
     object value = this.GetJavaValue(this.type);
     global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty asp
       = this.typeMapping.InstanciateSimpleProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      schema.GetNamespace()), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      schema.GetPrefix()), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+      schema.Namespace), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+      schema.Prefix), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName), value, this.type);
     global::System.Reflection.MethodInfo set
-      = global::DripSharp.Runtime.JavaCompat.GetMethod(this.schemaClass,
+      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setter),
-      this.type.GetImplementingClass());
+      this.type.ImplementingClass);
     set.Invoke(schema, new object?[] { asp });
     global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty stored
       = (global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)(schema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName))!);
-    global::DripSharp.Testing.JavaAssertions.Equal(value, stored.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(value, stored.Value, null);
     string getter
       = global::DripSharp.Runtime.JavaCompat.Concat(this.CalculateSimpleGetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName)), "Property");
     global::System.Reflection.MethodInfo get
-      = global::DripSharp.Runtime.JavaCompat.GetMethod(this.schemaClass,
+      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getter));
     object result = get.Invoke(schema, new object?[] {  });
-    global::DripSharp.Testing.JavaAssertions.True(this.type.GetImplementingClass().IsAssignableFrom(((object)(result)).GetType()),
+    global::DripSharp.Testing.JavaAssertions.True(this.type.ImplementingClass.IsAssignableFrom(((object)(result)).GetType()),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(asp, result, null);
   }
@@ -235,7 +235,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
       this.fieldName)));
     object value1 = this.GetJavaValue(this.type);
     global::System.Reflection.MethodInfo set
-      = global::DripSharp.Runtime.JavaCompat.GetMethod(this.schemaClass,
+      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setter),
       this.GetJavaType(this.type));
     set.Invoke(schema, new object?[] { value1 });
@@ -243,7 +243,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
       = global::DripSharp.Runtime.JavaCompat.Concat(this.CalculateArrayGetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName)), "Property");
     global::System.Reflection.MethodInfo getcp
-      = global::DripSharp.Runtime.JavaCompat.GetMethod(this.schemaClass,
+      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getter));
     object ocp = getcp.Invoke(schema, new object?[] {  });
     global::DripSharp.Testing.JavaAssertions.True((ocp is global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty),
@@ -251,23 +251,23 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
     global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty cp
       = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(ocp!);
     global::DripSharp.Testing.JavaAssertions.Equal(1,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(cp.GetContainer().GetAllProperties()),
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(cp.Container.AllProperties),
       null);
     object value2 = this.GetJavaValue(this.type);
     set.Invoke(schema, new object?[] { value2 });
     global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(cp.GetContainer().GetAllProperties()),
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(cp.Container.AllProperties),
       null);
     string remover = global::DripSharp.Runtime.JavaCompat.Concat("remove",
       this.CalculateFieldNameForMethod(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName)));
     global::System.Reflection.MethodInfo remove
-      = global::DripSharp.Runtime.JavaCompat.GetMethod(this.schemaClass,
+      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", remover),
       this.GetJavaType(this.type));
     remove.Invoke(schema, new object?[] { value1 });
     global::DripSharp.Testing.JavaAssertions.Equal(1,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(cp.GetContainer().GetAllProperties()),
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(cp.Container.AllProperties),
       null);
   }
 
@@ -275,7 +275,7 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = this.GetSchema();
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     sb.Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      schema.GetPrefix())).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+      schema.Prefix)).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       ":")).Append(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", name));
     return sb.ToString();
   }
@@ -296,18 +296,18 @@ internal class SchemaTester : global::DripSharp.PdfCarton.Xmp.Types.AbstractType
       this.fieldName));
     object value = this.GetJavaValue(this.type);
     global::System.Reflection.MethodInfo set
-      = global::DripSharp.Runtime.JavaCompat.GetMethod(this.schemaClass,
+      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setter), typeof(string));
     set.Invoke(schema, new object?[] { value });
     global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty stored
       = (global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)(schema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName))!);
-    global::DripSharp.Testing.JavaAssertions.Equal(value, stored.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(value, stored.Value, null);
     string getter
       = this.CalculateSimpleGetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.fieldName));
     global::System.Reflection.MethodInfo get
-      = global::DripSharp.Runtime.JavaCompat.GetMethod(this.schemaClass,
+      = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(this.schemaClass,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", getter));
     object result = get.Invoke(schema, new object?[] {  });
     global::DripSharp.Testing.JavaAssertions.Equal(value, result, null);

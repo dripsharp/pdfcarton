@@ -48,7 +48,7 @@ public class PDAnnotationText
   public const string SubType = "Text";
 
   public PDAnnotationText() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.SubType);
   }
 
@@ -56,39 +56,27 @@ public class PDAnnotationText
 
   }
 
-  public virtual void SetOpen(bool open) {
-    this.GetCOSObject().SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName("Open"),
-      open);
+  public virtual bool Open {
+    get => this.COSObject.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName("Open"),
+        false);
+    set => this.COSObject.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName("Open"),
+        value);
   }
 
-  public virtual bool GetOpen() {
-    return this.GetCOSObject().GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName("Open"),
-      false);
+  public virtual string Name {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameNote);
+    set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, value);
   }
 
-  public virtual void SetName(string name) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, name);
+  public virtual string State {
+    get => this.COSObject.GetString(global::DripSharp.PdfCarton.Cos.COSName.State);
+    set => this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.State, value);
   }
 
-  public virtual string GetName() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameNote);
-  }
-
-  public virtual string GetState() {
-    return this.GetCOSObject().GetString(global::DripSharp.PdfCarton.Cos.COSName.State);
-  }
-
-  public virtual void SetState(string state) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.State, state);
-  }
-
-  public virtual string GetStateModel() {
-    return this.GetCOSObject().GetString(global::DripSharp.PdfCarton.Cos.COSName.StateModel);
-  }
-
-  public virtual void SetStateModel(string stateModel) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.StateModel, stateModel);
+  public virtual string StateModel {
+    get => this.COSObject.GetString(global::DripSharp.PdfCarton.Cos.COSName.StateModel);
+    set => this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.StateModel, value);
   }
 
   public virtual void SetCustomAppearanceHandler(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAppearanceHandler appearanceHandler) {

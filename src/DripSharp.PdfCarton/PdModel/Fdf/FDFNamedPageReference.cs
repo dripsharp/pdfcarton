@@ -19,26 +19,17 @@ public class FDFNamedPageReference : global::DripSharp.PdfCarton.PdModel.Common.
     this.@ref = r;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.@ref;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.@ref;
+
+  public virtual string Name {
+    get => this.@ref.GetString(global::DripSharp.PdfCarton.Cos.COSName.Name);
+    set => this.@ref.SetString(global::DripSharp.PdfCarton.Cos.COSName.Name, value);
   }
 
-  public virtual string GetName() {
-    return this.@ref.GetString(global::DripSharp.PdfCarton.Cos.COSName.Name);
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification FileSpecification {
+    get => global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(this.@ref.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F));
+    set => this.@ref.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, value);
   }
 
-  public virtual void SetName(string name) {
-    this.@ref.SetString(global::DripSharp.PdfCarton.Cos.COSName.Name, name);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification GetFileSpecification() {
-    return global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(this.@ref.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F));
-  }
-
-  public virtual void SetFileSpecification(global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification fs) {
-    this.@ref.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, fs);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

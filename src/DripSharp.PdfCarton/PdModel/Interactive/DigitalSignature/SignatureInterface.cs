@@ -11,17 +11,3 @@ namespace DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature;
 public interface SignatureInterface {
   public byte[] Sign(global::System.IO.Stream content);
 }
-
-public sealed class __SignatureInterfaceFunctionalAdapter
-: global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.SignatureInterface {
-  private readonly global::System.Func<global::System.IO.Stream, byte[]> implementation;
-
-  public __SignatureInterfaceFunctionalAdapter(global::System.Func<global::System.IO.Stream,
-    byte[]> implementation) {
-    this.implementation = implementation;
-  }
-
-  public byte[] Sign(global::System.IO.Stream content) {
-    return this.implementation(content);
-  }
-}

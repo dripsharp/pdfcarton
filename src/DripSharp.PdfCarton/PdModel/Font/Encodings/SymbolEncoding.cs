@@ -20,13 +20,9 @@ public class SymbolEncoding : global::DripSharp.PdfCarton.PdModel.Font.Encodings
     }
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName("SymbolEncoding");
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject => global::DripSharp.PdfCarton.Cos.COSName.GetPDFName("SymbolEncoding");
 
-  public override string GetEncodingName() {
-    return "SymbolEncoding";
-  }
+  public override string EncodingName => "SymbolEncoding";
 
   static SymbolEncoding() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding).TypeHandle);

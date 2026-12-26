@@ -153,130 +153,93 @@ public class PDViewerPreferences : global::DripSharp.PdfCarton.PdModel.Common.CO
     this.prefs = dic;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.prefs;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.prefs;
+
+  public virtual bool HideToolbar {
+    get => this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideToolbar, false);
+    set => this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideToolbar, value);
   }
 
-  public virtual bool HideToolbar() {
-    return this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideToolbar, false);
+  public virtual bool HideMenubar {
+    get => this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideMenubar, false);
+    set => this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideMenubar, value);
   }
 
-  public virtual void SetHideToolbar(bool value) {
-    this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideToolbar, value);
+  public virtual bool HideWindowUI {
+    get => this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideWindowui, false);
+    set => this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideWindowui, value);
   }
 
-  public virtual bool HideMenubar() {
-    return this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideMenubar, false);
+  public virtual bool FitWindow {
+    get => this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.FitWindow, false);
+    set => this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.FitWindow, value);
   }
 
-  public virtual void SetHideMenubar(bool value) {
-    this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideMenubar, value);
+  public virtual bool CenterWindow {
+    get => this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.CenterWindow, false);
+    set => this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.CenterWindow, value);
   }
 
-  public virtual bool HideWindowUI() {
-    return this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideWindowui, false);
+  public virtual bool DisplayDocTitle {
+    get => this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.DisplayDocTitle, false);
+    set => this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.DisplayDocTitle, value);
   }
 
-  public virtual void SetHideWindowUI(bool value) {
-    this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.HideWindowui, value);
-  }
-
-  public virtual bool FitWindow() {
-    return this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.FitWindow, false);
-  }
-
-  public virtual void SetFitWindow(bool value) {
-    this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.FitWindow, value);
-  }
-
-  public virtual bool CenterWindow() {
-    return this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.CenterWindow, false);
-  }
-
-  public virtual void SetCenterWindow(bool value) {
-    this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.CenterWindow, value);
-  }
-
-  public virtual bool DisplayDocTitle() {
-    return this.prefs.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.DisplayDocTitle, false);
-  }
-
-  public virtual void SetDisplayDocTitle(bool value) {
-    this.prefs.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.DisplayDocTitle, value);
-  }
-
-  public virtual string GetNonFullScreenPageMode() {
-    return this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.NonFullScreenPageMode,
+  public virtual string NonFullScreenPageMode => this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.NonFullScreenPageMode,
       global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.NON_FULL_SCREEN_PAGE_MODE.UseNone.ToString());
-  }
 
   public virtual void SetNonFullScreenPageMode(global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.NON_FULL_SCREEN_PAGE_MODE value) {
     this.prefs.SetName(global::DripSharp.PdfCarton.Cos.COSName.NonFullScreenPageMode,
       value.ToString());
   }
 
-  public virtual string GetReadingDirection() {
-    return this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Direction,
+  public virtual string ReadingDirection => this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Direction,
       global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.READING_DIRECTION.L2r.ToString());
-  }
 
   public virtual void SetReadingDirection(global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.READING_DIRECTION value) {
     this.prefs.SetName(global::DripSharp.PdfCarton.Cos.COSName.Direction, value.ToString());
   }
 
-  public virtual string GetViewArea() {
-    return this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.ViewArea,
+  public virtual string ViewArea => this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.ViewArea,
       global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.BOUNDARY.CropBox.ToString());
-  }
 
   public virtual void SetViewArea(global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.BOUNDARY value) {
     this.prefs.SetName(global::DripSharp.PdfCarton.Cos.COSName.ViewArea, value.ToString());
   }
 
-  public virtual string GetViewClip() {
-    return this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.ViewClip,
+  public virtual string ViewClip => this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.ViewClip,
       global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.BOUNDARY.CropBox.ToString());
-  }
 
   public virtual void SetViewClip(global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.BOUNDARY value) {
     this.prefs.SetName(global::DripSharp.PdfCarton.Cos.COSName.ViewClip, value.ToString());
   }
 
-  public virtual string GetPrintArea() {
-    return this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.PrintArea,
+  public virtual string PrintArea => this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.PrintArea,
       global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.BOUNDARY.CropBox.ToString());
-  }
 
   public virtual void SetPrintArea(global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.BOUNDARY value) {
     this.prefs.SetName(global::DripSharp.PdfCarton.Cos.COSName.PrintArea, value.ToString());
   }
 
-  public virtual string GetPrintClip() {
-    return this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.PrintClip,
+  public virtual string PrintClip => this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.PrintClip,
       global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.BOUNDARY.CropBox.ToString());
-  }
 
   public virtual void SetPrintClip(global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.BOUNDARY value) {
     this.prefs.SetName(global::DripSharp.PdfCarton.Cos.COSName.PrintClip, value.ToString());
   }
 
-  public virtual string GetDuplex() {
-    return this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Duplex);
-  }
+  public virtual string Duplex => this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Duplex);
 
   public virtual void SetDuplex(global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.DUPLEX value) {
     this.prefs.SetName(global::DripSharp.PdfCarton.Cos.COSName.Duplex, value.ToString());
   }
 
-  public virtual string GetPrintScaling() {
-    return this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.PrintScaling,
+  public virtual string PrintScaling => this.prefs.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.PrintScaling,
       global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.PRINT_SCALING.AppDefault.ToString());
-  }
 
   public virtual void SetPrintScaling(global::DripSharp.PdfCarton.PdModel.Interactive.ViewerPreferences.PDViewerPreferences.PRINT_SCALING value) {
     this.prefs.SetName(global::DripSharp.PdfCarton.Cos.COSName.PrintScaling, value.ToString());
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

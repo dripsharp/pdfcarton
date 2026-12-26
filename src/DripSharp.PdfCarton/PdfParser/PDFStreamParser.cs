@@ -51,11 +51,11 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
 
   public virtual object ParseNextToken() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    if (base.Source.IsClosed()) {
+    if (base.Source.IsClosed) {
       return default!;
     }
     this.SkipSpaces();
-    if (base.Source.IsEOF()) {
+    if (base.Source.IsEOF) {
       this.Dispose();
       return default!;
     }
@@ -73,7 +73,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
           } catch (global::System.IO.IOException) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.PDFStreamParser.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Stop reading invalid dictionary from content stream at offset ",
-              base.Source.GetPosition())));
+              base.Source.Position)));
             this.Dispose();
             return default!;
           }
@@ -86,7 +86,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
         } catch (global::System.IO.IOException) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.PDFStreamParser.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Stop reading invalid array from content stream at offset ",
-            base.Source.GetPosition())));
+            base.Source.Position)));
           this.Dispose();
           return default!;
         }
@@ -161,21 +161,21 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
           if ((this.inlineImageDepth > 1)) {
             throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Nested '",
               global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImage),
-              "' operator not allowed at offset "), base.Source.GetPosition()), ", first: "),
+              "' operator not allowed at offset "), base.Source.Position), ", first: "),
               this.inlineOffset));
           } else {
-            this.inlineOffset = base.Source.GetPosition();
+            this.inlineOffset = base.Source.Position;
           }
           global::DripSharp.PdfCarton.Cos.COSDictionary imageParams
             = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-          beginImageOP.SetImageParameters(imageParams);
+          beginImageOP.ImageParameters = imageParams;
           object nextToken = default!;
           while (((nextToken = this.ParseNextToken()) is global::DripSharp.PdfCarton.Cos.COSName)) {
             object value = this.ParseNextToken();
             if (!((value is global::DripSharp.PdfCarton.Cos.COSBase))) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.PDFStreamParser.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Unexpected token in inline image dictionary at offset ",
-                (base.Source.IsClosed() ? (object)("EOF") : (object)(base.Source.GetPosition())))));
+                (base.Source.IsClosed ? (object)("EOF") : (object)(base.Source.Position)))));
               break;
             }
             imageParams.SetItem((global::DripSharp.PdfCarton.Cos.COSName)(nextToken!),
@@ -184,19 +184,19 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
           if ((nextToken! is global::DripSharp.PdfCarton.ContentStream.Operators.Operator)) {
             global::DripSharp.PdfCarton.ContentStream.Operators.Operator imageData__273_34
               = (global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(nextToken!);
-            if (((imageData__273_34!.GetImageData() == default!)
-              || (imageData__273_34!.GetImageData().Length == 0))) {
+            if (((imageData__273_34!.ImageData == default!)
+              || (imageData__273_34!.ImageData.Length == 0))) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.PDFStreamParser.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("empty inline image at stream offset ",
-                (base.Source.IsClosed() ? (object)("EOF") : (object)(base.Source.GetPosition())))));
+                (base.Source.IsClosed ? (object)("EOF") : (object)(base.Source.Position)))));
             }
-            beginImageOP.SetImageData(imageData__273_34!.GetImageData());
+            beginImageOP.ImageData = imageData__273_34!.ImageData;
             this.inlineImageDepth--;
           } else {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.PDFStreamParser.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("nextToken ",
-              nextToken!), " at position "), (base.Source.IsClosed() ? (object)("EOF")
-              : (object)(base.Source.GetPosition()))), ", expected "),
+              nextToken!), " at position "), (base.Source.IsClosed ? (object)("EOF")
+              : (object)(base.Source.Position))), ", expected "),
               global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImageData),
               "?!")));
           }
@@ -208,7 +208,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
           unchecked((char)(base.Source.Read())));
         if (!global::DripSharp.Runtime.JavaCompat.Equals(id,
           global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImageData)) {
-          long currentPosition = base.Source.GetPosition();
+          long currentPosition = base.Source.Position;
           this.Dispose();
           throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Error: Expected operator 'ID' actual='",
             id), "' at stream offset "), currentPosition));
@@ -221,14 +221,14 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
         int lastByte = base.Source.Read();
         int currentByte = base.Source.Read();
         while ((!(((((lastByte == (int)'E') && (currentByte == (int)'I'))
-          && this.HasNextSpaceOrReturn()) && this.HasNoFollowingBinData())) && !(this.IsEOF()))) {
+          && this.HasNextSpaceOrReturn) && this.HasNoFollowingBinData())) && !(this.IsEOF))) {
           global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(imageData__300_39, lastByte);
           lastByte = currentByte;
           currentByte = base.Source.Read();
         }
         global::DripSharp.PdfCarton.ContentStream.Operators.Operator beginImageDataOP
           = global::DripSharp.PdfCarton.ContentStream.Operators.Operator.GetOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImageData);
-        beginImageDataOP.SetImageData(imageData__300_39.ToArray());
+        beginImageDataOP.ImageData = imageData__300_39.ToArray();
         return beginImageDataOP;
       case ']':
         base.Source.Read();
@@ -306,7 +306,7 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
     if (!noBinData) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.PDFStreamParser.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("ignoring 'EI' assumed to be in the middle of inline image at stream offset ",
-        base.Source.GetPosition()), ", s = '"), s), "'")));
+        base.Source.Position), ", s = '"), s), "'")));
     }
     return noBinData;
   }
@@ -334,12 +334,10 @@ public class PDFStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseParser 
     return (((c == 10) || (c == 13)) || (c == 32));
   }
 
-  private bool HasNextSpaceOrReturn() {
-    return this.IsSpaceOrReturn(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek());
-  }
+  private bool HasNextSpaceOrReturn => this.IsSpaceOrReturn(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek());
 
   public virtual void Dispose() {
-    if (((base.Source != default!) && !(base.Source.IsClosed()))) {
+    if (((base.Source != default!) && !(base.Source.IsClosed))) {
       base.Source.Dispose();
     }
   }

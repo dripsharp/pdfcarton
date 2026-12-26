@@ -41,9 +41,7 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
     this.length = this.data.Length;
   }
 
-  public override long GetCurrentPosition() {
-    return this.currentPosition;
-  }
+  public override long CurrentPosition => this.currentPosition;
 
   public override void Dispose() {}
 
@@ -105,9 +103,7 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
     return global::DripSharp.Runtime.JavaCompat.NewMemoryStream(this.data);
   }
 
-  public override long GetOriginalDataSize() {
-    return this.length;
-  }
+  public override long OriginalDataSize => this.length;
 
   static RandomAccessReadDataStream() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream).TypeHandle);

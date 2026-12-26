@@ -62,9 +62,7 @@ internal class SoftMask : global::DripSharp.PdfCarton.Drawing.IPaint {
     return new global::DripSharp.PdfCarton.Rendering.SoftMask.SoftPaintContext(ctx, this);
   }
 
-  public virtual int GetTransparency() {
-    return global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT;
-  }
+  public virtual int Transparency => global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT;
 
   internal class SoftPaintContext : global::DripSharp.PdfCarton.Drawing.IPaintContext {
     internal readonly global::DripSharp.PdfCarton.Drawing.IPaintContext context = null!;
@@ -88,16 +86,14 @@ internal class SoftMask : global::DripSharp.PdfCarton.Drawing.IPaint {
       }
     }
 
-    public virtual global::DripSharp.PdfCarton.Drawing.ColorModel GetColorModel() {
-      return global::DripSharp.PdfCarton.Rendering.SoftMask.ARGB_COLOR_MODEL;
-    }
+    public virtual global::DripSharp.PdfCarton.Drawing.ColorModel ColorModel => global::DripSharp.PdfCarton.Rendering.SoftMask.ARGB_COLOR_MODEL;
 
     public virtual global::DripSharp.PdfCarton.Drawing.Raster GetRaster(int x1, int y1, int w, int h) {
       global::DripSharp.PdfCarton.Drawing.Raster contextRaster = this.context.GetRaster(x1, y1, w, h);
       global::DripSharp.PdfCarton.Drawing.ColorModel contextRasterColorModel
-        = this.context.GetColorModel();
+        = this.context.ColorModel;
       global::DripSharp.PdfCarton.Drawing.Raster outputRaster
-        = this.GetColorModel().CreateCompatibleWritableRaster(w, h);
+        = this.ColorModel.CreateCompatibleWritableRaster(w, h);
       x1 = unchecked((x1
         - unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(this.__outer.bboxDevice.Left)))));
       y1 = unchecked((y1

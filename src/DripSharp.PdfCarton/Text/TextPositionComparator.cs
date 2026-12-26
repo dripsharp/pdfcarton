@@ -12,16 +12,16 @@ public class TextPositionComparator
 : global::System.Collections.Generic.IComparer<global::DripSharp.PdfCarton.Text.TextPosition> {
   public virtual int Compare(global::DripSharp.PdfCarton.Text.TextPosition pos1,
     global::DripSharp.PdfCarton.Text.TextPosition pos2) {
-    int cmp1 = global::DripSharp.Runtime.JavaCompat.CompareFloat(pos1.GetDir(), pos2.GetDir());
+    int cmp1 = global::DripSharp.Runtime.JavaCompat.CompareFloat(pos1.Dir, pos2.Dir);
     if ((cmp1 != 0)) {
       return cmp1;
     }
-    float x1 = pos1.GetXDirAdj();
-    float x2 = pos2.GetXDirAdj();
-    float pos1YBottom = pos1.GetYDirAdj();
-    float pos2YBottom = pos2.GetYDirAdj();
-    float pos1YTop = (pos1YBottom - pos1.GetHeightDir());
-    float pos2YTop = (pos2YBottom - pos2.GetHeightDir());
+    float x1 = pos1.XDirAdj;
+    float x2 = pos2.XDirAdj;
+    float pos1YBottom = pos1.YDirAdj;
+    float pos2YBottom = pos2.YDirAdj;
+    float pos1YTop = (pos1YBottom - pos1.HeightDir);
+    float pos2YTop = (pos2YBottom - pos2.HeightDir);
     float yDifference = global::System.Math.Abs((pos1YBottom - pos2YBottom));
     if ((((yDifference < 0.1D) || ((pos2YBottom >= pos1YTop) && (pos2YBottom <= pos1YBottom)))
       || ((pos1YBottom >= pos2YTop) && (pos1YBottom <= pos2YBottom)))) {

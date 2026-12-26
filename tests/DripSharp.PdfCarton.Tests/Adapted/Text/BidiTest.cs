@@ -22,14 +22,12 @@ public class BidiTest {
   internal virtual void SetUp() {
     global::DripSharp.Runtime.JavaCompat.CreateDirectories(global::DripSharp.Runtime.JavaCompat.FileToPath(global::DripSharp.PdfCarton.Text.BidiTest.OUT_DIR));
     this.document
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Text.BidiTest.IN_DIR,
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Text.BidiTest.IN_DIR,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.Text.BidiTest.NAME_OF_PDF)) });
+        global::DripSharp.PdfCarton.Text.BidiTest.NAME_OF_PDF)));
     this.stripper = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
-    this.stripper.SetLineSeparator(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "\n"));
+    this.stripper.LineSeparator = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "\n");
   }
 
   internal virtual void TestSorted() {
@@ -90,7 +88,7 @@ public class BidiTest {
           global::DripSharp.PdfCarton.Text.BidiTest.ENCODING)), 1024, false);
         global::System.Exception __dripsharpPrimary_126_21_0 = null!;
         try {
-          this.stripper.SetSortByPosition(bSort);
+          this.stripper.SortByPosition = bSort;
           this.stripper.WriteText(this.document, writer);
         } catch (global::System.Exception __dripsharpCaught_126_21_0) {
           __dripsharpPrimary_126_21_0 = __dripsharpCaught_126_21_0;

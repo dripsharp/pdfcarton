@@ -61,7 +61,7 @@ public sealed class SettingsTests : IDisposable
 
         using var document = Loader.LoadPDF(PagesOfOne(4, claimed: 213_804_087));
 
-        Assert.Equal(4, document.GetPages().Count());
+        Assert.Equal(4, document.Pages.Count());
     }
 
     [Fact]
@@ -70,10 +70,10 @@ public sealed class SettingsTests : IDisposable
         PdfCartonSettings.MaxPages = 3;
         using var document = Loader.LoadPDF(PagesOfOne(4, claimed: 1));
 
-        Assert.ThrowsAny<IOException>(() => document.GetPages().Count());
+        Assert.ThrowsAny<IOException>(() => document.Pages.Count());
         Assert.ThrowsAny<IOException>(() => new PDFTextStripper().GetText(document));
         PdfCartonSettings.MaxPages = 4;
-        Assert.Equal(4, document.GetPages().Count());
+        Assert.Equal(4, document.Pages.Count());
     }
 
     [Fact]
@@ -83,7 +83,7 @@ public sealed class SettingsTests : IDisposable
         using var document = Loader.LoadPDF(PagesOfOne(3, claimed: 3));
         document.AddPage(new PDPage());
 
-        Assert.Equal(4, document.GetPages().Count());
+        Assert.Equal(4, document.Pages.Count());
         document.Save(new MemoryStream());
     }
 
@@ -93,9 +93,9 @@ public sealed class SettingsTests : IDisposable
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(9, 9));
         document.AddPage(page);
-        var pages = document.GetPages().GetCOSObject();
+        var pages = document.Pages.COSObject;
         for (var i = 1; i < count; i++)
-            pages.GetCOSArray(COSName.Kids).Add(page.GetCOSObject());
+            pages.GetCOSArray(COSName.Kids).Add(page.COSObject);
         pages.SetInt(COSName.Count, claimed);
         using var saved = new MemoryStream();
         document.Save(saved);
@@ -140,8 +140,8 @@ public sealed class SettingsTests : IDisposable
             group.SetItem(COSName.Resources, XObject(inner));
             inner = group;
         }
-        page.GetCOSObject().SetItem(COSName.Resources, XObject(inner));
-        page.GetCOSObject().SetItem(COSName.Contents, Compressed(Encoding.ASCII.GetBytes("/X Do")));
+        page.COSObject.SetItem(COSName.Resources, XObject(inner));
+        page.COSObject.SetItem(COSName.Contents, Compressed(Encoding.ASCII.GetBytes("/X Do")));
 
         // Twice, because what a group took is given back.
         for (var i = 0; i < 2; i++)
@@ -225,11 +225,11 @@ public sealed class SettingsTests : IDisposable
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(20, 20));
         document.AddPage(page);
-        page.SetResources(new PDResources());
-        var name = page.GetResources().Add(Image(document, 40_000, 40_000));
+        page.Resources = new PDResources();
+        var name = page.Resources.Add(Image(document, 40_000, 40_000));
         var contents = new PDStream(document);
         using (var output = contents.CreateOutputStream())
-            output.Write(Encoding.ASCII.GetBytes($"q 20 0 0 20 0 0 cm /{name.GetName()} Do Q 1 0 0 rg 0 0 20 20 re f"));
+            output.Write(Encoding.ASCII.GetBytes($"q 20 0 0 20 0 0 cm /{name.Value} Do Q 1 0 0 rg 0 0 20 20 re f"));
         page.SetContents(contents);
 
         using var picture = new PDFRenderer(document).RenderImageWithDPI(0, 72).ToSKBitmap();
@@ -247,13 +247,13 @@ public sealed class SettingsTests : IDisposable
 
         Assert.Equal(PdfCartonSettings.DefaultMaxImagePixels, PdfCartonSettings.MaxImagePixels);
         PdfCartonSettings.MaxImagePixels = 100;
-        Assert.Equal(10, Image(document, 10, 10).GetImage().Width);
+        Assert.Equal(10, Image(document, 10, 10).Image.Width);
         PdfCartonSettings.MaxImagePixels = 99;
-        Assert.ThrowsAny<IOException>(() => Image(document, 10, 10).GetImage());
-        Assert.ThrowsAny<IOException>(() => Image(document, 10, 10).GetRawRaster());
+        Assert.ThrowsAny<IOException>(() => Image(document, 10, 10).Image);
+        Assert.ThrowsAny<IOException>(() => Image(document, 10, 10).RawRaster);
         PdfCartonSettings.MaxImagePixels = null;
         Assert.Null(PdfCartonSettings.MaxImagePixels);
-        Assert.Equal(10, Image(document, 10, 10).GetImage().Width);
+        Assert.Equal(10, Image(document, 10, 10).Image.Width);
         Assert.Throws<ArgumentOutOfRangeException>(() => PdfCartonSettings.MaxImagePixels = 0);
     }
 
@@ -263,12 +263,12 @@ public sealed class SettingsTests : IDisposable
     {
         using var document = new PDDocument();
         var image = Image(document, 100, 1);
-        image.GetCOSObject().SetItem(COSName.Smask, Image(document, 1, 100));
+        image.COSObject.SetItem(COSName.Smask, Image(document, 1, 100));
 
         PdfCartonSettings.MaxImagePixels = 9_999;
-        Assert.ThrowsAny<IOException>(() => image.GetImage());
+        Assert.ThrowsAny<IOException>(() => image.Image);
         PdfCartonSettings.MaxImagePixels = 10_000;
-        Assert.Equal((100, 100), (image.GetImage().Width, image.GetImage().Height));
+        Assert.Equal((100, 100), (image.Image.Width, image.Image.Height));
     }
 
     // What counts is the size in the compressed data: the PDF can state another.
@@ -364,8 +364,8 @@ public sealed class SettingsTests : IDisposable
         using var document = new PDDocument();
         PdfCartonSettings.MaxDecodedStreamBytes = 1_000;
 
-        Assert.Equal(300, CompressedImage(document, 300, 300, 90_000).GetImage().Width);
-        Assert.ThrowsAny<IOException>(() => CompressedImage(document, 10, 10, 90_000).GetImage());
+        Assert.Equal(300, CompressedImage(document, 300, 300, 90_000).Image.Width);
+        Assert.ThrowsAny<IOException>(() => CompressedImage(document, 10, 10, 90_000).Image);
         PdfCartonSettings.MaxImagePixels = 89_999;
         Assert.ThrowsAny<IOException>(() => CompressedImage(document, 300, 300, 90_000).CreateInputStream());
     }
@@ -383,7 +383,7 @@ public sealed class SettingsTests : IDisposable
         stream.CreateRawInputStream().CopyTo(raw);
         var data = raw.ToArray();
 
-        Assert.Equal(100_000, new PDInlineImage(parameters, data, null!).GetData().Length);
+        Assert.Equal(100_000, new PDInlineImage(parameters, data, null!).Data.Length);
         PdfCartonSettings.MaxDecodedStreamBytes = 1_000;
         Assert.ThrowsAny<IOException>(() => new PDInlineImage(parameters, data, null!));
     }
@@ -423,11 +423,11 @@ public sealed class SettingsTests : IDisposable
             array.Add(spaces);
             array.Add(spaces);
             array.Add(Compressed(Encoding.ASCII.GetBytes(blue)));
-            page.GetCOSObject().SetItem(COSName.Contents, array);
+            page.COSObject.SetItem(COSName.Contents, array);
         }
         else
         {
-            page.GetCOSObject().SetItem(COSName.Contents,
+            page.COSObject.SetItem(COSName.Contents,
                 Compressed(Encoding.ASCII.GetBytes(red + new string(' ', 60_000) + blue)));
         }
 
@@ -444,7 +444,7 @@ public sealed class SettingsTests : IDisposable
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(20, 20));
         document.AddPage(page);
-        page.GetCOSObject().SetItem(COSName.Contents, Compressed(Encoding.ASCII.GetBytes(
+        page.COSObject.SetItem(COSName.Contents, Compressed(Encoding.ASCII.GetBytes(
             string.Concat(Enumerable.Repeat("q ", 100_010)) + "1 0 0 rg 0 0 20 20 re f")));
 
         Assert.Equal(SKColors.Red, Render(document).GetPixel(10, 10));
@@ -474,7 +474,7 @@ public sealed class SettingsTests : IDisposable
     {
         var image = new PDImageXObject(document, new MemoryStream(new byte[100]), null!, width, height, 8,
             PDDeviceGray.Instance);
-        image.GetCOSObject().RemoveItem(COSName.Filter);
+        image.COSObject.RemoveItem(COSName.Filter);
         return image;
     }
 

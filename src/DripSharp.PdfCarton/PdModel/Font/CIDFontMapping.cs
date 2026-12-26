@@ -18,13 +18,9 @@ public sealed class CIDFontMapping
     this.ttf = fontBoxFont;
   }
 
-  public global::DripSharp.PdfCarton.Fonts.FontBoxFont GetTrueTypeFont() {
-    return this.ttf;
-  }
+  public global::DripSharp.PdfCarton.Fonts.FontBoxFont TrueTypeFont => this.ttf;
 
-  public bool IsCIDFont() {
-    return (this.GetFont() is not null);
-  }
+  public bool IsCIDFont => (this.Font is not null);
 
   static CIDFontMapping() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.FontMapping<global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont>).TypeHandle);

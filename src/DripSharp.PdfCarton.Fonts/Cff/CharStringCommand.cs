@@ -9,10 +9,10 @@
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public class CharStringCommand {
-  private readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord type1KeyWord
+  private readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord type1KeyWord
     = null!;
 
-  private readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord type2KeyWord
+  private readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord type2KeyWord
     = null!;
 
   private static readonly global::System.Collections.Generic.IDictionary<int,
@@ -226,16 +226,16 @@ public class CharStringCommand {
 
   private CharStringCommand(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key) {
     this.type1KeyWord
-      = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.ValueOfKey(key.hashValue);
+      = global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.ValueOfKey(key.hashValue);
     this.type2KeyWord
-      = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.ValueOfKey(key.hashValue);
+      = global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.ValueOfKey(key.hashValue);
   }
 
   private CharStringCommand(int b0, int b1) {
     this.type1KeyWord
-      = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.ValueOfKey(b0, b1);
+      = global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.ValueOfKey(b0, b1);
     this.type2KeyWord
-      = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.ValueOfKey(b0, b1);
+      = global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.ValueOfKey(b0, b1);
   }
 
   public static global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand GetInstance(int b0) {
@@ -268,26 +268,22 @@ public class CharStringCommand {
   }
 
   private static int GetKeyHashValue(int b0, int b1) {
-    global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord type1Key
-      = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.ValueOfKey(b0, b1);
+    global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord type1Key
+      = global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.ValueOfKey(b0, b1);
     if ((type1Key != default!)) {
       return type1Key.key.hashValue;
     }
-    global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord type2Key
-      = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.ValueOfKey(b0, b1);
+    global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord type2Key
+      = global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.ValueOfKey(b0, b1);
     if ((type2Key != default!)) {
       return type2Key.key.hashValue;
     }
     return global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.KEY_UNKNOWN;
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord GetType1KeyWord() {
-    return this.type1KeyWord;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Type1KeyWord => this.type1KeyWord;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord GetType2KeyWord() {
-    return this.type2KeyWord;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Type2KeyWord => this.type2KeyWord;
 
   public override string ToString() {
     string str;
@@ -315,471 +311,6 @@ public class CharStringCommand {
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand that
       = (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(@object!);
     return ((that.type1KeyWord == this.type1KeyWord) && (that.type2KeyWord == this.type2KeyWord));
-  }
-
-  public sealed class Type1KeyWord {
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HSTEM")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Hstem
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hstem);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VSTEM")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Vstem
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vstem);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VMOVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Vmoveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vmoveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RLINETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(3)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Rlineto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rlineto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HLINETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(4)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Hlineto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hlineto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VLINETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(5)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Vlineto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vlineto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RRCURVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(6)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Rrcurveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rrcurveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("CLOSEPATH")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(7)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Closepath
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Closepath);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("CALLSUBR")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(8)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Callsubr
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callsubr);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RET")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(9)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Ret
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Ret);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("ESCAPE")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(10)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Escape
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Escape);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("DOTSECTION")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(11)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Dotsection
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Dotsection);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VSTEM3")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(12)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Vstem3
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vstem3);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HSTEM3")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(13)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Hstem3
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hstem3);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("SEAC")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(14)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Seac
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Seac);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("SBW")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(15)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Sbw
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Sbw);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("DIV")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(16)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Div
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Div);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("CALLOTHERSUBR")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(17)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Callothersubr
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callothersubr);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("POP")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(18)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Pop
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Pop);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("SETCURRENTPOINT")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(19)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Setcurrentpoint
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Setcurrentpoint);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HSBW")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(20)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Hsbw
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hsbw);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("ENDCHAR")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(21)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Endchar
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Endchar);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RMOVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(22)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Rmoveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rmoveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HMOVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(23)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Hmoveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hmoveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VHCURVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(24)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Vhcurveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vhcurveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HVCURVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(25)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord Hvcurveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hvcurveto);
-
-    internal readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key = null!;
-
-    internal Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key) {
-      this.key = key;
-    }
-
-    internal static readonly global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key,
-      global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord> BY_KEY
-      = new global::System.Collections.Generic.Dictionary<global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key,
-      global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord>();
-
-    static Type1KeyWord() { {
-        foreach (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord e in global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.Values()) {
-          global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.BY_KEY,
-            e.key, e);
-        }
-      }
-    }
-
-    public static global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord ValueOfKey(int b0) {
-      return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.BY_KEY,
-        global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.ValueOfKey(b0));
-    }
-
-    public static global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord ValueOfKey(int b0,
-      int b1) {
-      return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.BY_KEY,
-        global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.ValueOfKey(b0, b1));
-    }
-
-    public static global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord ValueOfKey(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key) {
-      return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.BY_KEY,
-        key);
-    }
-
-    public static Type1KeyWord[] Values()
-      => global::DripSharp.Runtime.JavaCompat.EnumValues<Type1KeyWord>();
-    public static Type1KeyWord ValueOf(string name)
-      => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Type1KeyWord>(name);
-
-    public override string ToString()
-      => global::DripSharp.Runtime.JavaCompat.EnumName(this);
-  }
-
-  public sealed class Type2KeyWord {
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HSTEM")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Hstem
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hstem);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VSTEM")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Vstem
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vstem);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VMOVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Vmoveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vmoveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RLINETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(3)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Rlineto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rlineto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HLINETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(4)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Hlineto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hlineto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VLINETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(5)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Vlineto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vlineto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RRCURVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(6)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Rrcurveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rrcurveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("CALLSUBR")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(7)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Callsubr
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callsubr);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RET")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(8)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Ret
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Ret);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("ESCAPE")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(9)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Escape
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Escape);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("AND")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(10)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord And
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.And);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("OR")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(11)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Or
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Or);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("NOT")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(12)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Not
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Not);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("ABS")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(13)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Abs
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Abs);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("ADD")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(14)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Add
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Add);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("SUB")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(15)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Sub
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Sub);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("DIV")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(16)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Div
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Div);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("NEG")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(17)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Neg
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Neg);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("EQ")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(18)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Eq
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Eq);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("DROP")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(19)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Drop
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Drop);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("PUT")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(20)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Put
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Put);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("GET")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(21)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Get
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Get);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("IFELSE")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(22)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Ifelse
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Ifelse);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RANDOM")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(23)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Random
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Random);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("MUL")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(24)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Mul
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Mul);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("SQRT")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(25)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Sqrt
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Sqrt);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("DUP")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(26)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Dup
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Dup);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("EXCH")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(27)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Exch
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Exch);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("INDEX")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(28)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Index
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Index);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("ROLL")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(29)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Roll
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Roll);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HFLEX")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(30)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Hflex
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hflex);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("FLEX")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(31)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Flex
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Flex);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HFLEX1")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(32)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Hflex1
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hflex1);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("FLEX1")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(33)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Flex1
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Flex1);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("ENDCHAR")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(34)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Endchar
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Endchar);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HSTEMHM")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(35)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Hstemhm
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hstemhm);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HINTMASK")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(36)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Hintmask
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hintmask);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("CNTRMASK")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(37)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Cntrmask
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Cntrmask);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RMOVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(38)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Rmoveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rmoveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HMOVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(39)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Hmoveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hmoveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VSTEMHM")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(40)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Vstemhm
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vstemhm);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RCURVELINE")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(41)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Rcurveline
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rcurveline);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("RLINECURVE")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(42)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Rlinecurve
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rlinecurve);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VVCURVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(43)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Vvcurveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vvcurveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HHCURVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(44)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Hhcurveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hhcurveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("SHORTINT")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(45)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Shortint
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Shortint);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("CALLGSUBR")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(46)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Callgsubr
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callgsubr);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("VHCURVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(47)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Vhcurveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vhcurveto);
-
-    [global::DripSharp.Runtime.JavaEnumNameAttribute("HVCURVETO")]
-    [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(48)]
-    public static readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord Hvcurveto
-      = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hvcurveto);
-
-    internal readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key = null!;
-
-    internal Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key) {
-      this.key = key;
-    }
-
-    internal static readonly global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key,
-      global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord> BY_KEY
-      = new global::System.Collections.Generic.Dictionary<global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key,
-      global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord>();
-
-    static Type2KeyWord() { {
-        foreach (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord e in global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Values()) {
-          global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.BY_KEY,
-            e.key, e);
-        }
-      }
-    }
-
-    public static global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord ValueOfKey(int b0) {
-      return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.BY_KEY,
-        global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.ValueOfKey(b0));
-    }
-
-    public static global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord ValueOfKey(int b0,
-      int b1) {
-      return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.BY_KEY,
-        global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.ValueOfKey(b0, b1));
-    }
-
-    public static global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord ValueOfKey(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key) {
-      return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.BY_KEY,
-        key);
-    }
-
-    public static Type2KeyWord[] Values()
-      => global::DripSharp.Runtime.JavaCompat.EnumValues<Type2KeyWord>();
-    public static Type2KeyWord ValueOf(string name)
-      => global::DripSharp.Runtime.JavaCompat.EnumValueOf<Type2KeyWord>(name);
-
-    public override string ToString()
-      => global::DripSharp.Runtime.JavaCompat.EnumName(this);
   }
 
   public sealed class Key {
@@ -1112,9 +643,7 @@ public class CharStringCommand {
         unchecked(((b0 << unchecked((int)(4))) + b1)));
     }
 
-    internal int GetHashValue() {
-      return this.hashValue;
-    }
+    internal int HashValue => this.hashValue;
 
     public static Key[] Values()
       => global::DripSharp.Runtime.JavaCompat.EnumValues<Key>();
@@ -1147,4 +676,468 @@ public class CharStringCommand {
       = new global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.KEY_UNKNOWN,
       0);
   }
+}
+
+public sealed class Type2KeyWord {
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HSTEM")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Hstem
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hstem);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VSTEM")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Vstem
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vstem);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VMOVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Vmoveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vmoveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RLINETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(3)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Rlineto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rlineto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HLINETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(4)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Hlineto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hlineto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VLINETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(5)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Vlineto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vlineto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RRCURVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(6)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Rrcurveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rrcurveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("CALLSUBR")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(7)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Callsubr
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callsubr);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RET")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(8)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Ret
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Ret);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ESCAPE")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(9)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Escape
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Escape);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("AND")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(10)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord And
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.And);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("OR")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(11)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Or
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Or);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("NOT")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(12)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Not
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Not);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ABS")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(13)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Abs
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Abs);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ADD")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(14)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Add
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Add);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("SUB")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(15)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Sub
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Sub);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("DIV")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(16)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Div
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Div);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("NEG")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(17)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Neg
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Neg);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("EQ")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(18)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Eq
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Eq);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("DROP")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(19)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Drop
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Drop);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("PUT")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(20)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Put
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Put);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("GET")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(21)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Get
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Get);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("IFELSE")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(22)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Ifelse
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Ifelse);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RANDOM")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(23)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Random
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Random);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("MUL")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(24)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Mul
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Mul);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("SQRT")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(25)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Sqrt
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Sqrt);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("DUP")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(26)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Dup
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Dup);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("EXCH")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(27)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Exch
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Exch);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("INDEX")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(28)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Index
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Index);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ROLL")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(29)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Roll
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Roll);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HFLEX")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(30)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Hflex
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hflex);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("FLEX")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(31)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Flex
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Flex);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HFLEX1")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(32)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Hflex1
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hflex1);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("FLEX1")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(33)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Flex1
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Flex1);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ENDCHAR")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(34)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Endchar
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Endchar);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HSTEMHM")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(35)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Hstemhm
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hstemhm);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HINTMASK")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(36)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Hintmask
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hintmask);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("CNTRMASK")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(37)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Cntrmask
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Cntrmask);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RMOVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(38)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Rmoveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rmoveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HMOVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(39)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Hmoveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hmoveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VSTEMHM")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(40)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Vstemhm
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vstemhm);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RCURVELINE")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(41)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Rcurveline
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rcurveline);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RLINECURVE")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(42)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Rlinecurve
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rlinecurve);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VVCURVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(43)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Vvcurveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vvcurveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HHCURVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(44)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Hhcurveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hhcurveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("SHORTINT")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(45)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Shortint
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Shortint);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("CALLGSUBR")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(46)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Callgsubr
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callgsubr);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VHCURVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(47)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Vhcurveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vhcurveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HVCURVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(48)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord Hvcurveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hvcurveto);
+
+  internal readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key = null!;
+
+  internal Type2KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key) {
+    this.key = key;
+  }
+
+  internal static readonly global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key,
+    global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord> BY_KEY
+    = new global::System.Collections.Generic.Dictionary<global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key,
+    global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord>();
+
+  static Type2KeyWord() { {
+      foreach (global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord e in global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.Values()) {
+        global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.BY_KEY,
+          e.key, e);
+      }
+    }
+  }
+
+  public static global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord ValueOfKey(int b0) {
+    return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.BY_KEY,
+      global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.ValueOfKey(b0));
+  }
+
+  public static global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord ValueOfKey(int b0,
+    int b1) {
+    return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.BY_KEY,
+      global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.ValueOfKey(b0, b1));
+  }
+
+  public static global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord ValueOfKey(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key) {
+    return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.BY_KEY,
+      key);
+  }
+
+  public static global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord[] Values()
+    => global::DripSharp.Runtime.JavaCompat.EnumValues<global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord>();
+  public static global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord ValueOf(string name)
+    => global::DripSharp.Runtime.JavaCompat.EnumValueOf<global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord>(name);
+
+  public override string ToString()
+    => global::DripSharp.Runtime.JavaCompat.EnumName(this);
+}
+public sealed class Type1KeyWord {
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HSTEM")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(0)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Hstem
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hstem);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VSTEM")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(1)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Vstem
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vstem);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VMOVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(2)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Vmoveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vmoveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RLINETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(3)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Rlineto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rlineto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HLINETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(4)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Hlineto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hlineto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VLINETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(5)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Vlineto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vlineto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RRCURVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(6)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Rrcurveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rrcurveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("CLOSEPATH")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(7)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Closepath
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Closepath);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("CALLSUBR")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(8)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Callsubr
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callsubr);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RET")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(9)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Ret
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Ret);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ESCAPE")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(10)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Escape
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Escape);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("DOTSECTION")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(11)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Dotsection
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Dotsection);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VSTEM3")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(12)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Vstem3
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vstem3);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HSTEM3")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(13)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Hstem3
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hstem3);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("SEAC")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(14)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Seac
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Seac);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("SBW")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(15)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Sbw
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Sbw);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("DIV")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(16)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Div
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Div);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("CALLOTHERSUBR")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(17)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Callothersubr
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Callothersubr);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("POP")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(18)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Pop
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Pop);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("SETCURRENTPOINT")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(19)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Setcurrentpoint
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Setcurrentpoint);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HSBW")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(20)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Hsbw
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hsbw);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("ENDCHAR")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(21)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Endchar
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Endchar);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("RMOVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(22)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Rmoveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Rmoveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HMOVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(23)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Hmoveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hmoveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("VHCURVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(24)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Vhcurveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Vhcurveto);
+
+  [global::DripSharp.Runtime.JavaEnumNameAttribute("HVCURVETO")]
+  [global::DripSharp.Runtime.JavaEnumOrdinalAttribute(25)]
+  public static readonly global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord Hvcurveto
+    = new global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.Hvcurveto);
+
+  internal readonly global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key = null!;
+
+  internal Type1KeyWord(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key) {
+    this.key = key;
+  }
+
+  internal static readonly global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key,
+    global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord> BY_KEY
+    = new global::System.Collections.Generic.Dictionary<global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key,
+    global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord>();
+
+  static Type1KeyWord() { {
+      foreach (global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord e in global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.Values()) {
+        global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.BY_KEY,
+          e.key, e);
+      }
+    }
+  }
+
+  public static global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord ValueOfKey(int b0) {
+    return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.BY_KEY,
+      global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.ValueOfKey(b0));
+  }
+
+  public static global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord ValueOfKey(int b0,
+    int b1) {
+    return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.BY_KEY,
+      global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key.ValueOfKey(b0, b1));
+  }
+
+  public static global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord ValueOfKey(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Key key) {
+    return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.BY_KEY,
+      key);
+  }
+
+  public static global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord[] Values()
+    => global::DripSharp.Runtime.JavaCompat.EnumValues<global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord>();
+  public static global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord ValueOf(string name)
+    => global::DripSharp.Runtime.JavaCompat.EnumValueOf<global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord>(name);
+
+  public override string ToString()
+    => global::DripSharp.Runtime.JavaCompat.EnumName(this);
 }

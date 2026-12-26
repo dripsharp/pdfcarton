@@ -18,10 +18,10 @@ public class GsubWorkerForLatinTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file));
       global::System.Exception __dripsharpPrimary_52_27_0 = null!;
       try {
-        cmapLookup = ttf.GetUnicodeCmapLookup();
+        cmapLookup = ttf.UnicodeCmapLookup;
         gsubWorkerForLatin
           = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerFactory().GetGsubWorker(cmapLookup,
-          ttf.GetGsubData());
+          ttf.GsubData);
       } catch (global::System.Exception __dripsharpCaught_52_27_0) {
         __dripsharpPrimary_52_27_0 = __dripsharpCaught_52_27_0;
         throw;
@@ -63,10 +63,10 @@ public class GsubWorkerForLatinTest {
         "src/test/resources/otf/FoglihtenNo07.otf")));
       global::System.Exception __dripsharpPrimary_77_27_0 = null!;
       try {
-        cmapLookup = ttf.GetUnicodeCmapLookup();
+        cmapLookup = ttf.UnicodeCmapLookup;
         gsubWorkerForLatin
           = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerFactory().GetGsubWorker(cmapLookup,
-          ttf.GetGsubData());
+          ttf.GsubData);
       } catch (global::System.Exception __dripsharpCaught_77_27_0) {
         __dripsharpPrimary_77_27_0 = __dripsharpCaught_77_27_0;
         throw;

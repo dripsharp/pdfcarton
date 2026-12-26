@@ -34,7 +34,7 @@ internal sealed class PDCIDFontType2Embedder
     dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.Cos.COSName.Type0);
     dict.SetName(global::DripSharp.PdfCarton.Cos.COSName.BaseFont,
-      base.FontDescriptor.GetFontName());
+      base.fontDescriptor.FontName);
     dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Encoding, (vertical
       ? (global::DripSharp.PdfCarton.Cos.COSBase)(global::DripSharp.PdfCarton.Cos.COSName.IdentityV)
       : (global::DripSharp.PdfCarton.Cos.COSBase)(global::DripSharp.PdfCarton.Cos.COSName.IdentityH)));
@@ -69,7 +69,7 @@ internal sealed class PDCIDFontType2Embedder
     int> newGIDToOldCID) {
     global::System.Collections.Generic.IDictionary<int, int> inputCodePointByGID
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int, int>();
-    foreach (int codePoint__137_18 in this.GetSubsetCodePoints()) {
+    foreach (int codePoint__137_18 in this.SubsetCodePoints) {
       int inputGid = base.CmapLookup.GetGlyphId(codePoint__137_18);
       if ((inputGid > 0)) {
         global::DripSharp.Runtime.JavaCompat.MapPutIfAbsent(inputCodePointByGID, inputGid,
@@ -79,7 +79,7 @@ internal sealed class PDCIDFontType2Embedder
     global::DripSharp.PdfCarton.PdModel.Font.ToUnicodeWriter toUniWriter
       = new global::DripSharp.PdfCarton.PdModel.Font.ToUnicodeWriter();
     bool hasSurrogates = false;
-    for (int gid = 1, max = base.Ttf.GetMaximumProfile().GetNumGlyphs(); (gid <= max); gid++) {
+    for (int gid = 1, max = base.Ttf.MaximumProfile.NumGlyphs; (gid <= max); gid++) {
       int cid;
       if ((newGIDToOldCID != default!)) {
         if (!global::DripSharp.Runtime.JavaCompat.MapContainsKey(newGIDToOldCID, gid)) {
@@ -116,9 +116,9 @@ internal sealed class PDCIDFontType2Embedder
       = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(this.document, cMapStream,
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
     if (hasSurrogates) {
-      float version = this.document.GetVersion();
+      float version = this.document.Version;
       if ((version < 1.5D)) {
-        this.document.SetVersion(1.5F);
+        this.document.Version = 1.5F;
       }
     }
     this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ToUnicode, stream);
@@ -142,12 +142,12 @@ internal sealed class PDCIDFontType2Embedder
     cidFont.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.Cos.COSName.CidFontType2);
     cidFont.SetName(global::DripSharp.PdfCarton.Cos.COSName.BaseFont,
-      base.FontDescriptor.GetFontName());
+      base.fontDescriptor.FontName);
     global::DripSharp.PdfCarton.Cos.COSDictionary info = this.ToCIDSystemInfo("Adobe", "Identity",
       0);
     cidFont.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Cidsysteminfo, info);
     cidFont.SetItem(global::DripSharp.PdfCarton.Cos.COSName.FontDesc,
-      base.FontDescriptor.GetCOSObject());
+      base.fontDescriptor.COSObject);
     this.BuildWidths(cidFont);
     if (this.vertical) {
       this.BuildVerticalMetrics(cidFont);
@@ -164,19 +164,19 @@ internal sealed class PDCIDFontType2Embedder
   private void CheckForCidGidIdentity() {
     global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont otf
       = (global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)(base.Ttf!);
-    global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable cffTable = otf.GetCFF();
+    global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable cffTable = otf.CFF;
     if ((cffTable == default!)) {
       return;
     }
-    global::DripSharp.PdfCarton.Fonts.Cff.CFFFont cff = cffTable.GetFont();
+    global::DripSharp.PdfCarton.Fonts.Cff.CFFFont cff = cffTable.Font;
     if (!((cff is global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont))) {
       return;
     }
-    global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset = cff.GetCharset();
+    global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset = cff.Charset;
     if ((charset == default!)) {
       return;
     }
-    int glyphCount = otf.GetNumberOfGlyphs();
+    int glyphCount = otf.NumberOfGlyphs;
     for (int gid = 0; (gid < glyphCount); gid++) {
       int cid = charset.GetCIDForGID(gid);
       if ((gid != cid)) {
@@ -187,10 +187,10 @@ internal sealed class PDCIDFontType2Embedder
   }
 
   private void AddNameTag(string tag) {
-    string name = base.FontDescriptor.GetFontName();
+    string name = base.fontDescriptor.FontName;
     string newName = global::DripSharp.Runtime.JavaCompat.Concat(tag, name);
     this.dict.SetName(global::DripSharp.PdfCarton.Cos.COSName.BaseFont, newName);
-    base.FontDescriptor.SetFontName(newName);
+    base.fontDescriptor.FontName = newName;
     this.cidFont.SetName(global::DripSharp.PdfCarton.Cos.COSName.BaseFont, newName);
   }
 
@@ -232,17 +232,17 @@ internal sealed class PDCIDFontType2Embedder
     global::DripSharp.PdfCarton.PdModel.Common.PDStream stream
       = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(this.document, input,
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    base.FontDescriptor.SetCIDSet(stream);
+    base.fontDescriptor.CIDSet = stream;
   }
 
   private void BuildWidths(global::DripSharp.Runtime.JavaTreeMap<int, int> cidToGid) {
-    float scaling = ((float)1000.0F / base.Ttf.GetHeader().GetUnitsPerEm());
+    float scaling = ((float)1000.0F / base.Ttf.Header.UnitsPerEm);
     global::DripSharp.PdfCarton.Cos.COSArray widths
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     global::DripSharp.PdfCarton.Cos.COSArray ws = new global::DripSharp.PdfCarton.Cos.COSArray();
     int prev = int.MinValue;
     global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable horizontalMetricsTable
-      = base.Ttf.GetHorizontalMetrics();
+      = base.Ttf.HorizontalMetrics;
     foreach (global::DripSharp.Runtime.JavaMapEntry<int,
       int> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(cidToGid)) {
       int cid = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(entry.Key);
@@ -265,16 +265,16 @@ internal sealed class PDCIDFontType2Embedder
   }
 
   private bool BuildVerticalHeader(global::DripSharp.PdfCarton.Cos.COSDictionary cidFont) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable vhea = base.Ttf.GetVerticalHeader();
+    global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable vhea = base.Ttf.VerticalHeader;
     if ((vhea == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2Embedder.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Font to be subset is set to vertical, but has no 'vhea' table"));
       return false;
     }
-    float scaling = ((float)1000.0F / base.Ttf.GetHeader().GetUnitsPerEm());
-    long v = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((vhea.GetAscender() * scaling));
+    float scaling = ((float)1000.0F / base.Ttf.Header.UnitsPerEm);
+    long v = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((vhea.Ascender * scaling));
     long w1
-      = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((unchecked(-(vhea.GetAdvanceHeightMax()))
+      = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((unchecked(-(vhea.AdvanceHeightMax))
       * scaling));
     if (((v != 880) || (w1 != unchecked(-1000)))) {
       global::DripSharp.PdfCarton.Cos.COSArray cosDw2
@@ -290,15 +290,15 @@ internal sealed class PDCIDFontType2Embedder
     if (!(this.BuildVerticalHeader(this.cidFont))) {
       return;
     }
-    float scaling = ((float)1000.0F / base.Ttf.GetHeader().GetUnitsPerEm());
-    global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable vhea = base.Ttf.GetVerticalHeader();
-    global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable vmtx = base.Ttf.GetVerticalMetrics();
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable glyf = base.Ttf.GetGlyph();
+    float scaling = ((float)1000.0F / base.Ttf.Header.UnitsPerEm);
+    global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable vhea = base.Ttf.VerticalHeader;
+    global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable vmtx = base.Ttf.VerticalMetrics;
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable glyf = base.Ttf.Glyph;
     global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable hmtx
-      = base.Ttf.GetHorizontalMetrics();
-    long v_y = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((vhea.GetAscender() * scaling));
+      = base.Ttf.HorizontalMetrics;
+    long v_y = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((vhea.Ascender * scaling));
     long w1
-      = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((unchecked(-(vhea.GetAdvanceHeightMax()))
+      = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((unchecked(-(vhea.AdvanceHeightMax))
       * scaling));
     global::DripSharp.PdfCarton.Cos.COSArray heights
       = new global::DripSharp.PdfCarton.Cos.COSArray();
@@ -312,7 +312,7 @@ internal sealed class PDCIDFontType2Embedder
         continue;
       }
       long height
-        = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((unchecked((glyph.GetYMaximum()
+        = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((unchecked((glyph.YMaximum
         + vmtx.GetTopSideBearing(cid))) * scaling));
       long advance
         = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((unchecked(-(vmtx.GetAdvanceHeight(cid)))
@@ -337,10 +337,10 @@ internal sealed class PDCIDFontType2Embedder
   }
 
   private void BuildWidths(global::DripSharp.PdfCarton.Cos.COSDictionary cidFont) {
-    int cidMax = base.Ttf.GetNumberOfGlyphs();
+    int cidMax = base.Ttf.NumberOfGlyphs;
     int[] gidwidths = new int[unchecked((cidMax * 2))];
     global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable horizontalMetricsTable
-      = base.Ttf.GetHorizontalMetrics();
+      = base.Ttf.HorizontalMetrics;
     for (int cid = 0; (cid < cidMax); cid++) {
       gidwidths[unchecked((cid * 2))] = cid;
       gidwidths[unchecked((unchecked((cid * 2)) + 1))]
@@ -378,7 +378,7 @@ internal sealed class PDCIDFontType2Embedder
     if ((widths.Length < 2)) {
       throw new global::System.ArgumentException("length of widths must be >= 2");
     }
-    float scaling = ((float)1000.0F / base.Ttf.GetHeader().GetUnitsPerEm());
+    float scaling = ((float)1000.0F / base.Ttf.Header.UnitsPerEm);
     long lastCid = widths[0];
     long lastValue = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((widths[1] * scaling));
     global::DripSharp.PdfCarton.Cos.COSArray inner = new global::DripSharp.PdfCarton.Cos.COSArray();
@@ -457,13 +457,13 @@ internal sealed class PDCIDFontType2Embedder
     if (!(this.BuildVerticalHeader(cidFont))) {
       return;
     }
-    int cidMax = base.Ttf.GetNumberOfGlyphs();
+    int cidMax = base.Ttf.NumberOfGlyphs;
     int[] gidMetrics = new int[unchecked((cidMax * 4))];
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable glyphTable = base.Ttf.GetGlyph();
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable glyphTable = base.Ttf.Glyph;
     global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable verticalMetricsTable
-      = base.Ttf.GetVerticalMetrics();
+      = base.Ttf.VerticalMetrics;
     global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable htable
-      = base.Ttf.GetHorizontalMetrics();
+      = base.Ttf.HorizontalMetrics;
     for (int cid = 0; (cid < cidMax); cid++) {
       global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData glyph = glyphTable.GetGlyph(cid);
       if ((glyph == default!)) {
@@ -473,7 +473,7 @@ internal sealed class PDCIDFontType2Embedder
         gidMetrics[unchecked((unchecked((cid * 4)) + 1))]
           = verticalMetricsTable.GetAdvanceHeight(cid);
         gidMetrics[unchecked((unchecked((cid * 4)) + 2))] = htable.GetAdvanceWidth(cid);
-        gidMetrics[unchecked((unchecked((cid * 4)) + 3))] = unchecked((glyph.GetYMaximum()
+        gidMetrics[unchecked((unchecked((cid * 4)) + 3))] = unchecked((glyph.YMaximum
           + verticalMetricsTable.GetTopSideBearing(cid)));
       }
     }
@@ -485,7 +485,7 @@ internal sealed class PDCIDFontType2Embedder
     if ((values.Length < 4)) {
       throw new global::System.ArgumentException("length of values must be at least 4");
     }
-    float scaling = ((float)1000.0F / base.Ttf.GetHeader().GetUnitsPerEm());
+    float scaling = ((float)1000.0F / base.Ttf.Header.UnitsPerEm);
     long lastCid = values[0];
     long lastW1Value = global::DripSharp.Runtime.JavaCompat.MathRoundFloat((unchecked(-(values[1]))
       * scaling));
@@ -594,10 +594,8 @@ internal sealed class PDCIDFontType2Embedder
     return outer;
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont GetCIDFont() {
-    return new global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2(this.cidFont, this.parent,
+  public global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont CIDFont => new global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2(this.cidFont, this.parent,
       base.Ttf);
-  }
 
   static PDCIDFontType2Embedder() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.TrueTypeEmbedder).TypeHandle);

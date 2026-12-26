@@ -23,9 +23,7 @@ public class COSDictionaryMap<K, V> : global::System.Collections.Generic.IDictio
     return this.map.Size();
   }
 
-  public virtual bool IsEmpty() {
-    return (this.Size() == 0);
-  }
+  public virtual bool IsEmpty => (this.Size() == 0);
 
   public virtual bool ContainsKey(object key) {
     return global::DripSharp.Runtime.JavaCompat.MapContainsKey(this.actuals, key);
@@ -43,7 +41,7 @@ public class COSDictionaryMap<K, V> : global::System.Collections.Generic.IDictio
     global::DripSharp.PdfCarton.PdModel.Common.COSObjectable @object
       = global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(value);
     this.map.SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.Runtime.JavaCompat.CastReference<string>(key)),
-      @object.GetCOSObject());
+      @object.COSObject);
     return global::DripSharp.Runtime.JavaCompat.MapPut(this.actuals, key, value);
   }
 
@@ -100,7 +98,7 @@ public class COSDictionaryMap<K, V> : global::System.Collections.Generic.IDictio
         global::DripSharp.PdfCarton.PdModel.Common.COSObjectable @object
         = global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(objectable);
         dic.SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(name),
-        @object.GetCOSObject());
+        @object.COSObject);
       });
     return dic;
   }
@@ -115,19 +113,19 @@ public class COSDictionaryMap<K, V> : global::System.Collections.Generic.IDictio
         global::DripSharp.PdfCarton.Cos.COSBase cosObj = map.GetDictionaryObject(key);
         object actualObject = default!;
         if ((cosObj is global::DripSharp.PdfCarton.Cos.COSString)) {
-          actualObject = ((global::DripSharp.PdfCarton.Cos.COSString)(cosObj!)).GetString();
+          actualObject = ((global::DripSharp.PdfCarton.Cos.COSString)(cosObj!)).String;
         } else {
           if ((cosObj is global::DripSharp.PdfCarton.Cos.COSInteger)) {
             actualObject = ((global::DripSharp.PdfCarton.Cos.COSInteger)(cosObj!)).IntValue();
           } else {
             if ((cosObj is global::DripSharp.PdfCarton.Cos.COSName)) {
-              actualObject = ((global::DripSharp.PdfCarton.Cos.COSName)(cosObj!)).GetName();
+              actualObject = ((global::DripSharp.PdfCarton.Cos.COSName)(cosObj!)).Value;
             } else {
               if ((cosObj is global::DripSharp.PdfCarton.Cos.COSFloat)) {
                 actualObject = ((global::DripSharp.PdfCarton.Cos.COSFloat)(cosObj!)).FloatValue();
               } else {
                 if ((cosObj is global::DripSharp.PdfCarton.Cos.COSBoolean)) {
-                  actualObject = (((global::DripSharp.PdfCarton.Cos.COSBoolean)(cosObj!)).GetValue()
+                  actualObject = (((global::DripSharp.PdfCarton.Cos.COSBoolean)(cosObj!)).Value
                     ? (bool?)(true) : (bool?)(false));
                 } else {
                   throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error:unknown type of object to convert:",
@@ -137,7 +135,7 @@ public class COSDictionaryMap<K, V> : global::System.Collections.Generic.IDictio
             }
           }
         }
-        global::DripSharp.Runtime.JavaCompat.MapPut(actualMap, key.GetName(), actualObject!);
+        global::DripSharp.Runtime.JavaCompat.MapPut(actualMap, key.Value, actualObject!);
       }
       retval = new global::DripSharp.PdfCarton.PdModel.Common.COSDictionaryMap<string,
         object>(actualMap, map);

@@ -12,7 +12,7 @@ public class XObjPostscriptValidator
 : global::DripSharp.PdfCarton.Preflight.XObject.AbstractXObjValidator {
   public XObjPostscriptValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.Graphics.PDPostScriptXObject xobj) : base(context,
-    xobj.GetCOSObject()) {
+    xobj.COSObject) {
 
   }
 

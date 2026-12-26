@@ -17,10 +17,10 @@ public class TestPDFToImage {
     global::DripSharp.PdfCarton.Drawing.Graphics2D graphics
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(bim3);
     if (((minWidth != maxWidth) || (minHeight != maxHeight))) {
-      graphics.SetColor((global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Black);
+      graphics.Color = (global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Black;
       graphics.FillRect(0, 0, maxWidth, maxHeight);
     }
-    graphics.SetColor(global::DripSharp.PdfCarton.Drawing.RgbColor.White);
+    graphics.Color = global::DripSharp.PdfCarton.Drawing.RgbColor.White;
     graphics.FillRect(0, 0, minWidth, minHeight);
     graphics.Dispose();
     return bim3;
@@ -76,14 +76,7 @@ public class TestPDFToImage {
     return bim3!;
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public static bool DoTestFile(global::System.IO.FileInfo file, string inDir, string outDir) {
-    return __JavaFile_DoTestFile(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
-      inDir, outDir);
-  }
-
-  internal static bool __JavaFile_DoTestFile(global::DripSharp.Runtime.JavaFile file, string inDir,
-    string outDir) {
     bool failed = false;
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Opening: ",
@@ -93,12 +86,10 @@ public class TestPDFToImage {
       global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".parseerror")))).Dispose();
     try { {
         global::DripSharp.PdfCarton.PdModel.PDDocument document
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-          "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)file });
+          = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
         global::System.Exception __dripsharpPrimary_171_25_0 = null!;
         try {
-          int numPages = document.GetNumberOfPages();
+          int numPages = document.NumberOfPages;
           if ((numPages < 1)) {
             failed = true;
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.LOG,
@@ -157,10 +148,8 @@ public class TestPDFToImage {
           global::DripSharp.Runtime.JavaFile tmpFile
             = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.Runtime.JavaCompat.createTempFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "pdfbox"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ".pdf")));
-          document.SetAllSecurityToBeRemoved(true);
-          global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
-            new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-            new object[] { (global::DripSharp.Runtime.JavaFile)tmpFile });
+          document.IsAllSecurityToBeRemoved = true;
+          document.Save(tmpFile);
           global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".saveerror"))));
@@ -170,9 +159,7 @@ public class TestPDFToImage {
           global::DripSharp.Runtime.JavaCompat.OpenFileOutput(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".reloaderror")))).Dispose();
-          global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-            "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-            new object[] { (global::DripSharp.Runtime.JavaFile)tmpFile }).Dispose();
+          global::DripSharp.PdfCarton.Loader.LoadPDF(tmpFile).Dispose();
           global::DripSharp.Runtime.JavaCompat.FileDelete(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             outDir), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             global::DripSharp.Runtime.JavaCompat.Concat(file.Name, ".reloaderror"))));

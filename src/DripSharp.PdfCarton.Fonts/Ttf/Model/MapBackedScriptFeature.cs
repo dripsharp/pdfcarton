@@ -21,13 +21,9 @@ public class MapBackedScriptFeature : global::DripSharp.PdfCarton.Fonts.Ttf.Mode
     this.featureMap = featureMap;
   }
 
-  public virtual string GetName() {
-    return this.name;
-  }
+  public virtual string Name => this.name;
 
-  public virtual global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> GetAllGlyphIdsForSubstitution() {
-    return global::DripSharp.Runtime.JavaCompat.MapKeySet(this.featureMap);
-  }
+  public virtual global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> AllGlyphIdsForSubstitution => global::DripSharp.Runtime.JavaCompat.MapKeySet(this.featureMap);
 
   public virtual bool CanReplaceGlyphs(global::System.Collections.Generic.IList<int> glyphIds) {
     return global::DripSharp.Runtime.JavaCompat.MapContainsKey(this.featureMap,

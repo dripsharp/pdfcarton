@@ -13,11 +13,11 @@ public class PDFieldTreeTest {
         sourceUrl)))));
       global::System.Exception __dripsharpPrimary_50_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.GetDocumentCatalog();
+        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.DocumentCatalog;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = catalog.GetAcroForm();
+          = catalog.AcroForm;
         int count = 0;
-        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in acroForm.GetFieldTree()) {
+        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in acroForm.FieldTree) {
           ++count;
         }
         global::DripSharp.Testing.JavaAssertions.Equal(4, count, null);

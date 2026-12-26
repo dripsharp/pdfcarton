@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.PdModel.Font;
 public abstract class FontProvider {
   public abstract string ToDebugString();
 
-  public abstract global::System.Collections.Generic.IReadOnlyList<global::DripSharp.PdfCarton.PdModel.Font.FontInfo> GetFontInfo();
+  public abstract global::System.Collections.Generic.IReadOnlyList<global::DripSharp.PdfCarton.PdModel.Font.FontInfo> FontInfo { get; }
 
   public FontProvider() {}
 }

@@ -53,7 +53,7 @@ public sealed class IccProfile
     public byte[] GetData(int tag) =>
         tag == icSigHead ? profile.GetHeader() : profile.GetTag(tag);
 
-    public int GetProfileClass() => profile.DeviceClassSignature switch
+    public int ProfileClass => profile.DeviceClassSignature switch
     {
         0x73636e72 => CLASS_INPUT, // scnr
         0x6d6e7472 => CLASS_DISPLAY, // mntr
@@ -65,11 +65,11 @@ public sealed class IccProfile
         _ => throw new ArgumentException("ICC profile has an unknown device class.")
     };
 
-    public int GetColorSpaceType() => profile.ColorSpaceType;
+    public int ColorSpaceType => profile.ColorSpaceType;
 
     public int NumberOfComponents => profile.NumberOfComponents;
-    public int GetMajorVersion() => profile.MajorVersion;
-    public int GetMinorVersion() => profile.MinorVersion;
+    public int MajorVersion => profile.MajorVersion;
+    public int MinorVersion => profile.MinorVersion;
     internal void ToRgb(ReadOnlySpan<float> components, Span<float> rgb) =>
         profile.ToRgb(components, rgb);
     internal int FromRgb(ReadOnlySpan<float> rgb, Span<float> components) =>

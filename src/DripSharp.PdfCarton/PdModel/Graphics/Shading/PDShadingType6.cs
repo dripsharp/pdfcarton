@@ -15,9 +15,7 @@ public class PDShadingType6
 
   }
 
-  public override int GetShadingType() {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.ShadingType6;
-  }
+  public override int ShadingType => global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.ShadingType6;
 
   public override global::DripSharp.PdfCarton.Drawing.IPaint ToPaint(global::DripSharp.PdfCarton.Util.Matrix matrix) {
     return new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Type6ShadingPaint(this, matrix);

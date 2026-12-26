@@ -12,43 +12,43 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "pdfaSchema")]
 public class PDFASchemaType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Schema = "schema";
+  public const string SchemaKey = "schema";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URI", "Simple")]
-  public const string NamespaceUri = "namespaceURI";
+  public const string NamespaceUriKey = "namespaceURI";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Prefix = "prefix";
+  public const string PrefixKey = "prefix";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("PDFAProperty", "Seq")]
-  public const string Property = "property";
+  public const string PropertyKey = "property";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("PDFAType", "Seq")]
-  public const string ValueType = "valueType";
+  public const string ValueTypeKey = "valueType";
 
   public PDFASchemaType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 
   }
 
-  public virtual string GetNamespaceURI() {
-    global::DripSharp.PdfCarton.Xmp.Types.URIType tt
-      = (global::DripSharp.PdfCarton.Xmp.Types.URIType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType.NamespaceUri)!);
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual string NamespaceURI {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.URIType tt
+        = (global::DripSharp.PdfCarton.Xmp.Types.URIType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType.NamespaceUriKey)!);
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
   }
 
-  public virtual string GetPrefixValue() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType.Prefix)!);
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual string PrefixValue {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType.PrefixKey)!);
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetProperty() {
-    return this.GetArrayProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType.Property);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty Property => this.GetArrayProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType.PropertyKey);
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetValueType() {
-    return this.GetArrayProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType.ValueType);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty ValueType => this.GetArrayProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFASchemaType.ValueTypeKey);
 
   static PDFASchemaType() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType).TypeHandle);

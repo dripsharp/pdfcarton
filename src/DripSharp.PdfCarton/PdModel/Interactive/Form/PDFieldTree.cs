@@ -36,18 +36,16 @@ public class PDFieldTree
 
     internal FieldIterator(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm form) {
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields
-        = form.GetFields();
+        = form.Fields;
       foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in fields) {
         this.EnqueueKids(field);
       }
     }
 
-    public bool HasNext() {
-      return !global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(this.queue);
-    }
+    public bool HasNext => !global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(this.queue);
 
     public global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField Next() {
-      if (!(this.HasNext())) {
+      if (!(this.HasNext)) {
         throw new global::System.InvalidOperationException();
       }
       return this.queue.Poll()!;
@@ -60,16 +58,16 @@ public class PDFieldTree
     internal void EnqueueKids(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField node) {
       global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
       this.queue.Add(node);
-      this.set.Add(node.GetCOSObject());
+      this.set.Add(node.COSObject);
       if ((node is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField)) {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> kids
-          = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField)(node!)).GetChildren();
+          = ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField)(node!)).Children;
         foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField kid in kids) {
           if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.set,
-            kid.GetCOSObject())) {
+            kid.COSObject)) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldTree.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Child of field '",
-              node.GetFullyQualifiedName()),
+              node.FullyQualifiedName),
               "' already exists elsewhere, ignored to avoid recursion")));
           } else {
             this.EnqueueKids(kid);

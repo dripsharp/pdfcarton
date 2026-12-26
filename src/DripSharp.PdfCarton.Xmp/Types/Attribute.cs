@@ -21,28 +21,20 @@ public class Attribute {
     this.value = value;
   }
 
-  public virtual string GetName() {
-    return this.name;
+  public virtual string Name {
+    get => this.name;
+    set => this.name = value;
   }
 
-  public virtual void SetName(string lname) {
-    this.name = lname;
-  }
-
-  public virtual string GetNamespace() {
-    return this.nsURI;
-  }
+  public virtual string Namespace => this.nsURI;
 
   public virtual void SetNsURI(string nsURI) {
     this.nsURI = nsURI;
   }
 
-  public virtual string GetValue() {
-    return this.value;
-  }
-
-  public virtual void SetValue(string value) {
-    this.value = value;
+  public virtual string Value {
+    get => this.value;
+    set => this.value = value;
   }
 
   public override string ToString() {

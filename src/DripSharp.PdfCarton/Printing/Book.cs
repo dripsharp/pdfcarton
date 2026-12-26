@@ -32,7 +32,7 @@ public interface IPrintable
 
 public interface IPageable
 {
-    int GetNumberOfPages();
+    int NumberOfPages { get; }
     PageFormat GetPageFormat(int pageIndex);
     IPrintable GetPrintable(int pageIndex);
 }
@@ -45,7 +45,7 @@ public class Book : IPageable
 
     private readonly List<BookPage> pages = new();
 
-    public virtual int GetNumberOfPages() => pages.Count;
+    public virtual int NumberOfPages => pages.Count;
 
     public virtual PageFormat GetPageFormat(int pageIndex) =>
         pages[pageIndex].Format;

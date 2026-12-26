@@ -38,9 +38,7 @@ public sealed class COSObjectKey
     return ((num << unchecked((int)(global::DripSharp.PdfCarton.Cos.COSObjectKey.NUMBER_OFFSET))) | (gen & global::DripSharp.PdfCarton.Cos.COSObjectKey.GENERATION_MASK));
   }
 
-  public long GetInternalHash() {
-    return this.numberAndGeneration;
-  }
+  public long InternalHash => this.numberAndGeneration;
 
   public override bool Equals(object obj) {
     global::DripSharp.PdfCarton.Cos.COSObjectKey objToBeCompared
@@ -51,25 +49,19 @@ public sealed class COSObjectKey
       == this.numberAndGeneration));
   }
 
-  public int GetGeneration() {
-    return (int)((this.numberAndGeneration & global::DripSharp.PdfCarton.Cos.COSObjectKey.GENERATION_MASK));
-  }
+  public int Generation => (int)((this.numberAndGeneration & global::DripSharp.PdfCarton.Cos.COSObjectKey.GENERATION_MASK));
 
-  public long GetNumber() {
-    return (this.numberAndGeneration >>> unchecked((int)(global::DripSharp.PdfCarton.Cos.COSObjectKey.NUMBER_OFFSET)));
-  }
+  public long Number => (this.numberAndGeneration >>> unchecked((int)(global::DripSharp.PdfCarton.Cos.COSObjectKey.NUMBER_OFFSET)));
 
-  public int GetStreamIndex() {
-    return this.streamIndex;
-  }
+  public int StreamIndex => this.streamIndex;
 
   public override int GetHashCode() {
     return global::DripSharp.Runtime.JavaCompat.LongHashCode(this.numberAndGeneration);
   }
 
   public override string ToString() {
-    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.GetNumber(),
-      " "), this.GetGeneration()), " R");
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Number,
+      " "), this.Generation), " R");
   }
 
   public int CompareTo(global::DripSharp.PdfCarton.Cos.COSObjectKey other) {

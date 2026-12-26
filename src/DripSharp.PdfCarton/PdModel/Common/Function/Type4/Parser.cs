@@ -106,9 +106,7 @@ public sealed class Parser {
       this.handler = syntaxHandler;
     }
 
-    internal bool HasMore() {
-      return (this.index < this.input.Length);
-    }
+    internal bool HasMore => (this.index < this.input.Length);
 
     internal char CurrentChar() {
       return this.input[this.index];
@@ -116,7 +114,7 @@ public sealed class Parser {
 
     internal char NextChar() {
       this.index++;
-      if (!(this.HasMore())) {
+      if (!(this.HasMore)) {
         return global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Tokenizer.EOT;
       } else {
         return this.CurrentChar();
@@ -164,7 +162,7 @@ public sealed class Parser {
     }
 
     internal void Tokenize() {
-      while (this.HasMore()) {
+      while (this.HasMore) {
         this.buffer.Length = 0;
         this.NextState();
         switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(this.state)) {
@@ -203,7 +201,7 @@ public sealed class Parser {
       global::DripSharp.Runtime.JavaCompat.Assert(() => (this.state
         == global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.State.Whitespace));
       this.buffer.Append(this.CurrentChar());
-      while (this.HasMore()) {
+      while (this.HasMore) {
         char ch = this.NextChar();
         switch (ch) {
           case var __case_244_22_0 when __case_244_22_0
@@ -226,7 +224,7 @@ public sealed class Parser {
       global::DripSharp.Runtime.JavaCompat.Assert(() => (this.state
         == global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.State.Comment));
       this.buffer.Append(this.CurrentChar());
-      while (this.HasMore()) {
+      while (this.HasMore) {
         char ch = this.NextChar();
         switch (ch) {
           case var __case_266_22_0 when __case_266_22_0
@@ -259,7 +257,7 @@ public sealed class Parser {
         default:
           break;
       }
-      while (this.HasMore()) {
+      while (this.HasMore) {
         ch = this.NextChar();
         switch (ch) {
           case var __case_299_22_0 when __case_299_22_0

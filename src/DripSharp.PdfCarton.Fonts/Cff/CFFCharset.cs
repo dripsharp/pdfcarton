@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public interface CFFCharset {
-  public bool IsCIDFont();
+  public bool IsCIDFont { get; }
 
   public void AddSID(int gid, int sid, string name);
 

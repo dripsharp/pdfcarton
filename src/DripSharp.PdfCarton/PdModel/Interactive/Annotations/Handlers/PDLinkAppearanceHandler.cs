@@ -24,29 +24,29 @@ public class PDLinkAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)(this.GetAnnotation()!);
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)(this.Annotation!);
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.Rectangle;
     if ((rect == default!)) {
       return;
     }
-    float lineWidth = this.GetLineWidth();
+    float lineWidth = this.LineWidth;
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream
           = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_67_40_0 = null!;
         try {
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.GetColor();
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.Color;
           if ((color == default!)) {
             color
               = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[] { 0 },
               global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
           }
           bool hasStroke = contentStream.SetStrokingColorOnDemand(color);
-          contentStream.SetBorderLine(lineWidth, annotation.GetBorderStyle(),
-            annotation.GetBorder());
+          contentStream.SetBorderLine(lineWidth, annotation.BorderStyle,
+            annotation.Border);
           global::DripSharp.PdfCarton.PdModel.Common.PDRectangle borderEdge
-            = this.GetPaddedRectangle(this.GetRectangle(), ((float)lineWidth / 2));
-          float[] pathsArray = annotation.GetQuadPoints();
+            = this.GetPaddedRectangle(this.Rectangle, ((float)lineWidth / 2));
+          float[] pathsArray = annotation.QuadPoints;
           if ((pathsArray != default!)) {
             for (int i = 0;
               (i < global::DripSharp.Runtime.JavaCompat.IntegralDivide(pathsArray.Length, 2));
@@ -65,23 +65,23 @@ public class PDLinkAppearanceHandler
           }
           if ((pathsArray == default!)) {
             pathsArray = new float[8];
-            pathsArray[0] = borderEdge.GetLowerLeftX();
-            pathsArray[1] = borderEdge.GetLowerLeftY();
-            pathsArray[2] = borderEdge.GetUpperRightX();
+            pathsArray[0] = borderEdge.LowerLeftX;
+            pathsArray[1] = borderEdge.LowerLeftY;
+            pathsArray[2] = borderEdge.UpperRightX;
             pathsArray[3] = pathsArray[1];
             pathsArray[4] = pathsArray[2];
-            pathsArray[5] = borderEdge.GetUpperRightY();
+            pathsArray[5] = borderEdge.UpperRightY;
             pathsArray[6] = pathsArray[0];
             pathsArray[7] = pathsArray[5];
           }
           bool underlined = false;
           if ((pathsArray.Length >= 8)) {
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary borderStyleDic
-              = annotation.GetBorderStyle();
+              = annotation.BorderStyle;
             if ((borderStyleDic != default!)) {
               underlined
                 = global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary.StyleUnderline,
-                borderStyleDic.GetStyle());
+                borderStyleDic.Style);
             }
           }
           int of = 0;
@@ -116,22 +116,24 @@ public class PDLinkAppearanceHandler
 
   public override void GenerateDownAppearance() {}
 
-  internal virtual float GetLineWidth() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)(this.GetAnnotation()!);
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs
-      = annotation.GetBorderStyle();
-    if ((bs != default!)) {
-      return bs.GetWidth();
-    }
-    global::DripSharp.PdfCarton.Cos.COSArray borderCharacteristics = annotation.GetBorder();
-    if ((borderCharacteristics.Size() >= 3)) {
-      global::DripSharp.PdfCarton.Cos.COSBase @base = borderCharacteristics.GetObject(2);
-      if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-        return ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue();
+  internal virtual float LineWidth {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink annotation
+        = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)(this.Annotation!);
+      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs
+        = annotation.BorderStyle;
+      if ((bs != default!)) {
+        return bs.Width;
       }
+      global::DripSharp.PdfCarton.Cos.COSArray borderCharacteristics = annotation.Border;
+      if ((borderCharacteristics.Size() >= 3)) {
+        global::DripSharp.PdfCarton.Cos.COSBase @base = borderCharacteristics.GetObject(2);
+        if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
+          return ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue();
+        }
+      }
+      return 1;
     }
-    return 1;
   }
 
   static PDLinkAppearanceHandler() {

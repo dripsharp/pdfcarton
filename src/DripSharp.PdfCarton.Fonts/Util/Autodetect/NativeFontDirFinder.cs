@@ -12,15 +12,10 @@ public abstract class NativeFontDirFinder
 : global::DripSharp.PdfCarton.Fonts.Util.Autodetect.FontDirFinder {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public virtual global::System.Collections.Generic.IList<global::System.IO.FileInfo> Find() {
-    return global::DripSharp.Runtime.JavaFileBridge.Export<global::System.Collections.Generic.IList<global::System.IO.FileInfo>>(__JavaFile_Find());
-  }
-
-  internal global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaFile> __JavaFile_Find() {
-    global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaFile> fontDirList
-      = new global::System.Collections.Generic.List<global::DripSharp.Runtime.JavaFile>();
-    string[] searchableDirectories = this.GetSearchableDirectories();
+    global::System.Collections.Generic.IList<global::System.IO.FileInfo> fontDirList
+      = new global::System.Collections.Generic.List<global::System.IO.FileInfo>();
+    string[] searchableDirectories = this.SearchableDirectories;
     if ((searchableDirectories != default!)) {
       foreach (string searchableDirectorie in searchableDirectories) {
         global::DripSharp.Runtime.JavaFile fontDir
@@ -40,7 +35,7 @@ public abstract class NativeFontDirFinder
     return fontDirList;
   }
 
-  protected internal abstract string[] GetSearchableDirectories();
+  protected internal abstract string[] SearchableDirectories { get; }
 
   static NativeFontDirFinder() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(NativeFontDirFinder));

@@ -16,84 +16,70 @@ public class PDAppearanceCharacteristicsDictionary
     this.dictionary = dict;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
+
+  public virtual int Rotation {
+    get => this.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.R, 0);
+    set => this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.R, value);
   }
 
-  public virtual int GetRotation() {
-    return this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.R, 0);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor BorderColour {
+    get => this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Bc);
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bc, value.ToCOSArray());
   }
 
-  public virtual void SetRotation(int rotation) {
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.R, rotation);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor Background {
+    get => this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Bg);
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bg, value.ToCOSArray());
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetBorderColour() {
-    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Bc);
+  public virtual string NormalCaption {
+    get => this.COSObject.GetString(global::DripSharp.PdfCarton.Cos.COSName.Ca);
+    set => this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.Ca, value);
   }
 
-  public virtual void SetBorderColour(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor c) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bc, c.ToCOSArray());
+  public virtual string RolloverCaption {
+    get => this.COSObject.GetString(global::DripSharp.PdfCarton.Cos.COSName.Rc);
+    set => this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.Rc, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetBackground() {
-    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Bg);
+  public virtual string AlternateCaption {
+    get => this.COSObject.GetString(global::DripSharp.PdfCarton.Cos.COSName.Ac);
+    set => this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.Ac, value);
   }
 
-  public virtual void SetBackground(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor c) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bg, c.ToCOSArray());
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject NormalIcon {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSStream stream
+        = this.COSObject.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.I);
+      return ((stream != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(stream)
+        : (global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(default!));
+    }
   }
 
-  public virtual string GetNormalCaption() {
-    return this.GetCOSObject().GetString(global::DripSharp.PdfCarton.Cos.COSName.Ca);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject RolloverIcon {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSStream stream
+        = this.COSObject.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.Ri);
+      return ((stream != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(stream)
+        : (global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(default!));
+    }
   }
 
-  public virtual void SetNormalCaption(string caption) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.Ca, caption);
-  }
-
-  public virtual string GetRolloverCaption() {
-    return this.GetCOSObject().GetString(global::DripSharp.PdfCarton.Cos.COSName.Rc);
-  }
-
-  public virtual void SetRolloverCaption(string caption) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.Rc, caption);
-  }
-
-  public virtual string GetAlternateCaption() {
-    return this.GetCOSObject().GetString(global::DripSharp.PdfCarton.Cos.COSName.Ac);
-  }
-
-  public virtual void SetAlternateCaption(string caption) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.Ac, caption);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject GetNormalIcon() {
-    global::DripSharp.PdfCarton.Cos.COSStream stream
-      = this.GetCOSObject().GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.I);
-    return ((stream != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(stream)
-      : (global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(default!));
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject GetRolloverIcon() {
-    global::DripSharp.PdfCarton.Cos.COSStream stream
-      = this.GetCOSObject().GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.Ri);
-    return ((stream != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(stream)
-      : (global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(default!));
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject GetAlternateIcon() {
-    global::DripSharp.PdfCarton.Cos.COSStream stream
-      = this.GetCOSObject().GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.Ix);
-    return ((stream != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(stream)
-      : (global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject AlternateIcon {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSStream stream
+        = this.COSObject.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.Ix);
+      return ((stream != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(stream)
+        : (global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(default!));
+    }
   }
 
   private global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetColor(global::DripSharp.PdfCarton.Cos.COSName itemName) {
-    global::DripSharp.PdfCarton.Cos.COSArray cs = this.GetCOSObject().GetCOSArray(itemName);
+    global::DripSharp.PdfCarton.Cos.COSArray cs = this.COSObject.GetCOSArray(itemName);
     if ((cs != default!)) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace;
       switch (cs.Size()) {
@@ -114,6 +100,5 @@ public class PDAppearanceCharacteristicsDictionary
     return default!;
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

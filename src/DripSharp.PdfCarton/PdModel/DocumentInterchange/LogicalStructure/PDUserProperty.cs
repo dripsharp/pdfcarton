@@ -22,46 +22,42 @@ public class PDUserProperty : global::DripSharp.PdfCarton.PdModel.Common.PDDicti
     this.userAttributeObject = userAttributeObject;
   }
 
-  public virtual string GetName() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.N);
+  public virtual string Name {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.N);
+    set {
+      this.PotentiallyNotifyChanged(this.Name, value);
+      this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.N, value);
+    }
   }
 
-  public virtual void SetName(string name) {
-    this.PotentiallyNotifyChanged(this.GetName(), name);
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.N, name);
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase Value {
+    get => this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V);
+    set {
+      this.PotentiallyNotifyChanged(this.Value, value);
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.V, value);
+    }
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetValue() {
-    return this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V);
+  public virtual string FormattedValue {
+    get => this.COSObject.GetString(global::DripSharp.PdfCarton.Cos.COSName.F);
+    set {
+      this.PotentiallyNotifyChanged(this.FormattedValue, value);
+      this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.F, value);
+    }
   }
 
-  public virtual void SetValue(global::DripSharp.PdfCarton.Cos.COSBase value) {
-    this.PotentiallyNotifyChanged(this.GetValue(), value);
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.V, value);
-  }
-
-  public virtual string GetFormattedValue() {
-    return this.GetCOSObject().GetString(global::DripSharp.PdfCarton.Cos.COSName.F);
-  }
-
-  public virtual void SetFormattedValue(string formattedValue) {
-    this.PotentiallyNotifyChanged(this.GetFormattedValue(), formattedValue);
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.F, formattedValue);
-  }
-
-  public virtual bool IsHidden() {
-    return this.GetCOSObject().GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.H, false);
-  }
-
-  public virtual void SetHidden(bool hidden) {
-    this.PotentiallyNotifyChanged(this.IsHidden(), hidden);
-    this.GetCOSObject().SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.H, hidden);
+  public virtual bool IsHidden {
+    get => this.COSObject.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.H, false);
+    set {
+      this.PotentiallyNotifyChanged(this.IsHidden, value);
+      this.COSObject.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.H, value);
+    }
   }
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Name=",
-      this.GetName()), ", Value="), this.GetValue()), ", FormattedValue="),
-      this.GetFormattedValue()), ", Hidden="), this.IsHidden());
+      this.Name), ", Value="), this.Value), ", FormattedValue="),
+      this.FormattedValue), ", Hidden="), this.IsHidden);
   }
 
   private void PotentiallyNotifyChanged(object oldEntry, object newEntry) {

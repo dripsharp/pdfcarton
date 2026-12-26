@@ -15,40 +15,30 @@ public class PDArtifactMarkedContent
 
   }
 
-  public new virtual string GetType() {
-    return this.GetProperties().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type);
+  public virtual string Type => this.Properties.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type);
+
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle BBox {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray a
+        = this.Properties.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Bbox);
+      return ((a != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(a)
+        : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
+    }
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetBBox() {
-    global::DripSharp.PdfCarton.Cos.COSArray a
-      = this.GetProperties().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Bbox);
-    return ((a != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(a)
-      : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
-  }
+  public virtual bool IsTopAttached => this.IsAttached("Top");
 
-  public virtual bool IsTopAttached() {
-    return this.IsAttached("Top");
-  }
+  public virtual bool IsBottomAttached => this.IsAttached("Bottom");
 
-  public virtual bool IsBottomAttached() {
-    return this.IsAttached("Bottom");
-  }
+  public virtual bool IsLeftAttached => this.IsAttached("Left");
 
-  public virtual bool IsLeftAttached() {
-    return this.IsAttached("Left");
-  }
+  public virtual bool IsRightAttached => this.IsAttached("Right");
 
-  public virtual bool IsRightAttached() {
-    return this.IsAttached("Right");
-  }
-
-  public virtual string GetSubtype() {
-    return this.GetProperties().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
-  }
+  public virtual string Subtype => this.Properties.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
 
   private bool IsAttached(string edge) {
     global::DripSharp.PdfCarton.Cos.COSArray a
-      = this.GetProperties().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Attached);
+      = this.Properties.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Attached);
     if ((a != default!)) {
       for (int i = 0; (i < a.Size()); i++) {
         if (global::DripSharp.Runtime.JavaCompat.Equals(edge, a.GetName(i))) {

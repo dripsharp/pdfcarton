@@ -97,7 +97,7 @@ public sealed class Standard14Fonts {
   private static void LoadMetrics(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName fontName) {
     string resourceName
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("/org/apache/pdfbox/resources/afm/",
-      fontName.GetName()), ".afm");
+      fontName.Name), ".afm");
     global::System.IO.Stream resourceAsStream
       = global::DripSharp.Runtime.JavaCompat.ClassGetResourceAsStream(typeof(global::DripSharp.PdfCarton.PdModel.Font.PDType1Font),
       resourceName);
@@ -124,7 +124,7 @@ public sealed class Standard14Fonts {
 
   private static void MapName(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName baseName) {
     global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.ALIASES,
-      baseName.GetName(), baseName);
+      baseName.Name, baseName);
   }
 
   private static void MapName(string alias,
@@ -162,9 +162,7 @@ public sealed class Standard14Fonts {
       fontName);
   }
 
-  public static global::System.Collections.Generic.ISet<string> GetNames() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableSet(global::DripSharp.Runtime.JavaCompat.MapKeySet(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.ALIASES));
-  }
+  public static global::System.Collections.Generic.ISet<string> Names => global::DripSharp.Runtime.JavaCompat.UnmodifiableSet(global::DripSharp.Runtime.JavaCompat.MapKeySet(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.ALIASES));
 
   public static global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName GetMappedFontName(string fontName) {
     return global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.ALIASES,
@@ -180,7 +178,7 @@ public sealed class Standard14Fonts {
           global::DripSharp.PdfCarton.PdModel.Font.PDType1Font type1Font
             = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(baseName);
           global::DripSharp.Runtime.JavaCompat.MapPut(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GENERIC_FONTS,
-            baseName, type1Font.GetFontBoxFont());
+            baseName, type1Font.FontBoxFont);
         }
       }
     }
@@ -207,9 +205,9 @@ public sealed class Standard14Fonts {
             return mappedFont.GetPath(uniName__286_28);
           }
         }
-        if (global::DripSharp.Runtime.JavaCompat.Equals("SymbolMT", mappedFont.GetName())) {
+        if (global::DripSharp.Runtime.JavaCompat.Equals("SymbolMT", mappedFont.Name)) {
           int? code
-            = global::DripSharp.Runtime.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.PdModel.Font.Encodings.SymbolEncoding.Instance.GetNameToCodeMap(),
+            = global::DripSharp.Runtime.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.PdModel.Font.Encodings.SymbolEncoding.Instance.NameToCodeMap,
             glyphName);
           if ((code != default!)) {
             string uniName__297_32
@@ -227,8 +225,8 @@ public sealed class Standard14Fonts {
 
   private static global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList GetGlyphList(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName baseName) {
     return ((global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.ZapfDingbats
-      == baseName) ? global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.GetZapfDingbats()
-      : global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.GetAdobeGlyphList());
+      == baseName) ? global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.ZapfDingbats
+      : global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.AdobeGlyphList);
   }
 
   public sealed class FontName {
@@ -308,9 +306,7 @@ public sealed class Standard14Fonts {
       this.name = name;
     }
 
-    public string GetName() {
-      return this.name;
-    }
+    public string Name => this.name;
 
     public override string ToString() {
       return this.name;

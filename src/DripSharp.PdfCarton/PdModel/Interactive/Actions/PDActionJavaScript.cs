@@ -9,36 +9,35 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionJavaScript : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "JavaScript";
+  public const string SubTypeValue = "JavaScript";
 
   public PDActionJavaScript() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript.SubTypeValue;
   }
 
   public PDActionJavaScript(string js) : this() {
-    this.SetAction(js);
+    this.Action = js;
   }
 
   public PDActionJavaScript(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public void SetAction(string sAction) {
-    base.Action.SetString(global::DripSharp.PdfCarton.Cos.COSName.Js, sAction);
-  }
-
-  public virtual string GetAction() {
-    global::DripSharp.PdfCarton.Cos.COSBase @base
-      = base.Action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Js);
-    if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).GetString();
-    } else {
-      if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
-        return ((global::DripSharp.PdfCarton.Cos.COSStream)(@base!)).ToTextString();
+  public virtual string Action {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase @base
+        = base.action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Js);
+      if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
+        return ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).String;
       } else {
-        return default!;
+        if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
+          return ((global::DripSharp.PdfCarton.Cos.COSStream)(@base!)).ToTextString();
+        } else {
+          return default!;
+        }
       }
     }
+    set => base.action.SetString(global::DripSharp.PdfCarton.Cos.COSName.Js, value);
   }
 
   static PDActionJavaScript() {

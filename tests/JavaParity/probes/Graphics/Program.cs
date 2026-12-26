@@ -82,67 +82,67 @@ internal static class Program
         Observe(
             "device-color",
             "spaces",
-            gray.GetName(),
-            gray.GetNumberOfComponents(),
+            gray.Name,
+            gray.NumberOfComponents,
             Numbers(gray.GetDefaultDecode(8)),
-            Numbers(gray.GetInitialColor().GetComponents()),
+            Numbers(gray.InitialColor.Components),
             Numbers(gray.ToRGB(new[] { 0.25f })),
-            rgb.GetName(),
-            rgb.GetNumberOfComponents(),
+            rgb.Name,
+            rgb.NumberOfComponents,
             Numbers(rgb.GetDefaultDecode(8)),
             Numbers(rgb.ToRGB(new[] { 0.1f, 0.2f, 0.3f })),
-            cmyk.GetName(),
-            cmyk.GetNumberOfComponents(),
-            Numbers(cmyk.GetInitialColor().GetComponents()));
+            cmyk.Name,
+            cmyk.NumberOfComponents,
+            Numbers(cmyk.InitialColor.Components));
 
         var calGray = new PDCalGray();
         calGray.SetWhitePoint(new PDTristimulus(new[] { 0.95f, 1f, 1.09f }));
-        calGray.SetBlackPoint(new PDTristimulus(new[] { 0.01f, 0.02f, 0.03f }));
-        calGray.SetGamma(2.2f);
+        calGray.BlackPoint = new PDTristimulus(new[] { 0.01f, 0.02f, 0.03f });
+        calGray.Gamma = 2.2f;
         var calRgb = new PDCalRGB();
         calRgb.SetWhitePoint(new PDTristimulus(new[] { 0.95f, 1f, 1.09f }));
-        calRgb.SetGamma(new PDGamma(Floats(2.1f, 2.2f, 2.3f)));
-        calRgb.GetCOSObject();
+        calRgb.Gamma = new PDGamma(Floats(2.1f, 2.2f, 2.3f));
+        _ = calRgb.COSObject;
         var lab = new PDLab();
         lab.SetWhitePoint(new PDTristimulus(new[] { 0.95f, 1f, 1.09f }));
-        lab.SetARange(new PDRange(Floats(-80, 90)));
-        lab.SetBRange(new PDRange(Floats(-70, 75)));
+        lab.ARange = new PDRange(Floats(-80, 90));
+        lab.BRange = new PDRange(Floats(-70, 75));
         Observe(
             "calibrated-color",
             "models",
-            calGray.GetName(),
-            calGray.GetGamma(),
-            Tristimulus(calGray.GetWhitepoint()),
-            Tristimulus(calGray.GetBlackPoint()),
-            calRgb.GetName(),
-            Numbers(calRgb.GetGamma().GetCOSArray().ToFloatArray()),
-            Numbers(calRgb.GetMatrix()),
-            lab.GetName(),
+            calGray.Name,
+            calGray.Gamma,
+            Tristimulus(calGray.Whitepoint),
+            Tristimulus(calGray.BlackPoint),
+            calRgb.Name,
+            Numbers(calRgb.Gamma.COSArray.ToFloatArray()),
+            Numbers(calRgb.Matrix),
+            lab.Name,
             Numbers(lab.GetDefaultDecode(8)),
-            Numbers(lab.GetInitialColor().GetComponents()));
+            Numbers(lab.InitialColor.Components));
 
         var tint = Type2(
             new[] { 0f, 0f, 0f },
             new[] { 1f, 0.5f, 0.25f });
         var separation = new PDSeparation();
-        separation.SetColorantName("SpotOrange");
-        separation.SetAlternateColorSpace(rgb);
+        separation.ColorantName = "SpotOrange";
+        separation.AlternateColorSpace = rgb;
         separation.SetTintTransform(tint);
         var deviceN = new PDDeviceN();
-        deviceN.SetColorantNames(new[] { "Cyan", "SpotOrange" });
-        deviceN.SetAlternateColorSpace(rgb);
-        deviceN.SetTintTransform(tint);
+        deviceN.ColorantNames = new[] { "Cyan", "SpotOrange" };
+        deviceN.AlternateColorSpace = rgb;
+        deviceN.TintTransform = tint;
         Observe(
             "special-color",
             "separation-and-devicen",
-            separation.GetName(),
-            separation.GetColorantName(),
-            separation.GetAlternateColorSpace().GetName(),
+            separation.Name,
+            separation.ColorantName,
+            separation.AlternateColorSpace.Name,
             Numbers(separation.ToRGB(new[] { 0.4f })),
-            deviceN.GetName(),
-            string.Join(",", deviceN.GetColorantNames()),
-            deviceN.GetNumberOfComponents(),
-            deviceN.GetAlternateColorSpace().GetName(),
+            deviceN.Name,
+            string.Join(",", deviceN.ColorantNames),
+            deviceN.NumberOfComponents,
+            deviceN.AlternateColorSpace.Name,
             Numbers(deviceN.ToRGB(new[] { 0.4f, 0.8f })));
 
         var patternResources = new PDResources();
@@ -154,40 +154,40 @@ internal static class Program
         Observe(
             "pattern",
             "tiling-and-color",
-            tiling.GetPatternType(),
-            tiling.GetPaintType(),
-            tiling.GetTilingType(),
-            tiling.GetXStep(),
-            tiling.GetYStep(),
-            Rectangle(tiling.GetBBox()),
-            Matrix(tiling.GetMatrix()),
-            patternSpace.GetName(),
-            patternSpace.GetUnderlyingColorSpace().GetName(),
-            patternColor.IsPattern(),
-            patternColor.GetPatternName().GetName(),
-            patternSpace.GetPattern(patternColor).GetPatternType());
+            tiling.PatternType,
+            tiling.PaintType,
+            tiling.TilingType,
+            tiling.XStep,
+            tiling.YStep,
+            Rectangle(tiling.BBox),
+            Matrix(tiling.Matrix),
+            patternSpace.Name,
+            patternSpace.UnderlyingColorSpace.Name,
+            patternColor.IsPattern,
+            patternColor.PatternName.Value,
+            patternSpace.GetPattern(patternColor).PatternType);
 
         var shading = CreateShading();
         var shadingPattern = new PDShadingPattern();
-        shadingPattern.SetShading(shading);
+        shadingPattern.Shading = shading;
         var patternState = new PDExtendedGraphicsState();
-        patternState.SetBlendMode(BlendMode.Screen);
-        shadingPattern.SetExtendedGraphicsState(patternState);
+        patternState.BlendMode = BlendMode.Screen;
+        shadingPattern.ExtendedGraphicsState = patternState;
         Observe(
             "shading",
             "axial-and-pattern",
-            shading.GetShadingType(),
-            shading.GetColorSpace().GetName(),
-            Numbers(shading.GetCoords().ToFloatArray()),
-            Numbers(shading.GetDomain().ToFloatArray()),
-            Bools(shading.GetExtend()),
+            shading.ShadingType,
+            shading.ColorSpace.Name,
+            Numbers(shading.Coords.ToFloatArray()),
+            Numbers(shading.Domain.ToFloatArray()),
+            Bools(shading.Extend),
             Numbers(shading.EvalFunction(0.25f)),
-            shading.GetAntiAlias(),
-            Rectangle(shading.GetBBox()),
-            shadingPattern.GetPatternType(),
-            shadingPattern.GetShading().GetShadingType(),
-            shadingPattern.GetExtendedGraphicsState()
-                .GetBlendMode().GetCOSName().GetName());
+            shading.AntiAlias,
+            Rectangle(shading.BBox),
+            shadingPattern.PatternType,
+            shadingPattern.Shading.ShadingType,
+            shadingPattern.ExtendedGraphicsState
+                .BlendMode.COSName.Value);
 
         var multiply = BlendMode.GetInstance(COSName.Multiply);
         var modes = new COSArray();
@@ -195,20 +195,20 @@ internal static class Program
         modes.Add(COSName.Screen);
         var selected = BlendMode.GetInstance(modes);
         var hueResult = new float[3];
-        BlendMode.Hue.GetBlendFunction().Blend(
+        BlendMode.Hue.BlendFunction.Blend(
             new[] { 0.2f, 0.7f, 0.4f },
             new[] { 0.8f, 0.3f, 0.6f },
             hueResult);
         Observe(
             "blend-mode",
             "selection-and-functions",
-            multiply.GetCOSName().GetName(),
-            multiply.IsSeparableBlendMode(),
-            multiply.GetBlendChannelFunction().BlendChannel(0.25f, 0.8f),
-            selected.GetCOSName().GetName(),
+            multiply.COSName.Value,
+            multiply.IsSeparableBlendMode,
+            multiply.BlendChannelFunction.BlendChannel(0.25f, 0.8f),
+            selected.COSName.Value,
             BlendMode.GetInstance(COSName.GetPDFName("NoSuchMode"))
-                .GetCOSName().GetName(),
-            BlendMode.Hue.IsSeparableBlendMode(),
+                .COSName.Value,
+            BlendMode.Hue.IsSeparableBlendMode,
             Numbers(hueResult));
 
         using var document = new PDDocument();
@@ -216,15 +216,15 @@ internal static class Program
         var softMask = CreateSoftMask(group);
         var ext = CreateExtendedState(softMask);
         var state = new PDGraphicsState(new PDRectangle(200, 100));
-        state.SetCurrentTransformationMatrix(new DripSharp.PdfCarton.Util.Matrix(
-            2, 0.5f, -0.25f, 3, 7, 11));
+        state.CurrentTransformationMatrix = new DripSharp.PdfCarton.Util.Matrix(
+            2, 0.5f, -0.25f, 3, 7, 11);
         ext.CopyIntoGraphicsState(state);
         var clipping = state.GetCurrentClippingPath().Bounds;
         Observe(
             "graphics-state",
             "copy-and-clone",
             State(state),
-            state.Clone().GetTextState().GetKnockoutFlag());
+            state.Clone().TextState.KnockoutFlag);
         Observe(
             "clipping",
             "initial-page-clip",
@@ -235,39 +235,39 @@ internal static class Program
         Observe(
             "extended-state",
             "copy",
-            state.GetLineWidth(),
-            state.GetLineCap(),
-            state.GetLineJoin(),
-            state.GetMiterLimit(),
-            Numbers(state.GetLineDashPattern().GetDashArray()),
-            state.GetLineDashPattern().GetPhase(),
-            state.GetRenderingIntent().StringValue(),
-            state.IsOverprint(),
-            state.IsNonStrokingOverprint(),
-            state.GetOverprintMode(),
-            state.GetFlatness(),
-            state.GetSmoothness(),
-            state.IsStrokeAdjustment(),
-            state.GetAlphaConstant(),
-            state.GetNonStrokeAlphaConstant(),
-            state.IsAlphaSource(),
-            state.GetTextState().GetKnockoutFlag(),
-            state.GetBlendMode().GetCOSName().GetName(),
-            state.GetSoftMask() is not null);
+            state.LineWidth,
+            state.LineCap,
+            state.LineJoin,
+            state.MiterLimit,
+            Numbers(state.LineDashPattern.DashArray),
+            state.LineDashPattern.Phase,
+            state.RenderingIntent.StringValue(),
+            state.IsOverprint,
+            state.IsNonStrokingOverprint,
+            state.OverprintMode,
+            state.Flatness,
+            state.Smoothness,
+            state.IsStrokeAdjustment,
+            state.AlphaConstant,
+            state.NonStrokeAlphaConstant,
+            state.IsAlphaSource,
+            state.TextState.KnockoutFlag,
+            state.BlendMode.COSName.Value,
+            state.SoftMask is not null);
         Observe(
             "transparency-group",
             "attributes",
-            group.GetGroup().IsIsolated(),
-            group.GetGroup().IsKnockout(),
-            group.GetGroup().GetColorSpace().GetName(),
-            Rectangle(group.GetBBox()));
+            group.Group.IsIsolated,
+            group.Group.IsKnockout,
+            group.Group.ColorSpace.Name,
+            Rectangle(group.BBox));
         Observe(
             "soft-mask",
             "model",
-            softMask.GetSubType().GetName(),
-            softMask.GetGroup() is not null,
-            Numbers(softMask.GetBackdropColor().ToFloatArray()),
-            Numbers(softMask.GetTransferFunction().Eval(new[] { 0.25f })));
+            softMask.SubType.Value,
+            softMask.Group is not null,
+            Numbers(softMask.BackdropColor.ToFloatArray()),
+            Numbers(softMask.TransferFunction.Eval(new[] { 0.25f })));
 
         Observe(
             "malformed-operand",
@@ -284,7 +284,7 @@ internal static class Program
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(300, 300));
         var resources = new PDResources();
-        page.SetResources(resources);
+        page.Resources = resources;
         document.AddPage(page);
 
         resources.Put(COSName.GetPDFName("Cal1"), CreateCalRgb());
@@ -292,14 +292,14 @@ internal static class Program
             new[] { 0f, 0f, 0f },
             new[] { 1f, 0.5f, 0.25f });
         var separation = new PDSeparation();
-        separation.SetColorantName("SpotOrange");
-        separation.SetAlternateColorSpace(PDDeviceRGB.Instance);
+        separation.ColorantName = "SpotOrange";
+        separation.AlternateColorSpace = PDDeviceRGB.Instance;
         separation.SetTintTransform(tint);
         resources.Put(COSName.GetPDFName("Sep1"), separation);
         var deviceN = new PDDeviceN();
-        deviceN.SetColorantNames(new[] { "Cyan", "SpotOrange" });
-        deviceN.SetAlternateColorSpace(PDDeviceRGB.Instance);
-        deviceN.SetTintTransform(tint);
+        deviceN.ColorantNames = new[] { "Cyan", "SpotOrange" };
+        deviceN.AlternateColorSpace = PDDeviceRGB.Instance;
+        deviceN.TintTransform = tint;
         resources.Put(COSName.GetPDFName("DN1"), deviceN);
         resources.Put(COSName.GetPDFName("P1"), CreateTilingPattern());
         resources.Put(COSName.GetPDFName("Sh1"), CreateShading());
@@ -386,7 +386,7 @@ internal static class Program
     {
         var cal = new PDCalRGB();
         cal.SetWhitePoint(new PDTristimulus(new[] { 0.95f, 1f, 1.09f }));
-        cal.SetGamma(new PDGamma(Floats(2.1f, 2.2f, 2.3f)));
+        cal.Gamma = new PDGamma(Floats(2.1f, 2.2f, 2.3f));
         return cal;
     }
 
@@ -394,11 +394,11 @@ internal static class Program
     {
         var pattern = new PDTilingPattern();
         pattern.SetPaintType(PDTilingPattern.PaintUncolored);
-        pattern.SetTilingType(PDTilingPattern.TilingConstantSpacing);
-        pattern.SetXStep(12.5f);
-        pattern.SetYStep(9.5f);
-        pattern.SetBBox(new PDRectangle(0, 0, 10, 8));
-        pattern.GetCOSObject().SetItem(
+        pattern.TilingType = PDTilingPattern.TilingConstantSpacing;
+        pattern.XStep = 12.5f;
+        pattern.YStep = 9.5f;
+        pattern.BBox = new PDRectangle(0, 0, 10, 8);
+        pattern.COSObject.SetItem(
             COSName.Matrix,
             Floats(1, 0.25f, -0.5f, 1, 3, 4));
         return pattern;
@@ -410,16 +410,16 @@ internal static class Program
         dictionary.SetInt(COSName.ShadingType, PDShading.ShadingType2);
         var shading = new PDShadingType2(dictionary);
         shading.SetShadingType(PDShading.ShadingType2);
-        shading.SetColorSpace(PDDeviceRGB.Instance);
-        shading.SetCoords(Floats(0, 0, 100, 50));
-        shading.SetDomain(Floats(0, 1));
-        shading.SetExtend(Bools(true, false));
-        shading.SetFunction(Type2(
+        shading.ColorSpace = PDDeviceRGB.Instance;
+        shading.Coords = Floats(0, 0, 100, 50);
+        shading.Domain = Floats(0, 1);
+        shading.Extend = Bools(true, false);
+        shading.Function = Type2(
             new[] { 0f, 0.2f, 0.4f },
-            new[] { 1f, 0.8f, 0.6f }));
-        shading.SetBackground(Floats(0.1f, 0.2f, 0.3f));
-        shading.SetBBox(new PDRectangle(0, 0, 100, 50));
-        shading.SetAntiAlias(true);
+            new[] { 1f, 0.8f, 0.6f });
+        shading.Background = Floats(0.1f, 0.2f, 0.3f);
+        shading.BBox = new PDRectangle(0, 0, 100, 50);
+        shading.AntiAlias = true;
         return shading;
     }
 
@@ -427,15 +427,15 @@ internal static class Program
         PDDocument document)
     {
         var group = new PDTransparencyGroup(document);
-        group.SetBBox(new PDRectangle(0, 0, 40, 30));
-        group.SetResources(new PDResources());
+        group.BBox = new PDRectangle(0, 0, 40, 30);
+        group.Resources = new PDResources();
         var attributes = new PDTransparencyGroupAttributes();
-        attributes.GetCOSObject().SetBoolean(COSName.I, true);
-        attributes.GetCOSObject().SetBoolean(COSName.K, true);
-        attributes.GetCOSObject().SetItem(
+        attributes.COSObject.SetBoolean(COSName.I, true);
+        attributes.COSObject.SetBoolean(COSName.K, true);
+        attributes.COSObject.SetItem(
             COSName.Cs,
-            PDDeviceRGB.Instance.GetCOSObject());
-        group.SetGroup(attributes);
+            PDDeviceRGB.Instance.COSObject);
+        group.Group = attributes;
         return group;
     }
 
@@ -455,24 +455,24 @@ internal static class Program
         PDSoftMask softMask)
     {
         var state = new PDExtendedGraphicsState();
-        state.SetLineWidth(4.25f);
-        state.SetLineCapStyle(2);
-        state.SetLineJoinStyle(1);
-        state.SetMiterLimit(8f);
-        state.SetLineDashPattern(new PDLineDashPattern(Floats(3, 2), -1));
+        state.LineWidth = 4.25f;
+        state.LineCapStyle = 2;
+        state.LineJoinStyle = 1;
+        state.MiterLimit = 8f;
+        state.LineDashPattern = new PDLineDashPattern(Floats(3, 2), -1);
         state.SetRenderingIntent("AbsoluteColorimetric");
-        state.SetStrokingOverprintControl(true);
-        state.SetNonStrokingOverprintControl(false);
-        state.SetOverprintMode(1);
-        state.SetFlatnessTolerance(0.5f);
-        state.SetSmoothnessTolerance(0.25f);
-        state.SetAutomaticStrokeAdjustment(true);
-        state.SetStrokingAlphaConstant(0.7f);
-        state.SetNonStrokingAlphaConstant(0.3f);
-        state.SetAlphaSourceFlag(true);
-        state.SetTextKnockoutFlag(false);
-        state.SetBlendMode(BlendMode.Multiply);
-        state.GetCOSObject().SetItem(COSName.Smask, softMask);
+        state.StrokingOverprintControl = true;
+        state.NonStrokingOverprintControl = false;
+        state.OverprintMode = 1;
+        state.FlatnessTolerance = 0.5f;
+        state.SmoothnessTolerance = 0.25f;
+        state.AutomaticStrokeAdjustment = true;
+        state.StrokingAlphaConstant = 0.7f;
+        state.NonStrokingAlphaConstant = 0.3f;
+        state.AlphaSourceFlag = true;
+        state.TextKnockoutFlag = false;
+        state.BlendMode = BlendMode.Multiply;
+        state.COSObject.SetItem(COSName.Smask, softMask);
         return state;
     }
 
@@ -527,52 +527,52 @@ internal static class Program
         var result = new List<string>();
         for (var index = 0; index < values.Size(); index++)
             result.Add(
-                Value(((COSBoolean)values.GetObject(index)!).GetValue()));
+                Value(((COSBoolean)values.GetObject(index)!).Value));
         return string.Join(",", result);
     }
 
     private static string State(PDGraphicsState state)
     {
-        var text = state.GetTextState();
+        var text = state.TextState;
         return string.Join(
             ";",
             "stack",
-            Matrix(state.GetCurrentTransformationMatrix()),
+            Matrix(state.CurrentTransformationMatrix),
             "line=" + string.Join(
                 ",",
-                Number(state.GetLineWidth()),
-                state.GetLineCap(),
-                state.GetLineJoin(),
-                Number(state.GetMiterLimit()),
-                Numbers(state.GetLineDashPattern().GetDashArray()),
-                state.GetLineDashPattern().GetPhase()),
-            "stroke=" + Color(state.GetStrokingColor()),
-            "fill=" + Color(state.GetNonStrokingColor()),
+                Number(state.LineWidth),
+                state.LineCap,
+                state.LineJoin,
+                Number(state.MiterLimit),
+                Numbers(state.LineDashPattern.DashArray),
+                state.LineDashPattern.Phase),
+            "stroke=" + Color(state.StrokingColor),
+            "fill=" + Color(state.NonStrokingColor),
             "text=" + string.Join(
                 ",",
-                Number(text.GetCharacterSpacing()),
-                Number(text.GetWordSpacing()),
-                Number(text.GetHorizontalScaling()),
-                Number(text.GetLeading()),
-                Number(text.GetFontSize()),
-                text.GetRenderingMode().IntValue(),
-                Number(text.GetRise()),
-                Value(text.GetKnockoutFlag())),
-            "tm=" + Matrix(state.GetTextMatrix()),
-            "tlm=" + Matrix(state.GetTextLineMatrix()),
-            "blend=" + state.GetBlendMode().GetCOSName().GetName(),
-            "alpha=" + Number(state.GetAlphaConstant()) + "," +
-                Number(state.GetNonStrokeAlphaConstant()));
+                Number(text.CharacterSpacing),
+                Number(text.WordSpacing),
+                Number(text.HorizontalScaling),
+                Number(text.Leading),
+                Number(text.FontSize),
+                text.RenderingMode.IntValue(),
+                Number(text.Rise),
+                Value(text.KnockoutFlag)),
+            "tm=" + Matrix(state.TextMatrix),
+            "tlm=" + Matrix(state.TextLineMatrix),
+            "blend=" + state.BlendMode.COSName.Value,
+            "alpha=" + Number(state.AlphaConstant) + "," +
+                Number(state.NonStrokeAlphaConstant));
     }
 
     private static string Color(PDColor color)
     {
         if (color is null)
             return "null";
-        var colorSpace = color.GetColorSpace();
-        return (colorSpace?.GetName() ?? "null") + ":" +
-            Numbers(color.GetComponents()) + ":" +
-            (color.GetPatternName()?.GetName() ?? "null");
+        var colorSpace = color.ColorSpace;
+        return (colorSpace?.Name ?? "null") + ":" +
+            Numbers(color.Components) + ":" +
+            (color.PatternName?.Value ?? "null");
     }
 
     private static string Matrix(DripSharp.PdfCarton.Util.Matrix? matrix)
@@ -581,12 +581,12 @@ internal static class Program
             return "null";
         return string.Join(
             ",",
-            Number(matrix.GetScaleX()),
-            Number(matrix.GetShearY()),
-            Number(matrix.GetShearX()),
-            Number(matrix.GetScaleY()),
-            Number(matrix.GetTranslateX()),
-            Number(matrix.GetTranslateY()));
+            Number(matrix.ScaleX),
+            Number(matrix.ShearY),
+            Number(matrix.ShearX),
+            Number(matrix.ScaleY),
+            Number(matrix.TranslateX),
+            Number(matrix.TranslateY));
     }
 
     private static string Rectangle(PDRectangle? rectangle)
@@ -595,18 +595,18 @@ internal static class Program
             return "null";
         return string.Join(
             ",",
-            Number(rectangle.GetLowerLeftX()),
-            Number(rectangle.GetLowerLeftY()),
-            Number(rectangle.GetWidth()),
-            Number(rectangle.GetHeight()));
+            Number(rectangle.LowerLeftX),
+            Number(rectangle.LowerLeftY),
+            Number(rectangle.Width),
+            Number(rectangle.Height));
     }
 
     private static string Tristimulus(PDTristimulus value) =>
         string.Join(
             ",",
-            Number(value.GetX()),
-            Number(value.GetY()),
-            Number(value.GetZ()));
+            Number(value.X),
+            Number(value.Y),
+            Number(value.Z));
 
     private static string Numbers(IEnumerable<float> values) =>
         string.Join(",", values.Select(value => Number(value)));
@@ -703,14 +703,14 @@ internal static class Program
             IList<COSBase> operands)
         {
             base.ProcessOperator(op, operands);
-            var name = op.GetName();
+            var name = op.Name;
             Emit(
                 "operator-dispatch",
                 "operator",
                 name,
                 operands.Count,
-                GetGraphicsStackSize(),
-                State(GetGraphicsState()));
+                GraphicsStackSize,
+                State(GraphicsState));
             var family = Classify(name);
             if (family is not null)
             {
@@ -718,8 +718,8 @@ internal static class Program
                     family,
                     "state",
                     name,
-                    GetGraphicsStackSize(),
-                    State(GetGraphicsState()));
+                    GraphicsStackSize,
+                    State(GraphicsState));
             }
         }
 
@@ -730,9 +730,9 @@ internal static class Program
             Emit(
                 "compatibility",
                 "unsupported",
-                op.GetName(),
+                op.Name,
                 operands.Count,
-                GetGraphicsStackSize());
+                GraphicsStackSize);
             base.UnsupportedOperator(op, operands);
         }
 
@@ -744,10 +744,10 @@ internal static class Program
             Emit(
                 "malformed-operand",
                 "operator-error",
-                op.GetName(),
+                op.Name,
                 operands.Count,
                 exception.GetType().Name,
-                GetGraphicsStackSize());
+                GraphicsStackSize);
             base.OperatorException(op, operands, exception);
         }
 
@@ -758,7 +758,7 @@ internal static class Program
             Emit(
                 "marked-content",
                 "begin",
-                tag.GetName(),
+                tag.Value,
                 properties?.GetInt(COSName.Mcid, -1) ?? -1);
         }
 
@@ -788,9 +788,9 @@ internal static class Program
             Emit(
                 "operator-dispatch",
                 "image",
-                pdImage.GetWidth(),
-                pdImage.GetHeight(),
-                pdImage.GetBitsPerComponent());
+                pdImage.Width,
+                pdImage.Height,
+                pdImage.BitsPerComponent);
         }
 
         public override void Clip(int windingRule)
@@ -822,8 +822,7 @@ internal static class Program
             Emit("path", "curve", x1, y1, x2, y2, x3, y3);
         }
 
-        public override Point2D GetCurrentPoint() =>
-            currentPoint ?? new Point2D(0, 0);
+        public override Point2D CurrentPoint => currentPoint ?? new Point2D(0, 0);
 
         public override void ClosePath()
         {
@@ -838,7 +837,7 @@ internal static class Program
 
         public override void StrokePath()
         {
-            Emit("stroke-fill", "stroke", State(GetGraphicsState()));
+            Emit("stroke-fill", "stroke", State(GraphicsState));
             currentPoint = null;
         }
 
@@ -848,7 +847,7 @@ internal static class Program
                 "stroke-fill",
                 "fill",
                 windingRule,
-                State(GetGraphicsState()));
+                State(GraphicsState));
             currentPoint = null;
         }
 
@@ -858,18 +857,18 @@ internal static class Program
                 "stroke-fill",
                 "fill-stroke",
                 windingRule,
-                State(GetGraphicsState()));
+                State(GraphicsState));
             currentPoint = null;
         }
 
         public override void ShadingFill(COSName shadingName)
         {
-            var shading = GetResources().GetShading(shadingName);
+            var shading = Resources.GetShading(shadingName);
             Emit(
                 "shading",
                 "operator",
-                shadingName.GetName(),
-                shading?.GetShadingType() ?? -1);
+                shadingName.Value,
+                shading?.ShadingType ?? -1);
         }
 
         private void Emit(

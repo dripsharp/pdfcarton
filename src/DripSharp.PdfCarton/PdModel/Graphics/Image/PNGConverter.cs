@@ -183,7 +183,7 @@ internal sealed class PNGConverter {
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.SetupIndexedColorSpace(doc,
       plte, image, highVal);
     if ((state.tRNS != default!)) {
-      image.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Smask,
+      image.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Smask,
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.BuildTransparencyMaskFromIndexedData(doc,
         image, state));
     }
@@ -207,9 +207,9 @@ internal sealed class PNGConverter {
     imageDict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms, decodeParams);
     flateDecode.Decode(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.GetIDATInputStream(state),
       outputStream, imageDict, 0);
-    int length = unchecked((image.GetWidth() * image.GetHeight()));
+    int length = unchecked((image.Width * image.Height));
     byte[] bytes = new byte[length];
-    byte[] transparencyTable = state.tRNS.GetData();
+    byte[] transparencyTable = state.tRNS.Data;
     byte[] decodedIDAT = outputStream.ToArray(); {
       global::DripSharp.PdfCarton.Imaging.ImageInputStream iis
         = new global::DripSharp.PdfCarton.Imaging.ImageInputStream(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(decodedIDAT));
@@ -240,7 +240,7 @@ internal sealed class PNGConverter {
       }
     }
     return global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.PrepareImageXObject(doc,
-      bytes, image.GetWidth(), image.GetHeight(), 8,
+      bytes, image.Width, image.Height, 8,
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
   }
 
@@ -250,8 +250,8 @@ internal sealed class PNGConverter {
     global::DripSharp.PdfCarton.Cos.COSArray indexedArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     indexedArray.Add(global::DripSharp.PdfCarton.Cos.COSName.Indexed);
-    indexedArray.Add(image.GetColorSpace());
-    ((global::DripSharp.PdfCarton.Cos.COSDictionary)(image.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms)!)).SetItem(global::DripSharp.PdfCarton.Cos.COSName.Colors,
+    indexedArray.Add(image.ColorSpace);
+    ((global::DripSharp.PdfCarton.Cos.COSDictionary)(image.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms)!)).SetItem(global::DripSharp.PdfCarton.Cos.COSName.Colors,
       global::DripSharp.PdfCarton.Cos.COSInteger.One);
     indexedArray.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(highVal)));
     global::DripSharp.PdfCarton.PdModel.Common.PDStream colorTable
@@ -273,7 +273,7 @@ internal sealed class PNGConverter {
     indexedArray.Add(colorTable);
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed indexed
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed(indexedArray);
-    image.SetColorSpace(indexed);
+    image.ColorSpace = indexed;
   }
 
   private static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject BuildImageObject(global::DripSharp.PdfCarton.PdModel.PDDocument document,
@@ -289,7 +289,7 @@ internal sealed class PNGConverter {
     global::DripSharp.PdfCarton.Cos.COSDictionary decodeParams
       = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.BuildDecodeParams(state,
       colorSpace);
-    imageXObject.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms,
+    imageXObject.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms,
       decodeParams);
     bool hasICCColorProfile = ((state.sRGB != default!) || (state.iCCP != default!));
     if (((state.gAMA != default!) && !hasICCColorProfile)) {
@@ -319,7 +319,7 @@ internal sealed class PNGConverter {
       int renderIntent = ((sbyte)state.sRGB.bytes[state.sRGB.start]);
       global::DripSharp.PdfCarton.Cos.COSName value
         = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.MapPNGRenderIntent(renderIntent);
-      imageXObject.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Intent, value);
+      imageXObject.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Intent, value);
     }
     if (((state.cHRM != default!) && !hasICCColorProfile)) {
       if ((state.cHRM.length != 32)) {
@@ -346,7 +346,7 @@ internal sealed class PNGConverter {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased profile
         = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.Create(array,
         (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
-      imageXObject.SetColorSpace(profile);
+      imageXObject.ColorSpace = profile;
     }
     return imageXObject;
   }
@@ -354,8 +354,8 @@ internal sealed class PNGConverter {
   private static global::DripSharp.PdfCarton.Cos.COSStream CreateCOSStreamwithIccProfile(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.PNGConverterState state) {
-    int numberOfComponents = colorSpace.GetNumberOfComponents();
-    global::DripSharp.PdfCarton.Cos.COSStream cosStream = document.GetDocument().CreateCOSStream();
+    int numberOfComponents = colorSpace.NumberOfComponents;
+    global::DripSharp.PdfCarton.Cos.COSStream cosStream = document.Document.CreateCOSStream();
     cosStream.SetInt(global::DripSharp.PdfCarton.Cos.COSName.N, numberOfComponents);
     cosStream.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Alternate, ((numberOfComponents == 1)
       ? (global::DripSharp.PdfCarton.Cos.COSBase)(global::DripSharp.PdfCarton.Cos.COSName.Devicegray)
@@ -431,7 +431,7 @@ internal sealed class PNGConverter {
     decodeParms.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Columns,
       global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(state.width)));
     decodeParms.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Colors,
-      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(colorSpace.GetNumberOfComponents())));
+      global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(colorSpace.NumberOfComponents)));
     return decodeParms;
   }
 
@@ -610,10 +610,8 @@ internal sealed class PNGConverter {
 
     internal int length = default;
 
-    internal byte[] GetData() {
-      return global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.bytes, this.start,
+    internal byte[] Data => global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.bytes, this.start,
         unchecked((this.start + this.length)));
-    }
   }
 
   internal sealed class PNGConverterState {

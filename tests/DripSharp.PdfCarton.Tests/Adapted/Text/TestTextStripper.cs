@@ -16,8 +16,8 @@ public class TestTextStripper {
   internal static void Init() {
     global::DripSharp.PdfCarton.Text.TestTextStripper.stripper
       = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetLineSeparator(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "\n"));
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.LineSeparator = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "\n");
   }
 
   private bool StringsEqual(string expected, string actual) {
@@ -101,9 +101,7 @@ public class TestTextStripper {
     global::DripSharp.Runtime.JavaCompat.CreateDirectories(global::DripSharp.Runtime.JavaCompat.FileToPath(outDir));
     {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)inFile });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(inFile);
       global::System.Exception __dripsharpPrimary_250_25_0 = null!;
       try {
         global::DripSharp.Runtime.JavaFile outFile;
@@ -145,7 +143,7 @@ public class TestTextStripper {
                 global::DripSharp.PdfCarton.Text.TestTextStripper.ENCODING)), 1024, false);
               global::System.Exception __dripsharpPrimary_278_29_0 = null!;
               try {
-                global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetSortByPosition(bSort);
+                global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SortByPosition = bSort;
                 global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.WriteText(document,
                   writer);
               } catch (global::System.Exception __dripsharpCaught_278_29_0) {
@@ -260,32 +258,32 @@ public class TestTextStripper {
           global::DripSharp.PdfCarton.Text.TestTextStripper.ENCODING)));
         global::System.Exception __dripsharpPrimary_361_30_0 = null!;
         try {
-          global::DripSharp.Runtime.JavaCompat.ForEach(patch.GetDeltas(), (delta) => {
+          global::DripSharp.Runtime.JavaCompat.ForEach(patch.Deltas, (delta) => {
               if ((delta is global::DripSharp.PdfCarton.Tests.JavaChangeDelta)) {
                 global::DripSharp.PdfCarton.Tests.JavaChangeDelta<string> cdelta
                 = (global::DripSharp.PdfCarton.Tests.JavaChangeDelta<string>)(delta!);
                 diffPS.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                global::DripSharp.Runtime.JavaCompat.Concat("Org: ", cdelta.GetOriginal())));
+                global::DripSharp.Runtime.JavaCompat.Concat("Org: ", cdelta.Original)));
                 diffPS.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                global::DripSharp.Runtime.JavaCompat.Concat("New: ", cdelta.GetRevised())));
+                global::DripSharp.Runtime.JavaCompat.Concat("New: ", cdelta.Revised)));
                 diffPS.WriteLine();
               } else {
                 if ((delta is global::DripSharp.PdfCarton.Tests.JavaDeleteDelta)) {
                   global::DripSharp.PdfCarton.Tests.JavaDeleteDelta<string> ddelta
                   = (global::DripSharp.PdfCarton.Tests.JavaDeleteDelta<string>)(delta!);
                   diffPS.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                  global::DripSharp.Runtime.JavaCompat.Concat("Org: ", ddelta.GetOriginal())));
+                  global::DripSharp.Runtime.JavaCompat.Concat("Org: ", ddelta.Original)));
                   diffPS.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                  global::DripSharp.Runtime.JavaCompat.Concat("New: ", ddelta.GetRevised())));
+                  global::DripSharp.Runtime.JavaCompat.Concat("New: ", ddelta.Revised)));
                   diffPS.WriteLine();
                 } else {
                   if ((delta is global::DripSharp.PdfCarton.Tests.JavaInsertDelta)) {
                     global::DripSharp.PdfCarton.Tests.JavaInsertDelta<string> idelta
                     = (global::DripSharp.PdfCarton.Tests.JavaInsertDelta<string>)(delta!);
                     diffPS.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                    global::DripSharp.Runtime.JavaCompat.Concat("Org: ", idelta.GetOriginal())));
+                    global::DripSharp.Runtime.JavaCompat.Concat("Org: ", idelta.Original)));
                     diffPS.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                    global::DripSharp.Runtime.JavaCompat.Concat("New: ", idelta.GetRevised())));
+                    global::DripSharp.Runtime.JavaCompat.Concat("New: ", idelta.Revised)));
                     diffPS.WriteLine();
                   } else {
                     diffPS.WriteLine(delta);
@@ -329,8 +327,8 @@ public class TestTextStripper {
   private int FindOutlineItemDestPageNum(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem oi) {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination pageDest
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination)(oi.GetDestination()!);
-    int indexOfPage = doc.GetPages().IndexOf(oi.FindDestinationPage(doc));
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination)(oi.Destination!);
+    int indexOfPage = doc.Pages.IndexOf(oi.FindDestinationPage(doc));
     int pageNum = pageDest.RetrievePageNumber();
     global::DripSharp.Testing.JavaAssertions.Equal(indexOfPage, pageNum, null);
     return pageNum;
@@ -338,13 +336,11 @@ public class TestTextStripper {
 
   internal virtual void TestStripByOutlineItems() {
     global::DripSharp.PdfCarton.PdModel.PDDocument doc
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        "../pdmodel/with_outline.pdf"))) });
+        "../pdmodel/with_outline.pdf"))));
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline outline
-      = doc.GetDocumentCatalog().GetDocumentOutline();
+      = doc.DocumentCatalog.DocumentOutline;
     global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem> children
       = outline.Children();
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem> it
@@ -377,8 +373,8 @@ public class TestTextStripper {
       global::DripSharp.Runtime.JavaCompat.StringReplaceAll(textFull,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "\r"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "")), null);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetStartBookmark(oi2);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetEndBookmark(oi3);
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.StartBookmark = oi2;
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.EndBookmark = oi3;
     string textoi23 = global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.GetText(doc);
     global::DripSharp.Testing.JavaAssertions.False((textoi23.Length == 0), null);
     global::DripSharp.Testing.JavaAssertions.NotEqual(textoi23, textFull, null);
@@ -390,16 +386,16 @@ public class TestTextStripper {
       global::DripSharp.Runtime.JavaCompat.StringReplaceAll(textoi23,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "\r"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "")), null);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetStartBookmark((global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem)default!);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetEndBookmark((global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem)default!);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetStartPage(3);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetEndPage(4);
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.StartBookmark = (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem)default!;
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.EndBookmark = (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem)default!;
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.StartPage = 3;
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.EndPage = 4;
     string textp34 = global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.GetText(doc);
     global::DripSharp.Testing.JavaAssertions.False((textp34.Length == 0), null);
     global::DripSharp.Testing.JavaAssertions.NotEqual(textoi23, textFull, null);
     global::DripSharp.Testing.JavaAssertions.Equal(textoi23, textp34, null);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetStartBookmark(oi2);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetEndBookmark(oi2);
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.StartBookmark = oi2;
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.EndBookmark = oi2;
     string textoi2 = global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.GetText(doc);
     global::DripSharp.Testing.JavaAssertions.False((textoi2.Length == 0), null);
     global::DripSharp.Testing.JavaAssertions.NotEqual(textoi2, textoi23, null);
@@ -411,10 +407,10 @@ public class TestTextStripper {
       global::DripSharp.Runtime.JavaCompat.StringReplaceAll(textoi2,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "\r"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "")), null);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetStartBookmark((global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem)default!);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetEndBookmark((global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem)default!);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetStartPage(3);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetEndPage(3);
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.StartBookmark = (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem)default!;
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.EndBookmark = (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem)default!;
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.StartPage = 3;
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.EndPage = 3;
     string textp3 = global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.GetText(doc);
     global::DripSharp.Testing.JavaAssertions.False((textp3.Length == 0), null);
     global::DripSharp.Testing.JavaAssertions.NotEqual(textp3, textp34, null);
@@ -422,8 +418,8 @@ public class TestTextStripper {
     global::DripSharp.Testing.JavaAssertions.Equal(textoi2, textp3, null);
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem oiOrphan
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetStartBookmark(oiOrphan);
-    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.SetEndBookmark(oiOrphan);
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.StartBookmark = oiOrphan;
+    global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.EndBookmark = oiOrphan;
     string textOiOrphan = global::DripSharp.PdfCarton.Text.TestTextStripper.stripper.GetText(doc);
     global::DripSharp.Testing.JavaAssertions.True((textOiOrphan.Length == 0), null);
   }
@@ -492,9 +488,7 @@ public class TestTextStripper {
       "target/test-output"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "eu-001.pdf-tabula-diff.txt"));
     global::DripSharp.PdfCarton.PdModel.PDDocument tabulaDocument
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
     global::DripSharp.PdfCarton.Text.PDFTextStripper tabulaStripper
       = new global::DripSharp.PdfCarton.Text.TestTextStripper.PDFTabulaTextStripper(this); {
       global::System.IO.Stream os = global::DripSharp.Runtime.JavaCompat.OpenFileOutput(outFile);
@@ -534,22 +528,22 @@ public class TestTextStripper {
     }
 
     protected internal override float ComputeFontHeight(global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
-      global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bbox = font.GetBoundingBox();
-      if ((bbox.GetLowerLeftY() < (int)(short.MinValue))) {
-        bbox.SetLowerLeftY(-((bbox.GetLowerLeftY() + 65536)));
+      global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bbox = font.BoundingBox;
+      if ((bbox.LowerLeftY < (int)(short.MinValue))) {
+        bbox.LowerLeftY = -((bbox.LowerLeftY + 65536));
       }
-      float glyphHeight = ((float)(bbox.GetHeight()) / 2);
+      float glyphHeight = ((float)(bbox.Height) / 2);
       global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor
-        = font.GetFontDescriptor();
+        = font.FontDescriptor;
       if ((fontDescriptor != default!)) {
-        float capHeight = fontDescriptor.GetCapHeight();
+        float capHeight = fontDescriptor.CapHeight;
         if (((global::DripSharp.Runtime.JavaCompat.CompareFloat(capHeight, (float)(0)) != 0)
           && ((capHeight < glyphHeight)
           || (global::DripSharp.Runtime.JavaCompat.CompareFloat(glyphHeight, (float)(0)) == 0)))) {
           glyphHeight = capHeight;
         }
-        float ascent = fontDescriptor.GetAscent();
-        float descent = fontDescriptor.GetDescent();
+        float ascent = fontDescriptor.Ascent;
+        float descent = fontDescriptor.Descent;
         if ((((ascent > 0) && (descent < 0)) && ((((float)((ascent - descent)) / 2) < glyphHeight)
           || (global::DripSharp.Runtime.JavaCompat.CompareFloat(glyphHeight, (float)(0)) == 0)))) {
           glyphHeight = ((float)((ascent - descent)) / 2);
@@ -557,7 +551,7 @@ public class TestTextStripper {
       }
       float height;
       if ((font is global::DripSharp.PdfCarton.PdModel.Font.PDType3Font)) {
-        height = (float)(font.GetFontMatrix().TransformPoint((float)(0), glyphHeight).Y);
+        height = (float)(font.FontMatrix.TransformPoint((float)(0), glyphHeight).Y);
       } else {
         height = ((float)glyphHeight / 1000);
       }
@@ -585,15 +579,13 @@ public class TestTextStripper {
       "src/test/resources/input"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "eu-001.pdf")); {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
       global::System.Exception __dripsharpPrimary_685_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper textStripper
           = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
-        textStripper.SetStartPage(2);
-        textStripper.SetEndPage(2);
+        textStripper.StartPage = 2;
+        textStripper.EndPage = 2;
         string text = global::DripSharp.Runtime.JavaCompat.StringTrim(textStripper.GetText(doc));
         global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.StringStartsWith(text,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Pesticides")), null);
@@ -625,7 +617,7 @@ public class TestTextStripper {
           try {
             float fontHeight = 8;
             float x = 50;
-            float y = (page.GetMediaBox().GetHeight() - 50);
+            float y = (page.MediaBox.Height - 50);
             global::DripSharp.PdfCarton.PdModel.Font.PDFont font
               = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica);
             cs.BeginText();
@@ -635,7 +627,7 @@ public class TestTextStripper {
               "(                                      )"));
             cs.EndText();
             int indent = 6;
-            float overlapX = (x + (((float)((indent * font.GetAverageFontWidth())) / (float)1000.0F)
+            float overlapX = (x + (((float)((indent * font.AverageFontWidth)) / (float)1000.0F)
               * fontHeight));
             global::DripSharp.PdfCarton.PdModel.Font.PDFont overlapFont
               = new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.TimesRoman);
@@ -654,14 +646,14 @@ public class TestTextStripper {
         doc.AddPage(page);
         global::DripSharp.PdfCarton.Text.PDFTextStripper localStripper
           = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
-        localStripper.SetLineSeparator(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "\n"));
-        localStripper.SetPageEnd(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "\n"));
-        localStripper.SetStartPage(1);
-        localStripper.SetEndPage(1);
-        localStripper.SetSortByPosition(true);
-        localStripper.SetIgnoreContentStreamSpaceGlyphs(true);
+        localStripper.LineSeparator = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "\n");
+        localStripper.PageEnd = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "\n");
+        localStripper.StartPage = 1;
+        localStripper.EndPage = 1;
+        localStripper.SortByPosition = true;
+        localStripper.IgnoreContentStreamSpaceGlyphs = true;
         string text = localStripper.GetText(doc);
         global::DripSharp.Testing.JavaAssertions.Equal("( overlap )\n", text, null);
       } catch (global::System.Exception __dripsharpCaught_705_25_0) {

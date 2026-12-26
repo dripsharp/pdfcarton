@@ -27,20 +27,16 @@ public sealed class InstructionSequenceBuilder
     this.seqStack.Push(this.mainSequence);
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence GetInstructionSequence() {
-    return this.mainSequence;
-  }
+  public global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence InstructionSequence => this.mainSequence;
 
   public static global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence Parse(string text) {
     global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder builder
       = new global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder();
     global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Parser.Parse(text, builder);
-    return builder.GetInstructionSequence();
+    return builder.InstructionSequence;
   }
 
-  private global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence GetCurrentSequence() {
-    return this.seqStack.Peek();
-  }
+  private global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence CurrentSequence => this.seqStack.Peek();
 
   public override void Token(string text) {
     string token = text;
@@ -51,7 +47,7 @@ public sealed class InstructionSequenceBuilder
     if (global::DripSharp.Runtime.JavaCompat.Equals("{", token)) {
       global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence child
         = new global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence();
-      this.GetCurrentSequence().AddProc(child);
+      this.CurrentSequence.AddProc(child);
       this.seqStack.Push(child);
     } else {
       if (global::DripSharp.Runtime.JavaCompat.Equals("}", token)) {
@@ -61,17 +57,17 @@ public sealed class InstructionSequenceBuilder
           = global::DripSharp.Runtime.JavaCompat.RegexMatcher(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.INTEGER_PATTERN,
           token);
         if (m.Matches()) {
-          this.GetCurrentSequence().AddInteger(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.ParseInt(token));
+          this.CurrentSequence.AddInteger(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.ParseInt(token));
           return;
         }
         m
           = global::DripSharp.Runtime.JavaCompat.RegexMatcher(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.REAL_PATTERN,
           token);
         if (m.Matches()) {
-          this.GetCurrentSequence().AddReal(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.ParseReal(token));
+          this.CurrentSequence.AddReal(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequenceBuilder.ParseReal(token));
           return;
         }
-        this.GetCurrentSequence().AddName(token);
+        this.CurrentSequence.AddName(token);
       }
     }
   }

@@ -18,10 +18,10 @@ public class GsubWorkerForDfltTest {
       global::System.Exception __dripsharpPrimary_64_27_0 = null!;
       try {
         global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.cmapLookup
-          = ttf.GetUnicodeCmapLookup();
+          = ttf.UnicodeCmapLookup;
         global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.gsubWorkerForDflt
           = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerFactory().GetGsubWorker(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDfltTest.cmapLookup,
-          ttf.GetGsubData());
+          ttf.GsubData);
       } catch (global::System.Exception __dripsharpCaught_64_27_0) {
         __dripsharpPrimary_64_27_0 = __dripsharpCaught_64_27_0;
         throw;

@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Fonts.Ttf;
 public class KerningTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  public const string Tag = "kern";
+  public const string TableTag = "kern";
 
   private global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable[] subtables = null!;
 
@@ -46,12 +46,10 @@ public class KerningTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
         this.subtables[i] = subtable;
       }
     }
-    base.Initialized = true;
+    base.initialized = true;
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable GetHorizontalKerningSubtable() {
-    return this.GetHorizontalKerningSubtable(false);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable HorizontalKerningSubtable => this.GetHorizontalKerningSubtable(false);
 
   public virtual global::DripSharp.PdfCarton.Fonts.Ttf.KerningSubtable GetHorizontalKerningSubtable(bool cross) {
     if ((this.subtables != default!)) {

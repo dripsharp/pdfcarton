@@ -27,7 +27,7 @@ internal class GlyphRenderer {
     int endPtIndex = 0;
     int endPtOfContourIndex = unchecked(-1);
     global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.Point[] points
-      = new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.Point[gd.GetPointCount()];
+      = new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphRenderer.Point[gd.PointCount];
     for (int i = 0; (i < points.Length); i++) {
       if ((endPtOfContourIndex == unchecked(-1))) {
         endPtOfContourIndex = gd.GetEndPtOfContours(endPtIndex);

@@ -31,8 +31,7 @@ internal sealed class DisplayMode
         BitDepth = bitDepth;
     }
 
-    private int BitDepth { get; }
-    public int GetBitDepth() => BitDepth;
+    public int BitDepth { get; }
 }
 
 internal sealed class GraphicsDevice
@@ -47,8 +46,8 @@ internal sealed class GraphicsDevice
         displayMode = new DisplayMode(bitDepth);
     }
 
-    public DisplayMode GetDisplayMode() => displayMode;
-    public new int GetType() => TYPE_RASTER_SCREEN;
+    public DisplayMode DisplayMode => displayMode;
+    public int Type => TYPE_RASTER_SCREEN;
 }
 
 internal sealed class GraphicsConfiguration
@@ -60,7 +59,7 @@ internal sealed class GraphicsConfiguration
         device = new GraphicsDevice(bitDepth);
     }
 
-    public GraphicsDevice GetDevice() => device;
+    public GraphicsDevice Device => device;
 }
 
 internal sealed class GraphicsFont

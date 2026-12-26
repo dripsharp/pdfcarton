@@ -13,7 +13,7 @@ internal class RelationalOperators {
 
   internal class Eq : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       object op2 = stack.Pop();
       object op1 = stack.Pop();
       bool result = this.IsEqual(op1, op2);
@@ -40,7 +40,7 @@ internal class RelationalOperators {
   internal abstract class AbstractNumberComparisonOperator
   : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       object op2 = stack.Pop();
       object op1 = stack.Pop();
       global::System.IConvertible num1 = (global::System.IConvertible)(op1!);

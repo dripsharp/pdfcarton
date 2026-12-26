@@ -24,32 +24,26 @@ public class PDCalRGB
       this);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.Cos.COSName.Calrgb.GetName();
-  }
+  public override string Name => global::DripSharp.PdfCarton.Cos.COSName.Calrgb.Value;
 
-  public override int GetNumberOfComponents() {
-    return 3;
-  }
+  public override int NumberOfComponents => 3;
 
   public override float[] GetDefaultDecode(int bitsPerComponent) {
     return new float[] { 0, 1, 0, 1, 0, 1 };
   }
 
-  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInitialColor() {
-    return this.initialColor;
-  }
+  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InitialColor => this.initialColor;
 
   public override float[] ToRGB(float[] value) {
-    if (this.IsWhitePoint()) {
+    if (this.IsWhitePoint) {
       float a = value[0];
       float b = value[1];
       float c = value[2];
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma gamma = this.GetGamma();
-      float powAR = (float)(global::System.Math.Pow((double)(a), (double)(gamma.GetR())));
-      float powBG = (float)(global::System.Math.Pow((double)(b), (double)(gamma.GetG())));
-      float powCB = (float)(global::System.Math.Pow((double)(c), (double)(gamma.GetB())));
-      float[] matrix = this.GetMatrix();
+      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma gamma = this.Gamma;
+      float powAR = (float)(global::System.Math.Pow((double)(a), (double)(gamma.R)));
+      float powBG = (float)(global::System.Math.Pow((double)(b), (double)(gamma.G)));
+      float powCB = (float)(global::System.Math.Pow((double)(c), (double)(gamma.B)));
+      float[] matrix = this.Matrix;
       float mXA = matrix[0];
       float mYA = matrix[1];
       float mZA = matrix[2];
@@ -68,41 +62,44 @@ public class PDCalRGB
     }
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma GetGamma() {
-    global::DripSharp.PdfCarton.Cos.COSArray gammaArray
-      = base.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Gamma);
-    if ((gammaArray == default!)) {
-      gammaArray = new global::DripSharp.PdfCarton.Cos.COSArray();
-      gammaArray.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
-      gammaArray.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
-      gammaArray.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
-      base.Dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Gamma, gammaArray);
+  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma Gamma {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray gammaArray
+        = base.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Gamma);
+      if ((gammaArray == default!)) {
+        gammaArray = new global::DripSharp.PdfCarton.Cos.COSArray();
+        gammaArray.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
+        gammaArray.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
+        gammaArray.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
+        base.Dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Gamma, gammaArray);
+      }
+      return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma(gammaArray);
     }
-    return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma(gammaArray);
+    set {
+      global::DripSharp.PdfCarton.Cos.COSArray gammaArray = default!;
+      if ((value != default!)) {
+        gammaArray = value.COSArray;
+      }
+      base.Dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Gamma, gammaArray!);
+    }
   }
 
-  public float[] GetMatrix() {
-    global::DripSharp.PdfCarton.Cos.COSArray matrix
-      = base.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Matrix);
-    if ((matrix == default!)) {
-      return new float[] { 1, 0, 0, 0, 1, 0, 0, 0, 1 };
-    } else {
-      return matrix.ToFloatArray();
+  public float[] Matrix {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray matrix
+        = base.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Matrix);
+      if ((matrix == default!)) {
+        return new float[] { 1, 0, 0, 0, 1, 0, 0, 0, 1 };
+      } else {
+        return matrix.ToFloatArray();
+      }
     }
-  }
-
-  public void SetGamma(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma gamma) {
-    global::DripSharp.PdfCarton.Cos.COSArray gammaArray = default!;
-    if ((gamma != default!)) {
-      gammaArray = gamma.GetCOSArray();
-    }
-    base.Dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Gamma, gammaArray!);
   }
 
   public void SetMatrix(global::DripSharp.PdfCarton.Util.Matrix matrix) {
     global::DripSharp.PdfCarton.Cos.COSArray matrixArray = default!;
     if ((matrix != default!)) {
-      float[][] values = matrix.GetValues();
+      float[][] values = matrix.Values;
       matrixArray = new global::DripSharp.PdfCarton.Cos.COSArray();
       matrixArray!.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(values[0][0]));
       matrixArray!.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(values[0][1]));

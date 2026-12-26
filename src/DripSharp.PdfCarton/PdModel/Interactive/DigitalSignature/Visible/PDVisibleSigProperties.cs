@@ -31,77 +31,60 @@ public class PDVisibleSigProperties {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigBuilder();
     global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDFTemplateCreator creator
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDFTemplateCreator(builder);
-    this.SetVisibleSignature(creator.BuildPDF(this.GetPdVisibleSignature()));
+    this.VisibleSignature = creator.BuildPDF(this.PdVisibleSignature);
   }
 
-  public virtual string GetSignerName() {
-    return this.__field_signerName;
-  }
+  public virtual string SignerName => this.__field_signerName;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties SignerName(string signerName) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties SetSignerName(string signerName) {
     this.__field_signerName = signerName;
     return this;
   }
 
-  public virtual string GetSignerLocation() {
-    return this.__field_signerLocation;
-  }
+  public virtual string SignerLocation => this.__field_signerLocation;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties SignerLocation(string signerLocation) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties SetSignerLocation(string signerLocation) {
     this.__field_signerLocation = signerLocation;
     return this;
   }
 
-  public virtual string GetSignatureReason() {
-    return this.__field_signatureReason;
-  }
+  public virtual string SignatureReason => this.__field_signatureReason;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties SignatureReason(string signatureReason) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties SetSignatureReason(string signatureReason) {
     this.__field_signatureReason = signatureReason;
     return this;
   }
 
-  public virtual int GetPage() {
-    return this.__field_page;
-  }
+  public virtual int Page => this.__field_page;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties Page(int page) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties SetPage(int page) {
     this.__field_page = page;
     return this;
   }
 
-  public virtual int GetPreferredSize() {
-    return this.__field_preferredSize;
-  }
+  public virtual int PreferredSize => this.__field_preferredSize;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties PreferredSize(int preferredSize) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties SetPreferredSize(int preferredSize) {
     this.__field_preferredSize = preferredSize;
     return this;
   }
 
-  public virtual bool IsVisualSignEnabled() {
-    return this.__field_visualSignEnabled;
-  }
+  public virtual bool IsVisualSignEnabled => this.__field_visualSignEnabled;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties VisualSignEnabled(bool visualSignEnabled) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties SetVisualSignEnabled(bool visualSignEnabled) {
     this.__field_visualSignEnabled = visualSignEnabled;
     return this;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner GetPdVisibleSignature() {
-    return this.pdVisibleSignature;
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner PdVisibleSignature => this.pdVisibleSignature;
 
   public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSigProperties SetPdVisibleSignature(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner pdVisibleSignature) {
     this.pdVisibleSignature = pdVisibleSignature;
     return this;
   }
 
-  public virtual global::System.IO.Stream GetVisibleSignature() {
-    return this.visibleSignature;
-  }
-
-  public virtual void SetVisibleSignature(global::System.IO.Stream visibleSignature) {
-    this.visibleSignature = visibleSignature;
+  public virtual global::System.IO.Stream VisibleSignature {
+    get => this.visibleSignature;
+    set => this.visibleSignature = value;
   }
 }

@@ -24,19 +24,11 @@ public class KernPair {
     this.y = y;
   }
 
-  public virtual string GetFirstKernCharacter() {
-    return this.firstKernCharacter;
-  }
+  public virtual string FirstKernCharacter => this.firstKernCharacter;
 
-  public virtual string GetSecondKernCharacter() {
-    return this.secondKernCharacter;
-  }
+  public virtual string SecondKernCharacter => this.secondKernCharacter;
 
-  public virtual float GetX() {
-    return this.x;
-  }
+  public virtual float X => this.x;
 
-  public virtual float GetY() {
-    return this.y;
-  }
+  public virtual float Y => this.y;
 }

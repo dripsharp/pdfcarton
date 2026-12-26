@@ -13,51 +13,51 @@ public class Type1LexerTest {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> tokens
       = this.ReadTokens(t1l);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.LITERAL,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("FontMatrix",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.START_ARRAY,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.REAL,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.REAL,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 3).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 3).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.REAL,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 4).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 4).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.REAL,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 6).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 6).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 7).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 7).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.REAL,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 8).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 8).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.REAL,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 9).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 9).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("1e-3",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal("0e-3",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 3).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 3).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal("0e-3",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 4).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 4).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal("-1E-03",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(-0.001F,
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).FloatValue(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("0",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 6).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 6).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal("0",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 7).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 7).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal("1.23",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 8).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 8).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal("-1.23",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 9).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 9).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.END_ARRAY,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 10).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 10).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 11).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 11).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 12).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 12).Kind, null);
   }
 
   internal virtual void TestEmptyName() {
@@ -86,45 +86,45 @@ public class Type1LexerTest {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> tokens
       = this.ReadTokens(t1l);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.LITERAL,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("ND",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.START_PROC,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("noaccess",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 3).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 3).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("def",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 3).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 3).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.END_PROC,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 4).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 4).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("executeonly",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 6).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 6).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("def",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 6).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 6).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 7).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 7).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("123",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 7).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 7).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 8).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 8).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("6",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 8).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 8).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.START_DICT,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 9).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 9).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.STRING,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 10).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 10).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("string \n \n \t \b \f \\ ( ) S",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 10).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 10).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.END_DICT,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 11).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 11).Kind, null);
   }
 
   internal virtual void TestData() {
@@ -135,18 +135,18 @@ public class Type1LexerTest {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token> tokens
       = this.ReadTokens(t1l);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(3,
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).IntValue(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.CHARSTRING,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('1')),
         unchecked((byte)('2')), unchecked((byte)('3')) },
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).GetData(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).Data, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).GetKind(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal("ND",
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).GetText(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 2).Text, null);
   }
 
   internal virtual void TestPDFBOX6043() {

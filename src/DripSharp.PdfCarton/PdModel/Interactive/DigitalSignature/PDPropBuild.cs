@@ -13,66 +13,69 @@ public class PDPropBuild : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
 
   public PDPropBuild() {
     this.dictionary = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    this.dictionary.SetDirect(true);
+    this.dictionary.IsDirect = true;
   }
 
   public PDPropBuild(global::DripSharp.PdfCarton.Cos.COSDictionary dict) {
     this.dictionary = dict;
-    this.dictionary.SetDirect(true);
+    this.dictionary.IsDirect = true;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict GetFilter() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict filter
-      = default!;
-    global::DripSharp.PdfCarton.Cos.COSDictionary filterDic
-      = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Filter);
-    if ((filterDic != default!)) {
-      filter
-        = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict(filterDic);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict Filter {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict filter
+        = default!;
+      global::DripSharp.PdfCarton.Cos.COSDictionary filterDic
+        = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Filter);
+      if ((filterDic != default!)) {
+        filter
+          = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict(filterDic);
+      }
+      return filter!;
     }
-    return filter!;
   }
 
   public virtual void SetPDPropBuildFilter(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict filter) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Filter, filter);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict GetPubSec() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict pubSec
-      = default!;
-    global::DripSharp.PdfCarton.Cos.COSDictionary pubSecDic
-      = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.PubSec);
-    if ((pubSecDic != default!)) {
-      pubSec
-        = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict(pubSecDic);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict PubSec {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict pubSec
+        = default!;
+      global::DripSharp.PdfCarton.Cos.COSDictionary pubSecDic
+        = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.PubSec);
+      if ((pubSecDic != default!)) {
+        pubSec
+          = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict(pubSecDic);
+      }
+      return pubSec!;
     }
-    return pubSec!;
   }
 
   public virtual void SetPDPropBuildPubSec(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict pubSec) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.PubSec, pubSec);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict GetApp() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict app
-      = default!;
-    global::DripSharp.PdfCarton.Cos.COSDictionary appDic
-      = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.App);
-    if ((appDic != default!)) {
-      app
-        = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict(appDic);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict App {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict app
+        = default!;
+      global::DripSharp.PdfCarton.Cos.COSDictionary appDic
+        = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.App);
+      if ((appDic != default!)) {
+        app
+          = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict(appDic);
+      }
+      return app!;
     }
-    return app!;
   }
 
   public virtual void SetPDPropBuildApp(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDPropBuildDataDict app) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.App, app);
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

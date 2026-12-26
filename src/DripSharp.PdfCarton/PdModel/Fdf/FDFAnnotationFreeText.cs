@@ -25,12 +25,12 @@ public class FDFAnnotationFreeText : global::DripSharp.PdfCarton.PdModel.Fdf.FDF
   public FDFAnnotationFreeText(global::System.Xml.XmlElement element) : base(element) {
     base.Annot.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationFreeText.Subtype);
-    this.SetJustification(element.GetAttribute("justification"));
+    this.Justification = element.GetAttribute("justification");
     global::DripSharp.Runtime.JavaXPath xpath
       = global::DripSharp.Runtime.JavaXPathFactory.Instance.NewXPath();
     try {
-      this.SetDefaultAppearance(xpath.Evaluate("defaultappearance", element));
-      this.SetDefaultStyle(xpath.Evaluate("defaultstyle", element));
+      this.DefaultAppearance = xpath.Evaluate("defaultappearance", element);
+      this.DefaultStyle = xpath.Evaluate("defaultstyle", element);
     } catch (global::System.Xml.XPath.XPathException ex) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationFreeText.LOG,
         (global::System.Exception)ex,
@@ -44,7 +44,7 @@ public class FDFAnnotationFreeText : global::DripSharp.PdfCarton.PdModel.Fdf.FDF
     this.InitFringe(element);
     string lineEndingStyle = element.GetAttribute("head");
     if (((lineEndingStyle != default!) && !((lineEndingStyle.Length == 0)))) {
-      this.SetLineEndingStyle(lineEndingStyle);
+      this.LineEndingStyle = lineEndingStyle;
     }
   }
 
@@ -54,7 +54,7 @@ public class FDFAnnotationFreeText : global::DripSharp.PdfCarton.PdModel.Fdf.FDF
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
         = this.CreateRectangleFromAttributes(fringe,
         "Error: wrong amount of numbers in attribute 'fringe'");
-      this.SetFringe(rect);
+      this.Fringe = rect;
     }
   }
 
@@ -63,81 +63,69 @@ public class FDFAnnotationFreeText : global::DripSharp.PdfCarton.PdModel.Fdf.FDF
     if (((callout != default!) && !((callout.Length == 0)))) {
       string[] calloutValues = global::DripSharp.Runtime.JavaCompat.StringSplit(callout, ",", 0);
       float[] values = this.ParseFloats(calloutValues);
-      this.SetCallout(values);
+      this.Callout = values;
     }
   }
 
-  public void SetCallout(float[] callout) {
-    global::DripSharp.PdfCarton.Cos.COSArray newCallout
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    newCallout.SetFloatArray(callout);
-    base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Cl, newCallout);
+  public virtual float[] Callout {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Cl);
+      return ((array != default!) ? array.ToFloatArray() : (float[])(default!));
+    }
+    set {
+      global::DripSharp.PdfCarton.Cos.COSArray newCallout
+        = new global::DripSharp.PdfCarton.Cos.COSArray();
+      newCallout.SetFloatArray(value);
+      base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Cl, newCallout);
+    }
   }
 
-  public virtual float[] GetCallout() {
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Cl);
-    return ((array != default!) ? array.ToFloatArray() : (float[])(default!));
-  }
-
-  public void SetJustification(string justification) {
-    int quadding = 0;
-    if (global::DripSharp.Runtime.JavaCompat.Equals("centered", justification)) {
-      quadding = 1;
-    } else {
-      if (global::DripSharp.Runtime.JavaCompat.Equals("right", justification)) {
-        quadding = 2;
+  public virtual string Justification {
+    get => global::DripSharp.Runtime.JavaCompat.Concat("",
+        base.Annot.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Q, 0));
+    set {
+      int quadding = 0;
+      if (global::DripSharp.Runtime.JavaCompat.Equals("centered", value)) {
+        quadding = 1;
+      } else {
+        if (global::DripSharp.Runtime.JavaCompat.Equals("right", value)) {
+          quadding = 2;
+        }
       }
+      base.Annot.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Q, quadding);
     }
-    base.Annot.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Q, quadding);
-  }
-
-  public virtual string GetJustification() {
-    return global::DripSharp.Runtime.JavaCompat.Concat("",
-      base.Annot.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Q, 0));
   }
 
   public void SetRotation(int rotation) {
     base.Annot.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Rotate, rotation);
   }
 
-  public virtual string GetRotation() {
-    return base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.Rotate);
+  public virtual string Rotation => base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.Rotate);
+
+  public virtual string DefaultAppearance {
+    get => base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.Da);
+    set => base.Annot.SetString(global::DripSharp.PdfCarton.Cos.COSName.Da, value);
   }
 
-  public void SetDefaultAppearance(string appearance) {
-    base.Annot.SetString(global::DripSharp.PdfCarton.Cos.COSName.Da, appearance);
+  public virtual string DefaultStyle {
+    get => base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.Ds);
+    set => base.Annot.SetString(global::DripSharp.PdfCarton.Cos.COSName.Ds, value);
   }
 
-  public virtual string GetDefaultAppearance() {
-    return base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.Da);
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle Fringe {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray rd
+        = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
+      return ((rd != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(rd)
+        : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
+    }
+    set => base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, value);
   }
 
-  public void SetDefaultStyle(string style) {
-    base.Annot.SetString(global::DripSharp.PdfCarton.Cos.COSName.Ds, style);
-  }
-
-  public virtual string GetDefaultStyle() {
-    return base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.Ds);
-  }
-
-  public void SetFringe(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle fringe) {
-    base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, fringe);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetFringe() {
-    global::DripSharp.PdfCarton.Cos.COSArray rd
-      = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
-    return ((rd != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(rd)
-      : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
-  }
-
-  public void SetLineEndingStyle(string style) {
-    base.Annot.SetName(global::DripSharp.PdfCarton.Cos.COSName.Le, style);
-  }
-
-  public virtual string GetLineEndingStyle() {
-    return base.Annot.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Le);
+  public virtual string LineEndingStyle {
+    get => base.Annot.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Le);
+    set => base.Annot.SetName(global::DripSharp.PdfCarton.Cos.COSName.Le, value);
   }
 
   static FDFAnnotationFreeText() {

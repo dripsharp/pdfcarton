@@ -21,15 +21,9 @@ public class CompositePart {
     this.yDisplacement = yDisplacement;
   }
 
-  public virtual string GetName() {
-    return this.name;
-  }
+  public virtual string Name => this.name;
 
-  public virtual int GetXDisplacement() {
-    return this.xDisplacement;
-  }
+  public virtual int XDisplacement => this.xDisplacement;
 
-  public virtual int GetYDisplacement() {
-    return this.yDisplacement;
-  }
+  public virtual int YDisplacement => this.yDisplacement;
 }

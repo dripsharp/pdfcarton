@@ -71,7 +71,7 @@ public class PDFXRefStream {
       }
       global::DripSharp.PdfCarton.Cos.COSBase dictionaryObject
         = this.stream.GetDictionaryObject(cosName);
-      dictionaryObject.SetDirect(true);
+      dictionaryObject.IsDirect = true;
     }
     return this.stream;
   }
@@ -90,19 +90,19 @@ public class PDFXRefStream {
 
   public virtual void AddEntry(global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry entry) {
     if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.objectNumbers,
-      entry.GetReferencedKey().GetNumber())) {
+      entry.ReferencedKey.Number)) {
       return;
     }
-    this.objectNumbers.Add(entry.GetReferencedKey().GetNumber());
+    this.objectNumbers.Add(entry.ReferencedKey.Number);
     global::DripSharp.Runtime.JavaCompat.Add(this.streamData, entry);
   }
 
   private int[] GetWEntry() {
     long[] wMax = new long[3];
     foreach (global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry entry in this.streamData) {
-      wMax[0] = global::System.Math.Max(wMax[0], entry.GetFirstColumnValue());
-      wMax[1] = global::System.Math.Max(wMax[1], entry.GetSecondColumnValue());
-      wMax[2] = global::System.Math.Max(wMax[2], entry.GetThirdColumnValue());
+      wMax[0] = global::System.Math.Max(wMax[0], entry.FirstColumnValue);
+      wMax[1] = global::System.Math.Max(wMax[1], entry.SecondColumnValue);
+      wMax[2] = global::System.Math.Max(wMax[2], entry.ThirdColumnValue);
     }
     int[] w = new int[3];
     for (int i = 0; (i < w.Length); i++) {
@@ -169,13 +169,13 @@ public class PDFXRefStream {
     global::DripSharp.Runtime.JavaCompat.SortList(this.streamData);
     global::DripSharp.PdfCarton.PdfParser.XRef.FreeXReference nullEntry
       = global::DripSharp.PdfCarton.PdfParser.XRef.FreeXReference.NullEntry;
-    this.WriteNumber(os, nullEntry.GetFirstColumnValue(), w[0]);
-    this.WriteNumber(os, nullEntry.GetSecondColumnValue(), w[1]);
-    this.WriteNumber(os, nullEntry.GetThirdColumnValue(), w[2]);
+    this.WriteNumber(os, nullEntry.FirstColumnValue, w[0]);
+    this.WriteNumber(os, nullEntry.SecondColumnValue, w[1]);
+    this.WriteNumber(os, nullEntry.ThirdColumnValue, w[2]);
     foreach (global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry entry in this.streamData) {
-      this.WriteNumber(os, entry.GetFirstColumnValue(), w[0]);
-      this.WriteNumber(os, entry.GetSecondColumnValue(), w[1]);
-      this.WriteNumber(os, entry.GetThirdColumnValue(), w[2]);
+      this.WriteNumber(os, entry.FirstColumnValue, w[0]);
+      this.WriteNumber(os, entry.SecondColumnValue, w[1]);
+      this.WriteNumber(os, entry.ThirdColumnValue, w[2]);
     }
   }
 }

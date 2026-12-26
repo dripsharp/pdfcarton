@@ -157,7 +157,7 @@ public class AFMParser {
     this.ReadCommand(global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.StartFontMetrics);
     global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics
       = new global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics();
-    fontMetrics.SetAFMVersion(this.ReadFloat());
+    fontMetrics.AFMVersion = this.ReadFloat();
     string nextCommand;
     bool charMetricsRead = false;
     while (!global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.EndFontMetrics,
@@ -165,96 +165,96 @@ public class AFMParser {
       switch (nextCommand) {
         case var __case_354_18_0 when global::System.Object.Equals(__case_354_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.FontName):
-          fontMetrics.SetFontName(this.ReadLine());
+          fontMetrics.FontName = this.ReadLine();
           break;
         case var __case_357_18_0 when global::System.Object.Equals(__case_357_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.FullName):
-          fontMetrics.SetFullName(this.ReadLine());
+          fontMetrics.FullName = this.ReadLine();
           break;
         case var __case_360_18_0 when global::System.Object.Equals(__case_360_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.FamilyName):
-          fontMetrics.SetFamilyName(this.ReadLine());
+          fontMetrics.FamilyName = this.ReadLine();
           break;
         case var __case_363_18_0 when global::System.Object.Equals(__case_363_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Weight):
-          fontMetrics.SetWeight(this.ReadLine());
+          fontMetrics.Weight = this.ReadLine();
           break;
         case var __case_366_18_0 when global::System.Object.Equals(__case_366_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.FontBbox):
           global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bBox
             = new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox();
-          bBox.SetLowerLeftX(this.ReadFloat());
-          bBox.SetLowerLeftY(this.ReadFloat());
-          bBox.SetUpperRightX(this.ReadFloat());
-          bBox.SetUpperRightY(this.ReadFloat());
-          fontMetrics.SetFontBBox(bBox);
+          bBox.LowerLeftX = this.ReadFloat();
+          bBox.LowerLeftY = this.ReadFloat();
+          bBox.UpperRightX = this.ReadFloat();
+          bBox.UpperRightY = this.ReadFloat();
+          fontMetrics.FontBBox = bBox;
           break;
         case var __case_374_18_0 when global::System.Object.Equals(__case_374_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Version):
-          fontMetrics.SetFontVersion(this.ReadLine());
+          fontMetrics.FontVersion = this.ReadLine();
           break;
         case var __case_377_18_0 when global::System.Object.Equals(__case_377_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Notice):
-          fontMetrics.SetNotice(this.ReadLine());
+          fontMetrics.Notice = this.ReadLine();
           break;
         case var __case_380_18_0 when global::System.Object.Equals(__case_380_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.EncodingScheme):
-          fontMetrics.SetEncodingScheme(this.ReadLine());
+          fontMetrics.EncodingScheme = this.ReadLine();
           break;
         case var __case_383_18_0 when global::System.Object.Equals(__case_383_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.MappingScheme):
-          fontMetrics.SetMappingScheme(this.ReadInt());
+          fontMetrics.MappingScheme = this.ReadInt();
           break;
         case var __case_386_18_0 when global::System.Object.Equals(__case_386_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.EscChar):
-          fontMetrics.SetEscChar(this.ReadInt());
+          fontMetrics.EscChar = this.ReadInt();
           break;
         case var __case_389_18_0 when global::System.Object.Equals(__case_389_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharacterSet):
-          fontMetrics.SetCharacterSet(this.ReadLine());
+          fontMetrics.CharacterSet = this.ReadLine();
           break;
         case var __case_392_18_0 when global::System.Object.Equals(__case_392_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Characters):
-          fontMetrics.SetCharacters(this.ReadInt());
+          fontMetrics.Characters = this.ReadInt();
           break;
         case var __case_395_18_0 when global::System.Object.Equals(__case_395_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.IsBaseFont):
-          fontMetrics.SetIsBaseFont(this.ReadBoolean());
+          fontMetrics.IsBaseFont = this.ReadBoolean();
           break;
         case var __case_398_18_0 when global::System.Object.Equals(__case_398_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.VVector):
           float[] vector = new float[2];
           vector[0] = this.ReadFloat();
           vector[1] = this.ReadFloat();
-          fontMetrics.SetVVector(vector);
+          fontMetrics.VVector = vector;
           break;
         case var __case_404_18_0 when global::System.Object.Equals(__case_404_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.IsFixedV):
-          fontMetrics.SetIsFixedV(this.ReadBoolean());
+          fontMetrics.IsFixedV = this.ReadBoolean();
           break;
         case var __case_407_18_0 when global::System.Object.Equals(__case_407_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CapHeight):
-          fontMetrics.SetCapHeight(this.ReadFloat());
+          fontMetrics.CapHeight = this.ReadFloat();
           break;
         case var __case_410_18_0 when global::System.Object.Equals(__case_410_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.XHeight):
-          fontMetrics.SetXHeight(this.ReadFloat());
+          fontMetrics.XHeight = this.ReadFloat();
           break;
         case var __case_413_18_0 when global::System.Object.Equals(__case_413_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Ascender):
-          fontMetrics.SetAscender(this.ReadFloat());
+          fontMetrics.Ascender = this.ReadFloat();
           break;
         case var __case_416_18_0 when global::System.Object.Equals(__case_416_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Descender):
-          fontMetrics.SetDescender(this.ReadFloat());
+          fontMetrics.Descender = this.ReadFloat();
           break;
         case var __case_419_18_0 when global::System.Object.Equals(__case_419_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.StdHw):
-          fontMetrics.SetStandardHorizontalWidth(this.ReadFloat());
+          fontMetrics.StandardHorizontalWidth = this.ReadFloat();
           break;
         case var __case_422_18_0 when global::System.Object.Equals(__case_422_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.StdVw):
-          fontMetrics.SetStandardVerticalWidth(this.ReadFloat());
+          fontMetrics.StandardVerticalWidth = this.ReadFloat();
           break;
         case var __case_425_18_0 when global::System.Object.Equals(__case_425_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.Comment):
@@ -262,22 +262,22 @@ public class AFMParser {
           break;
         case var __case_428_18_0 when global::System.Object.Equals(__case_428_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.UnderlinePosition):
-          fontMetrics.SetUnderlinePosition(this.ReadFloat());
+          fontMetrics.UnderlinePosition = this.ReadFloat();
           break;
         case var __case_431_18_0 when global::System.Object.Equals(__case_431_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.UnderlineThickness):
-          fontMetrics.SetUnderlineThickness(this.ReadFloat());
+          fontMetrics.UnderlineThickness = this.ReadFloat();
           break;
         case var __case_434_18_0 when global::System.Object.Equals(__case_434_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.ItalicAngle):
-          fontMetrics.SetItalicAngle(this.ReadFloat());
+          fontMetrics.ItalicAngle = this.ReadFloat();
           break;
         case var __case_437_18_0 when global::System.Object.Equals(__case_437_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharWidth):
           float[] widths = new float[2];
           widths[0] = this.ReadFloat();
           widths[1] = this.ReadFloat();
-          fontMetrics.SetCharWidth(widths);
+          fontMetrics.CharWidth = widths;
           break;
         case var __case_443_18_0 when global::System.Object.Equals(__case_443_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.IsFixedPitch):
@@ -478,28 +478,28 @@ public class AFMParser {
         case var __case_674_18_0 when global::System.Object.Equals(__case_674_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharmetricsC):
           string charCodeC = metricsTokenizer.nextToken();
-          charMetric.SetCharacterCode(this.ParseInt(charCodeC));
+          charMetric.CharacterCode = this.ParseInt(charCodeC);
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_679_18_0 when global::System.Object.Equals(__case_679_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharmetricsWx):
-          charMetric.SetWx(this.ParseFloat(metricsTokenizer.nextToken()));
+          charMetric.Wx = this.ParseFloat(metricsTokenizer.nextToken());
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_683_18_0 when global::System.Object.Equals(__case_683_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharmetricsN):
-          charMetric.SetName(metricsTokenizer.nextToken());
+          charMetric.Name = metricsTokenizer.nextToken();
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_687_18_0 when global::System.Object.Equals(__case_687_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharmetricsB):
           global::DripSharp.PdfCarton.Fonts.Util.BoundingBox box
             = new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox();
-          box.SetLowerLeftX(this.ParseFloat(metricsTokenizer.nextToken()));
-          box.SetLowerLeftY(this.ParseFloat(metricsTokenizer.nextToken()));
-          box.SetUpperRightX(this.ParseFloat(metricsTokenizer.nextToken()));
-          box.SetUpperRightY(this.ParseFloat(metricsTokenizer.nextToken()));
-          charMetric.SetBoundingBox(box);
+          box.LowerLeftX = this.ParseFloat(metricsTokenizer.nextToken());
+          box.LowerLeftY = this.ParseFloat(metricsTokenizer.nextToken());
+          box.UpperRightX = this.ParseFloat(metricsTokenizer.nextToken());
+          box.UpperRightY = this.ParseFloat(metricsTokenizer.nextToken());
+          charMetric.BoundingBox = box;
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_696_18_0 when global::System.Object.Equals(__case_696_18_0,
@@ -513,33 +513,33 @@ public class AFMParser {
         case var __case_702_18_0 when global::System.Object.Equals(__case_702_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharmetricsCh):
           string charCodeCH = metricsTokenizer.nextToken();
-          charMetric.SetCharacterCode(this.ParseInt(charCodeCH,
-            global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.BITS_IN_HEX));
+          charMetric.CharacterCode = this.ParseInt(charCodeCH,
+            global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.BITS_IN_HEX);
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_709_18_0 when global::System.Object.Equals(__case_709_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharmetricsW0x):
-          charMetric.SetW0x(this.ParseFloat(metricsTokenizer.nextToken()));
+          charMetric.W0x = this.ParseFloat(metricsTokenizer.nextToken());
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_713_18_0 when global::System.Object.Equals(__case_713_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharmetricsW1x):
-          charMetric.SetW1x(this.ParseFloat(metricsTokenizer.nextToken()));
+          charMetric.W1x = this.ParseFloat(metricsTokenizer.nextToken());
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_717_18_0 when global::System.Object.Equals(__case_717_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharmetricsWy):
-          charMetric.SetWy(this.ParseFloat(metricsTokenizer.nextToken()));
+          charMetric.Wy = this.ParseFloat(metricsTokenizer.nextToken());
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_721_18_0 when global::System.Object.Equals(__case_721_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharmetricsW0y):
-          charMetric.SetW0y(this.ParseFloat(metricsTokenizer.nextToken()));
+          charMetric.W0y = this.ParseFloat(metricsTokenizer.nextToken());
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_725_18_0 when global::System.Object.Equals(__case_725_18_0,
             global::DripSharp.PdfCarton.Fonts.Afm.AFMParser.CharmetricsW1y):
-          charMetric.SetW1y(this.ParseFloat(metricsTokenizer.nextToken()));
+          charMetric.W1y = this.ParseFloat(metricsTokenizer.nextToken());
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_729_18_0 when global::System.Object.Equals(__case_729_18_0,
@@ -547,7 +547,7 @@ public class AFMParser {
           float[] w = new float[2];
           w[0] = this.ParseFloat(metricsTokenizer.nextToken());
           w[1] = this.ParseFloat(metricsTokenizer.nextToken());
-          charMetric.SetW(w);
+          charMetric.W = w;
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_736_18_0 when global::System.Object.Equals(__case_736_18_0,
@@ -555,7 +555,7 @@ public class AFMParser {
           float[] w0 = new float[2];
           w0[0] = this.ParseFloat(metricsTokenizer.nextToken());
           w0[1] = this.ParseFloat(metricsTokenizer.nextToken());
-          charMetric.SetW0(w0);
+          charMetric.W0 = w0;
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_743_18_0 when global::System.Object.Equals(__case_743_18_0,
@@ -563,7 +563,7 @@ public class AFMParser {
           float[] w1 = new float[2];
           w1[0] = this.ParseFloat(metricsTokenizer.nextToken());
           w1[1] = this.ParseFloat(metricsTokenizer.nextToken());
-          charMetric.SetW1(w1);
+          charMetric.W1 = w1;
           this.VerifySemicolon(metricsTokenizer);
           break;
         case var __case_750_18_0 when global::System.Object.Equals(__case_750_18_0,
@@ -571,7 +571,7 @@ public class AFMParser {
           float[] vv = new float[2];
           vv[0] = this.ParseFloat(metricsTokenizer.nextToken());
           vv[1] = this.ParseFloat(metricsTokenizer.nextToken());
-          charMetric.SetVv(vv);
+          charMetric.Vv = vv;
           this.VerifySemicolon(metricsTokenizer);
           break;
         default:

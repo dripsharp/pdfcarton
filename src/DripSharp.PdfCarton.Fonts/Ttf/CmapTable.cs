@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class CmapTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "cmap";
+  public const string TableTag = "cmap";
 
   public const int PlatformUnicode = 0;
 
@@ -60,25 +60,22 @@ public class CmapTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
       cmap.InitData(data);
       this.cmaps[i__78_18] = cmap;
     }
-    int numberOfGlyphs = ttf.GetNumberOfGlyphs();
+    int numberOfGlyphs = ttf.NumberOfGlyphs;
     for (int i__85_18 = 0; (i__85_18 < numberOfTables); i__85_18++) {
       this.cmaps[i__85_18].InitSubtable(this, numberOfGlyphs, data);
     }
-    base.Initialized = true;
+    base.initialized = true;
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable[] GetCmaps() {
-    return this.cmaps;
-  }
-
-  public virtual void SetCmaps(global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable[] cmapsValue) {
-    this.cmaps = cmapsValue;
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable[] Cmaps {
+    get => this.cmaps;
+    set => this.cmaps = value;
   }
 
   public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable GetSubtable(int platformId,
     int platformEncodingId) {
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable cmap in this.cmaps) {
-      if (((cmap.GetPlatformId() == platformId) && (cmap.GetPlatformEncodingId()
+      if (((cmap.PlatformId == platformId) && (cmap.PlatformEncodingId
         == platformEncodingId))) {
         return cmap;
       }

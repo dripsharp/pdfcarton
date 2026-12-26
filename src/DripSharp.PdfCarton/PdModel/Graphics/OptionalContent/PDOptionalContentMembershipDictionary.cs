@@ -24,44 +24,42 @@ public class PDOptionalContentMembershipDictionary
     }
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList> GetOCGs() {
-    global::DripSharp.PdfCarton.Cos.COSBase @base
-      = base.Dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ocgs);
-    if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-      return global::DripSharp.Runtime.JavaCompat.ListOf<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList>(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!)));
-    }
-    if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
-      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList> list
-        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList>();
-      global::DripSharp.PdfCarton.Cos.COSArray ar
-        = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
-      for (int i = 0; (i < ar.Size()); ++i) {
-        global::DripSharp.PdfCarton.Cos.COSBase elem = ar.GetObject(i);
-        if ((elem is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-          global::DripSharp.Runtime.JavaCompat.Add(list,
-            global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(elem!)));
-        }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList> OCGs {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase @base
+        = base.Dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ocgs);
+      if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
+        return global::DripSharp.Runtime.JavaCompat.ListOf<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList>(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!)));
       }
-      return list;
+      if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
+        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList> list
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList>();
+        global::DripSharp.PdfCarton.Cos.COSArray ar
+          = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
+        for (int i = 0; (i < ar.Size()); ++i) {
+          global::DripSharp.PdfCarton.Cos.COSBase elem = ar.GetObject(i);
+          if ((elem is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
+            global::DripSharp.Runtime.JavaCompat.Add(list,
+              global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(elem!)));
+          }
+        }
+        return list;
+      }
+      return global::System.Array.Empty<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList>();
     }
-    return global::System.Array.Empty<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList>();
-  }
-
-  public virtual void SetOCGs(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList> ocgs) {
-    global::DripSharp.PdfCarton.Cos.COSArray ar = new global::DripSharp.PdfCarton.Cos.COSArray();
-    foreach (global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList prop in ocgs) {
-      ar.Add(prop);
+    set {
+      global::DripSharp.PdfCarton.Cos.COSArray ar = new global::DripSharp.PdfCarton.Cos.COSArray();
+      foreach (global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList prop in value) {
+        ar.Add(prop);
+      }
+      base.Dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ocgs, ar);
     }
-    base.Dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ocgs, ar);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSName GetVisibilityPolicy() {
-    return base.Dict.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.P,
-      global::DripSharp.PdfCarton.Cos.COSName.AnyOn);
-  }
-
-  public virtual void SetVisibilityPolicy(global::DripSharp.PdfCarton.Cos.COSName visibilityPolicy) {
-    base.Dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.P, visibilityPolicy);
+  public virtual global::DripSharp.PdfCarton.Cos.COSName VisibilityPolicy {
+    get => base.Dict.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.P,
+        global::DripSharp.PdfCarton.Cos.COSName.AnyOn);
+    set => base.Dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.P, value);
   }
 
   static PDOptionalContentMembershipDictionary() {

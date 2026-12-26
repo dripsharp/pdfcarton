@@ -52,7 +52,7 @@ internal static class Program
         Observe(
             "buffer",
             "memory-read",
-            Join(memory.Length(), memory.GetPosition(), memory.Peek(), memory.GetPosition(), memory.Read()));
+            Join(memory.Length(), memory.Position, memory.Peek(), memory.Position, memory.Read()));
 
         memory.Skip(2);
         var afterSkip = memory.Read();
@@ -62,8 +62,8 @@ internal static class Program
         Observe(
             "seek-rewind",
             "memory-positioning",
-            Join(afterSkip, afterRewind, memory.GetPosition(), memory.Length()));
-        Observe("eof", "memory-end", Join(memory.Read(), memory.IsEOF()));
+            Join(afterSkip, afterRewind, memory.Position, memory.Length()));
+        Observe("eof", "memory-end", Join(memory.Read(), memory.IsEOF));
 
         memory.Seek(0);
         var view = memory.CreateView(1, 3);
@@ -72,11 +72,11 @@ internal static class Program
         Observe(
             "views",
             "memory-bounds",
-            Join(view.Length(), view.GetPosition(), view.IsEOF(), Unsigned(selected)));
+            Join(view.Length(), view.Position, view.IsEOF, Unsigned(selected)));
         Observe("failure", "nested-view", FailureKind(() => view.CreateView(0, 1)));
         view.Dispose();
         memory.Seek(0);
-        Observe("lifecycle", "view-parent-independent", Join(view.IsClosed(), memory.Read()));
+        Observe("lifecycle", "view-parent-independent", Join(view.IsClosed, memory.Read()));
 
         Observe("failure", "negative-seek", FailureKind(() => memory.Seek(-1)));
         memory.Seek(4);
@@ -89,7 +89,7 @@ internal static class Program
         Observe(
             "lifecycle",
             "memory-close-idempotent",
-            Join(buffer.IsClosed(), FailureKind(() => buffer.Read())));
+            Join(buffer.IsClosed, FailureKind(() => buffer.Read())));
 
         var readWrite = new RandomAccessReadWriteBuffer(3);
         readWrite.Write(Bytes(1, 2, 3, 4, 5, 6, 7));
@@ -126,15 +126,15 @@ internal static class Program
                 firstCount,
                 unchecked((byte)replay[0]),
                 unchecked((byte)replay[199]),
-                input.GetPosition(),
-                input.IsEOF()));
+                input.Position,
+                input.IsEOF));
         Observe("failure", "non-seekable-seek", FailureKind(() => input.Seek(0)));
         input.Dispose();
         input.Dispose();
         Observe(
             "lifecycle",
             "non-seekable-close",
-            Join(source.WasDisposed, input.IsClosed(), FailureKind(() => input.Read())));
+            Join(source.WasDisposed, input.IsClosed, FailureKind(() => input.Read())));
 
         var sequence = new SequenceRandomAccessRead(
             new List<RandomAccessRead>
@@ -183,7 +183,7 @@ internal static class Program
             Observe(
                 "lifecycle",
                 "buffered-file-close",
-                Join(buffered.IsClosed(), FailureKind(() => buffered.Read())));
+                Join(buffered.IsClosed, FailureKind(() => buffered.Read())));
 
             var mapped = new RandomAccessReadMemoryMappedFile(file);
             mapped.Seek(4095);
@@ -203,13 +203,13 @@ internal static class Program
                     Unsigned(mappedBytes),
                     Unsigned(mappedViewBytes),
                     mapped.Read(),
-                    mapped.IsEOF()));
+                    mapped.IsEOF));
             mapped.Dispose();
             mapped.Dispose();
             Observe(
                 "lifecycle",
                 "memory-map-close",
-                Join(mapped.IsClosed(), FailureKind(() => mapped.Read())));
+                Join(mapped.IsClosed, FailureKind(() => mapped.Read())));
         }
         finally
         {
@@ -227,10 +227,10 @@ internal static class Program
             Join(
                 setting.UseMainMemory(),
                 setting.UseTempFile(),
-                setting.IsMainMemoryRestricted(),
-                setting.IsStorageRestricted(),
-                setting.GetMaxMainMemoryBytes(),
-                setting.GetMaxStorageBytes()));
+                setting.IsMainMemoryRestricted,
+                setting.IsStorageRestricted,
+                setting.MaxMainMemoryBytes,
+                setting.MaxStorageBytes));
 
         var limited = new ScratchFile(MemoryUsageSetting.SetupMainMemoryOnly(4096));
         var limitedBuffer = limited.CreateBuffer();
@@ -243,7 +243,7 @@ internal static class Program
         Observe(
             "lifecycle",
             "scratch-closes-buffer",
-            Join(limitedBuffer.IsClosed(), FailureKind(() => limited.CreateBuffer())));
+            Join(limitedBuffer.IsClosed, FailureKind(() => limited.CreateBuffer())));
 
         var directory = Directory.CreateTempSubdirectory("pdfcube-io-scratch-");
         try
@@ -283,7 +283,7 @@ internal static class Program
             Observe(
                 "lifecycle",
                 "scratch-cleanup",
-                Join(buffer.IsClosed(), !Directory.EnumerateFiles(directory.FullName).Any()));
+                Join(buffer.IsClosed, !Directory.EnumerateFiles(directory.FullName).Any()));
         }
         finally
         {

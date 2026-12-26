@@ -90,9 +90,7 @@ public sealed class ColorSpaces {
     this.label = _label;
   }
 
-  public string GetLabel() {
-    return this.label;
-  }
+  public string Label => this.label;
 
   public static ColorSpaces[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<ColorSpaces>();

@@ -28,70 +28,75 @@ public abstract class PDTriangleBasedShadingType
     this.numberOfColorComponents = unchecked(-1);
   }
 
-  public virtual int GetBitsPerComponent() {
-    if ((this.bitsPerColorComponent == unchecked(-1))) {
-      this.bitsPerColorComponent
-        = this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerComponent,
-        unchecked(-1));
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDTriangleBasedShadingType.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("bitsPerColorComponent: ",
-        this.bitsPerColorComponent)));
-    }
-    return this.bitsPerColorComponent;
-  }
-
-  public virtual void SetBitsPerComponent(int bitsPerComponent) {
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerComponent,
-      bitsPerComponent);
-    this.bitsPerColorComponent = bitsPerComponent;
-  }
-
-  public virtual int GetBitsPerCoordinate() {
-    if ((this.bitsPerCoordinate == unchecked(-1))) {
-      this.bitsPerCoordinate
-        = this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerCoordinate,
-        unchecked(-1));
-      if (global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDTriangleBasedShadingType.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
+  public virtual int BitsPerComponent {
+    get {
+      if ((this.bitsPerColorComponent == unchecked(-1))) {
+        this.bitsPerColorComponent
+          = this.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerComponent,
+          unchecked(-1));
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDTriangleBasedShadingType.LOG,
-          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("bitsPerCoordinate: ",
-          (global::System.Math.Pow((double)(2), (double)(this.bitsPerCoordinate)) - 1))));
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("bitsPerColorComponent: ",
+          this.bitsPerColorComponent)));
       }
+      return this.bitsPerColorComponent;
     }
-    return this.bitsPerCoordinate;
-  }
-
-  public virtual void SetBitsPerCoordinate(int bitsPerCoordinate) {
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerCoordinate,
-      bitsPerCoordinate);
-    this.bitsPerCoordinate = bitsPerCoordinate;
-  }
-
-  public virtual int GetNumberOfColorComponents() {
-    if ((this.numberOfColorComponents == unchecked(-1))) {
-      this.numberOfColorComponents = ((this.GetFunction() != default!) ? 1
-        : this.GetColorSpace().GetNumberOfComponents());
-      global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDTriangleBasedShadingType.LOG,
-        global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("numberOfColorComponents: ",
-        this.numberOfColorComponents)));
+    set {
+      this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerComponent,
+        value);
+      this.bitsPerColorComponent = value;
     }
-    return this.numberOfColorComponents;
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSArray GetDecodeValues() {
-    if ((this.decode == default!)) {
-      this.decode = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Decode);
+  public virtual int BitsPerCoordinate {
+    get {
+      if ((this.bitsPerCoordinate == unchecked(-1))) {
+        this.bitsPerCoordinate
+          = this.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerCoordinate,
+          unchecked(-1));
+        if (global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDTriangleBasedShadingType.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
+          global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDTriangleBasedShadingType.LOG,
+            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("bitsPerCoordinate: ",
+            (global::System.Math.Pow((double)(2), (double)(this.bitsPerCoordinate)) - 1))));
+        }
+      }
+      return this.bitsPerCoordinate;
     }
-    return this.decode;
+    set {
+      this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerCoordinate,
+        value);
+      this.bitsPerCoordinate = value;
+    }
   }
 
-  public virtual void SetDecodeValues(global::DripSharp.PdfCarton.Cos.COSArray decodeValues) {
-    this.decode = decodeValues;
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Decode, decodeValues);
+  public virtual int NumberOfColorComponents {
+    get {
+      if ((this.numberOfColorComponents == unchecked(-1))) {
+        this.numberOfColorComponents = ((this.Function != default!) ? 1
+          : this.ColorSpace.NumberOfComponents);
+        global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDTriangleBasedShadingType.LOG,
+          global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("numberOfColorComponents: ",
+          this.numberOfColorComponents)));
+      }
+      return this.numberOfColorComponents;
+    }
+  }
+
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray DecodeValues {
+    get {
+      if ((this.decode == default!)) {
+        this.decode = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Decode);
+      }
+      return this.decode;
+    }
+    set {
+      this.decode = value;
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Decode, value);
+    }
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetDecodeForParameter(int paramNum) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRange retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSArray decodeValues = this.GetDecodeValues();
+    global::DripSharp.PdfCarton.Cos.COSArray decodeValues = this.DecodeValues;
     if (((decodeValues != default!) && (decodeValues.Size() >= unchecked((unchecked((paramNum * 2))
       + 1))))) {
       retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange(decodeValues, paramNum);
@@ -115,8 +120,8 @@ public abstract class PDTriangleBasedShadingType
     float[] colorComponentTab = new float[this.numberOfColorComponents];
     long x = input.ReadBits(this.bitsPerCoordinate);
     long y = input.ReadBits(this.bitsPerCoordinate);
-    float dstX = this.Interpolate((float)(x), maxSrcCoord, rangeX.GetMin(), rangeX.GetMax());
-    float dstY = this.Interpolate((float)(y), maxSrcCoord, rangeY.GetMin(), rangeY.GetMax());
+    float dstX = this.Interpolate((float)(x), maxSrcCoord, rangeX.Min, rangeX.Max);
+    float dstY = this.Interpolate((float)(y), maxSrcCoord, rangeY.Min, rangeY.Max);
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDTriangleBasedShadingType.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("coord: ",
       global::DripSharp.Runtime.JavaCompat.JavaStringFormat("[%06X,%06X] -> [%f,%f]", x, y, dstX,
@@ -125,8 +130,8 @@ public abstract class PDTriangleBasedShadingType
     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformPoint(xform, p, p);
     for (int n = 0; (n < this.numberOfColorComponents); ++n) {
       int color = (int)(input.ReadBits(this.bitsPerColorComponent));
-      colorComponentTab[n] = this.Interpolate((float)(color), maxSrcColor, colRangeTab[n].GetMin(),
-        colRangeTab[n].GetMax());
+      colorComponentTab[n] = this.Interpolate((float)(color), maxSrcColor, colRangeTab[n].Min,
+        colRangeTab[n].Max);
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDTriangleBasedShadingType.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("color[",
         n), "]: "), color), "/"), global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%02x",

@@ -19,40 +19,30 @@ public class PDCryptFilterDictionary : global::DripSharp.PdfCarton.PdModel.Commo
     this.CryptFilterDictionary = d;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.CryptFilterDictionary;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.CryptFilterDictionary;
+
+  public virtual int Length {
+    get => this.CryptFilterDictionary.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length, 40);
+    set => this.CryptFilterDictionary.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Length, value);
   }
 
-  public virtual void SetLength(int length) {
-    this.CryptFilterDictionary.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Length, length);
+  public virtual global::DripSharp.PdfCarton.Cos.COSName CryptFilterMethod {
+    get => this.CryptFilterDictionary.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Cfm);
+    set => this.CryptFilterDictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Cfm, value);
   }
 
-  public virtual int GetLength() {
-    return this.CryptFilterDictionary.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length, 40);
-  }
-
-  public virtual void SetCryptFilterMethod(global::DripSharp.PdfCarton.Cos.COSName cfm) {
-    this.CryptFilterDictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Cfm, cfm);
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSName GetCryptFilterMethod() {
-    return this.CryptFilterDictionary.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Cfm);
-  }
-
-  public virtual bool IsEncryptMetaData() {
-    global::DripSharp.PdfCarton.Cos.COSBase value
-      = this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.EncryptMetaData);
-    if ((value is global::DripSharp.PdfCarton.Cos.COSBoolean)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSBoolean)(value!)).GetValue();
+  public virtual bool IsEncryptMetaData {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase value
+        = this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.EncryptMetaData);
+      if ((value is global::DripSharp.PdfCarton.Cos.COSBoolean)) {
+        return ((global::DripSharp.PdfCarton.Cos.COSBoolean)(value!)).Value;
+      }
+      return true;
     }
-    return true;
+    set => this.COSObject.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.EncryptMetaData,
+        value);
   }
 
-  public virtual void SetEncryptMetaData(bool encryptMetaData) {
-    this.GetCOSObject().SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.EncryptMetaData,
-      encryptMetaData);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

@@ -9,18 +9,5 @@
 namespace DripSharp.PdfCarton.PdModel.Common;
 
 public interface COSObjectable {
-  public global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject();
-}
-
-public sealed class __COSObjectableFunctionalAdapter
-: global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
-  private readonly global::System.Func<global::DripSharp.PdfCarton.Cos.COSBase> implementation;
-
-  public __COSObjectableFunctionalAdapter(global::System.Func<global::DripSharp.PdfCarton.Cos.COSBase> implementation) {
-    this.implementation = implementation;
-  }
-
-  public global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.implementation();
-  }
+  public global::DripSharp.PdfCarton.Cos.COSBase COSObject { get; }
 }

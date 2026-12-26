@@ -31,7 +31,7 @@ public abstract class AbstractProcess
       this.AddValidationError(context,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsUnknownFontType,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expected 'Font' dictionary but found '",
-        type.GetName()), "'")));
+        type.Value), "'")));
     }
     string fontName = "Unknown";
     if (dictionary.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.BaseFont)) {

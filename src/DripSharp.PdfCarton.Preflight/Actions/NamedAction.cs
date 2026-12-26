@@ -17,7 +17,7 @@ public class NamedAction : global::DripSharp.PdfCarton.Preflight.Actions.Abstrac
   }
 
   protected internal override bool InnerValid() {
-    string n = this.ActionDictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.N);
+    string n = this.actionDictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.N);
     if (((n == default!) || (n.Length == 0))) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey,
         "N entry is mandatory for the NamedActions"));

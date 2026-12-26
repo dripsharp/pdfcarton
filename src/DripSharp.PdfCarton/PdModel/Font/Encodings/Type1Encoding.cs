@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.PdModel.Font.Encodings;
 public class Type1Encoding : global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding {
   public static global::DripSharp.PdfCarton.PdModel.Font.Encodings.Type1Encoding FromFontBox(global::DripSharp.PdfCarton.Fonts.Encodings.Encoding encoding) {
     global::System.Collections.Generic.IDictionary<int, string> codeToName
-      = encoding.GetCodeToNameMap();
+      = encoding.CodeToNameMap;
     global::DripSharp.PdfCarton.PdModel.Font.Encodings.Type1Encoding enc
       = new global::DripSharp.PdfCarton.PdModel.Font.Encodings.Type1Encoding();
     global::DripSharp.Runtime.JavaCompat.ForEach(codeToName, enc.Add);
@@ -21,18 +21,14 @@ public class Type1Encoding : global::DripSharp.PdfCarton.PdModel.Font.Encodings.
   public Type1Encoding() {}
 
   public Type1Encoding(global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics) {
-    foreach (global::DripSharp.PdfCarton.Fonts.Afm.CharMetric nextMetric in fontMetrics.GetCharMetrics()) {
-      this.Add(nextMetric.GetCharacterCode(), nextMetric.GetName());
+    foreach (global::DripSharp.PdfCarton.Fonts.Afm.CharMetric nextMetric in fontMetrics.CharMetrics) {
+      this.Add(nextMetric.CharacterCode, nextMetric.Name);
     }
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return default!;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject => default!;
 
-  public override string GetEncodingName() {
-    return "built-in (Type 1)";
-  }
+  public override string EncodingName => "built-in (Type 1)";
 
   static Type1Encoding() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding).TypeHandle);

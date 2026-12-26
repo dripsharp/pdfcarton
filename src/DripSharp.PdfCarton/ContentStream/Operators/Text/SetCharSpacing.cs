@@ -26,13 +26,11 @@ public class SetCharSpacing
     if ((charSpacing is global::DripSharp.PdfCarton.Cos.COSNumber)) {
       global::DripSharp.PdfCarton.Cos.COSNumber characterSpacing
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(charSpacing!);
-      this.GetContext().GetGraphicsState().GetTextState().SetCharacterSpacing(characterSpacing.FloatValue());
+      this.Context.GraphicsState.TextState.CharacterSpacing = characterSpacing.FloatValue();
     }
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetCharSpacing;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetCharSpacing;
 
   static SetCharSpacing() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

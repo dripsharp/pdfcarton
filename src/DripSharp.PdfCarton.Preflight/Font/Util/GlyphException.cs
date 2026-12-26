@@ -29,11 +29,7 @@ public class GlyphException : global::System.Exception {
     this.invalidCid = cid;
   }
 
-  public virtual string GetErrorCode() {
-    return this.errorCode;
-  }
+  public virtual string ErrorCode => this.errorCode;
 
-  public virtual int GetInvalidCid() {
-    return this.invalidCid;
-  }
+  public virtual int InvalidCid => this.invalidCid;
 }

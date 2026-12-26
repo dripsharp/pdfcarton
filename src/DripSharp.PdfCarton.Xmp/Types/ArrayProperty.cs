@@ -23,28 +23,24 @@ public class ArrayProperty : global::DripSharp.PdfCarton.Xmp.Types.AbstractCompl
     this.prefix = prefix;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.Cardinality GetArrayType() {
-    return this.arrayType;
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.Cardinality ArrayType => this.arrayType;
+
+  public virtual global::System.Collections.Generic.IList<string> ElementsAsString {
+    get {
+      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> allProperties
+        = this.Container.AllProperties;
+      global::System.Collections.Generic.IList<string> retval
+        = new global::System.Collections.Generic.List<string>(global::DripSharp.Runtime.JavaCompat.CollectionCount(allProperties));
+      global::DripSharp.Runtime.JavaCompat.ForEach(allProperties, (tmp)
+        => global::DripSharp.Runtime.JavaCompat.Add(retval,
+        ((global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)(tmp!)).StringValue));
+      return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(retval);
+    }
   }
 
-  public virtual global::System.Collections.Generic.IList<string> GetElementsAsString() {
-    global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> allProperties
-      = this.GetContainer().GetAllProperties();
-    global::System.Collections.Generic.IList<string> retval
-      = new global::System.Collections.Generic.List<string>(global::DripSharp.Runtime.JavaCompat.CollectionCount(allProperties));
-    global::DripSharp.Runtime.JavaCompat.ForEach(allProperties, (tmp)
-      => global::DripSharp.Runtime.JavaCompat.Add(retval,
-      ((global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)(tmp!)).GetStringValue()));
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(retval);
-  }
+  public override string Namespace => this.@namespace;
 
-  public override string GetNamespace() {
-    return this.@namespace;
-  }
-
-  public override string GetPrefix() {
-    return this.prefix;
-  }
+  public override string Prefix => this.prefix;
 
   static ArrayProperty() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractComplexProperty).TypeHandle);

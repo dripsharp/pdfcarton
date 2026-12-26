@@ -20,13 +20,9 @@ public class MacExpertEncoding : global::DripSharp.PdfCarton.PdModel.Font.Encodi
     }
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return global::DripSharp.PdfCarton.Cos.COSName.MacExpertEncoding;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject => global::DripSharp.PdfCarton.Cos.COSName.MacExpertEncoding;
 
-  public override string GetEncodingName() {
-    return "MacExpertEncoding";
-  }
+  public override string EncodingName => "MacExpertEncoding";
 
   static MacExpertEncoding() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding).TypeHandle);

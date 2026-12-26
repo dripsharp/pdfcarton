@@ -9,37 +9,33 @@ public class TestPDFParser {
 
   internal virtual void TestPDFParserMissingCatalog() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-      => global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdfParser.TestPDFParser),
+      => global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdfParser.TestPDFParser),
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        "MissingCatalog.pdf"))) }).Dispose(), null);
+        "MissingCatalog.pdf")))).Dispose(), null);
   }
 
   internal virtual void TestPDFBox3208() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-3208-L33MUTT2SVCWGCS6UIYL5TH3PNPXHIS6.pdf")) });
+          "PDFBOX-3208-L33MUTT2SVCWGCS6UIYL5TH3PNPXHIS6.pdf")));
       global::System.Exception __dripsharpPrimary_60_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentInformation di = doc.GetDocumentInformation();
+        global::DripSharp.PdfCarton.PdModel.PDDocumentInformation di = doc.DocumentInformation;
         global::DripSharp.Testing.JavaAssertions.Equal("Liquent Enterprise Services",
-          di.GetAuthor(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Liquent services server", di.GetCreator(),
+          di.Author, null);
+        global::DripSharp.Testing.JavaAssertions.Equal("Liquent services server", di.Creator,
           null);
         global::DripSharp.Testing.JavaAssertions.Equal("Amyuni PDF Converter version 4.0.0.9",
-          di.GetProducer(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("", di.GetKeywords(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("", di.GetSubject(), null);
+          di.Producer, null);
+        global::DripSharp.Testing.JavaAssertions.Equal("", di.Keywords, null);
+        global::DripSharp.Testing.JavaAssertions.Equal("", di.Subject, null);
         global::DripSharp.Testing.JavaAssertions.Equal("892B77DE781B4E71A1BEFB81A51A5ABC_20140326022424.docx",
-          di.GetTitle(), null);
+          di.Title, null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "D:20140326142505-02'00'")), di.GetCreationDate(), null);
+          "D:20140326142505-02'00'")), di.CreationDate, null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "20140326172513Z")), di.GetModificationDate(), null);
+          "20140326172513Z")), di.ModificationDate, null);
       } catch (global::System.Exception __dripsharpCaught_60_25_0) {
         __dripsharpPrimary_60_25_0 = __dripsharpCaught_60_25_0;
         throw;
@@ -51,24 +47,22 @@ public class TestPDFParser {
 
   internal virtual void TestPDFBox3940() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-3940-079977.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-3940-079977.pdf")));
       global::System.Exception __dripsharpPrimary_84_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentInformation di = doc.GetDocumentInformation();
-        global::DripSharp.Testing.JavaAssertions.Equal("Unknown", di.GetAuthor(), null);
+        global::DripSharp.PdfCarton.PdModel.PDDocumentInformation di = doc.DocumentInformation;
+        global::DripSharp.Testing.JavaAssertions.Equal("Unknown", di.Author, null);
         global::DripSharp.Testing.JavaAssertions.Equal("C:REGULA~1IREGSFR_EQ_EM.WP",
-          di.GetCreator(), null);
+          di.Creator, null);
         global::DripSharp.Testing.JavaAssertions.Equal("Acrobat PDFWriter 3.02 for Windows",
-          di.GetProducer(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("", di.GetKeywords(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("", di.GetSubject(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("C:REGULA~1IREGSFR_EQ_EM.PDF", di.GetTitle(),
+          di.Producer, null);
+        global::DripSharp.Testing.JavaAssertions.Equal("", di.Keywords, null);
+        global::DripSharp.Testing.JavaAssertions.Equal("", di.Subject, null);
+        global::DripSharp.Testing.JavaAssertions.Equal("C:REGULA~1IREGSFR_EQ_EM.PDF", di.Title,
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Tuesday, July 28, 1998 4:00:09 PM")), di.GetCreationDate(), null);
+          "Tuesday, July 28, 1998 4:00:09 PM")), di.CreationDate, null);
       } catch (global::System.Exception __dripsharpCaught_84_25_0) {
         __dripsharpPrimary_84_25_0 = __dripsharpCaught_84_25_0;
         throw;
@@ -80,23 +74,19 @@ public class TestPDFParser {
 
   internal virtual void TestPDFBox3783() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
-        global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-3783-72GLBIGUC6LB46ELZFBARRJTLN4RBSQM.pdf")) }).Dispose();
+          "PDFBOX-3783-72GLBIGUC6LB46ELZFBARRJTLN4RBSQM.pdf"))).Dispose();
       }, null);
   }
 
   internal virtual void TestPDFBox3785() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-3785-202097.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-3785-202097.pdf")));
       global::System.Exception __dripsharpPrimary_120_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(11, doc.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(11, doc.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_120_25_0) {
         __dripsharpPrimary_120_25_0 = __dripsharpCaught_120_25_0;
         throw;
@@ -108,47 +98,39 @@ public class TestPDFParser {
 
   internal virtual void TestPDFBox3947() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
-        global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-3947-670064.pdf")) }).Dispose();
+          "PDFBOX-3947-670064.pdf"))).Dispose();
       }, null);
   }
 
   internal virtual void TestPDFBox3948() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
-        global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-3948-EUWO6SQS5TM4VGOMRD3FLXZHU35V2CP2.pdf")) }).Dispose();
+          "PDFBOX-3948-EUWO6SQS5TM4VGOMRD3FLXZHU35V2CP2.pdf"))).Dispose();
       }, null);
   }
 
   internal virtual void TestPDFBox3949() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
-        global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-3949-MKFYUGZWS3OPXLLVU2Z4LWCTVA5WNOGF.pdf")) }).Dispose();
+          "PDFBOX-3949-MKFYUGZWS3OPXLLVU2Z4LWCTVA5WNOGF.pdf"))).Dispose();
       }, null);
   }
 
   internal virtual void TestPDFBox3950() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-3950-23EGDHXSBBYQLKYOKGZUOVYVNE675PRD.pdf")) });
+          "PDFBOX-3950-23EGDHXSBBYQLKYOKGZUOVYVNE675PRD.pdf")));
       global::System.Exception __dripsharpPrimary_174_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(4, doc.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(4, doc.NumberOfPages, null);
         global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer
           = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc);
-        for (int i = 0; (i < doc.GetNumberOfPages()); ++i) {
+        for (int i = 0; (i < doc.NumberOfPages); ++i) {
           try {
             renderer.RenderImage(i);
           } catch (global::System.IO.IOException ex) {
@@ -171,14 +153,12 @@ public class TestPDFParser {
 
   internal virtual void TestPDFBox3951() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-3951-FIHUZWDDL2VGPOE34N6YHWSIGSH5LVGZ.pdf")) });
+          "PDFBOX-3951-FIHUZWDDL2VGPOE34N6YHWSIGSH5LVGZ.pdf")));
       global::System.Exception __dripsharpPrimary_205_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(143, doc.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(143, doc.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_205_25_0) {
         __dripsharpPrimary_205_25_0 = __dripsharpCaught_205_25_0;
         throw;
@@ -190,14 +170,12 @@ public class TestPDFParser {
 
   internal virtual void TestPDFBox3964() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-3964-c687766d68ac766be3f02aaec5e0d713_2.pdf")) });
+          "PDFBOX-3964-c687766d68ac766be3f02aaec5e0d713_2.pdf")));
       global::System.Exception __dripsharpPrimary_220_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(10, doc.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(10, doc.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_220_25_0) {
         __dripsharpPrimary_220_25_0 = __dripsharpCaught_220_25_0;
         throw;
@@ -209,24 +187,22 @@ public class TestPDFParser {
 
   internal virtual void TestPDFBox3977() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-3977-63NGFQRI44HQNPIPEJH5W2TBM6DJZWMI.pdf")) });
+          "PDFBOX-3977-63NGFQRI44HQNPIPEJH5W2TBM6DJZWMI.pdf")));
       global::System.Exception __dripsharpPrimary_236_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentInformation di = doc.GetDocumentInformation();
-        global::DripSharp.Testing.JavaAssertions.Equal("QuarkXPress(tm) 6.52", di.GetCreator(),
+        global::DripSharp.PdfCarton.PdModel.PDDocumentInformation di = doc.DocumentInformation;
+        global::DripSharp.Testing.JavaAssertions.Equal("QuarkXPress(tm) 6.52", di.Creator,
           null);
         global::DripSharp.Testing.JavaAssertions.Equal("Acrobat Distiller 7.0 pour Macintosh",
-          di.GetProducer(), null);
+          di.Producer, null);
         global::DripSharp.Testing.JavaAssertions.Equal("Fich sal Fabr corr1 (Page 6)",
-          di.GetTitle(), null);
+          di.Title, null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "D:20070608151915+02'00'")), di.GetCreationDate(), null);
+          "D:20070608151915+02'00'")), di.CreationDate, null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Util.DateConverter.ToCalendar(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "D:20080604152122+02'00'")), di.GetModificationDate(), null);
+          "D:20080604152122+02'00'")), di.ModificationDate, null);
       } catch (global::System.Exception __dripsharpCaught_236_25_0) {
         __dripsharpPrimary_236_25_0 = __dripsharpCaught_236_25_0;
         throw;
@@ -238,48 +214,40 @@ public class TestPDFParser {
 
   internal virtual void TestParseGenko() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
-        global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "genko_oc_shiryo1.pdf")) }).Dispose();
+          "genko_oc_shiryo1.pdf"))).Dispose();
       }, null);
   }
 
   internal virtual void TestPDFBox4338() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
-        global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-4338.pdf")) }).Dispose();
+          "PDFBOX-4338.pdf"))).Dispose();
       }, null);
   }
 
   internal virtual void TestPDFBox4339() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
-        global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-4339.pdf")) }).Dispose();
+          "PDFBOX-4339.pdf"))).Dispose();
       }, null);
   }
 
   internal virtual void TestPDFBox4153() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-4153-WXMDXCYRWFDCMOSFQJ5OAJIAFXYRZ5OA.pdf")) });
+          "PDFBOX-4153-WXMDXCYRWFDCMOSFQJ5OAJIAFXYRZ5OA.pdf")));
       global::System.Exception __dripsharpPrimary_295_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline documentOutline
-          = doc.GetDocumentCatalog().GetDocumentOutline();
+          = doc.DocumentCatalog.DocumentOutline;
         global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem firstChild
-          = documentOutline.GetFirstChild();
-        global::DripSharp.Testing.JavaAssertions.Equal("Main Menu", firstChild.GetTitle(), null);
+          = documentOutline.FirstChild;
+        global::DripSharp.Testing.JavaAssertions.Equal("Main Menu", firstChild.Title, null);
       } catch (global::System.Exception __dripsharpCaught_295_25_0) {
         __dripsharpPrimary_295_25_0 = __dripsharpCaught_295_25_0;
         throw;
@@ -291,13 +259,11 @@ public class TestPDFParser {
 
   internal virtual void TestPDFBox4490() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4490.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4490.pdf")));
       global::System.Exception __dripsharpPrimary_311_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(3, doc.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(3, doc.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_311_25_0) {
         __dripsharpPrimary_311_25_0 = __dripsharpCaught_311_25_0;
         throw;
@@ -309,18 +275,16 @@ public class TestPDFParser {
 
   internal virtual void TestPDFBox5025() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-5025.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfParser.TestPDFParser.TARGETPDFDIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-5025.pdf")));
       global::System.Exception __dripsharpPrimary_325_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, doc.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, doc.NumberOfPages, null);
         global::DripSharp.PdfCarton.PdModel.Font.PDFont font
-          = doc.GetPage(0).GetResources().GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          = doc.GetPage(0).Resources.GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "F1")));
         int length1
-          = font.GetFontDescriptor().GetFontFile2().GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length1);
+          = font.FontDescriptor.FontFile2.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length1);
         global::DripSharp.Testing.JavaAssertions.Equal(74191, length1, null);
       } catch (global::System.Exception __dripsharpCaught_325_25_0) {
         __dripsharpPrimary_325_25_0 = __dripsharpCaught_325_25_0;

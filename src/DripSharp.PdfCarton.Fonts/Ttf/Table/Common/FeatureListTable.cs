@@ -20,13 +20,9 @@ public class FeatureListTable {
     this.featureRecords = featureRecords;
   }
 
-  public virtual int GetFeatureCount() {
-    return this.featureCount;
-  }
+  public virtual int FeatureCount => this.featureCount;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.FeatureRecord[] GetFeatureRecords() {
-    return this.featureRecords;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.FeatureRecord[] FeatureRecords => this.featureRecords;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%s[featureCount=%d]",

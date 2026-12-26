@@ -16,9 +16,9 @@ public sealed class ReleaseSmokeFontsTests
         using TrueTypeFont font =
             new TTFParser().Parse(new RandomAccessReadBuffer(resource));
 
-        Assert.Equal("LiberationSans", font.GetName());
-        Assert.Equal(2048, font.GetUnitsPerEm());
-        Assert.True(font.GetNumberOfGlyphs() > 1000);
-        Assert.NotNull(font.GetCmap());
+        Assert.Equal("LiberationSans", font.Name);
+        Assert.Equal(2048, font.UnitsPerEm);
+        Assert.True(font.NumberOfGlyphs > 1000);
+        Assert.NotNull(font.Cmap);
     }
 }

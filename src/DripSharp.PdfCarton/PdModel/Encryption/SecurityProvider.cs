@@ -13,15 +13,14 @@ public class SecurityProvider {
 
   private SecurityProvider() {}
 
-  public static object GetProvider() {
-    if ((global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.provider == default!)) {
-      global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.provider = new object();
+  public static object Provider {
+    get {
+      if ((global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.provider == default!)) {
+        global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.provider = new object();
+      }
+      return global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.provider;
     }
-    return global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.provider;
-  }
-
-  public static void SetProvider(object provider) {
-    global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.provider = provider;
+    set => global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.provider = value;
   }
 
   static SecurityProvider() {

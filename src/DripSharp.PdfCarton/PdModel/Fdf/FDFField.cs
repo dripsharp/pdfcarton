@@ -23,7 +23,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
 
   public FDFField(global::System.Xml.XmlElement fieldXML) : this() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    this.SetPartialFieldName(fieldXML.GetAttribute("name"));
+    this.PartialFieldName = fieldXML.GetAttribute("name");
     global::System.Xml.XmlNodeList nodeList = fieldXML.ChildNodes;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> kids
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>();
@@ -33,7 +33,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
         global::System.Xml.XmlElement child = (global::System.Xml.XmlElement)(node!);
         switch (child.Name) {
           case var __case_89_26_0 when global::System.Object.Equals(__case_89_26_0, "value"):
-            this.SetValue(global::DripSharp.PdfCarton.Util.XMLUtil.GetNodeValue(child));
+            this.Value = global::DripSharp.PdfCarton.Util.XMLUtil.GetNodeValue(child);
             break;
           case var __case_92_26_0 when global::System.Object.Equals(__case_92_26_0,
               "value-richtext"):
@@ -49,16 +49,16 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
       }
     }
     if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(kids) > 0)) {
-      this.SetKids(kids);
+      this.Kids = kids;
     }
   }
 
   public virtual void WriteXML(global::System.IO.TextWriter output) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     output.Write("<field name=\"");
-    output.Write(this.GetPartialFieldName());
+    output.Write(this.PartialFieldName);
     output.Write("\">\n");
-    object value = this.GetValue();
+    object value = this.Value;
     if ((value is string)) {
       output.Write("<value>");
       output.Write(this.EscapeXML((string)(value!)));
@@ -74,14 +74,14 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
         }
       }
     }
-    string rt = this.GetRichText();
+    string rt = this.RichText;
     if ((rt != default!)) {
       output.Write("<value-richtext>");
       output.Write(this.EscapeXML(rt));
       output.Write("</value-richtext>\n");
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> kids
-      = this.GetKids();
+      = this.Kids;
     if ((kids != default!)) {
       foreach (global::DripSharp.PdfCarton.PdModel.Fdf.FDFField kid in kids) {
         kid.WriteXML(output);
@@ -90,125 +90,123 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
     output.Write("</field>\n");
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.field;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.field;
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> GetKids() {
-    global::DripSharp.PdfCarton.Cos.COSArray kids
-      = this.field.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
-    if ((kids != default!)) {
-      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> actuals
-        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(kids.Size());
-      for (int i = 0; (i < kids.Size()); i++) {
-        global::DripSharp.Runtime.JavaCompat.Add(actuals,
-          new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField((global::DripSharp.PdfCarton.Cos.COSDictionary)(kids.GetObject(i)!)));
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> Kids {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray kids
+        = this.field.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
+      if ((kids != default!)) {
+        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> actuals
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(kids.Size());
+        for (int i = 0; (i < kids.Size()); i++) {
+          global::DripSharp.Runtime.JavaCompat.Add(actuals,
+            new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField((global::DripSharp.PdfCarton.Cos.COSDictionary)(kids.GetObject(i)!)));
+        }
+        return new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(actuals,
+          kids);
       }
-      return new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(actuals,
-        kids);
+      return default!;
     }
-    return default!;
+    set => this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Kids,
+        new global::DripSharp.PdfCarton.Cos.COSArray(value));
   }
 
-  public void SetKids(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> kids) {
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Kids,
-      new global::DripSharp.PdfCarton.Cos.COSArray(kids));
+  public virtual string PartialFieldName {
+    get => this.field.GetString(global::DripSharp.PdfCarton.Cos.COSName.T);
+    set => this.field.SetString(global::DripSharp.PdfCarton.Cos.COSName.T, value);
   }
 
-  public virtual string GetPartialFieldName() {
-    return this.field.GetString(global::DripSharp.PdfCarton.Cos.COSName.T);
-  }
-
-  public virtual void SetPartialFieldName(string partial) {
-    this.field.SetString(global::DripSharp.PdfCarton.Cos.COSName.T, partial);
-  }
-
-  public virtual object GetValue() {
-    global::DripSharp.PdfCarton.Cos.COSBase value
-      = this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V);
-    if ((value is global::DripSharp.PdfCarton.Cos.COSName)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSName)(value!)).GetName();
-    } else {
-      if ((value is global::DripSharp.PdfCarton.Cos.COSArray)) {
-        return ((global::DripSharp.PdfCarton.Cos.COSArray)(value!)).ToCOSStringStringList();
+  public virtual object Value {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase value
+        = this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V);
+      if ((value is global::DripSharp.PdfCarton.Cos.COSName)) {
+        return ((global::DripSharp.PdfCarton.Cos.COSName)(value!)).Value;
       } else {
-        if ((value is global::DripSharp.PdfCarton.Cos.COSString)) {
-          return ((global::DripSharp.PdfCarton.Cos.COSString)(value!)).GetString();
+        if ((value is global::DripSharp.PdfCarton.Cos.COSArray)) {
+          return ((global::DripSharp.PdfCarton.Cos.COSArray)(value!)).ToCOSStringStringList();
         } else {
-          if ((value is global::DripSharp.PdfCarton.Cos.COSStream)) {
-            return ((global::DripSharp.PdfCarton.Cos.COSStream)(value!)).ToTextString();
+          if ((value is global::DripSharp.PdfCarton.Cos.COSString)) {
+            return ((global::DripSharp.PdfCarton.Cos.COSString)(value!)).String;
           } else {
-            if ((value != default!)) {
-              throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: Unknown type for field import: ",
-                value));
+            if ((value is global::DripSharp.PdfCarton.Cos.COSStream)) {
+              return ((global::DripSharp.PdfCarton.Cos.COSStream)(value!)).ToTextString();
             } else {
-              return default!;
+              if ((value != default!)) {
+                throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: Unknown type for field import: ",
+                  value));
+              } else {
+                return default!;
+              }
             }
           }
         }
       }
     }
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSValue() {
-    global::DripSharp.PdfCarton.Cos.COSBase value
-      = this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V);
-    if (((((value is global::DripSharp.PdfCarton.Cos.COSName)
-      || (value is global::DripSharp.PdfCarton.Cos.COSArray))
-      || (value is global::DripSharp.PdfCarton.Cos.COSString))
-      || (value is global::DripSharp.PdfCarton.Cos.COSStream))) {
-      return value;
-    }
-    if ((value != default!)) {
-      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: Unknown type for field import: ",
-        value));
-    }
-    return default!;
-  }
-
-  public virtual void SetValue(object value) {
-    global::DripSharp.PdfCarton.Cos.COSBase cos = default!;
-    if ((value is global::System.Collections.IList)) {
-      cos
-        = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSStrings(global::DripSharp.Runtime.JavaCompat.CastList<string>(value));
-    } else {
-      if ((value is string)) {
-        cos = new global::DripSharp.PdfCarton.Cos.COSString((string)(value!));
+    set {
+      global::DripSharp.PdfCarton.Cos.COSBase cos = default!;
+      if ((value is global::System.Collections.IList)) {
+        cos
+          = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSStrings(global::DripSharp.Runtime.JavaCompat.CastList<string>(value));
       } else {
-        if ((value is global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)) {
-          cos = ((global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(value!)).GetCOSObject();
+        if ((value is string)) {
+          cos = new global::DripSharp.PdfCarton.Cos.COSString((string)(value!));
         } else {
-          if ((value != default!)) {
-            throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: Unknown type for field import: ",
-              value));
+          if ((value is global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)) {
+            cos = ((global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(value!)).COSObject;
+          } else {
+            if ((value != default!)) {
+              throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: Unknown type for field import: ",
+                value));
+            }
           }
         }
       }
+      this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.V, cos!);
     }
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.V, cos!);
+  }
+
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSValue {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase value
+        = this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V);
+      if (((((value is global::DripSharp.PdfCarton.Cos.COSName)
+        || (value is global::DripSharp.PdfCarton.Cos.COSArray))
+        || (value is global::DripSharp.PdfCarton.Cos.COSString))
+        || (value is global::DripSharp.PdfCarton.Cos.COSStream))) {
+        return value;
+      }
+      if ((value != default!)) {
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: Unknown type for field import: ",
+          value));
+      }
+      return default!;
+    }
   }
 
   public virtual void SetValue(global::DripSharp.PdfCarton.Cos.COSBase value) {
     this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.V, value);
   }
 
-  public virtual int? GetFieldFlags() {
-    int? retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSNumber ff
-      = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ff)!);
-    if ((ff != default!)) {
-      retval = ff.IntValue();
+  public virtual int? FieldFlags {
+    get {
+      int? retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSNumber ff
+        = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ff)!);
+      if ((ff != default!)) {
+        retval = ff.IntValue();
+      }
+      return retval!;
     }
-    return retval!;
-  }
-
-  public virtual void SetFieldFlags(int? ff) {
-    global::DripSharp.PdfCarton.Cos.COSInteger value = default!;
-    if ((ff != default!)) {
-      value
-        = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(global::DripSharp.Runtime.JavaCompat.Unbox(ff)));
+    set {
+      global::DripSharp.PdfCarton.Cos.COSInteger item = default!;
+      if ((value != default!)) {
+        item
+          = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
+      }
+      this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ff, item!);
     }
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ff, value!);
   }
 
   public virtual void SetFieldFlags(int ff) {
@@ -238,46 +236,48 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
     this.field.SetInt(global::DripSharp.PdfCarton.Cos.COSName.SetFf, ff);
   }
 
-  public virtual int? GetClearFieldFlags() {
-    int? retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSNumber ff
-      = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.ClrFf)!);
-    if ((ff != default!)) {
-      retval = ff.IntValue();
+  public virtual int? ClearFieldFlags {
+    get {
+      int? retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSNumber ff
+        = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.ClrFf)!);
+      if ((ff != default!)) {
+        retval = ff.IntValue();
+      }
+      return retval!;
     }
-    return retval!;
-  }
-
-  public virtual void SetClearFieldFlags(int? ff) {
-    global::DripSharp.PdfCarton.Cos.COSInteger value = default!;
-    if ((ff != default!)) {
-      value
-        = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(global::DripSharp.Runtime.JavaCompat.Unbox(ff)));
+    set {
+      global::DripSharp.PdfCarton.Cos.COSInteger item = default!;
+      if ((value != default!)) {
+        item
+          = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
+      }
+      this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ClrFf, item!);
     }
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ClrFf, value!);
   }
 
   public virtual void SetClearFieldFlags(int ff) {
     this.field.SetInt(global::DripSharp.PdfCarton.Cos.COSName.ClrFf, ff);
   }
 
-  public virtual int? GetWidgetFieldFlags() {
-    int? retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSNumber f
-      = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F)!);
-    if ((f != default!)) {
-      retval = f.IntValue();
+  public virtual int? WidgetFieldFlags {
+    get {
+      int? retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSNumber f
+        = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F)!);
+      if ((f != default!)) {
+        retval = f.IntValue();
+      }
+      return retval!;
     }
-    return retval!;
-  }
-
-  public virtual void SetWidgetFieldFlags(int? f) {
-    global::DripSharp.PdfCarton.Cos.COSInteger value = default!;
-    if ((f != default!)) {
-      value
-        = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(global::DripSharp.Runtime.JavaCompat.Unbox(f)));
+    set {
+      global::DripSharp.PdfCarton.Cos.COSInteger item = default!;
+      if ((value != default!)) {
+        item
+          = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
+      }
+      this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, item!);
     }
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, value!);
   }
 
   public virtual void SetWidgetFieldFlags(int f) {
@@ -307,123 +307,120 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
     this.field.SetInt(global::DripSharp.PdfCarton.Cos.COSName.SetF, ff);
   }
 
-  public virtual int? GetClearWidgetFieldFlags() {
-    int? retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSNumber ff
-      = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.ClrF)!);
-    if ((ff != default!)) {
-      retval = ff.IntValue();
+  public virtual int? ClearWidgetFieldFlags {
+    get {
+      int? retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSNumber ff
+        = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.ClrF)!);
+      if ((ff != default!)) {
+        retval = ff.IntValue();
+      }
+      return retval!;
     }
-    return retval!;
-  }
-
-  public virtual void SetClearWidgetFieldFlags(int? ff) {
-    global::DripSharp.PdfCarton.Cos.COSInteger value = default!;
-    if ((ff != default!)) {
-      value
-        = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(global::DripSharp.Runtime.JavaCompat.Unbox(ff)));
+    set {
+      global::DripSharp.PdfCarton.Cos.COSInteger item = default!;
+      if ((value != default!)) {
+        item
+          = global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
+      }
+      this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ClrF, item!);
     }
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ClrF, value!);
   }
 
   public virtual void SetClearWidgetFieldFlags(int ff) {
     this.field.SetInt(global::DripSharp.PdfCarton.Cos.COSName.ClrF, ff);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary GetAppearanceDictionary() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict
-      = this.field.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Ap);
-    return ((dict != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary(dict)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary)(default!));
-  }
-
-  public virtual void SetAppearanceDictionary(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary ap) {
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ap, ap);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Fdf.FDFNamedPageReference GetAppearanceStreamReference() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary @ref
-      = this.field.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ApRef);
-    return ((@ref != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Fdf.FDFNamedPageReference(@ref)
-      : (global::DripSharp.PdfCarton.PdModel.Fdf.FDFNamedPageReference)(default!));
-  }
-
-  public virtual void SetAppearanceStreamReference(global::DripSharp.PdfCarton.PdModel.Fdf.FDFNamedPageReference @ref) {
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ApRef, @ref);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit GetIconFit() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dic
-      = this.field.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.If);
-    return ((dic != default!) ? new global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit(dic)
-      : (global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit)(default!));
-  }
-
-  public virtual void SetIconFit(global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit fit) {
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.If, fit);
-  }
-
-  public virtual global::System.Collections.Generic.IList<object> GetOptions() {
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.field.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Opt);
-    if ((array != default!)) {
-      global::System.Collections.Generic.IList<object> objects
-        = new global::System.Collections.Generic.List<object>(array.Size());
-      for (int i = 0; (i < array.Size()); i++) {
-        global::DripSharp.PdfCarton.Cos.COSBase next = array.GetObject(i);
-        if ((next is global::DripSharp.PdfCarton.Cos.COSString)) {
-          global::DripSharp.Runtime.JavaCompat.Add(objects,
-            ((global::DripSharp.PdfCarton.Cos.COSString)(next!)).GetString());
-        } else {
-          global::DripSharp.PdfCarton.Cos.COSArray value
-            = (global::DripSharp.PdfCarton.Cos.COSArray)(next!);
-          global::DripSharp.Runtime.JavaCompat.Add(objects,
-            new global::DripSharp.PdfCarton.PdModel.Fdf.FDFOptionElement(value));
-        }
-      }
-      return new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<object>(objects, array);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary AppearanceDictionary {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary dict
+        = this.field.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Ap);
+      return ((dict != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary(dict)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary)(default!));
     }
-    return default!;
+    set => this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ap, value);
   }
 
-  public virtual void SetOptions(global::System.Collections.Generic.IList<object> options) {
-    global::DripSharp.PdfCarton.Cos.COSArray value
-      = global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<object>.ConverterToCOSArray(global::DripSharp.Runtime.JavaCompat.CastObjects(options));
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt, value);
+  public virtual global::DripSharp.PdfCarton.PdModel.Fdf.FDFNamedPageReference AppearanceStreamReference {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary @ref
+        = this.field.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ApRef);
+      return ((@ref != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Fdf.FDFNamedPageReference(@ref)
+        : (global::DripSharp.PdfCarton.PdModel.Fdf.FDFNamedPageReference)(default!));
+    }
+    set => this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ApRef, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction GetAction() {
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction(this.field.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.A));
+  public virtual global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit IconFit {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary dic
+        = this.field.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.If);
+      return ((dic != default!) ? new global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit(dic)
+        : (global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit)(default!));
+    }
+    set => this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.If, value);
   }
 
-  public virtual void SetAction(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction a) {
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.A, a);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAdditionalActions GetAdditionalActions() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict
-      = this.field.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Aa);
-    return ((dict != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAdditionalActions(dict)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAdditionalActions)(default!));
-  }
-
-  public virtual void SetAdditionalActions(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAdditionalActions aa) {
-    this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Aa, aa);
-  }
-
-  public virtual string GetRichText() {
-    global::DripSharp.PdfCarton.Cos.COSBase rv
-      = this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Rv);
-    if ((rv == default!)) {
+  public virtual global::System.Collections.Generic.IList<object> Options {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.field.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Opt);
+      if ((array != default!)) {
+        global::System.Collections.Generic.IList<object> objects
+          = new global::System.Collections.Generic.List<object>(array.Size());
+        for (int i = 0; (i < array.Size()); i++) {
+          global::DripSharp.PdfCarton.Cos.COSBase next = array.GetObject(i);
+          if ((next is global::DripSharp.PdfCarton.Cos.COSString)) {
+            global::DripSharp.Runtime.JavaCompat.Add(objects,
+              ((global::DripSharp.PdfCarton.Cos.COSString)(next!)).String);
+          } else {
+            global::DripSharp.PdfCarton.Cos.COSArray value
+              = (global::DripSharp.PdfCarton.Cos.COSArray)(next!);
+            global::DripSharp.Runtime.JavaCompat.Add(objects,
+              new global::DripSharp.PdfCarton.PdModel.Fdf.FDFOptionElement(value));
+          }
+        }
+        return new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<object>(objects, array);
+      }
       return default!;
-    } else {
-      if ((rv is global::DripSharp.PdfCarton.Cos.COSString)) {
-        return ((global::DripSharp.PdfCarton.Cos.COSString)(rv!)).GetString();
+    }
+    set {
+      global::DripSharp.PdfCarton.Cos.COSArray item
+        = global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<object>.ConverterToCOSArray(global::DripSharp.Runtime.JavaCompat.CastObjects(value));
+      this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt, item);
+    }
+  }
+
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction Action {
+    get => global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction(this.field.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.A));
+    set => this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.A, value);
+  }
+
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAdditionalActions AdditionalActions {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary dict
+        = this.field.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Aa);
+      return ((dict != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAdditionalActions(dict)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAdditionalActions)(default!));
+    }
+    set => this.field.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Aa, value);
+  }
+
+  public virtual string RichText {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase rv
+        = this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Rv);
+      if ((rv == default!)) {
+        return default!;
       } else {
-        return ((global::DripSharp.PdfCarton.Cos.COSStream)(rv!)).ToTextString();
+        if ((rv is global::DripSharp.PdfCarton.Cos.COSString)) {
+          return ((global::DripSharp.PdfCarton.Cos.COSString)(rv!)).String;
+        } else {
+          return ((global::DripSharp.PdfCarton.Cos.COSStream)(rv!)).ToTextString();
+        }
       }
     }
   }
@@ -468,6 +465,5 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
     return escapedXML.ToString();
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

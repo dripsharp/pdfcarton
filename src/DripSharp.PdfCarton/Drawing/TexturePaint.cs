@@ -49,10 +49,9 @@ public sealed class TexturePaint : IPaint
         return new TexturePaintContext(Image, Anchor, transform, hints);
     }
 
-    public int GetTransparency() =>
-        Image.AlphaType == SKAlphaType.Opaque
-            ? Transparency.OPAQUE
-            : Transparency.TRANSLUCENT;
+    public int Transparency => Image.AlphaType == SKAlphaType.Opaque
+            ? Drawing.Transparency.OPAQUE
+            : Drawing.Transparency.TRANSLUCENT;
 
     // java.awt.TexturePaintContext drawn by Skia: Graphics2D fills
     // with its shader, and GetRaster (custom paints such as SoftMask that
@@ -113,7 +112,7 @@ public sealed class TexturePaint : IPaint
                 : matrix;
         }
 
-        public ColorModel GetColorModel() => colorModel;
+        public ColorModel ColorModel => colorModel;
 
         // The repeating image shader for a canvas whose matrix is userToDevice;
         // null when that matrix cannot be inverted (nothing is drawn).

@@ -222,49 +222,49 @@ internal static class Program
             "type-1",
             "standard",
             ((object)standard).GetType().Name,
-            standard.GetSubType(),
-            standard.GetName());
+            standard.SubType,
+            standard.Name);
         Observe(
             "standard-font",
             "helvetica",
-            standard.IsStandard14(),
-            standard.IsEmbedded(),
-            standard.GetFontDescriptor() is not null);
+            standard.IsStandard14,
+            standard.IsEmbedded,
+            standard.FontDescriptor is not null);
         Observe(
             "encoding",
             "win-ansi-and-standard",
-            ((PDSimpleFont)standard).GetEncoding().GetEncodingName(),
-            trueType.GetEncoding().GetEncodingName(),
-            embeddedType1.GetEncoding().GetEncodingName());
+            ((PDSimpleFont)standard).Encoding.EncodingName,
+            trueType.Encoding.EncodingName,
+            embeddedType1.Encoding.EncodingName);
 
         Observe(
             "type-0",
             "embedded-truetype",
             ((object)type0).GetType().Name,
-            type0.GetSubType(),
-            type0.IsEmbedded(),
-            type0.IsDamaged());
-        var descendant = type0.GetDescendantFont();
+            type0.SubType,
+            type0.IsEmbedded,
+            type0.IsDamaged);
+        var descendant = type0.DescendantFont;
         Observe(
             "cid",
             "type0-descendant",
             ((object)descendant).GetType().Name,
-            descendant.GetBaseFont(),
-            descendant.IsEmbedded(),
-            descendant.IsDamaged());
+            descendant.BaseFont,
+            descendant.IsEmbedded,
+            descendant.IsDamaged);
         Observe(
             "true-type",
             "simple-embedded",
             ((object)trueType).GetType().Name,
-            trueType.IsEmbedded(),
-            trueType.IsDamaged(),
-            trueType.GetTrueTypeFont().GetName());
+            trueType.IsEmbedded,
+            trueType.IsDamaged,
+            trueType.TrueTypeFont.Name);
         Observe(
             "embedded",
             "three-paths",
-            type0.IsEmbedded(),
-            trueType.IsEmbedded(),
-            embeddedType1.IsEmbedded());
+            type0.IsEmbedded,
+            trueType.IsEmbedded,
+            embeddedType1.IsEmbedded);
 
         var type0Code = ReadCode(type0, "A");
         var trueTypeCode = ReadCode(trueType, "A");
@@ -281,8 +281,8 @@ internal static class Program
         Observe(
             "glyph-mapping",
             "codes-to-glyphs",
-            type0.GetDescendantFont().CodeToCID(type0Code),
-            type0.GetDescendantFont().CodeToGID(type0Code),
+            type0.DescendantFont.CodeToCID(type0Code),
+            type0.DescendantFont.CodeToGID(type0Code),
             trueType.CodeToGID(trueTypeCode),
             trueType.HasGlyph(trueTypeCode));
         Observe(
@@ -297,9 +297,9 @@ internal static class Program
         Observe(
             "displacement",
             "horizontal",
-            Number(displacement.GetX()),
-            Number(displacement.GetY()),
-            type0.IsVertical());
+            Number(displacement.X),
+            Number(displacement.Y),
+            type0.IsVertical);
         Observe(
             "missing-glyph",
             "unassigned-code-point",
@@ -312,21 +312,21 @@ internal static class Program
         Observe(
             "damaged-font",
             "invalid-embedded-truetype",
-            damaged.IsDamaged(),
-            damaged.IsEmbedded(),
-            damagedSimple.GetFontBoxFont() is not null);
+            damaged.IsDamaged,
+            damaged.IsEmbedded,
+            damagedSimple.FontBoxFont is not null);
         Observe(
             "substituted",
             "damaged-font-substitution",
-            !damaged.IsEmbedded(),
-            damagedSimple.GetFontBoxFont() is not null,
-            damaged.GetName());
+            !damaged.IsEmbedded,
+            damagedSimple.FontBoxFont is not null,
+            damaged.Name);
         Observe(
             "fallback",
             "damaged-font-readable",
-            damagedSimple.GetFontBoxFont() is not null,
+            damagedSimple.FontBoxFont is not null,
             damaged.GetWidth(65) > 0,
-            damaged.GetBoundingBox() is not null);
+            damaged.BoundingBox is not null);
 
         ObserveTextPositions(standard);
     }
@@ -411,12 +411,12 @@ internal static class Program
         using var document = new PDDocument();
         using var input = File.OpenRead(fontPath);
         var font = PDType0Font.Load(document, input, false);
-        var cmap = font.GetCmapLookup();
+        var cmap = font.CmapLookup;
         var originalGlyphs = value.EnumerateRunes()
             .Select(rune => cmap.GetGlyphId(rune.Value))
             .ToList();
         var worker = new GsubWorkerFactory()
-            .GetGsubWorker(cmap, font.GetGsubData());
+            .GetGsubWorker(cmap, font.GsubData);
         var shapedGlyphs = worker.ApplyTransforms(originalGlyphs);
         var shapedBytes = EncodeGlyphs(font, shapedGlyphs);
         var directBytes = font.Encode(value);
@@ -567,14 +567,14 @@ internal static class Program
         var code = font.ReadCode(new MemoryStream(
             encoded.Select(item => unchecked((byte)item)).ToArray()));
         var displacement = font.GetDisplacement(code);
-        return glyph + "@" + Number(displacement.GetX())
-            + "," + Number(displacement.GetY());
+        return glyph + "@" + Number(displacement.X)
+            + "," + Number(displacement.Y);
     }
 
     private static byte[] ContentBytes(PDDocument document)
     {
         using var output = new MemoryStream();
-        foreach (var page in document.GetPages())
+        foreach (var page in document.Pages)
         {
             using var input = page.GetContents();
             input.CopyTo(output);
@@ -700,25 +700,25 @@ internal static class Program
         Observe(
             "text-position",
             "public-construction",
-            first.GetUnicode(),
-            first.GetCharacterCodes()[0],
-            Number(first.GetX()),
-            Number(first.GetY()),
-            Number(first.GetXDirAdj()),
-            Number(first.GetYDirAdj()),
-            Number(first.GetWidthDirAdj()),
-            Number(first.GetHeightDir()),
-            Number(first.GetXScale()),
-            Number(first.GetYScale()),
+            first.Unicode,
+            first.CharacterCodes[0],
+            Number(first.X),
+            Number(first.Y),
+            Number(first.XDirAdj),
+            Number(first.YDirAdj),
+            Number(first.WidthDirAdj),
+            Number(first.HeightDir),
+            Number(first.XScale),
+            Number(first.YScale),
             first.Contains(diacritic),
             first.CompletelyContains(diacritic));
         Observe(
             "text-matrix",
             "position-matrix",
-            MatrixValue(first.GetTextMatrix()),
-            Number(first.GetDir()),
-            Number(first.GetFontSize()),
-            Number(first.GetFontSizeInPt()));
+            MatrixValue(first.TextMatrix),
+            Number(first.Dir),
+            Number(first.FontSize),
+            Number(first.FontSizeInPt));
         Observe(
             "text-position-comparator",
             "same-line",
@@ -727,15 +727,15 @@ internal static class Program
         Observe(
             "positioned-text",
             "diacritic",
-            diacritic.IsDiacritic(),
-            first.IsDiacritic(),
+            diacritic.IsDiacritic,
+            first.IsDiacritic,
             Merge(first, diacritic));
     }
 
     private static string Merge(TextPosition basis, TextPosition diacritic)
     {
         basis.MergeDiacritic(diacritic);
-        return basis.GetUnicode();
+        return basis.Unicode;
     }
 
     private static void ObserveExtraction(string pdf, string id)
@@ -766,7 +766,7 @@ internal static class Program
             sorted.Contains("bottom", StringComparison.Ordinal));
 
         var collector = new PositionCollector();
-        collector.SetSortByPosition(true);
+        collector.SortByPosition = true;
         collector.GetText(document);
         Observe(
             "positioned-text",
@@ -775,13 +775,13 @@ internal static class Program
             collector.Summary());
 
         var byArea = new PDFTextStripperByArea();
-        byArea.SetLineSeparator("<L>");
+        byArea.LineSeparator = "<L>";
         byArea.AddRegion("top", new SKRect(0, 0, 420, 260));
         byArea.ExtractRegions(document.GetPage(0));
         Observe(
             "extraction-api",
             id + "-by-area",
-            byArea.GetRegions().Count,
+            byArea.Regions.Count,
             byArea.GetTextForRegion("top"));
     }
 
@@ -792,17 +792,17 @@ internal static class Program
         bool separateByBeads)
     {
         var stripper = new PDFTextStripper();
-        stripper.SetSortByPosition(sort);
-        stripper.SetSuppressDuplicateOverlappingText(suppressDuplicates);
+        stripper.SortByPosition = sort;
+        stripper.SuppressDuplicateOverlappingText = suppressDuplicates;
         stripper.SetShouldSeparateByBeads(separateByBeads);
-        stripper.SetLineSeparator("<L>");
-        stripper.SetWordSeparator("<W>");
-        stripper.SetPageStart("<P>");
-        stripper.SetPageEnd("</P>");
-        stripper.SetParagraphStart("<G>");
-        stripper.SetParagraphEnd("</G>");
-        stripper.SetArticleStart("<A>");
-        stripper.SetArticleEnd("</A>");
+        stripper.LineSeparator = "<L>";
+        stripper.WordSeparator = "<W>";
+        stripper.PageStart = "<P>";
+        stripper.PageEnd = "</P>";
+        stripper.ParagraphStart = "<G>";
+        stripper.ParagraphEnd = "</G>";
+        stripper.ArticleStart = "<A>";
+        stripper.ArticleEnd = "</A>";
         return stripper.GetText(document);
     }
 
@@ -812,35 +812,35 @@ internal static class Program
         var inventory = new List<string>();
         var vertical = false;
         var pageIndex = 0;
-        foreach (var page in document.GetPages())
+        foreach (var page in document.Pages)
         {
-            var resources = page.GetResources();
+            var resources = page.Resources;
             if (resources is null)
             {
                 pageIndex++;
                 continue;
             }
-            var names = resources.GetFontNames()
-                .OrderBy(name => name.GetName(), StringComparer.Ordinal)
+            var names = resources.FontNames
+                .OrderBy(name => name.Value, StringComparer.Ordinal)
                 .ToList();
             foreach (var resourceName in names)
             {
                 var font = resources.GetFont(resourceName);
                 var fontId =
-                    id + "-p" + pageIndex + "-" + resourceName.GetName();
+                    id + "-p" + pageIndex + "-" + resourceName.Value;
                 var value = string.Join(
                     "|",
                     ((object)font).GetType().Name,
-                    font.GetName(),
-                    font.GetSubType(),
-                    Text(font.IsEmbedded()),
-                    Text(font.IsDamaged()),
-                    Text(font.IsStandard14()),
-                    Text(font.IsVertical()));
+                    font.Name,
+                    font.SubType,
+                    Text(font.IsEmbedded),
+                    Text(font.IsDamaged),
+                    Text(font.IsStandard14),
+                    Text(font.IsVertical));
                 inventory.Add(fontId + "=" + value);
                 Observe("font-dictionary", fontId, value);
                 ObserveFontFamily(font, fontId, value);
-                vertical |= font.IsVertical();
+                vertical |= font.IsVertical;
             }
             pageIndex++;
         }
@@ -848,7 +848,7 @@ internal static class Program
         Observe(
             "representative-pdf",
             id,
-            document.GetNumberOfPages(),
+            document.NumberOfPages,
             inventory.Count,
             Sha256(extracted),
             extracted.Length);
@@ -873,10 +873,10 @@ internal static class Program
                 Observe(
                     "cid",
                     id,
-                    ((object)type0.GetDescendantFont()).GetType().Name,
-                    type0.GetDescendantFont().IsEmbedded(),
-                    type0.GetDescendantFont().IsDamaged());
-                if (((object)type0.GetDescendantFont()).GetType().Name.Contains(
+                    ((object)type0.DescendantFont).GetType().Name,
+                    type0.DescendantFont.IsEmbedded,
+                    type0.DescendantFont.IsDamaged);
+                if (((object)type0.DescendantFont).GetType().Name.Contains(
                         "Type0", StringComparison.Ordinal))
                 {
                     Observe("cff", id, value);
@@ -919,9 +919,9 @@ internal static class Program
     {
         using var document = Loader.LoadPDF(new FileInfo(pdf));
         var extracted = Extract(document, true, true, true);
-        var classes = document.GetPage(0).GetResources().GetFontNames()
+        var classes = document.GetPage(0).Resources.FontNames
             .Select(
-                name => ((object)document.GetPage(0).GetResources().GetFont(name))
+                name => ((object)document.GetPage(0).Resources.GetFont(name))
                     .GetType().Name)
             .OrderBy(name => name, StringComparer.Ordinal);
         Observe(
@@ -975,12 +975,12 @@ internal static class Program
     private static string MatrixValue(Matrix matrix) =>
         string.Join(
             ",",
-            Number(matrix.GetScaleX()),
-            Number(matrix.GetShearY()),
-            Number(matrix.GetShearX()),
-            Number(matrix.GetScaleY()),
-            Number(matrix.GetTranslateX()),
-            Number(matrix.GetTranslateY()));
+            Number(matrix.ScaleX),
+            Number(matrix.ShearY),
+            Number(matrix.ShearX),
+            Number(matrix.ScaleY),
+            Number(matrix.TranslateX),
+            Number(matrix.TranslateY));
 
     private static string Number(double value) =>
         value.ToString("F4", CultureInfo.InvariantCulture);
@@ -1022,25 +1022,25 @@ internal static class Program
             string.Join(
                 ";",
                 Positions.Take(12).Select(
-                    position => position.GetUnicode()
-                        + "@" + Number(position.GetXDirAdj())
-                        + "," + Number(position.GetYDirAdj())
-                        + "," + Number(position.GetWidthDirAdj())));
+                    position => position.Unicode
+                        + "@" + Number(position.XDirAdj)
+                        + "," + Number(position.YDirAdj)
+                        + "," + Number(position.WidthDirAdj)));
 
         internal int ClusterCount() =>
             Positions.Count(position =>
-                position.GetUnicode().EnumerateRunes().Count()
-                    > position.GetCharacterCodes().Length);
+                position.Unicode.EnumerateRunes().Count()
+                    > position.CharacterCodes.Length);
 
         internal string DetailedSummary() =>
             string.Join(
                 ";",
                 Positions.Select(
-                    position => position.GetUnicode()
-                        + "[" + string.Join(",", position.GetCharacterCodes()) + "]"
-                        + "@" + Number(position.GetDir())
-                        + "," + Number(position.GetXDirAdj())
-                        + "," + Number(position.GetYDirAdj())
-                        + "," + Number(position.GetWidthDirAdj())));
+                    position => position.Unicode
+                        + "[" + string.Join(",", position.CharacterCodes) + "]"
+                        + "@" + Number(position.Dir)
+                        + "," + Number(position.XDirAdj)
+                        + "," + Number(position.YDirAdj)
+                        + "," + Number(position.WidthDirAdj)));
     }
 }

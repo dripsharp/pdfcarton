@@ -31,7 +31,7 @@ public class ActionManagerFactory {
       = dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Aa);
     if ((aaDict != default!)) {
       foreach (global::DripSharp.PdfCarton.Cos.COSName name in aaDict.KeySet()) {
-        this.CallCreateAction(aaDict.GetDictionaryObject(name), ctx, result, name.GetName(),
+        this.CallCreateAction(aaDict.GetDictionaryObject(name), ctx, result, name.Value,
           alreadyCreated);
       }
     }
@@ -58,7 +58,7 @@ public class ActionManagerFactory {
       if ((aDict is global::DripSharp.PdfCarton.Cos.COSObject)) {
         global::DripSharp.PdfCarton.Cos.COSObject cosObj
           = (global::DripSharp.PdfCarton.Cos.COSObject)(aDict!);
-        global::DripSharp.PdfCarton.Cos.COSObjectKey cok = cosObj.GetKey();
+        global::DripSharp.PdfCarton.Cos.COSObjectKey cok = cosObj.Key;
         global::DripSharp.PdfCarton.Cos.COSDictionary indirectDict
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(cosObj.GetObject()!);
         if (!global::DripSharp.Runtime.JavaCompat.MapContainsKey(alreadyCreated, cok)) {
@@ -104,53 +104,53 @@ public class ActionManagerFactory {
     global::DripSharp.PdfCarton.Cos.COSDictionary action, string aaKey) {
     string type = action.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type);
     if (((type != default!)
-      && !global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction.Type,
+      && !global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction.TypeValue,
       type))) {
       throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException("The given dictionary isn't the dictionary of an Action");
     }
     string s = action.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.S);
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo.SubType,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo.SubTypeValue,
       s)) {
       return new global::DripSharp.PdfCarton.Preflight.Actions.GoToAction(this, action, ctx, aaKey);
     }
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo.SubType,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionRemoteGoTo.SubTypeValue,
       s)) {
       return new global::DripSharp.PdfCarton.Preflight.Actions.GoToRemoteAction(this, action, ctx,
         aaKey);
     }
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionThread.SubType,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionThread.SubTypeValue,
       s)) {
       return new global::DripSharp.PdfCarton.Preflight.Actions.ThreadAction(this, action, ctx,
         aaKey);
     }
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI.SubType,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI.SubTypeValue,
       s)) {
       return new global::DripSharp.PdfCarton.Preflight.Actions.UriAction(this, action, ctx, aaKey);
     }
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionHide.SubType,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionHide.SubTypeValue,
       s)) {
       return new global::DripSharp.PdfCarton.Preflight.Actions.HideAction(this, action, ctx, aaKey);
     }
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionNamed.SubType,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionNamed.SubTypeValue,
       s)) {
       return new global::DripSharp.PdfCarton.Preflight.Actions.NamedAction(this, action, ctx, aaKey);
     }
-    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSubmitForm.SubType,
+    if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSubmitForm.SubTypeValue,
       s)) {
       return new global::DripSharp.PdfCarton.Preflight.Actions.SubmitAction(this, action, ctx,
         aaKey);
     }
-    if ((((((((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionLaunch.SubType,
+    if ((((((((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionLaunch.SubTypeValue,
       s)
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSound.SubType,
+      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSound.SubTypeValue,
       s))
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionMovie.SubType,
+      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionMovie.SubTypeValue,
       s))
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionResetForm.SubType,
+      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionResetForm.SubTypeValue,
       s))
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionImportData.SubType,
+      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionImportData.SubTypeValue,
       s))
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript.SubType,
+      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript.SubTypeValue,
       s))
       || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ActionDictionaryValueAtypeSetstate,
       s))

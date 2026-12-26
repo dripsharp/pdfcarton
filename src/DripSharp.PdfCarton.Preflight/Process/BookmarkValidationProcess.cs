@@ -12,12 +12,12 @@ public class BookmarkValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
     global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-      = ctx.GetDocument().GetDocumentCatalog();
+      = ctx.Document.DocumentCatalog;
     if ((catalog != default!)) {
       global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline outlineHierarchy
-        = catalog.GetDocumentOutline();
+        = catalog.DocumentOutline;
       if ((outlineHierarchy != default!)) {
-        global::DripSharp.PdfCarton.Cos.COSDictionary dict = outlineHierarchy.GetCOSObject();
+        global::DripSharp.PdfCarton.Cos.COSDictionary dict = outlineHierarchy.COSObject;
         if (!(this.CheckIndirectObjects(ctx, dict))) {
           return;
         }
@@ -25,19 +25,19 @@ public class BookmarkValidationProcess
           = this.ToCOSObject(dict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.First));
         global::DripSharp.PdfCarton.Cos.COSObject lastObj
           = this.ToCOSObject(dict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Last));
-        if ((!(this.IsCountEntryPresent(dict)) && ((outlineHierarchy.GetFirstChild() != default!)
-          || (outlineHierarchy.GetLastChild() != default!)))) {
+        if ((!(this.IsCountEntryPresent(dict)) && ((outlineHierarchy.FirstChild != default!)
+          || (outlineHierarchy.LastChild != default!)))) {
           this.AddValidationError(ctx,
             new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
             "Outline Hierarchy doesn't have Count entry"));
         } else {
-          if ((this.IsCountEntryPositive(dict) && ((outlineHierarchy.GetFirstChild() == default!)
-            || (outlineHierarchy.GetLastChild() == default!)))) {
+          if ((this.IsCountEntryPositive(dict) && ((outlineHierarchy.FirstChild == default!)
+            || (outlineHierarchy.LastChild == default!)))) {
             this.AddValidationError(ctx,
               new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
               "Outline Hierarchy doesn't have First and/or Last entry(ies)"));
           } else {
-            this.ExploreOutlineLevel(ctx, outlineHierarchy.GetFirstChild(), firstObj, lastObj);
+            this.ExploreOutlineLevel(ctx, outlineHierarchy.FirstChild, firstObj, lastObj);
           }
         }
       }
@@ -70,12 +70,12 @@ public class BookmarkValidationProcess
       = new global::System.Collections.Generic.HashSet<global::DripSharp.PdfCarton.Cos.COSObject>();
     levelObjects.Add(firstObj);
     bool result = true;
-    if (((currentItem != default!) && (inputItem.GetPreviousSibling() != default!))) {
+    if (((currentItem != default!) && (inputItem.PreviousSibling != default!))) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The value of /Prev of first object ",
         firstObj), " on a level is "),
-        inputItem.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Prev)),
+        inputItem.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Prev)),
         ", but shouldn't exist")));
       result = false;
     }
@@ -85,7 +85,7 @@ public class BookmarkValidationProcess
         result = false;
       }
       currentObj
-        = this.ToCOSObject(currentItem.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Next));
+        = this.ToCOSObject(currentItem.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Next));
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(levelObjects, currentObj)) {
         this.AddValidationError(ctx,
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
@@ -101,7 +101,7 @@ public class BookmarkValidationProcess
         return false;
       }
       levelObjects.Add(currentObj);
-      currentItem = currentItem.GetNextSibling();
+      currentItem = currentItem.NextSibling;
       if ((currentItem == default!)) {
         if (!global::DripSharp.Runtime.JavaCompat.Equals(realPrevObject, lastObj)) {
           this.AddValidationError(ctx,
@@ -112,7 +112,7 @@ public class BookmarkValidationProcess
         }
       } else {
         global::DripSharp.PdfCarton.Cos.COSObject prevObject
-          = this.ToCOSObject(currentItem.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Prev));
+          = this.ToCOSObject(currentItem.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Prev));
         if (!global::DripSharp.Runtime.JavaCompat.Equals(realPrevObject, prevObject)) {
           this.AddValidationError(ctx,
             new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
@@ -129,7 +129,7 @@ public class BookmarkValidationProcess
   protected internal virtual bool ValidateItem(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem inputItem) {
     bool isValid = true;
-    global::DripSharp.PdfCarton.Cos.COSDictionary dictionary = inputItem.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary dictionary = inputItem.COSObject;
     global::DripSharp.PdfCarton.Cos.COSBase dest
       = dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Dest);
     global::DripSharp.PdfCarton.Cos.COSBase action
@@ -154,9 +154,9 @@ public class BookmarkValidationProcess
       }
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem fChild
-      = inputItem.GetFirstChild();
+      = inputItem.FirstChild;
     if ((fChild != default!)) {
-      if (!(this.IsCountEntryPresent(inputItem.GetCOSObject()))) {
+      if (!(this.IsCountEntryPresent(inputItem.COSObject))) {
         this.AddValidationError(ctx,
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
           "Outline item doesn't have Count entry but has at least one descendant"));
@@ -211,7 +211,7 @@ public class BookmarkValidationProcess
     this.AddValidationError(ctx,
       new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerOutlinesInvalid,
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("/",
-      name.GetName()), " entry must be an indirect object")));
+      name.Value), " entry must be an indirect object")));
     return false;
   }
 

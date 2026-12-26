@@ -51,19 +51,17 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
     this.updateState = new global::DripSharp.PdfCarton.Cos.COSUpdateState(this);
     this.parser = parser;
-    this.SetKey(key);
+    this.Key = key;
   }
 
-  public virtual bool IsObjectNull() {
-    return (this.baseObject == default!);
-  }
+  public virtual bool IsObjectNull => (this.baseObject == default!);
 
   public virtual global::DripSharp.PdfCarton.Cos.COSBase GetObject() {
     if ((!(this.__field_isDereferenced) && (this.parser != default!))) {
       try {
         this.__field_isDereferenced = true;
         this.baseObject = this.parser.DereferenceCOSObject(this);
-        this.GetUpdateState().DereferenceChild(this.baseObject);
+        this.UpdateState.DereferenceChild(this.baseObject);
       } catch (global::System.IO.IOException e) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Cos.COSObject.LOG,
           (global::System.Exception)e,
@@ -78,7 +76,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   public void SetToNull() {
     if ((this.baseObject != default!)) {
-      this.GetUpdateState().Update();
+      this.UpdateState.Update();
     }
     this.baseObject = global::DripSharp.PdfCarton.Cos.COSNull.Null;
     this.parser = default!;
@@ -86,43 +84,32 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("COSObject{",
-      this.GetKey()), "}");
+      this.Key), "}");
   }
 
-  public virtual long GetObjectNumber() {
-    return ((this.GetKey() != default!) ? this.GetKey().GetNumber() : 0);
-  }
+  public virtual long ObjectNumber => ((this.Key != default!) ? this.Key.Number : 0);
 
-  public virtual int GetGenerationNumber() {
-    return ((this.GetKey() != default!) ? this.GetKey().GetGeneration() : 0);
-  }
+  public virtual int GenerationNumber => ((this.Key != default!) ? this.Key.Generation : 0);
 
   public override void Accept(global::DripSharp.PdfCarton.Cos.ICOSVisitor visitor) {
     ((global::DripSharp.PdfCarton.Cos.ICOSVisitor)(visitor)).VisitFromObject(this);
   }
 
-  public virtual bool IsDereferenced() {
-    return this.__field_isDereferenced;
-  }
+  public virtual bool IsDereferenced => this.__field_isDereferenced;
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSUpdateState GetUpdateState() {
-    return this.updateState;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSUpdateState UpdateState => this.updateState;
 
   static COSObject() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.COSBase).TypeHandle);
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSObject));
   }
 
-  public virtual bool IsNeedToBeUpdated() {
-    return this.GetUpdateState().IsUpdated();
-  }
-
-  public virtual void SetNeedToBeUpdated(bool flag) {
-    this.GetUpdateState().Update(flag);
+  public virtual bool IsNeedToBeUpdated {
+    get => this.UpdateState.IsUpdated;
+    set => this.UpdateState.Update(value);
   }
 
   public virtual global::DripSharp.PdfCarton.Cos.COSIncrement ToIncrement() {
-    return this.GetUpdateState().ToIncrement();
+    return this.UpdateState.ToIncrement();
   }
 }

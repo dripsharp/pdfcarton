@@ -11,13 +11,13 @@ namespace DripSharp.PdfCarton.Preflight.Metadata;
 public class RDFAboutAttributeConcordanceValidation {
   public virtual void ValidateRDFAboutAttributes(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> schemas
-      = metadata.GetAllSchemas();
+      = metadata.AllSchemas;
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(schemas)) {
       throw new global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException("No schema found in the given metadata representation");
     }
-    string about = global::DripSharp.Runtime.JavaCompat.ListGet(schemas, 0).GetAboutValue();
+    string about = global::DripSharp.Runtime.JavaCompat.ListGet(schemas, 0).AboutValue;
     foreach (global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema xmpSchema in schemas) {
-      string schemaAboutValue = xmpSchema.GetAboutValue();
+      string schemaAboutValue = xmpSchema.AboutValue;
       if (!(((global::DripSharp.Runtime.JavaCompat.Equals("", schemaAboutValue)
         || global::DripSharp.Runtime.JavaCompat.Equals("", about))
         || global::DripSharp.Runtime.JavaCompat.Equals(about, schemaAboutValue)))) {

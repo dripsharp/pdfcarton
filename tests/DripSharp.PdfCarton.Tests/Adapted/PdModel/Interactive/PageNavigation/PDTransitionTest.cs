@@ -9,36 +9,36 @@ public class PDTransitionTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Trans,
-      transition.GetCOSObject().GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
+      transition.COSObject.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.R),
-      transition.GetStyle(), null);
+      transition.Style, null);
   }
 
   internal virtual void GetStyle() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.Fade);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Trans,
-      transition.GetCOSObject().GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
+      transition.COSObject.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.Fade),
-      transition.GetStyle(), null);
+      transition.Style, null);
   }
 
   internal virtual void DefaultValues() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition(new global::DripSharp.PdfCarton.Cos.COSDictionary());
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionStyle.R),
-      transition.GetStyle(), null);
+      transition.Style, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDimension.H),
-      transition.GetDimension(), null);
+      transition.Dimension, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionMotion.I),
-      transition.GetMotion(), null);
+      transition.Motion, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Zero,
-      transition.GetDirection(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), transition.GetDuration(), null,
+      transition.Direction, null);
+    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), transition.Duration, null,
       (float)(0));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), transition.GetFlyScale(), null,
+    global::DripSharp.Testing.JavaAssertions.Equal((float)(1), transition.FlyScale, null,
       (float)(0));
-    global::DripSharp.Testing.JavaAssertions.False(transition.IsFlyAreaOpaque(), null);
+    global::DripSharp.Testing.JavaAssertions.False(transition.IsFlyAreaOpaque, null);
   }
 
   internal virtual void Dimension() {
@@ -46,7 +46,7 @@ public class PDTransitionTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     transition.SetDimension(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDimension.H);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDimension.H),
-      transition.GetDimension(), null);
+      transition.Dimension, null);
   }
 
   internal virtual void DirectionNone() {
@@ -55,10 +55,10 @@ public class PDTransitionTest {
     transition.SetDirection(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.None);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ClassName(typeof(global::DripSharp.PdfCarton.Cos.COSName),
       "DripSharp.PdfCarton", "org.apache.pdfbox"),
-      global::DripSharp.Runtime.JavaCompat.ClassName(((object)(transition.GetDirection())).GetType(),
+      global::DripSharp.Runtime.JavaCompat.ClassName(((object)(transition.Direction)).GetType(),
       "DripSharp.PdfCarton", "org.apache.pdfbox"), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.None,
-      transition.GetDirection(), null);
+      transition.Direction, null);
   }
 
   internal virtual void DirectionNumber() {
@@ -67,10 +67,10 @@ public class PDTransitionTest {
     transition.SetDirection(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.LeftToRight);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ClassName(typeof(global::DripSharp.PdfCarton.Cos.COSInteger),
       "DripSharp.PdfCarton", "org.apache.pdfbox"),
-      global::DripSharp.Runtime.JavaCompat.ClassName(((object)(transition.GetDirection())).GetType(),
+      global::DripSharp.Runtime.JavaCompat.ClassName(((object)(transition.Direction)).GetType(),
       "DripSharp.PdfCarton", "org.apache.pdfbox"), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Zero,
-      transition.GetDirection(), null);
+      transition.Direction, null);
   }
 
   internal virtual void Motion() {
@@ -78,30 +78,30 @@ public class PDTransitionTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
     transition.SetMotion(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionMotion.O);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.EnumName(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionMotion.O),
-      transition.GetMotion(), null);
+      transition.Motion, null);
   }
 
   internal virtual void Duration() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    transition.SetDuration((float)(4));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), transition.GetDuration(), null,
+    transition.Duration = (float)(4);
+    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), transition.Duration, null,
       (float)(0));
   }
 
   internal virtual void FlyScale() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    transition.SetFlyScale((float)(4));
-    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), transition.GetFlyScale(), null,
+    transition.FlyScale = (float)(4);
+    global::DripSharp.Testing.JavaAssertions.Equal((float)(4), transition.FlyScale, null,
       (float)(0));
   }
 
   internal virtual void FlyArea() {
     global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition transition
       = new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransition();
-    transition.SetFlyAreaOpaque(true);
-    global::DripSharp.Testing.JavaAssertions.True(transition.IsFlyAreaOpaque(), null);
+    transition.IsFlyAreaOpaque = true;
+    global::DripSharp.Testing.JavaAssertions.True(transition.IsFlyAreaOpaque, null);
   }
 
   [Xunit.Fact]

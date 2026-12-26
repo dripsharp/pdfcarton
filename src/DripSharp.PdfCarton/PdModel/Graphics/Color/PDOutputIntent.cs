@@ -28,45 +28,29 @@ public sealed class PDOutputIntent : global::DripSharp.PdfCarton.PdModel.Common.
     this.dictionary = dictionary;
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
+  public global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
+
+  public global::DripSharp.PdfCarton.Cos.COSStream DestOutputIntent => this.dictionary.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.DestOutputProfile);
+
+  public string Info {
+    get => this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Info);
+    set => this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Info, value);
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSStream GetDestOutputIntent() {
-    return this.dictionary.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.DestOutputProfile);
+  public string OutputCondition {
+    get => this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.OutputCondition);
+    set => this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.OutputCondition, value);
   }
 
-  public string GetInfo() {
-    return this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Info);
+  public string OutputConditionIdentifier {
+    get => this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.OutputConditionIdentifier);
+    set => this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.OutputConditionIdentifier,
+        value);
   }
 
-  public void SetInfo(string value) {
-    this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Info, value);
-  }
-
-  public string GetOutputCondition() {
-    return this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.OutputCondition);
-  }
-
-  public void SetOutputCondition(string value) {
-    this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.OutputCondition, value);
-  }
-
-  public string GetOutputConditionIdentifier() {
-    return this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.OutputConditionIdentifier);
-  }
-
-  public void SetOutputConditionIdentifier(string value) {
-    this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.OutputConditionIdentifier,
-      value);
-  }
-
-  public string GetRegistryName() {
-    return this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.RegistryName);
-  }
-
-  public void SetRegistryName(string value) {
-    this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.RegistryName, value);
+  public string RegistryName {
+    get => this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.RegistryName);
+    set => this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.RegistryName, value);
   }
 
   private global::DripSharp.PdfCarton.PdModel.Common.PDStream ConfigureOutputProfile(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
@@ -77,10 +61,9 @@ public sealed class PDOutputIntent : global::DripSharp.PdfCarton.PdModel.Common.
       = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(doc,
       global::DripSharp.Runtime.JavaCompat.NewMemoryStream(icc.GetData()),
       global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-    stream.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.N, icc.NumberOfComponents);
+    stream.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.N, icc.NumberOfComponents);
     return stream;
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

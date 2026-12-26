@@ -18,31 +18,21 @@ public class ICCProfileWrapper {
     this.colorSpace = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(_profile);
   }
 
-  public virtual int GetColorSpaceType() {
-    return this.colorSpace.Type;
-  }
+  public virtual int ColorSpaceType => this.colorSpace.Type;
 
-  public virtual global::DripSharp.PdfCarton.Drawing.IccProfile GetProfile() {
-    return this.profile;
-  }
+  public virtual global::DripSharp.PdfCarton.Drawing.IccProfile Profile => this.profile;
 
-  public virtual bool IsRGBColorSpace() {
-    return (global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_RGB == this.colorSpace.Type);
-  }
+  public virtual bool IsRGBColorSpace => (global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_RGB == this.colorSpace.Type);
 
-  public virtual bool IsCMYKColorSpace() {
-    return (global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_CMYK == this.colorSpace.Type);
-  }
+  public virtual bool IsCMYKColorSpace => (global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_CMYK == this.colorSpace.Type);
 
-  public virtual bool IsGrayColorSpace() {
-    return (global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_GRAY == this.colorSpace.Type);
-  }
+  public virtual bool IsGrayColorSpace => (global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_GRAY == this.colorSpace.Type);
 
   private static global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper SearchFirstICCProfile(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
-    global::DripSharp.PdfCarton.Preflight.PreflightDocument document = context.GetDocument();
-    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = document.GetDocumentCatalog();
+    global::DripSharp.PdfCarton.Preflight.PreflightDocument document = context.Document;
+    global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = document.DocumentCatalog;
     global::DripSharp.PdfCarton.Cos.COSArray outputIntents
-      = catalog.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.OutputIntents);
+      = catalog.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.OutputIntents);
     if ((outputIntents == default!)) {
       return default!;
     }
@@ -81,11 +71,11 @@ public class ICCProfileWrapper {
 
   public static global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper GetOrSearchICCProfile(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
     global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper profileWrapper
-      = context.GetIccProfileWrapper();
-    if (((profileWrapper == default!) && !(context.IsIccProfileAlreadySearched()))) {
+      = context.IccProfileWrapper;
+    if (((profileWrapper == default!) && !(context.IsIccProfileAlreadySearched))) {
       profileWrapper
         = global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper.SearchFirstICCProfile(context);
-      context.SetIccProfileAlreadySearched(true);
+      context.IsIccProfileAlreadySearched = true;
     }
     return profileWrapper;
   }

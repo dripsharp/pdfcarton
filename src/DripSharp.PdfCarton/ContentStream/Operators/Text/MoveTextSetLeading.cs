@@ -32,16 +32,14 @@ public class MoveTextSetLeading
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSBase>();
     global::DripSharp.Runtime.JavaCompat.Add(args,
       new global::DripSharp.PdfCarton.Cos.COSFloat(-(y.FloatValue())));
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextLeading,
       args);
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MoveText,
       arguments);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MoveTextSetLeading;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MoveTextSetLeading;
 
   static MoveTextSetLeading() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

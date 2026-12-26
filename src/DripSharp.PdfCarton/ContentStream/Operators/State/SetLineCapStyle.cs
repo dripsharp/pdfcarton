@@ -28,12 +28,10 @@ public class SetLineCapStyle
     int lineCapStyle
       = ((global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
       0)!)).IntValue();
-    this.GetContext().GetGraphicsState().SetLineCap(lineCapStyle);
+    this.Context.GraphicsState.LineCap = lineCapStyle;
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetLineCapstyle;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetLineCapstyle;
 
   static SetLineCapStyle() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

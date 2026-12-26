@@ -22,13 +22,11 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
 
   }
 
-  internal RandomAccessReadMemoryMappedFile(global::DripSharp.Runtime.JavaFile file)
+  public RandomAccessReadMemoryMappedFile(global::System.IO.FileInfo file)
   : this(global::DripSharp.Runtime.JavaCompat.FileToPath(file)) {
 
   }
 
-  public RandomAccessReadMemoryMappedFile(global::System.IO.FileInfo file)
-  : this(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file)) {}
 
   internal RandomAccessReadMemoryMappedFile(global::DripSharp.Runtime.JavaPath path) {
     this.fileChannel = global::DripSharp.Runtime.JavaFileChannel.open(path,
@@ -54,7 +52,7 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   public virtual void Dispose() {
-    if (this.IsClosed()) {
+    if (this.IsClosed) {
       return;
     }
     if ((this.fileChannel != default!)) {
@@ -76,20 +74,22 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
     this.mappedByteBuffer.position((int)((int)(global::System.Math.Min(position, this.size))));
   }
 
-  public virtual long GetPosition() {
-    this.CheckClosed();
-    return this.mappedByteBuffer.position();
+  public virtual long Position {
+    get {
+      this.CheckClosed();
+      return this.mappedByteBuffer.position();
+    }
   }
 
   public virtual int Read() {
-    if (this.IsEOF()) {
+    if (this.IsEOF) {
       return unchecked(-1);
     }
     return (this.mappedByteBuffer.get() & 255);
   }
 
   public virtual int Read(byte[] b, int offset, int length) {
-    if (this.IsEOF()) {
+    if (this.IsEOF) {
       return unchecked(-1);
     }
     int remainingBytes = unchecked(((int)(this.size) - this.mappedByteBuffer.position()));
@@ -104,19 +104,19 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   private void CheckClosed() {
-    if (this.IsClosed()) {
+    if (this.IsClosed) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(((object)(this)).GetType().Name,
         " already closed"));
     }
   }
 
-  public virtual bool IsClosed() {
-    return (this.mappedByteBuffer == default!);
-  }
+  public virtual bool IsClosed => (this.mappedByteBuffer == default!);
 
-  public virtual bool IsEOF() {
-    this.CheckClosed();
-    return (this.mappedByteBuffer.position() >= this.size);
+  public virtual bool IsEOF {
+    get {
+      this.CheckClosed();
+      return (this.mappedByteBuffer.position() >= this.size);
+    }
   }
 
   public virtual global::DripSharp.PdfCarton.IO.RandomAccessReadView CreateView(long startPosition,
@@ -126,7 +126,7 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   public virtual int Available() {
-    return (int)(global::System.Math.Min(unchecked((this.Length() - this.GetPosition())),
+    return (int)(global::System.Math.Min(unchecked((this.Length() - this.Position)),
       (long)(int.MaxValue)));
   }
 
@@ -147,7 +147,7 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   public virtual void ReadFully(byte[] b, int offset, int length) {
-    if ((unchecked((this.Length() - this.GetPosition())) < length)) {
+    if ((unchecked((this.Length() - this.Position)) < length)) {
       throw new global::System.IO.EndOfStreamException("Premature end of buffer reached");
     }
     int bytesReadTotal = 0;
@@ -162,10 +162,10 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   public virtual void Rewind(int bytes) {
-    this.Seek(unchecked((this.GetPosition() - bytes)));
+    this.Seek(unchecked((this.Position - bytes)));
   }
 
   public virtual void Skip(int length) {
-    this.Seek(unchecked((this.GetPosition() + length)));
+    this.Seek(unchecked((this.Position + length)));
   }
 }

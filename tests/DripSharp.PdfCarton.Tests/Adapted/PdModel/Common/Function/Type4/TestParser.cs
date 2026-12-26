@@ -6,15 +6,15 @@ namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 
 public class TestParser {
   internal virtual void TestParserBasics() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "3 4 add 2 sub")).Pop(5).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "3 4 add 2 sub")).Pop(5).IsEmpty;
   }
 
   internal virtual void TestNested() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true { 2 1 add } { 2 1 sub } ifelse")).Pop(3).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "{ true }")).Pop(true).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true { 2 1 add } { 2 1 sub } ifelse")).Pop(3).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "{ true }")).Pop(true).IsEmpty;
   }
 
   internal virtual void TestParseFloat() {
@@ -42,8 +42,8 @@ public class TestParser {
   }
 
   internal virtual void TestJira804() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 {dup dup .72 mul exch 0 exch .38 mul}\n")).Pop(0.38F).Pop(0.0F).Pop(0.72F).Pop(1.0F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 {dup dup .72 mul exch 0 exch .38 mul}\n")).Pop(0.38F).Pop(0.0F).Pop(0.72F).Pop(1.0F).IsEmpty;
   }
 
   [Xunit.Fact]

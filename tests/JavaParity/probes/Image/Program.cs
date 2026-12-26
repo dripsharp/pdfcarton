@@ -48,9 +48,9 @@ internal static class Program
     private static void ObserveFixture(string path, string fixture)
     {
         using var document = Loader.LoadPDF(new FileInfo(path));
-        var resources = document.GetPage(0).GetResources();
-        var names = resources.GetXObjectNames()
-            .OrderBy(name => name.GetName(), StringComparer.Ordinal)
+        var resources = document.GetPage(0).Resources;
+        var names = resources.XObjectNames
+            .OrderBy(name => name.Value, StringComparer.Ordinal)
             .ToArray();
         var imageIndex = 0;
         foreach (var name in names)
@@ -62,14 +62,14 @@ internal static class Program
             Observe(
                 "codec-metadata",
                 id,
-                image.GetWidth(),
-                image.GetHeight(),
-                image.GetBitsPerComponent(),
-                image.GetColorSpace().GetName(),
-                image.GetColorSpace().GetNumberOfComponents(),
-                image.GetSuffix());
+                image.Width,
+                image.Height,
+                image.BitsPerComponent,
+                image.ColorSpace.Name,
+                image.ColorSpace.NumberOfComponents,
+                image.Suffix);
 
-            var raw = image.GetRawRaster();
+            var raw = image.RawRaster;
             Observe(
                 "full-pixels",
                 id,
@@ -78,7 +78,7 @@ internal static class Program
                 raw.NumberOfBands,
                 SampleSummary(raw));
 
-            var region = Region(image.GetWidth(), image.GetHeight());
+            var region = Region(image.Width, image.Height);
             var sampled = image.GetImage(region, 2);
             Observe(
                 "region-subsampling",
@@ -148,7 +148,7 @@ internal static class Program
                 2,
                 8,
                 PDDeviceRGB.Instance);
-            var decoded = image.GetImage();
+            var decoded = image.Image;
         }
         catch (Exception)
         {

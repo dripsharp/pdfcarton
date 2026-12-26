@@ -21,24 +21,24 @@ public class CharStringCommandTest {
   internal virtual void TestCharStringCommand() {
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand charStringCommand1
       = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(1);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.Hstem,
-      charStringCommand1.GetType1KeyWord(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hstem,
-      charStringCommand1.GetType2KeyWord(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.Hstem,
+      charStringCommand1.Type1KeyWord, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.Hstem,
+      charStringCommand1.Type2KeyWord, null);
     global::DripSharp.Testing.JavaAssertions.Equal("HSTEM|", charStringCommand1.ToString(), null);
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand charStringCommand12_0
       = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(12, 0);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.Dotsection,
-      charStringCommand12_0.GetType1KeyWord(), null);
-    global::DripSharp.Testing.JavaAssertions.Null(charStringCommand12_0.GetType2KeyWord(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.Dotsection,
+      charStringCommand12_0.Type1KeyWord, null);
+    global::DripSharp.Testing.JavaAssertions.Null(charStringCommand12_0.Type2KeyWord, null);
     global::DripSharp.Testing.JavaAssertions.Equal("DOTSECTION|", charStringCommand12_0.ToString(),
       null);
     int[] values12_3 = new int[] { 12, 3 };
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand charStringCommand12_3
       = global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.GetInstance(values12_3);
-    global::DripSharp.Testing.JavaAssertions.Null(charStringCommand12_3.GetType1KeyWord(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.And,
-      charStringCommand12_3.GetType2KeyWord(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(charStringCommand12_3.Type1KeyWord, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.And,
+      charStringCommand12_3.Type2KeyWord, null);
     global::DripSharp.Testing.JavaAssertions.Equal("AND|", charStringCommand12_3.ToString(), null);
   }
 

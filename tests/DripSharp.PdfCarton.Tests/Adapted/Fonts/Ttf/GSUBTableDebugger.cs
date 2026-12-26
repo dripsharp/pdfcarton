@@ -32,9 +32,9 @@ public class GSUBTableDebugger {
           global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont trueTypeFont
             = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(is2));
           global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData
-            = glyphSubstitutionTable.GetGsubData();
+            = glyphSubstitutionTable.GsubData;
           new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GSUBTablePrintUtil().PrintCharacterToGlyph(gsubData,
-            trueTypeFont.GetUnicodeCmapLookup());
+            trueTypeFont.UnicodeCmapLookup);
         } catch (global::System.Exception __dripsharpCaught_43_25_0) {
           __dripsharpPrimary_43_25_0 = __dripsharpCaught_43_25_0;
           throw;

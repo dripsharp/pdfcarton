@@ -101,61 +101,35 @@ public class GlyfCompositeComp {
     }
   }
 
-  protected internal virtual void SetFirstIndex(int idx) {
-    this.firstIndex = idx;
+  public virtual int FirstIndex {
+    get => this.firstIndex;
+    protected internal set => this.firstIndex = value;
   }
 
-  public virtual int GetFirstIndex() {
-    return this.firstIndex;
+  public virtual int FirstContour {
+    get => this.firstContour;
+    protected internal set => this.firstContour = value;
   }
 
-  protected internal virtual void SetFirstContour(int idx) {
-    this.firstContour = idx;
-  }
+  public virtual short Argument1 => this.argument1;
 
-  public virtual int GetFirstContour() {
-    return this.firstContour;
-  }
+  public virtual short Argument2 => this.argument2;
 
-  public virtual short GetArgument1() {
-    return this.argument1;
-  }
+  public virtual short Flags => this.flags;
 
-  public virtual short GetArgument2() {
-    return this.argument2;
-  }
+  public virtual int GlyphIndex => this.glyphIndex;
 
-  public virtual short GetFlags() {
-    return this.flags;
-  }
+  public virtual double Scale01 => this.scale01;
 
-  public virtual int GetGlyphIndex() {
-    return this.glyphIndex;
-  }
+  public virtual double Scale10 => this.scale10;
 
-  public virtual double GetScale01() {
-    return this.scale01;
-  }
+  public virtual double XScale => this.xscale;
 
-  public virtual double GetScale10() {
-    return this.scale10;
-  }
+  public virtual double YScale => this.yscale;
 
-  public virtual double GetXScale() {
-    return this.xscale;
-  }
+  public virtual int XTranslate => this.xtranslate;
 
-  public virtual double GetYScale() {
-    return this.yscale;
-  }
-
-  public virtual int GetXTranslate() {
-    return this.xtranslate;
-  }
-
-  public virtual int GetYTranslate() {
-    return this.ytranslate;
-  }
+  public virtual int YTranslate => this.ytranslate;
 
   public virtual int ScaleX(int x, int y) {
     return global::DripSharp.Runtime.JavaCompat.MathRoundFloat((float)((float)(((x

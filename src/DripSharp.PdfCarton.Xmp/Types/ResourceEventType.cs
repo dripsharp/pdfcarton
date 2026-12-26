@@ -12,76 +12,58 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "stEvt")]
 public class ResourceEventType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Choice", "Simple")]
-  public const string Action = "action";
+  public const string ActionKey = "action";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Changed = "changed";
+  public const string ChangedKey = "changed";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("GUID", "Simple")]
-  public const string InstanceId = "instanceID";
+  public const string InstanceIdKey = "instanceID";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Parameters = "parameters";
+  public const string ParametersKey = "parameters";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("AgentName", "Simple")]
-  public const string SoftwareAgent = "softwareAgent";
+  public const string SoftwareAgentKey = "softwareAgent";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
-  public const string When = "when";
+  public const string WhenKey = "when";
 
   public ResourceEventType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
-    this.AddNamespace(this.GetNamespace(), this.GetPreferedPrefix());
+    this.AddNamespace(this.Namespace, this.PreferedPrefix);
   }
 
-  public virtual string GetInstanceID() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.InstanceId);
+  public virtual string InstanceID {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.InstanceIdKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.InstanceIdKey,
+        value);
   }
 
-  public virtual void SetInstanceID(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.InstanceId,
-      value);
+  public virtual string SoftwareAgent {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.SoftwareAgentKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.SoftwareAgentKey,
+        value);
   }
 
-  public virtual string GetSoftwareAgent() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.SoftwareAgent);
+  public virtual global::System.DateTimeOffset? When {
+    get => this.GetDatePropertyAsCalendar(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.WhenKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.WhenKey, value);
   }
 
-  public virtual void SetSoftwareAgent(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.SoftwareAgent,
-      value);
+  public virtual string Action {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.ActionKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.ActionKey, value);
   }
 
-  public virtual global::System.DateTimeOffset? GetWhen() {
-    return this.GetDatePropertyAsCalendar(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.When);
+  public virtual string Changed {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.ChangedKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.ChangedKey, value);
   }
 
-  public virtual void SetWhen(global::System.DateTimeOffset? value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.When, value);
-  }
-
-  public virtual string GetAction() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.Action);
-  }
-
-  public virtual void SetAction(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.Action, value);
-  }
-
-  public virtual string GetChanged() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.Changed);
-  }
-
-  public virtual void SetChanged(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.Changed, value);
-  }
-
-  public virtual string GetParameters() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.Parameters);
-  }
-
-  public virtual void SetParameters(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.Parameters,
-      value);
+  public virtual string Parameters {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.ParametersKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType.ParametersKey,
+        value);
   }
 
   static ResourceEventType() {

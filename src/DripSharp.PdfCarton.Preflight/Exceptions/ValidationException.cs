@@ -11,33 +11,31 @@ namespace DripSharp.PdfCarton.Preflight.Exceptions;
 public class ValidationException : global::System.IO.IOException {
   internal const long serialVersionUID = unchecked(-1616141241190424669L);
 
-  protected internal int? PageNumber;
+  protected internal int? pageNumber;
 
   public ValidationException(string message, global::System.Exception cause, int? pageNumber)
   : base(message) {
-    this.PageNumber = default!;
+    this.pageNumber = default!;
 
     global::DripSharp.Runtime.JavaCompat.InitCause(this, cause);
-    this.PageNumber = pageNumber;
+    this.pageNumber = pageNumber;
   }
 
   public ValidationException(string message, global::System.Exception cause) : base(message) {
-    this.PageNumber = default!;
+    this.pageNumber = default!;
 
     global::DripSharp.Runtime.JavaCompat.InitCause(this, cause);
   }
 
   public ValidationException(string message) : base(message) {
-    this.PageNumber = default!;
+    this.pageNumber = default!;
   }
 
   public ValidationException(global::System.Exception cause) : base() {
-    this.PageNumber = default!;
+    this.pageNumber = default!;
 
     global::DripSharp.Runtime.JavaCompat.InitCause(this, cause);
   }
 
-  public virtual int? GetPageNumber() {
-    return this.PageNumber;
-  }
+  public virtual int? PageNumber => this.pageNumber;
 }

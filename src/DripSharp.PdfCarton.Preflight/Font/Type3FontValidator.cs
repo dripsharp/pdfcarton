@@ -15,9 +15,9 @@ public class Type3FontValidator
   protected internal readonly global::DripSharp.PdfCarton.Cos.COSDictionary FontDictionary = null!;
 
   public Type3FontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.PdModel.Font.PDType3Font font) : base(context, font.GetCOSObject(),
+    global::DripSharp.PdfCarton.PdModel.Font.PDType3Font font) : base(context, font.COSObject,
     new global::DripSharp.PdfCarton.Preflight.Font.Container.Type3Container(font)) {
-    this.FontDictionary = font.GetCOSObject();
+    this.FontDictionary = font.COSObject;
     this.Font = font;
   }
 
@@ -41,8 +41,8 @@ public class Type3FontValidator
     areFieldsPResent &= this.FontDictionary.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.LastChar);
     areFieldsPResent &= this.FontDictionary.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Widths);
     if (!areFieldsPResent) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": Some required fields are missing from the Font dictionary.")));
     }
   }
@@ -51,16 +51,16 @@ public class Type3FontValidator
     global::DripSharp.PdfCarton.Cos.COSBase fontBBox
       = this.FontDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.FontBbox);
     if (!((fontBBox is global::DripSharp.PdfCarton.Cos.COSArray))) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The FontBBox element isn't an array")));
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSArray bbox
       = (global::DripSharp.PdfCarton.Cos.COSArray)(fontBBox!);
     if ((bbox.Size() != 4)) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The FontBBox element is invalid")));
       return;
     }
@@ -68,8 +68,8 @@ public class Type3FontValidator
       global::DripSharp.PdfCarton.Cos.COSBase elt = bbox.Get(i);
       if (!(((elt is global::DripSharp.PdfCarton.Cos.COSFloat)
         || (elt is global::DripSharp.PdfCarton.Cos.COSInteger)))) {
-        this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
           ": An element of FontBBox isn't a number")));
         return;
       }
@@ -80,16 +80,16 @@ public class Type3FontValidator
     global::DripSharp.PdfCarton.Cos.COSBase fontMatrix
       = this.FontDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.FontMatrix);
     if (!((fontMatrix is global::DripSharp.PdfCarton.Cos.COSArray))) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The FontMatrix element isn't an array")));
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSArray matrix
       = (global::DripSharp.PdfCarton.Cos.COSArray)(fontMatrix!);
     if ((matrix.Size() != 6)) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The FontMatrix element is invalid")));
       return;
     }
@@ -97,8 +97,8 @@ public class Type3FontValidator
       global::DripSharp.PdfCarton.Cos.COSBase elt = matrix.Get(i);
       if (!(((elt is global::DripSharp.PdfCarton.Cos.COSFloat)
         || (elt is global::DripSharp.PdfCarton.Cos.COSInteger)))) {
-        this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
           ": An element of FontMatrix isn't a number")));
         return;
       }
@@ -109,13 +109,13 @@ public class Type3FontValidator
     global::DripSharp.PdfCarton.Cos.COSBase fontEncoding
       = this.FontDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Encoding);
     if ((fontEncoding is global::DripSharp.PdfCarton.Cos.COSName)) {
-      this.CheckEncodingAsString(((global::DripSharp.PdfCarton.Cos.COSName)(fontEncoding!)).GetName());
+      this.CheckEncodingAsString(((global::DripSharp.PdfCarton.Cos.COSName)(fontEncoding!)).Value);
     } else {
       if ((fontEncoding is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
         this.CheckEncodingAsDictionary(this.FontDictionary);
       } else {
-        this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
-          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
+          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
           ": The Encoding entry doesn't have the right type")));
       }
     }
@@ -125,7 +125,7 @@ public class Type3FontValidator
     global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding encodingInstance
       = global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding.GetInstance(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(enc));
     if ((encodingInstance == default!)) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The encoding '",
         enc), "' doesn't exist")));
     }
@@ -139,7 +139,7 @@ public class Type3FontValidator
       = encodingDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Differences);
     if ((diff != default!)) {
       if (!((diff is global::DripSharp.PdfCarton.Cos.COSArray))) {
-        this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
+        this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
           "The differences element of the encoding dictionary isn't an array"));
         return;
       }
@@ -149,7 +149,7 @@ public class Type3FontValidator
         global::DripSharp.PdfCarton.Cos.COSBase item = diffArray.Get(i);
         if (!(((item is global::DripSharp.PdfCarton.Cos.COSInteger)
           || (item is global::DripSharp.PdfCarton.Cos.COSName)))) {
-          this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
+          this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
             "Differences Array should contain COSInt or COSName, no other type"));
           return;
         }
@@ -161,27 +161,27 @@ public class Type3FontValidator
     global::System.Collections.Generic.IList<float?> widths
       = global::DripSharp.Runtime.JavaCompat.CastList<float?>(this.GetWidths(this.Font));
     if (((widths == default!) || global::DripSharp.Runtime.JavaCompat.ListIsEmpty(widths))) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The Widths array is unreachable")));
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSDictionary charProcs
       = this.FontDictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.CharProcs);
     if ((charProcs == default!)) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The CharProcs element isn't a dictionary")));
       return;
     }
-    int fc = this.Font.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.FirstChar,
+    int fc = this.Font.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.FirstChar,
       unchecked(-1));
-    int lc = this.Font.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.LastChar,
+    int lc = this.Font.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.LastChar,
       unchecked(-1));
     int expectedLength = unchecked((unchecked((lc - fc)) + 1));
     if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(widths) != expectedLength)) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The length of Widths array is invalid. Expected : \""), expectedLength),
         "\" Current : \""), global::DripSharp.Runtime.JavaCompat.CollectionCount(widths)), "\"")));
       return;
@@ -196,23 +196,23 @@ public class Type3FontValidator
         try {
           float fontProgramWidth = this.GetWidthFromCharProc(charProc);
           if ((global::System.Math.Abs((width - fontProgramWidth)) < 0.001F)) {
-            this.FontContainer.MarkAsValid(code);
+            this.fontContainer.MarkAsValid(code);
           } else {
             global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphException glyphEx
               = new global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphException(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsMetrics,
               code,
-              global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+              global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
               ": The character with CID "), code), " should have a width equals to "), width),
               ", but has "), fontProgramWidth));
-            this.FontContainer.MarkAsInvalid(code, glyphEx);
+            this.fontContainer.MarkAsInvalid(code, glyphEx);
           }
         } catch (global::DripSharp.PdfCarton.Preflight.Content.ContentStreamException e) {
-          this.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(e.GetErrorCode(),
+          this.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(e.ErrorCode,
             global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e), e));
           return;
         } catch (global::System.IO.IOException e) {
-          this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
-            global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+          this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
+            global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
             ": The CharProcs references an element which can't be read"), e));
           return;
         }
@@ -222,7 +222,7 @@ public class Type3FontValidator
 
   public virtual global::System.Collections.Generic.IList<float?> GetWidths(global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
     global::DripSharp.PdfCarton.Cos.COSArray array
-      = (global::DripSharp.PdfCarton.Cos.COSArray)(font.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Widths)!);
+      = (global::DripSharp.PdfCarton.Cos.COSArray)(font.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Widths)!);
     if ((array != default!)) {
       return global::DripSharp.Runtime.JavaCompat.CastList<float?>(array.ToCOSNumberFloatList());
     }
@@ -235,21 +235,21 @@ public class Type3FontValidator
       global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphException glyphEx
         = new global::DripSharp.PdfCarton.Preflight.Font.Util.GlyphException(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsMetrics,
         code,
-        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
-        ": The CharProcs \""), this.Font.GetEncoding().GetName(code)), "\" doesn't exist"));
-      this.FontContainer.MarkAsInvalid(code, glyphEx);
+        global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
+        ": The CharProcs \""), this.Font.Encoding.GetName(code)), "\" doesn't exist"));
+      this.fontContainer.MarkAsInvalid(code, glyphEx);
     }
     return charProc;
   }
 
   private float GetWidthFromCharProc(global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc) {
-    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = base.Context.GetValidationPath();
+    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = base.Context.ValidationPath;
     global::DripSharp.PdfCarton.Preflight.Font.Util.PreflightType3Stream parser
       = new global::DripSharp.PdfCarton.Preflight.Font.Util.PreflightType3Stream(base.Context,
       vPath.GetClosestPathElement<global::DripSharp.PdfCarton.PdModel.PDPage>(typeof(global::DripSharp.PdfCarton.PdModel.PDPage)),
       charProc);
     parser.ShowType3Character(charProc);
-    return parser.GetWidth();
+    return parser.Width;
   }
 
   private void CheckResources() {
@@ -257,8 +257,8 @@ public class Type3FontValidator
       = this.FontDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Resources);
     if ((resources != default!)) {
       if (!((resources is global::DripSharp.PdfCarton.Cos.COSDictionary))) {
-        this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
           ": The Resources element isn't a dictionary")));
         return;
       }
@@ -277,15 +277,15 @@ public class Type3FontValidator
           try {
             global::DripSharp.PdfCarton.PdModel.Font.PDFont aFont
               = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.CreateFont(xObjFont);
-            var aContainer = this.Context.GetFontContainer(aFont.GetCOSObject());
-            if (!(aContainer.IsValid())) {
-              this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
-                global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+            var aContainer = this.Context.GetFontContainer(aFont.COSObject);
+            if (!(aContainer.IsValid)) {
+              this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType3Damaged,
+                global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
                 ": The Resources dictionary of type 3 font contains invalid font")));
             }
           } catch (global::System.IO.IOException e) {
             base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDamaged,
-              global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+              global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
               ": Unable to valid the Type3 : "),
               global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), e));
           }

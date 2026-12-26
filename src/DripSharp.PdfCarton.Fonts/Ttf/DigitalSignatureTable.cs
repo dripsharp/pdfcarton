@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class DigitalSignatureTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "DSIG";
+  public const string TableTag = "DSIG";
 
   internal DigitalSignatureTable() : base() {
 

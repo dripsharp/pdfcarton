@@ -18,7 +18,7 @@ public class TestPreflightConfiguration {
   internal virtual void TestGetValidationProcess_MissingProcess_NoError() {
     global::DripSharp.PdfCarton.Preflight.PreflightConfiguration configuration
       = global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.CreatePdfA1BConfiguration();
-    configuration.SetErrorOnMissingProcess(false);
+    configuration.IsErrorOnMissingProcess = false;
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => {
         configuration.GetInstanceOfProcess(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         "unknownProcess"));
@@ -68,7 +68,7 @@ public class TestPreflightConfiguration {
   internal virtual void TestGetValidationProcess_noError() {
     global::DripSharp.PdfCarton.Preflight.PreflightConfiguration confg
       = global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.CreatePdfA1BConfiguration();
-    confg.SetErrorOnMissingProcess(false);
+    confg.IsErrorOnMissingProcess = false;
     confg.RemoveProcess(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.BookmarkProcess));
     global::DripSharp.PdfCarton.Preflight.Process.ValidationProcess vp
@@ -82,7 +82,7 @@ public class TestPreflightConfiguration {
   internal virtual void TestGetValidationPageProcess_noError() {
     global::DripSharp.PdfCarton.Preflight.PreflightConfiguration confg
       = global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.CreatePdfA1BConfiguration();
-    confg.SetErrorOnMissingProcess(false);
+    confg.IsErrorOnMissingProcess = false;
     confg.RemovePageProcess(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.ResourcesProcess));
     global::DripSharp.PdfCarton.Preflight.Process.ValidationProcess vp

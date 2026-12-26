@@ -15,34 +15,31 @@ public class DataInputRandomAccessRead : global::DripSharp.PdfCarton.Fonts.Cff.D
     this.randomAccessRead = randomAccessRead;
   }
 
-  public virtual bool HasRemaining() {
-    return (((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.randomAccessRead)).Available() > 0);
-  }
+  public virtual bool HasRemaining => (((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.randomAccessRead)).Available() > 0);
 
-  public virtual int GetPosition() {
-    return (int)(this.randomAccessRead.GetPosition());
-  }
-
-  public virtual void SetPosition(int position) {
-    if ((position < 0)) {
-      throw new global::System.IO.IOException("position is negative");
+  public virtual int Position {
+    get => (int)(this.randomAccessRead.Position);
+    set {
+      if ((value < 0)) {
+        throw new global::System.IO.IOException("position is negative");
+      }
+      if ((value >= this.randomAccessRead.Length())) {
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("New position is out of range ",
+          value), " >= "), this.randomAccessRead.Length()));
+      }
+      this.randomAccessRead.Seek((long)(value));
     }
-    if ((position >= this.randomAccessRead.Length())) {
-      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("New position is out of range ",
-        position), " >= "), this.randomAccessRead.Length()));
-    }
-    this.randomAccessRead.Seek((long)(position));
   }
 
   public virtual byte ReadByte() {
-    if (!(this.HasRemaining())) {
+    if (!(this.HasRemaining)) {
       throw new global::System.IO.IOException("End of buffer reached!");
     }
     return unchecked((byte)(unchecked((byte)(this.randomAccessRead.Read()))));
   }
 
   public virtual int ReadUnsignedByte() {
-    if (!(this.HasRemaining())) {
+    if (!(this.HasRemaining)) {
       throw new global::System.IO.IOException("End of buffer reached!");
     }
     return this.randomAccessRead.Read();
@@ -55,7 +52,7 @@ public class DataInputRandomAccessRead : global::DripSharp.PdfCarton.Fonts.Cff.D
     if ((offset == 0)) {
       return ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.randomAccessRead)).Peek();
     }
-    long currentPosition = this.randomAccessRead.GetPosition();
+    long currentPosition = this.randomAccessRead.Position;
     if ((unchecked((currentPosition + offset)) >= this.randomAccessRead.Length())) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Offset position is out of range ",
         unchecked((currentPosition + offset))), " >= "), this.randomAccessRead.Length()));

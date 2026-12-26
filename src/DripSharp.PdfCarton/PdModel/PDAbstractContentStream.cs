@@ -81,33 +81,33 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     }
     if (font.WillBeSubset()) {
       if ((this.Document != default!)) {
-        this.Document.GetFontsToSubset().Add(font);
+        this.Document.FontsToSubset.Add(font);
       } else {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.PDAbstractContentStream.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Using the subsetted font '",
-          font.GetName()), "' without a PDDocument context; call subset() before saving")));
+          font.Name), "' without a PDDocument context; call subset() before saving")));
       }
     } else {
-      if ((!(font.IsEmbedded()) && !(font.IsStandard14()))) {
+      if ((!(font.IsEmbedded) && !(font.IsStandard14))) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.PDAbstractContentStream.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("attempting to use font '",
-          font.GetName()), "' that isn't embedded")));
+          font.Name), "' that isn't embedded")));
       }
     }
     if ((font is global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)) {
       global::DripSharp.PdfCarton.PdModel.Font.PDType0Font type0Font
         = (global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)(font!);
-      global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData = type0Font.GetGsubData();
+      global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData = type0Font.GsubData;
       if ((gsubData != global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubDataStatics.NoDataFound)) {
         global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorker gsubWorker
-          = this.gsubWorkerFactory.GetGsubWorker(type0Font.GetCmapLookup(), gsubData);
+          = this.gsubWorkerFactory.GetGsubWorker(type0Font.CmapLookup, gsubData);
         global::DripSharp.Runtime.JavaCompat.MapPut(this.gsubWorkers,
           (global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)(font!), gsubWorker);
       } else {
         if (global::DripSharp.PdfCarton.PdModel.PDAbstractContentStream.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.PDAbstractContentStream.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("No GSUB data found in font",
-            font.GetName())));
+            font.Name)));
         }
       }
     }
@@ -208,7 +208,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
 
   public virtual void DrawImage(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image,
     float x, float y) {
-    this.DrawImage(image, x, y, (float)(image.GetWidth()), (float)(image.GetHeight()));
+    this.DrawImage(image, x, y, (float)(image.Width), (float)(image.Height));
   }
 
   public virtual void DrawImage(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image,
@@ -241,8 +241,8 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
 
   public virtual void DrawImage(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage inlineImage,
     float x, float y) {
-    this.DrawImage(inlineImage, x, y, (float)(inlineImage.GetWidth()),
-      (float)(inlineImage.GetHeight()));
+    this.DrawImage(inlineImage, x, y, (float)(inlineImage.Width),
+      (float)(inlineImage.Height));
   }
 
   public virtual void DrawImage(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage inlineImage,
@@ -256,13 +256,13 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     sb.Append(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImage);
     sb.Append("\n /W ");
-    sb.Append(inlineImage.GetWidth());
+    sb.Append(inlineImage.Width);
     sb.Append("\n /H ");
-    sb.Append(inlineImage.GetHeight());
+    sb.Append(inlineImage.Height);
     sb.Append("\n /CS ");
     sb.Append('/');
-    sb.Append(inlineImage.GetColorSpace().GetName());
-    global::DripSharp.PdfCarton.Cos.COSArray decodeArray = inlineImage.GetDecode();
+    sb.Append(inlineImage.ColorSpace.Name);
+    global::DripSharp.PdfCarton.Cos.COSArray decodeArray = inlineImage.Decode;
     if (((decodeArray != default!) && (decodeArray.Size() > 0))) {
       sb.Append("\n /D ");
       sb.Append('[');
@@ -272,15 +272,15 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
       }
       sb.Append(']');
     }
-    if (inlineImage.IsStencil()) {
+    if (inlineImage.IsStencil) {
       sb.Append("\n /IM true");
     }
     sb.Append("\n /BPC ");
-    sb.Append(inlineImage.GetBitsPerComponent());
+    sb.Append(inlineImage.BitsPerComponent);
     this.Write(sb.ToString());
     this.WriteLine();
     this.WriteOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImageData);
-    this.WriteBytes(inlineImage.GetData());
+    this.WriteBytes(inlineImage.Data);
     this.WriteLine();
     this.WriteOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.EndInlineImage);
     this.RestoreGraphicsState();
@@ -341,7 +341,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     if ((((colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray)
       || (colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB))
       || (colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceCMYK))) {
-      return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(colorSpace.GetName());
+      return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(colorSpace.Name);
     } else {
       return this.Resources.Add(colorSpace);
     }
@@ -349,7 +349,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
 
   public virtual void SetStrokingColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-      = color.GetColorSpace();
+      = color.ColorSpace;
     if ((global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(this.StrokingColorSpaceStack)
       || (global::DripSharp.Runtime.JavaCompat.DequePeek(this.StrokingColorSpaceStack)
       != colorSpace))) {
@@ -357,11 +357,11 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
       this.WriteOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColorspace);
       this.SetStrokingColorSpaceStack(colorSpace);
     }
-    foreach (float value in color.GetComponents()) {
+    foreach (float value in color.Components) {
       this.WriteOperand(value);
     }
     if ((colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)) {
-      this.WriteOperand(color.GetPatternName());
+      this.WriteOperand(color.PatternName);
     }
     if (((((colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)
       || (colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation))
@@ -422,7 +422,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
 
   public virtual void SetNonStrokingColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-      = color.GetColorSpace();
+      = color.ColorSpace;
     if ((global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(this.NonStrokingColorSpaceStack)
       || (global::DripSharp.Runtime.JavaCompat.DequePeek(this.NonStrokingColorSpaceStack)
       != colorSpace))) {
@@ -430,11 +430,11 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
       this.WriteOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingColorspace);
       this.SetNonStrokingColorSpaceStack(colorSpace);
     }
-    foreach (float value in color.GetComponents()) {
+    foreach (float value in color.Components) {
       this.WriteOperand(value);
     }
     if ((colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)) {
-      this.WriteOperand(color.GetPatternName());
+      this.WriteOperand(color.PatternName);
     }
     if (((((colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)
       || (colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation))
@@ -703,7 +703,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   public virtual void BeginMarkedContent(global::DripSharp.PdfCarton.Cos.COSName tag,
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList propertyList) {
     this.WriteOperand(tag);
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict = propertyList.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary dict = propertyList.COSObject;
     if (((dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid) > unchecked(-1)) && (dict.Size()
       == 1))) {
       this.Write(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<</MCID ",
@@ -886,7 +886,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     global::System.Collections.Generic.IList<int> originalGlyphIds
       = new global::System.Collections.Generic.List<int>(global::DripSharp.Runtime.JavaCompat.StringCodePointCount(word,
       0, word.Length));
-    global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmapLookup = font.GetCmapLookup();
+    global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmapLookup = font.CmapLookup;
     foreach (int codePoint in codePointArray) {
       int glyphId__1736_17 = cmapLookup.GetGlyphId(codePoint);
       if ((glyphId__1736_17 <= 0)) {

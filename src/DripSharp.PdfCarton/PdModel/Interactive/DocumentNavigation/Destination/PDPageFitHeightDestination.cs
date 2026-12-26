@@ -24,32 +24,30 @@ public class PDPageFitHeightDestination
 
   }
 
-  public virtual int GetLeft() {
-    return base.Array.GetInt(2);
-  }
-
-  public virtual void SetLeft(int x) {
-    base.Array.GrowToSize(3);
-    if ((x == unchecked(-1))) {
-      base.Array.Set(2, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
-    } else {
-      base.Array.SetInt(2, x);
+  public virtual int Left {
+    get => base.Array.GetInt(2);
+    set {
+      base.Array.GrowToSize(3);
+      if ((value == unchecked(-1))) {
+        base.Array.Set(2, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
+      } else {
+        base.Array.SetInt(2, value);
+      }
     }
   }
 
-  public virtual bool FitBoundingBox() {
-    return global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitHeightDestination.TypeBounded,
-      base.Array.GetName(1));
-  }
-
-  public virtual void SetFitBoundingBox(bool fitBoundingBox) {
-    base.Array.GrowToSize(3);
-    if (fitBoundingBox) {
-      base.Array.SetName(1,
-        global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitHeightDestination.TypeBounded);
-    } else {
-      base.Array.SetName(1,
-        global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitHeightDestination.Type);
+  public virtual bool FitBoundingBox {
+    get => global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitHeightDestination.TypeBounded,
+        base.Array.GetName(1));
+    set {
+      base.Array.GrowToSize(3);
+      if (value) {
+        base.Array.SetName(1,
+          global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitHeightDestination.TypeBounded);
+      } else {
+        base.Array.SetName(1,
+          global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitHeightDestination.Type);
+      }
     }
   }
 

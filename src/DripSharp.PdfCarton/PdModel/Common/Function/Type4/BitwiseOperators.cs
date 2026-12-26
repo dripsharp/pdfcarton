@@ -14,7 +14,7 @@ internal class BitwiseOperators {
   internal abstract class AbstractLogicalOperator
   : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       object op2 = stack.Pop();
       object op1 = stack.Pop();
       if (((op1 is bool) && (op2 is bool))) {
@@ -58,7 +58,7 @@ internal class BitwiseOperators {
 
   internal class Bitshift : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       int shift = global::DripSharp.Runtime.JavaCompat.Unbox((int?)(stack.Pop()));
       int int1 = global::DripSharp.Runtime.JavaCompat.Unbox((int?)(stack.Pop()));
       if ((shift < 0)) {
@@ -73,14 +73,14 @@ internal class BitwiseOperators {
 
   internal class False : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       stack.Push(false);
     }
   }
 
   internal class Not : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       object op1 = stack.Pop();
       if ((op1 is bool)) {
         bool bool1 = global::DripSharp.Runtime.JavaCompat.Unbox((bool?)op1);
@@ -115,7 +115,7 @@ internal class BitwiseOperators {
 
   internal class True : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       stack.Push(true);
     }
   }

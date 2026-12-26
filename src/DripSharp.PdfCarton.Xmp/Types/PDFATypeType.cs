@@ -12,51 +12,57 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "pdfaType")]
 public class PDFATypeType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Type = "type";
+  public const string TypeKey = "type";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URI", "Simple")]
-  public const string NsUri = "namespaceURI";
+  public const string NsUriKey = "namespaceURI";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Prefix = "prefix";
+  public const string PrefixKey = "prefix";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Description = "description";
+  public const string DescriptionKey = "description";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("PDFAField", "Seq")]
-  public const string Field = "field";
+  public const string FieldKey = "field";
 
   public PDFATypeType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 
   }
 
-  public virtual string GetNamespaceURI() {
-    global::DripSharp.PdfCarton.Xmp.Types.URIType tt
-      = (global::DripSharp.PdfCarton.Xmp.Types.URIType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.NsUri)!);
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual string NamespaceURI {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.URIType tt
+        = (global::DripSharp.PdfCarton.Xmp.Types.URIType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.NsUriKey)!);
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
   }
 
-  public new virtual string GetType() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.Type)!);
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual string Type {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.TypeKey)!);
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
   }
 
-  public virtual string GetPrefixValue() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.Prefix)!);
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual string PrefixValue {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.PrefixKey)!);
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
   }
 
-  public virtual string GetDescription() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.Description)!);
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual string Description {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.DescriptionKey)!);
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetFields() {
-    return this.GetArrayProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.Field);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty Fields => this.GetArrayProperty(global::DripSharp.PdfCarton.Xmp.Types.PDFATypeType.FieldKey);
 
   static PDFATypeType() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType).TypeHandle);

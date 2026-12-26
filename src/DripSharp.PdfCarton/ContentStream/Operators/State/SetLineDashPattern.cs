@@ -52,12 +52,10 @@ public class SetLineDashPattern
         break;
       }
     }
-    this.GetContext().SetLineDashPattern(dashArray, dashPhase);
+    this.Context.SetLineDashPattern(dashArray, dashPhase);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetLineDashpattern;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetLineDashpattern;
 
   static SetLineDashPattern() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

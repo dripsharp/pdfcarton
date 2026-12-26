@@ -35,7 +35,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
 
   public static readonly byte[] Trailer;
 
-  public static readonly byte[] Startxref;
+  public static readonly byte[] StartxrefKeyword;
 
   public static readonly byte[] Obj;
 
@@ -130,16 +130,16 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
 
   public COSWriter(global::System.IO.Stream outputStream,
     global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters compressParameters) {
-    this.SetOutput(outputStream);
-    this.SetStandardOutput(new global::DripSharp.PdfCarton.PdfWriter.COSStandardOutputStream(this.output));
+    this.Output = outputStream;
+    this.StandardOutput = new global::DripSharp.PdfCarton.PdfWriter.COSStandardOutputStream(this.output);
     this.compressParameters = compressParameters;
   }
 
   public COSWriter(global::System.IO.Stream outputStream,
     global::DripSharp.PdfCarton.IO.RandomAccessRead inputData) {
-    this.SetOutput(new global::DripSharp.Runtime.JavaByteArrayOutputStream());
-    this.SetStandardOutput(new global::DripSharp.PdfCarton.PdfWriter.COSStandardOutputStream(this.output,
-      inputData.Length()));
+    this.Output = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
+    this.StandardOutput = new global::DripSharp.PdfCarton.PdfWriter.COSStandardOutputStream(this.output,
+      inputData.Length());
     this.compressParameters
       = global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.NoCompression;
     this.incrementalInput = inputData;
@@ -156,14 +156,12 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     }
   }
 
-  public virtual bool IsCompress() {
-    return ((this.compressParameters != default!) && this.compressParameters.IsCompress());
-  }
+  public virtual bool IsCompress => ((this.compressParameters != default!) && this.compressParameters.IsCompress);
 
   private void PrepareIncrement() {
-    global::DripSharp.PdfCarton.Cos.COSDocument cosDoc = this.pdDocument.GetDocument();
+    global::DripSharp.PdfCarton.Cos.COSDocument cosDoc = this.pdDocument.Document;
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSObjectKey> keySet
-      = global::DripSharp.Runtime.JavaCompat.MapKeySet(cosDoc.GetXrefTable());
+      = global::DripSharp.Runtime.JavaCompat.MapKeySet(cosDoc.XrefTable);
     foreach (global::DripSharp.PdfCarton.Cos.COSObjectKey cosObjectKey in keySet) {
       if ((cosObjectKey != default!)) {
         global::DripSharp.PdfCarton.Cos.COSBase @object
@@ -177,39 +175,28 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   protected internal virtual void AddXRefEntry(global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry entry) {
-    global::DripSharp.Runtime.JavaCompat.Add(this.GetXRefEntries(), entry);
+    global::DripSharp.Runtime.JavaCompat.Add(this.XRefEntries, entry);
   }
 
-  protected internal virtual global::System.IO.Stream GetOutput() {
-    return this.output;
+  protected internal virtual global::System.IO.Stream Output {
+    get => this.output;
+    private set => this.output = value;
   }
 
-  protected internal virtual global::DripSharp.PdfCarton.PdfWriter.COSStandardOutputStream GetStandardOutput() {
-    return this.standardOutput;
+  protected internal virtual global::DripSharp.PdfCarton.PdfWriter.COSStandardOutputStream StandardOutput {
+    get => this.standardOutput;
+    private set => this.standardOutput = value;
   }
 
-  protected internal virtual long GetStartxref() {
-    return this.startxref;
+  protected internal virtual long Startxref {
+    get => this.startxref;
+    set => this.startxref = value;
   }
 
-  protected internal virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry> GetXRefEntries() {
-    return this.xRefEntries;
-  }
-
-  private void SetOutput(global::System.IO.Stream newOutput) {
-    this.output = newOutput;
-  }
-
-  private void SetStandardOutput(global::DripSharp.PdfCarton.PdfWriter.COSStandardOutputStream newStandardOutput) {
-    this.standardOutput = newStandardOutput;
-  }
-
-  protected internal virtual void SetStartxref(long newStartxref) {
-    this.startxref = newStartxref;
-  }
+  protected internal virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry> XRefEntries => this.xRefEntries;
 
   protected internal virtual void DoWriteBody(global::DripSharp.PdfCarton.Cos.COSDocument doc) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = doc.GetTrailer();
+    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = doc.Trailer;
     global::DripSharp.PdfCarton.Cos.COSBase root
       = trailer.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Root);
     global::DripSharp.PdfCarton.Cos.COSBase info
@@ -231,7 +218,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   private void DoWriteBodyCompressed(global::DripSharp.PdfCarton.Cos.COSDocument document) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = document.GetTrailer();
+    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = document.Trailer;
     global::DripSharp.PdfCarton.Cos.COSDictionary encrypt
       = trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Encrypt);
     this.blockAddingObject = true;
@@ -240,22 +227,22 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       global::DripSharp.PdfCarton.PdfWriter.Compress.COSWriterCompressionPool compressionPool
         = new global::DripSharp.PdfCarton.PdfWriter.Compress.COSWriterCompressionPool(this.pdDocument,
         this.compressParameters);
-      foreach (global::DripSharp.PdfCarton.Cos.COSObjectKey key__474_31 in compressionPool.GetObjectStreamObjects()) {
+      foreach (global::DripSharp.PdfCarton.Cos.COSObjectKey key__474_31 in compressionPool.ObjectStreamObjects) {
         global::DripSharp.PdfCarton.Cos.COSBase @object__476_25
           = compressionPool.GetObject(key__474_31);
         this.writtenObjects.Add(@object__476_25);
         global::DripSharp.Runtime.JavaCompat.MapPut(this.objectKeys, @object__476_25, key__474_31);
         global::DripSharp.Runtime.JavaCompat.MapPut(this.keyObject, key__474_31, @object__476_25);
       }
-      foreach (global::DripSharp.PdfCarton.Cos.COSObjectKey key__482_31 in compressionPool.GetTopLevelObjects()) {
+      foreach (global::DripSharp.PdfCarton.Cos.COSObjectKey key__482_31 in compressionPool.TopLevelObjects) {
         global::DripSharp.PdfCarton.Cos.COSBase @object__484_25
           = compressionPool.GetObject(key__482_31);
         this.writtenObjects.Add(@object__484_25);
         global::DripSharp.Runtime.JavaCompat.MapPut(this.objectKeys, @object__484_25, key__482_31);
         global::DripSharp.Runtime.JavaCompat.MapPut(this.keyObject, key__482_31, @object__484_25);
       }
-      this.number = compressionPool.GetHighestXRefObjectNumber();
-      foreach (global::DripSharp.PdfCarton.Cos.COSObjectKey key__490_31 in compressionPool.GetTopLevelObjects()) {
+      this.number = compressionPool.HighestXRefObjectNumber;
+      foreach (global::DripSharp.PdfCarton.Cos.COSObjectKey key__490_31 in compressionPool.TopLevelObjects) {
         this.currentObjectKey = key__490_31;
         this.DoWriteObject(key__490_31, global::DripSharp.Runtime.JavaCompat.MapGet(this.keyObject,
           key__490_31));
@@ -268,7 +255,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
         global::DripSharp.PdfCarton.Cos.COSObject objectStream
           = new global::DripSharp.PdfCarton.Cos.COSObject(stream, objectStreamKey);
         int i = 0;
-        foreach (global::DripSharp.PdfCarton.Cos.COSObjectKey key__508_35 in finalizedObjectStream.GetPreparedKeys()) {
+        foreach (global::DripSharp.PdfCarton.Cos.COSObjectKey key__508_35 in finalizedObjectStream.PreparedKeys) {
           global::DripSharp.PdfCarton.Cos.COSBase @object__510_29
             = compressionPool.GetObject(key__508_35);
           this.AddXRefEntry(new global::DripSharp.PdfCarton.PdfParser.XRef.ObjectStreamXReference(i,
@@ -341,25 +328,25 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       && (((global::DripSharp.PdfCarton.Cos.COSObject)(obj!)).GetObject() == default!)))) {
       return;
     }
-    this.AddXRefEntry(new global::DripSharp.PdfCarton.PdfParser.XRef.NormalXReference(this.GetStandardOutput().GetPos(),
+    this.AddXRefEntry(new global::DripSharp.PdfCarton.PdfParser.XRef.NormalXReference(this.StandardOutput.Pos,
       key, obj));
-    this.GetStandardOutput().Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(key.GetNumber()),
+    this.StandardOutput.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(key.Number),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
-    this.GetStandardOutput().Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(key.GetGeneration()),
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
+    this.StandardOutput.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(key.Generation),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Obj);
-    this.GetStandardOutput().WriteEOL();
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Obj);
+    this.StandardOutput.WriteEOL();
     obj.Accept(this);
-    this.GetStandardOutput().WriteEOL();
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Endobj);
-    this.GetStandardOutput().WriteEOL();
+    this.StandardOutput.WriteEOL();
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Endobj);
+    this.StandardOutput.WriteEOL();
   }
 
   private bool IsNeedToBeUpdated(global::DripSharp.PdfCarton.Cos.COSBase @base) {
     if ((@base is global::DripSharp.PdfCarton.Cos.COSUpdateInfo)) {
-      return (((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(@base!)))).IsNeedToBeUpdated();
+      return (((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(@base!)))).IsNeedToBeUpdated;
     }
     return false;
   }
@@ -371,41 +358,41 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   protected internal virtual void DoWriteHeader(global::DripSharp.PdfCarton.Cos.COSDocument doc) {
-    if (this.IsCompress()) {
-      this.pdDocument.SetVersion(global::System.Math.Max(this.pdDocument.GetVersion(),
-        global::DripSharp.PdfCarton.PdfWriter.Compress.COSWriterCompressionPool.MinimumSupportedVersion));
-      doc.SetVersion(global::System.Math.Max(doc.GetVersion(),
-        global::DripSharp.PdfCarton.PdfWriter.Compress.COSWriterCompressionPool.MinimumSupportedVersion));
+    if (this.IsCompress) {
+      this.pdDocument.Version = global::System.Math.Max(this.pdDocument.Version,
+        global::DripSharp.PdfCarton.PdfWriter.Compress.COSWriterCompressionPool.MinimumSupportedVersion);
+      doc.Version = global::System.Math.Max(doc.Version,
+        global::DripSharp.PdfCarton.PdfWriter.Compress.COSWriterCompressionPool.MinimumSupportedVersion);
     }
     string headerString;
     if ((this.fdfDocument != default!)) {
-      headerString = global::DripSharp.Runtime.JavaCompat.Concat("%FDF-", doc.GetVersion());
+      headerString = global::DripSharp.Runtime.JavaCompat.Concat("%FDF-", doc.Version);
     } else {
-      headerString = global::DripSharp.Runtime.JavaCompat.Concat("%PDF-", doc.GetVersion());
+      headerString = global::DripSharp.Runtime.JavaCompat.Concat("%PDF-", doc.Version);
     }
-    this.GetStandardOutput().Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(headerString,
+    this.StandardOutput.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(headerString,
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
-    this.GetStandardOutput().WriteEOL();
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Comment);
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Garbage);
-    this.GetStandardOutput().WriteEOL();
+    this.StandardOutput.WriteEOL();
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Comment);
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Garbage);
+    this.StandardOutput.WriteEOL();
   }
 
   protected internal virtual void DoWriteTrailer(global::DripSharp.PdfCarton.Cos.COSDocument doc) {
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Trailer);
-    this.GetStandardOutput().WriteEOL();
-    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = doc.GetTrailer();
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Trailer);
+    this.StandardOutput.WriteEOL();
+    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = doc.Trailer;
     if (!(this.incrementalUpdate)) {
-      global::DripSharp.Runtime.JavaCompat.SortList(this.GetXRefEntries());
+      global::DripSharp.Runtime.JavaCompat.SortList(this.XRefEntries);
       global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry lastEntry
-        = global::DripSharp.Runtime.JavaCompat.ListGet(this.GetXRefEntries(),
-        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.GetXRefEntries())
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.XRefEntries,
+        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.XRefEntries)
         - 1)));
       trailer.SetLong(global::DripSharp.PdfCarton.Cos.COSName.Size,
-        unchecked((lastEntry.GetReferencedKey().GetNumber() + 1)));
+        unchecked((lastEntry.ReferencedKey.Number + 1)));
       trailer.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Prev);
     }
-    if (!(doc.IsXRefStream())) {
+    if (!(doc.IsXRefStream)) {
       trailer.SetLong(global::DripSharp.PdfCarton.Cos.COSName.Size, unchecked((this.number + 1)));
       trailer.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.XrefStm);
     }
@@ -413,32 +400,32 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     global::DripSharp.PdfCarton.Cos.COSArray idArray
       = trailer.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Id);
     if ((idArray != default!)) {
-      idArray.SetDirect(true);
+      idArray.IsDirect = true;
     }
     trailer.Accept(this);
   }
 
   private void DoWriteXRefInc(global::DripSharp.PdfCarton.Cos.COSDocument doc) {
-    if ((!(doc.IsXRefStream()) || (doc.HasHybridXRef() && this.incrementalUpdate))) {
-      global::DripSharp.PdfCarton.Cos.COSDictionary trailer__720_27 = doc.GetTrailer();
-      trailer__720_27.SetLong(global::DripSharp.PdfCarton.Cos.COSName.Prev, doc.GetStartXref());
+    if ((!(doc.IsXRefStream) || (doc.HasHybridXRef && this.incrementalUpdate))) {
+      global::DripSharp.PdfCarton.Cos.COSDictionary trailer__720_27 = doc.Trailer;
+      trailer__720_27.SetLong(global::DripSharp.PdfCarton.Cos.COSName.Prev, doc.StartXref);
       this.DoWriteXRefTable();
       this.DoWriteTrailer(doc);
     } else {
       global::DripSharp.PdfCarton.PdfParser.PDFXRefStream pdfxRefStream
         = new global::DripSharp.PdfCarton.PdfParser.PDFXRefStream(doc);
-      global::DripSharp.Runtime.JavaCompat.ForEach(this.GetXRefEntries(), pdfxRefStream.AddEntry);
-      global::DripSharp.PdfCarton.Cos.COSDictionary trailer__737_27 = doc.GetTrailer();
+      global::DripSharp.Runtime.JavaCompat.ForEach(this.XRefEntries, pdfxRefStream.AddEntry);
+      global::DripSharp.PdfCarton.Cos.COSDictionary trailer__737_27 = doc.Trailer;
       if (this.incrementalUpdate) {
-        trailer__737_27.SetLong(global::DripSharp.PdfCarton.Cos.COSName.Prev, doc.GetStartXref());
+        trailer__737_27.SetLong(global::DripSharp.PdfCarton.Cos.COSName.Prev, doc.StartXref);
       } else {
         trailer__737_27.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Prev);
       }
       pdfxRefStream.AddTrailerInfo(trailer__737_27);
       global::DripSharp.PdfCarton.Cos.COSObjectKey xrefStreamKey
         = new global::DripSharp.PdfCarton.Cos.COSObjectKey(++(this.number), 0);
-      long xrefStreamOffset = this.GetStandardOutput().GetPos();
-      this.SetStartxref(xrefStreamOffset);
+      long xrefStreamOffset = this.StandardOutput.Pos;
+      this.Startxref = xrefStreamOffset;
       pdfxRefStream.AddEntry(new global::DripSharp.PdfCarton.PdfParser.XRef.NormalXReference(xrefStreamOffset,
         xrefStreamKey, (global::DripSharp.PdfCarton.Cos.COSBase)default!));
       pdfxRefStream.SetSize(unchecked((this.number + 1)));
@@ -454,12 +441,12 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       this.AddXRefEntry(global::DripSharp.PdfCarton.PdfParser.XRef.FreeXReference.NullEntry);
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry> tmpXRefEntries
-      = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.StreamSorted(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(this.GetXRefEntries()),
+      = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.StreamSorted(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(this.XRefEntries),
       (e) => ((e is global::DripSharp.PdfCarton.PdfParser.XRef.NormalXReference)
       || (e is global::DripSharp.PdfCarton.PdfParser.XRef.FreeXReference)))));
-    this.SetStartxref(this.GetStandardOutput().GetPos());
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Xref);
-    this.GetStandardOutput().WriteEOL();
+    this.Startxref = this.StandardOutput.Pos;
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Xref);
+    this.StandardOutput.WriteEOL();
     long[] xRefRanges = this.GetXRefRanges(tmpXRefEntries);
     int xRefLength = xRefRanges.Length;
     int x = 0;
@@ -479,7 +466,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
 
   private void FillGapsWithFreeEntries() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdfParser.XRef.NormalXReference> normalXReferences
-      = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.StreamSorted(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(this.GetXRefEntries()),
+      = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.StreamSorted(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(this.XRefEntries),
       (value0)
       => typeof(global::DripSharp.PdfCarton.PdfParser.XRef.NormalXReference).IsInstanceOfType(value0)),
       (value0)
@@ -489,7 +476,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     global::System.Collections.Generic.IList<long> freeNumbers
       = new global::System.Collections.Generic.List<long>();
     foreach (global::DripSharp.PdfCarton.PdfParser.XRef.NormalXReference entry in normalXReferences) {
-      long nr = entry.GetReferencedKey().GetNumber();
+      long nr = entry.ReferencedKey.Number;
       if ((nr != last)) {
         for (long i__826_27 = last; (i__826_27 < nr); i__826_27++) {
           global::DripSharp.Runtime.JavaCompat.Add(freeNumbers, i__826_27);
@@ -539,7 +526,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     long inLength = this.incrementalInput.Length();
     long beforeLength = this.signatureOffset;
     long afterOffset = unchecked((this.signatureOffset + this.signatureLength));
-    long afterLength = unchecked((unchecked((this.GetStandardOutput().GetPos() - unchecked((inLength
+    long afterLength = unchecked((unchecked((this.StandardOutput.Pos - unchecked((inLength
       + this.signatureLength)))) - unchecked((this.signatureOffset - inLength))));
     string byteRange
       = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("0 ",
@@ -611,29 +598,29 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   private void WriteXrefRange(long x, long y) {
-    this.GetStandardOutput().Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(x),
+    this.StandardOutput.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(x),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
-    this.GetStandardOutput().Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(y),
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
+    this.StandardOutput.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(y),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
-    this.GetStandardOutput().WriteEOL();
+    this.StandardOutput.WriteEOL();
   }
 
   private void WriteXrefEntry(global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry entry) {
     string offset
-      = global::DripSharp.PdfCarton.PdfWriter.COSWriter.formatXrefOffset.Format(entry.GetSecondColumnValue());
+      = global::DripSharp.PdfCarton.PdfWriter.COSWriter.formatXrefOffset.Format(entry.SecondColumnValue);
     string generation
-      = global::DripSharp.PdfCarton.PdfWriter.COSWriter.formatXrefGeneration.Format(entry.GetThirdColumnValue());
-    this.GetStandardOutput().Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(offset,
+      = global::DripSharp.PdfCarton.PdfWriter.COSWriter.formatXrefGeneration.Format(entry.ThirdColumnValue);
+    this.StandardOutput.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(offset,
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
-    this.GetStandardOutput().Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(generation,
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
+    this.StandardOutput.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(generation,
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
-    this.GetStandardOutput().Write(((entry is global::DripSharp.PdfCarton.PdfParser.XRef.FreeXReference)
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
+    this.StandardOutput.Write(((entry is global::DripSharp.PdfCarton.PdfParser.XRef.FreeXReference)
       ? global::DripSharp.PdfCarton.PdfWriter.COSWriter.XrefFree
       : global::DripSharp.PdfCarton.PdfWriter.COSWriter.XrefUsed));
-    this.GetStandardOutput().WriteCRLF();
+    this.StandardOutput.WriteCRLF();
   }
 
   protected internal virtual long[] GetXRefRanges(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry> xRefEntriesList) {
@@ -642,7 +629,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     global::System.Collections.Generic.IList<long> list
       = new global::System.Collections.Generic.List<long>();
     foreach (global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry entry in xRefEntriesList) {
-      long nr = entry.GetReferencedKey().GetNumber();
+      long nr = entry.ReferencedKey.Number;
       if ((nr == unchecked((last + 1)))) {
         ++count;
         last = nr;
@@ -667,7 +654,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   private global::DripSharp.PdfCarton.Cos.COSObjectKey GetObjectKey(global::DripSharp.PdfCarton.Cos.COSBase obj) {
-    global::DripSharp.PdfCarton.Cos.COSObjectKey key = obj.GetKey();
+    global::DripSharp.PdfCarton.Cos.COSObjectKey key = obj.Key;
     global::DripSharp.PdfCarton.Cos.COSBase actual;
     if ((obj is global::DripSharp.PdfCarton.Cos.COSObject)) {
       actual = ((global::DripSharp.PdfCarton.Cos.COSObject)(obj!)).GetObject();
@@ -686,9 +673,9 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       => new global::DripSharp.PdfCarton.Cos.COSObjectKey(++(this.number), 0));
     if (((key == default!) || ((actualKey != default!) && !(key.Equals(actualKey))))) {
       key = actualKey;
-      actual.SetKey(actualKey);
+      actual.Key = actualKey;
       if ((obj is global::DripSharp.PdfCarton.Cos.COSObject)) {
-        obj.SetKey(key);
+        obj.Key = key;
         global::DripSharp.Runtime.JavaCompat.MapPut(this.objectKeys, obj, key);
       }
     }
@@ -698,9 +685,9 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   public virtual void VisitFromArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     int count = 0;
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.ArrayOpen);
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.ArrayOpen);
     for (global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Cos.COSBase> i
-      = array.Iterator(); i.HasNext(); ) {
+      = array.Iterator(); i.HasNext; ) {
       global::DripSharp.PdfCarton.Cos.COSBase current = i.Next()!;
       if ((current is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
         this.WriteDictionary((global::DripSharp.PdfCarton.Cos.COSDictionary)(current!));
@@ -721,20 +708,20 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
         }
       }
       count++;
-      if (i.HasNext()) {
+      if (i.HasNext) {
         if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(count, 10) == 0)) {
-          this.GetStandardOutput().WriteEOL();
+          this.StandardOutput.WriteEOL();
         } else {
-          this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
+          this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
         }
       }
     }
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.ArrayClose);
-    this.GetStandardOutput().WriteEOL();
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.ArrayClose);
+    this.StandardOutput.WriteEOL();
   }
 
   private void WriteArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
-    if (array.IsDirect()) {
+    if (array.IsDirect) {
       this.VisitFromArray(array);
     } else {
       this.AddObjectToWrite(array);
@@ -743,7 +730,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   private void WriteDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
-    if (dictionary.IsDirect()) {
+    if (dictionary.IsDirect) {
       this.VisitFromDictionary(dictionary);
     } else {
       this.AddObjectToWrite(dictionary);
@@ -752,20 +739,20 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   public virtual void VisitFromBoolean(global::DripSharp.PdfCarton.Cos.COSBoolean obj) {
-    obj.WritePDF(this.GetStandardOutput());
+    obj.WritePDF(this.StandardOutput);
   }
 
   public virtual void VisitFromDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary obj) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     this.DetectPossibleSignature(obj);
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.DictOpen);
-    this.GetStandardOutput().WriteEOL();
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.DictOpen);
+    this.StandardOutput.WriteEOL();
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
       global::DripSharp.PdfCarton.Cos.COSBase> entry in obj.EntrySet()) {
       global::DripSharp.PdfCarton.Cos.COSBase value = entry.Value;
       if ((value != default!)) {
         entry.Key.Accept(this);
-        this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
+        this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
         if ((value is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
           global::DripSharp.PdfCarton.Cos.COSDictionary dict
             = (global::DripSharp.PdfCarton.Cos.COSDictionary)(value!);
@@ -774,12 +761,12 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
               = dict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Xobject);
             if (((item != default!)
               && !(global::DripSharp.PdfCarton.Cos.COSName.Xobject.Equals(entry.Key)))) {
-              item.SetDirect(true);
+              item.IsDirect = true;
             }
             item = dict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Resources);
             if (((item != default!)
               && !(global::DripSharp.PdfCarton.Cos.COSName.Resources.Equals(entry.Key)))) {
-              item.SetDirect(true);
+              item.IsDirect = true;
             }
           }
           this.WriteDictionary(dict);
@@ -790,17 +777,17 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
           } else {
             if ((this.reachedSignature
               && global::DripSharp.PdfCarton.Cos.COSName.Contents.Equals(entry.Key))) {
-              this.signatureOffset = this.GetStandardOutput().GetPos();
+              this.signatureOffset = this.StandardOutput.Pos;
               value.Accept(this);
-              this.signatureLength = unchecked((this.GetStandardOutput().GetPos()
+              this.signatureLength = unchecked((this.StandardOutput.Pos
                 - this.signatureOffset));
             } else {
               if ((this.reachedSignature
                 && global::DripSharp.PdfCarton.Cos.COSName.Byterange.Equals(entry.Key))) {
                 this.byteRangeArray = (global::DripSharp.PdfCarton.Cos.COSArray)(entry.Value!);
-                this.byteRangeOffset = unchecked((this.GetStandardOutput().GetPos() + 1));
+                this.byteRangeOffset = unchecked((this.StandardOutput.Pos + 1));
                 value.Accept(this);
-                this.byteRangeLength = unchecked((unchecked((this.GetStandardOutput().GetPos() - 1))
+                this.byteRangeLength = unchecked((unchecked((this.StandardOutput.Pos - 1))
                   - this.byteRangeOffset));
                 this.reachedSignature = false;
               } else {
@@ -813,11 +800,11 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
             }
           }
         }
-        this.GetStandardOutput().WriteEOL();
+        this.StandardOutput.WriteEOL();
       } else {}
     }
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.DictClose);
-    this.GetStandardOutput().WriteEOL();
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.DictClose);
+    this.StandardOutput.WriteEOL();
   }
 
   private void DetectPossibleSignature(global::DripSharp.PdfCarton.Cos.COSDictionary obj) {
@@ -836,7 +823,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
               if (global::DripSharp.PdfCarton.PdfWriter.COSWriter.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdfWriter.COSWriter.LOG,
                   global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("reachedSignature at offset ",
-                  this.GetStandardOutput().GetPos()), ", byteRange: "), byteRange),
+                  this.StandardOutput.Pos), ", byteRange: "), byteRange),
                   ", input length: "), this.incrementalInput.Length())));
               }
               this.reachedSignature = true;
@@ -851,26 +838,26 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     if (!(this.incrementalUpdate)) {
       this.DoWriteHeader(doc);
     } else {
-      this.GetStandardOutput().WriteCRLF();
+      this.StandardOutput.WriteCRLF();
     }
-    if (this.IsCompress()) {
+    if (this.IsCompress) {
       this.DoWriteBodyCompressed(doc);
     } else {
       this.DoWriteBody(doc);
     }
-    if ((this.incrementalUpdate || doc.IsXRefStream())) {
+    if ((this.incrementalUpdate || doc.IsXRefStream)) {
       this.DoWriteXRefInc(doc);
     } else {
       this.DoWriteXRefTable();
       this.DoWriteTrailer(doc);
     }
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Startxref);
-    this.GetStandardOutput().WriteEOL();
-    this.GetStandardOutput().Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.GetStartxref()),
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.StartxrefKeyword);
+    this.StandardOutput.WriteEOL();
+    this.StandardOutput.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.Startxref),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
-    this.GetStandardOutput().WriteEOL();
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Eof);
-    this.GetStandardOutput().WriteEOL();
+    this.StandardOutput.WriteEOL();
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Eof);
+    this.StandardOutput.WriteEOL();
     if (this.incrementalUpdate) {
       if (((this.signatureOffset == 0) || (this.byteRangeOffset == 0))) {
         this.DoWriteIncrement();
@@ -881,49 +868,49 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   public virtual void VisitFromFloat(global::DripSharp.PdfCarton.Cos.COSFloat obj) {
-    obj.WritePDF(this.GetStandardOutput());
+    obj.WritePDF(this.StandardOutput);
   }
 
   public virtual void VisitFromInt(global::DripSharp.PdfCarton.Cos.COSInteger obj) {
-    obj.WritePDF(this.GetStandardOutput());
+    obj.WritePDF(this.StandardOutput);
   }
 
   public virtual void VisitFromName(global::DripSharp.PdfCarton.Cos.COSName obj) {
-    obj.WritePDF(this.GetStandardOutput());
+    obj.WritePDF(this.StandardOutput);
   }
 
   public virtual void VisitFromNull(global::DripSharp.PdfCarton.Cos.COSNull obj) {
-    obj.WritePDF(this.GetStandardOutput());
+    obj.WritePDF(this.StandardOutput);
   }
 
   public virtual void WriteReference(global::DripSharp.PdfCarton.Cos.COSBase obj) {
     global::DripSharp.PdfCarton.Cos.COSObjectKey key = this.GetObjectKey(obj);
-    this.GetStandardOutput().Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(key.GetNumber()),
+    this.StandardOutput.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(key.Number),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
-    this.GetStandardOutput().Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(key.GetGeneration()),
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
+    this.StandardOutput.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(key.Generation),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
-    this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Reference);
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
+    this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Reference);
   }
 
   public virtual void VisitFromStream(global::DripSharp.PdfCarton.Cos.COSStream obj) {
     if (this.willEncrypt) {
-      this.pdDocument.GetEncryption().GetSecurityHandler().EncryptStream(obj,
-        this.currentObjectKey.GetNumber(), this.currentObjectKey.GetGeneration());
+      this.pdDocument.Encryption.SecurityHandler.EncryptStream(obj,
+        this.currentObjectKey.Number, this.currentObjectKey.Generation);
     }
     global::System.IO.Stream input = default!;
     try {
       this.VisitFromDictionary(obj);
-      this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Stream);
-      this.GetStandardOutput().WriteCRLF();
-      if (obj.HasData()) {
+      this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Stream);
+      this.StandardOutput.WriteCRLF();
+      if (obj.HasData) {
         input = obj.CreateRawInputStream();
-        global::DripSharp.PdfCarton.IO.IOUtils.Copy(input!, this.GetStandardOutput());
+        global::DripSharp.PdfCarton.IO.IOUtils.Copy(input!, this.StandardOutput);
       }
-      this.GetStandardOutput().WriteCRLF();
-      this.GetStandardOutput().Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Endstream);
-      this.GetStandardOutput().WriteEOL();
+      this.StandardOutput.WriteCRLF();
+      this.StandardOutput.Write(global::DripSharp.PdfCarton.PdfWriter.COSWriter.Endstream);
+      this.StandardOutput.WriteEOL();
     } finally {
       if ((input! != default!)) {
         input!.Dispose();
@@ -933,10 +920,10 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
 
   public virtual void VisitFromString(global::DripSharp.PdfCarton.Cos.COSString obj) {
     if (this.willEncrypt) {
-      this.pdDocument.GetEncryption().GetSecurityHandler().EncryptString(obj,
-        this.currentObjectKey.GetNumber(), this.currentObjectKey.GetGeneration());
+      this.pdDocument.Encryption.SecurityHandler.EncryptString(obj,
+        this.currentObjectKey.Number, this.currentObjectKey.Generation);
     }
-    global::DripSharp.PdfCarton.PdfWriter.COSWriter.WriteString(obj, this.GetStandardOutput());
+    global::DripSharp.PdfCarton.PdfWriter.COSWriter.WriteString(obj, this.StandardOutput);
   }
 
   public virtual void Write(global::DripSharp.PdfCarton.Cos.COSDocument doc) {
@@ -953,8 +940,8 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   public virtual void Write(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.SignatureInterface signInterface) {
     this.pdDocument = doc;
-    global::DripSharp.PdfCarton.Cos.COSDocument cosDoc = this.pdDocument.GetDocument();
-    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = cosDoc.GetTrailer();
+    global::DripSharp.PdfCarton.Cos.COSDocument cosDoc = this.pdDocument.Document;
+    global::DripSharp.PdfCarton.Cos.COSDictionary trailer = cosDoc.Trailer;
     if (this.incrementalUpdate) {
       global::DripSharp.Runtime.JavaCompat.ForEach(((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(trailer)).ToIncrement().Exclude(trailer),
         (@base) => {
@@ -967,21 +954,21 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
         });
     }
     this.signatureInterface = signInterface;
-    this.number = this.pdDocument.GetDocument().GetHighestXRefObjectNumber();
+    this.number = this.pdDocument.Document.HighestXRefObjectNumber;
     if (this.incrementalUpdate) {
       this.PrepareIncrement();
     }
-    long idTime = ((this.pdDocument.GetDocumentId() == default!)
+    long idTime = ((this.pdDocument.DocumentId == default!)
       ? global::System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
-      : global::DripSharp.Runtime.JavaCompat.Unbox(this.pdDocument.GetDocumentId()));
-    if (doc.IsAllSecurityToBeRemoved()) {
+      : global::DripSharp.Runtime.JavaCompat.Unbox(this.pdDocument.DocumentId));
+    if (doc.IsAllSecurityToBeRemoved) {
       this.willEncrypt = false;
       trailer.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Encrypt);
     } else {
-      if ((this.pdDocument.GetEncryption() != default!)) {
+      if ((this.pdDocument.Encryption != default!)) {
         if (!(this.incrementalUpdate)) {
-          var securityHandler = this.pdDocument.GetEncryption().GetSecurityHandler();
-          if (!(securityHandler.HasProtectionPolicy())) {
+          var securityHandler = this.pdDocument.Encryption.SecurityHandler;
+          if (!(securityHandler.HasProtectionPolicy)) {
             throw new global::System.InvalidOperationException(global::DripSharp.Runtime.JavaCompat.Concat("PDF contains an encryption dictionary, please remove it with ",
               "setAllSecurityToBeRemoved() or set a protection policy with protect()"));
           }
@@ -1016,7 +1003,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       global::DripSharp.PdfCarton.Cos.COSDictionary info
         = trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Info);
       if ((info != default!)) {
-        foreach (global::DripSharp.PdfCarton.Cos.COSBase cosBase in info.GetValues()) {
+        foreach (global::DripSharp.PdfCarton.Cos.COSBase cosBase in info.Values) {
           sha256.Update(global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(cosBase),
             global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
         }
@@ -1033,15 +1020,15 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     }
     cosDoc.Accept(this);
     if (!(this.incrementalUpdate)) {
-      cosDoc.SetHighestXRefObjectNumber(this.number);
+      cosDoc.HighestXRefObjectNumber = this.number;
     }
   }
 
   public virtual void Write(global::DripSharp.PdfCarton.PdModel.Fdf.FDFDocument doc) {
     this.fdfDocument = doc;
-    global::DripSharp.PdfCarton.Cos.COSDocument cosDoc = this.fdfDocument.GetDocument();
+    global::DripSharp.PdfCarton.Cos.COSDocument cosDoc = this.fdfDocument.Document;
     if (this.incrementalUpdate) {
-      global::DripSharp.PdfCarton.Cos.COSDictionary trailer = cosDoc.GetTrailer();
+      global::DripSharp.PdfCarton.Cos.COSDictionary trailer = cosDoc.Trailer;
       global::DripSharp.Runtime.JavaCompat.ForEach(((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(trailer)).ToIncrement().Exclude(trailer),
         this.QueueObject);
     }
@@ -1052,7 +1039,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   public static void WriteString(global::DripSharp.PdfCarton.Cos.COSString @string,
     global::System.IO.Stream output) {
     global::DripSharp.PdfCarton.PdfWriter.COSWriter.WriteString(@string.GetBytes(),
-      @string.GetForceHexForm(), output);
+      @string.ForceHexForm, output);
   }
 
   public static void WriteString(byte[] bytes, global::System.IO.Stream output) {
@@ -1120,7 +1107,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     Trailer = global::DripSharp.Runtime.JavaCompat.StringGetBytes("trailer",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-    Startxref = global::DripSharp.Runtime.JavaCompat.StringGetBytes("startxref",
+    StartxrefKeyword = global::DripSharp.Runtime.JavaCompat.StringGetBytes("startxref",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
     Obj = global::DripSharp.Runtime.JavaCompat.StringGetBytes("obj",
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);

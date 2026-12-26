@@ -41,7 +41,7 @@ public class PDAnnotationRubberStamp
   public const string SubType = "Stamp";
 
   public PDAnnotationRubberStamp() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationRubberStamp.SubType);
   }
 
@@ -50,13 +50,10 @@ public class PDAnnotationRubberStamp
 
   }
 
-  public virtual void SetName(string name) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, name);
-  }
-
-  public virtual string GetName() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationRubberStamp.NameDraft);
+  public virtual string Name {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationRubberStamp.NameDraft);
+    set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, value);
   }
 
   static PDAnnotationRubberStamp() {

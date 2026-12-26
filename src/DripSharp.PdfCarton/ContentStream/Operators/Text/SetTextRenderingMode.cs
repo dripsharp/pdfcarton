@@ -35,12 +35,10 @@ public class SetTextRenderingMode
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode renderingMode
       = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.FromInt(val);
-    this.GetContext().GetGraphicsState().GetTextState().SetRenderingMode(renderingMode);
+    this.Context.GraphicsState.TextState.RenderingMode = renderingMode;
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextRenderingmode;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextRenderingmode;
 
   static SetTextRenderingMode() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

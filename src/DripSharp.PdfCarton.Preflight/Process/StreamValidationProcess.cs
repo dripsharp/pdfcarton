@@ -11,9 +11,9 @@ namespace DripSharp.PdfCarton.Preflight.Process;
 public class StreamValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.Cos.COSDocument cosDocument = ctx.GetDocument().GetDocument();
+    global::DripSharp.PdfCarton.Cos.COSDocument cosDocument = ctx.Document.Document;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> objectKeys
-      = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.StreamSorted(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(global::DripSharp.Runtime.JavaCompat.MapEntrySet(cosDocument.GetXrefTable())),
+      = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.StreamSorted(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(global::DripSharp.Runtime.JavaCompat.MapEntrySet(cosDocument.XrefTable)),
       (e) => (e.Value > 0L)),
       global::DripSharp.Runtime.JavaCompat.ComparatorComparing<global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSObjectKey,
       long>, long>((value0) => value0.Value)), (value0) => value0.Key));
@@ -47,7 +47,7 @@ public class StreamValidationProcess
       }
     } else {
       if ((bFilter is global::DripSharp.PdfCarton.Cos.COSName)) {
-        string fName = ((global::DripSharp.PdfCarton.Cos.COSName)(bFilter!)).GetName();
+        string fName = ((global::DripSharp.PdfCarton.Cos.COSName)(bFilter!)).Value;
         global::DripSharp.PdfCarton.Preflight.Utils.FilterHelper.IsAuthorizedFilter(context, fName);
       } else {
         if ((bFilter != default!)) {

@@ -24,26 +24,26 @@ public class PublicKeyDecryptionMaterial
     this.password = pwd;
   }
 
-  public virtual global::System.Security.Cryptography.X509Certificates.X509Certificate2 GetCertificate() {
-    if ((global::DripSharp.PdfCarton.Cryptography.CryptoHelpers.KeyStoreSize(this.keyStore) == 1)) {
-      global::DripSharp.Runtime.JavaIterator<string> aliases
-        = global::DripSharp.PdfCarton.Cryptography.CryptoHelpers.KeyStoreAliases(this.keyStore);
-      string keyStoreAlias = aliases.Next();
-      return (global::System.Security.Cryptography.X509Certificates.X509Certificate2)(global::DripSharp.PdfCarton.Cryptography.CryptoHelpers.KeyStoreGetCertificate(this.keyStore,
-        keyStoreAlias)!);
-    } else {
-      if (global::DripSharp.PdfCarton.Cryptography.CryptoHelpers.KeyStoreContainsAlias(this.keyStore,
-        this.alias)) {
+  public virtual global::System.Security.Cryptography.X509Certificates.X509Certificate2 Certificate {
+    get {
+      if ((global::DripSharp.PdfCarton.Cryptography.CryptoHelpers.KeyStoreSize(this.keyStore) == 1)) {
+        global::DripSharp.Runtime.JavaIterator<string> aliases
+          = global::DripSharp.PdfCarton.Cryptography.CryptoHelpers.KeyStoreAliases(this.keyStore);
+        string keyStoreAlias = aliases.Next();
         return (global::System.Security.Cryptography.X509Certificates.X509Certificate2)(global::DripSharp.PdfCarton.Cryptography.CryptoHelpers.KeyStoreGetCertificate(this.keyStore,
-          this.alias)!);
+          keyStoreAlias)!);
+      } else {
+        if (global::DripSharp.PdfCarton.Cryptography.CryptoHelpers.KeyStoreContainsAlias(this.keyStore,
+          this.alias)) {
+          return (global::System.Security.Cryptography.X509Certificates.X509Certificate2)(global::DripSharp.PdfCarton.Cryptography.CryptoHelpers.KeyStoreGetCertificate(this.keyStore,
+            this.alias)!);
+        }
+        throw new global::System.Security.Cryptography.CryptographicException("the keystore does not contain the given alias");
       }
-      throw new global::System.Security.Cryptography.CryptographicException("the keystore does not contain the given alias");
     }
   }
 
-  public virtual string GetPassword() {
-    return this.password;
-  }
+  public virtual string Password => this.password;
 
   public virtual object GetPrivateKey() {
     try {

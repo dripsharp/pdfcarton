@@ -19,14 +19,12 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
 
   private global::DripSharp.PdfCarton.Preflight.ValidationResult validationResult = null!;
 
-  internal PreflightParser(global::DripSharp.Runtime.JavaFile file)
+  public PreflightParser(global::System.IO.FileInfo file)
   : base(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file)) {
     this.format = default!;
     this.config = default!;
   }
 
-  public PreflightParser(global::System.IO.FileInfo file)
-  : this(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file)) {}
 
   public PreflightParser(global::DripSharp.PdfCarton.IO.RandomAccessRead rar) : base(rar) {
     this.format = default!;
@@ -69,11 +67,11 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
     }
     global::DripSharp.PdfCarton.Preflight.PreflightContext context
       = new global::DripSharp.PdfCarton.Preflight.PreflightContext();
-    context.SetDocument(this.preflightDocument);
-    this.preflightDocument.SetContext(context);
-    context.SetXrefTrailerResolver(base.XrefTrailerResolver);
-    context.SetFileLen(base.FileLen);
-    this.preflightDocument.AddValidationErrors(this.validationResult.GetErrorsList());
+    context.Document = this.preflightDocument;
+    this.preflightDocument.Context = context;
+    context.XrefTrailerResolver = base.XrefTrailerResolver;
+    context.FileLen = base.FileLen;
+    this.preflightDocument.AddValidationErrors(this.validationResult.ErrorsList);
     return pdDocument!;
   }
 
@@ -87,7 +85,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
   protected internal override void InitialParse() {
     base.InitialParse();
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSObjectKey> objectKeys
-      = global::DripSharp.Runtime.JavaCompat.MapKeySet(base.Document.GetXrefTable());
+      = global::DripSharp.Runtime.JavaCompat.MapKeySet(base.Document.XrefTable);
     global::DripSharp.Runtime.JavaCompat.ForEach(objectKeys, (key)
       => base.Document.GetObjectFromPool(key).GetObject());
   }
@@ -153,7 +151,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
     while (true) {
       long currObjID;
       int count;
-      long offset = base.Source.GetPosition();
+      long offset = base.Source.Position;
       string line = this.ReadLine();
       global::DripSharp.Runtime.JavaRegexMatcher matcher
         = global::DripSharp.Runtime.JavaCompat.RegexMatcher(pattern, line);
@@ -163,14 +161,14 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
       } else {
         this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxCrossRef,
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Cross reference subsection header is invalid: '",
-          line), "' at position "), base.Source.GetPosition())));
+          line), "' at position "), base.Source.Position)));
         base.Source.Seek(offset);
         currObjID = this.ReadObjectNumber();
         count = this.ReadInt();
       }
       this.SkipSpaces();
       for (int i = 0; (i < count); i++) {
-        if ((base.Source.IsEOF()
+        if ((base.Source.IsEOF
           || this.IsEndOfName(unchecked((char)(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek()))))) {
           break;
         }
@@ -230,9 +228,9 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
     if (!global::DripSharp.Runtime.JavaCompat.Equals(streamV, "stream")) {
       this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxStreamDelimiter,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expected 'stream' keyword but found '",
-        streamV), "' at offset "), base.Source.GetPosition())));
+        streamV), "' at offset "), base.Source.Position)));
     }
-    long startOffset = base.Source.GetPosition();
+    long startOffset = base.Source.Position;
     int nextChar = base.Source.Read();
     if (((nextChar == (int)(global::DripSharp.PdfCarton.PdfParser.BaseParser.AsciiCr))
       && (((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek()
@@ -244,17 +242,17 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
       } else {
         this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxStreamDelimiter,
           global::DripSharp.Runtime.JavaCompat.Concat("Expected 'EOL' after the stream keyword at offset ",
-          base.Source.GetPosition())));
+          base.Source.Position)));
       }
     }
-    base.Source.Seek(unchecked((base.Source.GetPosition() - 7)));
+    base.Source.Seek(unchecked((base.Source.Position - 7)));
     return startOffset;
   }
 
   private void CheckEndstreamKeyWord(global::DripSharp.PdfCarton.Cos.COSDictionary dic,
     long startOffset) {
-    base.Source.Seek(unchecked((base.Source.GetPosition() - 10)));
-    long endOffset = base.Source.GetPosition();
+    base.Source.Seek(unchecked((base.Source.Position - 10)));
+    long endOffset = base.Source.Position;
     int nextChar = base.Source.Read();
     bool eolFound = false;
     bool crlfFound = false;
@@ -272,7 +270,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
     if (!eolFound) {
       this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxStreamDelimiter,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expected 'EOL' before the endstream keyword at offset ",
-        base.Source.GetPosition()), " but found '"),
+        base.Source.Position), " but found '"),
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek()), "'")));
       addStreamLengthErrorMessage = true;
     }
@@ -280,7 +278,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
     if (!global::DripSharp.Runtime.JavaCompat.Equals(endstreamV, "endstream")) {
       this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxStreamDelimiter,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expected 'endstream' keyword at offset ",
-        base.Source.GetPosition()), " but found '"), endstreamV), "'")));
+        base.Source.Position), " but found '"), endstreamV), "'")));
       addStreamLengthErrorMessage = true;
     }
     int length = dic.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length);
@@ -324,16 +322,16 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
   protected internal override global::DripSharp.PdfCarton.Cos.COSName ParseCOSName() {
     global::DripSharp.PdfCarton.Cos.COSName result = base.ParseCOSName();
     if (((result != default!)
-      && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(result.GetName(),
+      && (global::DripSharp.Runtime.JavaCompat.StringGetBytes(result.Value,
       global::System.Text.Encoding.UTF8).Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNameSize))) {
       this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNameTooLong,
-        global::DripSharp.Runtime.JavaCompat.Concat("Name too long: ", result.GetName())));
+        global::DripSharp.Runtime.JavaCompat.Concat("Name too long: ", result.Value)));
     }
     return result;
   }
 
   protected internal override global::DripSharp.PdfCarton.Cos.COSString ParseCOSString() {
-    long offset = base.Source.GetPosition();
+    long offset = base.Source.Position;
     char nextChar = unchecked((char)(unchecked((char)(base.Source.Read()))));
     int count = 0;
     if (((int)nextChar == (int)'<')) {
@@ -346,7 +344,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
           } else {
             this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxHexaStringInvalid,
               global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Hexa String must have only Hexadecimal Characters (found '",
-              nextChar), "') at offset "), base.Source.GetPosition())));
+              nextChar), "') at offset "), base.Source.Position)));
             break;
           }
         }
@@ -355,14 +353,14 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
     if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(count, 2) != 0)) {
       this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxHexaStringEvenNumber,
         global::DripSharp.Runtime.JavaCompat.Concat("Hexa string shall contain even number of non white space char at offset ",
-        base.Source.GetPosition())));
+        base.Source.Position)));
     }
     base.Source.Seek(offset);
     global::DripSharp.PdfCarton.Cos.COSString result = base.ParseCOSString();
-    if ((result.GetString().Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxStringLength)) {
+    if ((result.String.Length > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxStringLength)) {
       this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxHexaStringTooLong,
         global::DripSharp.Runtime.JavaCompat.Concat("Hexa string is too long at offset ",
-        base.Source.GetPosition())));
+        base.Source.Position)));
     }
     return result;
   }
@@ -378,14 +376,14 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
           || (real < global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNegativeFloat))) {
           this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Float is too long or too small: ",
-            real), "  at offset "), base.Source.GetPosition())));
+            real), "  at offset "), base.Source.Position)));
         }
       } else {
         long numAsLong = number.LongValue();
         if (((numAsLong > int.MaxValue) || (numAsLong < int.MinValue))) {
           this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Numeric is too long or too small: ",
-            numAsLong), "  at offset "), base.Source.GetPosition())));
+            numAsLong), "  at offset "), base.Source.Position)));
         }
       }
     }
@@ -395,7 +393,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
       if ((dic.Size() > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxDictEntries)) {
         this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTooManyEntries,
           global::DripSharp.Runtime.JavaCompat.Concat("Too Many Entries In Dictionary at offset ",
-          base.Source.GetPosition())));
+          base.Source.Position)));
       }
     }
     return result;
@@ -404,24 +402,24 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
   protected internal override global::DripSharp.PdfCarton.Cos.COSBase ParseObjectDynamically(global::DripSharp.PdfCarton.Cos.COSObjectKey objKey,
     bool requireExistingNotCompressedObj) {
     global::DripSharp.PdfCarton.Cos.COSObject pdfObject = base.Document.GetObjectFromPool(objKey);
-    if (!(pdfObject.IsObjectNull())) {
+    if (!(pdfObject.IsObjectNull)) {
       return pdfObject.GetObject();
     }
     global::DripSharp.PdfCarton.Cos.COSBase referencedObject = default!;
     long? offsetOrObjstmObNr
-      = global::DripSharp.Runtime.JavaCompat.MapGetNullable(base.Document.GetXrefTable(), objKey);
+      = global::DripSharp.Runtime.JavaCompat.MapGetNullable(base.Document.XrefTable, objKey);
     if ((requireExistingNotCompressedObj && (offsetOrObjstmObNr == default!))) {
       this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxMissingOffset,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Object must be defined and must not be compressed object: ",
-        objKey.GetNumber()), ":"), objKey.GetGeneration())));
+        objKey.Number), ":"), objKey.Generation)));
       throw new global::DripSharp.PdfCarton.Preflight.Exceptions.SyntaxValidationException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Object must be defined and must not be compressed object: ",
-        objKey.GetNumber()), ":"), objKey.GetGeneration()), this.validationResult);
+        objKey.Number), ":"), objKey.Generation), this.validationResult);
     }
     if ((offsetOrObjstmObNr != default!)) {
       if ((global::DripSharp.Runtime.JavaCompat.Unbox(offsetOrObjstmObNr) == 0)) {
         this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxInvalidOffset,
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Object {",
-          objKey.GetNumber()), ":"), objKey.GetGeneration()), "} has an offset of 0")));
+          objKey.Number), ":"), objKey.Generation), "} has an offset of 0")));
       } else {
         if ((global::DripSharp.Runtime.JavaCompat.Unbox(offsetOrObjstmObNr) > 0)) {
           referencedObject = this.parseFileObject((long?)(offsetOrObjstmObNr), objKey);
@@ -444,7 +442,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
     base.Source.Seek((long)(global::DripSharp.Runtime.JavaCompat.Unbox(offsetOrObjstmObNr)));
     long readObjNr;
     int readObjGen;
-    long offset = base.Source.GetPosition();
+    long offset = base.Source.Position;
     string line = this.ReadLine();
     global::System.Text.RegularExpressions.Regex pattern
       = global::DripSharp.Runtime.JavaCompat.CompileRegex("(\\d+)\\s(\\d+)\\sobj");
@@ -457,7 +455,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
       this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxObjDelimiter,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Single space expected [offset=",
         offset), "; key="), global::DripSharp.Runtime.JavaCompat.StringValueOf(offsetOrObjstmObNr)),
-        "; line="), line), "; object="), objKey.GetNumber()), " "), objKey.GetGeneration()), "]")));
+        "; line="), line), "; object="), objKey.Number), " "), objKey.Generation), "]")));
       base.Source.Seek(offset);
       readObjNr = this.ReadObjectNumber();
       readObjGen = this.ReadGenerationNumber();
@@ -474,15 +472,15 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
         }
       }
     }
-    if (((readObjNr != objKey.GetNumber()) || (readObjGen != objKey.GetGeneration()))) {
+    if (((readObjNr != objKey.Number) || (readObjGen != objKey.Generation))) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("XREF for ",
-        objKey.GetNumber()), ":"), objKey.GetGeneration()), " points to wrong object: "),
+        objKey.Number), ":"), objKey.Generation), " points to wrong object: "),
         readObjNr), ":"), readObjGen));
     }
     this.SkipSpaces();
     global::DripSharp.PdfCarton.Cos.COSBase referencedObject = this.ParseDirObject();
     this.SkipSpaces();
-    long endObjectOffset = base.Source.GetPosition();
+    long endObjectOffset = base.Source.Position;
     string endObjectKey = this.ReadString();
     if (global::DripSharp.Runtime.JavaCompat.Equals(endObjectKey, "stream")) {
       base.Source.Seek(endObjectOffset);
@@ -498,7 +496,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
           offsetOrObjstmObNr), ")."));
       }
       this.SkipSpaces();
-      endObjectOffset = base.Source.GetPosition();
+      endObjectOffset = base.Source.Position;
       endObjectKey = this.ReadString();
       if ((!global::DripSharp.Runtime.JavaCompat.StringStartsWith(endObjectKey, "endobj")
         && global::DripSharp.Runtime.JavaCompat.StringStartsWith(endObjectKey, "endstream"))) {
@@ -517,19 +515,19 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
         readObjNr), ":"), readObjGen), ") at offset "), offsetOrObjstmObNr),
         " does not end with 'endobj'."));
     } else {
-      offset = base.Source.GetPosition();
+      offset = base.Source.Position;
       base.Source.Seek(unchecked((endObjectOffset - 1)));
       if (!(this.NextIsEOL())) {
         this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxObjDelimiter,
           global::DripSharp.Runtime.JavaCompat.Concat("EOL expected before the 'endobj' keyword at offset ",
-          base.Source.GetPosition())));
+          base.Source.Position)));
       }
       base.Source.Seek(offset);
     }
     if (!(this.NextIsEOL())) {
       this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxObjDelimiter,
         global::DripSharp.Runtime.JavaCompat.Concat("EOL expected after the 'endobj' keyword at offset ",
-        base.Source.GetPosition())));
+        base.Source.Position)));
     }
     return referencedObject;
   }
@@ -550,7 +548,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
         != (int)(global::DripSharp.PdfCarton.PdfParser.BaseParser.AsciiLf)))))) {
         long position;
         try {
-          position = base.Source.GetPosition();
+          position = base.Source.Position;
         } catch (global::System.IO.IOException) {
           position = long.MinValue;
         }
@@ -562,12 +560,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
     return offset;
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public static global::DripSharp.PdfCarton.Preflight.ValidationResult Validate(global::System.IO.FileInfo file) {
-    return __JavaFile_Validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
-  }
-
-  internal static global::DripSharp.PdfCarton.Preflight.ValidationResult __JavaFile_Validate(global::DripSharp.Runtime.JavaFile file) {
     global::DripSharp.PdfCarton.Preflight.ValidationResult result;
     global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser parser
       = new global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser(file);
@@ -585,7 +578,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
         }
       }
     } catch (global::DripSharp.PdfCarton.Preflight.Exceptions.SyntaxValidationException e) {
-      result = e.GetResult();
+      result = e.Result;
     }
     return result;
   }

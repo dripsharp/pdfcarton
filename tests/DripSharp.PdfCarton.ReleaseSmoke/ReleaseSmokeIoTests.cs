@@ -30,9 +30,9 @@ public sealed class ReleaseSmokeIoTests
                 Assert.Equal(-1, view.Read());
             }
 
-            Assert.False(input.IsClosed());
+            Assert.False(input.IsClosed);
             input.Dispose();
-            Assert.True(input.IsClosed());
+            Assert.True(input.IsClosed);
         }
         finally
         {

@@ -12,9 +12,9 @@ public class PageTreeValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
     global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-      = context.GetDocument().GetDocumentCatalog();
+      = context.Document.DocumentCatalog;
     if ((catalog != default!)) {
-      global::DripSharp.PdfCarton.Cos.COSDictionary catalogDict = catalog.GetCOSObject();
+      global::DripSharp.PdfCarton.Cos.COSDictionary catalogDict = catalog.COSObject;
       if (!((catalogDict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Pages) is global::DripSharp.PdfCarton.Cos.COSDictionary))) {
         this.AddValidationError(context,
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorPdfProcessingMissing,
@@ -22,16 +22,16 @@ public class PageTreeValidationProcess
         return;
       }
       int p = 0;
-      foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in context.GetDocument().GetPages()) {
-        context.SetCurrentPageNumber((int?)(p));
+      foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in context.Document.Pages) {
+        context.CurrentPageNumber = (int?)(p);
         this.ValidatePage(context, page);
-        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(context.GetDocument().GetValidationErrors()) > context.GetConfig().GetMaxErrors())) {
+        if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(context.Document.ValidationErrors) > context.Config.MaxErrors)) {
           context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorUnknownError,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Over ",
-            context.GetConfig().GetMaxErrors()), " errors, page tree validation process aborted")));
+            context.Config.MaxErrors), " errors, page tree validation process aborted")));
           break;
         }
-        context.SetCurrentPageNumber((int?)default!);
+        context.CurrentPageNumber = (int?)default!;
         ++p;
       }
     } else {

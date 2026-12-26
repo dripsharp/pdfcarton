@@ -63,9 +63,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     this.directFontCache = directFontCache;
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.resources;
-  }
+  public global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.resources;
 
   public global::DripSharp.PdfCarton.PdModel.Font.PDFont GetFont(global::DripSharp.PdfCarton.Cos.COSName name) {
     global::DripSharp.PdfCarton.Cos.COSObject indirect
@@ -158,7 +156,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
       extGState
         = new global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!),
-        this.GetResourceCache());
+        this.ResourceCache);
     }
     if (((this.cache != default!) && (indirect != default!))) {
       this.cache.Put(indirect, extGState!);
@@ -205,7 +203,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
       pattern
         = global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!),
-        this.GetResourceCache());
+        this.ResourceCache);
     }
     if (((this.cache != default!) && (indirect != default!))) {
       this.cache.Put(indirect, pattern!);
@@ -288,7 +286,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
   private bool IsAllowedCache(global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject) {
     if ((xobject is global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)) {
       global::DripSharp.PdfCarton.Cos.COSName colorSpaceName
-        = xobject.GetCOSObject().GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
+        = xobject.COSObject.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
       if ((colorSpaceName != default!)) {
         if ((colorSpaceName.Equals(global::DripSharp.PdfCarton.Cos.COSName.Devicecmyk)
           && this.HasColorSpace(global::DripSharp.PdfCarton.Cos.COSName.DefaultCmyk))) {
@@ -330,33 +328,19 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
       : (global::DripSharp.PdfCarton.Cos.COSBase)(default!));
   }
 
-  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetColorSpaceNames() {
-    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
-  }
+  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> ColorSpaceNames => this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
 
-  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetXObjectNames() {
-    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Xobject);
-  }
+  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> XObjectNames => this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Xobject);
 
-  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetFontNames() {
-    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Font);
-  }
+  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> FontNames => this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Font);
 
-  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetPropertiesNames() {
-    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Properties);
-  }
+  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> PropertiesNames => this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Properties);
 
-  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetShadingNames() {
-    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Shading);
-  }
+  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> ShadingNames => this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Shading);
 
-  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetPatternNames() {
-    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Pattern);
-  }
+  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> PatternNames => this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.Pattern);
 
-  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetExtGStateNames() {
-    return this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.ExtGState);
-  }
+  public global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> ExtGStateNames => this.GetNames(global::DripSharp.PdfCarton.Cos.COSName.ExtGState);
 
   private global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> GetNames(global::DripSharp.PdfCarton.Cos.COSName kind) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.resources.GetCOSDictionary(kind);
@@ -409,13 +393,13 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
   private global::DripSharp.PdfCarton.Cos.COSName Add(global::DripSharp.PdfCarton.Cos.COSName kind,
     string prefix, global::DripSharp.PdfCarton.PdModel.Common.COSObjectable @object) {
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.resources.GetCOSDictionary(kind);
-    if (((dict != default!) && dict.ContainsValue(@object.GetCOSObject()))) {
-      return dict.GetKeyForValue(@object.GetCOSObject());
+    if (((dict != default!) && dict.ContainsValue(@object.COSObject))) {
+      return dict.GetKeyForValue(@object.COSObject);
     }
     if (((dict != default!) && global::DripSharp.PdfCarton.Cos.COSName.Font.Equals(kind))) {
       foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
         global::DripSharp.PdfCarton.Cos.COSBase> entry in dict.EntrySet()) {
-        if (((entry.Value is global::DripSharp.PdfCarton.Cos.COSObject) && (@object.GetCOSObject()
+        if (((entry.Value is global::DripSharp.PdfCarton.Cos.COSObject) && (@object.COSObject
           == ((global::DripSharp.PdfCarton.Cos.COSObject)(entry.Value!)).GetObject()))) {
           return entry.Key;
         }
@@ -488,10 +472,7 @@ public sealed class PDResources : global::DripSharp.PdfCarton.PdModel.Common.COS
     this.Put(global::DripSharp.PdfCarton.Cos.COSName.Xobject, name, xobject);
   }
 
-  public global::DripSharp.PdfCarton.PdModel.ResourceCache GetResourceCache() {
-    return this.cache;
-  }
+  public global::DripSharp.PdfCarton.PdModel.ResourceCache ResourceCache => this.cache;
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

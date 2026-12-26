@@ -12,43 +12,43 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "xmpG")]
 public class ColorantType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string A = "A";
+  public const string AKey = "A";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string B = "B";
+  public const string BKey = "B";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Real", "Simple")]
-  public const string L = "L";
+  public const string LKey = "L";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Real", "Simple")]
-  public const string Black = "black";
+  public const string BlackKey = "black";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Real", "Simple")]
-  public const string Cyan = "cyan";
+  public const string CyanKey = "cyan";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Real", "Simple")]
-  public const string Magenta = "magenta";
+  public const string MagentaKey = "magenta";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Real", "Simple")]
-  public const string Yellow = "yellow";
+  public const string YellowKey = "yellow";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Blue = "blue";
+  public const string BlueKey = "blue";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Green = "green";
+  public const string GreenKey = "green";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Red = "red";
+  public const string RedKey = "red";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Choice", "Simple")]
-  public const string Mode = "mode";
+  public const string ModeKey = "mode";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string SwatchName = "swatchName";
+  public const string SwatchNameKey = "swatchName";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Choice", "Simple")]
-  public const string Type = "type";
+  public const string TypeKey = "type";
 
   public ColorantType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 

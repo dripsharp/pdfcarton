@@ -162,13 +162,9 @@ public class PfbParser {
     return @out.ToArray();
   }
 
-  public virtual int[] GetLengths() {
-    return this.lengths;
-  }
+  public virtual int[] Lengths => this.lengths;
 
-  public virtual byte[] GetPfbdata() {
-    return this.pfbdata;
-  }
+  public virtual byte[] Pfbdata => this.pfbdata;
 
   public virtual global::System.IO.Stream GetInputStream() {
     return global::DripSharp.Runtime.JavaCompat.NewMemoryStream(this.pfbdata);
@@ -178,15 +174,11 @@ public class PfbParser {
     return this.pfbdata.Length;
   }
 
-  public virtual byte[] GetSegment1() {
-    return global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.pfbdata, 0,
+  public virtual byte[] Segment1 => global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.pfbdata, 0,
       this.lengths[0]);
-  }
 
-  public virtual byte[] GetSegment2() {
-    return global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.pfbdata,
+  public virtual byte[] Segment2 => global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.pfbdata,
       this.lengths[0], unchecked((this.lengths[0] + this.lengths[1])));
-  }
 
   static PfbParser() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(PfbParser));

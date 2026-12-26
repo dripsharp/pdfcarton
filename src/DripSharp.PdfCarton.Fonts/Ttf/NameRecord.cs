@@ -69,52 +69,34 @@ public class NameRecord {
 
   private string @string = null!;
 
-  public virtual int GetStringLength() {
-    return this.stringLength;
+  public virtual int StringLength {
+    get => this.stringLength;
+    set => this.stringLength = value;
   }
 
-  public virtual void SetStringLength(int stringLengthValue) {
-    this.stringLength = stringLengthValue;
+  public virtual int StringOffset {
+    get => this.stringOffset;
+    set => this.stringOffset = value;
   }
 
-  public virtual int GetStringOffset() {
-    return this.stringOffset;
+  public virtual int LanguageId {
+    get => this.languageId;
+    set => this.languageId = value;
   }
 
-  public virtual void SetStringOffset(int stringOffsetValue) {
-    this.stringOffset = stringOffsetValue;
+  public virtual int NameId {
+    get => this.nameId;
+    set => this.nameId = value;
   }
 
-  public virtual int GetLanguageId() {
-    return this.languageId;
+  public virtual int PlatformEncodingId {
+    get => this.platformEncodingId;
+    set => this.platformEncodingId = value;
   }
 
-  public virtual void SetLanguageId(int languageIdValue) {
-    this.languageId = languageIdValue;
-  }
-
-  public virtual int GetNameId() {
-    return this.nameId;
-  }
-
-  public virtual void SetNameId(int nameIdValue) {
-    this.nameId = nameIdValue;
-  }
-
-  public virtual int GetPlatformEncodingId() {
-    return this.platformEncodingId;
-  }
-
-  public virtual void SetPlatformEncodingId(int platformEncodingIdValue) {
-    this.platformEncodingId = platformEncodingIdValue;
-  }
-
-  public virtual int GetPlatformId() {
-    return this.platformId;
-  }
-
-  public virtual void SetPlatformId(int platformIdValue) {
-    this.platformId = platformIdValue;
+  public virtual int PlatformId {
+    get => this.platformId;
+    set => this.platformId = value;
   }
 
   internal virtual void InitData(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
@@ -133,11 +115,8 @@ public class NameRecord {
       " name="), this.nameId), " "), this.@string);
   }
 
-  public virtual string GetString() {
-    return this.@string;
-  }
-
-  public virtual void SetString(string stringValue) {
-    this.@string = stringValue;
+  public virtual string String {
+    get => this.@string;
+    set => this.@string = value;
   }
 }

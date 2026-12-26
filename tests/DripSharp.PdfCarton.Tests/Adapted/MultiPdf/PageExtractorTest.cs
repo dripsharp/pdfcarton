@@ -18,31 +18,29 @@ public class PageExtractorTest {
     global::DripSharp.PdfCarton.PdModel.PDDocument result = default!;
     try {
       sourcePdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "src/test/resources/input/cweb.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "src/test/resources/input/cweb.pdf")));
       global::DripSharp.PdfCarton.MultiPdf.PageExtractor instance
         = new global::DripSharp.PdfCarton.MultiPdf.PageExtractor(sourcePdf!);
       result = instance.Extract();
-      global::DripSharp.Testing.JavaAssertions.Equal(sourcePdf!.GetNumberOfPages(),
-        result!.GetNumberOfPages(), null);
+      global::DripSharp.Testing.JavaAssertions.Equal(sourcePdf!.NumberOfPages,
+        result!.NumberOfPages, null);
       this.CloseDoc(result!);
       instance = new global::DripSharp.PdfCarton.MultiPdf.PageExtractor(sourcePdf!, 1, 1);
       result = instance.Extract();
-      global::DripSharp.Testing.JavaAssertions.Equal(1, result!.GetNumberOfPages(), null);
+      global::DripSharp.Testing.JavaAssertions.Equal(1, result!.NumberOfPages, null);
       this.CloseDoc(result!);
       instance = new global::DripSharp.PdfCarton.MultiPdf.PageExtractor(sourcePdf!, 1, 5);
       result = instance.Extract();
-      global::DripSharp.Testing.JavaAssertions.Equal(5, result!.GetNumberOfPages(), null);
+      global::DripSharp.Testing.JavaAssertions.Equal(5, result!.NumberOfPages, null);
       this.CloseDoc(result!);
       instance = new global::DripSharp.PdfCarton.MultiPdf.PageExtractor(sourcePdf!, 5, 10);
       result = instance.Extract();
-      global::DripSharp.Testing.JavaAssertions.Equal(6, result!.GetNumberOfPages(), null);
+      global::DripSharp.Testing.JavaAssertions.Equal(6, result!.NumberOfPages, null);
       this.CloseDoc(result!);
       instance = new global::DripSharp.PdfCarton.MultiPdf.PageExtractor(sourcePdf!, 2, 1);
       result = instance.Extract();
-      global::DripSharp.Testing.JavaAssertions.Equal(0, result!.GetNumberOfPages(), null);
+      global::DripSharp.Testing.JavaAssertions.Equal(0, result!.NumberOfPages, null);
       this.CloseDoc(result!);
     } finally {
       this.CloseDoc(sourcePdf!);

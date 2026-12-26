@@ -9,58 +9,47 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionSound : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "Sound";
+  public const string SubTypeValue = "Sound";
 
   public PDActionSound() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSound.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSound.SubTypeValue;
   }
 
   public PDActionSound(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public virtual void SetSound(global::DripSharp.PdfCarton.Cos.COSStream sound) {
-    base.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Sound, sound);
+  public virtual global::DripSharp.PdfCarton.Cos.COSStream Sound {
+    get => base.action.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.Sound);
+    set => base.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Sound, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSStream GetSound() {
-    return base.Action.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.Sound);
-  }
-
-  public virtual void SetVolume(float volume) {
-    if (((volume < unchecked(-1)) || (volume > 1))) {
-      throw new global::System.ArgumentException("volume outside of the range \u22121.0 to 1.0");
+  public virtual float Volume {
+    get {
+      float volume = base.action.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.Volume, 1.0F);
+      return (((volume < unchecked(-1)) || (volume > 1)) ? 1 : volume);
     }
-    base.Action.SetFloat(global::DripSharp.PdfCarton.Cos.COSName.Volume, volume);
+    set {
+      if (((value < unchecked(-1)) || (value > 1))) {
+        throw new global::System.ArgumentException("volume outside of the range \u22121.0 to 1.0");
+      }
+      base.action.SetFloat(global::DripSharp.PdfCarton.Cos.COSName.Volume, value);
+    }
   }
 
-  public virtual float GetVolume() {
-    float volume = base.Action.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.Volume, 1.0F);
-    return (((volume < unchecked(-1)) || (volume > 1)) ? 1 : volume);
+  public virtual bool Synchronous {
+    get => base.action.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Synchronous, false);
+    set => base.action.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Synchronous, value);
   }
 
-  public virtual void SetSynchronous(bool synchronous) {
-    base.Action.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Synchronous, synchronous);
+  public virtual bool Repeat {
+    get => base.action.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Repeat, false);
+    set => base.action.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Repeat, value);
   }
 
-  public virtual bool GetSynchronous() {
-    return base.Action.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Synchronous, false);
-  }
-
-  public virtual void SetRepeat(bool repeat) {
-    base.Action.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Repeat, repeat);
-  }
-
-  public virtual bool GetRepeat() {
-    return base.Action.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Repeat, false);
-  }
-
-  public virtual void SetMix(bool mix) {
-    base.Action.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Mix, mix);
-  }
-
-  public virtual bool GetMix() {
-    return base.Action.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Mix, false);
+  public virtual bool Mix {
+    get => base.action.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Mix, false);
+    set => base.action.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Mix, value);
   }
 
   static PDActionSound() {

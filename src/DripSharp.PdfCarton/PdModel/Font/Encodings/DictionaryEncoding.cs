@@ -119,33 +119,29 @@ public class DictionaryEncoding : global::DripSharp.PdfCarton.PdModel.Font.Encod
         if ((next is global::DripSharp.PdfCarton.Cos.COSName)) {
           global::DripSharp.PdfCarton.Cos.COSName name
             = (global::DripSharp.PdfCarton.Cos.COSName)(next!);
-          this.Overwrite(currentIndex, name.GetName());
+          this.Overwrite(currentIndex, name.Value);
           global::DripSharp.Runtime.JavaCompat.MapPut(this.differences, currentIndex,
-            name.GetName());
+            name.Value);
           currentIndex++;
         }
       }
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding GetBaseEncoding() {
-    return this.baseEncoding;
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding BaseEncoding => this.baseEncoding;
 
-  public virtual global::System.Collections.Generic.IDictionary<int, string> GetDifferences() {
-    return this.differences;
-  }
+  public virtual global::System.Collections.Generic.IDictionary<int, string> Differences => this.differences;
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.encoding;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.encoding;
 
-  public override string GetEncodingName() {
-    if ((this.baseEncoding == default!)) {
-      return "differences";
+  public override string EncodingName {
+    get {
+      if ((this.baseEncoding == default!)) {
+        return "differences";
+      }
+      return global::DripSharp.Runtime.JavaCompat.Concat(this.baseEncoding.EncodingName,
+        " with differences");
     }
-    return global::DripSharp.Runtime.JavaCompat.Concat(this.baseEncoding.GetEncodingName(),
-      " with differences");
   }
 
   static DictionaryEncoding() {

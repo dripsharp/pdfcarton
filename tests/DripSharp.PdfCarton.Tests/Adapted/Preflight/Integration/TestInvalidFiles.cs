@@ -26,10 +26,7 @@ public class TestInvalidFiles {
   }
 
   internal virtual void Validate(global::DripSharp.Runtime.JavaFile path, string expectedError) {
-    global::DripSharp.Runtime.JavaFileBridge.Call(global::DripSharp.PdfCarton.Preflight.Integration.TestInvalidFiles.tester,
-      "Validate", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)path,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", expectedError) });
+    global::DripSharp.PdfCarton.Preflight.Integration.TestInvalidFiles.tester.Validate(path, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", expectedError));
   }
 
   protected internal static global::System.Collections.Generic.ICollection<object[]> StopIfExpected() {
@@ -114,7 +111,7 @@ public class TestInvalidFiles {
   public void __Upstream_0726210838_5070e690d0a93f98(object path, string expectedError) {
     Setup();
     try {
-      this.Validate(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(path),
+      this.Validate(global::DripSharp.PdfCarton.Tests.Support.ToJavaFile(path),
         expectedError);
     } finally {
       CloseDown();

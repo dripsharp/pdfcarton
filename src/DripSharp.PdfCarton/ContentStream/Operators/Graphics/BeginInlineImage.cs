@@ -17,26 +17,24 @@ public sealed class BeginInlineImage
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
-    if (((@operator.GetImageData() == default!) || (@operator.GetImageData().Length == 0))) {
+    if (((@operator.ImageData == default!) || (@operator.ImageData.Length == 0))) {
       return;
     }
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
-      = this.GetGraphicsContext();
+      = this.GraphicsContext;
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage image
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(@operator.GetImageParameters(),
-      @operator.GetImageData(), context.GetResources());
-    if (image.IsEmpty()) {
+      = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(@operator.ImageParameters,
+      @operator.ImageData, context.Resources);
+    if (image.IsEmpty) {
       return;
     }
-    if ((!(image.IsStencil()) && !(context.IsShouldProcessColorOperators()))) {
+    if ((!(image.IsStencil) && !(context.IsShouldProcessColorOperators))) {
       return;
     }
     context.DrawImage(image);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImage;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImage;
 
   static BeginInlineImage() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

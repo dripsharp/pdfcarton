@@ -45,7 +45,7 @@ public class Type1CharStringParser {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput input
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(bytes);
-    while (input.HasRemaining()) {
+    while (input.HasRemaining) {
       if ((++this.steps > MaxSteps)) {
         throw new global::System.IO.IOException("Charstring is too long");
       }
@@ -98,8 +98,8 @@ public class Type1CharStringParser {
         unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
         - 1)));
       if (((lastItem is global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)
-        && (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.Ret
-        == ((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(lastItem!)).GetType1KeyWord()))) {
+        && (global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.Ret
+        == ((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(lastItem!)).Type1KeyWord))) {
         global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
           unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
           - 1)));
@@ -187,8 +187,8 @@ public class Type1CharStringParser {
     }
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command
       = (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(item!);
-    if ((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.Div
-      == command.GetType1KeyWord())) {
+    if ((global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.Div
+      == command.Type1KeyWord)) {
       int a
         = global::DripSharp.Runtime.JavaCompat.Unbox((int?)global::DripSharp.Runtime.JavaCompat.ListRemove(sequence,
         unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(sequence)
@@ -200,7 +200,7 @@ public class Type1CharStringParser {
       return global::DripSharp.Runtime.JavaCompat.IntegralDivide(b, a);
     }
     throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unexpected char string command: ",
-      command.GetType1KeyWord()));
+      command.Type1KeyWord));
   }
 
   private global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand ReadCommand(global::DripSharp.PdfCarton.Fonts.Cff.DataInput input,

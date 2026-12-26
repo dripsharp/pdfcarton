@@ -72,44 +72,44 @@ internal static class Program
         DublinCoreSchema first = metadata.CreateAndAddDublinCoreSchema();
         DublinCoreSchema second = new(metadata, "customDc");
         metadata.AddSchema(second);
-        first.SetFormat("application/pdf");
-        second.SetCoverage("custom coverage");
+        first.Format = "application/pdf";
+        second.Coverage = "custom coverage";
 
         Observe(
             "namespace",
             "metadata-and-duplicate-schema",
             Join(
-                metadata.GetXpacketBegin(),
-                metadata.GetXpacketId(),
-                metadata.GetXpacketBytes(),
-                metadata.GetXpacketEncoding(),
-                metadata.GetAllSchemas().Count,
-                ReferenceEquals(metadata.GetDublinCoreSchema(), first),
-                ReferenceEquals(metadata.GetSchema("customDc", first.GetNamespace()), second),
+                metadata.XpacketBegin,
+                metadata.XpacketId,
+                metadata.XpacketBytes,
+                metadata.XpacketEncoding,
+                metadata.AllSchemas.Count,
+                ReferenceEquals(metadata.DublinCoreSchema, first),
+                ReferenceEquals(metadata.GetSchema("customDc", first.Namespace), second),
                 metadata.GetSchema("missing") is null));
 
-        IList<XMPSchema> copy = metadata.GetAllSchemas();
+        IList<XMPSchema> copy = metadata.AllSchemas;
         copy.Clear();
         Observe(
             "namespace",
             "schema-list-copy",
-            Join(copy.Count, metadata.GetAllSchemas().Count));
+            Join(copy.Count, metadata.AllSchemas.Count));
     }
 
     private static void ObserveTypeMapping()
     {
         XMPMetadata metadata = XMPMetadata.CreateXMPMetadata();
-        TypeMapping mapping = metadata.GetTypeMapping();
+        TypeMapping mapping = metadata.TypeMapping;
         XMPSchemaFactory factory =
             mapping.GetSchemaFactory("http://purl.org/dc/elements/1.1/");
         List<string> propertyNames =
-            factory.GetPropertyDefinition().GetPropertiesNames().ToList();
+            factory.PropertyDefinition.PropertiesNames.ToList();
         List<string> repeatedPropertyNames =
             XMPMetadata.CreateXMPMetadata()
-                .GetTypeMapping()
+                .TypeMapping
                 .GetSchemaFactory("http://purl.org/dc/elements/1.1/")
-                .GetPropertyDefinition()
-                .GetPropertiesNames()
+                .PropertyDefinition
+                .PropertiesNames
                 .ToList();
         bool deterministicRegistryOrder =
             propertyNames.SequenceEqual(repeatedPropertyNames);
@@ -119,7 +119,7 @@ internal static class Program
             "registry",
             "built-in-schema",
             Join(
-                factory.GetNamespace(),
+                factory.Namespace,
                 propertyNames.Count,
                 string.Join(",", propertyNames),
                 factory.GetPropertyType("title").Type().ToString(),
@@ -142,8 +142,8 @@ internal static class Program
             Join(
                 mapping.IsDefinedSchema(extensionNamespace),
                 mapping.IsDefinedNamespace(extensionNamespace),
-                extension.GetNamespace(),
-                extension.GetPrefix(),
+                extension.Namespace,
+                extension.Prefix,
                 extension.GetUnqualifiedTextPropertyValue("sample"),
                 ReferenceEquals(metadata.GetSchema(extensionNamespace), extension)));
 
@@ -168,7 +168,7 @@ internal static class Program
     private static void ObserveSimpleAndStructuredValues()
     {
         XMPMetadata metadata = XMPMetadata.CreateXMPMetadata();
-        TypeMapping mapping = metadata.GetTypeMapping();
+        TypeMapping mapping = metadata.TypeMapping;
         BooleanType boolean = mapping.CreateBoolean(
             "urn:values", "v", "boolean", true);
         IntegerType integer = mapping.CreateInteger(
@@ -187,34 +187,34 @@ internal static class Program
             "simple",
             "typed-values",
             Join(
-                boolean.GetValue(),
-                boolean.GetStringValue(),
-                integer.GetValue(),
-                integer.GetStringValue(),
-                real.GetValue(),
-                real.GetStringValue(),
-                text.GetValue(),
-                date.GetStringValue(),
-                text.GetNamespace(),
-                text.GetPrefix()));
+                boolean.Value,
+                boolean.StringValue,
+                integer.Value,
+                integer.StringValue,
+                real.Value,
+                real.StringValue,
+                text.Value,
+                date.StringValue,
+                text.Namespace,
+                text.Prefix));
 
         AbstractStructuredType structured =
             mapping.InstanciateStructuredType(Types.Job, "jobs");
         JobType job = (JobType)structured;
-        job.SetId("job-1");
-        job.SetName("translate");
-        job.SetUrl("https://example.test/job-1");
+        job.Id = "job-1";
+        job.Name = "translate";
+        job.Url = "https://example.test/job-1";
         Observe(
             "structured",
             "job",
             Join(
-                structured.GetPropertyName(),
-                structured.GetNamespace(),
-                structured.GetPrefix(),
-                job.GetId(),
-                job.GetName(),
-                job.GetUrl(),
-                job.GetAllProperties().Count));
+                structured.PropertyName,
+                structured.Namespace,
+                structured.Prefix,
+                job.Id,
+                job.Name,
+                job.Url,
+                job.AllProperties.Count));
     }
 
     private static void ObserveArraysAndLanguageAlternatives()
@@ -230,20 +230,20 @@ internal static class Program
             "array",
             "sequence-bag-order",
             Join(
-                string.Join(",", dc.GetCreators()),
-                string.Join(",", dc.GetSubjects()),
-                dc.GetCreatorsProperty().GetArrayType().ToString(),
-                dc.GetSubjectsProperty().GetArrayType().ToString(),
-                FailureKind(() => dc.GetCreators().Add("forbidden"))));
+                string.Join(",", dc.Creators),
+                string.Join(",", dc.Subjects),
+                dc.CreatorsProperty.ArrayType.ToString(),
+                dc.SubjectsProperty.ArrayType.ToString(),
+                FailureKind(() => dc.Creators.Add("forbidden"))));
 
         ArrayProperty identityArray =
-            metadata.GetTypeMapping().CreateArrayProperty(
+            metadata.TypeMapping.CreateArrayProperty(
                 "urn:identity", "id", "values", Cardinality.Seq);
         TextType same =
-            metadata.GetTypeMapping().CreateText(
+            metadata.TypeMapping.CreateText(
                 null!, "rdf", "li", "same");
         TextType distinct =
-            metadata.GetTypeMapping().CreateText(
+            metadata.TypeMapping.CreateText(
                 null!, "rdf", "li", "same");
         identityArray.AddProperty(same);
         identityArray.AddProperty(same);
@@ -252,10 +252,10 @@ internal static class Program
             "array",
             "identity-and-order",
             Join(
-                identityArray.GetAllProperties().Count,
-                identityArray.GetContainer().ContainsProperty(same),
-                identityArray.GetContainer().ContainsProperty(distinct),
-                string.Join(",", identityArray.GetElementsAsString())));
+                identityArray.AllProperties.Count,
+                identityArray.Container.ContainsProperty(same),
+                identityArray.Container.ContainsProperty(distinct),
+                string.Join(",", identityArray.ElementsAsString)));
 
         dc.SetTitle("fr-FR", "Titre");
         dc.SetTitle(null!, "Default");
@@ -265,19 +265,19 @@ internal static class Program
             "lang-alt",
             "default-first-and-update",
             Join(
-                string.Join(",", dc.GetTitleLanguages()),
-                dc.GetTitle(),
+                string.Join(",", dc.TitleLanguages),
+                dc.Title,
                 dc.GetTitle("en-US"),
                 dc.GetTitle("fr-FR"),
-                dc.GetTitleProperty().GetAllProperties().Count));
+                dc.TitleProperty.AllProperties.Count));
         dc.SetTitle("en-US", null!);
         Observe(
             "lang-alt",
             "remove-language",
             Join(
-                string.Join(",", dc.GetTitleLanguages()),
+                string.Join(",", dc.TitleLanguages),
                 dc.GetTitle("en-US") is null,
-                dc.GetTitle()));
+                dc.Title));
     }
 
     private static void ObserveDates()
@@ -346,7 +346,7 @@ internal static class Program
             "invalid",
             "schema-validation",
             Join(
-                FailureKind(() => pdfaid.SetConformance("invalid")),
+                FailureKind(() => pdfaid.Conformance = "invalid"),
                 FailureKind(() => pdfaid.SetPartValueWithString("invalid"))));
     }
 
@@ -366,27 +366,27 @@ internal static class Program
             alt = parser.Parse(input);
         }
 
-        DublinCoreSchema dc = alt.GetDublinCoreSchema();
+        DublinCoreSchema dc = alt.DublinCoreSchema;
         XMPSchema extension =
             alt.GetSchema("http://test.apache.com/xap/adn/");
         Observe(
             "fixture",
             "alt-bag-seq-built-ins",
             Join(
-                alt.GetAllSchemas().Count,
-                dc.GetFormat(),
-                dc.GetDescription(),
-                dc.GetTitle(),
-                string.Join(",", dc.GetSubjects()),
-                string.Join(",", dc.GetCreators()),
-                alt.GetPDFAIdentificationSchema().GetPart(),
-                alt.GetPDFAIdentificationSchema().GetConformance(),
-                alt.GetXMPBasicSchema().GetCreateDateProperty().GetStringValue()));
+                alt.AllSchemas.Count,
+                dc.Format,
+                dc.Description,
+                dc.Title,
+                string.Join(",", dc.Subjects),
+                string.Join(",", dc.Creators),
+                alt.PDFAIdentificationSchema.Part,
+                alt.PDFAIdentificationSchema.Conformance,
+                alt.XMPBasicSchema.CreateDateProperty.StringValue));
         Observe(
             "fixture",
             "alt-bag-seq-extension",
             Join(
-                extension.GetPrefix(),
+                extension.Prefix,
                 extension.GetUnqualifiedTextPropertyValue("nom"),
                 string.Join(
                     ",",
@@ -410,18 +410,18 @@ internal static class Program
             thumbs = new DomXmpParser().Parse(input);
         }
         IList<ThumbnailType> values =
-            thumbs.GetXMPBasicSchema().GetThumbnailsProperty();
+            thumbs.XMPBasicSchema.GetThumbnailsProperty();
         ThumbnailType first = values[0];
         Observe(
             "fixture",
             "structured-thumbnails",
             Join(
                 values.Count,
-                first.GetHeight(),
-                first.GetWidth(),
-                first.GetFormat(),
-                first.GetImage(),
-                thumbs.GetXMPMediaManagementSchema().GetDocumentID()));
+                first.Height,
+                first.Width,
+                first.Format,
+                first.Image,
+                thumbs.XMPMediaManagementSchema.DocumentID));
     }
 
     private static void ObserveDomParsing(string resources)
@@ -444,9 +444,9 @@ internal static class Program
                 "parser",
                 path,
                 Join(
-                    metadata.GetAllSchemas().Count,
-                    metadata.GetXpacketId(),
-                    metadata.GetEndXPacket()));
+                    metadata.AllSchemas.Count,
+                    metadata.XpacketId,
+                    metadata.EndXPacket));
         }
 
         string[] invalid =
@@ -488,9 +488,9 @@ internal static class Program
             Join(
                 ParsingFailure(
                     () => ParseFile(resources, "invalidxmp/noxpacket.xml", strict: true)),
-                noPacket.GetXpacketId(),
-                noPacket.GetEndXPacket(),
-                noPacket.GetAllSchemas().Count));
+                noPacket.XpacketId,
+                noPacket.EndXPacket,
+                noPacket.AllSchemas.Count));
 
         string duplicate =
             Packet(
@@ -504,8 +504,8 @@ internal static class Program
             "parser",
             "duplicate-properties",
             Join(
-                duplicateMetadata.GetDublinCoreSchema().GetAllProperties().Count,
-                duplicateMetadata.GetDublinCoreSchema().GetFormat()));
+                duplicateMetadata.DublinCoreSchema.AllProperties.Count,
+                duplicateMetadata.DublinCoreSchema.Format));
 
         string namespaceConflict =
             "<?xpacket begin=\"\" id=\"id\"?>" +
@@ -534,13 +534,13 @@ internal static class Program
             dematbox.GetSchema("http://www.sagemcom.com/documents/xmlns/dematbox");
         ArrayProperty pageInfo = (ArrayProperty)extension.GetProperty("PageInfo");
         AbstractStructuredType page =
-            (AbstractStructuredType)pageInfo.GetAllProperties()[0];
+            (AbstractStructuredType)pageInfo.AllProperties[0];
         Observe(
             "extension",
             "defined-structured-type",
             Join(
-                extension.GetPrefix(),
-                pageInfo.GetArrayType(),
+                extension.Prefix,
+                pageInfo.ArrayType,
                 page.GetProperty("number").ToString(),
                 page.GetProperty("origNumber").ToString()));
 
@@ -561,7 +561,7 @@ internal static class Program
                     TimeSpan.FromSeconds(1))
                 .Replace(isartor, "", count: 1);
         DomXmpParser lenient = new();
-        lenient.SetStrictParsing(false);
+        lenient.IsStrictParsing = false;
         XMPMetadata lenientMetadata =
             lenient.Parse(SignedBytes(Encoding.UTF8.GetBytes(missingProperty)));
         Observe(
@@ -572,7 +572,7 @@ internal static class Program
                     () =>
                         new DomXmpParser().Parse(
                             SignedBytes(Encoding.UTF8.GetBytes(missingProperty)))),
-                lenientMetadata.GetAllSchemas().Count));
+                lenientMetadata.AllSchemas.Count));
 
         string unknownType =
             new Regex(
@@ -611,7 +611,7 @@ internal static class Program
     {
         XMPMetadata metadata =
             XMPMetadata.CreateXMPMetadata("\uFEFF", "packet-id", "4096", "UTF-8");
-        metadata.SetEndXPacket("r");
+        metadata.EndXPacket = "r";
         DublinCoreSchema dc = metadata.CreateAndAddDublinCoreSchema();
         dc.SetTitle("x-default", "A <tag> & \"quote\"");
         dc.SetTitle("fr-FR", "Caf\u00E9");
@@ -685,11 +685,11 @@ internal static class Program
             "round-trip",
             "programmatic",
             Join(
-                roundTrip.GetAllSchemas().Count,
-                roundTrip.GetDublinCoreSchema().GetTitle(),
-                roundTrip.GetDublinCoreSchema().GetTitle("fr-FR"),
-                string.Join(",", roundTrip.GetDublinCoreSchema().GetCreators()),
-                roundTrip.GetEndXPacket()));
+                roundTrip.AllSchemas.Count,
+                roundTrip.DublinCoreSchema.Title,
+                roundTrip.DublinCoreSchema.GetTitle("fr-FR"),
+                string.Join(",", roundTrip.DublinCoreSchema.Creators),
+                roundTrip.EndXPacket));
 
         string[] fixturePaths =
         [
@@ -717,8 +717,8 @@ internal static class Program
                 path,
                 Join(
                     NormalizedSha256(output.ToArray()),
-                    parsed.GetAllSchemas().Count,
-                    reparsed.GetAllSchemas().Count));
+                    parsed.AllSchemas.Count,
+                    reparsed.AllSchemas.Count));
         }
     }
 
@@ -777,7 +777,7 @@ internal static class Program
         bool strict)
     {
         DomXmpParser parser = new();
-        parser.SetStrictParsing(strict);
+        parser.IsStrictParsing = strict;
         using FileStream input =
             File.OpenRead(Path.Combine(resources, path.Replace('/', Path.DirectorySeparatorChar)));
         return parser.Parse(input);
@@ -802,7 +802,7 @@ internal static class Program
         }
         catch (XmpParsingException exception)
         {
-            return exception.GetErrorType().ToString();
+            return exception.ErrorType.ToString();
         }
         catch (Exception exception)
         {

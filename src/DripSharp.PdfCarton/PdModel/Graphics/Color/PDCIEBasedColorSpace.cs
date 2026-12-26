@@ -40,7 +40,7 @@ public abstract class PDCIEBasedColorSpace
   }
 
   public override string ToString() {
-    return this.GetName();
+    return this.Name;
   }
 
   static PDCIEBasedColorSpace() {

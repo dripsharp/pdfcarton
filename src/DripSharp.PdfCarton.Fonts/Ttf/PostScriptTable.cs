@@ -31,7 +31,7 @@ public class PostScriptTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
 
   private string[] glyphNames;
 
-  public const string Tag = "post";
+  public const string TableTag = "post";
 
   internal PostScriptTable() : base() {
     this.glyphNames = default!;
@@ -48,14 +48,14 @@ public class PostScriptTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     this.maxMemType42 = data.ReadUnsignedInt();
     this.mimMemType1 = data.ReadUnsignedInt();
     this.maxMemType1 = data.ReadUnsignedInt();
-    if ((data.GetCurrentPosition() == data.GetOriginalDataSize())) {
+    if ((data.CurrentPosition == data.OriginalDataSize)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("No PostScript name data is provided for the font ",
-        ttf.GetName())));
+        ttf.Name)));
     } else {
       if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.formatType, 1.0F)
         == 0)) {
-        this.glyphNames = global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.GetAllNames();
+        this.glyphNames = global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.AllNames;
       } else {
         if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.formatType,
           2.0F) == 0)) {
@@ -111,7 +111,7 @@ public class PostScriptTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
         } else {
           if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.formatType,
             2.5F) == 0)) {
-            int[] glyphNameIndex__143_19 = new int[ttf.GetNumberOfGlyphs()];
+            int[] glyphNameIndex__143_19 = new int[ttf.NumberOfGlyphs];
             for (int i__144_22 = 0; (i__144_22 < glyphNameIndex__143_19.Length); i__144_22++) {
               int offset = data.ReadSignedByte();
               glyphNameIndex__143_19[i__144_22] = unchecked((unchecked((i__144_22 + 1)) + offset));
@@ -138,93 +138,64 @@ public class PostScriptTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
               3.0F) == 0)) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("No PostScript name information is provided for the font ",
-                ttf.GetName())));
+                ttf.Name)));
             }
           }
         }
       }
     }
-    base.Initialized = true;
+    base.initialized = true;
   }
 
-  public virtual float GetFormatType() {
-    return this.formatType;
+  public virtual float FormatType {
+    get => this.formatType;
+    set => this.formatType = value;
   }
 
-  public virtual void SetFormatType(float formatTypeValue) {
-    this.formatType = formatTypeValue;
+  public virtual long IsFixedPitch {
+    get => this.isFixedPitch;
+    set => this.isFixedPitch = value;
   }
 
-  public virtual long GetIsFixedPitch() {
-    return this.isFixedPitch;
+  public virtual float ItalicAngle {
+    get => this.italicAngle;
+    set => this.italicAngle = value;
   }
 
-  public virtual void SetIsFixedPitch(long isFixedPitchValue) {
-    this.isFixedPitch = isFixedPitchValue;
+  public virtual long MaxMemType1 {
+    get => this.maxMemType1;
+    set => this.maxMemType1 = value;
   }
 
-  public virtual float GetItalicAngle() {
-    return this.italicAngle;
+  public virtual long MaxMemType42 {
+    get => this.maxMemType42;
+    set => this.maxMemType42 = value;
   }
 
-  public virtual void SetItalicAngle(float italicAngleValue) {
-    this.italicAngle = italicAngleValue;
-  }
-
-  public virtual long GetMaxMemType1() {
-    return this.maxMemType1;
-  }
-
-  public virtual void SetMaxMemType1(long maxMemType1Value) {
-    this.maxMemType1 = maxMemType1Value;
-  }
-
-  public virtual long GetMaxMemType42() {
-    return this.maxMemType42;
-  }
-
-  public virtual void SetMaxMemType42(long maxMemType42Value) {
-    this.maxMemType42 = maxMemType42Value;
-  }
-
-  public virtual long GetMinMemType1() {
-    return this.mimMemType1;
-  }
+  public virtual long MinMemType1 => this.mimMemType1;
 
   public virtual void SetMimMemType1(long mimMemType1Value) {
     this.mimMemType1 = mimMemType1Value;
   }
 
-  public virtual long GetMinMemType42() {
-    return this.minMemType42;
+  public virtual long MinMemType42 {
+    get => this.minMemType42;
+    set => this.minMemType42 = value;
   }
 
-  public virtual void SetMinMemType42(long minMemType42Value) {
-    this.minMemType42 = minMemType42Value;
+  public virtual short UnderlinePosition {
+    get => this.underlinePosition;
+    set => this.underlinePosition = value;
   }
 
-  public virtual short GetUnderlinePosition() {
-    return this.underlinePosition;
+  public virtual short UnderlineThickness {
+    get => this.underlineThickness;
+    set => this.underlineThickness = value;
   }
 
-  public virtual void SetUnderlinePosition(short underlinePositionValue) {
-    this.underlinePosition = underlinePositionValue;
-  }
-
-  public virtual short GetUnderlineThickness() {
-    return this.underlineThickness;
-  }
-
-  public virtual void SetUnderlineThickness(short underlineThicknessValue) {
-    this.underlineThickness = underlineThicknessValue;
-  }
-
-  public virtual string[] GetGlyphNames() {
-    return this.glyphNames;
-  }
-
-  public virtual void SetGlyphNames(string[] glyphNamesValue) {
-    this.glyphNames = glyphNamesValue;
+  public virtual string[] GlyphNames {
+    get => this.glyphNames;
+    set => this.glyphNames = value;
   }
 
   public virtual string GetName(int gid) {

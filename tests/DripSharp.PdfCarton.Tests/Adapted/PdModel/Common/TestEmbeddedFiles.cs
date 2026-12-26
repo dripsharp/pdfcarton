@@ -15,32 +15,32 @@ public class TestEmbeddedFiles {
         "null_PDComplexFileSpecification.pdf"))));
       global::System.Exception __dripsharpPrimary_46_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.GetDocumentCatalog();
-        global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = catalog.GetNames();
+        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.DocumentCatalog;
+        global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = catalog.Names;
         global::DripSharp.Testing.JavaAssertions.Equal(2,
-          global::DripSharp.Runtime.JavaCompat.MapCount(names.GetEmbeddedFiles().GetNames()),
+          global::DripSharp.Runtime.JavaCompat.MapCount(names.EmbeddedFiles.Names),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "expected two files"));
         global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode embeddedFiles
-          = names.GetEmbeddedFiles();
+          = names.EmbeddedFiles;
         global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification spec
-          = global::DripSharp.Runtime.JavaCompat.MapGet(embeddedFiles.GetNames(),
+          = global::DripSharp.Runtime.JavaCompat.MapGet(embeddedFiles.Names,
           "non-existent-file.docx");
         if ((spec != default!)) {
-          embeddedFile = spec.GetEmbeddedFile();
+          embeddedFile = spec.EmbeddedFile;
           ok = true;
         }
-        spec = global::DripSharp.Runtime.JavaCompat.MapGet(embeddedFiles.GetNames(),
+        spec = global::DripSharp.Runtime.JavaCompat.MapGet(embeddedFiles.Names,
           "My first attachment");
         global::DripSharp.Testing.JavaAssertions.NotNull(spec,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "one attachment actually exists"));
-        global::DripSharp.Testing.JavaAssertions.Equal(17660, spec.GetEmbeddedFile().GetLength(),
+        global::DripSharp.Testing.JavaAssertions.Equal(17660, spec.EmbeddedFile.Length,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "existing file length"));
-        spec = global::DripSharp.Runtime.JavaCompat.MapGet(embeddedFiles.GetNames(),
+        spec = global::DripSharp.Runtime.JavaCompat.MapGet(embeddedFiles.Names,
           "non-existent-file.docx");
         global::DripSharp.Testing.JavaAssertions.NotNull(spec, null);
-        global::DripSharp.Testing.JavaAssertions.Null(spec.GetFile(), null);
-        global::DripSharp.Testing.JavaAssertions.Null(spec.GetEmbeddedFile(), null);
+        global::DripSharp.Testing.JavaAssertions.Null(spec.File, null);
+        global::DripSharp.Testing.JavaAssertions.Null(spec.EmbeddedFile, null);
       } catch (global::System.Exception __dripsharpCaught_46_25_0) {
         __dripsharpPrimary_46_25_0 = __dripsharpCaught_46_25_0;
         throw;
@@ -69,24 +69,24 @@ public class TestEmbeddedFiles {
         "testPDF_multiFormatEmbFiles.pdf"))));
       global::System.Exception __dripsharpPrimary_83_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.GetDocumentCatalog();
-        global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = catalog.GetNames();
+        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.DocumentCatalog;
+        global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = catalog.Names;
         global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode treeNode
-          = names.GetEmbeddedFiles();
+          = names.EmbeddedFiles;
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification>> kids
-          = treeNode.GetKids();
+          = treeNode.Kids;
         foreach (global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification> kid in kids) {
           global::System.Collections.Generic.IDictionary<string,
             global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification> tmpNames
-            = kid.GetNames();
+            = kid.Names;
           global::DripSharp.PdfCarton.PdModel.Common.COSObjectable obj
             = global::DripSharp.Runtime.JavaCompat.MapGet(tmpNames, "My first attachment");
           global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification spec
             = (global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification)(obj!);
-          nonOSFile = spec.GetEmbeddedFile();
-          macFile = spec.GetEmbeddedFileMac();
-          dosFile = spec.GetEmbeddedFileDos();
-          unixFile = spec.GetEmbeddedFileUnix();
+          nonOSFile = spec.EmbeddedFile;
+          macFile = spec.EmbeddedFileMac;
+          dosFile = spec.EmbeddedFileDos;
+          unixFile = spec.EmbeddedFileUnix;
         }
         global::DripSharp.Testing.JavaAssertions.True(this.ByteArrayContainsLC(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "non os specific"), nonOSFile!.ToByteArray(),

@@ -60,12 +60,12 @@ internal static class Program
         Observe(
             "paper",
             "defaults",
-            paper.GetWidth(),
-            paper.GetHeight(),
-            paper.GetImageableX(),
-            paper.GetImageableY(),
-            paper.GetImageableWidth(),
-            paper.GetImageableHeight());
+            paper.Width,
+            paper.Height,
+            paper.ImageableX,
+            paper.ImageableY,
+            paper.ImageableWidth,
+            paper.ImageableHeight);
 
         paper.SetSize(-10, double.NaN);
         paper.SetImageableArea(
@@ -76,12 +76,12 @@ internal static class Program
         Observe(
             "paper",
             "arbitrary-double-contract",
-            paper.GetWidth(),
-            paper.GetHeight(),
-            paper.GetImageableX(),
-            paper.GetImageableY(),
-            paper.GetImageableWidth(),
-            paper.GetImageableHeight());
+            paper.Width,
+            paper.Height,
+            paper.ImageableX,
+            paper.ImageableY,
+            paper.ImageableWidth,
+            paper.ImageableHeight);
 
         var sourcePaper = new Paper();
         sourcePaper.SetSize(200, 300);
@@ -92,10 +92,10 @@ internal static class Program
         Observe(
             "paper",
             "clone-isolation",
-            sourcePaper.GetWidth(),
-            sourcePaper.GetImageableX(),
-            clonedPaper.GetWidth(),
-            clonedPaper.GetImageableX());
+            sourcePaper.Width,
+            sourcePaper.ImageableX,
+            clonedPaper.Width,
+            clonedPaper.ImageableX);
 
         foreach (var orientation in new[]
                  {
@@ -108,37 +108,37 @@ internal static class Program
             Observe(
                 "page-format",
                 OrientationName(orientation),
-                format.GetWidth(),
-                format.GetHeight(),
-                format.GetImageableX(),
-                format.GetImageableY(),
-                format.GetImageableWidth(),
-                format.GetImageableHeight(),
-                format.GetOrientation(),
-                Numbers(format.GetMatrix()));
+                format.Width,
+                format.Height,
+                format.ImageableX,
+                format.ImageableY,
+                format.ImageableWidth,
+                format.ImageableHeight,
+                format.Orientation,
+                Numbers(format.Matrix));
         }
 
         var defensive = Format(sourcePaper, PageFormat.PORTRAIT);
-        var returned = defensive.GetPaper();
+        var returned = defensive.Paper;
         returned.SetSize(1, 2);
         var clonedFormat = (PageFormat)defensive.Clone();
-        clonedFormat.SetOrientation(PageFormat.LANDSCAPE);
-        var changedClonePaper = clonedFormat.GetPaper();
+        clonedFormat.Orientation = PageFormat.LANDSCAPE;
+        var changedClonePaper = clonedFormat.Paper;
         changedClonePaper.SetSize(8, 9);
-        clonedFormat.SetPaper(changedClonePaper);
+        clonedFormat.Paper = changedClonePaper;
         Observe(
             "page-format",
             "defensive-paper-and-clone",
-            defensive.GetWidth(),
-            returned.GetWidth(),
-            clonedFormat.GetWidth(),
-            defensive.GetOrientation(),
-            clonedFormat.GetOrientation());
+            defensive.Width,
+            returned.Width,
+            clonedFormat.Width,
+            defensive.Orientation,
+            clonedFormat.Orientation);
         Observe(
             "failure",
             "invalid-orientation",
-            Failure(() => defensive.SetOrientation(-1)),
-            Failure(() => defensive.SetOrientation(3)));
+            Failure(() => defensive.Orientation = -1),
+            Failure(() => defensive.Orientation = 3));
     }
 
     private static void ObserveBook()
@@ -153,19 +153,19 @@ internal static class Program
         Observe(
             "book",
             "append-range",
-            book.GetNumberOfPages(),
+            book.NumberOfPages,
             ReferenceEquals(book.GetPrintable(0), first),
             ReferenceEquals(book.GetPrintable(2), first),
             ReferenceEquals(book.GetPageFormat(1), firstFormat));
 
-        firstFormat.SetOrientation(PageFormat.LANDSCAPE);
+        firstFormat.Orientation = PageFormat.LANDSCAPE;
         book.SetPage(1, second, secondFormat);
         book.Append(first, firstFormat, 0);
         Observe(
             "book",
             "identity-and-set-page",
-            book.GetNumberOfPages(),
-            book.GetPageFormat(0).GetOrientation(),
+            book.NumberOfPages,
+            book.GetPageFormat(0).Orientation,
             ReferenceEquals(book.GetPrintable(1), second),
             ReferenceEquals(book.GetPageFormat(1), secondFormat));
 
@@ -173,7 +173,7 @@ internal static class Program
         Observe(
             "book",
             "negative-count-shrinks",
-            book.GetNumberOfPages(),
+            book.NumberOfPages,
             ReferenceEquals(book.GetPrintable(0), first),
             ReferenceEquals(book.GetPrintable(1), second));
         Observe(
@@ -195,7 +195,7 @@ internal static class Program
         var document = new PDDocument();
 
         var landscape = new PDPage(new PDRectangle(200, 100));
-        landscape.SetCropBox(new PDRectangle(10, 20, 160, 60));
+        landscape.CropBox = new PDRectangle(10, 20, 160, 60);
         document.AddPage(landscape);
         using (var content = new PDPageContentStream(document, landscape))
         {
@@ -205,12 +205,12 @@ internal static class Program
         }
 
         var rotated = new PDPage(new PDRectangle(100, 200));
-        rotated.SetCropBox(new PDRectangle(5, 15, 80, 160));
-        rotated.SetRotation(90);
+        rotated.CropBox = new PDRectangle(5, 15, 80, 160);
+        rotated.Rotation = 90;
         document.AddPage(rotated);
 
         var portrait = new PDPage(new PDRectangle(120, 180));
-        portrait.SetCropBox(new PDRectangle(6, 8, 100, 150));
+        portrait.CropBox = new PDRectangle(6, 8, 100, 150);
         document.AddPage(portrait);
         return document;
     }
@@ -221,7 +221,7 @@ internal static class Program
         Observe(
             "pageable",
             "page-count-and-auto-layout",
-            automatic.GetNumberOfPages(),
+            automatic.NumberOfPages,
             DescribePageFormat(automatic.GetPageFormat(0)),
             DescribePageFormat(automatic.GetPageFormat(1)),
             DescribePageFormat(automatic.GetPageFormat(2)));
@@ -236,12 +236,12 @@ internal static class Program
         {
             var pageable =
                 new PDFPageable(document, pair.Item2, true, 144, false);
-            pageable.SetSubsamplingAllowed(true);
+            pageable.IsSubsamplingAllowed = true;
             Observe(
                 "orientation",
                 pair.Item1,
                 DescribePageFormat(pageable.GetPageFormat(0)),
-                pageable.IsSubsamplingAllowed(),
+                pageable.IsSubsamplingAllowed,
                 pageable.GetPrintable(0) is PDFPrintable);
         }
 
@@ -250,10 +250,10 @@ internal static class Program
             "pageable",
             "printable-index-contract",
             negative is PDFPrintable,
-            Failure(() => automatic.GetPrintable(automatic.GetNumberOfPages())),
+            Failure(() => automatic.GetPrintable(automatic.NumberOfPages)),
             Failure(() => automatic.GetPageFormat(-1)),
             Failure(() =>
-                automatic.GetPageFormat(automatic.GetNumberOfPages())));
+                automatic.GetPageFormat(automatic.NumberOfPages)));
     }
 
     private static void ObserveScaling(PDDocument document)
@@ -262,7 +262,7 @@ internal static class Program
         paper.SetSize(120, 120);
         paper.SetImageableArea(5, 7, 100, 100);
         var pageFormat = new PageFormat();
-        pageFormat.SetPaper(paper);
+        pageFormat.Paper = paper;
 
         foreach (var pair in new[]
                  {
@@ -421,7 +421,7 @@ internal static class Program
                 invalid.Print(
                     invalidGraphics,
                     pageFormat,
-                    document.GetNumberOfPages()),
+                    document.NumberOfPages),
                 invalidRenderer.Calls);
         }
 
@@ -467,27 +467,27 @@ internal static class Program
             graphics.Translate(7, 11);
             graphics.Scale(1.3, 1.3);
             graphics.SetColor(SKColors.Red);
-            graphics.SetBackground(SKColors.Blue);
+            graphics.Background = SKColors.Blue;
             var originalStroke = new BasicStroke(3.7f);
-            graphics.SetStroke(originalStroke);
+            graphics.Stroke = originalStroke;
             graphics.SetClip(2, 3, 50, 60);
-            var originalTransform = graphics.GetTransform();
-            var originalColor = graphics.GetColor();
-            var originalBackground = graphics.GetBackground();
-            var originalClip = graphics.GetClipBounds();
+            var originalTransform = graphics.Transform;
+            var originalColor = graphics.Color;
+            var originalBackground = graphics.Background;
+            var originalClip = graphics.ClipBounds;
 
             var result = printable.Print(graphics, pageFormat, 0);
             Observe(
                 "lifecycle",
                 "caller-state-isolation",
                 result,
-                originalTransform == graphics.GetTransform(),
-                ReferenceEquals(originalColor, graphics.GetColor()),
-                ReferenceEquals(originalBackground, graphics.GetBackground()),
-                ReferenceEquals(originalStroke, graphics.GetStroke()),
-                originalClip == graphics.GetClipBounds());
-            graphics.SetClip(null);
-            graphics.SetTransform(SKMatrix.CreateIdentity());
+                originalTransform == graphics.Transform,
+                ReferenceEquals(originalColor, graphics.Color),
+                ReferenceEquals(originalBackground, graphics.Background),
+                ReferenceEquals(originalStroke, graphics.Stroke),
+                originalClip == graphics.ClipBounds);
+            graphics.Clip = null;
+            graphics.Transform = SKMatrix.CreateIdentity();
             graphics.SetColor(SKColors.Black);
             graphics.FillRect(120, 120, 5, 5);
         }
@@ -566,8 +566,8 @@ internal static class Program
         int orientation)
     {
         var format = new PageFormat();
-        format.SetPaper(paper);
-        format.SetOrientation(orientation);
+        format.Paper = paper;
+        format.Orientation = orientation;
         return format;
     }
 
@@ -579,28 +579,28 @@ internal static class Program
         paper.SetSize(width, height);
         paper.SetImageableArea(0, 0, width, height);
         var format = new PageFormat();
-        format.SetPaper(paper);
+        format.Paper = paper;
         return format;
     }
 
     private static string DescribePageFormat(PageFormat format)
     {
-        var paper = format.GetPaper();
+        var paper = format.Paper;
         return Value(
-            format.GetOrientation(),
-            format.GetWidth(),
-            format.GetHeight(),
-            format.GetImageableX(),
-            format.GetImageableY(),
-            format.GetImageableWidth(),
-            format.GetImageableHeight(),
-            paper.GetWidth(),
-            paper.GetHeight(),
-            paper.GetImageableX(),
-            paper.GetImageableY(),
-            paper.GetImageableWidth(),
-            paper.GetImageableHeight(),
-            Numbers(format.GetMatrix()));
+            format.Orientation,
+            format.Width,
+            format.Height,
+            format.ImageableX,
+            format.ImageableY,
+            format.ImageableWidth,
+            format.ImageableHeight,
+            paper.Width,
+            paper.Height,
+            paper.ImageableX,
+            paper.ImageableY,
+            paper.ImageableWidth,
+            paper.ImageableHeight,
+            Numbers(format.Matrix));
     }
 
     private static string OrientationName(int orientation) =>
@@ -813,7 +813,7 @@ internal static class Program
             Calls++;
             ScaleX = scaleX;
             ScaleY = scaleY;
-            Transform = graphics.GetTransform();
+            Transform = graphics.Transform;
             if (fail)
                 throw new IOException(
                     "deliberate printing probe failure");

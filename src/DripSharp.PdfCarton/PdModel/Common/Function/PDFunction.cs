@@ -25,7 +25,7 @@ public abstract class PDFunction : global::DripSharp.PdfCarton.PdModel.Common.CO
     if ((function is global::DripSharp.PdfCarton.Cos.COSStream)) {
       this.functionStream
         = new global::DripSharp.PdfCarton.PdModel.Common.PDStream((global::DripSharp.PdfCarton.Cos.COSStream)(function!));
-      this.functionStream.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
+      this.functionStream.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
         global::DripSharp.PdfCarton.Cos.COSName.Function);
     } else {
       if ((function is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
@@ -34,19 +34,19 @@ public abstract class PDFunction : global::DripSharp.PdfCarton.PdModel.Common.CO
     }
   }
 
-  public abstract int GetFunctionType();
+  public abstract int FunctionType { get; }
 
-  public global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    if ((this.functionStream != default!)) {
-      return this.functionStream.GetCOSObject();
-    } else {
-      return this.functionDictionary;
+  public global::DripSharp.PdfCarton.Cos.COSDictionary COSObject {
+    get {
+      if ((this.functionStream != default!)) {
+        return this.functionStream.COSObject;
+      } else {
+        return this.functionDictionary;
+      }
     }
   }
 
-  protected internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDStream GetPDStream() {
-    return this.functionStream;
-  }
+  protected internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDStream PDStream => this.functionStream;
 
   public static global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction Create(global::DripSharp.PdfCarton.Cos.COSBase function) {
     if ((function == global::DripSharp.PdfCarton.Cos.COSName.Identity)) {
@@ -79,66 +79,72 @@ public abstract class PDFunction : global::DripSharp.PdfCarton.PdModel.Common.CO
     }
   }
 
-  public virtual int GetNumberOfOutputParameters() {
-    if ((this.numberOfOutputValues == unchecked(-1))) {
-      global::DripSharp.PdfCarton.Cos.COSArray rangeValues = this.GetRangeValues();
-      if ((rangeValues == default!)) {
-        this.numberOfOutputValues = 0;
-      } else {
-        this.numberOfOutputValues
-          = global::DripSharp.Runtime.JavaCompat.IntegralDivide(rangeValues.Size(), 2);
+  public virtual int NumberOfOutputParameters {
+    get {
+      if ((this.numberOfOutputValues == unchecked(-1))) {
+        global::DripSharp.PdfCarton.Cos.COSArray rangeValues = this.RangeValues;
+        if ((rangeValues == default!)) {
+          this.numberOfOutputValues = 0;
+        } else {
+          this.numberOfOutputValues
+            = global::DripSharp.Runtime.JavaCompat.IntegralDivide(rangeValues.Size(), 2);
+        }
       }
+      return this.numberOfOutputValues;
     }
-    return this.numberOfOutputValues;
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetRangeForOutput(int n) {
-    global::DripSharp.PdfCarton.Cos.COSArray rangeValues = this.GetRangeValues();
+    global::DripSharp.PdfCarton.Cos.COSArray rangeValues = this.RangeValues;
     return new global::DripSharp.PdfCarton.PdModel.Common.PDRange(rangeValues, n);
   }
 
-  public virtual void SetRangeValues(global::DripSharp.PdfCarton.Cos.COSArray rangeValues) {
-    this.range = rangeValues;
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Range, rangeValues);
-  }
-
-  public virtual int GetNumberOfInputParameters() {
-    if ((this.numberOfInputValues == unchecked(-1))) {
-      global::DripSharp.PdfCarton.Cos.COSArray array = this.GetDomainValues();
-      this.numberOfInputValues = global::DripSharp.Runtime.JavaCompat.IntegralDivide(array.Size(),
-        2);
+  public virtual int NumberOfInputParameters {
+    get {
+      if ((this.numberOfInputValues == unchecked(-1))) {
+        global::DripSharp.PdfCarton.Cos.COSArray array = this.DomainValues;
+        this.numberOfInputValues = global::DripSharp.Runtime.JavaCompat.IntegralDivide(array.Size(),
+          2);
+      }
+      return this.numberOfInputValues;
     }
-    return this.numberOfInputValues;
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetDomainForInput(int n) {
-    global::DripSharp.PdfCarton.Cos.COSArray domainValues = this.GetDomainValues();
+    global::DripSharp.PdfCarton.Cos.COSArray domainValues = this.DomainValues;
     return new global::DripSharp.PdfCarton.PdModel.Common.PDRange(domainValues, n);
-  }
-
-  public virtual void SetDomainValues(global::DripSharp.PdfCarton.Cos.COSArray domainValues) {
-    this.domain = domainValues;
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Domain, domainValues);
   }
 
   public abstract float[] Eval(float[] input);
 
-  protected internal virtual global::DripSharp.PdfCarton.Cos.COSArray GetRangeValues() {
-    if ((this.range == default!)) {
-      this.range = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Range);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray RangeValues {
+    get {
+      if ((this.range == default!)) {
+        this.range = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Range);
+      }
+      return this.range;
     }
-    return this.range;
+    set {
+      this.range = value;
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Range, value);
+    }
   }
 
-  private global::DripSharp.PdfCarton.Cos.COSArray GetDomainValues() {
-    if ((this.domain == default!)) {
-      this.domain = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Domain);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray DomainValues {
+    get {
+      if ((this.domain == default!)) {
+        this.domain = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Domain);
+      }
+      return this.domain;
     }
-    return this.domain;
+    set {
+      this.domain = value;
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Domain, value);
+    }
   }
 
   protected internal virtual float[] ClipToRange(float[] inputValues) {
-    global::DripSharp.PdfCarton.Cos.COSArray rangesArray = this.GetRangeValues();
+    global::DripSharp.PdfCarton.Cos.COSArray rangesArray = this.RangeValues;
     float[] result;
     if (((rangesArray != default!) && (rangesArray.Size() > 0))) {
       float[] rangeValues = rangesArray.ToFloatArray();
@@ -177,9 +183,8 @@ public abstract class PDFunction : global::DripSharp.PdfCarton.PdModel.Common.CO
   }
 
   public override string ToString() {
-    return global::DripSharp.Runtime.JavaCompat.Concat("FunctionType", this.GetFunctionType());
+    return global::DripSharp.Runtime.JavaCompat.Concat("FunctionType", this.FunctionType);
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

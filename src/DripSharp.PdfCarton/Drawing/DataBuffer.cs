@@ -49,7 +49,7 @@ internal sealed class DataBufferByte : DataBuffer
     {
     }
 
-    public byte[] GetData() => Raster.GetByteData();
+    public byte[] Data => Raster.ByteData;
 }
 
 internal sealed class DataBufferUShort : DataBuffer
@@ -59,7 +59,7 @@ internal sealed class DataBufferUShort : DataBuffer
     {
     }
 
-    public short[] GetData() => Raster.GetUShortData();
+    public short[] Data => Raster.UShortData;
 }
 
 internal sealed class DataBufferInt : DataBuffer
@@ -68,5 +68,5 @@ internal sealed class DataBufferInt : DataBuffer
     {
     }
 
-    public int[] GetData() => Raster.GetIntData();
+    public int[] Data => Raster.GetIntData();
 }

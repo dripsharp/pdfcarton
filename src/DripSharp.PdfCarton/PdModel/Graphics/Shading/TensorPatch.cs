@@ -13,7 +13,7 @@ internal class TensorPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shadin
   : base(color) {
     base.ControlPoints = this.ReshapeControlPoints(tcp);
     base.Level = this.CalcLevel();
-    base.ListOfTriangles = this.GetTriangles();
+    base.ListOfTriangles = this.Triangles;
   }
 
   private global::DripSharp.PdfCarton.Drawing.Point2D[][] ReshapeControlPoints(global::DripSharp.PdfCarton.Drawing.Point2D[] tcp) {
@@ -97,10 +97,12 @@ internal class TensorPatch : global::DripSharp.PdfCarton.PdModel.Graphics.Shadin
     return (dd > 0);
   }
 
-  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> GetTriangles() {
-    global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoordinateColorPair[][] patchCC
-      = this.GetPatchCoordinatesColor();
-    return this.GetShadedTriangles(patchCC);
+  private global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> Triangles {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Graphics.Shading.CoordinateColorPair[][] patchCC
+        = this.GetPatchCoordinatesColor();
+      return this.GetShadedTriangles(patchCC);
+    }
   }
 
   protected internal override global::DripSharp.PdfCarton.Drawing.Point2D[] GetFlag1Edge() {

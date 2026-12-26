@@ -22,7 +22,7 @@ public abstract class PDChoice
 
   public PDChoice(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm)
   : base(acroForm) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ft,
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ft,
       global::DripSharp.PdfCarton.Cos.COSName.Ch);
   }
 
@@ -33,23 +33,24 @@ public abstract class PDChoice
 
   }
 
-  public virtual global::System.Collections.Generic.IList<string> GetOptions() {
-    global::DripSharp.PdfCarton.Cos.COSBase values
-      = this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Opt);
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.GetPairableItems(values,
-      0);
-  }
-
-  public virtual void SetOptions(global::System.Collections.Generic.IList<string> displayValues) {
-    if (((displayValues != default!)
-      && !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(displayValues))) {
-      if (this.IsSort()) {
-        global::DripSharp.Runtime.JavaCompat.SortList(displayValues);
+  public virtual global::System.Collections.Generic.IList<string> Options {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase values
+        = this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Opt);
+      return global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.GetPairableItems(values,
+        0);
+    }
+    set {
+      if (((value != default!)
+        && !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(value))) {
+        if (this.IsSort) {
+          global::DripSharp.Runtime.JavaCompat.SortList(value);
+        }
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt,
+          global::DripSharp.PdfCarton.Cos.COSArray.OfCOSStrings(value));
+      } else {
+        this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Opt);
       }
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt,
-        global::DripSharp.PdfCarton.Cos.COSArray.OfCOSStrings(displayValues));
-    } else {
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Opt);
     }
   }
 
@@ -65,7 +66,7 @@ public abstract class PDChoice
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue> keyValuePairs
           = global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.ToKeyValueList(exportValues,
           displayValues);
-        if (this.IsSort()) {
+        if (this.IsSort) {
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.SortByValue(keyValuePairs);
         }
         global::DripSharp.PdfCarton.Cos.COSArray options
@@ -76,147 +77,133 @@ public abstract class PDChoice
             = new global::DripSharp.PdfCarton.Cos.COSArray();
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.KeyValue pair
             = global::DripSharp.Runtime.JavaCompat.ListGet(keyValuePairs, i);
-          entry.Add(new global::DripSharp.PdfCarton.Cos.COSString(pair.GetKey()));
-          entry.Add(new global::DripSharp.PdfCarton.Cos.COSString(pair.GetValue()));
+          entry.Add(new global::DripSharp.PdfCarton.Cos.COSString(pair.Key));
+          entry.Add(new global::DripSharp.PdfCarton.Cos.COSString(pair.Value));
           options.Add(entry);
         }
-        this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt, options);
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt, options);
       }
     } else {
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Opt);
+      this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Opt);
     }
   }
 
-  public virtual global::System.Collections.Generic.IList<string> GetOptionsDisplayValues() {
-    global::DripSharp.PdfCarton.Cos.COSBase values
-      = this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Opt);
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.GetPairableItems(values,
-      1);
+  public virtual global::System.Collections.Generic.IList<string> OptionsDisplayValues {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase values
+        = this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Opt);
+      return global::DripSharp.PdfCarton.PdModel.Interactive.Form.FieldUtils.GetPairableItems(values,
+        1);
+    }
   }
 
-  public virtual global::System.Collections.Generic.IList<string> GetOptionsExportValues() {
-    return this.GetOptions();
+  public virtual global::System.Collections.Generic.IList<string> OptionsExportValues => this.Options;
+
+  public virtual bool HasSeparateExportAndDisplayValues {
+    get {
+      global::System.Collections.Generic.IList<string> exportValues = this.OptionsExportValues;
+      global::System.Collections.Generic.IList<string> displayValues = this.OptionsDisplayValues;
+      return !global::DripSharp.Runtime.JavaCompat.Equals(exportValues, displayValues);
+    }
   }
 
-  public virtual bool HasSeparateExportAndDisplayValues() {
-    global::System.Collections.Generic.IList<string> exportValues = this.GetOptionsExportValues();
-    global::System.Collections.Generic.IList<string> displayValues = this.GetOptionsDisplayValues();
-    return !global::DripSharp.Runtime.JavaCompat.Equals(exportValues, displayValues);
-  }
-
-  public virtual global::System.Collections.Generic.IList<int?> GetSelectedOptionsIndex() {
-    global::DripSharp.PdfCarton.Cos.COSArray value
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.I);
-    return global::DripSharp.Runtime.JavaCompat.CastList<int?>(((value != default!)
-      ? value.ToCOSNumberIntegerList() : global::System.Array.Empty<int>()));
+  public virtual global::System.Collections.Generic.IList<int?> SelectedOptionsIndex {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray value
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.I);
+      return global::DripSharp.Runtime.JavaCompat.CastList<int?>(((value != default!)
+        ? value.ToCOSNumberIntegerList() : global::System.Array.Empty<int>()));
+    }
   }
 
   public virtual void SetSelectedOptionsIndex(global::System.Collections.Generic.IList<int> values) {
     if (((values != default!) && !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(values))) {
-      if (!(this.IsMultiSelect())) {
+      if (!(this.IsMultiSelect)) {
         throw new global::System.ArgumentException("Setting the indices is not allowed for choice fields not allowing multiple selections.");
       }
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.I,
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.I,
         global::DripSharp.PdfCarton.Cos.COSArray.OfCOSIntegers(values));
     } else {
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.I);
+      this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.I);
     }
   }
 
-  public virtual bool IsSort() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_SORT);
+  public virtual bool IsSort {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_SORT);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_SORT, value);
   }
 
-  public virtual void SetSort(bool sort) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_SORT, sort);
+  public virtual bool IsMultiSelect {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_MULTI_SELECT);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_MULTI_SELECT, value);
   }
 
-  public virtual bool IsMultiSelect() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_MULTI_SELECT);
+  public virtual bool IsDoNotSpellCheck {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_DO_NOT_SPELL_CHECK);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_DO_NOT_SPELL_CHECK,
+        value);
   }
 
-  public virtual void SetMultiSelect(bool multiSelect) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_MULTI_SELECT, multiSelect);
+  public virtual bool IsCommitOnSelChange {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_COMMIT_ON_SEL_CHANGE);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_COMMIT_ON_SEL_CHANGE,
+        value);
   }
 
-  public virtual bool IsDoNotSpellCheck() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_DO_NOT_SPELL_CHECK);
-  }
-
-  public virtual void SetDoNotSpellCheck(bool doNotSpellCheck) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_DO_NOT_SPELL_CHECK,
-      doNotSpellCheck);
-  }
-
-  public virtual bool IsCommitOnSelChange() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_COMMIT_ON_SEL_CHANGE);
-  }
-
-  public virtual void SetCommitOnSelChange(bool commitOnSelChange) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_COMMIT_ON_SEL_CHANGE,
-      commitOnSelChange);
-  }
-
-  public virtual bool IsCombo() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_COMBO);
-  }
-
-  public virtual void SetCombo(bool combo) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_COMBO, combo);
+  public virtual bool IsCombo {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_COMBO);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice.FLAG_COMBO, value);
   }
 
   public override void SetValue(string value) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.V, value);
+    this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.V, value);
     this.SetSelectedOptionsIndex((global::System.Collections.Generic.IList<int>)default!);
     this.ApplyChange();
   }
 
   public virtual void SetDefaultValue(string value) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.Dv, value);
+    this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.Dv, value);
   }
 
-  public virtual void SetValue(global::System.Collections.Generic.IList<string> values) {
-    if (((values != default!) && !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(values))) {
-      if (!(this.IsMultiSelect())) {
-        throw new global::System.ArgumentException("The list box does not allow multiple selections.");
+  public virtual global::System.Collections.Generic.IList<string> Value {
+    get => this.GetValueFor(global::DripSharp.PdfCarton.Cos.COSName.V);
+    set {
+      if (((value != default!) && !global::DripSharp.Runtime.JavaCompat.ListIsEmpty(value))) {
+        if (!(this.IsMultiSelect)) {
+          throw new global::System.ArgumentException("The list box does not allow multiple selections.");
+        }
+        global::System.Collections.Generic.IList<string> options = this.Options;
+        if (!global::DripSharp.Runtime.JavaCompat.ContainsAll(options,
+          global::DripSharp.Runtime.JavaCompat.CastObjects(value))) {
+          throw new global::System.ArgumentException("The values are not contained in the selectable options.");
+        }
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.V,
+          global::DripSharp.PdfCarton.Cos.COSArray.OfCOSStrings(value));
+        this.UpdateSelectedOptionsIndex(value, options);
+      } else {
+        this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.V);
+        this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.I);
       }
-      global::System.Collections.Generic.IList<string> options = this.GetOptions();
-      if (!global::DripSharp.Runtime.JavaCompat.ContainsAll(options,
-        global::DripSharp.Runtime.JavaCompat.CastObjects(values))) {
-        throw new global::System.ArgumentException("The values are not contained in the selectable options.");
-      }
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.V,
-        global::DripSharp.PdfCarton.Cos.COSArray.OfCOSStrings(values));
-      this.UpdateSelectedOptionsIndex(values, options);
-    } else {
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.V);
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.I);
+      this.ApplyChange();
     }
-    this.ApplyChange();
   }
 
-  public virtual global::System.Collections.Generic.IList<string> GetValue() {
-    return this.GetValueFor(global::DripSharp.PdfCarton.Cos.COSName.V);
-  }
-
-  public virtual global::System.Collections.Generic.IList<string> GetDefaultValue() {
-    return this.GetValueFor(global::DripSharp.PdfCarton.Cos.COSName.Dv);
-  }
+  public virtual global::System.Collections.Generic.IList<string> DefaultValue => this.GetValueFor(global::DripSharp.PdfCarton.Cos.COSName.Dv);
 
   private global::System.Collections.Generic.IList<string> GetValueFor(global::DripSharp.PdfCarton.Cos.COSName name) {
-    global::DripSharp.PdfCarton.Cos.COSBase value = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase value = this.COSObject.GetDictionaryObject(name);
     if ((value is global::DripSharp.PdfCarton.Cos.COSString)) {
-      return global::DripSharp.Runtime.JavaCompat.ListOf<string>(((global::DripSharp.PdfCarton.Cos.COSString)(value!)).GetString());
+      return global::DripSharp.Runtime.JavaCompat.ListOf<string>(((global::DripSharp.PdfCarton.Cos.COSString)(value!)).String);
     } else {
       if ((value is global::DripSharp.PdfCarton.Cos.COSArray)) {
         return ((global::DripSharp.PdfCarton.Cos.COSArray)(value!)).ToCOSStringStringList();
@@ -225,9 +212,7 @@ public abstract class PDChoice
     return global::System.Array.Empty<string>();
   }
 
-  public override string GetValueAsString() {
-    return global::DripSharp.Runtime.JavaCompat.ArrayToString(global::DripSharp.Runtime.JavaCompat.ToObjectArray(this.GetValue()));
-  }
+  public override string ValueAsString => global::DripSharp.Runtime.JavaCompat.ArrayToString(global::DripSharp.Runtime.JavaCompat.ToObjectArray(this.Value));
 
   private void UpdateSelectedOptionsIndex(global::System.Collections.Generic.IList<string> values,
     global::System.Collections.Generic.IList<string> options) {

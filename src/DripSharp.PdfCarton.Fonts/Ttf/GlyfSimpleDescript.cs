@@ -63,13 +63,9 @@ public class GlyfSimpleDescript : global::DripSharp.PdfCarton.Fonts.Ttf.GlyfDesc
     return this.yCoordinates[i];
   }
 
-  public override bool IsComposite() {
-    return false;
-  }
+  public override bool IsComposite => false;
 
-  public override int GetPointCount() {
-    return this.pointCount;
-  }
+  public override int PointCount => this.pointCount;
 
   private void ReadCoords(int count, global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream bais,
     short x0) {

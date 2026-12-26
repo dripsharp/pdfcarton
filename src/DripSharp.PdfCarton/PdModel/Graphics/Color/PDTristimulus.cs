@@ -29,31 +29,20 @@ public sealed class PDTristimulus : global::DripSharp.PdfCarton.PdModel.Common.C
     }
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.values;
+  public global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.values;
+
+  public float X {
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(0)!)).FloatValue();
+    set => this.values.Set(0, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public float GetX() {
-    return ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(0)!)).FloatValue();
+  public float Y {
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(1)!)).FloatValue();
+    set => this.values.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public void SetX(float x) {
-    this.values.Set(0, new global::DripSharp.PdfCarton.Cos.COSFloat(x));
-  }
-
-  public float GetY() {
-    return ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(1)!)).FloatValue();
-  }
-
-  public void SetY(float y) {
-    this.values.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(y));
-  }
-
-  public float GetZ() {
-    return ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(2)!)).FloatValue();
-  }
-
-  public void SetZ(float z) {
-    this.values.Set(2, new global::DripSharp.PdfCarton.Cos.COSFloat(z));
+  public float Z {
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(2)!)).FloatValue();
+    set => this.values.Set(2, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 }

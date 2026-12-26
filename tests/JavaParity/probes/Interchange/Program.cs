@@ -109,33 +109,33 @@ internal static class Program
     {
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(200, 100));
-        page.SetStructParents(7);
+        page.StructParents = 7;
         document.AddPage(page);
 
-        var catalog = document.GetDocumentCatalog();
+        var catalog = document.DocumentCatalog;
         var markInfo = new PDMarkInfo();
-        markInfo.SetMarked(true);
+        markInfo.IsMarked = true;
         markInfo.SetUserProperties(true);
-        catalog.SetMarkInfo(markInfo);
+        catalog.MarkInfo = markInfo;
 
         var root = new PDStructureTreeRoot();
-        root.SetParentTreeNextKey(8);
+        root.ParentTreeNextKey = 8;
         root.SetRoleMap(new Dictionary<string, string> { ["CustomSect"] = "Sect" });
-        catalog.SetStructureTreeRoot(root);
+        catalog.StructureTreeRoot = root;
 
         var section = new PDStructureElement("CustomSect", root);
-        section.SetElementIdentifier("section-1");
-        section.SetTitle("Tagged title");
-        section.SetLanguage("en-US");
-        section.SetAlternateDescription("Tagged alternate");
-        section.SetExpandedForm("Expanded section");
-        section.SetActualText("Logical section");
-        section.SetRevisionNumber(2);
-        section.SetPage(page);
+        section.ElementIdentifier = "section-1";
+        section.Title = "Tagged title";
+        section.Language = "en-US";
+        section.AlternateDescription = "Tagged alternate";
+        section.ExpandedForm = "Expanded section";
+        section.ActualText = "Logical section";
+        section.RevisionNumber = 2;
+        section.Page = page;
         root.AppendKid(section);
 
         var layout = new PDLayoutAttributeObject();
-        layout.SetPlacement(PDLayoutAttributeObject.PlacementBlock);
+        layout.Placement = PDLayoutAttributeObject.PlacementBlock;
         layout.SetAllPaddings(4);
         section.AddAttribute(layout);
         section.IncrementRevisionNumber();
@@ -143,36 +143,33 @@ internal static class Program
         section.AddClassName("BodyClass");
 
         var classLayout = new PDLayoutAttributeObject();
-        classLayout.SetPlacement(PDLayoutAttributeObject.PlacementInline);
-        root.SetClassMap(
-            new Dictionary<string, object> { ["BodyClass"] = classLayout });
+        classLayout.Placement = PDLayoutAttributeObject.PlacementInline;
+        root.ClassMap = new Dictionary<string, object> { ["BodyClass"] = classLayout };
 
         var paragraph = new PDStructureElement("P", section);
-        paragraph.SetActualText("Actual tagged text");
-        paragraph.SetPage(page);
+        paragraph.ActualText = "Actual tagged text";
+        paragraph.Page = page;
         paragraph.AppendKid(0);
         section.AppendKid(paragraph);
 
         var markedReference = new PDMarkedContentReference();
-        markedReference.SetPage(page);
-        markedReference.SetMCID(1);
+        markedReference.Page = page;
+        markedReference.MCID = 1;
         section.AppendKid(markedReference);
 
         var idTree = new DripSharp.PdfCarton.PdModel.PDStructureElementNameTreeNode();
-        idTree.SetNames(
-            new Dictionary<string, PDStructureElement> { ["section-1"] = section });
-        root.SetIDTree(idTree);
+        idTree.Names = new Dictionary<string, PDStructureElement> { ["section-1"] = section };
+        root.IDTree = idTree;
 
         var parents = new COSArray();
         parents.Add(paragraph);
         parents.Add(section);
         var parentTree = new PDNumberTreeNode(typeof(PDParentTreeValue));
-        parentTree.SetNumbers(
-            new Dictionary<int, COSObjectable>
+        parentTree.Numbers = new Dictionary<int, COSObjectable>
             {
                 [7] = new PDParentTreeValue(parents)
-            });
-        root.SetParentTree(parentTree);
+            };
+        root.ParentTree = parentTree;
 
         var font = new PDType1Font(Standard14Fonts.FontName.Helvetica);
         using (var content = new PDPageContentStream(document, page))
@@ -217,7 +214,7 @@ internal static class Program
         properties.AddGroup(enabled);
         properties.AddGroup(disabled);
         properties.SetGroupEnabled(disabled, false);
-        document.GetDocumentCatalog().SetOCProperties(properties);
+        document.DocumentCatalog.OCProperties = properties;
 
         var anyOn = Membership(enabled, disabled, COSName.AnyOn);
         var allOn = Membership(enabled, disabled, COSName.AllOn);
@@ -241,8 +238,8 @@ internal static class Program
         COSName policy)
     {
         var membership = new PDOptionalContentMembershipDictionary();
-        membership.SetOCGs(new List<PDPropertyList> { first, second });
-        membership.SetVisibilityPolicy(policy);
+        membership.OCGs = new List<PDPropertyList> { first, second };
+        membership.VisibilityPolicy = policy;
         return membership;
     }
 
@@ -274,83 +271,83 @@ internal static class Program
     private static FDFDocument NewProgrammaticFdf()
     {
         var document = new FDFDocument();
-        var dictionary = document.GetCatalog().GetFDF();
+        var dictionary = document.Catalog.FDF;
         var file = new PDSimpleFileSpecification();
-        file.SetFile("forms/source-target.pdf");
-        dictionary.SetFile(file);
-        dictionary.SetEncoding("Shift-JIS");
+        file.File = "forms/source-target.pdf";
+        dictionary.File = file;
+        dictionary.Encoding = "Shift-JIS";
 
         var ids = new COSArray();
         ids.Add(new COSString("original-id"));
         ids.Add(new COSString("modified-id"));
-        dictionary.SetID(ids);
+        dictionary.ID = ids;
 
         var alpha = new FDFField();
-        alpha.SetPartialFieldName("alpha");
-        alpha.SetValue("A&B<1>");
+        alpha.PartialFieldName = "alpha";
+        alpha.Value = "A&B<1>";
         alpha.SetFieldFlags(3);
 
         var choice = new FDFField();
-        choice.SetPartialFieldName("choice");
-        choice.SetValue(new List<string> { "first", "second" });
+        choice.PartialFieldName = "choice";
+        choice.Value = new List<string> { "first", "second" };
 
         var parent = new FDFField();
-        parent.SetPartialFieldName("parent");
+        parent.PartialFieldName = "parent";
         var child = new FDFField();
-        child.SetPartialFieldName("child");
-        child.SetValue("nested");
-        parent.SetKids(new List<FDFField> { child });
+        child.PartialFieldName = "child";
+        child.Value = "nested";
+        parent.Kids = new List<FDFField> { child };
 
-        dictionary.SetFields(new List<FDFField> { alpha, choice, parent });
+        dictionary.Fields = new List<FDFField> { alpha, choice, parent };
         return document;
     }
 
     private static void ObserveTaggedRoundTrip(string path)
     {
         using var document = Loader.LoadPDF(new FileInfo(path));
-        var catalog = document.GetDocumentCatalog();
-        var markInfo = catalog.GetMarkInfo();
-        var root = catalog.GetStructureTreeRoot();
-        var rootKids = root.GetKids();
+        var catalog = document.DocumentCatalog;
+        var markInfo = catalog.MarkInfo;
+        var root = catalog.StructureTreeRoot;
+        var rootKids = root.Kids;
         var section = (PDStructureElement)rootKids[0];
-        var sectionKids = section.GetKids();
+        var sectionKids = section.Kids;
         var paragraph = (PDStructureElement)sectionKids[0];
         var markedReference = (PDMarkedContentReference)sectionKids[1];
-        var attributes = section.GetAttributes();
-        var classes = section.GetClassNames();
-        var role = root.GetRoleMap()["CustomSect"];
-        var classMap = root.GetClassMap();
-        var idValue = root.GetIDTree().GetValue("section-1");
-        var parentValue = root.GetParentTree().GetValue(7);
+        var attributes = section.Attributes;
+        var classes = section.ClassNames;
+        var role = root.RoleMap["CustomSect"];
+        var classMap = root.ClassMap;
+        var idValue = root.IDTree.GetValue("section-1");
+        var parentValue = root.ParentTree.GetValue(7);
 
         Observe(
             "structure-roundtrip",
             "foreign-catalog",
-            $"{markInfo.IsMarked()}|{markInfo.UsesUserProperties()}|{rootKids.Count}|{root.GetParentTreeNextKey()}");
+            $"{markInfo.IsMarked}|{markInfo.UsesUserProperties()}|{rootKids.Count}|{root.ParentTreeNextKey}");
         Observe(
             "structure-model",
             "logical-reading-data",
-            $"{section.GetStructureType()}|{section.GetStandardStructureType()}|{section.GetElementIdentifier()}|{section.GetTitle()}|{section.GetLanguage()}|{section.GetAlternateDescription()}|{section.GetExpandedForm()}|{section.GetActualText()}");
+            $"{section.StructureType}|{section.StandardStructureType}|{section.ElementIdentifier}|{section.Title}|{section.Language}|{section.AlternateDescription}|{section.ExpandedForm}|{section.ActualText}");
         Observe(
             "structure-model",
             "kid-order",
-            $"{KidKind(sectionKids[0])},{KidKind(sectionKids[1])}|{paragraph.GetActualText()}|{markedReference.GetMCID()}");
+            $"{KidKind(sectionKids[0])},{KidKind(sectionKids[1])}|{paragraph.ActualText}|{markedReference.MCID}");
         Observe(
             "structure-attributes",
             "revisions",
-            $"{section.GetRevisionNumber()}|{attributes.Size()}|{attributes.GetRevisionNumber(0)}|{classes.Size()}|{classes.GetObject(0)}|{classes.GetRevisionNumber(0)}");
+            $"{section.RevisionNumber}|{attributes.Size()}|{attributes.GetRevisionNumber(0)}|{classes.Size()}|{classes.GetObject(0)}|{classes.GetRevisionNumber(0)}");
         Observe(
             "structure-attributes",
             "maps",
-            $"{role}|{classMap.Count}|{idValue.GetElementIdentifier()}");
+            $"{role}|{classMap.Count}|{idValue.ElementIdentifier}");
         Observe(
             "structure-parent-tree",
             "number-tree",
-            $"{root.GetParentTree().GetLowerLimit()}|{root.GetParentTree().GetUpperLimit()}|{ParentTreeSize(parentValue)}");
+            $"{root.ParentTree.LowerLimit}|{root.ParentTree.UpperLimit}|{ParentTreeSize(parentValue)}");
 
         var extractor = new PDFMarkedContentExtractor();
         extractor.ProcessPage(document.GetPage(0));
-        var marked = extractor.GetMarkedContents();
+        var marked = extractor.MarkedContents;
         Observe(
             "marked-content",
             "extracted-order",
@@ -358,7 +355,7 @@ internal static class Program
                 ",",
                 marked.Select(
                     item =>
-                        $"{item.GetTag()}:{item.GetMCID()}:{item.GetActualText() ?? "-"}:{item.GetAlternateDescription() ?? "-"}")));
+                        $"{item.Tag}:{item.MCID}:{item.ActualText ?? "-"}:{item.AlternateDescription ?? "-"}")));
         Observe(
             "marked-content",
             "extracted-text",
@@ -366,9 +363,9 @@ internal static class Program
                 "|",
                 marked.Select(
                     item => string.Concat(
-                        item.GetContents()
+                        item.Contents
                             .OfType<TextPosition>()
-                            .Select(position => position.GetUnicode())))));
+                            .Select(position => position.Unicode)))));
     }
 
     private static string KidKind(object kid) =>
@@ -384,7 +381,7 @@ internal static class Program
     private static int ParentTreeSize(object value)
     {
         var parent = (PDParentTreeValue)value;
-        return ((COSArray)parent.GetCOSObject()).Size();
+        return ((COSArray)parent.COSObject).Size();
     }
 
     private static void ObserveOptionalContentModel(string exchange)
@@ -404,14 +401,14 @@ internal static class Program
         Observe(
             "optional-model",
             "base-and-overrides",
-            $"{properties.GetBaseState()}|{properties.IsGroupEnabled(enabled)}|{properties.IsGroupEnabled(disabled)}|{firstDisable}|{secondDisable}");
+            $"{properties.BaseState}|{properties.IsGroupEnabled(enabled)}|{properties.IsGroupEnabled(disabled)}|{firstDisable}|{secondDisable}");
 
-        properties.SetBaseState(PDOptionalContentProperties.BaseState.Off);
+        properties.BaseState = global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.OptionalContentBaseState.Off;
         properties.SetGroupEnabled(enabled, true);
         Observe(
             "optional-model",
             "off-base",
-            $"{properties.GetBaseState()}|{properties.IsGroupEnabled(enabled)}|{properties.IsGroupEnabled(disabled)}");
+            $"{properties.BaseState}|{properties.IsGroupEnabled(enabled)}|{properties.IsGroupEnabled(disabled)}");
 
         var usage = new COSDictionary();
         var view = new COSDictionary();
@@ -423,7 +420,7 @@ internal static class Program
         var export = new COSDictionary();
         export.SetItem(COSName.ExportState, COSName.OFF);
         usage.SetItem(COSName.Export, export);
-        enabled.GetCOSObject().SetItem(COSName.Usage, usage);
+        enabled.COSObject.SetItem(COSName.Usage, usage);
         Observe(
             "optional-model",
             "usage-applications",
@@ -433,7 +430,7 @@ internal static class Program
         Observe(
             "optional-membership",
             "policy-and-order",
-            $"{membership.GetVisibilityPolicy().GetName()}|{string.Join(",", membership.GetOCGs().Select(group => ((PDOptionalContentGroup)group).GetName()))}");
+            $"{membership.VisibilityPolicy.Value}|{string.Join(",", membership.OCGs.Select(group => ((PDOptionalContentGroup)group).Name))}");
 
         using var loaded = Loader.LoadPDF(
             new FileInfo(Path.Combine(exchange, LayeredName)));
@@ -443,7 +440,7 @@ internal static class Program
     private static void ObserveLayeredRoundTrip(string path)
     {
         using var document = Loader.LoadPDF(new FileInfo(path));
-        var properties = document.GetDocumentCatalog().GetOCProperties();
+        var properties = document.DocumentCatalog.OCProperties;
         var renderer = new PDFRenderer(document);
         Observe(
             "optional-roundtrip",
@@ -473,29 +470,29 @@ internal static class Program
     private static void ObserveFdfModel()
     {
         using var document = NewProgrammaticFdf();
-        var dictionary = document.GetCatalog().GetFDF();
-        var fields = dictionary.GetFields();
-        var choice = (IList<string>)fields[1].GetValue();
+        var dictionary = document.Catalog.FDF;
+        var fields = dictionary.Fields;
+        var choice = (IList<string>)fields[1].Value;
         Observe(
             "fdf-model",
             "fields",
-            $"{fields.Count}|{string.Join(",", fields.Select(field => field.GetPartialFieldName()))}|{fields[0].GetValue()}|{string.Join(",", choice)}|{fields[2].GetKids()[0].GetValue()}");
+            $"{fields.Count}|{string.Join(",", fields.Select(field => field.PartialFieldName))}|{fields[0].Value}|{string.Join(",", choice)}|{fields[2].Kids[0].Value}");
         Observe(
             "fdf-model",
             "dictionary",
-            $"{dictionary.GetFile().GetFile()}|{dictionary.GetEncoding()}|{dictionary.GetID().Size()}|{fields[0].GetFieldFlags()}");
+            $"{dictionary.File.File}|{dictionary.Encoding}|{dictionary.ID.Size()}|{fields[0].FieldFlags}");
 
         var annotation = new FDFAnnotationText();
         annotation.SetPage(2);
-        annotation.SetContents("Text & <markup>");
-        annotation.SetTitle("Reviewer");
-        annotation.SetPrinted(true);
-        annotation.SetRectangle(new PDRectangle(1, 2, 30, 40));
-        annotation.SetIcon("Comment");
+        annotation.Contents = "Text & <markup>";
+        annotation.Title = "Reviewer";
+        annotation.IsPrinted = true;
+        annotation.Rectangle = new PDRectangle(1, 2, 30, 40);
+        annotation.Icon = "Comment";
         Observe(
             "fdf-model",
             "annotation",
-            $"{annotation.GetPage()}|{annotation.GetContents()}|{annotation.GetTitle()}|{annotation.IsPrinted()}|{annotation.GetRectangle().GetWidth()}x{annotation.GetRectangle().GetHeight()}|{annotation.GetIcon()}");
+            $"{annotation.Page}|{annotation.Contents}|{annotation.Title}|{annotation.IsPrinted}|{annotation.Rectangle.Width}x{annotation.Rectangle.Height}|{annotation.Icon}");
 
         var xml = WriteXfdfString(document);
         Observe(
@@ -518,14 +515,14 @@ internal static class Program
         {
             using var document = Loader.LoadFDF(
                 Path.Combine(fixtures, "org", "apache", "pdfbox", "pdfparser", name));
-            var fields = document.GetCatalog().GetFDF().GetFields();
+            var fields = document.Catalog.FDF.Fields;
             Observe(
                 "fdf-fixture",
                 name,
                 string.Join(
                     ",",
                     fields.Select(
-                        field => $"{field.GetPartialFieldName()}={field.GetValue()}")));
+                        field => $"{field.PartialFieldName}={field.Value}")));
         }
 
         var taggedFixture = Path.Combine(
@@ -533,12 +530,12 @@ internal static class Program
             "documentinterchange", "logicalstructure", "PDFBOX-2725-878725.pdf");
         using (var document = Loader.LoadPDF(new FileInfo(taggedFixture)))
         {
-            var root = document.GetDocumentCatalog().GetStructureTreeRoot();
-            var kids = root.GetKids();
+            var root = document.DocumentCatalog.StructureTreeRoot;
+            var kids = root.Kids;
             Observe(
                 "structure-fixture",
                 "pdfbox-2725",
-                $"{document.GetNumberOfPages()}|{(root != null)}|{kids.Count}|{string.Join(",", kids.OfType<PDStructureElement>().Select(element => element.GetStructureType()))}");
+                $"{document.NumberOfPages}|{(root != null)}|{kids.Count}|{string.Join(",", kids.OfType<PDStructureElement>().Select(element => element.StructureType))}");
         }
 
         var xfdfFixture = Path.Combine(
@@ -546,10 +543,10 @@ internal static class Program
             "xfdf-test-document-annotations.xml");
         using (var document = Loader.LoadXFDF(xfdfFixture))
         {
-            var annotations = document.GetCatalog().GetFDF().GetAnnotations();
+            var annotations = document.Catalog.FDF.Annotations;
             var freeText = annotations
                 .OfType<FDFAnnotationFreeText>()
-                .First(annotation => annotation.GetContents() == "P&1 P&2 P&3");
+                .First(annotation => annotation.Contents == "P&1 P&2 P&3");
             Observe(
                 "xfdf-annotations",
                 "fixture-types",
@@ -557,7 +554,7 @@ internal static class Program
             Observe(
                 "xfdf-annotations",
                 "rich-content",
-                $"{freeText.GetContents()}|{freeText.GetRichContents().Contains("P&amp;1", StringComparison.Ordinal)}|{freeText.GetRichContents().Contains("P&amp;2", StringComparison.Ordinal)}|{freeText.GetRichContents().Contains("P&amp;3", StringComparison.Ordinal)}");
+                $"{freeText.Contents}|{freeText.RichContents.Contains("P&amp;1", StringComparison.Ordinal)}|{freeText.RichContents.Contains("P&amp;2", StringComparison.Ordinal)}|{freeText.RichContents.Contains("P&amp;3", StringComparison.Ordinal)}");
 
             var xmlDocument = new XmlDocument();
             xmlDocument.Load(xfdfFixture);
@@ -575,25 +572,25 @@ internal static class Program
     private static void ObserveFdfRoundTrip(string path)
     {
         using var document = Loader.LoadFDF(path);
-        var dictionary = document.GetCatalog().GetFDF();
-        var fields = dictionary.GetFields();
+        var dictionary = document.Catalog.FDF;
+        var fields = dictionary.Fields;
         Observe(
             "fdf-roundtrip",
             "foreign-binary",
-            $"{dictionary.GetFile().GetFile()}|{dictionary.GetEncoding()}|{dictionary.GetID().Size()}|{string.Join(",", fields.Select(field => field.GetPartialFieldName()))}|{fields[0].GetValue()}");
+            $"{dictionary.File.File}|{dictionary.Encoding}|{dictionary.ID.Size()}|{string.Join(",", fields.Select(field => field.PartialFieldName))}|{fields[0].Value}");
     }
 
     private static void ObserveXfdfRoundTrip(string path)
     {
         var bytes = File.ReadAllBytes(path);
         using var document = Loader.LoadXFDF(path);
-        var dictionary = document.GetCatalog().GetFDF();
-        var fields = dictionary.GetFields();
+        var dictionary = document.Catalog.FDF;
+        var fields = dictionary.Fields;
         var root = LoadXml(bytes).DocumentElement!;
         Observe(
             "xfdf-roundtrip",
             "foreign-xml",
-            $"{dictionary.GetFile().GetFile()}|{string.Join(",", fields.Select(field => field.GetPartialFieldName()))}|{fields[0].GetValue()}|{fields[2].GetKids()[0].GetValue()}");
+            $"{dictionary.File.File}|{string.Join(",", fields.Select(field => field.PartialFieldName))}|{fields[0].Value}|{fields[2].Kids[0].Value}");
         Observe(
             "xfdf-namespace",
             "foreign-root",
@@ -633,7 +630,7 @@ internal static class Program
         Observe(
             "fdf-failure",
             "unknown-field-value",
-            FailureKind(() => { _ = unknown.GetValue(); }));
+            FailureKind(() => { _ = unknown.Value; }));
         Observe(
             "xfdf-failure",
             "wrong-root",

@@ -7,40 +7,38 @@ namespace DripSharp.PdfCarton.PdModel;
 public class TestPDDocumentInformation {
   internal virtual void TestMetadataExtraction() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "src/test/resources/input/hello3.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "src/test/resources/input/hello3.pdf")));
       global::System.Exception __dripsharpPrimary_44_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentInformation info
-          = doc.GetDocumentInformation();
-        global::DripSharp.Testing.JavaAssertions.Equal("Brian Carrier", info.GetAuthor(),
+          = doc.DocumentInformation;
+        global::DripSharp.Testing.JavaAssertions.Equal("Brian Carrier", info.Author,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong author"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(info.GetCreationDate(),
+        global::DripSharp.Testing.JavaAssertions.NotNull(info.CreationDate,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong creationDate"));
         global::DripSharp.Testing.JavaAssertions.Equal("Acrobat PDFMaker 8.1 for Word",
-          info.GetCreator(), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          info.Creator, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Wrong creator"));
-        global::DripSharp.Testing.JavaAssertions.Null(info.GetKeywords(),
+        global::DripSharp.Testing.JavaAssertions.Null(info.Keywords,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong keywords"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(info.GetModificationDate(),
+        global::DripSharp.Testing.JavaAssertions.NotNull(info.ModificationDate,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong modificationDate"));
         global::DripSharp.Testing.JavaAssertions.Equal("Acrobat Distiller 8.1.0 (Windows)",
-          info.GetProducer(), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          info.Producer, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Wrong producer"));
-        global::DripSharp.Testing.JavaAssertions.Null(info.GetSubject(),
+        global::DripSharp.Testing.JavaAssertions.Null(info.Subject,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong subject"));
-        global::DripSharp.Testing.JavaAssertions.Null(info.GetTrapped(),
+        global::DripSharp.Testing.JavaAssertions.Null(info.Trapped,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wrong trapped"));
         global::System.Collections.Generic.IList<string> expectedMetadataKeys
           = global::DripSharp.Runtime.JavaCompat.AsList<string>("CreationDate", "Author", "Creator",
           "Producer", "ModDate", "Company", "SourceModified", "Title");
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.CollectionCount(expectedMetadataKeys),
-          info.GetMetadataKeys().Count, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          info.MetadataKeys.Count, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Wrong metadata key count"));
         global::DripSharp.Runtime.JavaCompat.ForEach(expectedMetadataKeys, (key)
-          => global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(info.GetMetadataKeys(),
+          => global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(info.MetadataKeys,
           key), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.Concat("Missing metadata key:", key))));
         global::DripSharp.Testing.JavaAssertions.Equal("Basis Technology Corp.",
@@ -67,8 +65,8 @@ public class TestPDDocumentInformation {
       global::System.Exception __dripsharpPrimary_81_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentInformation documentInformation
-          = doc.GetDocumentInformation();
-        global::DripSharp.Testing.JavaAssertions.Equal("Title", documentInformation.GetTitle(),
+          = doc.DocumentInformation;
+        global::DripSharp.Testing.JavaAssertions.Equal("Title", documentInformation.Title,
           null);
       } catch (global::System.Exception __dripsharpCaught_81_25_0) {
         __dripsharpPrimary_81_25_0 = __dripsharpCaught_81_25_0;

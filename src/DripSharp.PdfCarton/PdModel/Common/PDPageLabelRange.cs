@@ -35,45 +35,40 @@ public class PDPageLabelRange : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     this.root = dict;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.root;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.root;
 
-  public virtual string GetStyle() {
-    return this.root.GetNameAsString(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_STYLE);
-  }
-
-  public virtual void SetStyle(string style) {
-    if ((style != default!)) {
-      this.root.SetName(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_STYLE,
-        style);
-    } else {
-      this.root.RemoveItem(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_STYLE);
+  public virtual string Style {
+    get => this.root.GetNameAsString(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_STYLE);
+    set {
+      if ((value != default!)) {
+        this.root.SetName(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_STYLE,
+          value);
+      } else {
+        this.root.RemoveItem(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_STYLE);
+      }
     }
   }
 
-  public virtual int GetStart() {
-    return this.root.GetInt(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_START,
-      1);
-  }
-
-  public virtual void SetStart(int start) {
-    if ((start <= 0)) {
-      throw new global::System.ArgumentException("The page numbering start value must be a positive integer");
+  public virtual int Start {
+    get => this.root.GetInt(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_START,
+        1);
+    set {
+      if ((value <= 0)) {
+        throw new global::System.ArgumentException("The page numbering start value must be a positive integer");
+      }
+      this.root.SetInt(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_START, value);
     }
-    this.root.SetInt(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_START, start);
   }
 
-  public virtual string GetPrefix() {
-    return this.root.GetString(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_PREFIX);
-  }
-
-  public virtual void SetPrefix(string prefix) {
-    if ((prefix != default!)) {
-      this.root.SetString(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_PREFIX,
-        prefix);
-    } else {
-      this.root.RemoveItem(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_PREFIX);
+  public virtual string Prefix {
+    get => this.root.GetString(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_PREFIX);
+    set {
+      if ((value != default!)) {
+        this.root.SetString(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_PREFIX,
+          value);
+      } else {
+        this.root.RemoveItem(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.KEY_PREFIX);
+      }
     }
   }
 
@@ -83,6 +78,5 @@ public class PDPageLabelRange : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     KEY_STYLE = global::DripSharp.PdfCarton.Cos.COSName.S;
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

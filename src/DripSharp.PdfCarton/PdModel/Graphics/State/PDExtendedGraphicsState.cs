@@ -34,86 +34,86 @@ public class PDExtendedGraphicsState : global::DripSharp.PdfCarton.PdModel.Commo
   public virtual void CopyIntoGraphicsState(global::DripSharp.PdfCarton.PdModel.Graphics.State.PDGraphicsState gs) {
     foreach (global::DripSharp.PdfCarton.Cos.COSName key in this.dict.KeySet()) {
       if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Lw)) {
-        gs.SetLineWidth(this.DefaultIfNull((float?)(this.GetLineWidth()), (float)(1)));
+        gs.LineWidth = this.DefaultIfNull((float?)(this.LineWidth), (float)(1));
       } else {
         if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Lc)) {
-          gs.SetLineCap(this.GetLineCapStyle());
+          gs.LineCap = this.LineCapStyle;
         } else {
           if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Lj)) {
-            gs.SetLineJoin(this.GetLineJoinStyle());
+            gs.LineJoin = this.LineJoinStyle;
           } else {
             if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Ml)) {
-              gs.SetMiterLimit(this.DefaultIfNull((float?)(this.GetMiterLimit()), (float)(10)));
+              gs.MiterLimit = this.DefaultIfNull((float?)(this.MiterLimit), (float)(10));
             } else {
               if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.D)) {
-                gs.SetLineDashPattern(this.GetLineDashPattern());
+                gs.LineDashPattern = this.LineDashPattern;
               } else {
                 if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Ri)) {
-                  gs.SetRenderingIntent(this.GetRenderingIntent());
+                  gs.RenderingIntent = this.RenderingIntent;
                 } else {
                   if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Opm)) {
-                    int? overprintMode = this.GetOverprintMode();
-                    gs.SetOverprintMode(((overprintMode != default!)
-                      ? global::DripSharp.Runtime.JavaCompat.Unbox(overprintMode) : 0));
+                    int? overprintMode = this.OverprintMode;
+                    gs.OverprintMode = ((overprintMode != default!)
+                      ? global::DripSharp.Runtime.JavaCompat.Unbox(overprintMode) : 0);
                   } else {
                     if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Op)) {
-                      gs.SetOverprint(this.GetStrokingOverprintControl());
+                      gs.IsOverprint = this.StrokingOverprintControl;
                     } else {
                       if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.OpNs)) {
-                        gs.SetNonStrokingOverprint(this.GetNonStrokingOverprintControl());
+                        gs.IsNonStrokingOverprint = this.NonStrokingOverprintControl;
                       } else {
                         if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Font)) {
                           global::DripSharp.PdfCarton.PdModel.Graphics.PDFontSetting setting
-                            = this.GetFontSetting();
+                            = this.FontSetting;
                           if ((setting != default!)) {
-                            gs.GetTextState().SetFont(setting.GetFont());
-                            gs.GetTextState().SetFontSize(setting.GetFontSize());
+                            gs.TextState.Font = setting.Font;
+                            gs.TextState.FontSize = setting.FontSize;
                           }
                         } else {
                           if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Fl)) {
-                            gs.SetFlatness((double)(this.DefaultIfNull((float?)(this.GetFlatnessTolerance()),
-                              1.0F)));
+                            gs.Flatness = (double)(this.DefaultIfNull((float?)(this.FlatnessTolerance),
+                              1.0F));
                           } else {
                             if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Sm)) {
-                              gs.SetSmoothness((double)(this.DefaultIfNull((float?)(this.GetSmoothnessTolerance()),
-                                (float)(0))));
+                              gs.Smoothness = (double)(this.DefaultIfNull((float?)(this.SmoothnessTolerance),
+                                (float)(0)));
                             } else {
                               if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Sa)) {
-                                gs.SetStrokeAdjustment(this.GetAutomaticStrokeAdjustment());
+                                gs.IsStrokeAdjustment = this.AutomaticStrokeAdjustment;
                               } else {
                                 if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Ca)) {
-                                  gs.SetAlphaConstant((double)(this.DefaultIfNull((float?)(this.GetStrokingAlphaConstant()),
-                                    1.0F)));
+                                  gs.AlphaConstant = (double)(this.DefaultIfNull((float?)(this.StrokingAlphaConstant),
+                                    1.0F));
                                 } else {
                                   if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.CaNs)) {
-                                    gs.SetNonStrokeAlphaConstant((double)(this.DefaultIfNull((float?)(this.GetNonStrokingAlphaConstant()),
-                                      1.0F)));
+                                    gs.NonStrokeAlphaConstant = (double)(this.DefaultIfNull((float?)(this.NonStrokingAlphaConstant),
+                                      1.0F));
                                   } else {
                                     if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Ais)) {
-                                      gs.SetAlphaSource(this.GetAlphaSourceFlag());
+                                      gs.IsAlphaSource = this.AlphaSourceFlag;
                                     } else {
                                       if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Tk)) {
-                                        gs.GetTextState().SetKnockoutFlag(this.GetTextKnockoutFlag());
+                                        gs.TextState.KnockoutFlag = this.TextKnockoutFlag;
                                       } else {
                                         if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Smask)) {
                                           global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask softmask
-                                            = this.GetSoftMask();
+                                            = this.SoftMask;
                                           if ((softmask != default!)) {
-                                            softmask.SetInitialTransformationMatrix(gs.GetCurrentTransformationMatrix().Clone());
+                                            softmask.InitialTransformationMatrix = gs.CurrentTransformationMatrix.Clone();
                                           }
-                                          gs.SetSoftMask(softmask);
+                                          gs.SoftMask = softmask;
                                         } else {
                                           if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Bm)) {
-                                            gs.SetBlendMode(this.GetBlendMode());
+                                            gs.BlendMode = this.BlendMode;
                                           } else {
                                             if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Tr)) {
                                               if (this.dict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Tr2)) {
                                                 continue;
                                               }
-                                              gs.SetTransfer(this.GetTransfer());
+                                              gs.Transfer = this.Transfer;
                                             } else {
                                               if (key.Equals(global::DripSharp.PdfCarton.Cos.COSName.Tr2)) {
-                                                gs.SetTransfer(this.GetTransfer2());
+                                                gs.Transfer = this.Transfer2;
                                               }
                                             }
                                           }
@@ -143,69 +143,56 @@ public class PDExtendedGraphicsState : global::DripSharp.PdfCarton.PdModel.Commo
       : defaultValue);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dict;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dict;
+
+  public virtual float? LineWidth {
+    get => this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Lw);
+    set => this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Lw, (float?)(value));
   }
 
-  public virtual float? GetLineWidth() {
-    return this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Lw);
+  public virtual int LineCapStyle {
+    get => this.dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Lc);
+    set => this.dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Lc, value);
   }
 
-  public virtual void SetLineWidth(float? width) {
-    this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Lw, (float?)(width));
+  public virtual int LineJoinStyle {
+    get => this.dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Lj);
+    set => this.dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Lj, value);
   }
 
-  public virtual int GetLineCapStyle() {
-    return this.dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Lc);
+  public virtual float? MiterLimit {
+    get => this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Ml);
+    set => this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Ml, (float?)(value));
   }
 
-  public virtual void SetLineCapStyle(int style) {
-    this.dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Lc, style);
-  }
-
-  public virtual int GetLineJoinStyle() {
-    return this.dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Lj);
-  }
-
-  public virtual void SetLineJoinStyle(int style) {
-    this.dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Lj, style);
-  }
-
-  public virtual float? GetMiterLimit() {
-    return this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Ml);
-  }
-
-  public virtual void SetMiterLimit(float? miterLimit) {
-    this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Ml, (float?)(miterLimit));
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern GetLineDashPattern() {
-    global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSArray dp
-      = this.dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.D);
-    if (((dp != default!) && (dp.Size() == 2))) {
-      global::DripSharp.PdfCarton.Cos.COSBase dashArray = dp.GetObject(0);
-      global::DripSharp.PdfCarton.Cos.COSBase phase = dp.GetObject(1);
-      if (((dashArray is global::DripSharp.PdfCarton.Cos.COSArray)
-        && (phase is global::DripSharp.PdfCarton.Cos.COSNumber))) {
-        retval
-          = new global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern((global::DripSharp.PdfCarton.Cos.COSArray)(dashArray!),
-          ((global::DripSharp.PdfCarton.Cos.COSNumber)(phase!)).IntValue());
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern LineDashPattern {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSArray dp
+        = this.dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.D);
+      if (((dp != default!) && (dp.Size() == 2))) {
+        global::DripSharp.PdfCarton.Cos.COSBase dashArray = dp.GetObject(0);
+        global::DripSharp.PdfCarton.Cos.COSBase phase = dp.GetObject(1);
+        if (((dashArray is global::DripSharp.PdfCarton.Cos.COSArray)
+          && (phase is global::DripSharp.PdfCarton.Cos.COSNumber))) {
+          retval
+            = new global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern((global::DripSharp.PdfCarton.Cos.COSArray)(dashArray!),
+            ((global::DripSharp.PdfCarton.Cos.COSNumber)(phase!)).IntValue());
+        }
       }
+      return retval!;
     }
-    return retval!;
+    set => this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, value.COSObject);
   }
 
-  public virtual void SetLineDashPattern(global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern dashPattern) {
-    this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, dashPattern.GetCOSObject());
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent GetRenderingIntent() {
-    string ri = this.dict.GetNameAsString("RI");
-    if ((ri != default!)) {
-      return global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.FromString(ri);
-    } else {
-      return default!;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent RenderingIntent {
+    get {
+      string ri = this.dict.GetNameAsString("RI");
+      if ((ri != default!)) {
+        return global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.FromString(ri);
+      } else {
+        return default!;
+      }
     }
   }
 
@@ -213,126 +200,98 @@ public class PDExtendedGraphicsState : global::DripSharp.PdfCarton.PdModel.Commo
     this.dict.SetName("RI", ri);
   }
 
-  public virtual bool GetStrokingOverprintControl() {
-    return this.dict.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Op, false);
+  public virtual bool StrokingOverprintControl {
+    get => this.dict.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Op, false);
+    set => this.dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Op, value);
   }
 
-  public virtual void SetStrokingOverprintControl(bool op) {
-    this.dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Op, op);
+  public virtual bool NonStrokingOverprintControl {
+    get => this.dict.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.OpNs,
+        this.StrokingOverprintControl);
+    set => this.dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.OpNs, value);
   }
 
-  public virtual bool GetNonStrokingOverprintControl() {
-    return this.dict.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.OpNs,
-      this.GetStrokingOverprintControl());
-  }
-
-  public virtual void SetNonStrokingOverprintControl(bool op) {
-    this.dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.OpNs, op);
-  }
-
-  public virtual int? GetOverprintMode() {
-    int? retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Opm);
-    if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-      global::DripSharp.PdfCarton.Cos.COSNumber value
-        = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-      retval = value.IntValue();
+  public virtual int? OverprintMode {
+    get {
+      int? retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSBase @base
+        = this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Opm);
+      if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
+        global::DripSharp.PdfCarton.Cos.COSNumber value
+          = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
+        retval = value.IntValue();
+      }
+      return retval!;
     }
-    return retval!;
-  }
-
-  public virtual void SetOverprintMode(int? overprintMode) {
-    if ((overprintMode == default!)) {
-      this.dict.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Opm);
-    } else {
-      this.dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Opm,
-        (int)(global::DripSharp.Runtime.JavaCompat.Unbox(overprintMode)));
+    set {
+      if ((value == default!)) {
+        this.dict.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Opm);
+      } else {
+        this.dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Opm,
+          (int)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
+      }
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.PDFontSetting GetFontSetting() {
-    global::DripSharp.PdfCarton.Cos.COSArray font
-      = this.dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Font);
-    return ((font != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Graphics.PDFontSetting(font)
-      : (global::DripSharp.PdfCarton.PdModel.Graphics.PDFontSetting)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.PDFontSetting FontSetting {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray font
+        = this.dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Font);
+      return ((font != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Graphics.PDFontSetting(font)
+        : (global::DripSharp.PdfCarton.PdModel.Graphics.PDFontSetting)(default!));
+    }
+    set => this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Font, value);
   }
 
-  public virtual void SetFontSetting(global::DripSharp.PdfCarton.PdModel.Graphics.PDFontSetting fs) {
-    this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Font, fs);
+  public virtual float? FlatnessTolerance {
+    get => this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Fl);
+    set => this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Fl, (float?)(value));
   }
 
-  public virtual float? GetFlatnessTolerance() {
-    return this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Fl);
+  public virtual float? SmoothnessTolerance {
+    get => this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Sm);
+    set => this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Sm, (float?)(value));
   }
 
-  public virtual void SetFlatnessTolerance(float? flatness) {
-    this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Fl, (float?)(flatness));
+  public virtual bool AutomaticStrokeAdjustment {
+    get => this.dict.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Sa, false);
+    set => this.dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Sa, value);
   }
 
-  public virtual float? GetSmoothnessTolerance() {
-    return this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Sm);
+  public virtual float? StrokingAlphaConstant {
+    get => this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Ca);
+    set => this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Ca, (float?)(value));
   }
 
-  public virtual void SetSmoothnessTolerance(float? smoothness) {
-    this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Sm, (float?)(smoothness));
+  public virtual float? NonStrokingAlphaConstant {
+    get => this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.CaNs);
+    set => this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.CaNs, (float?)(value));
   }
 
-  public virtual bool GetAutomaticStrokeAdjustment() {
-    return this.dict.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Sa, false);
+  public virtual bool AlphaSourceFlag {
+    get => this.dict.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Ais, false);
+    set => this.dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Ais, value);
   }
 
-  public virtual void SetAutomaticStrokeAdjustment(bool sa) {
-    this.dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Sa, sa);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode BlendMode {
+    get => global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetInstance(this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Bm));
+    set => this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bm, value.COSName);
   }
 
-  public virtual float? GetStrokingAlphaConstant() {
-    return this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Ca);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask SoftMask {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase smask
+        = this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Smask);
+      return ((smask == default!)
+        ? (global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask)(default!)
+        : global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask.Create(smask, this.cache));
+    }
   }
 
-  public virtual void SetStrokingAlphaConstant(float? alpha) {
-    this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.Ca, (float?)(alpha));
-  }
-
-  public virtual float? GetNonStrokingAlphaConstant() {
-    return this.GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.CaNs);
-  }
-
-  public virtual void SetNonStrokingAlphaConstant(float? alpha) {
-    this.SetFloatItem(global::DripSharp.PdfCarton.Cos.COSName.CaNs, (float?)(alpha));
-  }
-
-  public virtual bool GetAlphaSourceFlag() {
-    return this.dict.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Ais, false);
-  }
-
-  public virtual void SetAlphaSourceFlag(bool alpha) {
-    this.dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Ais, alpha);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode GetBlendMode() {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetInstance(this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Bm));
-  }
-
-  public virtual void SetBlendMode(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode bm) {
-    this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bm, bm.GetCOSName());
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask GetSoftMask() {
-    global::DripSharp.PdfCarton.Cos.COSBase smask
-      = this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Smask);
-    return ((smask == default!)
-      ? (global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask)(default!)
-      : global::DripSharp.PdfCarton.PdModel.Graphics.State.PDSoftMask.Create(smask, this.cache));
-  }
-
-  public virtual bool GetTextKnockoutFlag() {
-    return this.dict.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Tk, true);
-  }
-
-  public virtual void SetTextKnockoutFlag(bool tk) {
-    this.dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Tk, tk);
+  public virtual bool TextKnockoutFlag {
+    get => this.dict.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Tk, true);
+    set => this.dict.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Tk, value);
   }
 
   private float? GetFloatItem(global::DripSharp.PdfCarton.Cos.COSName key) {
@@ -355,34 +314,31 @@ public class PDExtendedGraphicsState : global::DripSharp.PdfCarton.PdModel.Commo
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetTransfer() {
-    global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Tr);
-    if (((@base is global::DripSharp.PdfCarton.Cos.COSArray)
-      && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Size() != 4))) {
-      return default!;
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase Transfer {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase @base
+        = this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Tr);
+      if (((@base is global::DripSharp.PdfCarton.Cos.COSArray)
+        && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Size() != 4))) {
+        return default!;
+      }
+      return @base;
     }
-    return @base;
+    set => this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Tr, value);
   }
 
-  public virtual void SetTransfer(global::DripSharp.PdfCarton.Cos.COSBase transfer) {
-    this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Tr, transfer);
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetTransfer2() {
-    global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Tr2);
-    if (((@base is global::DripSharp.PdfCarton.Cos.COSArray)
-      && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Size() != 4))) {
-      return default!;
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase Transfer2 {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase @base
+        = this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Tr2);
+      if (((@base is global::DripSharp.PdfCarton.Cos.COSArray)
+        && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Size() != 4))) {
+        return default!;
+      }
+      return @base;
     }
-    return @base;
+    set => this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Tr2, value);
   }
 
-  public virtual void SetTransfer2(global::DripSharp.PdfCarton.Cos.COSBase transfer2) {
-    this.dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Tr2, transfer2);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

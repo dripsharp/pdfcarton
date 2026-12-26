@@ -42,17 +42,17 @@ public class COSObjectKeyTest {
   internal virtual void TestInternalRepresentation() {
     global::DripSharp.PdfCarton.Cos.COSObjectKey key
       = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(100), 0);
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(100), key.GetNumber(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, key.GetGeneration(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal((long)(100), key.Number, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, key.Generation, null);
     key = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(200), 4);
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(200), key.GetNumber(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(4, key.GetGeneration(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal((long)(200), key.Number, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(4, key.Generation, null);
     key = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(200000), 0);
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(200000), key.GetNumber(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, key.GetGeneration(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal((long)(200000), key.Number, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, key.Generation, null);
     key = new global::DripSharp.PdfCarton.Cos.COSObjectKey((long)(87654321), 123);
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(87654321), key.GetNumber(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(123, key.GetGeneration(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal((long)(87654321), key.Number, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(123, key.Generation, null);
   }
 
   internal virtual void TestSortingOrder() {
@@ -89,11 +89,9 @@ public class COSObjectKeyTest {
     global::DripSharp.PdfCarton.Drawing.Bitmap bim1orig;
     global::DripSharp.PdfCarton.Drawing.Bitmap bim2orig; {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "target/pdfs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBOX-5742.pdf")) });
+          "PDFBOX-5742.pdf")));
       global::System.Exception __dripsharpPrimary_145_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer
@@ -146,8 +144,8 @@ public class COSObjectKeyTest {
           = global::DripSharp.PdfCarton.Loader.LoadPDF(baos2.ToArray());
         global::System.Exception __dripsharpPrimary_161_25_0 = null!;
         try {
-          global::DripSharp.Testing.JavaAssertions.Equal(1, doc1__160_25.GetNumberOfPages(), null);
-          global::DripSharp.Testing.JavaAssertions.Equal(1, doc2__161_25.GetNumberOfPages(), null);
+          global::DripSharp.Testing.JavaAssertions.Equal(1, doc1__160_25.NumberOfPages, null);
+          global::DripSharp.Testing.JavaAssertions.Equal(1, doc2__161_25.NumberOfPages, null);
           global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer1
             = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc1__160_25);
           global::DripSharp.PdfCarton.Rendering.PDFRenderer renderer2

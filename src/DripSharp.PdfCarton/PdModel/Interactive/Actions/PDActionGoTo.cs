@@ -9,34 +9,33 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionGoTo : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "GoTo";
+  public const string SubTypeValue = "GoTo";
 
   public PDActionGoTo() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo.SubTypeValue;
   }
 
   public PDActionGoTo(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination GetDestination() {
-    return global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination.Create(this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.D));
-  }
-
-  public virtual void SetDestination(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination d) {
-    if ((d is global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination)) {
-      global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination pageDest
-        = (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination)(d!);
-      global::DripSharp.PdfCarton.Cos.COSArray destArray
-        = ((global::DripSharp.PdfCarton.Cos.COSArray)(pageDest.GetCOSObject()));
-      if ((destArray.Size() >= 1)) {
-        global::DripSharp.PdfCarton.Cos.COSBase page = destArray.GetObject(0);
-        if (!((page is global::DripSharp.PdfCarton.Cos.COSDictionary))) {
-          throw new global::System.ArgumentException("Destination of a GoTo action must be a page dictionary object");
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination Destination {
+    get => global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination.Create(this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.D));
+    set {
+      if ((value is global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination)) {
+        global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination pageDest
+          = (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination)(value!);
+        global::DripSharp.PdfCarton.Cos.COSArray destArray
+          = ((global::DripSharp.PdfCarton.Cos.COSArray)(pageDest.COSObject));
+        if ((destArray.Size() >= 1)) {
+          global::DripSharp.PdfCarton.Cos.COSBase page = destArray.GetObject(0);
+          if (!((page is global::DripSharp.PdfCarton.Cos.COSDictionary))) {
+            throw new global::System.ArgumentException("Destination of a GoTo action must be a page dictionary object");
+          }
         }
       }
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, value);
     }
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, d);
   }
 
   static PDActionGoTo() {

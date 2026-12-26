@@ -10,13 +10,13 @@ namespace DripSharp.PdfCarton.PdfParser.XRef;
 
 public interface XReferenceEntry
 : global::System.IComparable<global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceEntry> {
-  public global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceType GetType();
+  public global::DripSharp.PdfCarton.PdfParser.XRef.XReferenceType Type { get; }
 
-  public global::DripSharp.PdfCarton.Cos.COSObjectKey GetReferencedKey();
+  public global::DripSharp.PdfCarton.Cos.COSObjectKey ReferencedKey { get; }
 
-  public long GetFirstColumnValue();
+  public long FirstColumnValue { get; }
 
-  public long GetSecondColumnValue();
+  public long SecondColumnValue { get; }
 
-  public long GetThirdColumnValue();
+  public long ThirdColumnValue { get; }
 }

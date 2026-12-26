@@ -27,7 +27,7 @@ public class COSFilterInputStream : global::DripSharp.PdfCarton.IO.FilterInputSt
   }
 
   internal override int Read() {
-    if ((((this.range == unchecked(-1)) || (this.GetRemaining() <= 0)) && !(this.NextRange()))) {
+    if ((((this.range == unchecked(-1)) || (this.Remaining <= 0)) && !(this.NextRange()))) {
       return unchecked(-1);
     }
     int result = base.Read();
@@ -40,11 +40,11 @@ public class COSFilterInputStream : global::DripSharp.PdfCarton.IO.FilterInputSt
   }
 
   internal override int ReadBytes(byte[] b, int off, int len) {
-    if ((((this.range == unchecked(-1)) || (this.GetRemaining() <= 0)) && !(this.NextRange()))) {
+    if ((((this.range == unchecked(-1)) || (this.Remaining <= 0)) && !(this.NextRange()))) {
       return unchecked(-1);
     }
     int bytesRead = base.ReadBytes(b, off, (int)((int)(global::System.Math.Min((long)(len),
-      this.GetRemaining()))));
+      this.Remaining))));
     this.position += bytesRead;
     return bytesRead;
   }
@@ -64,9 +64,7 @@ public class COSFilterInputStream : global::DripSharp.PdfCarton.IO.FilterInputSt
     this.range = unchecked(-1);
   }
 
-  private long GetRemaining() {
-    return unchecked((this.ranges[this.range][1] - this.position));
-  }
+  private long Remaining => unchecked((this.ranges[this.range][1] - this.position));
 
   private bool NextRange() {
     if ((unchecked((this.range + 1)) < this.ranges.Length)) {

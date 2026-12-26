@@ -33,10 +33,7 @@ public class PDPropertyList : global::DripSharp.PdfCarton.PdModel.Common.COSObje
     this.Dict = dict;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.Dict;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.Dict;
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

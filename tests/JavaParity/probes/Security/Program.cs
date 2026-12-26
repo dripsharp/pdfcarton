@@ -81,12 +81,12 @@ internal static class Program
                 rows,
                 "standard-fixture",
                 bits + "-owner",
-                Permission(owner.GetCurrentAccessPermission()));
+                Permission(owner.CurrentAccessPermission));
             Add(
                 rows,
                 "standard-fixture",
                 bits + "-user",
-                Permission(user.GetCurrentAccessPermission()));
+                Permission(user.CurrentAccessPermission));
             Add(
                 rows,
                 "standard-revision",
@@ -122,13 +122,13 @@ internal static class Program
             using (var document = new PDDocument())
             {
                 document.AddPage(new PDPage());
-                document.GetDocumentInformation().SetTitle("security-roundtrip");
+                document.DocumentInformation.Title = "security-roundtrip";
                 var policy = new StandardProtectionPolicy(
                     GeneratedOwnerPassword,
                     GeneratedUserPassword,
                     permission);
-                policy.SetEncryptionKeyLength(specification.Bits);
-                policy.SetPreferAES(specification.Aes);
+                policy.EncryptionKeyLength = specification.Bits;
+                policy.IsPreferAES = specification.Aes;
                 document.Protect(policy);
                 document.Save(path);
             }
@@ -162,7 +162,7 @@ internal static class Program
                 specification.Alias);
             Add(rows, "public-key-fixture", specification.Pdf,
                 Encryption(document) + ";pages=" +
-                document.GetNumberOfPages().ToString(CultureInfo.InvariantCulture));
+                document.NumberOfPages.ToString(CultureInfo.InvariantCulture));
         }
     }
 
@@ -184,13 +184,13 @@ internal static class Program
             using (var document = new PDDocument())
             {
                 document.AddPage(new PDPage());
-                document.GetDocumentInformation().SetTitle("public-roundtrip");
+                document.DocumentInformation.Title = "public-roundtrip";
                 var recipient = new PublicKeyRecipient();
-                recipient.SetX509(certificate);
-                recipient.SetPermission(RestrictedPermission(canPrint: bits != 40));
+                recipient.X509 = certificate;
+                recipient.Permission = RestrictedPermission(canPrint: bits != 40);
                 var policy = new PublicKeyProtectionPolicy();
                 policy.AddRecipient(recipient);
-                policy.SetEncryptionKeyLength(bits);
+                policy.EncryptionKeyLength = bits;
                 document.Protect(policy);
                 document.Save(path);
             }
@@ -209,47 +209,46 @@ internal static class Program
         var signature = new PDSignature();
         signature.SetFilter(PDSignature.FilterAdobePpklite);
         signature.SetSubFilter(PDSignature.SubfilterAdbePkcs7Detached);
-        signature.SetName("Signer");
-        signature.SetReason("Reason");
-        signature.SetLocation("Location");
-        signature.SetContactInfo("Contact");
-        signature.SetSignDate(
-            new DateTimeOffset(2024, 2, 3, 4, 5, 6, TimeSpan.Zero));
-        signature.SetByteRange(new[] { 0, 10, 20, 30 });
-        signature.SetContents(new byte[] { 1, 2, 3, 4 });
+        signature.Name = "Signer";
+        signature.Reason = "Reason";
+        signature.Location = "Location";
+        signature.ContactInfo = "Contact";
+        signature.SignDate = new DateTimeOffset(2024, 2, 3, 4, 5, 6, TimeSpan.Zero);
+        signature.ByteRange = new[] { 0, 10, 20, 30 };
+        signature.Contents = new byte[] { 1, 2, 3, 4 };
         Add(rows, "signature-dictionary", "roundtrip",
             string.Join("|",
-                signature.GetFilter(),
-                signature.GetSubFilter(),
-                signature.GetName(),
-                signature.GetReason(),
-                signature.GetLocation(),
-                signature.GetContactInfo(),
-                (signature.GetSignDate()
+                signature.Filter,
+                signature.SubFilter,
+                signature.Name,
+                signature.Reason,
+                signature.Location,
+                signature.ContactInfo,
+                (signature.SignDate
                     ?? throw new InvalidDataException("Signature date is missing."))
                 .ToUnixTimeMilliseconds(),
-                string.Join(",", signature.GetByteRange()),
-                signature.GetContents().Length));
+                string.Join(",", signature.ByteRange),
+                signature.Contents.Length));
 
-        signature.SetByteRange(new[] { 1, 2, 3 });
+        signature.ByteRange = new[] { 1, 2, 3 };
         Add(rows, "byte-range", "invalid-length",
-            string.Join(",", signature.GetByteRange()));
+            string.Join(",", signature.ByteRange));
 
         var timestamp = new PDSeedValueTimeStamp();
-        timestamp.SetURL("https://tsa.invalid");
-        timestamp.SetTimestampRequired(true);
+        timestamp.URL = "https://tsa.invalid";
+        timestamp.IsTimestampRequired = true;
         var seed = new PDSeedValue();
-        seed.SetTimeStamp(timestamp);
-        seed.SetDigestMethod(new List<string> { "SHA256", "SHA512" });
-        seed.SetDigestMethodRequired(true);
+        seed.TimeStamp = timestamp;
+        seed.DigestMethod = new List<string> { "SHA256", "SHA512" };
+        seed.IsDigestMethodRequired = true;
         Add(rows, "timestamp-model", "roundtrip",
-            seed.GetTimeStamp().GetURL() + "|" +
-            B(seed.GetTimeStamp().IsTimestampRequired()) + "|" +
-            B(seed.IsDigestMethodRequired()) + "|" +
-            string.Join(",", seed.GetDigestMethod()));
+            seed.TimeStamp.URL + "|" +
+            B(seed.TimeStamp.IsTimestampRequired) + "|" +
+            B(seed.IsDigestMethodRequired) + "|" +
+            string.Join(",", seed.DigestMethod));
         Add(rows, "seed-value", "unsupported-digest",
             Failure(() =>
-                seed.SetDigestMethod(new List<string> { "UNSUPPORTED" })));
+                seed.DigestMethod = new List<string> { "UNSUPPORTED" }));
     }
 
     private static void RunExternalSigning(
@@ -281,10 +280,9 @@ internal static class Program
             var signature = new PDSignature();
             signature.SetFilter(PDSignature.FilterAdobePpklite);
             signature.SetSubFilter(PDSignature.SubfilterAdbePkcs7Detached);
-            signature.SetName("PdfCarton differential signer");
-            signature.SetReason("Security differential");
-            signature.SetSignDate(
-                new DateTimeOffset(2024, 2, 3, 4, 5, 6, TimeSpan.Zero));
+            signature.Name = "PdfCarton differential signer";
+            signature.Reason = "Security differential";
+            signature.SignDate = new DateTimeOffset(2024, 2, 3, 4, 5, 6, TimeSpan.Zero);
             document.AddSignature(signature);
             var signing = document.SaveIncrementalForExternalSigning(destination);
             using var content = signing.GetContent();
@@ -313,10 +311,10 @@ internal static class Program
         var bytes = File.ReadAllBytes(path);
         using var signedDocument = Loader.LoadPDF(Signed(bytes));
         var signatures = signedDocument.GetSignatureDictionaries();
-        var acroForm = signedDocument.GetDocumentCatalog().GetAcroForm(null);
-        var fields = acroForm?.GetFields() ??
+        var acroForm = signedDocument.DocumentCatalog.GetAcroForm(null);
+        var fields = acroForm?.Fields ??
             Array.Empty<DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
-        var rawFields = acroForm?.GetCOSObject().GetCOSArray(COSName.Fields);
+        var rawFields = acroForm?.COSObject.GetCOSArray(COSName.Fields);
         Add(rows, "external-signing", id + "-signature-discovery",
             "helpers=" + signatures.Count.ToString(CultureInfo.InvariantCulture) +
             ";fields=" + fields.Count.ToString(CultureInfo.InvariantCulture) +
@@ -353,7 +351,7 @@ internal static class Program
         validation.Decode(cmsBytes);
         validation.CheckSignature(verifySignatureOnly: true);
         Add(rows, "external-signing", id + "-byte-range",
-            B(ValidByteRange(current.GetByteRange(), bytes.Length)) +
+            B(ValidByteRange(current.ByteRange, bytes.Length)) +
             ";signatures=" +
             signatures.Count.ToString(CultureInfo.InvariantCulture));
         Add(rows, "signature-validation", id,
@@ -423,12 +421,12 @@ internal static class Program
         using var owner = Load(path, GeneratedOwnerPassword);
         using var user = Load(path, GeneratedUserPassword);
         Add(rows, "standard-roundtrip", id + "-owner",
-            Permission(owner.GetCurrentAccessPermission()));
+            Permission(owner.CurrentAccessPermission));
         Add(rows, "standard-roundtrip", id + "-user",
-            Permission(user.GetCurrentAccessPermission()));
+            Permission(user.CurrentAccessPermission));
         Add(rows, "standard-roundtrip", id + "-dictionary", Encryption(user));
         Add(rows, "standard-roundtrip", id + "-content",
-            user.GetDocumentInformation().GetTitle() == "security-roundtrip"
+            user.DocumentInformation.Title == "security-roundtrip"
                 ? "preserved"
                 : "changed");
         Add(rows, "standard-wrong-credentials", "generated-" + id,
@@ -451,9 +449,9 @@ internal static class Program
         {
             Add(rows, "public-key-roundtrip", id,
                 Encryption(document) + ";" +
-                Permission(document.GetCurrentAccessPermission()) +
+                Permission(document.CurrentAccessPermission) +
                 ";content=" +
-                B(document.GetDocumentInformation().GetTitle() ==
+                B(document.DocumentInformation.Title ==
                   "public-roundtrip"));
         }
 
@@ -549,44 +547,44 @@ internal static class Program
     private static AccessPermission RestrictedPermission(bool canPrint)
     {
         var permission = new AccessPermission();
-        permission.SetCanAssembleDocument(false);
-        permission.SetCanExtractContent(false);
-        permission.SetCanExtractForAccessibility(true);
-        permission.SetCanFillInForm(false);
-        permission.SetCanModify(false);
-        permission.SetCanModifyAnnotations(false);
-        permission.SetCanPrint(canPrint);
-        permission.SetCanPrintFaithful(false);
+        permission.CanAssembleDocument = false;
+        permission.CanExtractContent = false;
+        permission.CanExtractForAccessibility = true;
+        permission.CanFillInForm = false;
+        permission.CanModify = false;
+        permission.CanModifyAnnotations = false;
+        permission.CanPrint = canPrint;
+        permission.CanPrintFaithful = false;
         permission.SetReadOnly();
         return permission;
     }
 
     private static string Permission(AccessPermission permission) =>
         string.Join(",",
-            B(permission.IsOwnerPermission()),
-            B(permission.IsReadOnly()),
-            B(permission.CanAssembleDocument()),
-            B(permission.CanExtractContent()),
-            B(permission.CanExtractForAccessibility()),
-            B(permission.CanFillInForm()),
-            B(permission.CanModify()),
-            B(permission.CanModifyAnnotations()),
-            B(permission.CanPrint()),
-            B(permission.CanPrintFaithful()));
+            B(permission.IsOwnerPermission),
+            B(permission.IsReadOnly),
+            B(permission.CanAssembleDocument),
+            B(permission.CanExtractContent),
+            B(permission.CanExtractForAccessibility),
+            B(permission.CanFillInForm),
+            B(permission.CanModify),
+            B(permission.CanModifyAnnotations),
+            B(permission.CanPrint),
+            B(permission.CanPrintFaithful));
 
     private static string Encryption(PDDocument document)
     {
-        var encryption = document.GetEncryption();
-        var handler = encryption.GetSecurityHandler();
+        var encryption = document.Encryption;
+        var handler = encryption.SecurityHandler;
         return string.Join(",",
-            encryption.GetFilter(),
-            encryption.GetSubFilter() ?? "-",
-            encryption.GetVersion(),
-            encryption.GetRevision(),
-            encryption.GetLength(),
-            handler.GetKeyLength(),
-            B(handler.IsAES()),
-            B(handler.IsDecryptMetadata()));
+            encryption.Filter,
+            encryption.SubFilter ?? "-",
+            encryption.Version,
+            encryption.Revision,
+            encryption.Length,
+            handler.KeyLength,
+            B(handler.IsAES),
+            B(handler.IsDecryptMetadata));
     }
 
     private static string B(bool value) => value ? "true" : "false";

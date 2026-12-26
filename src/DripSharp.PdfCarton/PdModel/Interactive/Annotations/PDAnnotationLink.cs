@@ -24,7 +24,7 @@ public class PDAnnotationLink
     = null!;
 
   public PDAnnotationLink() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink.SubType);
   }
 
@@ -32,70 +32,62 @@ public class PDAnnotationLink
 
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction GetAction() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary action
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.A);
-    return ((action != default!)
-      ? global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction(action)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction Action {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary action
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.A);
+      return ((action != default!)
+        ? global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction(action)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.A, value);
   }
 
-  public virtual void SetAction(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction action) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.A, action);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary BorderStyle {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary bs
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Bs);
+      return ((bs != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary(bs)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bs, value);
   }
 
-  public virtual void SetBorderStyle(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bs, bs);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination Destination {
+    get => global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination.Create(this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Dest));
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dest, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary GetBorderStyle() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary bs
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Bs);
-    return ((bs != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary(bs)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary)(default!));
+  public virtual string HighlightMode {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.H,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink.HighlightModeInvert);
+    set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.H, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination GetDestination() {
-    return global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination.Create(this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Dest));
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI PreviousURI {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary previousURI
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Pa);
+      return ((previousURI != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI(previousURI)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Pa, value);
   }
 
-  public virtual void SetDestination(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination dest) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dest, dest);
-  }
-
-  public virtual string GetHighlightMode() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.H,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink.HighlightModeInvert);
-  }
-
-  public virtual void SetHighlightMode(string mode) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.H, mode);
-  }
-
-  public virtual void SetPreviousURI(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI pa) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Pa, pa);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI GetPreviousURI() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary previousURI
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Pa);
-    return ((previousURI != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI(previousURI)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionURI)(default!));
-  }
-
-  public virtual void SetQuadPoints(float[] quadPoints) {
-    global::DripSharp.PdfCarton.Cos.COSArray newQuadPoints
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    newQuadPoints.SetFloatArray(quadPoints);
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints, newQuadPoints);
-  }
-
-  public virtual float[] GetQuadPoints() {
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints);
-    return ((array != default!) ? array.ToFloatArray() : (float[])(default!));
+  public virtual float[] QuadPoints {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints);
+      return ((array != default!) ? array.ToFloatArray() : (float[])(default!));
+    }
+    set {
+      global::DripSharp.PdfCarton.Cos.COSArray newQuadPoints
+        = new global::DripSharp.PdfCarton.Cos.COSArray();
+      newQuadPoints.SetFloatArray(value);
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints, newQuadPoints);
+    }
   }
 
   public virtual void SetCustomAppearanceHandler(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAppearanceHandler appearanceHandler) {

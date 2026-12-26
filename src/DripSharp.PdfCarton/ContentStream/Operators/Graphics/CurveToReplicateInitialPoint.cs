@@ -39,8 +39,8 @@ public class CurveToReplicateInitialPoint
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(operands,
       3)!);
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
-      = this.GetGraphicsContext();
-    global::DripSharp.PdfCarton.Drawing.Point2D currentPoint = context.GetCurrentPoint();
+      = this.GraphicsContext;
+    global::DripSharp.PdfCarton.Drawing.Point2D currentPoint = context.CurrentPoint;
     global::DripSharp.PdfCarton.Drawing.Point2D point2 = context.TransformedPoint(x2.FloatValue(),
       y2.FloatValue());
     global::DripSharp.PdfCarton.Drawing.Point2D point3 = context.TransformedPoint(x3.FloatValue(),
@@ -56,9 +56,7 @@ public class CurveToReplicateInitialPoint
     }
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CurveToReplicateInitialPoint;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CurveToReplicateInitialPoint;
 
   static CurveToReplicateInitialPoint() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

@@ -31,26 +31,21 @@ public class COSStandardOutputStream : global::DripSharp.PdfCarton.IO.FilterOutp
     this.position = position;
   }
 
-  public virtual long GetPos() {
-    return this.position;
-  }
+  public virtual long Pos => this.position;
 
-  public virtual bool IsOnNewLine() {
-    return this.onNewLine;
-  }
-
-  public virtual void SetOnNewLine(bool newOnNewLine) {
-    this.onNewLine = newOnNewLine;
+  public virtual bool IsOnNewLine {
+    get => this.onNewLine;
+    set => this.onNewLine = value;
   }
 
   public override void Write(byte[] b, int off, int len) {
-    this.SetOnNewLine(false);
+    this.IsOnNewLine = false;
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, b, off, len);
     this.position += len;
   }
 
   internal override void Write(int b) {
-    this.SetOnNewLine(false);
+    this.IsOnNewLine = false;
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(@out, b);
     this.position++;
   }
@@ -60,9 +55,9 @@ public class COSStandardOutputStream : global::DripSharp.PdfCarton.IO.FilterOutp
   }
 
   public virtual void WriteEOL() {
-    if (!(this.IsOnNewLine())) {
+    if (!(this.IsOnNewLine)) {
       this.Write(global::DripSharp.PdfCarton.PdfWriter.COSStandardOutputStream.Eol);
-      this.SetOnNewLine(true);
+      this.IsOnNewLine = true;
     }
   }
 

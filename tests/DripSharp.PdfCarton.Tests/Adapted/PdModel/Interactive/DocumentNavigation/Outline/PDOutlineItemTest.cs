@@ -35,125 +35,125 @@ public class PDOutlineItemTest {
   internal virtual void InsertSiblingAfter_OpenChildToOpenParent() {
     this.newSibling.OpenNode();
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.OpenCount, null);
     this.first.InsertSiblingAfter(this.newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetNextSibling(), this.newSibling,
+    global::DripSharp.Testing.JavaAssertions.Equal(this.first.NextSibling, this.newSibling,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.second.GetPreviousSibling(),
+    global::DripSharp.Testing.JavaAssertions.Equal(this.second.PreviousSibling,
       this.newSibling, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(5, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(5, this.root.OpenCount, null);
   }
 
   internal virtual void InsertSiblingBefore_OpenChildToOpenParent() {
     this.newSibling.OpenNode();
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.OpenCount, null);
     this.second.InsertSiblingBefore(this.newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetNextSibling(), this.newSibling,
+    global::DripSharp.Testing.JavaAssertions.Equal(this.first.NextSibling, this.newSibling,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.second.GetPreviousSibling(),
+    global::DripSharp.Testing.JavaAssertions.Equal(this.second.PreviousSibling,
       this.newSibling, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(5, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(5, this.root.OpenCount, null);
   }
 
   internal virtual void InsertSiblingAfter_OpenChildToClosedParent() {
     this.newSibling.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.OpenCount, null);
     this.first.InsertSiblingAfter(this.newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetNextSibling(), this.newSibling,
+    global::DripSharp.Testing.JavaAssertions.Equal(this.first.NextSibling, this.newSibling,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.second.GetPreviousSibling(),
+    global::DripSharp.Testing.JavaAssertions.Equal(this.second.PreviousSibling,
       this.newSibling, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-5), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-5), this.root.OpenCount, null);
   }
 
   internal virtual void InsertSiblingBefore_OpenChildToClosedParent() {
     this.newSibling.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.OpenCount, null);
     this.second.InsertSiblingBefore(this.newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetNextSibling(), this.newSibling,
+    global::DripSharp.Testing.JavaAssertions.Equal(this.first.NextSibling, this.newSibling,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.second.GetPreviousSibling(),
+    global::DripSharp.Testing.JavaAssertions.Equal(this.second.PreviousSibling,
       this.newSibling, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-5), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-5), this.root.OpenCount, null);
   }
 
   internal virtual void InsertSiblingAfter_ClosedChildToOpenParent() {
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.OpenCount, null);
     this.first.InsertSiblingAfter(this.newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetNextSibling(), this.newSibling,
+    global::DripSharp.Testing.JavaAssertions.Equal(this.first.NextSibling, this.newSibling,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.second.GetPreviousSibling(),
+    global::DripSharp.Testing.JavaAssertions.Equal(this.second.PreviousSibling,
       this.newSibling, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(3, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, this.root.OpenCount, null);
   }
 
   internal virtual void InsertSiblingBefore_ClosedChildToOpenParent() {
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.OpenCount, null);
     this.second.InsertSiblingBefore(this.newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetNextSibling(), this.newSibling,
+    global::DripSharp.Testing.JavaAssertions.Equal(this.first.NextSibling, this.newSibling,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.second.GetPreviousSibling(),
+    global::DripSharp.Testing.JavaAssertions.Equal(this.second.PreviousSibling,
       this.newSibling, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(3, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, this.root.OpenCount, null);
   }
 
   internal virtual void InsertSiblingAfter_ClosedChildToClosedParent() {
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.OpenCount, null);
     this.first.InsertSiblingAfter(this.newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetNextSibling(), this.newSibling,
+    global::DripSharp.Testing.JavaAssertions.Equal(this.first.NextSibling, this.newSibling,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.second.GetPreviousSibling(),
+    global::DripSharp.Testing.JavaAssertions.Equal(this.second.PreviousSibling,
       this.newSibling, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-3), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-3), this.root.OpenCount, null);
   }
 
   internal virtual void InsertSiblingBefore_ClosedChildToClosedParent() {
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.OpenCount, null);
     this.second.InsertSiblingBefore(this.newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetNextSibling(), this.newSibling,
+    global::DripSharp.Testing.JavaAssertions.Equal(this.first.NextSibling, this.newSibling,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.second.GetPreviousSibling(),
+    global::DripSharp.Testing.JavaAssertions.Equal(this.second.PreviousSibling,
       this.newSibling, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-3), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-3), this.root.OpenCount, null);
   }
 
   internal virtual void InsertSiblingTop() {
-    global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetFirstChild(), this.first, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.root.FirstChild, this.first, null);
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newSibling
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     this.first.InsertSiblingBefore(newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.first.GetPreviousSibling(), newSibling,
+    global::DripSharp.Testing.JavaAssertions.Equal(this.first.PreviousSibling, newSibling,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetFirstChild(), newSibling, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.root.FirstChild, newSibling, null);
   }
 
   internal virtual void InsertSiblingTopNoParent() {
-    global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetFirstChild(), this.first, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.root.FirstChild, this.first, null);
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newSibling
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     this.root.InsertSiblingBefore(newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetPreviousSibling(), newSibling,
+    global::DripSharp.Testing.JavaAssertions.Equal(this.root.PreviousSibling, newSibling,
       null);
   }
 
   internal virtual void InsertSiblingBottom() {
-    global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetLastChild(), this.second, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.root.LastChild, this.second, null);
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newSibling
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     this.second.InsertSiblingAfter(newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.second.GetNextSibling(), newSibling, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetLastChild(), newSibling, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.second.NextSibling, newSibling, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.root.LastChild, newSibling, null);
   }
 
   internal virtual void InsertSiblingBottomNoParent() {
-    global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetLastChild(), this.second, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.root.LastChild, this.second, null);
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem newSibling
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     this.root.InsertSiblingAfter(newSibling);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetNextSibling(), newSibling, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.root.NextSibling, newSibling, null);
   }
 
   internal virtual void CannotInsertSiblingBeforeAList() {

@@ -26,25 +26,25 @@ public class PDLineAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine)(this.GetAnnotation()!);
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine)(this.Annotation!);
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.Rectangle;
     if ((rect == default!)) {
       return;
     }
-    float[] pathsArray = annotation.GetLine();
+    float[] pathsArray = annotation.Line;
     if ((pathsArray == default!)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
       = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(annotation,
-      annotation.GetBorderStyle());
-    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.GetColor();
-    if (((color == default!) || (color.GetComponents().Length == 0))) {
+      annotation.BorderStyle);
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.Color;
+    if (((color == default!) || (color.Components.Length == 0))) {
       return;
     }
-    float ll = annotation.GetLeaderLineLength();
-    float lle = annotation.GetLeaderLineExtensionLength();
-    float llo = annotation.GetLeaderLineOffsetLength();
+    float ll = annotation.LeaderLineLength;
+    float lle = annotation.LeaderLineExtensionLength;
+    float llo = annotation.LeaderLineOffsetLength;
     float minX = float.MaxValue;
     float minY = float.MaxValue;
     float maxX = float.Epsilon;
@@ -65,17 +65,17 @@ public class PDLineAppearanceHandler
     float lineEndingSize = ((ab.width < 1.0E-5D) ? 1 : ab.width);
     float max = global::System.Math.Max((lineEndingSize * 10), global::System.Math.Abs(((llo + ll)
       + lle)));
-    rect.SetLowerLeftX(global::System.Math.Min((minX - max), rect.GetLowerLeftX()));
-    rect.SetLowerLeftY(global::System.Math.Min((minY - max), rect.GetLowerLeftY()));
-    rect.SetUpperRightX(global::System.Math.Max((maxX + max), rect.GetUpperRightX()));
-    rect.SetUpperRightY(global::System.Math.Max((maxY + max), rect.GetUpperRightY()));
-    annotation.SetRectangle(rect);
+    rect.LowerLeftX = global::System.Math.Min((minX - max), rect.LowerLeftX);
+    rect.LowerLeftY = global::System.Math.Min((minY - max), rect.LowerLeftY);
+    rect.UpperRightX = global::System.Math.Max((maxX + max), rect.UpperRightX);
+    rect.UpperRightY = global::System.Math.Max((maxY + max), rect.UpperRightY);
+    annotation.Rectangle = rect;
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
           = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_115_40_0 = null!;
         try {
-          this.SetOpacity(cs, annotation.GetConstantOpacity());
+          this.SetOpacity(cs, annotation.ConstantOpacity);
           bool hasStroke = cs.SetStrokingColorOnDemand(color);
           if ((ab.dashArray != default!)) {
             cs.SetLineDashPattern(ab.dashArray, (float)(0));
@@ -86,7 +86,7 @@ public class PDLineAppearanceHandler
           float x2 = pathsArray[2];
           float y2 = pathsArray[3];
           float y__141_19 = (llo + ll);
-          string contents = annotation.GetContents();
+          string contents = annotation.Contents;
           if ((contents == default!)) {
             contents = "";
           }
@@ -99,10 +99,10 @@ public class PDLineAppearanceHandler
           cs.LineTo((float)(0), ((llo + ll) + lle));
           cs.MoveTo(lineLength, llo);
           cs.LineTo(lineLength, ((llo + ll) + lle));
-          string startPointEndingStyle = annotation.GetStartPointEndingStyle();
-          string endPointEndingStyle = annotation.GetEndPointEndingStyle();
-          if ((annotation.HasCaption() && !((contents.Length == 0)))) {
-            global::DripSharp.PdfCarton.PdModel.Font.PDFont font = this.GetDefaultFont();
+          string startPointEndingStyle = annotation.StartPointEndingStyle;
+          string endPointEndingStyle = annotation.EndPointEndingStyle;
+          if ((annotation.HasCaption && !((contents.Length == 0)))) {
+            global::DripSharp.PdfCarton.PdModel.Font.PDFont font = this.DefaultFont;
             float contentLength = 0;
             try {
               contentLength = (((float)(font.GetStringWidth(contents)) / 1000)
@@ -115,7 +115,7 @@ public class PDLineAppearanceHandler
             }
             float xOffset = ((float)((lineLength - contentLength)) / 2);
             float yOffset;
-            string captionPositioning = annotation.GetCaptionPositioning();
+            string captionPositioning = annotation.CaptionPositioning;
             if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAbstractAppearanceHandler.ShortStyles,
               startPointEndingStyle)) {
               cs.MoveTo(lineEndingSize, y__141_19);
@@ -136,8 +136,8 @@ public class PDLineAppearanceHandler
               cs.LineTo(lineLength, y__141_19);
             }
             cs.DrawShape(lineEndingSize, hasStroke, false);
-            float captionHorizontalOffset = annotation.GetCaptionHorizontalOffset();
-            float captionVerticalOffset = annotation.GetCaptionVerticalOffset();
+            float captionHorizontalOffset = annotation.CaptionHorizontalOffset;
+            float captionVerticalOffset = annotation.CaptionVerticalOffset;
             if ((contentLength > 0)) {
               cs.BeginText();
               cs.SetFont(font,
@@ -169,7 +169,7 @@ public class PDLineAppearanceHandler
             cs.DrawShape(lineEndingSize, hasStroke, false);
           }
           cs.RestoreGraphicsState();
-          bool hasBackground = cs.SetNonStrokingColorOnDemand(annotation.GetInteriorColor());
+          bool hasBackground = cs.SetNonStrokingColorOnDemand(annotation.InteriorColor);
           if ((ab.width < 1.0E-5D)) {
             hasStroke = false;
           }

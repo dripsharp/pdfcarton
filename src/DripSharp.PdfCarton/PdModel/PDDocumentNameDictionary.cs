@@ -15,10 +15,10 @@ public class PDDocumentNameDictionary : global::DripSharp.PdfCarton.PdModel.Comm
 
   public PDDocumentNameDictionary(global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog cat) {
     global::DripSharp.PdfCarton.Cos.COSDictionary names
-      = cat.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Names);
+      = cat.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Names);
     if ((names == default!)) {
       names = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-      cat.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Names, names);
+      cat.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Names, names);
     }
     this.nameDictionary = names;
     this.catalog = cat;
@@ -30,52 +30,51 @@ public class PDDocumentNameDictionary : global::DripSharp.PdfCarton.PdModel.Comm
     this.nameDictionary = names;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.nameDictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.nameDictionary;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDDestinationNameTreeNode GetDests() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dic
-      = this.nameDictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Dests);
-    if ((dic == default!)) {
-      dic
-        = this.catalog.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Dests);
+  public virtual global::DripSharp.PdfCarton.PdModel.PDDestinationNameTreeNode Dests {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary dic
+        = this.nameDictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Dests);
+      if ((dic == default!)) {
+        dic
+          = this.catalog.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Dests);
+      }
+      return ((dic != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.PDDestinationNameTreeNode(dic)
+        : (global::DripSharp.PdfCarton.PdModel.PDDestinationNameTreeNode)(default!));
     }
-    return ((dic != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.PDDestinationNameTreeNode(dic)
-      : (global::DripSharp.PdfCarton.PdModel.PDDestinationNameTreeNode)(default!));
+    set {
+      this.nameDictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dests, value);
+      this.catalog.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dests,
+        (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)default!);
+    }
   }
 
-  public virtual void SetDests(global::DripSharp.PdfCarton.PdModel.PDDestinationNameTreeNode dests) {
-    this.nameDictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dests, dests);
-    this.catalog.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Dests,
-      (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)default!);
+  public virtual global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode EmbeddedFiles {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary dic
+        = this.nameDictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.EmbeddedFiles);
+      return ((dic != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode(dic)
+        : (global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode)(default!));
+    }
+    set => this.nameDictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.EmbeddedFiles, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode GetEmbeddedFiles() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dic
-      = this.nameDictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.EmbeddedFiles);
-    return ((dic != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode(dic)
-      : (global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode)(default!));
-  }
-
-  public virtual void SetEmbeddedFiles(global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode ef) {
-    this.nameDictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.EmbeddedFiles, ef);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.PDJavascriptNameTreeNode GetJavaScript() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dic
-      = this.nameDictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.JavaScript);
-    return ((dic != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.PDJavascriptNameTreeNode(dic)
-      : (global::DripSharp.PdfCarton.PdModel.PDJavascriptNameTreeNode)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.PDJavascriptNameTreeNode JavaScript {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary dic
+        = this.nameDictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.JavaScript);
+      return ((dic != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.PDJavascriptNameTreeNode(dic)
+        : (global::DripSharp.PdfCarton.PdModel.PDJavascriptNameTreeNode)(default!));
+    }
   }
 
   public virtual void SetJavascript(global::DripSharp.PdfCarton.PdModel.PDJavascriptNameTreeNode js) {
     this.nameDictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.JavaScript, js);
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

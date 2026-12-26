@@ -24,7 +24,7 @@ public class PDAnnotationFileAttachment
     = null!;
 
   public PDAnnotationFileAttachment() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFileAttachment.SubType);
   }
 
@@ -33,21 +33,15 @@ public class PDAnnotationFileAttachment
 
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification GetFile() {
-    return global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fs));
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification File {
+    get => global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fs));
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Fs, value);
   }
 
-  public virtual void SetFile(global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification file) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Fs, file);
-  }
-
-  public virtual string GetAttachmentName() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFileAttachment.AttachmentNamePushPin);
-  }
-
-  public virtual void SetAttachmentName(string name) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, name);
+  public virtual string AttachmentName {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFileAttachment.AttachmentNamePushPin);
+    set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, value);
   }
 
   public virtual void SetCustomAppearanceHandler(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAppearanceHandler appearanceHandler) {

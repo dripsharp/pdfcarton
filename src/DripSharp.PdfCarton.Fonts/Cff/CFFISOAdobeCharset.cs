@@ -108,9 +108,7 @@ public sealed class CFFISOAdobeCharset : global::DripSharp.PdfCarton.Fonts.Cff.C
     }
   }
 
-  public static global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset GetInstance() {
-    return global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.INSTANCE;
-  }
+  public static global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset Instance => global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.INSTANCE;
 
   private static readonly global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset INSTANCE;
 

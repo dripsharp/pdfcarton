@@ -11,8 +11,8 @@ public class TestPDDocumentCatalog {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test_pagelabels.pdf"))));
       global::System.Exception __dripsharpPrimary_55_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog cat = doc.GetDocumentCatalog();
-        string[] labels = cat.GetPageLabels().GetLabelsByPageIndices();
+        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog cat = doc.DocumentCatalog;
+        string[] labels = cat.PageLabels.GetLabelsByPageIndices();
         global::DripSharp.Testing.JavaAssertions.Equal(12, labels.Length, null);
         global::DripSharp.Testing.JavaAssertions.Equal("A1", labels[0], null);
         global::DripSharp.Testing.JavaAssertions.Equal("A2", labels[1], null);
@@ -41,9 +41,9 @@ public class TestPDDocumentCatalog {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "badpagelabels.pdf"))));
       global::System.Exception __dripsharpPrimary_88_25_0 = null!;
       try {
-        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog cat = doc.GetDocumentCatalog();
+        global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog cat = doc.DocumentCatalog;
         global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-          => cat.GetPageLabels().GetLabelsByPageIndices(), null);
+          => cat.PageLabels.GetLabelsByPageIndices(), null);
       } catch (global::System.Exception __dripsharpCaught_88_25_0) {
         __dripsharpPrimary_88_25_0 = __dripsharpCaught_88_25_0;
         throw;
@@ -59,7 +59,7 @@ public class TestPDDocumentCatalog {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test.unc.pdf"))));
       global::System.Exception __dripsharpPrimary_111_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(4, doc.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(4, doc.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_111_25_0) {
         __dripsharpPrimary_111_25_0 = __dripsharpCaught_111_25_0;
         throw;
@@ -80,28 +80,28 @@ public class TestPDDocumentCatalog {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test.unc.pdf"))));
         global::System.Exception __dripsharpPrimary_131_28_0 = null!;
         try {
-          global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.GetDocumentCatalog();
+          global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog = doc.DocumentCatalog;
           global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDOutputIntent> outputIntents
-            = catalog.GetOutputIntents();
+            = catalog.OutputIntents;
           global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(outputIntents),
             null);
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDOutputIntent oi
             = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDOutputIntent(doc,
             colorProfile);
-          oi.SetInfo(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "sRGB IEC61966-2.1"));
-          oi.SetOutputCondition(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "sRGB IEC61966-2.1"));
-          oi.SetOutputConditionIdentifier(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "sRGB IEC61966-2.1"));
-          oi.SetRegistryName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "http://www.color.org"));
-          doc.GetDocumentCatalog().AddOutputIntent(oi);
-          outputIntents = catalog.GetOutputIntents();
+          oi.Info = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+            "sRGB IEC61966-2.1");
+          oi.OutputCondition = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+            "sRGB IEC61966-2.1");
+          oi.OutputConditionIdentifier = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+            "sRGB IEC61966-2.1");
+          oi.RegistryName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+            "http://www.color.org");
+          doc.DocumentCatalog.AddOutputIntent(oi);
+          outputIntents = catalog.OutputIntents;
           global::DripSharp.Testing.JavaAssertions.Equal(1,
             global::DripSharp.Runtime.JavaCompat.CollectionCount(outputIntents), null);
-          catalog.SetOutputIntents(outputIntents);
-          outputIntents = catalog.GetOutputIntents();
+          catalog.OutputIntents = outputIntents;
+          outputIntents = catalog.OutputIntents;
           global::DripSharp.Testing.JavaAssertions.Equal(1,
             global::DripSharp.Runtime.JavaCompat.CollectionCount(outputIntents), null);
         } catch (global::System.Exception __dripsharpCaught_131_28_0) {
@@ -125,9 +125,9 @@ public class TestPDDocumentCatalog {
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_163_25_0 = null!;
       try {
-        doc.GetDocumentCatalog().GetCOSObject().SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.OpenAction,
+        doc.DocumentCatalog.COSObject.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.OpenAction,
           false);
-        global::DripSharp.Testing.JavaAssertions.Null(doc.GetDocumentCatalog().GetOpenAction(),
+        global::DripSharp.Testing.JavaAssertions.Null(doc.DocumentCatalog.OpenAction,
           null);
       } catch (global::System.Exception __dripsharpCaught_163_25_0) {
         __dripsharpPrimary_163_25_0 = __dripsharpCaught_163_25_0;
@@ -144,15 +144,15 @@ public class TestPDDocumentCatalog {
       global::System.Exception __dripsharpPrimary_174_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog documentCatalog
-          = doc.GetDocumentCatalog();
+          = doc.DocumentCatalog;
         global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentCatalog.GetThreads()), null);
-        documentCatalog.SetThreads(new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThread>());
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentCatalog.Threads), null);
+        documentCatalog.Threads = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThread>();
         global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentCatalog.GetThreads()), null);
-        documentCatalog.SetThreads((global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThread>)default!);
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentCatalog.Threads), null);
+        documentCatalog.Threads = (global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThread>)default!;
         global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentCatalog.GetThreads()), null);
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(documentCatalog.Threads), null);
       } catch (global::System.Exception __dripsharpCaught_174_25_0) {
         __dripsharpPrimary_174_25_0 = __dripsharpCaught_174_25_0;
         throw;

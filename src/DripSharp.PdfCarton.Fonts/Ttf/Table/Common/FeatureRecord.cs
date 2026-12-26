@@ -20,13 +20,9 @@ public class FeatureRecord {
     this.featureTable = featureTable;
   }
 
-  public virtual string GetFeatureTag() {
-    return this.featureTag;
-  }
+  public virtual string FeatureTag => this.featureTag;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.FeatureTable GetFeatureTable() {
-    return this.featureTable;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.FeatureTable FeatureTable => this.featureTable;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("FeatureRecord[featureTag=%s]",

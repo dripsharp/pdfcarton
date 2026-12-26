@@ -34,9 +34,7 @@ public class CodespaceRange {
     this.codeLength = endBytes.Length;
   }
 
-  public virtual int GetCodeLength() {
-    return this.codeLength;
-  }
+  public virtual int CodeLength => this.codeLength;
 
   public virtual bool Matches(byte[] code) {
     return this.IsFullMatch(code, code.Length);

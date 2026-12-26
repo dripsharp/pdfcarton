@@ -76,8 +76,8 @@ internal static class Program
             "encoding",
             "standard-map-view",
             Join(
-                standard.GetCodeToNameMap().Count,
-                FailureKind(() => standard.GetCodeToNameMap().Add(32, "changed"))));
+                standard.CodeToNameMap.Count,
+                FailureKind(() => standard.CodeToNameMap.Add(32, "changed"))));
 
         var mac = MacRomanEncoding.Instance;
         Observe(
@@ -94,12 +94,12 @@ internal static class Program
             "encoding",
             "cff-built-in",
             Join(
-                CFFStandardEncoding.GetInstance().GetName(251),
-                CFFStandardEncoding.GetInstance().GetCode("germandbls"),
-                CFFExpertEncoding.GetInstance().GetName(112),
-                CFFExpertEncoding.GetInstance().GetCode("Ucircumflexsmall"),
-                CFFExpertCharset.GetInstance().GetSIDForGID(32),
-                CFFExpertCharset.GetInstance().GetNameForGID(134)));
+                CFFStandardEncoding.Instance.GetName(251),
+                CFFStandardEncoding.Instance.GetCode("germandbls"),
+                CFFExpertEncoding.Instance.GetName(112),
+                CFFExpertEncoding.Instance.GetCode("Ucircumflexsmall"),
+                CFFExpertCharset.Instance.GetSIDForGID(32),
+                CFFExpertCharset.Instance.GetNameForGID(134)));
     }
 
     private static void ObserveCff(string sourceSans)
@@ -114,29 +114,29 @@ internal static class Program
             "cff",
             "font-model",
             Join(
-                font.GetName(),
-                font.GetFontBBox().GetLowerLeftX(),
-                font.GetFontBBox().GetLowerLeftY(),
-                font.GetFontBBox().GetUpperRightX(),
-                font.GetFontBBox().GetUpperRightY(),
-                font.GetNumCharStrings(),
-                font.GetCharStringBytes().Count));
+                font.Name,
+                font.FontBBox.LowerLeftX,
+                font.FontBBox.LowerLeftY,
+                font.FontBBox.UpperRightX,
+                font.FontBBox.UpperRightY,
+                font.NumCharStrings,
+                font.CharStringBytes.Count));
         Observe(
             "cff",
             "charset-encoding",
             Join(
-                font.GetCharset().IsCIDFont(),
-                font.GetCharset().GetNameForGID(1),
-                font.GetCharset().GetSIDForGID(300),
-                font.GetCharset().GetSID("infinity"),
-                font.GetEncoding().GetType().Name));
+                font.Charset.IsCIDFont,
+                font.Charset.GetNameForGID(1),
+                font.Charset.GetSIDForGID(300),
+                font.Charset.GetSID("infinity"),
+                font.Encoding.GetType().Name));
         Observe(
             "cff",
             "font-matrix-and-private",
             Join(
-                NumberList(font.GetFontMatrix()),
-                NumberList((System.Collections.IEnumerable)font.GetPrivateDict()["BlueValues"]),
-                NumberList((System.Collections.IEnumerable)font.GetPrivateDict()["StemSnapV"])));
+                NumberList(font.FontMatrix),
+                NumberList((System.Collections.IEnumerable)font.PrivateDict["BlueValues"]),
+                NumberList((System.Collections.IEnumerable)font.PrivateDict["StemSnapV"])));
 
         var sample = Bytes(0, 1, 2, 255, 127, 128);
         Observe(
@@ -158,44 +158,44 @@ internal static class Program
         {
             metrics = new AFMParser(input).Parse();
         }
-        var ring = metrics.GetCharMetrics().Single(metric => metric.GetName() == "ring");
+        var ring = metrics.CharMetrics.Single(metric => metric.Name == "ring");
         Observe(
             "afm",
             "helvetica-model",
             Join(
-                metrics.GetAFMVersion(),
-                metrics.GetFontName(),
-                metrics.GetWeight(),
-                metrics.GetFontBBox().GetLowerLeftX(),
-                metrics.GetFontBBox().GetUpperRightY(),
-                metrics.GetComments().Count,
-                metrics.GetCharMetrics().Count,
-                metrics.GetKernPairs().Count));
+                metrics.AFMVersion,
+                metrics.FontName,
+                metrics.Weight,
+                metrics.FontBBox.LowerLeftX,
+                metrics.FontBBox.UpperRightY,
+                metrics.Comments.Count,
+                metrics.CharMetrics.Count,
+                metrics.KernPairs.Count));
         Observe(
             "afm",
             "char-metric",
             Join(
-                ring.GetCharacterCode(),
-                ring.GetWx(),
-                ring.GetBoundingBox().GetLowerLeftX(),
-                ring.GetBoundingBox().GetUpperRightY()));
+                ring.CharacterCode,
+                ring.Wx,
+                ring.BoundingBox.LowerLeftX,
+                ring.BoundingBox.UpperRightY));
 
         using var reducedInput = File.OpenRead(Path.Combine(afmDirectory, "Helvetica.afm"));
         var reduced = new AFMParser(reducedInput).Parse(true);
         Observe(
             "afm",
             "reduced-dataset",
-            Join(reduced.GetCharMetrics().Count, reduced.GetKernPairs().Count));
+            Join(reduced.CharMetrics.Count, reduced.KernPairs.Count));
 
         var nullableState = new FontMetrics();
-        var withoutVector = nullableState.GetIsFixedV();
-        nullableState.SetVVector([1, 2]);
-        var inferredFromVector = nullableState.GetIsFixedV();
-        nullableState.SetIsFixedV(false);
+        var withoutVector = nullableState.IsFixedV;
+        nullableState.VVector = [1, 2];
+        var inferredFromVector = nullableState.IsFixedV;
+        nullableState.IsFixedV = false;
         Observe(
             "afm",
             "nullable-fixed-v",
-            Join(withoutVector, inferredFromVector, nullableState.GetIsFixedV()));
+            Join(withoutVector, inferredFromVector, nullableState.IsFixedV));
     }
 
     private static void ObserveCMaps(string cmapDirectory)
@@ -226,9 +226,9 @@ internal static class Program
                 identity.ToCID(Bytes(0, 65)),
                 identity.ToCID(Bytes(48, 57)),
                 unicode.ToUnicode(Bytes(0, 17)),
-                unicode.GetName(),
-                unicode.HasCIDMappings(),
-                unicode.HasUnicodeMappings()));
+                unicode.Name,
+                unicode.HasCIDMappings,
+                unicode.HasUnicodeMappings));
 
         using (var input =
             new RandomAccessReadBufferedFile(
@@ -258,7 +258,7 @@ internal static class Program
             "cmap",
             "codespace",
             Join(
-                range.GetCodeLength(),
+                range.CodeLength,
                 range.Matches(Bytes(129, 64)),
                 range.Matches(Bytes(144, 64)),
                 range.Matches(Bytes(130, 32)),
@@ -293,11 +293,11 @@ internal static class Program
             "pfb",
             "segments",
             Join(
-                pfb.GetLengths()[0],
-                pfb.GetLengths()[1],
-                pfb.GetLengths()[2],
-                pfb.GetSegment1().Length,
-                pfb.GetSegment2().Length,
+                pfb.Lengths[0],
+                pfb.Lengths[1],
+                pfb.Lengths[2],
+                pfb.Segment1.Length,
+                pfb.Segment2.Length,
                 pfb.Size()));
 
         Type1Font openSansFont;
@@ -310,15 +310,15 @@ internal static class Program
             "type1",
             "open-sans",
             Join(
-                openSansFont.GetVersion(),
-                openSansFont.GetFontName(),
-                openSansFont.GetFullName(),
-                openSansFont.GetFamilyName(),
-                openSansFont.GetWeight(),
-                openSansFont.GetEncoding().GetType().Name,
-                openSansFont.GetASCIISegment().Length,
-                openSansFont.GetBinarySegment().Length,
-                openSansFont.GetCharStringsDict().Count,
+                openSansFont.Version,
+                openSansFont.FontName,
+                openSansFont.FullName,
+                openSansFont.FamilyName,
+                openSansFont.Weight,
+                openSansFont.Encoding.GetType().Name,
+                openSansFont.ASCIISegment.Length,
+                openSansFont.BinarySegment.Length,
+                openSansFont.CharStringsDict.Count,
                 openSansFont.HasGlyph("A"),
                 path.Bounds.IsEmpty));
 
@@ -331,11 +331,11 @@ internal static class Program
             "type1",
             "multiple-binary-segments",
             Join(
-                dejavuFont.GetVersion(),
-                dejavuFont.GetFontName(),
-                dejavuFont.GetASCIISegment().Length,
-                dejavuFont.GetBinarySegment().Length,
-                dejavuFont.GetCharStringsDict().Count));
+                dejavuFont.Version,
+                dejavuFont.FontName,
+                dejavuFont.ASCIISegment.Length,
+                dejavuFont.BinarySegment.Length,
+                dejavuFont.CharStringsDict.Count));
     }
 
     private static void ObserveTrueType(string ttfDirectory)
@@ -345,38 +345,38 @@ internal static class Program
         var font = new TTFParser().Parse(input);
         try
         {
-            var tags = font.GetTables().Select(table => table.GetTag())
+            var tags = font.Tables.Select(table => table.Tag)
                 .OrderBy(tag => tag, StringComparer.Ordinal)
                 .ToList();
             Observe(
                 "truetype",
                 "directory-and-lifecycle",
                 Join(
-                    font.GetVersion(),
-                    font.GetOriginalDataSize(),
-                    input.IsClosed(),
+                    font.Version,
+                    font.OriginalDataSize,
+                    input.IsClosed,
                     tags.Count,
-                    font.GetTables().All(table => table.GetInitialized()),
+                    font.Tables.All(table => table.Initialized),
                     string.Join(",", tags)));
 
             Observe(
                 "tables",
                 "headers-names-and-os2",
                 Join(
-                    font.GetName(),
-                    font.GetNaming().GetFontFamily(),
-                    font.GetNaming().GetFontSubFamily(),
-                    font.GetNaming().GetNameRecords().Count,
-                    (font.GetHeader().GetCreated()
+                    font.Name,
+                    font.Naming.FontFamily,
+                    font.Naming.FontSubFamily,
+                    font.Naming.NameRecords.Count,
+                    (font.Header.Created
                         ?? throw new InvalidDataException("TrueType header has no creation date."))
                     .UtcDateTime.ToString(
                         "yyyy-MM-dd'T'HH:mm:ss'Z'", CultureInfo.InvariantCulture),
-                    font.GetHeader().GetUnitsPerEm(),
-                    font.GetMaximumProfile().GetNumGlyphs(),
-                    font.GetOS2Windows().GetWeightClass(),
-                    font.GetOS2Windows().GetAchVendId()));
+                    font.Header.UnitsPerEm,
+                    font.MaximumProfile.NumGlyphs,
+                    font.OS2Windows.WeightClass,
+                    font.OS2Windows.AchVendId));
 
-            var cmap = font.GetUnicodeCmapLookup();
+            var cmap = font.UnicodeCmapLookup;
             var a = cmap.GetGlyphId('A');
             var trademark = cmap.GetGlyphId(0x2122);
             var euro = cmap.GetGlyphId(0x20ac);
@@ -389,26 +389,26 @@ internal static class Program
                     euro,
                     cmap.GetCharCodes(trademark),
                     font.GetAdvanceWidth(a),
-                    font.GetHorizontalMetrics().GetLeftSideBearing(a),
-                    font.GetPostScript().GetGlyphNames()[trademark],
-                    font.GetPostScript().GetGlyphNames()[euro]));
+                    font.HorizontalMetrics.GetLeftSideBearing(a),
+                    font.PostScript.GlyphNames[trademark],
+                    font.PostScript.GlyphNames[euro]));
 
-            var glyph = font.GetGlyph().GetGlyph(131);
-            var description = (GlyfCompositeDescript)glyph.GetDescription();
+            var glyph = font.Glyph.GetGlyph(131);
+            var description = (GlyfCompositeDescript)glyph.Description;
             Observe(
                 "tables",
                 "composite-glyph",
                 Join(
-                    glyph.GetNumberOfContours(),
-                    glyph.GetXMinimum(),
-                    glyph.GetYMinimum(),
-                    glyph.GetXMaximum(),
-                    glyph.GetYMaximum(),
-                    description.IsComposite(),
-                    description.GetComponentCount(),
-                    description.GetComponents()[0].GetGlyphIndex(),
-                    description.GetComponents()[1].GetGlyphIndex(),
-                    FailureKind(() => description.GetComponents().RemoveAt(0))));
+                    glyph.NumberOfContours,
+                    glyph.XMinimum,
+                    glyph.YMinimum,
+                    glyph.XMaximum,
+                    glyph.YMaximum,
+                    description.IsComposite,
+                    description.ComponentCount,
+                    description.Components[0].GlyphIndex,
+                    description.Components[1].GlyphIndex,
+                    FailureKind(() => description.Components.RemoveAt(0))));
 
             using var original = font.GetOriginalData();
             var signature = new byte[4];
@@ -416,7 +416,7 @@ internal static class Program
             Observe(
                 "lifecycle",
                 "owned-copy-after-source-close",
-                Join(input.IsClosed(), string.Join(",", signature), font.GetOriginalDataSize()));
+                Join(input.IsClosed, string.Join(",", signature), font.OriginalDataSize));
 
             var headerInput = new RandomAccessReadBufferedFile(liberation);
             var headers = new TTFParser().ParseTableHeaders(headerInput);
@@ -424,13 +424,13 @@ internal static class Program
                 "lifecycle",
                 "selective-header-scan",
                 Join(
-                    headerInput.IsClosed(),
-                    headers.GetError(),
-                    headers.GetName(),
-                    headers.GetFontFamily(),
-                    headers.GetFontSubFamily(),
-                    headers.GetHeaderMacStyle(),
-                    headers.GetOS2Windows().GetWeightClass()));
+                    headerInput.IsClosed,
+                    headers.Error,
+                    headers.Name,
+                    headers.FontFamily,
+                    headers.FontSubFamily,
+                    headers.HeaderMacStyle,
+                    headers.OS2Windows.WeightClass));
         }
         finally
         {
@@ -446,15 +446,15 @@ internal static class Program
                 Path.Combine(ttfDirectory, "LiberationSans-Regular.ttf")));
         try
         {
-            var gsub = liberation.GetGsub();
+            var gsub = liberation.Gsub;
             Observe(
                 "opentype",
                 "truetype-outlines-and-layout",
                 Join(
-                    liberation.IsPostScript(),
-                    liberation.IsSupportedOTF(),
-                    liberation.HasLayoutTables(),
-                    gsub.GetSupportedScriptTags().OrderBy(value => value, StringComparer.Ordinal)));
+                    liberation.IsPostScript,
+                    liberation.IsSupportedOTF,
+                    liberation.HasLayoutTables,
+                    gsub.SupportedScriptTags.OrderBy(value => value, StringComparer.Ordinal)));
         }
         finally
         {
@@ -469,13 +469,13 @@ internal static class Program
                 "opentype",
                 "cff-outlines",
                 Join(
-                    sourceSans.GetName(),
-                    sourceSans.IsPostScript(),
-                    sourceSans.IsSupportedOTF(),
-                    sourceSans.HasLayoutTables(),
-                    sourceSans.GetCFF().GetFont().GetName(),
-                    sourceSans.GetCFF().GetFont().GetNumCharStrings(),
-                    FailureKind(() => sourceSans.GetGlyph())));
+                    sourceSans.Name,
+                    sourceSans.IsPostScript,
+                    sourceSans.IsSupportedOTF,
+                    sourceSans.HasLayoutTables,
+                    sourceSans.CFF.Font.Name,
+                    sourceSans.CFF.Font.NumCharStrings,
+                    FailureKind(() => _ = sourceSans.Glyph)));
         }
         finally
         {
@@ -486,7 +486,7 @@ internal static class Program
             new RandomAccessReadBufferedFile(Path.Combine(fonts, "NotoSansSC-Regular.otf")));
         try
         {
-            var cidFont = (CFFCIDFont)noto.GetCFF().GetFont();
+            var cidFont = (CFFCIDFont)noto.CFF.Font;
             var exactCharString = cidFont.GetType2CharString(628);
             CFFFont baseFont = cidFont;
             var baseCharString = baseFont.GetType2CharString(628);
@@ -501,7 +501,7 @@ internal static class Program
                         [typeof(int)],
                         null)!.ReturnType.Name,
                     exactCharString.GetType().Name,
-                    exactCharString.GetCID(),
+                    exactCharString.CID,
                     ReferenceEquals(exactCharString, baseCharString)));
 
             const int gid = 8712;
@@ -509,9 +509,9 @@ internal static class Program
                 "tables",
                 "multiple-cmap-codes",
                 Join(
-                    noto.GetUnicodeCmapLookup().GetCharCodes(gid),
-                    noto.GetCmap().GetSubtable(0, 4).GetCharCodes(gid),
-                    noto.GetCmap().GetSubtable(0, 3).GetCharCodes(gid)));
+                    noto.UnicodeCmapLookup.GetCharCodes(gid),
+                    noto.Cmap.GetSubtable(0, 4).GetCharCodes(gid),
+                    noto.Cmap.GetSubtable(0, 3).GetCharCodes(gid)));
         }
         finally
         {
@@ -526,18 +526,18 @@ internal static class Program
                 Path.Combine(ttfDirectory, "LiberationSans-Regular.ttf")));
         try
         {
-            var table = liberation.GetGsub();
-            var defaultData = liberation.GetGsubData();
+            var table = liberation.Gsub;
+            var defaultData = liberation.GsubData;
             var cyrillic = table.GetGsubData("cyrl");
             Observe(
                 "gsub",
                 "scripts-and-features",
                 Join(
-                    table.GetSupportedScriptTags()
+                    table.SupportedScriptTags
                         .OrderBy(value => value, StringComparer.Ordinal),
-                    defaultData.GetActiveScriptName(),
-                    cyrillic.GetActiveScriptName(),
-                    cyrillic.GetSupportedFeatures()
+                    defaultData.ActiveScriptName,
+                    cyrillic.ActiveScriptName,
+                    cyrillic.SupportedFeatures
                         .OrderBy(value => value, StringComparer.Ordinal),
                     table.GetGsubData("missing") is null));
         }
@@ -550,18 +550,18 @@ internal static class Program
             new RandomAccessReadBufferedFile(Path.Combine(ttfDirectory, "Lohit-Bengali.ttf")));
         try
         {
-            var cmap = bengali.GetUnicodeCmapLookup();
-            var data = bengali.GetGsubData();
+            var cmap = bengali.UnicodeCmapLookup;
+            var data = bengali.GsubData;
             var worker = new GsubWorkerFactory().GetGsubWorker(cmap, data);
             Observe(
                 "gsub",
                 "bengali-model",
                 Join(
-                    data.GetLanguage(),
-                    data.GetActiveScriptName(),
-                    data.GetSupportedFeatures()
+                    data.Language,
+                    data.ActiveScriptName,
+                    data.SupportedFeatures
                         .OrderBy(value => value, StringComparer.Ordinal),
-                    data.GetFeature("rphf").GetAllGlyphIdsForSubstitution().Count));
+                    data.GetFeature("rphf").AllGlyphIdsForSubstitution.Count));
             Observe(
                 "gsub",
                 "bengali-shaping",
@@ -594,9 +594,9 @@ internal static class Program
             "generated-two-font-ttc",
             Join(
                 names,
-                selected.GetName(),
-                selected.GetNumberOfGlyphs(),
-                selected.GetUnitsPerEm()));
+                selected.Name,
+                selected.NumberOfGlyphs,
+                selected.UnitsPerEm));
     }
 
     private static void ObserveSubsetting(string ttfDirectory)
@@ -607,11 +607,11 @@ internal static class Program
         using (var subset = new TTFParser(true).Parse(
             new RandomAccessReadBuffer(ToSigned(first))))
         {
-            var tags = subset.GetTables()
-                .Select(table => table.GetTag())
+            var tags = subset.Tables
+                .Select(table => table.Tag)
                 .OrderBy(tag => tag, StringComparer.Ordinal)
                 .ToList();
-            var post = subset.GetPostScript();
+            var post = subset.PostScript;
             Observe(
                 "subsetting",
                 "composite-closure-names-and-tables",
@@ -619,11 +619,11 @@ internal static class Program
                     first.Length,
                     first.SequenceEqual(second),
                     Convert.ToHexString(SHA256.HashData(first)).ToLowerInvariant(),
-                    subset.GetNumberOfGlyphs(),
+                    subset.NumberOfGlyphs,
                     gidMap.Values,
-                    subset.GetName(),
-                    subset.GetNaming().GetFontFamily(),
-                    subset.GetNaming().GetFontSubFamily(),
+                    subset.Name,
+                    subset.Naming.FontFamily,
+                    subset.Naming.FontSubFamily,
                     new[]
                     {
                         post.GetName(0),
@@ -632,8 +632,8 @@ internal static class Program
                         post.GetName(3),
                         post.GetName(4)
                     },
-                    subset.GetUnicodeCmapLookup().GetGlyphId('Ö'),
-                    subset.GetUnicodeCmapLookup().GetGlyphId('\u200A'),
+                    subset.UnicodeCmapLookup.GetGlyphId('Ö'),
+                    subset.UnicodeCmapLookup.GetGlyphId('\u200A'),
                     tags));
         }
 
@@ -649,9 +649,9 @@ internal static class Program
                 "subsetting",
                 "empty-subset",
                 Join(
-                    empty.GetNumberOfGlyphs(),
+                    empty.NumberOfGlyphs,
                     empty.NameToGID(".notdef"),
-                    empty.GetGlyph().GetGlyph(0) is not null));
+                    empty.Glyph.GetGlyph(0) is not null));
         }
 
         using (var full = new TTFParser().Parse(
@@ -667,17 +667,17 @@ internal static class Program
             selectedSubsetter.WriteToStream(selectedOutput);
             using var selected = new TTFParser(true).Parse(
                 new RandomAccessReadBuffer(ToSigned(selectedOutput.ToArray())));
-            var tags = selected.GetTables()
-                .Select(table => table.GetTag())
+            var tags = selected.Tables
+                .Select(table => table.Tag)
                 .OrderBy(tag => tag, StringComparer.Ordinal)
                 .ToList();
             Observe(
                 "subsetting",
                 "required-table-selection",
                 Join(
-                    selected.GetNumberOfGlyphs(),
+                    selected.NumberOfGlyphs,
                     selected.GetAdvanceWidth(1),
-                    selected.GetHorizontalMetrics().GetLeftSideBearing(1),
+                    selected.HorizontalMetrics.GetLeftSideBearing(1),
                     tags));
         }
 
@@ -701,7 +701,7 @@ internal static class Program
                 "subsetting",
                 "forced-invisible-encoding",
                 Join(
-                    invisible.GetNumberOfGlyphs(),
+                    invisible.NumberOfGlyphs,
                     aPath.Bounds.IsEmpty,
                     bPath.Bounds.IsEmpty,
                     zwnjPath.Bounds.IsEmpty,
@@ -786,14 +786,14 @@ internal static class Program
             using (var ttf = new TTFParser().Parse(
                 new RandomAccessReadBufferedFile(liberation)))
             {
-                ttfName = ttf.GetName();
+                ttfName = ttf.Name;
             }
             bool cff;
             using (var otf = new OTFParser().Parse(
                 new RandomAccessReadBufferedFile(
                     Path.Combine(fonts, "SourceSansProBold.otf"))))
             {
-                cff = otf.IsPostScript();
+                cff = otf.IsPostScript;
             }
             int pfbSize;
             using (var input = File.OpenRead(Path.Combine(fonts, "OpenSans-Regular.pfb")))
@@ -1008,7 +1008,7 @@ internal static class Program
     private sealed class FontNameProcessor(List<string> names) :
         TrueTypeCollection.TrueTypeFontProcessor
     {
-        public void Process(TrueTypeFont font) => names.Add(font.GetName());
+        public void Process(TrueTypeFont font) => names.Add(font.Name);
     }
 
     private static void ObserveFailures(string afmDirectory)

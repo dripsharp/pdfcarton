@@ -20,9 +20,7 @@ public class LookupTypeAlternateSubstitutionFormat1
     this.alternateSetTables = alternateSetTables;
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.AlternateSetTable[] GetAlternateSetTables() {
-    return this.alternateSetTables;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.AlternateSetTable[] AlternateSetTables => this.alternateSetTables;
 
   public override int DoSubstitution(int gid, int coverageIndex) {
     throw new global::System.NotSupportedException("not applicable");

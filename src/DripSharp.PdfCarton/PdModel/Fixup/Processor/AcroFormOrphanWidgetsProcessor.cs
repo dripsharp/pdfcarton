@@ -19,7 +19,7 @@ public class AcroFormOrphanWidgetsProcessor
 
   public override void Process() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-      = base.Document.GetDocumentCatalog().GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
+      = base.Document.DocumentCatalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
     if ((acroForm != default!)) {
       this.ResolveFieldsFromWidgets(acroForm);
     }
@@ -28,7 +28,7 @@ public class AcroFormOrphanWidgetsProcessor
   private void ResolveFieldsFromWidgets(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm) {
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf("rebuilding fields from widgets"));
-    global::DripSharp.PdfCarton.PdModel.PDResources resources = acroForm.GetDefaultResources();
+    global::DripSharp.PdfCarton.PdModel.PDResources resources = acroForm.DefaultResources;
     if ((resources == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("AcroForm default resources is null"));
@@ -40,9 +40,9 @@ public class AcroFormOrphanWidgetsProcessor
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> nonTerminalFieldsMap
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
-    foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in base.Document.GetPages()) {
+    foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in base.Document.Pages) {
       try {
-        this.HandleAnnotations(acroForm, resources, fields, page.GetAnnotations(),
+        this.HandleAnnotations(acroForm, resources, fields, page.Annotations,
           nonTerminalFieldsMap);
       } catch (global::System.IO.IOException ioe) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
@@ -50,8 +50,8 @@ public class AcroFormOrphanWidgetsProcessor
           global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ioe))));
       }
     }
-    acroForm.SetFields(fields);
-    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in acroForm.GetFieldTree()) {
+    acroForm.Fields = fields;
+    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in acroForm.FieldTree) {
       if ((field is global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDVariableText)) {
         this.EnsureFontResources(resources,
           (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDVariableText)(field!));
@@ -69,7 +69,7 @@ public class AcroFormOrphanWidgetsProcessor
       if ((annot is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget)) {
         this.AddFontFromWidget(acroFormResources, annot);
         global::DripSharp.PdfCarton.Cos.COSDictionary parent
-          = annot.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Parent);
+          = annot.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Parent);
         if ((parent != default!)) {
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField resolvedField
             = this.ResolveNonRootField(acroForm, parent, nonTerminalFieldsMap);
@@ -79,7 +79,7 @@ public class AcroFormOrphanWidgetsProcessor
         } else {
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
             = global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDFieldFactory.CreateField(acroForm,
-            annot.GetCOSObject(),
+            annot.COSObject,
             (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField)default!);
           if ((field != default!)) {
             global::DripSharp.Runtime.JavaCompat.Add(fields, field);
@@ -97,31 +97,31 @@ public class AcroFormOrphanWidgetsProcessor
       return;
     }
     global::DripSharp.PdfCarton.PdModel.PDResources widgetResources
-      = normalAppearanceStream.GetResources();
+      = normalAppearanceStream.Resources;
     if ((widgetResources == default!)) {
       return;
     }
-    global::DripSharp.Runtime.JavaCompat.ForEach(widgetResources.GetFontNames(), (fontName) => {
-        if (!global::DripSharp.Runtime.JavaCompat.StringStartsWith(fontName.GetName(), "+")) {
+    global::DripSharp.Runtime.JavaCompat.ForEach(widgetResources.FontNames, (fontName) => {
+        if (!global::DripSharp.Runtime.JavaCompat.StringStartsWith(fontName.Value, "+")) {
           try {
             if ((acroFormResources.GetFont(fontName) == default!)) {
               acroFormResources.Put(fontName, widgetResources.GetFont(fontName));
               if (global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("added font resource to AcroForm from widget for font name ",
-                fontName.GetName())));
+                fontName.Value)));
               }
             }
           } catch (global::System.IO.IOException) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("unable to add font to AcroForm for font name ",
-            fontName.GetName())));
+            fontName.Value)));
           }
         } else {
           if (global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("font resource for widget was a subsetted font - ignored: ",
-            fontName.GetName())));
+            fontName.Value)));
           }
         }
       });
@@ -144,7 +144,7 @@ public class AcroFormOrphanWidgetsProcessor
         parent, (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField)default!);
       if ((field != default!)) {
         global::DripSharp.Runtime.JavaCompat.MapPut(nonTerminalFieldsMap,
-          field.GetFullyQualifiedName(), field);
+          field.FullyQualifiedName, field);
       }
       return field;
     }
@@ -153,7 +153,7 @@ public class AcroFormOrphanWidgetsProcessor
 
   private void EnsureFontResources(global::DripSharp.PdfCarton.PdModel.PDResources defaultResources,
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDVariableText field) {
-    string daString = field.GetDefaultAppearance();
+    string daString = field.DefaultAppearance;
     if ((global::DripSharp.Runtime.JavaCompat.StringStartsWith(daString, "/")
       && (daString.Length > 1))) {
       global::DripSharp.PdfCarton.Cos.COSName fontName
@@ -164,35 +164,35 @@ public class AcroFormOrphanWidgetsProcessor
           if (global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("trying to add missing font resource for field ",
-              field.GetFullyQualifiedName())));
+              field.FullyQualifiedName)));
           }
           global::DripSharp.PdfCarton.PdModel.Font.FontMapper mapper
             = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance();
           global::DripSharp.PdfCarton.PdModel.Font.FontMapping<global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont> fontMapping
-            = mapper.GetTrueTypeFont(fontName.GetName(),
+            = mapper.GetTrueTypeFont(fontName.Value,
             (global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor)default!);
           if ((fontMapping != default!)) {
             global::DripSharp.PdfCarton.PdModel.Font.PDType0Font pdFont
               = global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.Load(base.Document,
-              fontMapping.GetFont(), false);
+              fontMapping.Font, false);
             if (global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("looked up font for ",
-                fontName.GetName()), " - found "), fontMapping.GetFont().GetName())));
+                fontName.Value), " - found "), fontMapping.Font.Name)));
             }
             defaultResources.Put(fontName, pdFont);
           } else {
             if (global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("no suitable font found for field ",
-                field.GetFullyQualifiedName()), " for font name "), fontName.GetName())));
+                field.FullyQualifiedName), " for font name "), fontName.Value)));
             }
           }
         }
       } catch (global::System.IO.IOException ioe) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fixup.Processor.AcroFormOrphanWidgetsProcessor.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("unable to handle font resources for field ",
-          field.GetFullyQualifiedName()), ": "),
+          field.FullyQualifiedName), ": "),
           global::DripSharp.Runtime.JavaCompat.ExceptionMessage(ioe))));
       }
     }

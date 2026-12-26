@@ -9,68 +9,72 @@
 namespace DripSharp.PdfCarton.PdModel.Font;
 
 public abstract class FontInfo {
-  public abstract string GetPostScriptName();
+  public abstract string PostScriptName { get; }
 
-  public abstract global::DripSharp.PdfCarton.PdModel.Font.FontFormat GetFormat();
+  public abstract global::DripSharp.PdfCarton.PdModel.Font.FontFormat Format { get; }
 
-  public abstract global::DripSharp.PdfCarton.PdModel.Font.CIDSystemInfo GetCIDSystemInfo();
+  public abstract global::DripSharp.PdfCarton.PdModel.Font.CIDSystemInfo CIDSystemInfo { get; }
 
-  public abstract global::DripSharp.PdfCarton.Fonts.FontBoxFont GetFont();
+  public abstract global::DripSharp.PdfCarton.Fonts.FontBoxFont Font { get; }
 
-  public abstract int GetFamilyClass();
+  public abstract int FamilyClass { get; }
 
-  public abstract int GetWeightClass();
+  public abstract int WeightClass { get; }
 
-  internal int GetWeightClassAsPanose() {
-    int usWeightClass = this.GetWeightClass();
-    switch (usWeightClass) {
-      case var __case_82_18_0 when __case_82_18_0 == unchecked(-1):
-        return 0;
-      case var __case_83_18_0 when __case_83_18_0 == 0:
-        return 0;
-      case var __case_84_18_0 when __case_84_18_0 == 100:
-        return 2;
-      case var __case_85_18_0 when __case_85_18_0 == 200:
-        return 3;
-      case var __case_86_18_0 when __case_86_18_0 == 300:
-        return 4;
-      case var __case_87_18_0 when __case_87_18_0 == 400:
-        return 5;
-      case var __case_88_18_0 when __case_88_18_0 == 500:
-        return 6;
-      case var __case_89_18_0 when __case_89_18_0 == 600:
-        return 7;
-      case var __case_90_18_0 when __case_90_18_0 == 700:
-        return 8;
-      case var __case_91_18_0 when __case_91_18_0 == 800:
-        return 9;
-      case var __case_92_18_0 when __case_92_18_0 == 900:
-        return 10;
-      default:
-        return 0;
+  internal int WeightClassAsPanose {
+    get {
+      int usWeightClass = this.WeightClass;
+      switch (usWeightClass) {
+        case var __case_82_18_0 when __case_82_18_0 == unchecked(-1):
+          return 0;
+        case var __case_83_18_0 when __case_83_18_0 == 0:
+          return 0;
+        case var __case_84_18_0 when __case_84_18_0 == 100:
+          return 2;
+        case var __case_85_18_0 when __case_85_18_0 == 200:
+          return 3;
+        case var __case_86_18_0 when __case_86_18_0 == 300:
+          return 4;
+        case var __case_87_18_0 when __case_87_18_0 == 400:
+          return 5;
+        case var __case_88_18_0 when __case_88_18_0 == 500:
+          return 6;
+        case var __case_89_18_0 when __case_89_18_0 == 600:
+          return 7;
+        case var __case_90_18_0 when __case_90_18_0 == 700:
+          return 8;
+        case var __case_91_18_0 when __case_91_18_0 == 800:
+          return 9;
+        case var __case_92_18_0 when __case_92_18_0 == 900:
+          return 10;
+        default:
+          return 0;
+      }
     }
   }
 
-  public abstract int GetCodePageRange1();
+  public abstract int CodePageRange1 { get; }
 
-  public abstract int GetCodePageRange2();
+  public abstract int CodePageRange2 { get; }
 
-  internal long GetCodePageRange() {
-    long range1 = (this.GetCodePageRange1() & 4294967295L);
-    long range2 = (this.GetCodePageRange2() & 4294967295L);
-    return ((range2 << unchecked((int)(32))) | range1);
+  internal long CodePageRange {
+    get {
+      long range1 = (this.CodePageRange1 & 4294967295L);
+      long range2 = (this.CodePageRange2 & 4294967295L);
+      return ((range2 << unchecked((int)(32))) | range1);
+    }
   }
 
-  public abstract int GetMacStyle();
+  public abstract int MacStyle { get; }
 
-  public abstract global::DripSharp.PdfCarton.PdModel.Font.PDPanoseClassification GetPanose();
+  public abstract global::DripSharp.PdfCarton.PdModel.Font.PDPanoseClassification Panose { get; }
 
   public override string ToString() {
-    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.GetPostScriptName(),
-      " ("), this.GetFormat()), ", mac: 0x"),
-      global::DripSharp.Runtime.JavaCompat.ToHexString(this.GetMacStyle())), ", os/2: 0x"),
-      global::DripSharp.Runtime.JavaCompat.ToHexString(this.GetFamilyClass())), ", cid: "),
-      this.GetCIDSystemInfo()), ")");
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.PostScriptName,
+      " ("), this.Format), ", mac: 0x"),
+      global::DripSharp.Runtime.JavaCompat.ToHexString(this.MacStyle)), ", os/2: 0x"),
+      global::DripSharp.Runtime.JavaCompat.ToHexString(this.FamilyClass)), ", cid: "),
+      this.CIDSystemInfo), ")");
   }
 
   public FontInfo() {}

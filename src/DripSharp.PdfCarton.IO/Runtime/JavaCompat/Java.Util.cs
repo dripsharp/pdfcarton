@@ -1701,7 +1701,7 @@ internal interface JavaRemovableIterator
 
 internal interface JavaIterator<out T>
 {
-    bool HasNext();
+    bool HasNext { get; }
     [return: System.Diagnostics.CodeAnalysis.MaybeNull]
     T Next();
     void Remove();
@@ -1753,20 +1753,21 @@ internal sealed class JavaListIterator<T> : JavaIterator<T>
         }
     }
 
-    public bool HasNext()
-    {
-        if (list is not null) return cursor < list.Count;
-        if (!prepared)
-        {
-            hasNext = iterator!.MoveNext();
-            prepared = true;
-        }
-        return hasNext;
-    }
+    public bool HasNext {
+    get {
+          if (list is not null) return cursor < list.Count;
+          if (!prepared)
+          {
+              hasNext = iterator!.MoveNext();
+              prepared = true;
+          }
+          return hasNext;
+      }
+  }
 
     public T Next()
     {
-        if (!HasNext()) throw new InvalidOperationException("Iterator has no next element.");
+        if (!HasNext) throw new InvalidOperationException("Iterator has no next element.");
         if (list is not null)
         {
             lastReturned = cursor;
@@ -3501,7 +3502,7 @@ internal static partial class JavaCompat
 
     internal static IEnumerator<T> AsEnumerator<T>(JavaIterator<T> iterator)
     {
-        while (iterator.HasNext())
+        while (iterator.HasNext)
             yield return iterator.Next()!;
     }
 

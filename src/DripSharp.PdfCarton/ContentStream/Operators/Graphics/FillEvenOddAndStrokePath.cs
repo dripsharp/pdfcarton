@@ -17,12 +17,10 @@ public sealed class FillEvenOddAndStrokePath
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
-    this.GetGraphicsContext().FillAndStrokePath(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_EVEN_ODD);
+    this.GraphicsContext.FillAndStrokePath(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_EVEN_ODD);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.FillEvenOddAndStroke;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.FillEvenOddAndStroke;
 
   static FillEvenOddAndStrokePath() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

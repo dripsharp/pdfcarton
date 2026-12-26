@@ -16,15 +16,13 @@ public class BeginText : global::DripSharp.PdfCarton.ContentStream.Operators.Ope
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
-    context.SetTextMatrix(new global::DripSharp.PdfCarton.Util.Matrix());
-    context.SetTextLineMatrix(new global::DripSharp.PdfCarton.Util.Matrix());
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
+    context.TextMatrix = new global::DripSharp.PdfCarton.Util.Matrix();
+    context.TextLineMatrix = new global::DripSharp.PdfCarton.Util.Matrix();
     context.BeginText();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginText;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginText;
 
   static BeginText() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

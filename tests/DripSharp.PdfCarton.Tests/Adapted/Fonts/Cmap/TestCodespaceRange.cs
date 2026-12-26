@@ -10,12 +10,12 @@ public class TestCodespaceRange {
     byte[] endBytes1 = new byte[] { unchecked((byte)(32)) };
     global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange range1
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startBytes1, endBytes1);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, range1.GetCodeLength(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, range1.CodeLength, null);
     byte[] startBytes2 = new byte[] { unchecked((byte)(0)), unchecked((byte)(0)) };
     byte[] endBytes2 = new byte[] { unchecked((byte)(1)), unchecked((byte)(32)) };
     global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange range2
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CodespaceRange(startBytes2, endBytes2);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, range2.GetCodeLength(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, range2.CodeLength, null);
   }
 
   internal virtual void TestConstructor() {

@@ -21,9 +21,7 @@ public sealed class PDDeviceNAttributes {
     this.dictionary = attributes;
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSDictionary() {
-    return this.dictionary;
-  }
+  public global::DripSharp.PdfCarton.Cos.COSDictionary COSDictionary => this.dictionary;
 
   public global::System.Collections.Generic.IDictionary<string,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation> GetColorants(global::DripSharp.PdfCarton.PdModel.PDResources resources) {
@@ -39,7 +37,7 @@ public sealed class PDDeviceNAttributes {
     } else {
       foreach (global::DripSharp.PdfCarton.Cos.COSName name in colorants.KeySet()) {
         global::DripSharp.PdfCarton.Cos.COSBase value = colorants.GetDictionaryObject(name);
-        global::DripSharp.Runtime.JavaCompat.MapPut(actuals, name.GetName(),
+        global::DripSharp.Runtime.JavaCompat.MapPut(actuals, name.Value,
           (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation)(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(value,
           resources)!));
       }
@@ -49,23 +47,21 @@ public sealed class PDDeviceNAttributes {
   }
 
   public global::System.Collections.Generic.IDictionary<string,
-    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation> GetColorants() {
-    return this.GetColorants((global::DripSharp.PdfCarton.PdModel.PDResources)default!);
-  }
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation> Colorants => this.GetColorants((global::DripSharp.PdfCarton.PdModel.PDResources)default!);
 
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceNProcess GetProcess() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary process
-      = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Process);
-    if ((process == default!)) {
-      return default!;
+  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceNProcess Process {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary process
+        = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Process);
+      if ((process == default!)) {
+        return default!;
+      }
+      return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceNProcess(process);
     }
-    return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceNProcess(process);
   }
 
-  public bool IsNChannel() {
-    return global::DripSharp.Runtime.JavaCompat.Equals("NChannel",
+  public bool IsNChannel => global::DripSharp.Runtime.JavaCompat.Equals("NChannel",
       this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype));
-  }
 
   public void SetColorants(global::System.Collections.Generic.IDictionary<string,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace> colorants) {
@@ -82,7 +78,7 @@ public sealed class PDDeviceNAttributes {
     global::System.Text.StringBuilder sb
       = new global::System.Text.StringBuilder(this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype));
     sb.Append('{');
-    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceNProcess process = this.GetProcess();
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceNProcess process = this.Process;
     if ((process != default!)) {
       sb.Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(process));
       sb.Append(' ');

@@ -13,8 +13,8 @@ public class SinglePageValidationProcess
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOGGER;
 
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
-    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.GetValidationPath();
-    if (vPath.IsEmpty()) {
+    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.ValidationPath;
+    if (vPath.IsEmpty) {
       return;
     }
     if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.PDPage)))) {
@@ -37,18 +37,18 @@ public class SinglePageValidationProcess
   protected internal virtual void ValidateActions(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context,
-      page.GetCOSObject(),
+      page.COSObject,
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.ActionsProcess);
   }
 
   protected internal virtual void ValidateColorSpaces(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    global::DripSharp.PdfCarton.PdModel.PDResources resources = page.GetResources();
+    global::DripSharp.PdfCarton.PdModel.PDResources resources = page.Resources;
     if ((resources != default!)) {
-      global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.GetConfig();
+      global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.Config;
       global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory colorSpaceFactory
-        = config.GetColorSpaceHelperFact();
-      foreach (global::DripSharp.PdfCarton.Cos.COSName name in resources.GetColorSpaceNames()) {
+        = config.ColorSpaceHelperFact;
+      foreach (global::DripSharp.PdfCarton.Cos.COSName name in resources.ColorSpaceNames) {
         try {
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace pdCS
             = resources.GetColorSpace(name);
@@ -68,7 +68,7 @@ public class SinglePageValidationProcess
   protected internal virtual void ValidateGraphicObjects(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Cos.COSBase thumbBase
-      = page.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Thumb);
+      = page.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Thumb);
     if ((thumbBase != default!)) {
       try {
         if ((thumbBase is global::DripSharp.PdfCarton.Cos.COSObject)) {
@@ -97,7 +97,7 @@ public class SinglePageValidationProcess
   protected internal virtual void ValidateResources(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context,
-      page.GetResources(),
+      page.Resources,
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.ResourcesProcess);
   }
 
@@ -119,11 +119,11 @@ public class SinglePageValidationProcess
   protected internal virtual void ValidateAnnotation(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.PDPage page) {
     try {
-      global::System.Collections.Generic.IEnumerable<object> lAnnots = page.GetAnnotations();
+      global::System.Collections.Generic.IEnumerable<object> lAnnots = page.Annotations;
       foreach (object @object in lAnnots) {
         if ((@object is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation)) {
           global::DripSharp.PdfCarton.Cos.COSDictionary cosAnnot
-            = ((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation)(@object!)).GetCOSObject();
+            = ((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation)(@object!)).COSObject;
           global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context,
             cosAnnot,
             global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.AnnotationsProcess);
@@ -140,7 +140,7 @@ public class SinglePageValidationProcess
   protected internal virtual void ValidateGroupTransparency(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Cos.COSDictionary groupDictionary
-      = page.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Group);
+      = page.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Group);
     if ((groupDictionary != default!)) {
       global::DripSharp.PdfCarton.Cos.COSName sVal
         = groupDictionary.GetCOSName(global::DripSharp.PdfCarton.Cos.COSName.S);

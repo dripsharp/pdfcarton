@@ -41,7 +41,7 @@ public class PDFObjectStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseP
         = global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.PrivateReadObjectNumbers(),
         objectNumber);
       if ((objectOffset != default!)) {
-        long currentPosition = base.Source.GetPosition();
+        long currentPosition = base.Source.Position;
         if (((this.firstObject > 0) && (currentPosition < this.firstObject))) {
           ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Skip(unchecked((this.firstObject
             - (int)currentPosition)));
@@ -49,7 +49,7 @@ public class PDFObjectStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseP
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Skip((int)(global::DripSharp.Runtime.JavaCompat.Unbox(objectOffset)));
         streamObject = this.ParseDirObject();
         if ((streamObject! != default!)) {
-          streamObject!.SetDirect(false);
+          streamObject!.IsDirect = false;
         }
       }
     } finally {
@@ -72,7 +72,7 @@ public class PDFObjectStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseP
         = global::System.Linq.Enumerable.LongCount(global::System.Linq.Enumerable.Distinct(global::DripSharp.Runtime.JavaCompat.Stream(objectNumbers.Values)));
       bool indexNeeded
         = (global::DripSharp.Runtime.JavaCompat.MapCount(objectNumbers) > numberOfObjNumbers);
-      long currentPosition = base.Source.GetPosition();
+      long currentPosition = base.Source.Position;
       if (((this.firstObject > 0) && (currentPosition < this.firstObject))) {
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Skip(unchecked((this.firstObject
           - (int)currentPosition)));
@@ -82,20 +82,20 @@ public class PDFObjectStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseP
         long> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(objectNumbers)) {
         global::DripSharp.PdfCarton.Cos.COSObjectKey objectKey
           = this.GetObjectKey((long)(entry.Value), 0);
-        if (((indexNeeded && (objectKey.GetStreamIndex() > unchecked(-1)))
-          && (objectKey.GetStreamIndex() != index))) {
+        if (((indexNeeded && (objectKey.StreamIndex > unchecked(-1)))
+          && (objectKey.StreamIndex != index))) {
           index++;
           continue;
         }
         int finalPosition = unchecked((this.firstObject + entry.Key));
-        currentPosition = base.Source.GetPosition();
+        currentPosition = base.Source.Position;
         if (((finalPosition > 0) && (currentPosition < finalPosition))) {
           ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Skip(unchecked((finalPosition
             - (int)currentPosition)));
         }
         global::DripSharp.PdfCarton.Cos.COSBase streamObject = this.ParseDirObject();
         if ((streamObject != default!)) {
-          streamObject.SetDirect(false);
+          streamObject.IsDirect = false;
         }
         global::DripSharp.Runtime.JavaCompat.MapPut(allObjects, objectKey, streamObject);
         index++;
@@ -110,10 +110,10 @@ public class PDFObjectStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseP
   private global::System.Collections.Generic.IDictionary<long, int> PrivateReadObjectNumbers() {
     global::System.Collections.Generic.IDictionary<long, int> objectNumbers
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<long, int>();
-    long firstObjectPosition = unchecked((unchecked((base.Source.GetPosition() + this.firstObject))
+    long firstObjectPosition = unchecked((unchecked((base.Source.Position + this.firstObject))
       - 1));
     for (int i = 0; (i < this.numberOfObjects); i++) {
-      if ((base.Source.GetPosition() >= firstObjectPosition)) {
+      if ((base.Source.Position >= firstObjectPosition)) {
         break;
       }
       long objectNumber = this.ReadObjectNumber();
@@ -126,10 +126,10 @@ public class PDFObjectStreamParser : global::DripSharp.PdfCarton.PdfParser.BaseP
   private global::System.Collections.Generic.IDictionary<int, long> PrivateReadObjectOffsets() {
     global::System.Collections.Generic.IDictionary<int, long> objectOffsets
       = new global::DripSharp.Runtime.JavaTreeMap<int, long>();
-    long firstObjectPosition = unchecked((unchecked((base.Source.GetPosition() + this.firstObject))
+    long firstObjectPosition = unchecked((unchecked((base.Source.Position + this.firstObject))
       - 1));
     for (int i = 0; (i < this.numberOfObjects); i++) {
-      if ((base.Source.GetPosition() >= firstObjectPosition)) {
+      if ((base.Source.Position >= firstObjectPosition)) {
         break;
       }
       long objectNumber = this.ReadObjectNumber();

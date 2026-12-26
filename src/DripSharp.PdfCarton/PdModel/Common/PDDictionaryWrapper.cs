@@ -19,9 +19,7 @@ public class PDDictionaryWrapper : global::DripSharp.PdfCarton.PdModel.Common.CO
     this.dictionary = dictionary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
 
   public override bool Equals(object obj) {
     if ((this == obj)) {
@@ -38,6 +36,5 @@ public class PDDictionaryWrapper : global::DripSharp.PdfCarton.PdModel.Common.CO
     return this.dictionary.GetHashCode();
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

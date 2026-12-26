@@ -88,7 +88,7 @@ internal sealed class ImageWriter : IDisposable
 
     internal ImageWriter(string formatName) => this.formatName = formatName;
 
-    public ImageWriteParam GetDefaultWriteParam() => new();
+    public ImageWriteParam DefaultWriteParam => new();
 
     public void SetOutput(object destination)
     {

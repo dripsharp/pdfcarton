@@ -1282,9 +1282,7 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
       this.nameBytes.Length);
   }
 
-  public string GetName() {
-    return (this.name ??= this.DecodeName());
-  }
+  public string Value => (this.name ??= this.DecodeName());
 
   private string DecodeName() {
     string utf8String = global::DripSharp.Runtime.JavaCompat.NewString(this.nameBytes,
@@ -1298,7 +1296,7 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("COSName{",
-      this.GetName()), "}");
+      this.Value), "}");
   }
 
   public override bool Equals(object @object) {
@@ -1333,9 +1331,7 @@ global::System.IComparable<global::DripSharp.PdfCarton.Cos.COSName> {
     return unchecked((this.nameBytes.Length - other.nameBytes.Length));
   }
 
-  public bool IsEmpty() {
-    return (this.nameBytes.Length == 0);
-  }
+  public bool IsEmpty => (this.nameBytes.Length == 0);
 
   public override void Accept(global::DripSharp.PdfCarton.Cos.ICOSVisitor visitor) {
     visitor.VisitFromName(this);

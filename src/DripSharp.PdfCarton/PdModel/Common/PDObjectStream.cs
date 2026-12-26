@@ -14,44 +14,35 @@ public class PDObjectStream : global::DripSharp.PdfCarton.PdModel.Common.PDStrea
   }
 
   public static global::DripSharp.PdfCarton.PdModel.Common.PDObjectStream CreateStream(global::DripSharp.PdfCarton.PdModel.PDDocument document) {
-    global::DripSharp.PdfCarton.Cos.COSStream cosStream = document.GetDocument().CreateCOSStream();
+    global::DripSharp.PdfCarton.Cos.COSStream cosStream = document.Document.CreateCOSStream();
     global::DripSharp.PdfCarton.PdModel.Common.PDObjectStream strm
       = new global::DripSharp.PdfCarton.PdModel.Common.PDObjectStream(cosStream);
-    strm.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
+    strm.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
       global::DripSharp.PdfCarton.Cos.COSName.ObjStm);
     return strm;
   }
 
-  public new virtual string GetType() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type);
+  public virtual string Type => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type);
+
+  public virtual int NumberOfObjects {
+    get => this.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.N, 0);
+    set => this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.N, value);
   }
 
-  public virtual int GetNumberOfObjects() {
-    return this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.N, 0);
+  public virtual int FirstByteOffset {
+    get => this.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.First, 0);
+    set => this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.First, value);
   }
 
-  public virtual void SetNumberOfObjects(int n) {
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.N, n);
-  }
-
-  public virtual int GetFirstByteOffset() {
-    return this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.First, 0);
-  }
-
-  public virtual void SetFirstByteOffset(int n) {
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.First, n);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDObjectStream GetExtends() {
-    global::DripSharp.PdfCarton.Cos.COSStream stream
-      = this.GetCOSObject().GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.Extends);
-    return ((stream != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Common.PDObjectStream(stream)
-      : (global::DripSharp.PdfCarton.PdModel.Common.PDObjectStream)(default!));
-  }
-
-  public virtual void SetExtends(global::DripSharp.PdfCarton.PdModel.Common.PDObjectStream stream) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Extends, stream);
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDObjectStream Extends {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSStream stream
+        = this.COSObject.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.Extends);
+      return ((stream != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Common.PDObjectStream(stream)
+        : (global::DripSharp.PdfCarton.PdModel.Common.PDObjectStream)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Extends, value);
   }
 
   static PDObjectStream() {

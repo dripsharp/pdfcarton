@@ -12,79 +12,79 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
   "tiff")]
 public class TiffSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("LangAlt", "Simple")]
-  public const string ImageDescription = "ImageDescription";
+  public const string ImageDescriptionKey = "ImageDescription";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("LangAlt", "Simple")]
-  public const string Copyright = "Copyright";
+  public const string CopyrightKey = "Copyright";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("ProperName", "Simple")]
-  public const string Artist = "Artist";
+  public const string ArtistKey = "Artist";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string ImageWidth = "ImageWidth";
+  public const string ImageWidthKey = "ImageWidth";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string ImageLength = "ImageLength";
+  public const string ImageLengthKey = "ImageLength";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Seq")]
-  public const string BitsPerSample = "BitsPerSample";
+  public const string BitsPerSampleKey = "BitsPerSample";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Compression = "Compression";
+  public const string CompressionKey = "Compression";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string PhotometricInterpretation = "PhotometricInterpretation";
+  public const string PhotometricInterpretationKey = "PhotometricInterpretation";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Orientation = "Orientation";
+  public const string OrientationKey = "Orientation";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string SamplesPerPixel = "SamplesPerPixel";
+  public const string SamplesPerPixelKey = "SamplesPerPixel";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string PlanarConfiguration = "PlanarConfiguration";
+  public const string PlanarConfigurationKey = "PlanarConfiguration";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Seq")]
-  public const string YcbCrSubSampling = "YCbCrSubSampling";
+  public const string YcbCrSubSamplingKey = "YCbCrSubSampling";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string YcbCrPositioning = "YCbCrPositioning";
+  public const string YcbCrPositioningKey = "YCbCrPositioning";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string Xresolution = "XResolution";
+  public const string XresolutionKey = "XResolution";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string Yresolution = "YResolution";
+  public const string YresolutionKey = "YResolution";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string ResolutionUnit = "ResolutionUnit";
+  public const string ResolutionUnitKey = "ResolutionUnit";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Seq")]
-  public const string TransferFunction = "TransferFunction";
+  public const string TransferFunctionKey = "TransferFunction";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Seq")]
-  public const string WhitePoint = "WhitePoint";
+  public const string WhitePointKey = "WhitePoint";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Seq")]
-  public const string PrimaryChromaticities = "PrimaryChromaticities";
+  public const string PrimaryChromaticitiesKey = "PrimaryChromaticities";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Seq")]
-  public const string YcbCrCoefficients = "YCbCrCoefficients";
+  public const string YcbCrCoefficientsKey = "YCbCrCoefficients";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Seq")]
-  public const string ReferenceBlackWhite = "ReferenceBlackWhite";
+  public const string ReferenceBlackWhiteKey = "ReferenceBlackWhite";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
-  public const string DateTime = "DateTime";
+  public const string DateTimeKey = "DateTime";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("AgentName", "Simple")]
-  public const string Software = "Software";
+  public const string SoftwareKey = "Software";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("ProperName", "Simple")]
-  public const string Make = "Make";
+  public const string MakeKey = "Make";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("ProperName", "Simple")]
-  public const string Model = "Model";
+  public const string ModelKey = "Model";
 
   public TiffSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 
@@ -95,64 +95,49 @@ public class TiffSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
 
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ProperNameType GetArtistProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ProperNameType>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Artist,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ProperNameType ArtistProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ProperNameType>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ArtistKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ProperNameType));
+
+  public virtual string Artist {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.ProperNameType tt = this.ArtistProperty;
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
+    set => this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ArtistKey,
+        value));
   }
 
-  public virtual string GetArtist() {
-    global::DripSharp.PdfCarton.Xmp.Types.ProperNameType tt = this.GetArtistProperty();
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
-  }
-
-  public virtual void SetArtist(string text) {
-    this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Artist,
-      text));
-  }
-
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetImageDescriptionProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescription,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty ImageDescriptionProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescriptionKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetImageDescriptionLanguages() {
-    return this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescription);
-  }
+  public virtual global::System.Collections.Generic.IList<string> ImageDescriptionLanguages => this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescriptionKey);
 
   public virtual string GetImageDescription(string lang) {
-    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescription,
+    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescriptionKey,
       lang);
   }
 
-  public virtual string GetImageDescription() {
-    return this.GetImageDescription((string)default!);
-  }
+  public virtual string ImageDescription => this.GetImageDescription((string)default!);
 
   public virtual void AddImageDescription(string lang, string value) {
-    this.SetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescription,
+    this.SetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.ImageDescriptionKey,
       lang, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetCopyrightProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Copyright,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty CopyrightProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.CopyrightKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetCopyrightLanguages() {
-    return this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Copyright);
-  }
+  public virtual global::System.Collections.Generic.IList<string> CopyrightLanguages => this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.CopyrightKey);
 
   public virtual string GetCopyright(string lang) {
-    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Copyright,
+    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.CopyrightKey,
       lang);
   }
 
-  public virtual string GetCopyright() {
-    return this.GetCopyright((string)default!);
-  }
+  public virtual string Copyright => this.GetCopyright((string)default!);
 
   public virtual void AddCopyright(string lang, string value) {
-    this.SetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.Copyright,
+    this.SetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.TiffSchema.CopyrightKey,
       lang, value);
   }
 

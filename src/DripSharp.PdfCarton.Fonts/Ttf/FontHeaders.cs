@@ -33,61 +33,36 @@ public sealed class FontHeaders {
 
   private int otfSupplement = default;
 
-  public string GetError() {
-    return this.error;
+  public string Error {
+    get => this.error;
+    set => this.error = value;
   }
 
-  public string GetName() {
-    return this.name;
+  public string Name {
+    get => this.name;
+    internal set => this.name = value;
   }
 
-  public int? GetHeaderMacStyle() {
-    return this.headerMacStyle;
+  public int? HeaderMacStyle {
+    get => this.headerMacStyle;
+    internal set => this.headerMacStyle = value;
   }
 
-  public global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable GetOS2Windows() {
-    return this.os2Windows;
-  }
+  public global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable OS2Windows => this.os2Windows;
 
-  public string GetFontFamily() {
-    return this.fontFamily;
-  }
+  public string FontFamily => this.fontFamily;
 
-  public string GetFontSubFamily() {
-    return this.fontSubFamily;
-  }
+  public string FontSubFamily => this.fontSubFamily;
 
-  public bool IsOpenTypePostScript() {
-    return this.isOTFAndPostScript;
-  }
+  public bool IsOpenTypePostScript => this.isOTFAndPostScript;
 
-  public byte[] GetNonOtfTableGCID142() {
-    return this.nonOtfGcid142;
-  }
+  public byte[] NonOtfTableGCID142 => this.nonOtfGcid142;
 
-  public string GetOtfRegistry() {
-    return this.otfRegistry;
-  }
+  public string OtfRegistry => this.otfRegistry;
 
-  public string GetOtfOrdering() {
-    return this.otfOrdering;
-  }
+  public string OtfOrdering => this.otfOrdering;
 
-  public int GetOtfSupplement() {
-    return this.otfSupplement;
-  }
-
-  public void SetError(string exception) {
-    this.error = exception;
-  }
-
-  internal void SetName(string name) {
-    this.name = name;
-  }
-
-  internal void SetHeaderMacStyle(int? headerMacStyle) {
-    this.headerMacStyle = headerMacStyle;
-  }
+  public int OtfSupplement => this.otfSupplement;
 
   internal void SetOs2Windows(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2Windows) {
     this.os2Windows = os2Windows;

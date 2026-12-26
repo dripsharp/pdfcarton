@@ -98,7 +98,7 @@ public class FontMetrics {
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric metric
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.charMetricsMap, name);
     if ((metric != default!)) {
-      result = metric.GetWx();
+      result = metric.Wx;
     }
     return result;
   }
@@ -108,315 +108,222 @@ public class FontMetrics {
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric metric
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.charMetricsMap, name);
     if ((metric != default!)) {
-      result = metric.GetWy();
+      result = metric.Wy;
       if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(result, (float)(0))
         == 0)) {
-        result = metric.GetBoundingBox().GetHeight();
+        result = metric.BoundingBox.Height;
       }
     }
     return result;
   }
 
-  public virtual float GetAverageCharacterWidth() {
-    float average = 0;
-    float totalWidths = 0;
-    float characterCount = 0;
-    foreach (global::DripSharp.PdfCarton.Fonts.Afm.CharMetric metric in this.charMetrics) {
-      if ((metric.GetWx() > 0)) {
-        totalWidths += metric.GetWx();
-        characterCount += 1;
+  public virtual float AverageCharacterWidth {
+    get {
+      float average = 0;
+      float totalWidths = 0;
+      float characterCount = 0;
+      foreach (global::DripSharp.PdfCarton.Fonts.Afm.CharMetric metric in this.charMetrics) {
+        if ((metric.Wx > 0)) {
+          totalWidths += metric.Wx;
+          characterCount += 1;
+        }
       }
+      if ((totalWidths > 0)) {
+        average = ((float)totalWidths / (float)characterCount);
+      }
+      return average;
     }
-    if ((totalWidths > 0)) {
-      average = ((float)totalWidths / (float)characterCount);
-    }
-    return average;
   }
 
   public virtual void AddComment(string comment) {
     global::DripSharp.Runtime.JavaCompat.Add(this.comments, comment);
   }
 
-  public virtual global::System.Collections.Generic.IList<string> GetComments() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.comments);
+  public virtual global::System.Collections.Generic.IList<string> Comments => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.comments);
+
+  public virtual float AFMVersion {
+    get => this.afmVersion;
+    set => this.afmVersion = value;
   }
 
-  public virtual float GetAFMVersion() {
-    return this.afmVersion;
-  }
-
-  public virtual int GetMetricSets() {
-    return this.metricSets;
-  }
-
-  public virtual void SetAFMVersion(float afmVersionValue) {
-    this.afmVersion = afmVersionValue;
-  }
-
-  public virtual void SetMetricSets(int metricSetsValue) {
-    if (((metricSetsValue < 0) || (metricSetsValue > 2))) {
-      throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The metricSets attribute must be in the ",
-        "set {0,1,2} and not '"), metricSetsValue), "'"));
+  public virtual int MetricSets {
+    get => this.metricSets;
+    set {
+      if (((value < 0) || (value > 2))) {
+        throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The metricSets attribute must be in the ",
+          "set {0,1,2} and not '"), value), "'"));
+      }
+      this.metricSets = value;
     }
-    this.metricSets = metricSetsValue;
   }
 
-  public virtual string GetFontName() {
-    return this.fontName;
+  public virtual string FontName {
+    get => this.fontName;
+    set => this.fontName = value;
   }
 
-  public virtual void SetFontName(string name) {
-    this.fontName = name;
+  public virtual string FullName {
+    get => this.fullName;
+    set => this.fullName = value;
   }
 
-  public virtual string GetFullName() {
-    return this.fullName;
+  public virtual string FamilyName {
+    get => this.familyName;
+    set => this.familyName = value;
   }
 
-  public virtual void SetFullName(string fullNameValue) {
-    this.fullName = fullNameValue;
+  public virtual string Weight {
+    get => this.weight;
+    set => this.weight = value;
   }
 
-  public virtual string GetFamilyName() {
-    return this.familyName;
+  public virtual global::DripSharp.PdfCarton.Fonts.Util.BoundingBox FontBBox {
+    get => this.fontBBox;
+    set => this.fontBBox = value;
   }
 
-  public virtual void SetFamilyName(string familyNameValue) {
-    this.familyName = familyNameValue;
+  public virtual string Notice {
+    get => this.notice;
+    set => this.notice = value;
   }
 
-  public virtual string GetWeight() {
-    return this.weight;
+  public virtual string EncodingScheme {
+    get => this.encodingScheme;
+    set => this.encodingScheme = value;
   }
 
-  public virtual void SetWeight(string weightValue) {
-    this.weight = weightValue;
+  public virtual int MappingScheme {
+    get => this.mappingScheme;
+    set => this.mappingScheme = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetFontBBox() {
-    return this.fontBBox;
+  public virtual int EscChar {
+    get => this.escChar;
+    set => this.escChar = value;
   }
 
-  public virtual void SetFontBBox(global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bBox) {
-    this.fontBBox = bBox;
+  public virtual string CharacterSet {
+    get => this.characterSet;
+    set => this.characterSet = value;
   }
 
-  public virtual string GetNotice() {
-    return this.notice;
+  public virtual int Characters {
+    get => this.characters;
+    set => this.characters = value;
   }
 
-  public virtual void SetNotice(string noticeValue) {
-    this.notice = noticeValue;
+  public virtual bool IsBaseFont {
+    get => this.isBaseFont;
+    set => this.isBaseFont = value;
   }
 
-  public virtual string GetEncodingScheme() {
-    return this.encodingScheme;
+  public virtual float[] VVector {
+    get => this.vVector;
+    set => this.vVector = value;
   }
 
-  public virtual void SetEncodingScheme(string encodingSchemeValue) {
-    this.encodingScheme = encodingSchemeValue;
+  public virtual bool IsFixedV {
+    get => ((this.isFixedV == default!) ? (this.vVector != default!)
+        : global::DripSharp.Runtime.JavaCompat.Unbox(this.isFixedV));
+    set => this.isFixedV = value;
   }
 
-  public virtual int GetMappingScheme() {
-    return this.mappingScheme;
+  public virtual float CapHeight {
+    get => this.capHeight;
+    set => this.capHeight = value;
   }
 
-  public virtual void SetMappingScheme(int mappingSchemeValue) {
-    this.mappingScheme = mappingSchemeValue;
+  public virtual float XHeight {
+    get => this.xHeight;
+    set => this.xHeight = value;
   }
 
-  public virtual int GetEscChar() {
-    return this.escChar;
+  public virtual float Ascender {
+    get => this.ascender;
+    set => this.ascender = value;
   }
 
-  public virtual void SetEscChar(int escCharValue) {
-    this.escChar = escCharValue;
+  public virtual float Descender {
+    get => this.descender;
+    set => this.descender = value;
   }
 
-  public virtual string GetCharacterSet() {
-    return this.characterSet;
+  public virtual string FontVersion {
+    get => this.fontVersion;
+    set => this.fontVersion = value;
   }
 
-  public virtual void SetCharacterSet(string characterSetValue) {
-    this.characterSet = characterSetValue;
+  public virtual float UnderlinePosition {
+    get => this.underlinePosition;
+    set => this.underlinePosition = value;
   }
 
-  public virtual int GetCharacters() {
-    return this.characters;
+  public virtual float UnderlineThickness {
+    get => this.underlineThickness;
+    set => this.underlineThickness = value;
   }
 
-  public virtual void SetCharacters(int charactersValue) {
-    this.characters = charactersValue;
+  public virtual float ItalicAngle {
+    get => this.italicAngle;
+    set => this.italicAngle = value;
   }
 
-  public virtual bool GetIsBaseFont() {
-    return this.isBaseFont;
+  public virtual float[] CharWidth {
+    get => this.charWidth;
+    set => this.charWidth = value;
   }
 
-  public virtual void SetIsBaseFont(bool isBaseFontValue) {
-    this.isBaseFont = isBaseFontValue;
-  }
-
-  public virtual float[] GetVVector() {
-    return this.vVector;
-  }
-
-  public virtual void SetVVector(float[] vVectorValue) {
-    this.vVector = vVectorValue;
-  }
-
-  public virtual bool GetIsFixedV() {
-    return ((this.isFixedV == default!) ? (this.vVector != default!)
-      : global::DripSharp.Runtime.JavaCompat.Unbox(this.isFixedV));
-  }
-
-  public virtual void SetIsFixedV(bool isFixedVValue) {
-    this.isFixedV = isFixedVValue;
-  }
-
-  public virtual float GetCapHeight() {
-    return this.capHeight;
-  }
-
-  public virtual void SetCapHeight(float capHeightValue) {
-    this.capHeight = capHeightValue;
-  }
-
-  public virtual float GetXHeight() {
-    return this.xHeight;
-  }
-
-  public virtual void SetXHeight(float xHeightValue) {
-    this.xHeight = xHeightValue;
-  }
-
-  public virtual float GetAscender() {
-    return this.ascender;
-  }
-
-  public virtual void SetAscender(float ascenderValue) {
-    this.ascender = ascenderValue;
-  }
-
-  public virtual float GetDescender() {
-    return this.descender;
-  }
-
-  public virtual void SetDescender(float descenderValue) {
-    this.descender = descenderValue;
-  }
-
-  public virtual string GetFontVersion() {
-    return this.fontVersion;
-  }
-
-  public virtual void SetFontVersion(string fontVersionValue) {
-    this.fontVersion = fontVersionValue;
-  }
-
-  public virtual float GetUnderlinePosition() {
-    return this.underlinePosition;
-  }
-
-  public virtual void SetUnderlinePosition(float underlinePositionValue) {
-    this.underlinePosition = underlinePositionValue;
-  }
-
-  public virtual float GetUnderlineThickness() {
-    return this.underlineThickness;
-  }
-
-  public virtual void SetUnderlineThickness(float underlineThicknessValue) {
-    this.underlineThickness = underlineThicknessValue;
-  }
-
-  public virtual float GetItalicAngle() {
-    return this.italicAngle;
-  }
-
-  public virtual void SetItalicAngle(float italicAngleValue) {
-    this.italicAngle = italicAngleValue;
-  }
-
-  public virtual float[] GetCharWidth() {
-    return this.charWidth;
-  }
-
-  public virtual void SetCharWidth(float[] charWidthValue) {
-    this.charWidth = charWidthValue;
-  }
-
-  public virtual bool GetIsFixedPitch() {
-    return this.isFixedPitch;
-  }
+  public virtual bool IsFixedPitch => this.isFixedPitch;
 
   public virtual void SetFixedPitch(bool isFixedPitchValue) {
     this.isFixedPitch = isFixedPitchValue;
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.CharMetric> GetCharMetrics() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.charMetrics);
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.CharMetric> CharMetrics => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.charMetrics);
 
   public virtual void AddCharMetric(global::DripSharp.PdfCarton.Fonts.Afm.CharMetric metric) {
     global::DripSharp.Runtime.JavaCompat.Add(this.charMetrics, metric);
     global::DripSharp.Runtime.JavaCompat.MapPut(this.charMetricsMap,
-      metric.GetName(), metric);
+      metric.Name, metric);
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.TrackKern> GetTrackKern() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.trackKern);
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.TrackKern> TrackKern => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.trackKern);
 
   public virtual void AddTrackKern(global::DripSharp.PdfCarton.Fonts.Afm.TrackKern kern) {
     global::DripSharp.Runtime.JavaCompat.Add(this.trackKern, kern);
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.Composite> GetComposites() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.composites);
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.Composite> Composites => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.composites);
 
   public virtual void AddComposite(global::DripSharp.PdfCarton.Fonts.Afm.Composite composite) {
     global::DripSharp.Runtime.JavaCompat.Add(this.composites, composite);
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> GetKernPairs() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.kernPairs);
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> KernPairs => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.kernPairs);
 
   public virtual void AddKernPair(global::DripSharp.PdfCarton.Fonts.Afm.KernPair kernPair) {
     global::DripSharp.Runtime.JavaCompat.Add(this.kernPairs, kernPair);
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> GetKernPairs0() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.kernPairs0);
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> KernPairs0 => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.kernPairs0);
 
   public virtual void AddKernPair0(global::DripSharp.PdfCarton.Fonts.Afm.KernPair kernPair) {
     global::DripSharp.Runtime.JavaCompat.Add(this.kernPairs0, kernPair);
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> GetKernPairs1() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.kernPairs1);
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> KernPairs1 => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.kernPairs1);
 
   public virtual void AddKernPair1(global::DripSharp.PdfCarton.Fonts.Afm.KernPair kernPair) {
     global::DripSharp.Runtime.JavaCompat.Add(this.kernPairs1, kernPair);
   }
 
-  public virtual float GetStandardHorizontalWidth() {
-    return this.standardHorizontalWidth;
+  public virtual float StandardHorizontalWidth {
+    get => this.standardHorizontalWidth;
+    set => this.standardHorizontalWidth = value;
   }
 
-  public virtual void SetStandardHorizontalWidth(float standardHorizontalWidthValue) {
-    this.standardHorizontalWidth = standardHorizontalWidthValue;
-  }
-
-  public virtual float GetStandardVerticalWidth() {
-    return this.standardVerticalWidth;
-  }
-
-  public virtual void SetStandardVerticalWidth(float standardVerticalWidthValue) {
-    this.standardVerticalWidth = standardVerticalWidthValue;
+  public virtual float StandardVerticalWidth {
+    get => this.standardVerticalWidth;
+    set => this.standardVerticalWidth = value;
   }
 }

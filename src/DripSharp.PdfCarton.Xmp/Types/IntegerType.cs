@@ -17,9 +17,7 @@ public class IntegerType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleP
 
   }
 
-  public new virtual int? GetValue() {
-    return this.integerValue;
-  }
+  public new virtual int? Value => this.integerValue;
 
   public override void SetValue(object value) {
     if ((value is int)) {
@@ -35,15 +33,13 @@ public class IntegerType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleP
     }
   }
 
-  public override string GetStringValue() {
-    return global::DripSharp.Runtime.JavaCompat.StringValueOf(this.integerValue);
-  }
+  public override string StringValue => global::DripSharp.Runtime.JavaCompat.StringValueOf(this.integerValue);
 
   static IntegerType() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty).TypeHandle);
   }
 
   protected override object __DripSharpCovariantBridgeGetValue() {
-    return this.GetValue();
+    return this.Value;
   }
 }

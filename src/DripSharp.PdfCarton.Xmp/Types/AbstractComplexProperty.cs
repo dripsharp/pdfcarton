@@ -32,13 +32,11 @@ public abstract class AbstractComplexProperty : global::DripSharp.PdfCarton.Xmp.
   }
 
   public virtual global::System.Collections.Generic.IDictionary<string,
-    string> GetAllNamespacesWithPrefix() {
-    return this.namespaceToPrefix;
-  }
+    string> AllNamespacesWithPrefix => this.namespaceToPrefix;
 
   public void AddProperty(global::DripSharp.PdfCarton.Xmp.Types.AbstractField obj) {
     if (!((this is global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty))) {
-      this.container.RemovePropertiesByName(obj.GetPropertyName());
+      this.container.RemovePropertiesByName(obj.PropertyName);
     }
     this.container.AddProperty(obj);
   }
@@ -47,13 +45,9 @@ public abstract class AbstractComplexProperty : global::DripSharp.PdfCarton.Xmp.
     this.container.RemoveProperty(property);
   }
 
-  public global::DripSharp.PdfCarton.Xmp.Types.ComplexPropertyContainer GetContainer() {
-    return this.container;
-  }
+  public global::DripSharp.PdfCarton.Xmp.Types.ComplexPropertyContainer Container => this.container;
 
-  public global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> GetAllProperties() {
-    return this.container.GetAllProperties();
-  }
+  public global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> AllProperties => this.container.AllProperties;
 
   public global::DripSharp.PdfCarton.Xmp.Types.AbstractField GetProperty(string fieldName) {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> list

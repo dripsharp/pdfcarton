@@ -160,283 +160,177 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
     this.codePageRange2 = 0;
   }
 
-  public virtual string GetAchVendId() {
-    return this.achVendId;
+  public virtual string AchVendId {
+    get => this.achVendId;
+    set => this.achVendId = value;
   }
 
-  public virtual void SetAchVendId(string achVendIdValue) {
-    this.achVendId = achVendIdValue;
+  public virtual short AverageCharWidth {
+    get => this.averageCharWidth;
+    set => this.averageCharWidth = value;
   }
 
-  public virtual short GetAverageCharWidth() {
-    return this.averageCharWidth;
+  public virtual long CodePageRange1 {
+    get => this.codePageRange1;
+    set => this.codePageRange1 = value;
   }
 
-  public virtual void SetAverageCharWidth(short averageCharWidthValue) {
-    this.averageCharWidth = averageCharWidthValue;
+  public virtual long CodePageRange2 {
+    get => this.codePageRange2;
+    set => this.codePageRange2 = value;
   }
 
-  public virtual long GetCodePageRange1() {
-    return this.codePageRange1;
+  public virtual int FamilyClass {
+    get => this.familyClass;
+    set => this.familyClass = value;
   }
 
-  public virtual void SetCodePageRange1(long codePageRange1Value) {
-    this.codePageRange1 = codePageRange1Value;
+  public virtual int FirstCharIndex {
+    get => this.firstCharIndex;
+    set => this.firstCharIndex = value;
   }
 
-  public virtual long GetCodePageRange2() {
-    return this.codePageRange2;
+  public virtual int FsSelection {
+    get => this.fsSelection;
+    set => this.fsSelection = value;
   }
 
-  public virtual void SetCodePageRange2(long codePageRange2Value) {
-    this.codePageRange2 = codePageRange2Value;
+  public virtual short FsType {
+    get => this.fsType;
+    set => this.fsType = value;
   }
 
-  public virtual int GetFamilyClass() {
-    return this.familyClass;
+  public virtual int LastCharIndex {
+    get => this.lastCharIndex;
+    set => this.lastCharIndex = value;
   }
 
-  public virtual void SetFamilyClass(int familyClassValue) {
-    this.familyClass = familyClassValue;
+  public virtual byte[] Panose {
+    get => this.panose;
+    set => this.panose = value;
   }
 
-  public virtual int GetFirstCharIndex() {
-    return this.firstCharIndex;
+  public virtual short StrikeoutPosition {
+    get => this.strikeoutPosition;
+    set => this.strikeoutPosition = value;
   }
 
-  public virtual void SetFirstCharIndex(int firstCharIndexValue) {
-    this.firstCharIndex = firstCharIndexValue;
+  public virtual short StrikeoutSize {
+    get => this.strikeoutSize;
+    set => this.strikeoutSize = value;
   }
 
-  public virtual int GetFsSelection() {
-    return this.fsSelection;
+  public virtual short SubscriptXOffset {
+    get => this.subscriptXOffset;
+    set => this.subscriptXOffset = value;
   }
 
-  public virtual void SetFsSelection(int fsSelectionValue) {
-    this.fsSelection = fsSelectionValue;
+  public virtual short SubscriptXSize {
+    get => this.subscriptXSize;
+    set => this.subscriptXSize = value;
   }
 
-  public virtual short GetFsType() {
-    return this.fsType;
+  public virtual short SubscriptYOffset {
+    get => this.subscriptYOffset;
+    set => this.subscriptYOffset = value;
   }
 
-  public virtual void SetFsType(short fsTypeValue) {
-    this.fsType = fsTypeValue;
+  public virtual short SubscriptYSize {
+    get => this.subscriptYSize;
+    set => this.subscriptYSize = value;
   }
 
-  public virtual int GetLastCharIndex() {
-    return this.lastCharIndex;
+  public virtual short SuperscriptXOffset {
+    get => this.superscriptXOffset;
+    set => this.superscriptXOffset = value;
   }
 
-  public virtual void SetLastCharIndex(int lastCharIndexValue) {
-    this.lastCharIndex = lastCharIndexValue;
+  public virtual short SuperscriptXSize {
+    get => this.superscriptXSize;
+    set => this.superscriptXSize = value;
   }
 
-  public virtual byte[] GetPanose() {
-    return this.panose;
+  public virtual short SuperscriptYOffset {
+    get => this.superscriptYOffset;
+    set => this.superscriptYOffset = value;
   }
 
-  public virtual void SetPanose(byte[] panoseValue) {
-    this.panose = panoseValue;
+  public virtual short SuperscriptYSize {
+    get => this.superscriptYSize;
+    set => this.superscriptYSize = value;
   }
 
-  public virtual short GetStrikeoutPosition() {
-    return this.strikeoutPosition;
+  public virtual int TypoLineGap {
+    get => this.typoLineGap;
+    set => this.typoLineGap = value;
   }
 
-  public virtual void SetStrikeoutPosition(short strikeoutPositionValue) {
-    this.strikeoutPosition = strikeoutPositionValue;
+  public virtual int TypoAscender {
+    get => this.typoAscender;
+    set => this.typoAscender = value;
   }
 
-  public virtual short GetStrikeoutSize() {
-    return this.strikeoutSize;
+  public virtual int TypoDescender {
+    get => this.typoDescender;
+    set => this.typoDescender = value;
   }
 
-  public virtual void SetStrikeoutSize(short strikeoutSizeValue) {
-    this.strikeoutSize = strikeoutSizeValue;
+  public virtual long UnicodeRange1 {
+    get => this.unicodeRange1;
+    set => this.unicodeRange1 = value;
   }
 
-  public virtual short GetSubscriptXOffset() {
-    return this.subscriptXOffset;
+  public virtual long UnicodeRange2 {
+    get => this.unicodeRange2;
+    set => this.unicodeRange2 = value;
   }
 
-  public virtual void SetSubscriptXOffset(short subscriptXOffsetValue) {
-    this.subscriptXOffset = subscriptXOffsetValue;
+  public virtual long UnicodeRange3 {
+    get => this.unicodeRange3;
+    set => this.unicodeRange3 = value;
   }
 
-  public virtual short GetSubscriptXSize() {
-    return this.subscriptXSize;
+  public virtual long UnicodeRange4 {
+    get => this.unicodeRange4;
+    set => this.unicodeRange4 = value;
   }
 
-  public virtual void SetSubscriptXSize(short subscriptXSizeValue) {
-    this.subscriptXSize = subscriptXSizeValue;
+  public virtual int Version {
+    get => this.version;
+    set => this.version = value;
   }
 
-  public virtual short GetSubscriptYOffset() {
-    return this.subscriptYOffset;
+  public virtual int WeightClass {
+    get => this.weightClass;
+    set => this.weightClass = value;
   }
 
-  public virtual void SetSubscriptYOffset(short subscriptYOffsetValue) {
-    this.subscriptYOffset = subscriptYOffsetValue;
+  public virtual int WidthClass {
+    get => this.widthClass;
+    set => this.widthClass = value;
   }
 
-  public virtual short GetSubscriptYSize() {
-    return this.subscriptYSize;
+  public virtual int WinAscent {
+    get => this.winAscent;
+    set => this.winAscent = value;
   }
 
-  public virtual void SetSubscriptYSize(short subscriptYSizeValue) {
-    this.subscriptYSize = subscriptYSizeValue;
+  public virtual int WinDescent {
+    get => this.winDescent;
+    set => this.winDescent = value;
   }
 
-  public virtual short GetSuperscriptXOffset() {
-    return this.superscriptXOffset;
-  }
-
-  public virtual void SetSuperscriptXOffset(short superscriptXOffsetValue) {
-    this.superscriptXOffset = superscriptXOffsetValue;
-  }
-
-  public virtual short GetSuperscriptXSize() {
-    return this.superscriptXSize;
-  }
-
-  public virtual void SetSuperscriptXSize(short superscriptXSizeValue) {
-    this.superscriptXSize = superscriptXSizeValue;
-  }
-
-  public virtual short GetSuperscriptYOffset() {
-    return this.superscriptYOffset;
-  }
-
-  public virtual void SetSuperscriptYOffset(short superscriptYOffsetValue) {
-    this.superscriptYOffset = superscriptYOffsetValue;
-  }
-
-  public virtual short GetSuperscriptYSize() {
-    return this.superscriptYSize;
-  }
-
-  public virtual void SetSuperscriptYSize(short superscriptYSizeValue) {
-    this.superscriptYSize = superscriptYSizeValue;
-  }
-
-  public virtual int GetTypoLineGap() {
-    return this.typoLineGap;
-  }
-
-  public virtual void SetTypoLineGap(int typeLineGapValue) {
-    this.typoLineGap = typeLineGapValue;
-  }
-
-  public virtual int GetTypoAscender() {
-    return this.typoAscender;
-  }
-
-  public virtual void SetTypoAscender(int typoAscenderValue) {
-    this.typoAscender = typoAscenderValue;
-  }
-
-  public virtual int GetTypoDescender() {
-    return this.typoDescender;
-  }
-
-  public virtual void SetTypoDescender(int typoDescenderValue) {
-    this.typoDescender = typoDescenderValue;
-  }
-
-  public virtual long GetUnicodeRange1() {
-    return this.unicodeRange1;
-  }
-
-  public virtual void SetUnicodeRange1(long unicodeRange1Value) {
-    this.unicodeRange1 = unicodeRange1Value;
-  }
-
-  public virtual long GetUnicodeRange2() {
-    return this.unicodeRange2;
-  }
-
-  public virtual void SetUnicodeRange2(long unicodeRange2Value) {
-    this.unicodeRange2 = unicodeRange2Value;
-  }
-
-  public virtual long GetUnicodeRange3() {
-    return this.unicodeRange3;
-  }
-
-  public virtual void SetUnicodeRange3(long unicodeRange3Value) {
-    this.unicodeRange3 = unicodeRange3Value;
-  }
-
-  public virtual long GetUnicodeRange4() {
-    return this.unicodeRange4;
-  }
-
-  public virtual void SetUnicodeRange4(long unicodeRange4Value) {
-    this.unicodeRange4 = unicodeRange4Value;
-  }
-
-  public virtual int GetVersion() {
-    return this.version;
-  }
-
-  public virtual void SetVersion(int versionValue) {
-    this.version = versionValue;
-  }
-
-  public virtual int GetWeightClass() {
-    return this.weightClass;
-  }
-
-  public virtual void SetWeightClass(int weightClassValue) {
-    this.weightClass = weightClassValue;
-  }
+  public virtual int Height => this.sxHeight;
 
-  public virtual int GetWidthClass() {
-    return this.widthClass;
-  }
-
-  public virtual void SetWidthClass(int widthClassValue) {
-    this.widthClass = widthClassValue;
-  }
-
-  public virtual int GetWinAscent() {
-    return this.winAscent;
-  }
-
-  public virtual void SetWinAscent(int winAscentValue) {
-    this.winAscent = winAscentValue;
-  }
-
-  public virtual int GetWinDescent() {
-    return this.winDescent;
-  }
+  public virtual int CapHeight => this.sCapHeight;
 
-  public virtual void SetWinDescent(int winDescentValue) {
-    this.winDescent = winDescentValue;
-  }
-
-  public virtual int GetHeight() {
-    return this.sxHeight;
-  }
-
-  public virtual int GetCapHeight() {
-    return this.sCapHeight;
-  }
-
-  public virtual int GetDefaultChar() {
-    return this.usDefaultChar;
-  }
+  public virtual int DefaultChar => this.usDefaultChar;
 
-  public virtual int GetBreakChar() {
-    return this.usBreakChar;
-  }
+  public virtual int BreakChar => this.usBreakChar;
 
-  public virtual int GetMaxContext() {
-    return this.usMaxContext;
-  }
+  public virtual int MaxContext => this.usMaxContext;
 
-  public const string Tag = "OS/2";
+  public const string TableTag = "OS/2";
 
   internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
@@ -474,7 +368,7 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
     } catch (global::System.IO.EndOfStreamException) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("EOF, probably some legacy TrueType font"));
-      base.Initialized = true;
+      base.initialized = true;
       return;
     }
     if ((this.version >= 1)) {
@@ -486,7 +380,7 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.LOG,
           (global::System.Exception)ex,
           global::DripSharp.Runtime.JavaCompat.StringValueOf("Could not read all expected parts of version >= 1, setting version to 0"));
-        base.Initialized = true;
+        base.initialized = true;
         return;
       }
     }
@@ -502,11 +396,11 @@ public class OS2WindowsMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.LOG,
           (global::System.Exception)ex,
           global::DripSharp.Runtime.JavaCompat.StringValueOf("Could not read all expected parts of version >= 2, setting version to 1"));
-        base.Initialized = true;
+        base.initialized = true;
         return;
       }
     }
-    base.Initialized = true;
+    base.initialized = true;
   }
 
   static OS2WindowsMetricsTable() {

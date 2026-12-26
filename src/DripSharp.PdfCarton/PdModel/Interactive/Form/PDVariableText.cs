@@ -28,84 +28,84 @@ public abstract class PDVariableText
 
   }
 
-  public virtual string GetDefaultAppearance() {
-    global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Da);
-    global::DripSharp.PdfCarton.Cos.COSString defaultAppearance;
-    if (!((@base is global::DripSharp.PdfCarton.Cos.COSString))) {
-      return default!;
+  public virtual string DefaultAppearance {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase @base
+        = this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Da);
+      global::DripSharp.PdfCarton.Cos.COSString defaultAppearance;
+      if (!((@base is global::DripSharp.PdfCarton.Cos.COSString))) {
+        return default!;
+      }
+      defaultAppearance = (global::DripSharp.PdfCarton.Cos.COSString)(@base!);
+      return defaultAppearance.String;
     }
-    defaultAppearance = (global::DripSharp.PdfCarton.Cos.COSString)(@base!);
-    return defaultAppearance.GetString();
-  }
-
-  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString GetDefaultAppearanceString() {
-    global::DripSharp.PdfCarton.Cos.COSBase @base
-      = this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Da);
-    global::DripSharp.PdfCarton.Cos.COSString da = default!;
-    if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
-      da = (global::DripSharp.PdfCarton.Cos.COSString)(@base!);
-    }
-    global::DripSharp.PdfCarton.PdModel.PDResources dr = this.GetAcroForm().GetDefaultResources();
-    return new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString(da!,
-      dr);
-  }
-
-  public virtual void SetDefaultAppearance(string daValue) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.Da, daValue);
-    if (this.GetCOSObject().ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Kids)) {
-      foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.GetWidgets()) {
-        global::DripSharp.PdfCarton.Cos.COSDictionary widgetDict = widget.GetCOSObject();
-        if (widgetDict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Da)) {
-          widgetDict.SetString(global::DripSharp.PdfCarton.Cos.COSName.Da, daValue);
+    set {
+      this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.Da, value);
+      if (this.COSObject.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Kids)) {
+        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.Widgets) {
+          global::DripSharp.PdfCarton.Cos.COSDictionary widgetDict = widget.COSObject;
+          if (widgetDict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Da)) {
+            widgetDict.SetString(global::DripSharp.PdfCarton.Cos.COSName.Da, value);
+          }
         }
       }
     }
   }
 
-  public virtual string GetDefaultStyleString() {
-    return this.GetCOSObject().GetString(global::DripSharp.PdfCarton.Cos.COSName.Ds);
-  }
-
-  public virtual void SetDefaultStyleString(string defaultStyleString) {
-    if ((defaultStyleString != default!)) {
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ds,
-        new global::DripSharp.PdfCarton.Cos.COSString(defaultStyleString));
-    } else {
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Ds);
+  internal virtual global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString DefaultAppearanceString {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase @base
+        = this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Da);
+      global::DripSharp.PdfCarton.Cos.COSString da = default!;
+      if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
+        da = (global::DripSharp.PdfCarton.Cos.COSString)(@base!);
+      }
+      global::DripSharp.PdfCarton.PdModel.PDResources dr = this.AcroForm.DefaultResources;
+      return new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString(da!,
+        dr);
     }
   }
 
-  public virtual int GetQ() {
-    int retval = 0;
-    global::DripSharp.PdfCarton.Cos.COSNumber number
-      = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Q)!);
-    if ((number != default!)) {
-      retval = number.IntValue();
+  public virtual string DefaultStyleString {
+    get => this.COSObject.GetString(global::DripSharp.PdfCarton.Cos.COSName.Ds);
+    set {
+      if ((value != default!)) {
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ds,
+          new global::DripSharp.PdfCarton.Cos.COSString(value));
+      } else {
+        this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Ds);
+      }
     }
-    return retval;
   }
 
-  public virtual void SetQ(int q) {
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.Q, q);
+  public virtual int Q {
+    get {
+      int retval = 0;
+      global::DripSharp.PdfCarton.Cos.COSNumber number
+        = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Q)!);
+      if ((number != default!)) {
+        retval = number.IntValue();
+      }
+      return retval;
+    }
+    set => this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Q, value);
   }
 
-  public virtual string GetRichTextValue() {
-    return this.GetStringOrStream(this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Rv));
-  }
-
-  public virtual void SetRichTextValue(string richTextValue) {
-    if ((richTextValue != default!)) {
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rv,
-        new global::DripSharp.PdfCarton.Cos.COSString(richTextValue));
-    } else {
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Rv);
+  public virtual string RichTextValue {
+    get => this.GetStringOrStream(this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Rv));
+    set {
+      if ((value != default!)) {
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rv,
+          new global::DripSharp.PdfCarton.Cos.COSString(value));
+      } else {
+        this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Rv);
+      }
     }
   }
 
   protected internal string GetStringOrStream(global::DripSharp.PdfCarton.Cos.COSBase @base) {
     if ((@base is global::DripSharp.PdfCarton.Cos.COSString)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).GetString();
+      return ((global::DripSharp.PdfCarton.Cos.COSString)(@base!)).String;
     } else {
       if ((@base is global::DripSharp.PdfCarton.Cos.COSStream)) {
         return ((global::DripSharp.PdfCarton.Cos.COSStream)(@base!)).ToTextString();

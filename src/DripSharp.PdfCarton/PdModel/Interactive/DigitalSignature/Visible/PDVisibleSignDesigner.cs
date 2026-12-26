@@ -53,19 +53,19 @@ public class PDVisibleSignDesigner {
 
   public PDVisibleSignDesigner(string filename,
     global::DripSharp.PdfCarton.Drawing.Bitmap image, int page) {
-    this.SetImage(image);
+    this.Image = image;
     this.CalculatePageSizeFromFile(filename, page);
   }
 
   public PDVisibleSignDesigner(global::DripSharp.PdfCarton.IO.RandomAccessRead documentSource,
     global::DripSharp.PdfCarton.Drawing.Bitmap image, int page) {
-    this.SetImage(image);
+    this.Image = image;
     this.CalculatePageSizeFromRandomAccessRead(documentSource, page);
   }
 
   public PDVisibleSignDesigner(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::DripSharp.PdfCarton.Drawing.Bitmap image, int page) {
-    this.SetImage(image);
+    this.Image = image;
     this.CalculatePageSize(document, page);
   }
 
@@ -75,9 +75,7 @@ public class PDVisibleSignDesigner {
 
   private void CalculatePageSizeFromFile(string filename, int page) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(filename) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(filename));
       global::System.Exception __dripsharpPrimary_170_25_0 = null!;
       try {
         this.CalculatePageSize(document, page);
@@ -113,11 +111,11 @@ public class PDVisibleSignDesigner {
         page));
     }
     global::DripSharp.PdfCarton.PdModel.PDPage firstPage = document.GetPage(unchecked((page - 1)));
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = firstPage.GetMediaBox();
-    this.PageHeight(mediaBox.GetHeight());
-    this.__field_pageWidth = mediaBox.GetWidth();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle mediaBox = firstPage.MediaBox;
+    this.SetPageHeight(mediaBox.Height);
+    this.__field_pageWidth = mediaBox.Width;
     this.__field_imageSizeInPercents = 100;
-    this.rotation = global::DripSharp.Runtime.JavaCompat.IntegralRemainder(firstPage.GetRotation(),
+    this.rotation = global::DripSharp.Runtime.JavaCompat.IntegralRemainder(firstPage.Rotation,
       360);
   }
 
@@ -175,7 +173,7 @@ public class PDVisibleSignDesigner {
     return this;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SignatureImage(string path) { {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetSignatureImage(string path) { {
       global::System.IO.Stream @in
         = new global::System.IO.BufferedStream(global::DripSharp.Runtime.JavaCompat.OpenFileInput(path));
       global::System.Exception __dripsharpPrimary_272_26_0 = null!;
@@ -203,134 +201,112 @@ public class PDVisibleSignDesigner {
     return this;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner Coordinates(float x,
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetCoordinates(float x,
     float y) {
-    this.XAxis(x);
-    this.YAxis(y);
+    this.SetXAxis(x);
+    this.SetYAxis(y);
     return this;
   }
 
-  public virtual float GetxAxis() {
-    return this.__field_xAxis;
-  }
+  public virtual float XAxis => this.__field_xAxis;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner XAxis(float xAxis) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetXAxis(float xAxis) {
     this.__field_xAxis = xAxis;
     return this;
   }
 
-  public virtual float GetyAxis() {
-    return this.__field_yAxis;
-  }
+  public virtual float YAxis => this.__field_yAxis;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner YAxis(float yAxis) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetYAxis(float yAxis) {
     this.__field_yAxis = yAxis;
     return this;
   }
 
-  public virtual float GetWidth() {
-    return global::DripSharp.Runtime.JavaCompat.UnboxObject<float>(this.imageWidth);
-  }
+  public virtual float Width => global::DripSharp.Runtime.JavaCompat.UnboxObject<float>(this.imageWidth);
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner Width(float width) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetWidth(float width) {
     this.imageWidth = width;
     this.__field_formatterRectangleParameters[2]
       = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(width)));
     return this;
   }
 
-  public virtual float GetHeight() {
-    return global::DripSharp.Runtime.JavaCompat.UnboxObject<float>(this.imageHeight);
-  }
+  public virtual float Height => global::DripSharp.Runtime.JavaCompat.UnboxObject<float>(this.imageHeight);
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner Height(float height) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetHeight(float height) {
     this.imageHeight = height;
     this.__field_formatterRectangleParameters[3]
       = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(height)));
     return this;
   }
 
-  protected internal virtual float GetTemplateHeight() {
-    return this.GetPageHeight();
-  }
+  protected internal virtual float TemplateHeight => this.PageHeight;
 
-  private global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner PageHeight(float templateHeight) {
+  private global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetPageHeight(float templateHeight) {
     this.__field_pageHeight = templateHeight;
     return this;
   }
 
-  public virtual string GetSignatureFieldName() {
-    return this.__field_signatureFieldName;
-  }
+  public virtual string SignatureFieldName => this.__field_signatureFieldName;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SignatureFieldName(string signatureFieldName) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetSignatureFieldName(string signatureFieldName) {
     this.__field_signatureFieldName = signatureFieldName;
     return this;
   }
 
-  public virtual global::DripSharp.PdfCarton.Drawing.Bitmap GetImage() {
-    return this.image;
+  public virtual global::DripSharp.PdfCarton.Drawing.Bitmap Image {
+    get => this.image;
+    private set {
+      this.image = value;
+      this.imageHeight = (float)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(value));
+      this.imageWidth = (float)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(value));
+      this.__field_formatterRectangleParameters[2]
+        = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(value);
+      this.__field_formatterRectangleParameters[3]
+        = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(value);
+    }
   }
 
   private void ReadImageStream(global::System.IO.Stream stream) {
     global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetImageIoUseCache(false);
-    this.SetImage(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(stream));
+    this.Image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(stream);
   }
 
-  private void SetImage(global::DripSharp.PdfCarton.Drawing.Bitmap image) {
-    this.image = image;
-    this.imageHeight = (float)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image));
-    this.imageWidth = (float)(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image));
-    this.__field_formatterRectangleParameters[2]
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image);
-    this.__field_formatterRectangleParameters[3]
-      = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image);
-  }
+  public virtual global::SkiaSharp.SKMatrix Transform => this.affineTransform;
 
-  public virtual global::SkiaSharp.SKMatrix GetTransform() {
-    return this.affineTransform;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner Transform(global::SkiaSharp.SKMatrix affineTransform) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetTransform(global::SkiaSharp.SKMatrix affineTransform) {
     this.affineTransform = affineTransform;
     return this;
   }
 
-  public virtual int[] GetFormatterRectangleParameters() {
-    return this.__field_formatterRectangleParameters;
-  }
+  public virtual int[] FormatterRectangleParameters => this.__field_formatterRectangleParameters;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner FormatterRectangleParameters(int[] formatterRectangleParameters) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetFormatterRectangleParameters(int[] formatterRectangleParameters) {
     this.__field_formatterRectangleParameters = formatterRectangleParameters;
     return this;
   }
 
-  public virtual float GetPageWidth() {
-    return this.__field_pageWidth;
-  }
+  public virtual float PageWidth => this.__field_pageWidth;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner PageWidth(float pageWidth) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetPageWidth(float pageWidth) {
     this.__field_pageWidth = pageWidth;
     return this;
   }
 
-  public virtual float GetPageHeight() {
-    return this.__field_pageHeight;
+  public virtual float PageHeight => this.__field_pageHeight;
+
+  public virtual float ImageSizeInPercents {
+    get => this.__field_imageSizeInPercents;
+    set => this.__field_imageSizeInPercents = value;
   }
 
-  public virtual float GetImageSizeInPercents() {
-    return this.__field_imageSizeInPercents;
+  public virtual string SignatureText {
+    get {
+      throw new global::System.NotSupportedException("That method is not yet implemented");
+    }
   }
 
-  public virtual void ImageSizeInPercents(float imageSizeInPercents) {
-    this.__field_imageSizeInPercents = imageSizeInPercents;
-  }
-
-  public virtual string GetSignatureText() {
-    throw new global::System.NotSupportedException("That method is not yet implemented");
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SignatureText(string signatureText) {
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDVisibleSignDesigner SetSignatureText(string signatureText) {
     throw new global::System.NotSupportedException("That method is not yet implemented");
   }
 }

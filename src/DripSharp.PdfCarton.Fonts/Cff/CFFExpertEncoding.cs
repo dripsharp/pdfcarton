@@ -88,9 +88,7 @@ public sealed class CFFExpertEncoding : global::DripSharp.PdfCarton.Fonts.Cff.CF
     }
   }
 
-  public static global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertEncoding GetInstance() {
-    return global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertEncoding.INSTANCE;
-  }
+  public static global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertEncoding Instance => global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertEncoding.INSTANCE;
 
   private static readonly global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertEncoding INSTANCE;
 

@@ -70,28 +70,28 @@ public abstract class TestCOSNumber : global::DripSharp.PdfCarton.Cos.TestCOSBas
       null);
     global::DripSharp.PdfCarton.Cos.COSInteger cosInteger
       = (global::DripSharp.PdfCarton.Cos.COSInteger)(cosNumber!);
-    global::DripSharp.Testing.JavaAssertions.True(cosInteger.IsValid(), null);
+    global::DripSharp.Testing.JavaAssertions.True(cosInteger.IsValid, null);
     cosNumber
       = global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(long.MinValue)));
     global::DripSharp.Testing.JavaAssertions.True((cosNumber is global::DripSharp.PdfCarton.Cos.COSInteger),
       null);
     cosInteger = (global::DripSharp.PdfCarton.Cos.COSInteger)(cosNumber!);
-    global::DripSharp.Testing.JavaAssertions.True(cosInteger.IsValid(), null);
+    global::DripSharp.Testing.JavaAssertions.True(cosInteger.IsValid, null);
     cosNumber
       = global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "18446744073307448448"));
     global::DripSharp.Testing.JavaAssertions.True((cosNumber is global::DripSharp.PdfCarton.Cos.COSInteger),
       null);
     cosInteger = (global::DripSharp.PdfCarton.Cos.COSInteger)(cosNumber!);
-    global::DripSharp.Testing.JavaAssertions.False(cosInteger.IsValid(), null);
+    global::DripSharp.Testing.JavaAssertions.False(cosInteger.IsValid, null);
     cosNumber
       = global::DripSharp.PdfCarton.Cos.COSNumber.Get(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "-18446744073307448448"));
     global::DripSharp.Testing.JavaAssertions.True((cosNumber is global::DripSharp.PdfCarton.Cos.COSInteger),
       null);
     cosInteger = (global::DripSharp.PdfCarton.Cos.COSInteger)(cosNumber!);
-    global::DripSharp.Testing.JavaAssertions.False(cosInteger.IsValid(), null);
+    global::DripSharp.Testing.JavaAssertions.False(cosInteger.IsValid, null);
   }
 
   internal virtual void TestInvalidNumber() {

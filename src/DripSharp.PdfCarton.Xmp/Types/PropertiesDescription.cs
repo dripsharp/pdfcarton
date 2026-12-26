@@ -17,13 +17,9 @@ public class PropertiesDescription {
       global::DripSharp.PdfCarton.Xmp.Types.PropertyType>();
   }
 
-  public virtual global::System.Collections.Generic.IList<string> GetPropertiesName() {
-    return this.GetPropertiesNames();
-  }
+  public virtual global::System.Collections.Generic.IList<string> PropertiesName => this.PropertiesNames;
 
-  public virtual global::System.Collections.Generic.IList<string> GetPropertiesNames() {
-    return new global::System.Collections.Generic.List<string>(global::DripSharp.Runtime.JavaCompat.MapKeySet(this.types));
-  }
+  public virtual global::System.Collections.Generic.IList<string> PropertiesNames => new global::System.Collections.Generic.List<string>(global::DripSharp.Runtime.JavaCompat.MapKeySet(this.types));
 
   public virtual void AddNewProperty(string name,
     global::DripSharp.PdfCarton.Xmp.Types.PropertyType type) {

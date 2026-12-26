@@ -34,26 +34,21 @@ public class ValidationResult {
 
   public virtual void MergeResult(global::DripSharp.PdfCarton.Preflight.ValidationResult otherResult) {
     if ((otherResult != default!)) {
-      global::DripSharp.Runtime.JavaCompat.AddAll(this.lErrors, otherResult.GetErrorsList());
-      this.__field_isValid &= otherResult.IsValid();
+      global::DripSharp.Runtime.JavaCompat.AddAll(this.lErrors, otherResult.ErrorsList);
+      this.__field_isValid &= otherResult.IsValid;
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.XMPMetadata GetXmpMetaData() {
-    return this.xmpMetaData;
+  public virtual global::DripSharp.PdfCarton.Xmp.XMPMetadata XmpMetaData {
+    get => this.xmpMetaData;
+    internal set => this.xmpMetaData = value;
   }
 
-  internal virtual void SetXmpMetaData(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmpMetaData) {
-    this.xmpMetaData = xmpMetaData;
-  }
-
-  public virtual bool IsValid() {
-    return this.__field_isValid;
-  }
+  public virtual bool IsValid => this.__field_isValid;
 
   public virtual void AddError(global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error) {
     if ((error != default!)) {
-      this.__field_isValid &= error.IsWarning();
+      this.__field_isValid &= error.IsWarning;
       global::DripSharp.Runtime.JavaCompat.Add(this.lErrors, error);
     }
   }
@@ -64,9 +59,7 @@ public class ValidationResult {
     }
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> GetErrorsList() {
-    return this.lErrors;
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ErrorsList => this.lErrors;
 
   public class ValidationError {
     internal readonly string errorCode = null!;
@@ -77,25 +70,18 @@ public class ValidationResult {
 
     internal global::System.Exception t = default!;
 
-    public virtual global::System.Exception GetThrowable() {
-      return this.t;
-    }
+    public virtual global::System.Exception Throwable => this.t;
 
     internal global::System.Exception cause = default!;
 
     internal int? pageNumber = default!;
 
-    public virtual global::System.Exception GetCause() {
-      return this.cause;
-    }
+    public virtual global::System.Exception Cause => this.cause;
 
-    public virtual int? GetPageNumber() {
-      return this.pageNumber;
-    }
-
-    public virtual void SetPageNumber(int? pageNumber) {
-      this.pageNumber = pageNumber;
-    }
+    public virtual int? PageNumber {
+    get => this.pageNumber;
+    set => this.pageNumber = value;
+  }
 
     public ValidationError(string errorCode) {
       this.errorCode = errorCode;
@@ -240,25 +226,17 @@ public class ValidationResult {
 
     }
 
-    public virtual string GetErrorCode() {
-      return this.errorCode;
-    }
+    public virtual string ErrorCode => this.errorCode;
 
-    public virtual string GetDetails() {
-      return this.details;
-    }
+    public virtual string Details {
+    get => this.details;
+    set => this.details = value;
+  }
 
-    public virtual void SetDetails(string details) {
-      this.details = details;
-    }
-
-    public virtual bool IsWarning() {
-      return this.__field_isWarning;
-    }
-
-    public virtual void SetWarning(bool isWarning) {
-      this.__field_isWarning = isWarning;
-    }
+    public virtual bool IsWarning {
+    get => this.__field_isWarning;
+    set => this.__field_isWarning = value;
+  }
 
     public override int GetHashCode() {
       return global::DripSharp.Runtime.JavaCompat.HashCode(this.errorCode);

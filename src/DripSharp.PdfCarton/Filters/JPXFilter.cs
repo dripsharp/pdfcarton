@@ -14,23 +14,23 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filters.Filter {
     int index, global::DripSharp.PdfCarton.Filters.DecodeOptions options) {
     global::DripSharp.PdfCarton.Filters.DecodeResult result
       = new global::DripSharp.PdfCarton.Filters.DecodeResult(new global::DripSharp.PdfCarton.Cos.COSDictionary());
-    result.GetParameters().AddAll(parameters);
+    result.Parameters.AddAll(parameters);
     global::DripSharp.PdfCarton.Drawing.Bitmap image = this.ReadJPX(encoded, options,
       result);
     global::DripSharp.PdfCarton.Drawing.Raster raster
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
-    switch (raster.GetDataBuffer().DataType) {
+    switch (raster.DataBuffer.DataType) {
       case var __case_72_18_0 when __case_72_18_0
         == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE:
       global::DripSharp.PdfCarton.Drawing.DataBufferByte byteBuffer
-        = (global::DripSharp.PdfCarton.Drawing.DataBufferByte)(raster.GetDataBuffer()!);
-      global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded, byteBuffer.GetData());
+        = (global::DripSharp.PdfCarton.Drawing.DataBufferByte)(raster.DataBuffer!);
+      global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded, byteBuffer.Data);
       return result;
       case var __case_77_18_0 when __case_77_18_0
         == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_USHORT:
       global::DripSharp.PdfCarton.Drawing.DataBufferUShort wordBuffer
-        = (global::DripSharp.PdfCarton.Drawing.DataBufferUShort)(raster.GetDataBuffer()!);
-      foreach (short w in wordBuffer.GetData()) {
+        = (global::DripSharp.PdfCarton.Drawing.DataBufferUShort)(raster.DataBuffer!);
+      foreach (short w in wordBuffer.Data) {
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded,
           (w >> unchecked((int)(8))));
         global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded, (int)(w));
@@ -52,7 +52,7 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filters.Filter {
       return result;
       default:
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Data type ",
-          raster.GetDataBuffer().DataType), " not implemented"));
+          raster.DataBuffer.DataType), " not implemented"));
     }
   }
 
@@ -75,18 +75,18 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filters.Filter {
         global::System.Exception __dripsharpPrimary_120_31_0 = null!;
         try {
           reader.SetInput(iis, true, true);
-          global::DripSharp.PdfCarton.Imaging.ImageReadParam irp = reader.GetDefaultReadParam();
-          irp.SetSourceRegion(options.GetSourceRegion());
-          irp.SetSourceSubsampling(options.GetSubsamplingX(), options.GetSubsamplingY(),
-            options.GetSubsamplingOffsetX(), options.GetSubsamplingOffsetY());
-          options.SetFilterSubsampled(true);
+          global::DripSharp.PdfCarton.Imaging.ImageReadParam irp = reader.DefaultReadParam;
+          irp.SetSourceRegion(options.SourceRegion);
+          irp.SetSourceSubsampling(options.SubsamplingX, options.SubsamplingY,
+            options.SubsamplingOffsetX, options.SubsamplingOffsetY);
+          options.IsFilterSubsampled = true;
           global::DripSharp.PdfCarton.Drawing.Bitmap image;
           try {
             image = reader.Read(0, irp);
           } catch (global::System.Exception e) when (e is not global::System.TypeInitializationException) {
             throw new global::System.IO.IOException("Could not read JPEG 2000 (JPX) image", e);
           }
-          global::DripSharp.PdfCarton.Cos.COSDictionary parameters = result.GetParameters();
+          global::DripSharp.PdfCarton.Cos.COSDictionary parameters = result.Parameters;
           int bpc
             = global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(image).PixelSize,
             global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).NumberOfBands);
@@ -115,7 +115,7 @@ public sealed class JPXFilter : global::DripSharp.PdfCarton.Filters.Filter {
                   global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
                 global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetImageData(smask,
                   global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetAlphaRaster(image));
-                result.SetJPXSMask(smask);
+                result.JPXSMask = smask;
                 global::DripSharp.PdfCarton.Drawing.Bitmap bim
                   = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(image),
                   global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(image),

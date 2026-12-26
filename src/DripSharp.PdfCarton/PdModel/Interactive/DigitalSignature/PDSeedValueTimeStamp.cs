@@ -13,31 +13,23 @@ public class PDSeedValueTimeStamp {
 
   public PDSeedValueTimeStamp() {
     this.dictionary = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    this.dictionary.SetDirect(true);
+    this.dictionary.IsDirect = true;
   }
 
   public PDSeedValueTimeStamp(global::DripSharp.PdfCarton.Cos.COSDictionary dict) {
     this.dictionary = dict;
-    this.dictionary.SetDirect(true);
+    this.dictionary.IsDirect = true;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
+
+  public virtual string URL {
+    get => this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Url);
+    set => this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Url, value);
   }
 
-  public virtual string GetURL() {
-    return this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Url);
-  }
-
-  public virtual void SetURL(string url) {
-    this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Url, url);
-  }
-
-  public virtual bool IsTimestampRequired() {
-    return (this.dictionary.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Ff, 0) != 0);
-  }
-
-  public virtual void SetTimestampRequired(bool flag) {
-    this.dictionary.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Ff, (flag ? 1 : 0));
+  public virtual bool IsTimestampRequired {
+    get => (this.dictionary.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Ff, 0) != 0);
+    set => this.dictionary.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Ff, (value ? 1 : 0));
   }
 }

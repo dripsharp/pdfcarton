@@ -17,45 +17,25 @@ public class PDPanoseClassification {
     this.bytes = bytes;
   }
 
-  public virtual int GetFamilyKind() {
-    return ((sbyte)this.bytes[0]);
-  }
+  public virtual int FamilyKind => ((sbyte)this.bytes[0]);
 
-  public virtual int GetSerifStyle() {
-    return ((sbyte)this.bytes[1]);
-  }
+  public virtual int SerifStyle => ((sbyte)this.bytes[1]);
 
-  public virtual int GetWeight() {
-    return ((sbyte)this.bytes[2]);
-  }
+  public virtual int Weight => ((sbyte)this.bytes[2]);
 
-  public virtual int GetProportion() {
-    return ((sbyte)this.bytes[3]);
-  }
+  public virtual int Proportion => ((sbyte)this.bytes[3]);
 
-  public virtual int GetContrast() {
-    return ((sbyte)this.bytes[4]);
-  }
+  public virtual int Contrast => ((sbyte)this.bytes[4]);
 
-  public virtual int GetStrokeVariation() {
-    return ((sbyte)this.bytes[5]);
-  }
+  public virtual int StrokeVariation => ((sbyte)this.bytes[5]);
 
-  public virtual int GetArmStyle() {
-    return ((sbyte)this.bytes[6]);
-  }
+  public virtual int ArmStyle => ((sbyte)this.bytes[6]);
 
-  public virtual int GetLetterform() {
-    return ((sbyte)this.bytes[7]);
-  }
+  public virtual int Letterform => ((sbyte)this.bytes[7]);
 
-  public virtual int GetMidline() {
-    return ((sbyte)this.bytes[8]);
-  }
+  public virtual int Midline => ((sbyte)this.bytes[8]);
 
-  public virtual int GetXHeight() {
-    return ((sbyte)this.bytes[9]);
-  }
+  public virtual int XHeight => ((sbyte)this.bytes[9]);
 
   public virtual byte[] GetBytes() {
     return this.bytes;
@@ -63,10 +43,10 @@ public class PDPanoseClassification {
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("{ FamilyKind = ",
-      this.GetFamilyKind()), ", "), "SerifStyle = "), this.GetSerifStyle()), ", "), "Weight = "),
-      this.GetWeight()), ", "), "Proportion = "), this.GetProportion()), ", "), "Contrast = "),
-      this.GetContrast()), ", "), "StrokeVariation = "), this.GetStrokeVariation()), ", "),
-      "ArmStyle = "), this.GetArmStyle()), ", "), "Letterform = "), this.GetLetterform()), ", "),
-      "Midline = "), this.GetMidline()), ", "), "XHeight = "), this.GetXHeight()), "}");
+      this.FamilyKind), ", "), "SerifStyle = "), this.SerifStyle), ", "), "Weight = "),
+      this.Weight), ", "), "Proportion = "), this.Proportion), ", "), "Contrast = "),
+      this.Contrast), ", "), "StrokeVariation = "), this.StrokeVariation), ", "),
+      "ArmStyle = "), this.ArmStyle), ", "), "Letterform = "), this.Letterform), ", "),
+      "Midline = "), this.Midline), ", "), "XHeight = "), this.XHeight), "}");
   }
 }

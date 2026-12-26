@@ -12,19 +12,19 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
   "xmpTPg")]
 public class XMPageTextSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Dimensions", "Simple")]
-  public const string MaxPageSize = "MaxPageSize";
+  public const string MaxPageSizeKey = "MaxPageSize";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string NPages = "NPages";
+  public const string NPagesKey = "NPages";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Seq")]
-  public const string Platenames = "PlateNames";
+  public const string PlatenamesKey = "PlateNames";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Colorant", "Seq")]
-  public const string Colorants = "Colorants";
+  public const string ColorantsKey = "Colorants";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Font", "Bag")]
-  public const string Fonts = "Fonts";
+  public const string FontsKey = "Fonts";
 
   public XMPageTextSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 

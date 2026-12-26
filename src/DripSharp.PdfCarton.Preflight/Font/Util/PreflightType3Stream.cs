@@ -37,18 +37,18 @@ public class PreflightType3Stream
 
   public virtual global::DripSharp.PdfCarton.Drawing.Bitmap CreateImage() {
     this.ShowType3Character(this.charProc);
-    return this.image.GetImage();
+    return this.image.Image;
   }
 
   protected internal override void ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
     base.ProcessOperator(@operator, operands);
-    string operation = @operator.GetName();
+    string operation = @operator.Name;
     if (global::DripSharp.Runtime.JavaCompat.Equals(operation,
       global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginInlineImage)) {
       this.image
-        = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(@operator.GetImageParameters(),
-        @operator.GetImageData(), this.GetResources());
+        = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDInlineImage(@operator.ImageParameters,
+        @operator.ImageData, this.Resources);
       this.ValidateInlineImageFilter(@operator);
       this.ValidateInlineImageColorSpace(@operator);
     }
@@ -71,10 +71,10 @@ public class PreflightType3Stream
           = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(operands,
           5)!);
         this.box = new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox();
-        this.box.SetLowerLeftX(llx.FloatValue());
-        this.box.SetLowerLeftY(lly.FloatValue());
-        this.box.SetUpperRightX(urx.FloatValue());
-        this.box.SetUpperRightY(ury.FloatValue());
+        this.box.LowerLeftX = llx.FloatValue();
+        this.box.LowerLeftY = lly.FloatValue();
+        this.box.UpperRightX = urx.FloatValue();
+        this.box.UpperRightY = ury.FloatValue();
         this.CheckType3FirstOperator(operands);
       }
     }
@@ -100,9 +100,7 @@ public class PreflightType3Stream
     }
   }
 
-  public virtual float GetWidth() {
-    return this.width;
-  }
+  public virtual float Width => this.width;
 
   static PreflightType3Stream() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Content.PreflightStreamEngine).TypeHandle);

@@ -23,7 +23,7 @@ public class CIDType2FontValidator
   protected internal override void CreateFontDescriptorHelper() {
     this.DescriptorHelper
       = new global::DripSharp.PdfCarton.Preflight.Font.Descriptor.CIDType2DescriptorHelper(base.Context,
-      base.Font, base.FontContainer);
+      base.Font, base.fontContainer);
   }
 
   static CIDType2FontValidator() {

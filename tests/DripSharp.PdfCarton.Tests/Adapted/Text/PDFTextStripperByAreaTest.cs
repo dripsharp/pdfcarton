@@ -11,23 +11,21 @@ public class PDFTextStripperByAreaTest {
       "src/test/resources/input"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "eu-001.pdf")); {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
       global::System.Exception __dripsharpPrimary_38_25_0 = null!;
       try {
         string regionName = "region";
         global::DripSharp.PdfCarton.Text.PDFTextStripperByArea textAreaStripper
           = new global::DripSharp.PdfCarton.Text.PDFTextStripperByArea();
         textAreaStripper.SetShouldSeparateByBeads(false);
-        textAreaStripper.SetSortByPosition(true);
+        textAreaStripper.SortByPosition = true;
         global::SkiaSharp.SKRect rect
           = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Rectangle((double)(65), (double)(227),
           (double)(472), (double)(34));
         textAreaStripper.AddRegion(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           regionName), rect);
-        textAreaStripper.SetLineSeparator(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          ""));
+        textAreaStripper.LineSeparator = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "");
         textAreaStripper.ExtractRegions(doc.GetPage(0));
         string textForRegion
           = textAreaStripper.GetTextForRegion(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -49,7 +47,7 @@ public class PDFTextStripperByAreaTest {
         textForRegion = global::DripSharp.Runtime.JavaCompat.StringTrim(textForRegion);
         global::DripSharp.Testing.JavaAssertions.Equal("Inorganic substances", textForRegion, null);
         global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(textAreaStripper.GetRegions()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(textAreaStripper.Regions),
           null);
       } catch (global::System.Exception __dripsharpCaught_38_25_0) {
         __dripsharpPrimary_38_25_0 = __dripsharpCaught_38_25_0;

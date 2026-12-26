@@ -18,9 +18,9 @@ public abstract class SetColor
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
-      = this.GetColorSpace();
+      = this.ColorSpace;
     if (!((colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern))) {
-      if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(arguments) < colorSpace.GetNumberOfComponents())) {
+      if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(arguments) < colorSpace.NumberOfComponents)) {
         throw new global::DripSharp.PdfCarton.ContentStream.Operators.MissingOperandException(@operator,
           arguments);
       }
@@ -37,11 +37,11 @@ public abstract class SetColor
       colorSpace));
   }
 
-  protected internal abstract global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetColor();
+  protected internal abstract global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor Color { get; }
 
   protected internal abstract void ApplyColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color);
 
-  protected internal abstract global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetColorSpace();
+  protected internal abstract global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace ColorSpace { get; }
 
   static SetColor() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

@@ -12,8 +12,8 @@ public class PDAcroFormGenerateAppearancesTest {
       global::System.Exception __dripsharpPrimary_53_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-          = testPdf.GetDocumentCatalog();
-        global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => catalog.GetAcroForm(),
+          = testPdf.DocumentCatalog;
+        global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => catalog.AcroForm,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Getting the AcroForm shall not throw an exception"));
       } catch (global::System.Exception __dripsharpCaught_53_25_0) {

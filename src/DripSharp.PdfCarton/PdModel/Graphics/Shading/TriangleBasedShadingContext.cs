@@ -42,11 +42,11 @@ internal abstract class TriangleBasedShadingContext
     int[][] array, global::SkiaSharp.SKRectI deviceBounds) {
     foreach (global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle tri in triangleList) {
       global::DripSharp.PdfCarton.PageBudget.Check();
-      int degree = tri.GetDeg();
+      int degree = tri.Deg;
       if ((degree == 2)) {
-        this.AddLinePoints(tri.GetLine(), array);
+        this.AddLinePoints(tri.Line, array);
       } else {
-        int[] boundary = tri.GetBoundary();
+        int[] boundary = tri.Boundary;
         boundary[0] = global::System.Math.Max(boundary[0], deviceBounds.Left);
         boundary[1] = global::System.Math.Min(boundary[1], unchecked((deviceBounds.Left
           + deviceBounds.Width)));
@@ -112,19 +112,19 @@ internal abstract class TriangleBasedShadingContext
   }
 
   private int EvalFunctionAndConvertToRGB(float[] values) {
-    if ((this.GetShading().GetFunction() != default!)) {
-      values = this.GetShading().EvalFunction(values);
+    if ((this.Shading.Function != default!)) {
+      values = this.Shading.EvalFunction(values);
     }
     return this.ConvertToRGB(values);
   }
 
-  protected internal abstract bool IsDataEmpty();
+  protected internal abstract bool IsDataEmpty { get; }
 
   public override global::DripSharp.PdfCarton.Drawing.Raster GetRaster(int x, int y, int w, int h) {
     global::DripSharp.PdfCarton.Drawing.Raster raster
-      = this.GetColorModel().CreateCompatibleWritableRaster(w, h);
+      = this.ColorModel.CreateCompatibleWritableRaster(w, h);
     int[] data = new int[unchecked((unchecked((w * h)) * 4))];
-    if ((!(this.IsDataEmpty()) || (this.GetBackground() != default!))) {
+    if ((!(this.IsDataEmpty) || (this.Background != default!))) {
       for (int row = 0; (row < h); row++) {
         for (int col = 0; (col < w); col++) {
           int value = this.GetValueFromArray(unchecked((x + col)), unchecked((y + row)));

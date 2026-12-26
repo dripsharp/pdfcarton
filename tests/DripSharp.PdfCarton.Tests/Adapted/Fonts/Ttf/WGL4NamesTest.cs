@@ -6,7 +6,7 @@ namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class WGL4NamesTest {
   internal virtual void TestAllNames() {
-    string[] allNames = global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.GetAllNames();
+    string[] allNames = global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.AllNames;
     global::DripSharp.Testing.JavaAssertions.NotNull(allNames, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Ttf.WGL4Names.NumberOfMacGlyphs,
       allNames.Length, null);

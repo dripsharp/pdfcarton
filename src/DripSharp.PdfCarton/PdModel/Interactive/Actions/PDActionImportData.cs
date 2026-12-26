@@ -9,22 +9,19 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionImportData : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "ImportData";
+  public const string SubTypeValue = "ImportData";
 
   public PDActionImportData() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionImportData.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionImportData.SubTypeValue;
   }
 
   public PDActionImportData(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification GetFile() {
-    return global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(base.Action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F));
-  }
-
-  public virtual void SetFile(global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification fs) {
-    base.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, fs);
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification File {
+    get => global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(base.action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F));
+    set => base.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, value);
   }
 
   static PDActionImportData() {

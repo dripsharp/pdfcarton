@@ -81,9 +81,7 @@ public abstract class PDFGraphicsStreamEngine
     this.AddOperator(new global::DripSharp.PdfCarton.ContentStream.Operators.MarkedContent.EndMarkedContentSequence(this));
   }
 
-  protected internal global::DripSharp.PdfCarton.PdModel.PDPage GetPage() {
-    return this.page;
-  }
+  protected internal global::DripSharp.PdfCarton.PdModel.PDPage Page => this.page;
 
   public abstract void AppendRectangle(global::DripSharp.PdfCarton.Drawing.Point2D p0,
     global::DripSharp.PdfCarton.Drawing.Point2D p1, global::DripSharp.PdfCarton.Drawing.Point2D p2,
@@ -99,7 +97,7 @@ public abstract class PDFGraphicsStreamEngine
 
   public abstract void CurveTo(float x1, float y1, float x2, float y2, float x3, float y3);
 
-  public abstract global::DripSharp.PdfCarton.Drawing.Point2D GetCurrentPoint();
+  public abstract global::DripSharp.PdfCarton.Drawing.Point2D CurrentPoint { get; }
 
   public abstract void ClosePath();
 

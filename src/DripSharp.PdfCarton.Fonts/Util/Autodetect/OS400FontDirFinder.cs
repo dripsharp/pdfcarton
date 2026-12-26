@@ -10,10 +10,8 @@ namespace DripSharp.PdfCarton.Fonts.Util.Autodetect;
 
 public class OS400FontDirFinder
 : global::DripSharp.PdfCarton.Fonts.Util.Autodetect.NativeFontDirFinder {
-  protected internal override string[] GetSearchableDirectories() {
-    return new string[] { global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.GetProperty("user.home"),
+  protected internal override string[] SearchableDirectories => new string[] { global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.GetProperty("user.home"),
         "/.fonts"), "/QIBM/ProdData/OS400/Fonts" };
-  }
 
   static OS400FontDirFinder() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Util.Autodetect.NativeFontDirFinder).TypeHandle);

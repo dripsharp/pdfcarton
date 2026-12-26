@@ -34,34 +34,22 @@ public class NormalXReference : global::DripSharp.PdfCarton.PdfParser.XRef.Abstr
     }
   }
 
-  public virtual long GetByteOffset() {
-    return this.byteOffset;
-  }
+  public virtual long ByteOffset => this.byteOffset;
 
-  public override global::DripSharp.PdfCarton.Cos.COSObjectKey GetReferencedKey() {
-    return this.key;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSObjectKey ReferencedKey => this.key;
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetObject() {
-    return this.@object;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase Object => this.@object;
 
-  public virtual bool IsObjectStream() {
-    return this.objectStream;
-  }
+  public virtual bool IsObjectStream => this.objectStream;
 
-  public override long GetSecondColumnValue() {
-    return this.GetByteOffset();
-  }
+  public override long SecondColumnValue => this.ByteOffset;
 
-  public override long GetThirdColumnValue() {
-    return this.GetReferencedKey().GetGeneration();
-  }
+  public override long ThirdColumnValue => this.ReferencedKey.Generation;
 
   public override string ToString() {
-    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat((this.IsObjectStream()
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat((this.IsObjectStream
       ? "ObjectStreamParent{" : "NormalReference{"), " key="), this.key), ", type="),
-      this.GetType().GetNumericValue()), ", byteOffset="), this.byteOffset), " }");
+      this.Type.NumericValue), ", byteOffset="), this.byteOffset), " }");
   }
 
   static NormalXReference() {

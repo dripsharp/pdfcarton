@@ -16,7 +16,7 @@ public class PDFunctionType2 : global::DripSharp.PdfCarton.PdModel.Common.Functi
   private readonly float exponent = default;
 
   public PDFunctionType2(global::DripSharp.PdfCarton.Cos.COSBase function) : base(function) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary cosObject = this.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary cosObject = this.COSObject;
     global::DripSharp.PdfCarton.Cos.COSArray cosArray0
       = cosObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.C0);
     if ((cosArray0 != default!)) {
@@ -37,12 +37,10 @@ public class PDFunctionType2 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     if ((this.c1.Size() == 0)) {
       this.c1.Add(new global::DripSharp.PdfCarton.Cos.COSFloat((float)(1)));
     }
-    this.exponent = this.GetCOSObject().GetFloat(global::DripSharp.PdfCarton.Cos.COSName.N);
+    this.exponent = this.COSObject.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.N);
   }
 
-  public override int GetFunctionType() {
-    return 2;
-  }
+  public override int FunctionType => 2;
 
   public override float[] Eval(float[] input) {
     float xToN = (float)(global::System.Math.Pow((double)(input[0]), (double)(this.exponent)));
@@ -55,21 +53,15 @@ public class PDFunctionType2 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     return this.ClipToRange(result);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetC0() {
-    return this.c0;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray C0 => this.c0;
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetC1() {
-    return this.c1;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray C1 => this.c1;
 
-  public virtual float GetN() {
-    return this.exponent;
-  }
+  public virtual float N => this.exponent;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("FunctionType2{",
-      "C0: "), this.GetC0()), " "), "C1: "), this.GetC1()), " "), "N: "), this.GetN()), "}");
+      "C0: "), this.C0), " "), "C1: "), this.C1), " "), "N: "), this.N), "}");
   }
 
   static PDFunctionType2() {

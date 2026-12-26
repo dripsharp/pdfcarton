@@ -12,16 +12,16 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "exif")]
 public class OECFType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Columns = "Columns";
+  public const string ColumnsKey = "Columns";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Seq")]
-  public const string Names = "Names";
+  public const string NamesKey = "Names";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Rows = "Rows";
+  public const string RowsKey = "Rows";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Real", "Seq")]
-  public const string Values = "Values";
+  public const string ValuesKey = "Values";
 
   public OECFType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 

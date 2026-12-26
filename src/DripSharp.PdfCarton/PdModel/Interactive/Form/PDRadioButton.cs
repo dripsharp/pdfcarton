@@ -13,7 +13,7 @@ public sealed class PDRadioButton : global::DripSharp.PdfCarton.PdModel.Interact
 
   public PDRadioButton(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm)
   : base(acroForm) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+    this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton.FLAG_RADIO, true);
   }
 
@@ -24,37 +24,36 @@ public sealed class PDRadioButton : global::DripSharp.PdfCarton.PdModel.Interact
 
   }
 
-  public void SetRadiosInUnison(bool radiosInUnison) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton.FLAG_RADIOS_IN_UNISON,
-      radiosInUnison);
+  public bool IsRadiosInUnison {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton.FLAG_RADIOS_IN_UNISON);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton.FLAG_RADIOS_IN_UNISON,
+        value);
   }
 
-  public bool IsRadiosInUnison() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton.FLAG_RADIOS_IN_UNISON);
-  }
-
-  public int GetSelectedIndex() {
-    int idx = 0;
-    foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.GetWidgets()) {
-      if (!(global::DripSharp.PdfCarton.Cos.COSName.Off.Equals(widget.GetAppearanceState()))) {
-        return idx;
+  public int SelectedIndex {
+    get {
+      int idx = 0;
+      foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget in this.Widgets) {
+        if (!(global::DripSharp.PdfCarton.Cos.COSName.Off.Equals(widget.AppearanceState))) {
+          return idx;
+        }
+        idx++;
       }
-      idx++;
+      return unchecked(-1);
     }
-    return unchecked(-1);
   }
 
   public global::System.Collections.Generic.IList<string> GetSelectedExportValues() {
-    global::System.Collections.Generic.IList<string> exportValues = this.GetExportValues();
+    global::System.Collections.Generic.IList<string> exportValues = this.ExportValues;
     global::System.Collections.Generic.IList<string> selectedExportValues
       = new global::System.Collections.Generic.List<string>();
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(exportValues)) {
-      global::DripSharp.Runtime.JavaCompat.Add(selectedExportValues, this.GetValue());
+      global::DripSharp.Runtime.JavaCompat.Add(selectedExportValues, this.Value);
       return selectedExportValues;
     } else {
-      string fieldValue = this.GetValue();
+      string fieldValue = this.Value;
       int idx = 0;
       foreach (string onValue in this.GetOnValues()) {
         if ((global::DripSharp.Runtime.JavaCompat.StringCompareTo(onValue, fieldValue) == 0)) {

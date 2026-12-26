@@ -13,105 +13,79 @@ public class PDPropBuildDataDict : global::DripSharp.PdfCarton.PdModel.Common.CO
 
   public PDPropBuildDataDict() {
     this.dictionary = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    this.dictionary.SetDirect(true);
+    this.dictionary.IsDirect = true;
   }
 
   public PDPropBuildDataDict(global::DripSharp.PdfCarton.Cos.COSDictionary dict) {
     this.dictionary = dict;
-    this.dictionary.SetDirect(true);
+    this.dictionary.IsDirect = true;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
+
+  public virtual string Name {
+    get => this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name);
+    set => this.dictionary.SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, value);
   }
 
-  public virtual string GetName() {
-    return this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name);
+  public virtual string Date {
+    get => this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Date);
+    set => this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Date, value);
   }
 
-  public virtual void SetName(string name) {
-    this.dictionary.SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, name);
+  public virtual string Version {
+    get => this.dictionary.GetString("REx");
+    set => this.dictionary.SetString("REx", value);
   }
 
-  public virtual string GetDate() {
-    return this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Date);
+  public virtual long Revision {
+    get => this.dictionary.GetLong(global::DripSharp.PdfCarton.Cos.COSName.R);
+    set => this.dictionary.SetLong(global::DripSharp.PdfCarton.Cos.COSName.R, value);
   }
 
-  public virtual void SetDate(string date) {
-    this.dictionary.SetString(global::DripSharp.PdfCarton.Cos.COSName.Date, date);
+  public virtual long MinimumRevision {
+    get => this.dictionary.GetLong(global::DripSharp.PdfCarton.Cos.COSName.V);
+    set => this.dictionary.SetLong(global::DripSharp.PdfCarton.Cos.COSName.V, value);
   }
 
-  public virtual void SetVersion(string applicationVersion) {
-    this.dictionary.SetString("REx", applicationVersion);
+  public virtual bool PreRelease {
+    get => this.dictionary.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.PreRelease, false);
+    set => this.dictionary.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.PreRelease, value);
   }
 
-  public virtual string GetVersion() {
-    return this.dictionary.GetString("REx");
-  }
-
-  public virtual long GetRevision() {
-    return this.dictionary.GetLong(global::DripSharp.PdfCarton.Cos.COSName.R);
-  }
-
-  public virtual void SetRevision(long revision) {
-    this.dictionary.SetLong(global::DripSharp.PdfCarton.Cos.COSName.R, revision);
-  }
-
-  public virtual long GetMinimumRevision() {
-    return this.dictionary.GetLong(global::DripSharp.PdfCarton.Cos.COSName.V);
-  }
-
-  public virtual void SetMinimumRevision(long revision) {
-    this.dictionary.SetLong(global::DripSharp.PdfCarton.Cos.COSName.V, revision);
-  }
-
-  public virtual bool GetPreRelease() {
-    return this.dictionary.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.PreRelease, false);
-  }
-
-  public virtual void SetPreRelease(bool preRelease) {
-    this.dictionary.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.PreRelease, preRelease);
-  }
-
-  public virtual string GetOS() {
-    global::DripSharp.PdfCarton.Cos.COSArray osArray
-      = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Os);
-    return ((osArray != default!) ? osArray.GetName(0)
-      : this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Os));
-  }
-
-  public virtual void SetOS(string os) {
-    if ((os == default!)) {
-      this.dictionary.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Os);
-    } else {
+  public virtual string OS {
+    get {
       global::DripSharp.PdfCarton.Cos.COSArray osArray
         = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Os);
-      if ((osArray == default!)) {
-        osArray = new global::DripSharp.PdfCarton.Cos.COSArray();
-        osArray.SetDirect(true);
-        this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Os, osArray);
+      return ((osArray != default!) ? osArray.GetName(0)
+        : this.dictionary.GetString(global::DripSharp.PdfCarton.Cos.COSName.Os));
+    }
+    set {
+      if ((value == default!)) {
+        this.dictionary.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Os);
+      } else {
+        global::DripSharp.PdfCarton.Cos.COSArray osArray
+          = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Os);
+        if ((osArray == default!)) {
+          osArray = new global::DripSharp.PdfCarton.Cos.COSArray();
+          osArray.IsDirect = true;
+          this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Os, osArray);
+        }
+        osArray.Add(0, global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(value));
       }
-      osArray.Add(0, global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(os));
     }
   }
 
-  public virtual bool GetNonEFontNoWarn() {
-    return this.dictionary.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.NonEfontNoWarn, true);
+  public virtual bool NonEFontNoWarn {
+    get => this.dictionary.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.NonEfontNoWarn, true);
+    set => this.dictionary.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.NonEfontNoWarn,
+        value);
   }
 
-  public virtual void SetNonEFontNoWarn(bool noEmbedFontWarning) {
-    this.dictionary.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.NonEfontNoWarn,
-      noEmbedFontWarning);
+  public virtual bool TrustedMode {
+    get => this.dictionary.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.TrustedMode, false);
+    set => this.dictionary.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.TrustedMode, value);
   }
 
-  public virtual bool GetTrustedMode() {
-    return this.dictionary.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.TrustedMode, false);
-  }
-
-  public virtual void SetTrustedMode(bool trustedMode) {
-    this.dictionary.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.TrustedMode, trustedMode);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

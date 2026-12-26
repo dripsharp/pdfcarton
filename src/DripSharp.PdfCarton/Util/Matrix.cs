@@ -120,18 +120,20 @@ public sealed class Matrix {
     }
   }
 
-  public float[][] GetValues() {
-    float[][] retval = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<float>(3, 3);
-    retval[0][0] = this.m0;
-    retval[0][1] = this.m1;
-    retval[0][2] = this.m2;
-    retval[1][0] = this.m3;
-    retval[1][1] = this.m4;
-    retval[1][2] = this.m5;
-    retval[2][0] = this.m6;
-    retval[2][1] = this.m7;
-    retval[2][2] = this.m8;
-    return retval;
+  public float[][] Values {
+    get {
+      float[][] retval = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<float>(3, 3);
+      retval[0][0] = this.m0;
+      retval[0][1] = this.m1;
+      retval[0][2] = this.m2;
+      retval[1][0] = this.m3;
+      retval[1][1] = this.m4;
+      retval[1][2] = this.m5;
+      retval[2][0] = this.m6;
+      retval[2][1] = this.m7;
+      retval[2][2] = this.m8;
+      return retval;
+    }
   }
 
   public void Concatenate(global::DripSharp.PdfCarton.Util.Matrix matrix) {
@@ -139,7 +141,7 @@ public sealed class Matrix {
   }
 
   public void Translate(global::DripSharp.PdfCarton.Util.Vector vector) {
-    this.Translate(vector.GetX(), vector.GetY());
+    this.Translate(vector.X, vector.Y);
   }
 
   public void Translate(float tx, float ty) {
@@ -285,8 +287,8 @@ public sealed class Matrix {
     float d = this.m4;
     float e = this.m6;
     float f = this.m7;
-    float x = vector.GetX();
-    float y = vector.GetY();
+    float x = vector.X;
+    float y = vector.Y;
     return new global::DripSharp.PdfCarton.Util.Vector((((x * a) + (y * c)) + e), (((x * b) + (y
       * d)) + f));
   }
@@ -328,9 +330,7 @@ public sealed class Matrix {
     return copy;
   }
 
-  public float GetScalingFactorX() {
-    return ScalingFactor(this.m0, this.m1);
-  }
+  public float ScalingFactorX => ScalingFactor(this.m0, this.m1);
 
   internal static float ScalingFactor(float scale, float shear) {
     if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(shear, 0.0F) != 0)) {
@@ -342,33 +342,19 @@ public sealed class Matrix {
 
   internal bool IsAffine => ((this.m2 == 0) && (this.m5 == 0) && (this.m8 == 1));
 
-  public float GetScalingFactorY() {
-    return ScalingFactor(this.m4, this.m3);
-  }
+  public float ScalingFactorY => ScalingFactor(this.m4, this.m3);
 
-  public float GetScaleX() {
-    return this.m0;
-  }
+  public float ScaleX => this.m0;
 
-  public float GetShearY() {
-    return this.m1;
-  }
+  public float ShearY => this.m1;
 
-  public float GetShearX() {
-    return this.m3;
-  }
+  public float ShearX => this.m3;
 
-  public float GetScaleY() {
-    return this.m4;
-  }
+  public float ScaleY => this.m4;
 
-  public float GetTranslateX() {
-    return this.m6;
-  }
+  public float TranslateX => this.m6;
 
-  public float GetTranslateY() {
-    return this.m7;
-  }
+  public float TranslateY => this.m7;
 
   public global::DripSharp.PdfCarton.Cos.COSArray ToCOSArray() {
     global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();

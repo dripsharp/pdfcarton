@@ -46,7 +46,7 @@ public class FDFAnnotationInk : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnot
           global::DripSharp.Runtime.JavaCompat.Add(inklist, values);
         }
       }
-      this.SetInkList(inklist);
+      this.InkList = inklist;
     } catch (global::System.Xml.XPath.XPathException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationInk.LOG,
         (global::System.Exception)e,
@@ -54,31 +54,32 @@ public class FDFAnnotationInk : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnot
     }
   }
 
-  public void SetInkList(global::System.Collections.Generic.IList<float[]> inklist) {
-    global::DripSharp.PdfCarton.Cos.COSArray newInklist
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    foreach (float[] array in inklist) {
-      global::DripSharp.PdfCarton.Cos.COSArray newArray
-        = new global::DripSharp.PdfCarton.Cos.COSArray();
-      newArray.SetFloatArray(array);
-      newInklist.Add(newArray);
-    }
-    base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Inklist, newInklist);
-  }
-
-  public virtual global::System.Collections.Generic.IList<float[]> GetInkList() {
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Inklist);
-    if ((array != default!)) {
-      global::System.Collections.Generic.IList<float[]> retval
-        = new global::System.Collections.Generic.List<float[]>(array.Size());
-      foreach (global::DripSharp.PdfCarton.Cos.COSBase entry in array) {
-        global::DripSharp.Runtime.JavaCompat.Add(retval,
-          ((global::DripSharp.PdfCarton.Cos.COSArray)(entry!)).ToFloatArray());
+  public virtual global::System.Collections.Generic.IList<float[]> InkList {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Inklist);
+      if ((array != default!)) {
+        global::System.Collections.Generic.IList<float[]> retval
+          = new global::System.Collections.Generic.List<float[]>(array.Size());
+        foreach (global::DripSharp.PdfCarton.Cos.COSBase entry in array) {
+          global::DripSharp.Runtime.JavaCompat.Add(retval,
+            ((global::DripSharp.PdfCarton.Cos.COSArray)(entry!)).ToFloatArray());
+        }
+        return retval;
+      } else {
+        return default!;
       }
-      return retval;
-    } else {
-      return default!;
+    }
+    set {
+      global::DripSharp.PdfCarton.Cos.COSArray newInklist
+        = new global::DripSharp.PdfCarton.Cos.COSArray();
+      foreach (float[] array in value) {
+        global::DripSharp.PdfCarton.Cos.COSArray newArray
+          = new global::DripSharp.PdfCarton.Cos.COSArray();
+        newArray.SetFloatArray(array);
+        newInklist.Add(newArray);
+      }
+      base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Inklist, newInklist);
     }
   }
 

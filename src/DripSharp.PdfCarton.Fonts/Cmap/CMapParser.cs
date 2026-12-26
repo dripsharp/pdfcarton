@@ -126,24 +126,24 @@ public class CMapParser {
       case var __case_154_18_0 when global::System.Object.Equals(__case_154_18_0, "WMode"): {
           object next__156_24 = this.ParseNextToken(randomAccessRead);
           if ((next__156_24 is int)) {
-            result.SetWMode((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)next__156_24)));
+            result.WMode = (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)next__156_24));
           }
           break;
         }
       case var __case_163_18_0 when global::System.Object.Equals(__case_163_18_0, "CMapName"): {
           object next__165_24 = this.ParseNextToken(randomAccessRead);
           if ((next__165_24 is global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)) {
-            result.SetName(((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)(next__165_24!)).name);
+            result.Name = ((global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser.LiteralName)(next__165_24!)).name;
           }
           break;
         }
       case var __case_172_18_0 when global::System.Object.Equals(__case_172_18_0, "CMapVersion"): {
           object next__174_24 = this.ParseNextToken(randomAccessRead);
           if ((next__174_24 is global::System.IConvertible)) {
-            result.SetVersion(global::DripSharp.Runtime.JavaCompat.StringValueOf(next__174_24));
+            result.Version = global::DripSharp.Runtime.JavaCompat.StringValueOf(next__174_24);
           } else {
             if ((next__174_24 is string)) {
-              result.SetVersion((string)(next__174_24!));
+              result.Version = (string)(next__174_24!);
             }
           }
           break;
@@ -151,28 +151,28 @@ public class CMapParser {
       case var __case_185_18_0 when global::System.Object.Equals(__case_185_18_0, "CMapType"): {
           object next__187_24 = this.ParseNextToken(randomAccessRead);
           if ((next__187_24 is int)) {
-            result.SetType((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)next__187_24)));
+            result.Type = (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)next__187_24));
           }
           break;
         }
       case var __case_194_18_0 when global::System.Object.Equals(__case_194_18_0, "Registry"): {
           object next__196_24 = this.ParseNextToken(randomAccessRead);
           if ((next__196_24 is string)) {
-            result.SetRegistry((string)(next__196_24!));
+            result.Registry = (string)(next__196_24!);
           }
           break;
         }
       case var __case_203_18_0 when global::System.Object.Equals(__case_203_18_0, "Ordering"): {
           object next__205_24 = this.ParseNextToken(randomAccessRead);
           if ((next__205_24 is string)) {
-            result.SetOrdering((string)(next__205_24!));
+            result.Ordering = (string)(next__205_24!);
           }
           break;
         }
       case var __case_212_18_0 when global::System.Object.Equals(__case_212_18_0, "Supplement"): {
           object next__214_24 = this.ParseNextToken(randomAccessRead);
           if ((next__214_24 is int)) {
-            result.SetSupplement((int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)next__214_24)));
+            result.Supplement = (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int?)next__214_24));
           }
           break;
         }

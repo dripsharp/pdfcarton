@@ -16,7 +16,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
       = new global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser(pfbStream);
     global::DripSharp.PdfCarton.Fonts.Type1.Type1Parser parser
       = new global::DripSharp.PdfCarton.Fonts.Type1.Type1Parser();
-    return parser.Parse(pfb.GetSegment1(), pfb.GetSegment2());
+    return parser.Parse(pfb.Segment1, pfb.Segment2);
   }
 
   public static global::DripSharp.PdfCarton.Fonts.Type1.Type1Font CreateWithPFB(byte[] pfbBytes) {
@@ -24,7 +24,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
       = new global::DripSharp.PdfCarton.Fonts.Pfb.PfbParser(pfbBytes);
     global::DripSharp.PdfCarton.Fonts.Type1.Type1Parser parser
       = new global::DripSharp.PdfCarton.Fonts.Type1.Type1Parser();
-    return parser.Parse(pfb.GetSegment1(), pfb.GetSegment2());
+    return parser.Parse(pfb.Segment1, pfb.Segment2);
   }
 
   public static global::DripSharp.PdfCarton.Fonts.Type1.Type1Font CreateWithSegments(byte[] segment1,
@@ -128,25 +128,19 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     this.segment2 = segment2;
   }
 
-  public global::System.Collections.Generic.IList<byte[]> GetSubrsArray() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.subrs);
-  }
+  public global::System.Collections.Generic.IList<byte[]> SubrsArray => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.subrs);
 
-  public global::System.Collections.Generic.IDictionary<string, byte[]> GetCharStringsDict() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<string,
+  public global::System.Collections.Generic.IDictionary<string, byte[]> CharStringsDict => global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<string,
       byte[]>(this.charstrings));
-  }
 
-  public string GetName() {
-    return this.fontName;
-  }
+  public string Name => this.fontName;
 
   public global::DripSharp.PdfCarton.Drawing.Path2D GetPath(string name) {
-    return this.GetType1CharString(name).GetPath();
+    return this.GetType1CharString(name).Path;
   }
 
   public float GetWidth(string name) {
-    return this.GetType1CharString(name).GetWidth();
+    return this.GetType1CharString(name).Width;
   }
 
   public bool HasGlyph(string name) {
@@ -167,7 +161,7 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
           throw new global::System.IO.IOException(".notdef is not defined");
         }
       }
-      global::System.Collections.Generic.IList<object> sequence = this.GetParser().Parse(bytes,
+      global::System.Collections.Generic.IList<object> sequence = this.Parser.Parse(bytes,
         this.subrs, name);
       type1 = new global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString(this, this.fontName, name,
         sequence);
@@ -177,149 +171,89 @@ global::DripSharp.PdfCarton.Fonts.Type1.Type1CharStringReader {
     return type1;
   }
 
-  private global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser GetParser() {
-    if ((this.charStringParser == default!)) {
-      this.charStringParser
-        = new global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser(this.fontName);
+  private global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser Parser {
+    get {
+      if ((this.charStringParser == default!)) {
+        this.charStringParser
+          = new global::DripSharp.PdfCarton.Fonts.Cff.Type1CharStringParser(this.fontName);
+      }
+      return this.charStringParser;
     }
-    return this.charStringParser;
   }
 
-  public string GetFontName() {
-    return this.fontName;
-  }
+  public string FontName => this.fontName;
 
-  public global::DripSharp.PdfCarton.Fonts.Encodings.Encoding GetEncoding() {
-    return this.encoding;
-  }
+  public global::DripSharp.PdfCarton.Fonts.Encodings.Encoding Encoding => this.encoding;
 
-  public int GetPaintType() {
-    return this.paintType;
-  }
+  public int PaintType => this.paintType;
 
-  public int GetFontType() {
-    return this.fontType;
-  }
+  public int FontType => this.fontType;
 
-  public global::System.Collections.Generic.IList<global::System.IConvertible> GetFontMatrix() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.fontMatrix);
-  }
+  public global::System.Collections.Generic.IList<global::System.IConvertible> FontMatrix => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.fontMatrix);
 
-  public global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetFontBBox() {
-    if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.fontBBox) < 4)) {
-      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("FontBBox must have 4 numbers, but is ",
-        this.fontBBox));
+  public global::DripSharp.PdfCarton.Fonts.Util.BoundingBox FontBBox {
+    get {
+      if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.fontBBox) < 4)) {
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("FontBBox must have 4 numbers, but is ",
+          this.fontBBox));
+      }
+      return new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox(this.fontBBox);
     }
-    return new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox(this.fontBBox);
   }
 
-  public int GetUniqueID() {
-    return this.uniqueID;
-  }
+  public int UniqueID => this.uniqueID;
 
-  public float GetStrokeWidth() {
-    return this.strokeWidth;
-  }
+  public float StrokeWidth => this.strokeWidth;
 
-  public string GetFontID() {
-    return this.fontID;
-  }
+  public string FontID => this.fontID;
 
-  public string GetVersion() {
-    return this.version;
-  }
+  public string Version => this.version;
 
-  public string GetNotice() {
-    return this.notice;
-  }
+  public string Notice => this.notice;
 
-  public string GetFullName() {
-    return this.fullName;
-  }
+  public string FullName => this.fullName;
 
-  public string GetFamilyName() {
-    return this.familyName;
-  }
+  public string FamilyName => this.familyName;
 
-  public string GetWeight() {
-    return this.weight;
-  }
+  public string Weight => this.weight;
 
-  public float GetItalicAngle() {
-    return this.italicAngle;
-  }
+  public float ItalicAngle => this.italicAngle;
 
-  public bool IsFixedPitch() {
-    return this.__field_isFixedPitch;
-  }
+  public bool IsFixedPitch => this.__field_isFixedPitch;
 
-  public float GetUnderlinePosition() {
-    return this.underlinePosition;
-  }
+  public float UnderlinePosition => this.underlinePosition;
 
-  public float GetUnderlineThickness() {
-    return this.underlineThickness;
-  }
+  public float UnderlineThickness => this.underlineThickness;
 
-  public global::System.Collections.Generic.IList<global::System.IConvertible> GetBlueValues() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.blueValues);
-  }
+  public global::System.Collections.Generic.IList<global::System.IConvertible> BlueValues => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.blueValues);
 
-  public global::System.Collections.Generic.IList<global::System.IConvertible> GetOtherBlues() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.otherBlues);
-  }
+  public global::System.Collections.Generic.IList<global::System.IConvertible> OtherBlues => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.otherBlues);
 
-  public global::System.Collections.Generic.IList<global::System.IConvertible> GetFamilyBlues() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.familyBlues);
-  }
+  public global::System.Collections.Generic.IList<global::System.IConvertible> FamilyBlues => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.familyBlues);
 
-  public global::System.Collections.Generic.IList<global::System.IConvertible> GetFamilyOtherBlues() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.familyOtherBlues);
-  }
+  public global::System.Collections.Generic.IList<global::System.IConvertible> FamilyOtherBlues => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.familyOtherBlues);
 
-  public float GetBlueScale() {
-    return this.blueScale;
-  }
+  public float BlueScale => this.blueScale;
 
-  public int GetBlueShift() {
-    return this.blueShift;
-  }
+  public int BlueShift => this.blueShift;
 
-  public int GetBlueFuzz() {
-    return this.blueFuzz;
-  }
+  public int BlueFuzz => this.blueFuzz;
 
-  public global::System.Collections.Generic.IList<global::System.IConvertible> GetStdHW() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stdHW);
-  }
+  public global::System.Collections.Generic.IList<global::System.IConvertible> StdHW => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stdHW);
 
-  public global::System.Collections.Generic.IList<global::System.IConvertible> GetStdVW() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stdVW);
-  }
+  public global::System.Collections.Generic.IList<global::System.IConvertible> StdVW => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stdVW);
 
-  public global::System.Collections.Generic.IList<global::System.IConvertible> GetStemSnapH() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stemSnapH);
-  }
+  public global::System.Collections.Generic.IList<global::System.IConvertible> StemSnapH => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stemSnapH);
 
-  public global::System.Collections.Generic.IList<global::System.IConvertible> GetStemSnapV() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stemSnapV);
-  }
+  public global::System.Collections.Generic.IList<global::System.IConvertible> StemSnapV => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.stemSnapV);
 
-  public bool IsForceBold() {
-    return this.forceBold;
-  }
+  public bool IsForceBold => this.forceBold;
 
-  public int GetLanguageGroup() {
-    return this.languageGroup;
-  }
+  public int LanguageGroup => this.languageGroup;
 
-  public byte[] GetASCIISegment() {
-    return this.segment1;
-  }
+  public byte[] ASCIISegment => this.segment1;
 
-  public byte[] GetBinarySegment() {
-    return this.segment2;
-  }
+  public byte[] BinarySegment => this.segment2;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ClassName(((object)(this)).GetType(),

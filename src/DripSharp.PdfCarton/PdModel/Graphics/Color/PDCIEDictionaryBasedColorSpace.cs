@@ -29,7 +29,7 @@ public abstract class PDCIEDictionaryBasedColorSpace
     this.Dictionary = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     base.Array.Add(cosName);
     base.Array.Add(this.Dictionary);
-    this.FillWhitepointCache(this.GetWhitepoint());
+    this.FillWhitepointCache(this.Whitepoint);
   }
 
   protected internal PDCIEDictionaryBasedColorSpace(global::DripSharp.PdfCarton.Cos.COSArray rgb) {
@@ -39,19 +39,17 @@ public abstract class PDCIEDictionaryBasedColorSpace
 
     base.Array = rgb;
     this.Dictionary = (global::DripSharp.PdfCarton.Cos.COSDictionary)(base.Array.GetObject(1)!);
-    this.FillWhitepointCache(this.GetWhitepoint());
+    this.FillWhitepointCache(this.Whitepoint);
   }
 
-  protected internal virtual bool IsWhitePoint() {
-    return (((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.WpX, (float)(1)) == 0)
+  protected internal virtual bool IsWhitePoint => (((global::DripSharp.Runtime.JavaCompat.CompareFloat(this.WpX, (float)(1)) == 0)
       && (global::DripSharp.Runtime.JavaCompat.CompareFloat(this.WpY, (float)(1)) == 0))
       && (global::DripSharp.Runtime.JavaCompat.CompareFloat(this.WpZ, (float)(1)) == 0));
-  }
 
   private void FillWhitepointCache(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus whitepoint) {
-    this.WpX = whitepoint.GetX();
-    this.WpY = whitepoint.GetY();
-    this.WpZ = whitepoint.GetZ();
+    this.WpX = whitepoint.X;
+    this.WpY = whitepoint.Y;
+    this.WpZ = whitepoint.Z;
   }
 
   protected internal virtual float[] ConvXYZtoRGB(float x, float y, float z) {
@@ -68,28 +66,33 @@ public abstract class PDCIEDictionaryBasedColorSpace
         y, z });
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus GetWhitepoint() {
-    global::DripSharp.PdfCarton.Cos.COSArray wp
-      = this.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.WhitePoint);
-    if ((wp == default!)) {
-      wp = new global::DripSharp.PdfCarton.Cos.COSArray();
-      wp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
-      wp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
-      wp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
+  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus Whitepoint {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray wp
+        = this.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.WhitePoint);
+      if ((wp == default!)) {
+        wp = new global::DripSharp.PdfCarton.Cos.COSArray();
+        wp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
+        wp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
+        wp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
+      }
+      return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus(wp);
     }
-    return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus(wp);
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus GetBlackPoint() {
-    global::DripSharp.PdfCarton.Cos.COSArray bp
-      = this.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.BlackPoint);
-    if ((bp == default!)) {
-      bp = new global::DripSharp.PdfCarton.Cos.COSArray();
-      bp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.Zero);
-      bp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.Zero);
-      bp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.Zero);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus BlackPoint {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray bp
+        = this.Dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.BlackPoint);
+      if ((bp == default!)) {
+        bp = new global::DripSharp.PdfCarton.Cos.COSArray();
+        bp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.Zero);
+        bp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.Zero);
+        bp.Add(global::DripSharp.PdfCarton.Cos.COSFloat.Zero);
+      }
+      return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus(bp);
     }
-    return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus(bp);
+    set => this.Dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.BlackPoint, value);
   }
 
   public virtual void SetWhitePoint(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus whitepoint) {
@@ -98,10 +101,6 @@ public abstract class PDCIEDictionaryBasedColorSpace
     }
     this.Dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.WhitePoint, whitepoint);
     this.FillWhitepointCache(whitepoint);
-  }
-
-  public virtual void SetBlackPoint(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus blackpoint) {
-    this.Dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.BlackPoint, blackpoint);
   }
 
   static PDCIEDictionaryBasedColorSpace() {

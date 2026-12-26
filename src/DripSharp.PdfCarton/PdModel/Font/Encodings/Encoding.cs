@@ -39,15 +39,11 @@ public abstract class Encoding : global::DripSharp.PdfCarton.PdModel.Common.COSO
   protected internal readonly global::System.Collections.Generic.IDictionary<string, int> Inverted
     = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, int>(250);
 
-  public virtual global::System.Collections.Generic.IDictionary<int, string> GetCodeToNameMap() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
+  public virtual global::System.Collections.Generic.IDictionary<int, string> CodeToNameMap => global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
       string>(this.CodeToName));
-  }
 
-  public virtual global::System.Collections.Generic.IDictionary<string, int> GetNameToCodeMap() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<string,
+  public virtual global::System.Collections.Generic.IDictionary<string, int> NameToCodeMap => global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<string,
       int>(this.Inverted));
-  }
 
   protected internal virtual void Add(int code, string name) {
     global::DripSharp.Runtime.JavaCompat.MapPut(this.CodeToName, code, name);
@@ -79,9 +75,9 @@ public abstract class Encoding : global::DripSharp.PdfCarton.PdModel.Common.COSO
     return global::DripSharp.Runtime.JavaCompat.MapGetOrDefault(this.CodeToName, code, ".notdef");
   }
 
-  public abstract string GetEncodingName();
+  public abstract string EncodingName { get; }
 
-  public abstract global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject();
+  public abstract global::DripSharp.PdfCarton.Cos.COSBase COSObject { get; }
 
   public Encoding() {}
 }

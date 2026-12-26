@@ -117,7 +117,7 @@ public class AFMParserTest {
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser parser
           = new global::DripSharp.PdfCarton.Fonts.Afm.AFMParser(@is);
         global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics = parser.Parse();
-        this.CheckHelveticaCharMetrics(fontMetrics.GetCharMetrics());
+        this.CheckHelveticaCharMetrics(fontMetrics.CharMetrics);
       } catch (global::System.Exception __dripsharpCaught_106_26_0) {
         __dripsharpPrimary_106_26_0 = __dripsharpCaught_106_26_0;
         throw;
@@ -137,7 +137,7 @@ public class AFMParserTest {
           = new global::DripSharp.PdfCarton.Fonts.Afm.AFMParser(@is);
         global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics = parser.Parse();
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> kernPairs
-          = fontMetrics.GetKernPairs();
+          = fontMetrics.KernPairs;
         global::DripSharp.Testing.JavaAssertions.Equal(2705,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(kernPairs), null);
         this.CheckKernPair(kernPairs, global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -146,11 +146,11 @@ public class AFMParserTest {
         this.CheckKernPair(kernPairs, global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           "W"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "agrave"),
           (float)(unchecked(-40)), (float)(0));
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.GetKernPairs0()),
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.KernPairs0),
           null);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.GetKernPairs1()),
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.KernPairs1),
           null);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.GetComposites()),
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.Composites),
           null);
       } catch (global::System.Exception __dripsharpCaught_119_26_0) {
         __dripsharpPrimary_119_26_0 = __dripsharpCaught_119_26_0;
@@ -188,7 +188,7 @@ public class AFMParserTest {
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser parser
           = new global::DripSharp.PdfCarton.Fonts.Afm.AFMParser(@is);
         global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics = parser.Parse(true);
-        this.CheckHelveticaCharMetrics(fontMetrics.GetCharMetrics());
+        this.CheckHelveticaCharMetrics(fontMetrics.CharMetrics);
       } catch (global::System.Exception __dripsharpCaught_153_26_0) {
         __dripsharpPrimary_153_26_0 = __dripsharpCaught_153_26_0;
         throw;
@@ -207,13 +207,13 @@ public class AFMParserTest {
         global::DripSharp.PdfCarton.Fonts.Afm.AFMParser parser
           = new global::DripSharp.PdfCarton.Fonts.Afm.AFMParser(@is);
         global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics = parser.Parse(true);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.GetKernPairs()),
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.KernPairs),
           null);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.GetKernPairs0()),
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.KernPairs0),
           null);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.GetKernPairs1()),
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.KernPairs1),
           null);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.GetComposites()),
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(fontMetrics.Composites),
           null);
       } catch (global::System.Exception __dripsharpCaught_166_26_0) {
         __dripsharpPrimary_166_26_0 = __dripsharpCaught_166_26_0;
@@ -229,99 +229,99 @@ public class AFMParserTest {
       global::DripSharp.Runtime.JavaCompat.CollectionCount(charMetrics), null);
     global::DripSharp.Runtime.JavaOptional<global::DripSharp.PdfCarton.Fonts.Afm.CharMetric> space
       = global::DripSharp.Runtime.JavaCompat.FindFirstOptional(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(charMetrics),
-      (c) => global::DripSharp.Runtime.JavaCompat.Equals("space", c.GetName())));
+      (c) => global::DripSharp.Runtime.JavaCompat.Equals("space", c.Name)));
     global::DripSharp.Testing.JavaAssertions.True(space.IsPresent(), null);
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric spaceCharMetric = space.Get();
-    global::DripSharp.Testing.JavaAssertions.Equal(278.0F, spaceCharMetric.GetWx(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(32, spaceCharMetric.GetCharacterCode(), null);
-    this.CheckBBox(spaceCharMetric.GetBoundingBox(), (float)(0), (float)(0), (float)(0),
+    global::DripSharp.Testing.JavaAssertions.Equal(278.0F, spaceCharMetric.Wx, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(32, spaceCharMetric.CharacterCode, null);
+    this.CheckBBox(spaceCharMetric.BoundingBox, (float)(0), (float)(0), (float)(0),
       (float)(0));
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(spaceCharMetric.GetLigatures()),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(spaceCharMetric.Ligatures),
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(spaceCharMetric.GetW(), null);
-    global::DripSharp.Testing.JavaAssertions.Null(spaceCharMetric.GetW0(), null);
-    global::DripSharp.Testing.JavaAssertions.Null(spaceCharMetric.GetW1(), null);
-    global::DripSharp.Testing.JavaAssertions.Null(spaceCharMetric.GetVv(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(spaceCharMetric.W, null);
+    global::DripSharp.Testing.JavaAssertions.Null(spaceCharMetric.W0, null);
+    global::DripSharp.Testing.JavaAssertions.Null(spaceCharMetric.W1, null);
+    global::DripSharp.Testing.JavaAssertions.Null(spaceCharMetric.Vv, null);
     global::DripSharp.Runtime.JavaOptional<global::DripSharp.PdfCarton.Fonts.Afm.CharMetric> ring
       = global::DripSharp.Runtime.JavaCompat.FindFirstOptional(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(charMetrics),
-      (c) => global::DripSharp.Runtime.JavaCompat.Equals("ring", c.GetName())));
+      (c) => global::DripSharp.Runtime.JavaCompat.Equals("ring", c.Name)));
     global::DripSharp.Testing.JavaAssertions.True(ring.IsPresent(), null);
     global::DripSharp.PdfCarton.Fonts.Afm.CharMetric ringCharMetric = ring.Get();
-    global::DripSharp.Testing.JavaAssertions.Equal(333.0F, ringCharMetric.GetWx(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(202, ringCharMetric.GetCharacterCode(), null);
-    this.CheckBBox(ringCharMetric.GetBoundingBox(), (float)(75), (float)(572), (float)(259),
+    global::DripSharp.Testing.JavaAssertions.Equal(333.0F, ringCharMetric.Wx, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(202, ringCharMetric.CharacterCode, null);
+    this.CheckBBox(ringCharMetric.BoundingBox, (float)(75), (float)(572), (float)(259),
       (float)(756));
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(ringCharMetric.GetLigatures()),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(ringCharMetric.Ligatures),
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(ringCharMetric.GetW(), null);
-    global::DripSharp.Testing.JavaAssertions.Null(ringCharMetric.GetW0(), null);
-    global::DripSharp.Testing.JavaAssertions.Null(ringCharMetric.GetW1(), null);
-    global::DripSharp.Testing.JavaAssertions.Null(ringCharMetric.GetVv(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(ringCharMetric.W, null);
+    global::DripSharp.Testing.JavaAssertions.Null(ringCharMetric.W0, null);
+    global::DripSharp.Testing.JavaAssertions.Null(ringCharMetric.W1, null);
+    global::DripSharp.Testing.JavaAssertions.Null(ringCharMetric.Vv, null);
   }
 
   private void CheckHelveticaFontMetrics(global::DripSharp.PdfCarton.Fonts.Afm.FontMetrics fontMetrics) {
-    global::DripSharp.Testing.JavaAssertions.Equal(4.1F, fontMetrics.GetAFMVersion(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal("Helvetica", fontMetrics.GetFontName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Helvetica", fontMetrics.GetFullName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Helvetica", fontMetrics.GetFamilyName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Medium", fontMetrics.GetWeight(), null);
-    this.CheckBBox(fontMetrics.GetFontBBox(), -166.0F, -225.0F, 1000.0F, 931.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal("002.000", fontMetrics.GetFontVersion(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(4.1F, fontMetrics.AFMVersion, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal("Helvetica", fontMetrics.FontName, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Helvetica", fontMetrics.FullName, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Helvetica", fontMetrics.FamilyName, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Medium", fontMetrics.Weight, null);
+    this.CheckBBox(fontMetrics.FontBBox, -166.0F, -225.0F, 1000.0F, 931.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal("002.000", fontMetrics.FontVersion, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries.",
-      fontMetrics.GetNotice(), null);
+      fontMetrics.Notice, null);
     global::DripSharp.Testing.JavaAssertions.Equal("AdobeStandardEncoding",
-      fontMetrics.GetEncodingScheme(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, fontMetrics.GetMappingScheme(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, fontMetrics.GetEscChar(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("ExtendedRoman", fontMetrics.GetCharacterSet(),
+      fontMetrics.EncodingScheme, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, fontMetrics.MappingScheme, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, fontMetrics.EscChar, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("ExtendedRoman", fontMetrics.CharacterSet,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, fontMetrics.GetCharacters(), null);
-    global::DripSharp.Testing.JavaAssertions.True(fontMetrics.GetIsBaseFont(), null);
-    global::DripSharp.Testing.JavaAssertions.Null(fontMetrics.GetVVector(), null);
-    global::DripSharp.Testing.JavaAssertions.False(fontMetrics.GetIsFixedV(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(718.0F, fontMetrics.GetCapHeight(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(523.0F, fontMetrics.GetXHeight(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(718.0F, fontMetrics.GetAscender(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(-207.0F, fontMetrics.GetDescender(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(76.0F, fontMetrics.GetStandardHorizontalWidth(),
+    global::DripSharp.Testing.JavaAssertions.Equal(0, fontMetrics.Characters, null);
+    global::DripSharp.Testing.JavaAssertions.True(fontMetrics.IsBaseFont, null);
+    global::DripSharp.Testing.JavaAssertions.Null(fontMetrics.VVector, null);
+    global::DripSharp.Testing.JavaAssertions.False(fontMetrics.IsFixedV, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(718.0F, fontMetrics.CapHeight, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(523.0F, fontMetrics.XHeight, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(718.0F, fontMetrics.Ascender, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(-207.0F, fontMetrics.Descender, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(76.0F, fontMetrics.StandardHorizontalWidth,
       null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(88.0F, fontMetrics.GetStandardVerticalWidth(),
+    global::DripSharp.Testing.JavaAssertions.Equal(88.0F, fontMetrics.StandardVerticalWidth,
       null, 0.0F);
-    global::System.Collections.Generic.IList<string> comments = fontMetrics.GetComments();
+    global::System.Collections.Generic.IList<string> comments = fontMetrics.Comments;
     global::DripSharp.Testing.JavaAssertions.Equal(4,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(comments), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
       global::DripSharp.Runtime.JavaCompat.ListGet(comments, 0), null);
     global::DripSharp.Testing.JavaAssertions.Equal("UniqueID 43054",
       global::DripSharp.Runtime.JavaCompat.ListGet(comments, 2), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(-100.0F, fontMetrics.GetUnderlinePosition(),
+    global::DripSharp.Testing.JavaAssertions.Equal(-100.0F, fontMetrics.UnderlinePosition,
       null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(50.0F, fontMetrics.GetUnderlineThickness(), null,
+    global::DripSharp.Testing.JavaAssertions.Equal(50.0F, fontMetrics.UnderlineThickness, null,
       0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, fontMetrics.GetItalicAngle(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Null(fontMetrics.GetCharWidth(), null);
-    global::DripSharp.Testing.JavaAssertions.False(fontMetrics.GetIsFixedPitch(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, fontMetrics.ItalicAngle, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Null(fontMetrics.CharWidth, null);
+    global::DripSharp.Testing.JavaAssertions.False(fontMetrics.IsFixedPitch, null);
   }
 
   private void CheckBBox(global::DripSharp.PdfCarton.Fonts.Util.BoundingBox bBox, float lowerX,
     float lowerY, float upperX, float upperY) {
     global::DripSharp.Testing.JavaAssertions.NotNull(bBox, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(lowerX, bBox.GetLowerLeftX(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(lowerY, bBox.GetLowerLeftY(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(upperX, bBox.GetUpperRightX(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(upperY, bBox.GetUpperRightY(), null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(lowerX, bBox.LowerLeftX, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(lowerY, bBox.LowerLeftY, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(upperX, bBox.UpperRightX, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(upperY, bBox.UpperRightY, null, 0.0F);
   }
 
   private void CheckKernPair(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> kernPairs,
     string firstKernChar, string secondKernChar, float x, float y) {
     global::DripSharp.Runtime.JavaOptional<global::DripSharp.PdfCarton.Fonts.Afm.KernPair> kernPair
       = global::DripSharp.Runtime.JavaCompat.FindFirstOptional(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(kernPairs),
-      (k) => global::DripSharp.Runtime.JavaCompat.Equals(firstKernChar, k.GetFirstKernCharacter())),
+      (k) => global::DripSharp.Runtime.JavaCompat.Equals(firstKernChar, k.FirstKernCharacter)),
       (k) => global::DripSharp.Runtime.JavaCompat.Equals(secondKernChar,
-      k.GetSecondKernCharacter())));
+      k.SecondKernCharacter)));
     global::DripSharp.Testing.JavaAssertions.True(kernPair.IsPresent(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(x, kernPair.Get().GetX(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(y, kernPair.Get().GetY(), null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(x, kernPair.Get().X, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(y, kernPair.Get().Y, null, 0.0F);
   }
 
   [Xunit.Fact]

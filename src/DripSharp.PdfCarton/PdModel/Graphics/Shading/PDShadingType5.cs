@@ -15,18 +15,13 @@ public class PDShadingType5
 
   }
 
-  public override int GetShadingType() {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.ShadingType5;
-  }
+  public override int ShadingType => global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.ShadingType5;
 
-  public virtual int GetVerticesPerRow() {
-    return this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.VerticesPerRow,
-      unchecked(-1));
-  }
-
-  public virtual void SetVerticesPerRow(int verticesPerRow) {
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.VerticesPerRow,
-      verticesPerRow);
+  public virtual int VerticesPerRow {
+    get => this.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.VerticesPerRow,
+        unchecked(-1));
+    set => this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.VerticesPerRow,
+        value);
   }
 
   public override global::DripSharp.PdfCarton.Drawing.IPaint ToPaint(global::DripSharp.PdfCarton.Util.Matrix matrix) {
@@ -35,21 +30,21 @@ public class PDShadingType5
 
   internal override global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle> CollectTriangles(global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.COSObject;
     if (!((dict is global::DripSharp.PdfCarton.Cos.COSStream))) {
       return global::System.Array.Empty<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle>();
     }
     global::DripSharp.PdfCarton.PdModel.Common.PDRange rangeX = this.GetDecodeForParameter(0);
     global::DripSharp.PdfCarton.PdModel.Common.PDRange rangeY = this.GetDecodeForParameter(1);
     if (((((rangeX == default!) || (rangeY == default!))
-      || (global::DripSharp.Runtime.JavaCompat.CompareFloat(rangeX.GetMin(), rangeX.GetMax()) == 0))
-      || (global::DripSharp.Runtime.JavaCompat.CompareFloat(rangeY.GetMin(), rangeY.GetMax())
+      || (global::DripSharp.Runtime.JavaCompat.CompareFloat(rangeX.Min, rangeX.Max) == 0))
+      || (global::DripSharp.Runtime.JavaCompat.CompareFloat(rangeY.Min, rangeY.Max)
       == 0))) {
       return global::System.Array.Empty<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadedTriangle>();
     }
-    int numPerRow = this.GetVerticesPerRow();
+    int numPerRow = this.VerticesPerRow;
     global::DripSharp.PdfCarton.PdModel.Common.PDRange[] colRange
-      = new global::DripSharp.PdfCarton.PdModel.Common.PDRange[this.GetNumberOfColorComponents()];
+      = new global::DripSharp.PdfCarton.PdModel.Common.PDRange[this.NumberOfColorComponents];
     for (int i__105_18 = 0; (i__105_18 < colRange.Length); ++i__105_18) {
       colRange[i__105_18] = this.GetDecodeForParameter(unchecked((2 + i__105_18)));
       if ((colRange[i__105_18] == default!)) {
@@ -60,10 +55,10 @@ public class PDShadingType5
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Vertex>();
     long maxSrcCoord
       = unchecked((unchecked((long)(global::DripSharp.Runtime.JavaCompat.NumberLongValue(global::System.Math.Pow((double)(2),
-      (double)(this.GetBitsPerCoordinate()))))) - 1));
+      (double)(this.BitsPerCoordinate))))) - 1));
     long maxSrcColor
       = unchecked((unchecked((long)(global::DripSharp.Runtime.JavaCompat.NumberLongValue(global::System.Math.Pow((double)(2),
-      (double)(this.GetBitsPerComponent()))))) - 1)); {
+      (double)(this.BitsPerComponent))))) - 1)); {
       global::System.IO.Stream imageStream
         = ((global::DripSharp.PdfCarton.Cos.COSStream)(dict!)).CreateInputStream();
       global::System.Exception __dripsharpPrimary_118_26_0 = null!;

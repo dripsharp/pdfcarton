@@ -31,9 +31,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
     this.ConvertType1ToType2(sequence);
   }
 
-  public virtual int GetGID() {
-    return this.gid;
-  }
+  public virtual int GID => this.gid;
 
   private void ConvertType1ToType2(global::System.Collections.Generic.IList<object> sequence) {
     this.pathCount = 0;
@@ -86,8 +84,8 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
 
   private global::System.Collections.Generic.IList<global::System.IConvertible> ConvertType2Command(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command) {
-    global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord type2KeyWord
-      = command.GetType2KeyWord();
+    global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord type2KeyWord
+      = command.Type2KeyWord;
     if ((type2KeyWord == default!)) {
       this.AddCommand(numbers, command);
       return global::System.Array.Empty<global::System.IConvertible>();
@@ -103,9 +101,9 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
           (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers),
           2) != 0));
         this.ExpandStemHints(numbers, ((type2KeyWord
-          == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hstem)
+          == global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.Hstem)
           || (type2KeyWord
-          == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hstemhm)));
+          == global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.Hstemhm)));
         break;
       case 39:
       case 2:
@@ -121,7 +119,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
       case 4:
       case 5:
         this.AddAlternatingLine(numbers, (type2KeyWord
-          == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hlineto));
+          == global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.Hlineto));
         break;
       case 6:
         this.AddCommandList(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString.Split<global::System.IConvertible>(numbers,
@@ -149,7 +147,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
       case 48:
       case 47:
         this.AddAlternatingCurve(numbers, (type2KeyWord
-          == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hvcurveto));
+          == global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.Hvcurveto));
         break;
       case 30:
         if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) >= 7)) {
@@ -252,7 +250,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
       case 44:
       case 43:
         this.AddCurve(numbers, (type2KeyWord
-          == global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type2KeyWord.Hhcurveto));
+          == global::DripSharp.PdfCarton.Fonts.Cff.Type2KeyWord.Hhcurveto));
         break;
       default:
         this.AddCommand(numbers, command);
@@ -263,7 +261,7 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
 
   private global::System.Collections.Generic.IList<global::System.IConvertible> ClearStack(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     bool flag) {
-    if (this.IsSequenceEmpty()) {
+    if (this.IsSequenceEmpty) {
       if (flag) {
         this.AddCommand(global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>(0,
           (global::System.Convert.ToSingle(global::DripSharp.Runtime.JavaCompat.ListGet(numbers,
@@ -291,10 +289,10 @@ public class Type2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Type1CharSt
 
   private void CloseCharString2Path() {
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command = ((this.pathCount > 0)
-      ? (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(this.GetLastSequenceEntry()!))
+      ? (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)((global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(this.LastSequenceEntry!))
       : (global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand)(default!));
-    if (((command != default!) && (command.GetType1KeyWord()
-      != global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord.Closepath))) {
+    if (((command != default!) && (command.Type1KeyWord
+      != global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord.Closepath))) {
       this.AddCommand(global::System.Array.Empty<global::System.IConvertible>(),
         global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.CommandClosepath);
     }

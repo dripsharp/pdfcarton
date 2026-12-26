@@ -17,10 +17,10 @@ public class GsubWorkerForGujaratiTest {
         global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForGujaratiTest.LOHIT_GUJARATI_TTF)));
       global::System.Exception __dripsharpPrimary_55_27_0 = null!;
       try {
-        this.cmapLookup = ttf.GetUnicodeCmapLookup();
+        this.cmapLookup = ttf.UnicodeCmapLookup;
         this.gsubWorkerForGujarati
           = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerFactory().GetGsubWorker(this.cmapLookup,
-          ttf.GetGsubData());
+          ttf.GsubData);
       } catch (global::System.Exception __dripsharpCaught_55_27_0) {
         __dripsharpPrimary_55_27_0 = __dripsharpCaught_55_27_0;
         throw;

@@ -22,11 +22,7 @@ public abstract class LookupSubTable {
 
   public abstract int DoSubstitution(int gid, int coverageIndex);
 
-  public virtual int GetSubstFormat() {
-    return this.substFormat;
-  }
+  public virtual int SubstFormat => this.substFormat;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.CoverageTable GetCoverageTable() {
-    return this.coverageTable;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.CoverageTable CoverageTable => this.coverageTable;
 }

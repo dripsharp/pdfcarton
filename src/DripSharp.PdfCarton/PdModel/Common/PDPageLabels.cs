@@ -20,7 +20,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     this.doc = document;
     global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange defaultRange
       = new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange();
-    defaultRange.SetStyle(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.StyleDecimal);
+    defaultRange.Style = global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange.StyleDecimal;
     global::DripSharp.Runtime.JavaCompat.MapPut(this.labels, 0, defaultRange);
   }
 
@@ -39,18 +39,18 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
   private void FindLabels(global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode node,
     global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSBase> visited) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    if (!visited.Add(node.GetCOSObject())) {
+    if (!visited.Add(node.COSObject)) {
       return;
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> kids
-      = node.GetKids();
+      = node.Kids;
     if ((kids != default!)) {
       foreach (global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode kid in kids) {
         this.FindLabels(kid, visited);
       }
     } else {
       global::System.Collections.Generic.IDictionary<int,
-        global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> numbers = node.GetNumbers();
+        global::DripSharp.PdfCarton.PdModel.Common.COSObjectable> numbers = node.Numbers;
       if ((numbers != default!)) {
         global::DripSharp.Runtime.JavaCompat.ForEach(numbers, (key, pageLabelRange) => {
             if ((key >= 0)) {
@@ -62,9 +62,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     }
   }
 
-  public virtual int GetPageRangeCount() {
-    return global::DripSharp.Runtime.JavaCompat.MapCount(this.labels);
-  }
+  public virtual int PageRangeCount => global::DripSharp.Runtime.JavaCompat.MapCount(this.labels);
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange GetPageLabelRange(int startPage) {
     return global::DripSharp.Runtime.JavaCompat.MapGet(this.labels, startPage);
@@ -78,21 +76,23 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     global::DripSharp.Runtime.JavaCompat.MapPut(this.labels, startPage, item);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    global::DripSharp.PdfCarton.Cos.COSArray arr = new global::DripSharp.PdfCarton.Cos.COSArray();
-    global::DripSharp.Runtime.JavaCompat.ForEach(this.labels, (key, value) => {
-        arr.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(key)));
-        arr.Add(value);
-      });
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Nums, arr);
-    return dict;
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSObject {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray arr = new global::DripSharp.PdfCarton.Cos.COSArray();
+      global::DripSharp.Runtime.JavaCompat.ForEach(this.labels, (key, value) => {
+          arr.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(key)));
+          arr.Add(value);
+        });
+      global::DripSharp.PdfCarton.Cos.COSDictionary dict
+        = new global::DripSharp.PdfCarton.Cos.COSDictionary();
+      dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Nums, arr);
+      return dict;
+    }
   }
 
   public virtual global::System.Collections.Generic.IDictionary<string,
     int> GetPageIndicesByLabels() {
-    int numberOfPages = this.doc.GetNumberOfPages();
+    int numberOfPages = this.doc.NumberOfPages;
     global::System.Collections.Generic.IDictionary<string, int> labelMap
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, int>();
     this.ComputeLabels(new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.__LabelHandlerFunctionalAdapter((pageIndex,
@@ -102,7 +102,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
   }
 
   public virtual string[] GetLabelsByPageIndices() {
-    int numberOfPages = this.doc.GetNumberOfPages();
+    int numberOfPages = this.doc.NumberOfPages;
     string[] map = new string[numberOfPages];
     this.ComputeLabels(new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.__LabelHandlerFunctionalAdapter((pageIndex,
       label) => {
@@ -113,9 +113,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     return map;
   }
 
-  public virtual global::System.Collections.Generic.SortedSet<int> GetPageIndices() {
-    return new global::System.Collections.Generic.SortedSet<int>(global::DripSharp.Runtime.JavaCompat.MapKeySet(this.labels));
-  }
+  public virtual global::System.Collections.Generic.SortedSet<int> PageIndices => new global::System.Collections.Generic.SortedSet<int>(global::DripSharp.Runtime.JavaCompat.MapKeySet(this.labels));
 
   internal interface LabelHandler {
     public void NewLabel(int pageIndex, string label);
@@ -139,20 +137,20 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.Runtime.JavaMapEntry<int,
       global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange>> iterator
       = global::DripSharp.Runtime.JavaCompat.Iterator(global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.labels));
-    if (!iterator.HasNext()) {
+    if (!iterator.HasNext) {
       return;
     }
     int pageIndex = 0;
     global::DripSharp.Runtime.JavaMapEntry<int,
       global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange> lastEntry = iterator.Next()!;
-    while (iterator.HasNext()) {
+    while (iterator.HasNext) {
       global::DripSharp.Runtime.JavaMapEntry<int,
         global::DripSharp.PdfCarton.PdModel.Common.PDPageLabelRange> entry = iterator.Next()!;
       int numPages = unchecked((entry.Key - lastEntry.Key));
       global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator gen__271_28
         = new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator(lastEntry.Value,
         numPages);
-      while (((pageIndex < numberOfPages) && gen__271_28.HasNext())) {
+      while (((pageIndex < numberOfPages) && gen__271_28.HasNext)) {
         handler.NewLabel(pageIndex, gen__271_28.Next());
         pageIndex++;
       }
@@ -161,7 +159,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator gen__280_24
       = new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator(lastEntry.Value,
       unchecked((numberOfPages - lastEntry.Key)));
-    while (((pageIndex < numberOfPages) && gen__280_24.HasNext())) {
+    while (((pageIndex < numberOfPages) && gen__280_24.HasNext)) {
       handler.NewLabel(pageIndex, gen__280_24.Next());
       pageIndex++;
     }
@@ -181,16 +179,14 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
       this.currentPage = 0;
     }
 
-    public virtual bool HasNext() {
-      return (this.currentPage < this.numPages);
-    }
+    public virtual bool HasNext => (this.currentPage < this.numPages);
 
     public virtual string Next() {
-      if (!(this.HasNext())) {
+      if (!(this.HasNext)) {
         throw new global::System.InvalidOperationException();
       }
       global::System.Text.StringBuilder buf = new global::System.Text.StringBuilder();
-      string label = this.labelInfo.GetPrefix();
+      string label = this.labelInfo.Prefix;
       if ((label != default!)) {
         int index = global::DripSharp.Runtime.JavaCompat.StringIndexOf(label, 0);
         if ((index > unchecked(-1))) {
@@ -198,9 +194,9 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
         }
         buf.Append(label);
       }
-      string style = this.labelInfo.GetStyle();
+      string style = this.labelInfo.Style;
       if ((style != default!)) {
-        buf.Append(this.GetNumber(unchecked((this.labelInfo.GetStart() + this.currentPage)),
+        buf.Append(this.GetNumber(unchecked((this.labelInfo.Start + this.currentPage)),
           style));
       }
       this.currentPage++;

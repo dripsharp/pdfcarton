@@ -17,10 +17,10 @@ public class TestCMapSubtable {
       = new global::DripSharp.PdfCarton.Fonts.Ttf.OTFParser(false);
     global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont otf
       = otfParser.Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(fontFile));
-    global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup unicodeCmapLookup = otf.GetUnicodeCmapLookup();
+    global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup unicodeCmapLookup = otf.UnicodeCmapLookup;
     global::System.Collections.Generic.IList<int> charCodes = unicodeCmapLookup.GetCharCodes(gid);
     global::DripSharp.Testing.JavaAssertions.Equal(expectedCharCodes, charCodes, null);
-    global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable cmapTable = otf.GetCmap();
+    global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable cmapTable = otf.Cmap;
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable unicodeFullCmapTable
       = cmapTable.GetSubtable(global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable.PlatformUnicode,
       global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable.EncodingUnicode20Full);
@@ -43,12 +43,12 @@ public class TestCMapSubtable {
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
       = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(ipaFont));
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup unicodeCmapLookup1
-      = ttf.GetUnicodeCmapLookup();
+      = ttf.UnicodeCmapLookup;
     int hgid1 = unicodeCmapLookup1.GetGlyphId((int)('\u300C'));
     int hgid2 = unicodeCmapLookup1.GetGlyphId((int)('\u300D'));
     ttf.EnableVerticalSubstitutions();
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup unicodeCmapLookup2
-      = ttf.GetUnicodeCmapLookup();
+      = ttf.UnicodeCmapLookup;
     int vgid1 = unicodeCmapLookup2.GetGlyphId((int)('\u300C'));
     int vgid2 = unicodeCmapLookup2.GetGlyphId((int)('\u300D'));
     global::DripSharp.Testing.JavaAssertions.Equal(441, hgid1, null);

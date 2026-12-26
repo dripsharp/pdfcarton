@@ -25,7 +25,7 @@ public class XMPMetaDataTest {
       "SeqContainer"), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "Value2"));
     tmp.AddUnqualifiedSequenceValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "SeqContainer"), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "Value3"));
-    tmp.AddProperty(metadata.GetTypeMapping().CreateText((string)default!,
+    tmp.AddProperty(metadata.TypeMapping.CreateText((string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "test"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "simpleProperty"),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "YEP")));
@@ -51,7 +51,7 @@ public class XMPMetaDataTest {
     global::DripSharp.Testing.JavaAssertions.Null(metadata.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       "THIS URI NOT EXISTS !")), null);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> vals
-      = metadata.GetAllSchemas();
+      = metadata.AllSchemas;
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(vals,
       tmp), null);
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(vals,
@@ -84,10 +84,10 @@ public class XMPMetaDataTest {
       xpacketBegin), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", xpacketId),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", xpacketBytes),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", xpacketEncoding));
-    global::DripSharp.Testing.JavaAssertions.Equal(xpacketBegin, metadata.GetXpacketBegin(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(xpacketId, metadata.GetXpacketId(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(xpacketBytes, metadata.GetXpacketBytes(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(xpacketEncoding, metadata.GetXpacketEncoding(),
+    global::DripSharp.Testing.JavaAssertions.Equal(xpacketBegin, metadata.XpacketBegin, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(xpacketId, metadata.XpacketId, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(xpacketBytes, metadata.XpacketBytes, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(xpacketEncoding, metadata.XpacketEncoding,
       null);
   }
 
@@ -124,19 +124,19 @@ public class XMPMetaDataTest {
       "<?xpacket end=\"w\"?>");
     global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser xmpParser
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-    xmpParser.SetStrictParsing(false);
+    xmpParser.IsStrictParsing = false;
     global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp
       = xmpParser.Parse(global::DripSharp.Runtime.JavaCompat.StringGetBytes(xmpmeta,
       global::DripSharp.Runtime.JavaStandardCharsets.UTF8));
-    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema basicSchema = xmp.GetXMPBasicSchema();
-    global::System.DateTimeOffset? createDate1 = basicSchema.GetCreateDate();
-    basicSchema.SetCreateDate(global::System.DateTimeOffset.Now);
-    global::System.DateTimeOffset? createDate2 = basicSchema.GetCreateDate();
+    global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema basicSchema = xmp.XMPBasicSchema;
+    global::System.DateTimeOffset? createDate1 = basicSchema.CreateDate;
+    basicSchema.CreateDate = global::System.DateTimeOffset.Now;
+    global::System.DateTimeOffset? createDate2 = basicSchema.CreateDate;
     global::DripSharp.Testing.JavaAssertions.NotEqual(createDate1, createDate2,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "CreateDate has not been set"));
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dublinCoreSchema
-      = xmp.GetDublinCoreSchema();
-    global::System.Collections.Generic.IList<string> subjects = dublinCoreSchema.GetSubjects();
+      = xmp.DublinCoreSchema;
+    global::System.Collections.Generic.IList<string> subjects = dublinCoreSchema.Subjects;
     global::DripSharp.Testing.JavaAssertions.Equal(4,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(subjects), null);
   }

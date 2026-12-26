@@ -18,7 +18,7 @@ public class UriAction : global::DripSharp.PdfCarton.Preflight.Actions.AbstractA
 
   protected internal override bool InnerValid() {
     global::DripSharp.PdfCarton.Cos.COSBase uri
-      = this.ActionDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Uri);
+      = this.actionDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Uri);
     if ((uri == default!)) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey,
         "URI entry is mandatory for the UriAction"));

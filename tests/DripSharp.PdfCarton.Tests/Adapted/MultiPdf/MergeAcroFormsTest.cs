@@ -25,61 +25,55 @@ public class MergeAcroFormsTest {
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAcroFormsTest.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBoxLegacyMerge-SameMerged.pdf"));
-    merger.SetDestinationFileName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(pdfOutput)));
+    merger.DestinationFileName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(pdfOutput));
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(pdfOutput),
-      merger.GetDestinationFileName(), null);
-    global::DripSharp.Runtime.JavaFileBridge.Call(merger, "AddSource",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)toBeMerged });
+      merger.DestinationFileName, null);
+    merger.AddSource(toBeMerged);
     merger.AddSource(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(toBeMerged)));
     merger.MergeDocuments((global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction)default!);
-    merger.SetAcroFormMergeMode(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.AcroFormMergeMode.PdfboxLegacyMode);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.AcroFormMergeMode.PdfboxLegacyMode,
-      merger.GetAcroFormMergeMode(), null); {
+    merger.AcroFormMergeMode = global::DripSharp.PdfCarton.MultiPdf.AcroFormMergeMode.PdfboxLegacyMode;
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.MultiPdf.AcroFormMergeMode.PdfboxLegacyMode,
+      merger.AcroFormMergeMode, null); {
       global::DripSharp.PdfCarton.PdModel.PDDocument compliantDocument
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAcroFormsTest.IN_DIR,
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAcroFormsTest.IN_DIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "PDFBoxLegacyMerge-SameMerged.pdf")) });
+          "PDFBoxLegacyMerge-SameMerged.pdf")));
       global::System.Exception __dripsharpPrimary_75_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocument toBeCompared
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-          "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAcroFormsTest.OUT_DIR,
+          = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAcroFormsTest.OUT_DIR,
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "PDFBoxLegacyMerge-SameMerged.pdf")) });
+            "PDFBoxLegacyMerge-SameMerged.pdf")));
         global::System.Exception __dripsharpPrimary_77_28_0 = null!;
         try {
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm compliantAcroForm
-            = compliantDocument.GetDocumentCatalog().GetAcroForm();
+            = compliantDocument.DocumentCatalog.AcroForm;
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm toBeComparedAcroForm
-            = toBeCompared.GetDocumentCatalog().GetAcroForm();
-          global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.CollectionCount(compliantAcroForm.GetFields()),
-            global::DripSharp.Runtime.JavaCompat.CollectionCount(toBeComparedAcroForm.GetFields()),
+            = toBeCompared.DocumentCatalog.AcroForm;
+          global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.CollectionCount(compliantAcroForm.Fields),
+            global::DripSharp.Runtime.JavaCompat.CollectionCount(toBeComparedAcroForm.Fields),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "There shall be the same number of root fields"));
-          foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField compliantField__87_26 in compliantAcroForm.GetFieldTree()) {
+          foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField compliantField__87_26 in compliantAcroForm.FieldTree) {
             global::DripSharp.Testing.JavaAssertions.NotNull(toBeComparedAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              compliantField__87_26.GetFullyQualifiedName())),
+              compliantField__87_26.FullyQualifiedName)),
               global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               "There shall be a field with the same FQN"));
             global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField toBeComparedField__91_25
               = toBeComparedAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              compliantField__87_26.GetFullyQualifiedName()));
+              compliantField__87_26.FullyQualifiedName));
             this.CompareFieldProperties(compliantField__87_26, toBeComparedField__91_25);
           }
-          foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField toBeComparedField__95_26 in toBeComparedAcroForm.GetFieldTree()) {
+          foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField toBeComparedField__95_26 in toBeComparedAcroForm.FieldTree) {
             global::DripSharp.Testing.JavaAssertions.NotNull(compliantAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              toBeComparedField__95_26.GetFullyQualifiedName())),
+              toBeComparedField__95_26.FullyQualifiedName)),
               global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
               "There shall be a field with the same FQN"));
             global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField compliantField__99_25
               = compliantAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              toBeComparedField__95_26.GetFullyQualifiedName()));
+              toBeComparedField__95_26.FullyQualifiedName));
             this.CompareFieldProperties(toBeComparedField__95_26, compliantField__99_25);
           }
         } catch (global::System.Exception __dripsharpCaught_77_28_0) {
@@ -103,9 +97,9 @@ public class MergeAcroFormsTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField toBeComapredField) {
     string[] keys = new string[] { "FT", "T", "TU", "TM", "Ff", "V", "DV", "Opts", "TI", "I",
       "Rect", "DA" };
-    global::DripSharp.PdfCarton.Cos.COSDictionary sourceFieldCos = sourceField.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary sourceFieldCos = sourceField.COSObject;
     global::DripSharp.PdfCarton.Cos.COSDictionary toBeComparedCos
-      = toBeComapredField.GetCOSObject();
+      = toBeComapredField.COSObject;
     foreach (string key in keys) {
       global::DripSharp.PdfCarton.Cos.COSBase sourceBase
         = sourceFieldCos.GetDictionaryObject(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -138,36 +132,30 @@ public class MergeAcroFormsTest {
     global::DripSharp.Runtime.JavaFile pdfOutput
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAcroFormsTest.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-1031.pdf"));
-    merger.SetDestinationFileName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(pdfOutput)));
-    global::DripSharp.Runtime.JavaFileBridge.Call(merger, "AddSource",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)f1 });
-    global::DripSharp.Runtime.JavaFileBridge.Call(merger, "AddSource",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)f2 });
+    merger.DestinationFileName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(pdfOutput));
+    merger.AddSource(f1);
+    merger.AddSource(f2);
     merger.MergeDocuments((global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction)default!);
     {
       global::DripSharp.PdfCarton.PdModel.PDDocument mergedPDF
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)pdfOutput });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfOutput);
       global::System.Exception __dripsharpPrimary_154_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(2, mergedPDF.GetNumberOfPages(),
+        global::DripSharp.Testing.JavaAssertions.Equal(2, mergedPDF.NumberOfPages,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "There shall be 2 pages"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(mergedPDF.GetPage(0).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Annots),
+        global::DripSharp.Testing.JavaAssertions.NotNull(mergedPDF.GetPage(0).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Annots),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be an /Annots entry for the first page"));
         global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(mergedPDF.GetPage(0).GetAnnotations()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(mergedPDF.GetPage(0).Annotations),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be 1 annotation for the first page"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(mergedPDF.GetPage(1).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Annots),
+        global::DripSharp.Testing.JavaAssertions.NotNull(mergedPDF.GetPage(1).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Annots),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be an /Annots entry for the second page"));
         global::DripSharp.Testing.JavaAssertions.Equal(1,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(mergedPDF.GetPage(0).GetAnnotations()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(mergedPDF.GetPage(0).Annotations),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be 1 annotation for the second page"));
       } catch (global::System.Exception __dripsharpCaught_154_25_0) {
@@ -191,41 +179,35 @@ public class MergeAcroFormsTest {
     global::DripSharp.Runtime.JavaFile pdfOutput
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.MultiPdf.MergeAcroFormsTest.OUT_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-1100.pdf"));
-    merger.SetDestinationFileName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(pdfOutput)));
-    global::DripSharp.Runtime.JavaFileBridge.Call(merger, "AddSource",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)file1 });
-    global::DripSharp.Runtime.JavaFileBridge.Call(merger, "AddSource",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)file2 });
+    merger.DestinationFileName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(pdfOutput));
+    merger.AddSource(file1);
+    merger.AddSource(file2);
     merger.MergeDocuments((global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction)default!);
     {
       global::DripSharp.PdfCarton.PdModel.PDDocument mergedPDF
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)pdfOutput });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfOutput);
       global::System.Exception __dripsharpPrimary_189_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(2, mergedPDF.GetNumberOfPages(),
+        global::DripSharp.Testing.JavaAssertions.Equal(2, mergedPDF.NumberOfPages,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "There shall be 2 pages"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = mergedPDF.GetDocumentCatalog().GetAcroForm();
+          = mergedPDF.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField formField
           = acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Testfeld"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(formField.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ap),
+        global::DripSharp.Testing.JavaAssertions.NotNull(formField.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ap),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be an /AP entry for the field"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(formField.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
+        global::DripSharp.Testing.JavaAssertions.NotNull(formField.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be a /V entry for the field"));
         formField = acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Testfeld2"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(formField.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ap),
+        global::DripSharp.Testing.JavaAssertions.NotNull(formField.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ap),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be an /AP entry for the field"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(formField.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
+        global::DripSharp.Testing.JavaAssertions.NotNull(formField.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be a /V entry for the field"));
       } catch (global::System.Exception __dripsharpCaught_189_25_0) {

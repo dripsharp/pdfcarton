@@ -22,55 +22,47 @@ public class FDFCatalog : global::DripSharp.PdfCarton.PdModel.Common.COSObjectab
   public FDFCatalog(global::System.Xml.XmlElement element) : this() {
     global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary fdfDict
       = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary(element);
-    this.SetFDF(fdfDict);
+    this.FDF = fdfDict;
   }
 
   public virtual void WriteXML(global::System.IO.TextWriter output) {
-    global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary fdf = this.GetFDF();
+    global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary fdf = this.FDF;
     fdf.WriteXML(output);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.catalog;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.catalog;
+
+  public virtual string Version {
+    get => this.catalog.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Version);
+    set => this.catalog.SetName(global::DripSharp.PdfCarton.Cos.COSName.Version, value);
   }
 
-  public virtual string GetVersion() {
-    return this.catalog.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Version);
-  }
-
-  public virtual void SetVersion(string version) {
-    this.catalog.SetName(global::DripSharp.PdfCarton.Cos.COSName.Version, version);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary GetFDF() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary fdf
-      = this.catalog.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Fdf);
-    global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary retval;
-    if ((fdf != default!)) {
-      retval = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary(fdf);
-    } else {
-      retval = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary();
-      this.SetFDF(retval);
+  public virtual global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary FDF {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary fdf
+        = this.catalog.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Fdf);
+      global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary retval;
+      if ((fdf != default!)) {
+        retval = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary(fdf);
+      } else {
+        retval = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary();
+        this.FDF = retval;
+      }
+      return retval;
     }
-    return retval;
+    set => this.catalog.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Fdf, value);
   }
 
-  public void SetFDF(global::DripSharp.PdfCarton.PdModel.Fdf.FDFDictionary fdf) {
-    this.catalog.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Fdf, fdf);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature Signature {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary sig
+        = this.catalog.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Sig);
+      return ((sig != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature(sig)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature)(default!));
+    }
+    set => this.catalog.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Sig, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature GetSignature() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary sig
-      = this.catalog.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Sig);
-    return ((sig != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature(sig)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature)(default!));
-  }
-
-  public virtual void SetSignature(global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature sig) {
-    this.catalog.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Sig, sig);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

@@ -26,12 +26,10 @@ public class SetTextRise : global::DripSharp.PdfCarton.ContentStream.Operators.O
     }
     global::DripSharp.PdfCarton.Cos.COSNumber rise
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-    this.GetContext().GetGraphicsState().GetTextState().SetRise(rise.FloatValue());
+    this.Context.GraphicsState.TextState.Rise = rise.FloatValue();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextRise;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextRise;
 
   static SetTextRise() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

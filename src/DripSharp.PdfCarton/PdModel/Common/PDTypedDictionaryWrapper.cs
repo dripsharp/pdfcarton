@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.PdModel.Common;
 public class PDTypedDictionaryWrapper
 : global::DripSharp.PdfCarton.PdModel.Common.PDDictionaryWrapper {
   public PDTypedDictionaryWrapper(string type) : base() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Type, type);
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type, type);
   }
 
   public PDTypedDictionaryWrapper(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary)
@@ -19,9 +19,7 @@ public class PDTypedDictionaryWrapper
 
   }
 
-  public new virtual string GetType() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type);
-  }
+  public virtual string Type => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type);
 
   static PDTypedDictionaryWrapper() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Common.PDDictionaryWrapper).TypeHandle);

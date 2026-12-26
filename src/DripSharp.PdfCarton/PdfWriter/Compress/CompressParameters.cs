@@ -29,13 +29,9 @@ public class CompressParameters {
     this.objectStreamSize = objectStreamSize;
   }
 
-  public virtual int GetObjectStreamSize() {
-    return this.objectStreamSize;
-  }
+  public virtual int ObjectStreamSize => this.objectStreamSize;
 
-  public virtual bool IsCompress() {
-    return (this.objectStreamSize > 0);
-  }
+  public virtual bool IsCompress => (this.objectStreamSize > 0);
 
   static CompressParameters() {
     DefaultCompression = new global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters();

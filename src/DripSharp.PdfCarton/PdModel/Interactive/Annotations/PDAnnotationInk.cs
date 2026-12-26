@@ -16,7 +16,7 @@ public class PDAnnotationInk
     = null!;
 
   public PDAnnotationInk() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationInk.SubType);
   }
 
@@ -24,37 +24,38 @@ public class PDAnnotationInk
 
   }
 
-  public virtual void SetInkList(float[][] inkList) {
-    if ((inkList == default!)) {
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Inklist);
-      return;
-    }
-    global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
-    foreach (float[] path in inkList) {
-      global::DripSharp.PdfCarton.Cos.COSArray innerArray
-        = new global::DripSharp.PdfCarton.Cos.COSArray();
-      innerArray.SetFloatArray(path);
-      array.Add(innerArray);
-    }
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Inklist, array);
-  }
-
-  public virtual float[][] GetInkList() {
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Inklist);
-    if ((array != default!)) {
-      float[][] inkList = new float[array.Size()][];
-      for (int i = 0; (i < array.Size()); ++i) {
-        global::DripSharp.PdfCarton.Cos.COSBase base2 = array.GetObject(i);
-        if ((base2 is global::DripSharp.PdfCarton.Cos.COSArray)) {
-          inkList[i] = ((global::DripSharp.PdfCarton.Cos.COSArray)(base2!)).ToFloatArray();
-        } else {
-          inkList[i] = new float[0];
+  public virtual float[][] InkList {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Inklist);
+      if ((array != default!)) {
+        float[][] inkList = new float[array.Size()][];
+        for (int i = 0; (i < array.Size()); ++i) {
+          global::DripSharp.PdfCarton.Cos.COSBase base2 = array.GetObject(i);
+          if ((base2 is global::DripSharp.PdfCarton.Cos.COSArray)) {
+            inkList[i] = ((global::DripSharp.PdfCarton.Cos.COSArray)(base2!)).ToFloatArray();
+          } else {
+            inkList[i] = new float[0];
+          }
         }
+        return inkList;
       }
-      return inkList;
+      return global::DripSharp.Runtime.JavaCompat.NewJaggedArray<float>(0, 0);
     }
-    return global::DripSharp.Runtime.JavaCompat.NewJaggedArray<float>(0, 0);
+    set {
+      if ((value == default!)) {
+        this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Inklist);
+        return;
+      }
+      global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
+      foreach (float[] path in value) {
+        global::DripSharp.PdfCarton.Cos.COSArray innerArray
+          = new global::DripSharp.PdfCarton.Cos.COSArray();
+        innerArray.SetFloatArray(path);
+        array.Add(innerArray);
+      }
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Inklist, array);
+    }
   }
 
   public virtual void SetCustomAppearanceHandler(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAppearanceHandler appearanceHandler) {

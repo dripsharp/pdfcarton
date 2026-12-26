@@ -63,22 +63,22 @@ public abstract class AbstractTypeTester {
   }
 
   public virtual global::System.Type GetJavaType(global::DripSharp.PdfCarton.Xmp.Types.Types type) {
-    if ((type.GetImplementingClass() == typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))) {
+    if ((type.ImplementingClass == typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))) {
       return typeof(string);
     } else {
-      if ((type.GetImplementingClass() == typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType))) {
+      if ((type.ImplementingClass == typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType))) {
         return typeof(global::System.DateTimeOffset?);
       } else {
-        if ((type.GetImplementingClass()
+        if ((type.ImplementingClass
           == typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType))) {
           return typeof(int);
         } else {
-          if (typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType).IsAssignableFrom(type.GetImplementingClass())) {
+          if (typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType).IsAssignableFrom(type.ImplementingClass)) {
             return typeof(string);
           } else {
             throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
               global::DripSharp.Runtime.JavaCompat.Concat("Type not expected in test : ",
-              type.GetImplementingClass())));
+              type.ImplementingClass)));
           }
         }
       }
@@ -86,25 +86,25 @@ public abstract class AbstractTypeTester {
   }
 
   public virtual object GetJavaValue(global::DripSharp.PdfCarton.Xmp.Types.Types type) {
-    if (typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType).IsAssignableFrom(type.GetImplementingClass())) {
+    if (typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType).IsAssignableFrom(type.ImplementingClass)) {
       return global::DripSharp.Runtime.JavaCompat.Concat("Text_String_",
         global::DripSharp.Runtime.JavaCompat.IntegralRemainder(this.counterRandom.NextLong(),
         global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.MAX_COUNTER));
     } else {
-      if ((type.GetImplementingClass() == typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType))) {
+      if ((type.ImplementingClass == typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType))) {
         global::System.DateTimeOffset? calendar = global::System.DateTimeOffset.Now;
         calendar
           = global::DripSharp.PdfCarton.Tests.Support.CalendarFromUnixTimeMilliseconds(global::DripSharp.Runtime.JavaCompat.IntegralRemainder(this.counterRandom.NextLong(),
           global::DripSharp.PdfCarton.Xmp.Types.AbstractTypeTester.MAX_COUNTER));
         return calendar;
       } else {
-        if ((type.GetImplementingClass()
+        if ((type.ImplementingClass
           == typeof(global::DripSharp.PdfCarton.Xmp.Types.IntegerType))) {
           return this.counterRandom.NextInt();
         } else {
           throw new global::System.ArgumentException(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
             global::DripSharp.Runtime.JavaCompat.Concat("Type not expected in test : ",
-            type.GetImplementingClass())));
+            type.ImplementingClass)));
         }
       }
     }

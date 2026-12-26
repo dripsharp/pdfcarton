@@ -27,12 +27,10 @@ public class SetWordSpacing
     }
     global::DripSharp.PdfCarton.Cos.COSNumber wordSpacing
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-    this.GetContext().GetGraphicsState().GetTextState().SetWordSpacing(wordSpacing.FloatValue());
+    this.Context.GraphicsState.TextState.WordSpacing = wordSpacing.FloatValue();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetWordSpacing;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetWordSpacing;
 
   static SetWordSpacing() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

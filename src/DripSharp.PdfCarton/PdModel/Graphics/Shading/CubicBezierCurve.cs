@@ -21,9 +21,7 @@ internal class CubicBezierCurve {
     this.curve = this.GetPoints(this.level);
   }
 
-  internal virtual int GetLevel() {
-    return this.level;
-  }
+  internal virtual int Level => this.level;
 
   private global::DripSharp.PdfCarton.Drawing.Point2D[] GetPoints(int l) {
     if ((l < 0)) {
@@ -46,9 +44,7 @@ internal class CubicBezierCurve {
     return res;
   }
 
-  internal virtual global::DripSharp.PdfCarton.Drawing.Point2D[] GetCubicBezierCurve() {
-    return this.curve;
-  }
+  internal virtual global::DripSharp.PdfCarton.Drawing.Point2D[] Points => this.curve;
 
   public override string ToString() {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();

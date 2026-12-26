@@ -400,7 +400,7 @@ internal sealed class IccColorSpace : ColorSpace
         : base(
             kind,
             (profile ?? throw new ArgumentNullException(nameof(profile)))
-                .GetColorSpaceType(),
+                .ColorSpaceType,
             profile.NumberOfComponents) => Profile = profile;
 
     public IccColorSpace(IccProfile profile)
@@ -410,7 +410,7 @@ internal sealed class IccColorSpace : ColorSpace
                 ? CS_sRGB
                 : 0,
             (profile ?? throw new ArgumentNullException(nameof(profile)))
-                .GetColorSpaceType(),
+                .ColorSpaceType,
             profile.NumberOfComponents)
     {
         Profile = profile;

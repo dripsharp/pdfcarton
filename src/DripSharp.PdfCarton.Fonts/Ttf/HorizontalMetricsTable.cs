@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class HorizontalMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "hmtx";
+  public const string TableTag = "hmtx";
 
   private int[] advanceWidth = null!;
 
@@ -25,12 +25,12 @@ public class HorizontalMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
 
   internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable hHeader = ttf.GetHorizontalHeader();
+    global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable hHeader = ttf.HorizontalHeader;
     if ((hHeader == default!)) {
       throw new global::System.IO.IOException("Could not get hmtx table");
     }
-    this.numHMetrics = hHeader.GetNumberOfHMetrics();
-    int numGlyphs = ttf.GetNumberOfGlyphs();
+    this.numHMetrics = hHeader.NumberOfHMetrics;
+    int numGlyphs = ttf.NumberOfGlyphs;
     int bytesRead = 0;
     this.advanceWidth = new int[this.numHMetrics];
     this.leftSideBearing = new short[this.numHMetrics];
@@ -44,15 +44,15 @@ public class HorizontalMetricsTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFT
       numberNonHorizontal = numGlyphs;
     }
     this.nonHorizontalLeftSideBearing = new short[numberNonHorizontal];
-    if ((bytesRead < this.GetLength())) {
+    if ((bytesRead < this.Length)) {
       for (int i__85_22 = 0; (i__85_22 < numberNonHorizontal); i__85_22++) {
-        if ((bytesRead < this.GetLength())) {
+        if ((bytesRead < this.Length)) {
           this.nonHorizontalLeftSideBearing[i__85_22] = data.ReadSignedShort();
           bytesRead += 2;
         }
       }
     }
-    base.Initialized = true;
+    base.initialized = true;
   }
 
   public virtual int GetAdvanceWidth(int gid) {

@@ -46,25 +46,17 @@ public abstract class COSBase : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     return object.ReferenceEquals(this, obj);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSObject => this;
 
   public abstract void Accept(global::DripSharp.PdfCarton.Cos.ICOSVisitor visitor);
 
-  public virtual bool IsDirect() {
-    return this.direct;
+  public virtual bool IsDirect {
+    get => this.direct;
+    set => this.direct = value;
   }
 
-  public virtual void SetDirect(bool direct) {
-    this.direct = direct;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSObjectKey GetKey() {
-    return this.key;
-  }
-
-  public virtual void SetKey(global::DripSharp.PdfCarton.Cos.COSObjectKey key) {
-    this.key = key;
+  public virtual global::DripSharp.PdfCarton.Cos.COSObjectKey Key {
+    get => this.key;
+    set => this.key = value;
   }
 }

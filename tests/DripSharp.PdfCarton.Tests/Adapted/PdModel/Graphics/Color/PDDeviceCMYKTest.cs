@@ -45,7 +45,7 @@ public class PDDeviceCMYKTest {
     global::DripSharp.PdfCarton.Drawing.ColorModel colorModel
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ComponentColorModel(icc_ColorSpace, false,
       false, global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE,
-      raster.GetDataBuffer().DataType);
+      raster.DataBuffer.DataType);
     global::DripSharp.PdfCarton.Drawing.Bitmap src
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(colorModel, raster, false,
       (global::DripSharp.Runtime.JavaHashtable<object, object>)default!);

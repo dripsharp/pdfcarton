@@ -15,9 +15,7 @@ public abstract class GraphicsOperatorProcessor
 
   }
 
-  protected internal virtual global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine GetGraphicsContext() {
-    return (global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine)(this.GetContext()!);
-  }
+  protected internal virtual global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine GraphicsContext => (global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine)(this.Context!);
 
   static GraphicsOperatorProcessor() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

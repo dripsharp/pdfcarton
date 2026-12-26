@@ -45,13 +45,9 @@ public sealed class GlyphList {
     }
   }
 
-  public static global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList GetAdobeGlyphList() {
-    return global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.DEFAULT;
-  }
+  public static global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList AdobeGlyphList => global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.DEFAULT;
 
-  public static global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList GetZapfDingbats() {
-    return global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.ZAPF_DINGBATS;
-  }
+  public static global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList ZapfDingbats => global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.ZAPF_DINGBATS;
 
   private readonly global::System.Collections.Generic.IDictionary<string, string> nameToUnicode
     = null!;

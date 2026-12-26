@@ -9,38 +9,29 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionSubmitForm : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "SubmitForm";
+  public const string SubTypeValue = "SubmitForm";
 
   public PDActionSubmitForm() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSubmitForm.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionSubmitForm.SubTypeValue;
   }
 
   public PDActionSubmitForm(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification GetFile() {
-    return global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(base.Action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F));
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification File {
+    get => global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(base.action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F));
+    set => base.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, value);
   }
 
-  public virtual void SetFile(global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification fs) {
-    base.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, fs);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray Fields {
+    get => base.action.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Fields);
+    set => this.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Fields, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetFields() {
-    return base.Action.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Fields);
-  }
-
-  public virtual void SetFields(global::DripSharp.PdfCarton.Cos.COSArray array) {
-    this.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Fields, array);
-  }
-
-  public virtual int GetFlags() {
-    return this.Action.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Flags, 0);
-  }
-
-  public virtual void SetFlags(int flags) {
-    this.Action.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Flags, flags);
+  public virtual int Flags {
+    get => this.action.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Flags, 0);
+    set => this.action.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Flags, value);
   }
 
   static PDActionSubmitForm() {

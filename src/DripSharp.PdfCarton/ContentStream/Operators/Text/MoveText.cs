@@ -22,12 +22,12 @@ public class MoveText : global::DripSharp.PdfCarton.ContentStream.Operators.Oper
       throw new global::DripSharp.PdfCarton.ContentStream.Operators.MissingOperandException(@operator,
         arguments);
     }
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
-    global::DripSharp.PdfCarton.Util.Matrix textLineMatrix = context.GetTextLineMatrix();
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
+    global::DripSharp.PdfCarton.Util.Matrix textLineMatrix = context.TextLineMatrix;
     if ((textLineMatrix == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.ContentStream.Operators.Text.MoveText.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("TextLineMatrix is null, ",
-        this.GetName()), " operator will be ignored")));
+        this.Name), " operator will be ignored")));
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSBase base0
@@ -48,12 +48,10 @@ public class MoveText : global::DripSharp.PdfCarton.ContentStream.Operators.Oper
       = new global::DripSharp.PdfCarton.Util.Matrix((float)(1), (float)(0), (float)(0), (float)(1),
       x.FloatValue(), y.FloatValue());
     textLineMatrix.Concatenate(matrix);
-    context.SetTextMatrix(textLineMatrix.Clone());
+    context.TextMatrix = textLineMatrix.Clone();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MoveText;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MoveText;
 
   static MoveText() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

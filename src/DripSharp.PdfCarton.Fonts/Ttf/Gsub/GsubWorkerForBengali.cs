@@ -117,11 +117,11 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
   private global::System.Collections.Generic.IList<int> ApplyGsubFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature scriptFeature,
     global::System.Collections.Generic.IList<int> originalGlyphs) {
     global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> allGlyphIdsForSubstitution
-      = scriptFeature.GetAllGlyphIdsForSubstitution();
+      = scriptFeature.AllGlyphIdsForSubstitution;
     if (global::DripSharp.Runtime.JavaCompat.CollectionIsEmpty(allGlyphIdsForSubstitution)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("getAllGlyphIdsForSubstitution() for ",
-        scriptFeature.GetName()), " is empty")));
+        scriptFeature.Name), " is empty")));
       return originalGlyphs;
     }
     global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphArraySplitter glyphArraySplitter
@@ -155,7 +155,7 @@ public class GsubWorkerForBengali : global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.G
     if (this.gsubData.IsFeatureSupported(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.INIT_FEATURE)) {
       global::DripSharp.PdfCarton.Fonts.Ttf.Model.ScriptFeature feature
         = this.gsubData.GetFeature(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali.INIT_FEATURE);
-      foreach (global::System.Collections.Generic.IList<int> glyphCluster in feature.GetAllGlyphIdsForSubstitution()) {
+      foreach (global::System.Collections.Generic.IList<int> glyphCluster in feature.AllGlyphIdsForSubstitution) {
         global::DripSharp.Runtime.JavaCompat.Add(glyphIds,
           global::DripSharp.Runtime.JavaCompat.Unbox(feature.GetReplacementForGlyphs(glyphCluster)));
       }

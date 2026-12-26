@@ -16,9 +16,7 @@ public class PDDocumentNameDestinationDictionary
     this.nameDictionary = dict;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.nameDictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.nameDictionary;
 
   public virtual global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination GetDestination(string name) {
     global::DripSharp.PdfCarton.Cos.COSBase item = this.nameDictionary.GetDictionaryObject(name);
@@ -36,6 +34,5 @@ public class PDDocumentNameDestinationDictionary
     return default!;
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

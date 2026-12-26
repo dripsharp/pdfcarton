@@ -31,7 +31,7 @@ internal sealed class GlyphCache {
     try {
       if (!(this.font.HasGlyph(code))) {
         string fontName__59_24
-          = ((global::DripSharp.PdfCarton.PdModel.Font.PDFontLike)(this.font!)).GetName();
+          = ((global::DripSharp.PdfCarton.PdModel.Font.PDFontLike)(this.font!)).Name;
         if ((this.font is global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)) {
           int cid
             = ((global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)(this.font!)).CodeToCID(code);
@@ -46,8 +46,8 @@ internal sealed class GlyphCache {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Rendering.GlyphCache.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("No glyph for code ",
               code), " in "), ((object)(this.font)).GetType().Name), " "), fontName__59_24),
-              " (embedded or system font used: "), simpleFont.GetFontBoxFont().GetName()), ")")));
-            if (((code == 10) && simpleFont.IsStandard14())) {
+              " (embedded or system font used: "), simpleFont.FontBoxFont.Name), ")")));
+            if (((code == 10) && simpleFont.IsStandard14)) {
               path = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
               global::DripSharp.Runtime.JavaCompat.MapPut(this.cache, code, path);
               return path;
@@ -64,7 +64,7 @@ internal sealed class GlyphCache {
       return path;
     } catch (global::System.IO.IOException e) {
       string fontName__93_20
-        = ((global::DripSharp.PdfCarton.PdModel.Font.PDFontLike)(this.font!)).GetName();
+        = ((global::DripSharp.PdfCarton.PdModel.Font.PDFontLike)(this.font!)).Name;
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.Rendering.GlyphCache.LOG,
         (global::System.Exception)e,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Glyph rendering failed for code ",

@@ -17,12 +17,10 @@ public class ClipNonZeroRule
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
-    this.GetGraphicsContext().Clip(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_NON_ZERO);
+    this.GraphicsContext.Clip(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_NON_ZERO);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ClipNonZero;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ClipNonZero;
 
   static ClipNonZeroRule() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

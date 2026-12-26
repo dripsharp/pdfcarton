@@ -13,19 +13,13 @@ public class PublicKeyRecipient {
 
   private global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission = null!;
 
-  public virtual global::System.Security.Cryptography.X509Certificates.X509Certificate2 GetX509() {
-    return this.x509;
+  public virtual global::System.Security.Cryptography.X509Certificates.X509Certificate2 X509 {
+    get => this.x509;
+    set => this.x509 = value;
   }
 
-  public virtual void SetX509(global::System.Security.Cryptography.X509Certificates.X509Certificate2 aX509) {
-    this.x509 = aX509;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission GetPermission() {
-    return this.permission;
-  }
-
-  public virtual void SetPermission(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permissions) {
-    this.permission = permissions;
+  public virtual global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission Permission {
+    get => this.permission;
+    set => this.permission = value;
   }
 }

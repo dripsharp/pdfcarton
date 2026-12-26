@@ -17,7 +17,7 @@ public class PageExtractor {
 
   public PageExtractor(global::DripSharp.PdfCarton.PdModel.PDDocument sourceDocument) {
     this.sourceDocument = sourceDocument;
-    this.endPage = sourceDocument.GetNumberOfPages();
+    this.endPage = sourceDocument.NumberOfPages;
   }
 
   public PageExtractor(global::DripSharp.PdfCarton.PdModel.PDDocument sourceDocument, int startPage,
@@ -35,26 +35,20 @@ public class PageExtractor {
       = new global::DripSharp.PdfCarton.MultiPdf.Splitter();
     splitter.SetStartPage(global::System.Math.Max(this.startPage, 1));
     splitter.SetEndPage(global::System.Math.Min(this.endPage,
-      this.sourceDocument.GetNumberOfPages()));
-    splitter.SetSplitAtPage(unchecked((unchecked((this.GetEndPage() - this.GetStartPage())) + 1)));
+      this.sourceDocument.NumberOfPages));
+    splitter.SetSplitAtPage(unchecked((unchecked((this.EndPage - this.StartPage)) + 1)));
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.PDDocument> splitted
       = splitter.Split(this.sourceDocument);
     return global::DripSharp.Runtime.JavaCompat.ListGet(splitted, 0);
   }
 
-  public virtual int GetStartPage() {
-    return this.startPage;
+  public virtual int StartPage {
+    get => this.startPage;
+    set => this.startPage = value;
   }
 
-  public virtual void SetStartPage(int startPage) {
-    this.startPage = startPage;
-  }
-
-  public virtual int GetEndPage() {
-    return this.endPage;
-  }
-
-  public virtual void SetEndPage(int endPage) {
-    this.endPage = endPage;
+  public virtual int EndPage {
+    get => this.endPage;
+    set => this.endPage = value;
   }
 }

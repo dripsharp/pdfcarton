@@ -373,15 +373,15 @@ public sealed class JavaAssertJAssertion
         Check(!JavaAssertions.DeepEqual(unexpected, actual), $"Did not expect <{actual}>.");
     public JavaAssertJAssertion IsSameAs(object? expected) =>
         Check(ReferenceEquals(expected, actual), "Expected the same object instance.");
-    public JavaAssertJAssertion IsNull() => Check(actual is null, $"Expected null but was <{actual}>.");
-    public JavaAssertJAssertion IsNotNull() => Check(actual is not null, "Expected a non-null value.");
-    public JavaAssertJAssertion IsTrue() => Check(actual is true, "Expected true.");
-    public JavaAssertJAssertion IsFalse() => Check(actual is false, "Expected false.");
+    public JavaAssertJAssertion IsNull => Check(actual is null, $"Expected null but was <{actual}>.");
+    public JavaAssertJAssertion IsNotNull => Check(actual is not null, "Expected a non-null value.");
+    public JavaAssertJAssertion IsTrue => Check(actual is true, "Expected true.");
+    public JavaAssertJAssertion IsFalse => Check(actual is false, "Expected false.");
     public JavaAssertJAssertion IsInstanceOf(Type type) =>
         Check(actual is not null && type.IsInstanceOfType(actual),
               $"Expected instance of <{type.FullName}> but was <{actual?.GetType().FullName ?? "null"}>.");
-    public JavaAssertJAssertion IsEmpty() => Check(Size(actual) == 0, "Expected an empty value.");
-    public JavaAssertJAssertion IsNotEmpty() => Check(Size(actual) > 0, "Expected a non-empty value.");
+    public JavaAssertJAssertion IsEmpty => Check(Size(actual) == 0, "Expected an empty value.");
+    public JavaAssertJAssertion IsNotEmpty => Check(Size(actual) > 0, "Expected a non-empty value.");
     public JavaAssertJAssertion HasSize(int expected) =>
         Check(Size(actual) == expected, $"Expected size <{expected}> but was <{Size(actual)}>.");
     public JavaAssertJAssertion StartsWith(string prefix) =>

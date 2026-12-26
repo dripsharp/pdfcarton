@@ -21,9 +21,7 @@ internal class EmbeddedCharset : global::DripSharp.PdfCarton.Fonts.Cff.CFFCharse
     return this.charset.GetCIDForGID(gid);
   }
 
-  public virtual bool IsCIDFont() {
-    return this.charset.IsCIDFont();
-  }
+  public virtual bool IsCIDFont => this.charset.IsCIDFont;
 
   public virtual void AddSID(int gid, int sid, string name) {
     this.charset.AddSID(gid, sid, name);

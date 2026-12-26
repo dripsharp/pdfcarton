@@ -17,11 +17,11 @@ public interface GlyphDescription {
 
   public short GetYCoordinate(int i);
 
-  public bool IsComposite();
+  public bool IsComposite { get; }
 
-  public int GetPointCount();
+  public int PointCount { get; }
 
-  public int GetContourCount();
+  public int ContourCount { get; }
 
   public void Resolve();
 }

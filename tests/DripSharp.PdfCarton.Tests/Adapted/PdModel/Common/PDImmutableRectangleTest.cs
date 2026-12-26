@@ -35,22 +35,22 @@ public class PDImmutableRectangleTest {
 
   internal virtual void TestSetUpperRightY() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => this.rect.SetUpperRightY((float)(0)), null);
+      => this.rect.UpperRightY = (float)(0), null);
   }
 
   internal virtual void TestSetUpperRightX() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => this.rect.SetUpperRightX((float)(0)), null);
+      => this.rect.UpperRightX = (float)(0), null);
   }
 
   internal virtual void TestSetLowerLeftY() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => this.rect.SetLowerLeftY((float)(0)), null);
+      => this.rect.LowerLeftY = (float)(0), null);
   }
 
   internal virtual void TestSetLowerLeftX() {
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
-      => this.rect.SetLowerLeftX((float)(0)), null);
+      => this.rect.LowerLeftX = (float)(0), null);
   }
 
   [Xunit.Fact]

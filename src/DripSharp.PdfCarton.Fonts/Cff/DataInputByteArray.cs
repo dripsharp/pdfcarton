@@ -17,34 +17,31 @@ public class DataInputByteArray : global::DripSharp.PdfCarton.Fonts.Cff.DataInpu
     this.inputBuffer = buffer;
   }
 
-  public virtual bool HasRemaining() {
-    return (this.bufferPosition < this.inputBuffer.Length);
-  }
+  public virtual bool HasRemaining => (this.bufferPosition < this.inputBuffer.Length);
 
-  public virtual int GetPosition() {
-    return this.bufferPosition;
-  }
-
-  public virtual void SetPosition(int position) {
-    if ((position < 0)) {
-      throw new global::System.IO.IOException("position is negative");
+  public virtual int Position {
+    get => this.bufferPosition;
+    set {
+      if ((value < 0)) {
+        throw new global::System.IO.IOException("position is negative");
+      }
+      if ((value >= this.inputBuffer.Length)) {
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("New position is out of range ",
+          value), " >= "), this.inputBuffer.Length));
+      }
+      this.bufferPosition = value;
     }
-    if ((position >= this.inputBuffer.Length)) {
-      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("New position is out of range ",
-        position), " >= "), this.inputBuffer.Length));
-    }
-    this.bufferPosition = position;
   }
 
   public virtual byte ReadByte() {
-    if (!(this.HasRemaining())) {
+    if (!(this.HasRemaining)) {
       throw new global::System.IO.IOException("End off buffer reached");
     }
     return this.inputBuffer[this.bufferPosition++];
   }
 
   public virtual int ReadUnsignedByte() {
-    if (!(this.HasRemaining())) {
+    if (!(this.HasRemaining)) {
       throw new global::System.IO.IOException("End off buffer reached");
     }
     return (this.inputBuffer[this.bufferPosition++] & 255);

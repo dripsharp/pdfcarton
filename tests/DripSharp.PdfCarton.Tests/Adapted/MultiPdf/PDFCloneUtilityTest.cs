@@ -25,9 +25,9 @@ public class PDFCloneUtilityTest {
             true).Dispose();
           global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility cloner
             = new global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility(dstDoc);
-          global::DripSharp.Testing.JavaAssertions.Equal(dstDoc, cloner.GetDestination(), null);
+          global::DripSharp.Testing.JavaAssertions.Equal(dstDoc, cloner.Destination, null);
           global::DripSharp.PdfCarton.Cos.COSDictionary clonedPageDictionary
-            = cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSDictionary>(pdPage.GetCOSObject());
+            = cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSDictionary>(pdPage.COSObject);
           global::DripSharp.PdfCarton.PdModel.PDPage clonedPage
             = new global::DripSharp.PdfCarton.PdModel.PDPage(clonedPageDictionary);
           global::System.Collections.Generic.IReadOnlyList<global::DripSharp.PdfCarton.PdModel.Common.PDStream> contentStreams
@@ -135,13 +135,11 @@ public class PDFCloneUtilityTest {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__123_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONESRC))) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONESRC))));
       global::System.Exception __dripsharpPrimary_123_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__123_25.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__123_25.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_123_25_0) {
         __dripsharpPrimary_123_25_0 = __dripsharpCaught_123_25_0;
         throw;
@@ -151,14 +149,11 @@ public class PDFCloneUtilityTest {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__127_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONESRC))),
-          (string)((string)default!) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONESRC))), (string)default!);
       global::System.Exception __dripsharpPrimary_127_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__127_25.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__127_25.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_127_25_0) {
         __dripsharpPrimary_127_25_0 = __dripsharpCaught_127_25_0;
         throw;
@@ -168,13 +163,11 @@ public class PDFCloneUtilityTest {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__131_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONEDST))) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONEDST))));
       global::System.Exception __dripsharpPrimary_131_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__131_25.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__131_25.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_131_25_0) {
         __dripsharpPrimary_131_25_0 = __dripsharpCaught_131_25_0;
         throw;
@@ -184,14 +177,11 @@ public class PDFCloneUtilityTest {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__135_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONEDST))),
-          (string)((string)default!) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          global::DripSharp.Runtime.JavaCompat.Concat(TESTDIR, CLONEDST))), (string)default!);
       global::System.Exception __dripsharpPrimary_135_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__135_25.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, doc__135_25.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_135_25_0) {
         __dripsharpPrimary_135_25_0 = __dripsharpCaught_135_25_0;
         throw;
@@ -208,7 +198,7 @@ public class PDFCloneUtilityTest {
       global::System.Exception __dripsharpPrimary_150_25_0 = null!;
       try {
         doc1.AddPage(new global::DripSharp.PdfCarton.PdModel.PDPage());
-        doc1.GetDocumentCatalog().SetOCProperties(new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties());
+        doc1.DocumentCatalog.OCProperties = new global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentProperties();
         global::DripSharp.Runtime.JavaByteArrayOutputStream baos
           = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
         doc1.Save(baos); {
@@ -218,12 +208,12 @@ public class PDFCloneUtilityTest {
           try {
             global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility merger
               = new global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility();
-            global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Cos.COSDictionary>(doc1.GetDocumentCatalog().GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Ocproperties),
+            global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Cos.COSDictionary>(doc1.DocumentCatalog.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Ocproperties),
               null);
-            global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Cos.COSObject>(doc2.GetDocumentCatalog().GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Ocproperties),
+            global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Cos.COSObject>(doc2.DocumentCatalog.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Ocproperties),
               null);
             merger.AppendDocument(doc2, doc1);
-            global::DripSharp.Testing.JavaAssertions.Equal(2, doc2.GetNumberOfPages(), null);
+            global::DripSharp.Testing.JavaAssertions.Equal(2, doc2.NumberOfPages, null);
           } catch (global::System.Exception __dripsharpCaught_156_29_0) {
             __dripsharpPrimary_156_29_0 = __dripsharpCaught_156_29_0;
             throw;

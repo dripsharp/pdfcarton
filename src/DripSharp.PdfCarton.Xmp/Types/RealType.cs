@@ -17,9 +17,7 @@ public class RealType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
 
   }
 
-  public new virtual float? GetValue() {
-    return this.realValue;
-  }
+  public new virtual float? Value => this.realValue;
 
   public override void SetValue(object value) {
     if ((value is float)) {
@@ -35,15 +33,13 @@ public class RealType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProp
     }
   }
 
-  public override string GetStringValue() {
-    return global::DripSharp.Runtime.JavaCompat.StringValueOf(this.realValue);
-  }
+  public override string StringValue => global::DripSharp.Runtime.JavaCompat.StringValueOf(this.realValue);
 
   static RealType() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty).TypeHandle);
   }
 
   protected override object __DripSharpCovariantBridgeGetValue() {
-    return this.GetValue();
+    return this.Value;
   }
 }

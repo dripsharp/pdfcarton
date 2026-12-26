@@ -17,16 +17,15 @@ internal class ByteTrie<T> {
 
     internal NestedT value = default!;
 
-    public virtual void SetValue(NestedT value) {
-      if ((this.value is not null)) {
-        throw new global::System.InvalidOperationException("Value already set for this trie node");
+    public virtual NestedT Value {
+    get => this.value;
+    set {
+        if ((this.value is not null)) {
+          throw new global::System.InvalidOperationException("Value already set for this trie node");
+        }
+        this.value = value;
       }
-      this.value = value;
-    }
-
-    public virtual NestedT GetValue() {
-      return this.value;
-    }
+  }
   }
 
   private readonly global::DripSharp.PdfCarton.Util.FileTypes.ByteTrie<object>.ByteTrieNode<T> root
@@ -37,7 +36,7 @@ internal class ByteTrie<T> {
   public virtual T Find(byte[] bytes) {
     global::DripSharp.PdfCarton.Util.FileTypes.ByteTrie<object>.ByteTrieNode<T> node
       = this.root;
-    T val = node.GetValue();
+    T val = node.Value;
     foreach (byte b in bytes) {
       global::DripSharp.PdfCarton.Util.FileTypes.ByteTrie<object>.ByteTrieNode<T> child
         = global::DripSharp.Runtime.JavaCompat.MapGet(node.children, b);
@@ -45,8 +44,8 @@ internal class ByteTrie<T> {
         break;
       }
       node = child;
-      if ((node.GetValue() is not null)) {
-        val = node.GetValue();
+      if ((node.Value is not null)) {
+        val = node.Value;
       }
     }
     return val;
@@ -69,15 +68,13 @@ internal class ByteTrie<T> {
         depth++;
       }
     }
-    node.SetValue(value);
+    node.Value = value;
     this.maxDepth = global::System.Math.Max(this.maxDepth, depth);
   }
 
   public virtual void SetDefaultValue(T defaultValue) {
-    this.root.SetValue(defaultValue);
+    this.root.Value = defaultValue;
   }
 
-  public virtual int GetMaxDepth() {
-    return this.maxDepth;
-  }
+  public virtual int MaxDepth => this.maxDepth;
 }

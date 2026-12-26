@@ -24,9 +24,7 @@ internal class CIDRange {
     this.codeLength = codeLength;
   }
 
-  public virtual int GetCodeLength() {
-    return this.codeLength;
-  }
+  public virtual int CodeLength => this.codeLength;
 
   public virtual int Map(byte[] bytes) {
     if ((bytes.Length == this.codeLength)) {

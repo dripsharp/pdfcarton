@@ -53,25 +53,25 @@ public class AdobePDFTest {
     string keywords = "keywords ihih";
     string pdfVersion = "1.4";
     string producer = "producer";
-    schem.SetKeywords(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", keywords));
-    schem.SetPDFVersion(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", pdfVersion));
-    global::DripSharp.Testing.JavaAssertions.Null(schem.GetProducer(), null);
-    schem.SetProducer(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", producer));
-    global::DripSharp.Testing.JavaAssertions.Equal("pdf", schem.GetKeywordsProperty().GetPrefix(),
+    schem.Keywords = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", keywords);
+    schem.PDFVersion = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", pdfVersion);
+    global::DripSharp.Testing.JavaAssertions.Null(schem.Producer, null);
+    schem.Producer = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", producer);
+    global::DripSharp.Testing.JavaAssertions.Equal("pdf", schem.KeywordsProperty.Prefix,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal("Keywords",
-      schem.GetKeywordsProperty().GetPropertyName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(keywords, schem.GetKeywords(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("pdf", schem.GetPDFVersionProperty().GetPrefix(),
+      schem.KeywordsProperty.PropertyName, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(keywords, schem.Keywords, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("pdf", schem.PDFVersionProperty.Prefix,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal("PDFVersion",
-      schem.GetPDFVersionProperty().GetPropertyName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(pdfVersion, schem.GetPDFVersion(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("pdf", schem.GetProducerProperty().GetPrefix(),
+      schem.PDFVersionProperty.PropertyName, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(pdfVersion, schem.PDFVersion, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("pdf", schem.ProducerProperty.Prefix,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal("Producer",
-      schem.GetProducerProperty().GetPropertyName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(producer, schem.GetProducer(), null);
+      schem.ProducerProperty.PropertyName, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(producer, schem.Producer, null);
   }
 
   internal virtual void TestBadPDFAConformanceId() {
@@ -82,8 +82,8 @@ public class AdobePDFTest {
     string conformance = "kiohiohiohiohio";
     global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException>(()
       => {
-        pdfaid.SetConformance(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-        conformance));
+        pdfaid.Conformance = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+        conformance);
       }, null);
   }
 

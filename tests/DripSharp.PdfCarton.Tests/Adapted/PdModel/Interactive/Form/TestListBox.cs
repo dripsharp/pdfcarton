@@ -33,133 +33,133 @@ public class TestListBox {
     global::DripSharp.PdfCarton.PdModel.PDResources resources
       = new global::DripSharp.PdfCarton.PdModel.PDResources();
     resources.Put(global::DripSharp.PdfCarton.Cos.COSName.Helv, font);
-    form.SetDefaultResources(resources);
+    form.DefaultResources = resources;
     string defaultAppearanceString = "/Helv 0 Tf 0 g";
-    form.SetDefaultAppearance(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      defaultAppearanceString));
+    form.DefaultAppearance = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      defaultAppearanceString);
     this.choice = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDListBox(form);
-    this.choice.SetDefaultAppearance(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "/Helv 12 Tf 0g"));
+    this.choice.DefaultAppearance = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "/Helv 12 Tf 0g");
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-      = global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.GetWidgets(), 0);
+      = global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.Widgets, 0);
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
       = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(50), (float)(750),
       (float)(200), (float)(50));
-    widget.SetRectangle(rect);
-    widget.SetPage(page);
-    global::DripSharp.Runtime.JavaCompat.Add(page.GetAnnotations(), widget);
+    widget.Rectangle = rect;
+    widget.Page = page;
+    global::DripSharp.Runtime.JavaCompat.Add(page.Annotations, widget);
   }
 
   internal virtual void TestNoNullsReturned() {
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.GetOptions(), null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.Options, null);
+    global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.Value, null);
   }
 
   internal virtual void TestExportValuesGetterSetter() {
-    this.choice.SetOptions(this.exportValues);
+    this.choice.Options = this.exportValues;
     global::DripSharp.Testing.JavaAssertions.Equal(this.exportValues,
-      this.choice.GetOptionsDisplayValues(), null);
+      this.choice.OptionsDisplayValues, null);
     global::DripSharp.Testing.JavaAssertions.Equal(this.exportValues,
-      this.choice.GetOptionsExportValues(), null);
+      this.choice.OptionsExportValues, null);
     this.choice.SetTopIndex((int?)(1));
     this.choice.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.ListGet(this.exportValues, 2)));
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ListGet(this.exportValues,
-      2), global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.GetValue(), 0), null);
+      2), global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.Value, 0), null);
     this.choice.SetTopIndex((int?)default!);
     global::DripSharp.PdfCarton.Cos.COSArray optItem
-      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt)!);
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
+      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt)!);
+    global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(optItem.Size(),
       global::DripSharp.Runtime.JavaCompat.CollectionCount(this.exportValues), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ListGet(this.exportValues,
       0), optItem.GetString(0), null);
-    global::System.Collections.Generic.IList<string> retrievedOptions = this.choice.GetOptions();
+    global::System.Collections.Generic.IList<string> retrievedOptions = this.choice.Options;
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.CollectionCount(retrievedOptions),
       global::DripSharp.Runtime.JavaCompat.CollectionCount(this.exportValues), null);
     global::DripSharp.Testing.JavaAssertions.Equal(retrievedOptions, this.exportValues, null);
   }
 
   internal virtual void TestFieldValueSetterGetter() {
-    this.choice.SetOptions(this.exportValues);
-    this.choice.SetMultiSelect(true);
-    this.choice.SetValue(this.exportValues);
+    this.choice.Options = this.exportValues;
+    this.choice.IsMultiSelect = true;
+    this.choice.Value = this.exportValues;
     global::DripSharp.PdfCarton.Cos.COSArray valueItems
-      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.V)!);
+      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.V)!);
     global::DripSharp.Testing.JavaAssertions.NotNull(valueItems, null);
     global::DripSharp.Testing.JavaAssertions.Equal(valueItems.Size(),
       global::DripSharp.Runtime.JavaCompat.CollectionCount(this.exportValues), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ListGet(this.exportValues,
       0), valueItems.GetString(0), null);
     global::DripSharp.PdfCarton.Cos.COSArray indexItems
-      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.I)!);
+      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.I)!);
     global::DripSharp.Testing.JavaAssertions.NotNull(indexItems, null);
     global::DripSharp.Testing.JavaAssertions.Equal(indexItems.Size(),
       global::DripSharp.Runtime.JavaCompat.CollectionCount(this.exportValues), null);
     this.choice.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "export01"));
     indexItems
-      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.I)!);
+      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.I)!);
     global::DripSharp.Testing.JavaAssertions.Null(indexItems, null);
   }
 
   internal virtual void TestMultiselect() {
-    this.choice.SetOptions(this.exportValues);
-    this.choice.SetMultiSelect(false);
+    this.choice.Options = this.exportValues;
+    this.choice.IsMultiSelect = false;
     global::System.Exception exception
       = global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(() => {
-        this.choice.SetValue(this.exportValues);
+        this.choice.Value = this.exportValues;
       }, null);
     global::DripSharp.Testing.JavaAssertions.Equal("The list box does not allow multiple selections.",
       global::DripSharp.Runtime.JavaCompat.ExceptionMessage(exception), null);
-    this.choice.SetMultiSelect(true);
-    this.choice.SetValue(this.exportValues);
+    this.choice.IsMultiSelect = true;
+    this.choice.Value = this.exportValues;
   }
 
   internal virtual void TestOptIsRemovedForNull() {
-    this.choice.SetOptions(this.exportValues);
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
+    this.choice.Options = this.exportValues;
+    global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
       null);
-    this.choice.SetOptions((global::System.Collections.Generic.IList<string>)default!);
-    global::DripSharp.Testing.JavaAssertions.Null(this.choice.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
+    this.choice.Options = (global::System.Collections.Generic.IList<string>)default!;
+    global::DripSharp.Testing.JavaAssertions.Null(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::System.Array.Empty<object>(),
-      this.choice.GetOptions(), null);
+      this.choice.Options, null);
   }
 
   internal virtual void TestSetExportAndDisplay() {
     this.choice.SetOptions(this.exportValues, this.displayValues);
     global::DripSharp.Testing.JavaAssertions.Equal(this.displayValues,
-      this.choice.GetOptionsDisplayValues(), null);
+      this.choice.OptionsDisplayValues, null);
     global::DripSharp.Testing.JavaAssertions.Equal(this.exportValues,
-      this.choice.GetOptionsExportValues(), null);
+      this.choice.OptionsExportValues, null);
   }
 
   internal virtual void TestSortOption() {
     this.choice.SetOptions(this.exportValues, this.displayValues);
     global::DripSharp.Testing.JavaAssertions.Equal("display02",
-      global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.GetOptionsDisplayValues(), 0), null);
-    this.choice.SetSort(true);
+      global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.OptionsDisplayValues, 0), null);
+    this.choice.IsSort = true;
     this.choice.SetOptions(this.exportValues, this.displayValues);
     global::DripSharp.Testing.JavaAssertions.Equal("display01",
-      global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.GetOptionsDisplayValues(), 0), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.OptionsDisplayValues, 0), null);
     global::DripSharp.Testing.JavaAssertions.Equal("display02",
-      global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.GetOptionsDisplayValues(), 1), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.OptionsDisplayValues, 1), null);
     global::DripSharp.Testing.JavaAssertions.Equal("display03",
-      global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.GetOptionsDisplayValues(), 2), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(this.choice.OptionsDisplayValues, 2), null);
   }
 
   internal virtual void TestEmptyOptionsNotNull() {
     this.choice.SetOptions((global::System.Collections.Generic.IList<string>)default!,
       this.displayValues);
-    global::DripSharp.Testing.JavaAssertions.Null(this.choice.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
+    global::DripSharp.Testing.JavaAssertions.Null(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::System.Array.Empty<object>(),
-      this.choice.GetOptions(), null);
+      this.choice.Options, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::System.Array.Empty<object>(),
-      this.choice.GetOptionsDisplayValues(), null);
+      this.choice.OptionsDisplayValues, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::System.Array.Empty<object>(),
-      this.choice.GetOptionsExportValues(), null);
+      this.choice.OptionsExportValues, null);
   }
 
   internal virtual void TestExceptionForDifferentNumberOfEntries() {

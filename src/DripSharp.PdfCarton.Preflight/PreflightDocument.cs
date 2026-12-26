@@ -43,9 +43,7 @@ public class PreflightDocument : global::DripSharp.PdfCarton.PdModel.PDDocument 
       : config);
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> GetValidationErrors() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.result.GetErrorsList());
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ValidationErrors => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.result.ErrorsList);
 
   public virtual void AddValidationError(global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error) {
     if ((error != default!)) {
@@ -59,25 +57,20 @@ public class PreflightDocument : global::DripSharp.PdfCarton.PdModel.PDDocument 
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Preflight.PreflightContext GetContext() {
-    return this.context;
-  }
-
-  public virtual void SetContext(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
-    this.context = context;
+  public virtual global::DripSharp.PdfCarton.Preflight.PreflightContext Context {
+    get => this.context;
+    set => this.context = value;
   }
 
   public virtual global::DripSharp.PdfCarton.Preflight.ValidationResult Validate() {
-    this.context.SetConfig(this.config);
+    this.context.Config = this.config;
     global::System.Collections.Generic.ICollection<string> processes
-      = this.config.GetProcessNames();
+      = this.config.ProcessNames;
     foreach (string name in processes) {
       global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(this.context, name);
     }
     return this.result;
   }
 
-  public virtual global::DripSharp.PdfCarton.Preflight.Format GetSpecification() {
-    return this.specification;
-  }
+  public virtual global::DripSharp.PdfCarton.Preflight.Format Specification => this.specification;
 }

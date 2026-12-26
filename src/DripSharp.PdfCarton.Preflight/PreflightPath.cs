@@ -63,9 +63,7 @@ public class PreflightPath {
     return this.objectPath.Count;
   }
 
-  public virtual bool IsEmpty() {
-    return this.objectPath.IsEmpty;
-  }
+  public virtual bool IsEmpty => this.objectPath.IsEmpty;
 
   public virtual bool IsExpectedType(global::System.Type type) {
     global::System.Type knownType = this.classObjPath.Peek();

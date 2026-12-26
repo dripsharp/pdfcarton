@@ -22,44 +22,45 @@ public class PDShadingType2 : global::DripSharp.PdfCarton.PdModel.Graphics.Shadi
     this.extend = default!;
   }
 
-  public override int GetShadingType() {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.ShadingType2;
-  }
+  public override int ShadingType => global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.ShadingType2;
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetExtend() {
-    if ((this.extend == default!)) {
-      this.extend = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Extend);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray Extend {
+    get {
+      if ((this.extend == default!)) {
+        this.extend = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Extend);
+      }
+      return this.extend;
     }
-    return this.extend;
-  }
-
-  public virtual void SetExtend(global::DripSharp.PdfCarton.Cos.COSArray newExtend) {
-    this.extend = newExtend;
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Extend, newExtend);
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetDomain() {
-    if ((this.domain == default!)) {
-      this.domain = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Domain);
+    set {
+      this.extend = value;
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Extend, value);
     }
-    return this.domain;
   }
 
-  public virtual void SetDomain(global::DripSharp.PdfCarton.Cos.COSArray newDomain) {
-    this.domain = newDomain;
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Domain, newDomain);
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetCoords() {
-    if ((this.coords == default!)) {
-      this.coords = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Coords);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray Domain {
+    get {
+      if ((this.domain == default!)) {
+        this.domain = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Domain);
+      }
+      return this.domain;
     }
-    return this.coords;
+    set {
+      this.domain = value;
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Domain, value);
+    }
   }
 
-  public virtual void SetCoords(global::DripSharp.PdfCarton.Cos.COSArray newCoords) {
-    this.coords = newCoords;
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Coords, newCoords);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray Coords {
+    get {
+      if ((this.coords == default!)) {
+        this.coords = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Coords);
+      }
+      return this.coords;
+    }
+    set {
+      this.coords = value;
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Coords, value);
+    }
   }
 
   public override global::DripSharp.PdfCarton.Drawing.IPaint ToPaint(global::DripSharp.PdfCarton.Util.Matrix matrix) {

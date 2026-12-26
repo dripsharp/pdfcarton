@@ -20,13 +20,9 @@ public class LigatureSetTable {
     this.ligatureTables = ligatureTables;
   }
 
-  public virtual int GetLigatureCount() {
-    return this.ligatureCount;
-  }
+  public virtual int LigatureCount => this.ligatureCount;
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureTable[] GetLigatureTables() {
-    return this.ligatureTables;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureTable[] LigatureTables => this.ligatureTables;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%s[ligatureCount=%d]",

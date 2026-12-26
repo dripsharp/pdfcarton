@@ -41,7 +41,7 @@ public sealed class AppendRectangleToPath
     float x2 = (w.FloatValue() + x1);
     float y2 = (h.FloatValue() + y1);
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
-      = this.GetGraphicsContext();
+      = this.GraphicsContext;
     global::DripSharp.PdfCarton.Drawing.Point2D p0 = context.TransformedPoint(x1, y1);
     global::DripSharp.PdfCarton.Drawing.Point2D p1 = context.TransformedPoint(x2, y1);
     global::DripSharp.PdfCarton.Drawing.Point2D p2 = context.TransformedPoint(x2, y2);
@@ -49,9 +49,7 @@ public sealed class AppendRectangleToPath
     context.AppendRectangle(p0, p1, p2, p3);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.AppendRect;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.AppendRect;
 
   static AppendRectangleToPath() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

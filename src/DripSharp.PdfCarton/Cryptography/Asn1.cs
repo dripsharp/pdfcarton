@@ -84,7 +84,6 @@ internal sealed class Asn1ObjectIdentifier : Asn1Primitive
     }
 
     public string Id { get; }
-    public string GetId() => Id;
 }
 
 internal sealed class DerOctetString : Asn1Primitive

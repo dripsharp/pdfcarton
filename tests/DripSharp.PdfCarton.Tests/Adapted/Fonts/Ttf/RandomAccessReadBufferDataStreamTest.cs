@@ -177,7 +177,7 @@ public class RandomAccessReadBufferDataStreamTest {
         int count = 4;
         int bytesRead = randomAccessReadDataStream.Read(readBuffer, 0, count);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(4),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         global::DripSharp.Testing.JavaAssertions.Equal(count, bytesRead, null);
         global::DripSharp.Testing.JavaAssertions.Equal("0123",
           global::DripSharp.Runtime.JavaCompat.NewString(readBuffer, 0, count,
@@ -185,7 +185,7 @@ public class RandomAccessReadBufferDataStreamTest {
         count = 6;
         bytesRead = randomAccessReadDataStream.Read(readBuffer, 0, count);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(10),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         global::DripSharp.Testing.JavaAssertions.Equal(count, bytesRead, null);
         global::DripSharp.Testing.JavaAssertions.Equal("45678A",
           global::DripSharp.Runtime.JavaCompat.NewString(readBuffer, 0, count,
@@ -193,7 +193,7 @@ public class RandomAccessReadBufferDataStreamTest {
         count = 10;
         bytesRead = randomAccessReadDataStream.Read(readBuffer, 0, count);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(20),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         global::DripSharp.Testing.JavaAssertions.Equal(count, bytesRead, null);
         global::DripSharp.Testing.JavaAssertions.Equal("012345678B",
           global::DripSharp.Runtime.JavaCompat.NewString(readBuffer, 0, count,
@@ -201,7 +201,7 @@ public class RandomAccessReadBufferDataStreamTest {
         count = 10;
         bytesRead = randomAccessReadDataStream.Read(readBuffer, 0, count);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(30),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         global::DripSharp.Testing.JavaAssertions.Equal(count, bytesRead, null);
         global::DripSharp.Testing.JavaAssertions.Equal("012345678C",
           global::DripSharp.Runtime.JavaCompat.NewString(readBuffer, 0, count,
@@ -209,7 +209,7 @@ public class RandomAccessReadBufferDataStreamTest {
         count = 10;
         bytesRead = randomAccessReadDataStream.Read(readBuffer, 0, count);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(40),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         global::DripSharp.Testing.JavaAssertions.Equal(count, bytesRead, null);
         global::DripSharp.Testing.JavaAssertions.Equal("012345678D",
           global::DripSharp.Runtime.JavaCompat.NewString(readBuffer, 0, count,
@@ -219,18 +219,18 @@ public class RandomAccessReadBufferDataStreamTest {
         randomAccessReadDataStream.Seek((long)(0));
         randomAccessReadDataStream.Read(readBuffer, 0, 7);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(7),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         count = 16;
         bytesRead = randomAccessReadDataStream.Read(readBuffer, 0, count);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(23),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         global::DripSharp.Testing.JavaAssertions.Equal(count, bytesRead, null);
         global::DripSharp.Testing.JavaAssertions.Equal("78A012345678B012",
           global::DripSharp.Runtime.JavaCompat.NewString(readBuffer, 0, count,
           global::System.Text.Encoding.UTF8), null);
         bytesRead = randomAccessReadDataStream.Read(readBuffer, 0, 99);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(40),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         global::DripSharp.Testing.JavaAssertions.Equal(17, bytesRead, null);
         global::DripSharp.Testing.JavaAssertions.Equal("345678C012345678D",
           global::DripSharp.Runtime.JavaCompat.NewString(readBuffer, 0, 17,
@@ -240,11 +240,11 @@ public class RandomAccessReadBufferDataStreamTest {
         randomAccessReadDataStream.Seek((long)(0));
         randomAccessReadDataStream.Read(readBuffer, 0, 7);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(7),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         count = 23;
         bytesRead = randomAccessReadDataStream.Read(readBuffer, 0, count);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(30),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         global::DripSharp.Testing.JavaAssertions.Equal(count, bytesRead, null);
         global::DripSharp.Testing.JavaAssertions.Equal("78A012345678B012345678C",
           global::DripSharp.Runtime.JavaCompat.NewString(readBuffer, 0, count,
@@ -252,11 +252,11 @@ public class RandomAccessReadBufferDataStreamTest {
         randomAccessReadDataStream.Seek((long)(0));
         randomAccessReadDataStream.Read(readBuffer, 0, 10);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(10),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         count = 23;
         bytesRead = randomAccessReadDataStream.Read(readBuffer, 0, count);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(33),
-          randomAccessReadDataStream.GetCurrentPosition(), null);
+          randomAccessReadDataStream.CurrentPosition, null);
         global::DripSharp.Testing.JavaAssertions.Equal(count, bytesRead, null);
         global::DripSharp.Testing.JavaAssertions.Equal("012345678B012345678C012",
           global::DripSharp.Runtime.JavaCompat.NewString(readBuffer, 0, count,

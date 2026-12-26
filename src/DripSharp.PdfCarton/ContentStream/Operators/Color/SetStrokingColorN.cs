@@ -15,9 +15,7 @@ public class SetStrokingColorN
 
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColorN;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColorN;
 
   static SetStrokingColorN() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Color.SetStrokingColor).TypeHandle);

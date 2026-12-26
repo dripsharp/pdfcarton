@@ -12,7 +12,7 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
   "xmpBJ")]
 public class XMPBasicJobTicketSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Job", "Bag")]
-  public const string JobRef = "JobRef";
+  public const string JobRefKey = "JobRef";
 
   private global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty bagJobs = null!;
 
@@ -33,44 +33,44 @@ public class XMPBasicJobTicketSchema : global::DripSharp.PdfCarton.Xmp.Schema.XM
   public virtual void AddJob(string id, string name, string url, string fieldPrefix) {
     if (((this.bagJobs != default!) && (fieldPrefix == default!))) {
       global::DripSharp.PdfCarton.Xmp.Types.JobType first
-        = (global::DripSharp.PdfCarton.Xmp.Types.JobType)(global::DripSharp.Runtime.JavaCompat.ListGet(this.bagJobs.GetAllProperties(),
+        = (global::DripSharp.PdfCarton.Xmp.Types.JobType)(global::DripSharp.Runtime.JavaCompat.ListGet(this.bagJobs.AllProperties,
         0)!);
-      if ((first.GetPrefix() != default!)) {
-        fieldPrefix = first.GetPrefix();
+      if ((first.Prefix != default!)) {
+        fieldPrefix = first.Prefix;
       }
     }
     global::DripSharp.PdfCarton.Xmp.Types.JobType job
-      = new global::DripSharp.PdfCarton.Xmp.Types.JobType(this.GetMetadata(), fieldPrefix);
-    job.SetId(id);
-    job.SetName(name);
-    job.SetUrl(url);
+      = new global::DripSharp.PdfCarton.Xmp.Types.JobType(this.Metadata, fieldPrefix);
+    job.Id = id;
+    job.Name = name;
+    job.Url = url;
     this.AddJob(job);
   }
 
   public virtual void AddJob(global::DripSharp.PdfCarton.Xmp.Types.JobType job) {
-    string prefix = this.GetNamespacePrefix(job.GetNamespace());
+    string prefix = this.GetNamespacePrefix(job.Namespace);
     if ((prefix != default!)) {
       job.SetPrefix(prefix);
       if ((this.bagJobs != default!)) {
-        foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField field in this.bagJobs.GetAllProperties()) {
+        foreach (global::DripSharp.PdfCarton.Xmp.Types.AbstractField field in this.bagJobs.AllProperties) {
           ((global::DripSharp.PdfCarton.Xmp.Types.JobType)(field!)).SetPrefix(prefix);
         }
       }
     } else {
-      this.AddNamespace(job.GetNamespace(), job.GetPrefix());
+      this.AddNamespace(job.Namespace, job.Prefix);
     }
     if ((this.bagJobs == default!)) {
       this.bagJobs
-        = this.CreateArrayProperty(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema.JobRef,
+        = this.CreateArrayProperty(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema.JobRefKey,
         global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Bag);
       this.AddProperty(this.bagJobs);
     }
-    this.bagJobs.GetContainer().AddProperty(job);
+    this.bagJobs.Container.AddProperty(job);
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.JobType> GetJobs() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> tmp
-      = this.GetUnqualifiedArrayList(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema.JobRef);
+      = this.GetUnqualifiedArrayList(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema.JobRefKey);
     if ((tmp != default!)) {
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.JobType> layers
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Types.JobType>();

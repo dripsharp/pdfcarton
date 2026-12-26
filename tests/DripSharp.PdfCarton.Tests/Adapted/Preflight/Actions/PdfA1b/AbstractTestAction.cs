@@ -7,18 +7,15 @@ namespace DripSharp.PdfCarton.Preflight.Actions.PdfA1b;
 public abstract class AbstractTestAction {
   protected internal virtual global::DripSharp.PdfCarton.Preflight.PreflightContext CreateContext() {
     global::DripSharp.PdfCarton.PdModel.PDDocument doc
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      nameof(global::DripSharp.PdfCarton.Loader.LoadPDF),
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
-        "src/test/resources/pdfa-with-annotations-square.pdf")) });
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+        "src/test/resources/pdfa-with-annotations-square.pdf")));
     global::DripSharp.PdfCarton.Preflight.PreflightDocument preflightDocument
-      = new global::DripSharp.PdfCarton.Preflight.PreflightDocument(doc.GetDocument(),
+      = new global::DripSharp.PdfCarton.Preflight.PreflightDocument(doc.Document,
       global::DripSharp.PdfCarton.Preflight.Format.PdfA1b);
     global::DripSharp.PdfCarton.Preflight.PreflightContext ctx
       = new global::DripSharp.PdfCarton.Preflight.PreflightContext();
-    ctx.SetDocument(preflightDocument);
-    preflightDocument.SetContext(ctx);
+    ctx.Document = preflightDocument;
+    preflightDocument.Context = ctx;
     return ctx;
   }
 
@@ -34,7 +31,7 @@ public abstract class AbstractTestAction {
 
   protected internal virtual void Valid(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction action,
     bool valid, string expectedCode) {
-    this.Valid(action.GetCOSObject(), valid,
+    this.Valid(action.COSObject, valid,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight", expectedCode));
   }
 
@@ -43,7 +40,7 @@ public abstract class AbstractTestAction {
     global::DripSharp.PdfCarton.Preflight.Actions.ActionManagerFactory fact
       = new global::DripSharp.PdfCarton.Preflight.Actions.ActionManagerFactory();
     global::DripSharp.PdfCarton.Preflight.PreflightContext ctx = this.CreateContext();
-    ctx.SetConfig(global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.CreatePdfA1BConfiguration());
+    ctx.Config = global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.CreatePdfA1BConfiguration();
     global::DripSharp.PdfCarton.Cos.COSDictionary dict
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.A, action);
@@ -53,14 +50,14 @@ public abstract class AbstractTestAction {
       abstractActionManager.Valid();
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> errors
-      = ctx.GetDocument().GetValidationErrors();
+      = ctx.Document.ValidationErrors;
     if (!valid) {
       global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(errors),
         null);
       if (((expectedCode != default!) && !((expectedCode.Length == 0)))) {
         bool found = false;
         foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError err in errors) {
-          if (global::DripSharp.Runtime.JavaCompat.Equals(err.GetErrorCode(), expectedCode)) {
+          if (global::DripSharp.Runtime.JavaCompat.Equals(err.ErrorCode, expectedCode)) {
             found = true;
             break;
           }
@@ -71,7 +68,7 @@ public abstract class AbstractTestAction {
       global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(errors),
         null);
     }
-    ctx.GetDocument().Dispose();
+    ctx.Document.Dispose();
   }
 
   public AbstractTestAction() {}

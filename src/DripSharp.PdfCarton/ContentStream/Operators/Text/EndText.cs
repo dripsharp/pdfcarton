@@ -16,15 +16,13 @@ public class EndText : global::DripSharp.PdfCarton.ContentStream.Operators.Opera
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
-    context.SetTextMatrix((global::DripSharp.PdfCarton.Util.Matrix)default!);
-    context.SetTextLineMatrix((global::DripSharp.PdfCarton.Util.Matrix)default!);
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
+    context.TextMatrix = (global::DripSharp.PdfCarton.Util.Matrix)default!;
+    context.TextLineMatrix = (global::DripSharp.PdfCarton.Util.Matrix)default!;
     context.EndText();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.EndText;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.EndText;
 
   static EndText() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

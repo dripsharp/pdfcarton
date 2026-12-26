@@ -21,7 +21,7 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
   private bool enableGsub = true;
 
   protected internal readonly global::System.Collections.Generic.IDictionary<string,
-    global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable> Tables
+    global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable> tables
     = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable>();
 
@@ -45,40 +45,30 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     this.data.Dispose();
   }
 
-  public virtual float GetVersion() {
-    return this.version;
+  public virtual float Version {
+    get => this.version;
+    internal set => this.version = value;
   }
 
-  internal virtual void SetVersion(float versionValue) {
-    this.version = versionValue;
-  }
-
-  public virtual bool IsEnableGsub() {
-    return this.enableGsub;
-  }
-
-  public virtual void SetEnableGsub(bool enableGsub) {
-    this.enableGsub = enableGsub;
+  public virtual bool IsEnableGsub {
+    get => this.enableGsub;
+    set => this.enableGsub = value;
   }
 
   internal virtual void AddTable(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table) {
-    global::DripSharp.Runtime.JavaCompat.MapPut(this.Tables, table.GetTag(), table);
+    global::DripSharp.Runtime.JavaCompat.MapPut(this.tables, table.Tag, table);
   }
 
-  public virtual global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable> GetTables() {
-    return this.Tables.Values;
-  }
+  public virtual global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable> Tables => this.tables.Values;
 
   public virtual global::System.Collections.Generic.IDictionary<string,
-    global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable> GetTableMap() {
-    return this.Tables;
-  }
+    global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable> TableMap => this.tables;
 
   public virtual byte[] GetTableBytes(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table) {
     lock (this.lockReadtable) {
-      long currentPosition = this.data.GetCurrentPosition();
-      this.data.Seek(table.GetOffset());
-      byte[] bytes = this.data.Read((int)((int)(table.GetLength())));
+      long currentPosition = this.data.CurrentPosition;
+      this.data.Seek(table.Offset);
+      byte[] bytes = this.data.Read((int)((int)(table.Length)));
       this.data.Seek(currentPosition);
       return bytes;
     }
@@ -86,8 +76,8 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
 
   protected internal virtual global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable GetTable(string tag) {
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table
-      = global::DripSharp.Runtime.JavaCompat.MapGet(this.Tables, tag);
-    if (((table != default!) && !(table.GetInitialized()))) {
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.tables, tag);
+    if (((table != default!) && !(table.Initialized))) {
       this.ReadTable(table);
     }
     return table;
@@ -96,86 +86,54 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
   public virtual byte[] GetTableNBytes(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table,
     int limit) {
     lock (this.lockReadtable) {
-      long currentPosition = this.data.GetCurrentPosition();
-      this.data.Seek(table.GetOffset());
+      long currentPosition = this.data.CurrentPosition;
+      this.data.Seek(table.Offset);
       byte[] bytes = this.data.Read(global::System.Math.Min(limit,
-        (int)((int)(table.GetLength()))));
+        (int)((int)(table.Length))));
       this.data.Seek(currentPosition);
       return bytes;
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable GetNaming() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable Naming => (global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable GetPostScript() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable PostScript => (global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable GetOS2Windows() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable OS2Windows => (global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable GetMaximumProfile() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable MaximumProfile => (global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable GetHeader() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable Header => (global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable GetHorizontalHeader() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable HorizontalHeader => (global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable GetHorizontalMetrics() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable HorizontalMetrics => (global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable GetIndexToLocation() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable IndexToLocation => (global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable GetGlyph() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable Glyph => (global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable GetCmap() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable Cmap => (global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable GetVerticalHeader() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable VerticalHeader => (global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.VerticalHeaderTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable GetVerticalMetrics() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable VerticalMetrics => (global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.VerticalOriginTable GetVerticalOrigin() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.VerticalOriginTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.VerticalOriginTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.VerticalOriginTable VerticalOrigin => (global::DripSharp.PdfCarton.Fonts.Ttf.VerticalOriginTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.VerticalOriginTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.KerningTable GetKerning() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.KerningTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.KerningTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.KerningTable Kerning => (global::DripSharp.PdfCarton.Fonts.Ttf.KerningTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.KerningTable.TableTag)!);
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable GetGsub() {
-    return (global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable.Tag)!);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable Gsub => (global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable)(this.GetTable(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable.TableTag)!);
 
   public virtual global::System.IO.Stream GetOriginalData() {
     return this.data.GetOriginalData();
   }
 
-  public virtual long GetOriginalDataSize() {
-    return this.data.GetOriginalDataSize();
-  }
+  public virtual long OriginalDataSize => this.data.OriginalDataSize;
 
   internal virtual void ReadTable(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table) {
-    long currentPosition = this.data.GetCurrentPosition();
-    this.data.Seek(table.GetOffset());
+    long currentPosition = this.data.CurrentPosition;
+    this.data.Seek(table.Offset);
     table.Read(this, this.data);
     this.data.Seek(currentPosition);
   }
@@ -183,42 +141,46 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
   internal virtual void ReadTableHeaders(string tag,
     global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders outHeaders) {
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table
-      = global::DripSharp.Runtime.JavaCompat.MapGet(this.Tables, tag);
+      = global::DripSharp.Runtime.JavaCompat.MapGet(this.tables, tag);
     if ((table != default!)) {
-      long currentPosition = this.data.GetCurrentPosition();
-      this.data.Seek(table.GetOffset());
+      long currentPosition = this.data.CurrentPosition;
+      this.data.Seek(table.Offset);
       table.ReadHeaders(this, this.data, outHeaders);
       this.data.Seek(currentPosition);
     }
   }
 
-  public virtual int GetNumberOfGlyphs() {
-    if ((this.numberOfGlyphs == unchecked(-1))) {
-      global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable maximumProfile
-        = this.GetMaximumProfile();
-      if ((maximumProfile != default!)) {
-        this.numberOfGlyphs = maximumProfile.GetNumGlyphs();
-      } else {
-        this.numberOfGlyphs = 0;
+  public virtual int NumberOfGlyphs {
+    get {
+      if ((this.numberOfGlyphs == unchecked(-1))) {
+        global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable maximumProfile
+          = this.MaximumProfile;
+        if ((maximumProfile != default!)) {
+          this.numberOfGlyphs = maximumProfile.NumGlyphs;
+        } else {
+          this.numberOfGlyphs = 0;
+        }
       }
+      return this.numberOfGlyphs;
     }
-    return this.numberOfGlyphs;
   }
 
-  public virtual int GetUnitsPerEm() {
-    if ((this.unitsPerEm == unchecked(-1))) {
-      global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable header = this.GetHeader();
-      if ((header != default!)) {
-        this.unitsPerEm = header.GetUnitsPerEm();
-      } else {
-        this.unitsPerEm = 0;
+  public virtual int UnitsPerEm {
+    get {
+      if ((this.unitsPerEm == unchecked(-1))) {
+        global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable header = this.Header;
+        if ((header != default!)) {
+          this.unitsPerEm = header.UnitsPerEm;
+        } else {
+          this.unitsPerEm = 0;
+        }
       }
+      return this.unitsPerEm;
     }
-    return this.unitsPerEm;
   }
 
   public virtual int GetAdvanceWidth(int gid) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable hmtx = this.GetHorizontalMetrics();
+    global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable hmtx = this.HorizontalMetrics;
     if ((hmtx != default!)) {
       return hmtx.GetAdvanceWidth(gid);
     } else {
@@ -227,7 +189,7 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
   }
 
   public virtual int GetAdvanceHeight(int gid) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable vmtx = this.GetVerticalMetrics();
+    global::DripSharp.PdfCarton.Fonts.Ttf.VerticalMetricsTable vmtx = this.VerticalMetrics;
     if ((vmtx != default!)) {
       return vmtx.GetAdvanceHeight(gid);
     } else {
@@ -235,23 +197,25 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     }
   }
 
-  public virtual string GetName() {
-    global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable namingTable = this.GetNaming();
-    if ((namingTable != default!)) {
-      return namingTable.GetPostScriptName();
-    } else {
-      return default!;
+  public virtual string Name {
+    get {
+      global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable namingTable = this.Naming;
+      if ((namingTable != default!)) {
+        return namingTable.PostScriptName;
+      } else {
+        return default!;
+      }
     }
   }
 
   private void ReadPostScriptNames() {
     global::System.Collections.Generic.IDictionary<string, int> psnames = this.postScriptNames;
     if ((psnames == default!)) {
-      global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable post = this.GetPostScript();
+      global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable post = this.PostScript;
       lock (this.lockPSNames) {
         psnames = this.postScriptNames;
         if ((psnames == default!)) {
-          string[] names = ((post != default!) ? post.GetGlyphNames() : (string[])(default!));
+          string[] names = ((post != default!) ? post.GlyphNames : (string[])(default!));
           if ((names != default!)) {
             psnames = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
               int>(names.Length);
@@ -268,14 +232,12 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup GetUnicodeCmapLookup() {
-    return this.GetUnicodeCmapLookup(true);
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup UnicodeCmapLookup => this.GetUnicodeCmapLookup(true);
 
   public virtual global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup GetUnicodeCmapLookup(bool isStrict) {
     global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable cmap = this.GetUnicodeCmapImpl(isStrict);
     if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.enabledGsubFeatures)) {
-      global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable table = this.GetGsub();
+      global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable table = this.Gsub;
       if ((table != default!)) {
         return new global::DripSharp.PdfCarton.Fonts.Ttf.SubstitutingCmapLookup(cmap, table,
           global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.enabledGsubFeatures));
@@ -285,11 +247,11 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
   }
 
   private global::DripSharp.PdfCarton.Fonts.Ttf.CmapSubtable GetUnicodeCmapImpl(bool isStrict) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable cmapTable = this.GetCmap();
+    global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable cmapTable = this.Cmap;
     if ((cmapTable == default!)) {
       if (isStrict) {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The TrueType font ",
-          this.GetName()), " does not contain a 'cmap' table"));
+          this.Name), " does not contain a 'cmap' table"));
       } else {
         return default!;
       }
@@ -321,8 +283,8 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
       if (isStrict) {
         throw new global::System.IO.IOException("The TrueType font does not contain a Unicode cmap");
       } else {
-        if ((cmapTable.GetCmaps().Length > 0)) {
-          cmap = cmapTable.GetCmaps()[0];
+        if ((cmapTable.Cmaps.Length > 0)) {
+          cmap = cmapTable.Cmaps[0];
         }
       }
     }
@@ -337,7 +299,7 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
         name);
       if ((((gid != default!)
         && (global::DripSharp.Runtime.JavaCompat.Unbox(gid) > 0))
-        && (global::DripSharp.Runtime.JavaCompat.Unbox(gid) < this.GetMaximumProfile().GetNumGlyphs()))) {
+        && (global::DripSharp.Runtime.JavaCompat.Unbox(gid) < this.MaximumProfile.NumGlyphs))) {
         return global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(gid);
       }
     }
@@ -352,15 +314,17 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     return 0;
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData GetGsubData() {
-    if (!(this.enableGsub)) {
-      return global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubDataStatics.NoDataFound;
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData GsubData {
+    get {
+      if (!(this.enableGsub)) {
+        return global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubDataStatics.NoDataFound;
+      }
+      global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable table = this.Gsub;
+      if ((table == default!)) {
+        return global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubDataStatics.NoDataFound;
+      }
+      return table.GsubData;
     }
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable table = this.GetGsub();
-    if ((table == default!)) {
-      return global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubDataStatics.NoDataFound;
-    }
-    return table.GetGsubData();
   }
 
   private int ParseUniName(string name) {
@@ -391,11 +355,11 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
 
   public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetPath(string name) {
     int gid = this.NameToGID(name);
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData glyph = this.GetGlyph().GetGlyph(gid);
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphData glyph = this.Glyph.GetGlyph(gid);
     if ((glyph == default!)) {
       return global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
     } else {
-      return glyph.GetPath();
+      return glyph.Path;
     }
   }
 
@@ -408,21 +372,25 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     return (this.NameToGID(name) != 0);
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetFontBBox() {
-    global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable headerTable = this.GetHeader();
-    short xMin = headerTable.GetXMin();
-    short xMax = headerTable.GetXMax();
-    short yMin = headerTable.GetYMin();
-    short yMax = headerTable.GetYMax();
-    float scale = ((float)1000.0F / this.GetUnitsPerEm());
-    return new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox((xMin * scale), (yMin * scale),
-      (xMax * scale), (yMax * scale));
+  public virtual global::DripSharp.PdfCarton.Fonts.Util.BoundingBox FontBBox {
+    get {
+      global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable headerTable = this.Header;
+      short xMin = headerTable.XMin;
+      short xMax = headerTable.XMax;
+      short yMin = headerTable.YMin;
+      short yMax = headerTable.YMax;
+      float scale = ((float)1000.0F / this.UnitsPerEm);
+      return new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox((xMin * scale), (yMin * scale),
+        (xMax * scale), (yMax * scale));
+    }
   }
 
-  public virtual global::System.Collections.Generic.IList<global::System.IConvertible> GetFontMatrix() {
-    float scale = ((float)1000.0F / this.GetUnitsPerEm());
-    return global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>((0.001F
-      * scale), 0, 0, (0.001F * scale), 0, 0);
+  public virtual global::System.Collections.Generic.IList<global::System.IConvertible> FontMatrix {
+    get {
+      float scale = ((float)1000.0F / this.UnitsPerEm);
+      return global::DripSharp.Runtime.JavaCompat.AsList<global::System.IConvertible>((0.001F
+        * scale), 0, 0, (0.001F * scale), 0, 0);
+    }
   }
 
   public virtual void EnableGsubFeature(string featureTag) {
@@ -441,9 +409,9 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
 
   public override string ToString() {
     try {
-      global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable namingTable = this.GetNaming();
+      global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable namingTable = this.Naming;
       if ((namingTable != default!)) {
-        return namingTable.GetPostScriptName();
+        return namingTable.PostScriptName;
       } else {
         return "(null)";
       }

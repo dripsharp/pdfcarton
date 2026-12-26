@@ -50,10 +50,10 @@ internal class CloudyBorder {
 
   internal virtual void CreateCloudyRectangle(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rd) {
     this.rectWithDiff = this.ApplyRectDiff(rd, (float)((float)(((double)(this.lineWidth) / 2))));
-    double left = this.rectWithDiff.GetLowerLeftX();
-    double bottom = this.rectWithDiff.GetLowerLeftY();
-    double right = this.rectWithDiff.GetUpperRightX();
-    double top = this.rectWithDiff.GetUpperRightY();
+    double left = this.rectWithDiff.LowerLeftX;
+    double bottom = this.rectWithDiff.LowerLeftY;
+    double right = this.rectWithDiff.UpperRightX;
+    double top = this.rectWithDiff.UpperRightY;
     this.CloudyRectangleImpl(left, bottom, right, top, false);
     this.Finish();
   }
@@ -79,43 +79,39 @@ internal class CloudyBorder {
 
   internal virtual void CreateCloudyEllipse(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rd) {
     this.rectWithDiff = this.ApplyRectDiff(rd, (float)(0));
-    double left = this.rectWithDiff.GetLowerLeftX();
-    double bottom = this.rectWithDiff.GetLowerLeftY();
-    double right = this.rectWithDiff.GetUpperRightX();
-    double top = this.rectWithDiff.GetUpperRightY();
+    double left = this.rectWithDiff.LowerLeftX;
+    double bottom = this.rectWithDiff.LowerLeftY;
+    double right = this.rectWithDiff.UpperRightX;
+    double top = this.rectWithDiff.UpperRightY;
     this.CloudyEllipseImpl(left, bottom, right, top);
     this.Finish();
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetBBox() {
-    return this.GetRectangle();
-  }
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle BBox => this.Rectangle;
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetRectangle() {
-    return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)((float)(this.bboxMinX)),
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle Rectangle => new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)((float)(this.bboxMinX)),
       (float)((float)(this.bboxMinY)), (float)((float)((this.bboxMaxX - this.bboxMinX))),
       (float)((float)((this.bboxMaxY - this.bboxMinY))));
-  }
 
-  internal virtual global::SkiaSharp.SKMatrix GetMatrix() {
-    return global::DripSharp.PdfCarton.Drawing.PathHelpers.Translation(-(this.bboxMinX),
+  internal virtual global::SkiaSharp.SKMatrix Matrix => global::DripSharp.PdfCarton.Drawing.PathHelpers.Translation(-(this.bboxMinX),
       -(this.bboxMinY));
-  }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetRectDifference() {
-    if ((this.annotRect == default!)) {
-      float d = ((float)(float)(this.lineWidth) / 2);
-      return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(d, d,
-        (float)((float)(this.lineWidth)), (float)((float)(this.lineWidth)));
+  internal virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle RectDifference {
+    get {
+      if ((this.annotRect == default!)) {
+        float d = ((float)(float)(this.lineWidth) / 2);
+        return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(d, d,
+          (float)((float)(this.lineWidth)), (float)((float)(this.lineWidth)));
+      }
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle re = ((this.rectWithDiff != default!)
+        ? this.rectWithDiff : this.annotRect);
+      float left = (re.LowerLeftX - (float)(this.bboxMinX));
+      float bottom = (re.LowerLeftY - (float)(this.bboxMinY));
+      float right = ((float)(this.bboxMaxX) - re.UpperRightX);
+      float top = ((float)(this.bboxMaxY) - re.UpperRightY);
+      return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(left, bottom, (right - left),
+        (top - bottom));
     }
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle re = ((this.rectWithDiff != default!)
-      ? this.rectWithDiff : this.annotRect);
-    float left = (re.GetLowerLeftX() - (float)(this.bboxMinX));
-    float bottom = (re.GetLowerLeftY() - (float)(this.bboxMinY));
-    float right = ((float)(this.bboxMaxX) - re.GetUpperRightX());
-    float top = ((float)(this.bboxMaxY) - re.GetUpperRightY());
-    return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(left, bottom, (right - left),
-      (top - bottom));
   }
 
   private static double Cosine(double dx, double hypot) {
@@ -183,7 +179,7 @@ internal class CloudyBorder {
       }
       return;
     }
-    double cloudRadius = (isEllipse ? this.GetEllipseCloudRadius() : this.GetPolygonCloudRadius());
+    double cloudRadius = (isEllipse ? this.EllipseCloudRadius : this.PolygonCloudRadius);
     if ((cloudRadius < 0.5D)) {
       cloudRadius = 0.5D;
     }
@@ -364,10 +360,10 @@ internal class CloudyBorder {
 
   private global::DripSharp.PdfCarton.PdModel.Common.PDRectangle ApplyRectDiff(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rd,
     float min) {
-    float rectLeft = this.annotRect.GetLowerLeftX();
-    float rectBottom = this.annotRect.GetLowerLeftY();
-    float rectRight = this.annotRect.GetUpperRightX();
-    float rectTop = this.annotRect.GetUpperRightY();
+    float rectLeft = this.annotRect.LowerLeftX;
+    float rectBottom = this.annotRect.LowerLeftY;
+    float rectRight = this.annotRect.UpperRightX;
+    float rectTop = this.annotRect.UpperRightY;
     rectLeft = global::System.Math.Min(rectLeft, rectRight);
     rectBottom = global::System.Math.Min(rectBottom, rectTop);
     rectRight = global::System.Math.Max(rectLeft, rectRight);
@@ -377,10 +373,10 @@ internal class CloudyBorder {
     float rdRight;
     float rdTop;
     if ((rd != default!)) {
-      rdLeft = global::System.Math.Max(rd.GetLowerLeftX(), min);
-      rdBottom = global::System.Math.Max(rd.GetLowerLeftY(), min);
-      rdRight = global::System.Math.Max(rd.GetUpperRightX(), min);
-      rdTop = global::System.Math.Max(rd.GetUpperRightY(), min);
+      rdLeft = global::System.Math.Max(rd.LowerLeftX, min);
+      rdBottom = global::System.Math.Max(rd.LowerLeftY, min);
+      rdRight = global::System.Math.Max(rd.UpperRightX, min);
+      rdTop = global::System.Math.Max(rd.UpperRightY, min);
     } else {
       rdLeft = min;
       rdBottom = min;
@@ -515,7 +511,7 @@ internal class CloudyBorder {
     double[] coords = new double[6];
     global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D> points
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Drawing.Point2D>();
-    while (!(iterator.IsDone())) {
+    while (!(iterator.IsDone)) {
       switch (iterator.CurrentSegment(coords)) {
         case var __case_718_22_0 when __case_718_22_0
           == global::DripSharp.PdfCarton.Drawing.PathIterator.SEG_MOVETO:
@@ -553,7 +549,7 @@ internal class CloudyBorder {
     double top = topOrig;
     double width = (right - left);
     double height = (top - bottom);
-    double cloudRadius = this.GetEllipseCloudRadius();
+    double cloudRadius = this.EllipseCloudRadius;
     double threshold1 = (0.5D * cloudRadius);
     if (((width < threshold1) && (height < threshold1))) {
       this.DrawBasicEllipse(left, bottom, right, top);
@@ -797,13 +793,9 @@ internal class CloudyBorder {
     }
   }
 
-  private double GetEllipseCloudRadius() {
-    return ((4.75D * this.intensity) + (0.5D * this.lineWidth));
-  }
+  private double EllipseCloudRadius => ((4.75D * this.intensity) + (0.5D * this.lineWidth));
 
-  private double GetPolygonCloudRadius() {
-    return ((4 * this.intensity) + (0.5D * this.lineWidth));
-  }
+  private double PolygonCloudRadius => ((4 * this.intensity) + (0.5D * this.lineWidth));
 
   static CloudyBorder() {
     ANGLE_180_DEG = global::System.Math.PI;

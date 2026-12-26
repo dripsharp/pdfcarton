@@ -70,12 +70,12 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
     this.AddSubstitutes("ZapfDingbats",
       new global::System.Collections.Generic.List<string>(global::DripSharp.Runtime.JavaCompat.AsList<string>("ZapfDingbatsITCbyBT-Regular",
       "ZapfDingbatsITC", "Dingbats", "MS-Gothic", "DejaVuSans")));
-    foreach (string baseName in global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetNames()) {
+    foreach (string baseName in global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.Names) {
       if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.GetSubstitutes(baseName))) {
         global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName mappedName
           = global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.GetMappedFontName(baseName);
         this.AddSubstitutes(baseName,
-          new global::System.Collections.Generic.List<string>(this.GetSubstitutes(mappedName.GetName())));
+          new global::System.Collections.Generic.List<string>(this.GetSubstitutes(mappedName.Name)));
       }
     }
     try {
@@ -106,22 +106,21 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
     }
   }
 
-  public void SetProvider(global::DripSharp.PdfCarton.PdModel.Font.FontProvider fontProvider) {
-    this.fontInfoByName
-      = this.CreateFontInfoByName(global::DripSharp.Runtime.JavaCompat.ToListValues<global::DripSharp.PdfCarton.PdModel.Font.FontInfo>(fontProvider.GetFontInfo()));
-    this.fontProvider = fontProvider;
-  }
-
-  public global::DripSharp.PdfCarton.PdModel.Font.FontProvider GetProvider() {
-    if ((this.fontProvider == default!)) {
-      this.SetProvider(global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.DefaultFontProvider.INSTANCE);
+  public global::DripSharp.PdfCarton.PdModel.Font.FontProvider Provider {
+    get {
+      if ((this.fontProvider == default!)) {
+        this.Provider = global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.DefaultFontProvider.INSTANCE;
+      }
+      return this.fontProvider;
     }
-    return this.fontProvider;
+    set {
+      this.fontInfoByName
+        = this.CreateFontInfoByName(global::DripSharp.Runtime.JavaCompat.ToListValues<global::DripSharp.PdfCarton.PdModel.Font.FontInfo>(value.FontInfo));
+      this.fontProvider = value;
+    }
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Font.FontCache GetFontCache() {
-    return global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.fontCache;
-  }
+  public global::DripSharp.PdfCarton.PdModel.Font.FontCache FontCache => global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.fontCache;
 
   private global::System.Collections.Generic.IDictionary<string,
     global::DripSharp.PdfCarton.PdModel.Font.FontInfo> CreateFontInfoByName(global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.PdModel.Font.FontInfo> fontInfoList) {
@@ -130,7 +129,7 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
       = new global::DripSharp.Runtime.JavaLinkedHashMap<string,
       global::DripSharp.PdfCarton.PdModel.Font.FontInfo>();
     foreach (global::DripSharp.PdfCarton.PdModel.Font.FontInfo info in fontInfoList) {
-      foreach (string name in this.GetPostScriptNames(info.GetPostScriptName())) {
+      foreach (string name in this.GetPostScriptNames(info.PostScriptName)) {
         global::DripSharp.Runtime.JavaCompat.MapPut(map, name.ToLowerInvariant(), info);
       }
     }
@@ -167,36 +166,36 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
     string fontName;
     if ((fontDescriptor != default!)) {
       bool isBold = false;
-      string name = fontDescriptor.GetFontName();
+      string name = fontDescriptor.FontName;
       if ((name != default!)) {
-        string lower = fontDescriptor.GetFontName().ToLowerInvariant();
+        string lower = fontDescriptor.FontName.ToLowerInvariant();
         isBold = ((global::DripSharp.Runtime.JavaCompat.StringContains(lower, "bold")
           || global::DripSharp.Runtime.JavaCompat.StringContains(lower, "black"))
           || global::DripSharp.Runtime.JavaCompat.StringContains(lower, "heavy"));
       }
-      if (fontDescriptor.IsFixedPitch()) {
+      if (fontDescriptor.IsFixedPitch) {
         fontName = "Courier";
-        if ((isBold && fontDescriptor.IsItalic())) {
+        if ((isBold && fontDescriptor.IsItalic)) {
           fontName += "-BoldOblique";
         } else {
           if (isBold) {
             fontName += "-Bold";
           } else {
-            if (fontDescriptor.IsItalic()) {
+            if (fontDescriptor.IsItalic) {
               fontName += "-Oblique";
             }
           }
         }
       } else {
-        if (fontDescriptor.IsSerif()) {
+        if (fontDescriptor.IsSerif) {
           fontName = "Times";
-          if ((isBold && fontDescriptor.IsItalic())) {
+          if ((isBold && fontDescriptor.IsItalic)) {
             fontName += "-BoldItalic";
           } else {
             if (isBold) {
               fontName += "-Bold";
             } else {
-              if (fontDescriptor.IsItalic()) {
+              if (fontDescriptor.IsItalic) {
                 fontName += "-Italic";
               } else {
                 fontName += "-Roman";
@@ -205,13 +204,13 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
           }
         } else {
           fontName = "Helvetica";
-          if ((isBold && fontDescriptor.IsItalic())) {
+          if ((isBold && fontDescriptor.IsItalic)) {
             fontName += "-BoldOblique";
           } else {
             if (isBold) {
               fontName += "-Bold";
             } else {
-              if (fontDescriptor.IsItalic()) {
+              if (fontDescriptor.IsItalic) {
                 fontName += "-Oblique";
               }
             }
@@ -289,39 +288,39 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
     if ((postScriptName == default!)) {
       return default!;
     }
-    this.GetProvider();
+    _ = this.Provider;
     global::DripSharp.PdfCarton.PdModel.Font.FontInfo info = this.GetFont(format, postScriptName);
     if ((info != default!)) {
-      return info.GetFont();
+      return info.Font;
     }
     info = this.GetFont(format, global::DripSharp.Runtime.JavaCompat.ReplaceOrdinal(postScriptName,
       "-", ""));
     if ((info != default!)) {
-      return info.GetFont();
+      return info.Font;
     }
     foreach (string substituteName in this.GetSubstitutes(postScriptName)) {
       info = this.GetFont(format, substituteName);
       if ((info != default!)) {
-        return info.GetFont();
+        return info.Font;
       }
     }
     info = this.GetFont(format, global::DripSharp.Runtime.JavaCompat.ReplaceOrdinal(postScriptName,
       ",", "-"));
     if ((info != default!)) {
-      return info.GetFont();
+      return info.Font;
     }
     if (global::DripSharp.Runtime.JavaCompat.StringContains(postScriptName, ",")) {
       postScriptName = global::DripSharp.Runtime.JavaCompat.StringSubstring(postScriptName, 0,
         postScriptName.IndexOf(",", global::System.StringComparison.Ordinal));
       info = this.GetFont(format, postScriptName);
       if ((info != default!)) {
-        return info.GetFont();
+        return info.Font;
       }
     }
     info = this.GetFont(format, global::DripSharp.Runtime.JavaCompat.Concat(postScriptName,
       "-Regular"));
     if ((info != default!)) {
-      return info.GetFont();
+      return info.Font;
     }
     return default!;
   }
@@ -335,7 +334,7 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
     global::DripSharp.PdfCarton.PdModel.Font.FontInfo info
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.fontInfoByName,
       postScriptName.ToLowerInvariant());
-    if (((info != default!) && (info.GetFormat() == format))) {
+    if (((info != default!) && (info.Format == format))) {
       if (global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.JavaStringFormat("getFont('%s','%s') returns %s",
@@ -365,8 +364,8 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
     }
     if (((cidSystemInfo != default!) && (fontDescriptor != default!))) {
       string collection
-        = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(cidSystemInfo.GetRegistry(),
-        "-"), cidSystemInfo.GetOrdering());
+        = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(cidSystemInfo.Registry,
+        "-"), cidSystemInfo.Ordering);
       if ((((global::DripSharp.Runtime.JavaCompat.Equals(collection, "Adobe-GB1")
         || global::DripSharp.Runtime.JavaCompat.Equals(collection, "Adobe-CNS1"))
         || global::DripSharp.Runtime.JavaCompat.Equals(collection, "Adobe-Japan1"))
@@ -380,7 +379,7 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Best match for '",
               baseFont), "': "), bestMatch.info)));
           }
-          global::DripSharp.PdfCarton.Fonts.FontBoxFont font = bestMatch.info.GetFont();
+          global::DripSharp.PdfCarton.Fonts.FontBoxFont font = bestMatch.info.Font;
           if ((font is global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)) {
             return new global::DripSharp.PdfCarton.PdModel.Font.CIDFontMapping((global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)(font!),
               (global::DripSharp.PdfCarton.Fonts.FontBoxFont)default!, true);
@@ -399,7 +398,7 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
 
   private global::DripSharp.Runtime.JavaPriorityQueue<global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.FontMatch> GetFontMatches(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor,
     global::DripSharp.PdfCarton.PdModel.Font.PDCIDSystemInfo cidSystemInfo) {
-    this.GetProvider();
+    _ = this.Provider;
     global::DripSharp.Runtime.JavaPriorityQueue<global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.FontMatch> queue
       = new global::DripSharp.Runtime.JavaPriorityQueue<global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.FontMatch>(20);
     foreach (global::DripSharp.PdfCarton.PdModel.Font.FontInfo info in this.fontInfoByName.Values) {
@@ -408,55 +407,55 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
       }
       global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.FontMatch match
         = new global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.FontMatch(info);
-      if (((fontDescriptor.GetPanose() != default!) && (info.GetPanose() != default!))) {
+      if (((fontDescriptor.Panose != default!) && (info.Panose != default!))) {
         global::DripSharp.PdfCarton.PdModel.Font.PDPanoseClassification panose
-          = fontDescriptor.GetPanose().GetPanose();
-        if ((panose.GetFamilyKind() == info.GetPanose().GetFamilyKind())) {
-          if ((((panose.GetFamilyKind() == 0)
-            && (global::DripSharp.Runtime.JavaCompat.StringContains(info.GetPostScriptName().ToLowerInvariant(),
+          = fontDescriptor.Panose.Panose;
+        if ((panose.FamilyKind == info.Panose.FamilyKind)) {
+          if ((((panose.FamilyKind == 0)
+            && (global::DripSharp.Runtime.JavaCompat.StringContains(info.PostScriptName.ToLowerInvariant(),
             "barcode")
-            || global::DripSharp.Runtime.JavaCompat.StringStartsWith(info.GetPostScriptName(),
+            || global::DripSharp.Runtime.JavaCompat.StringStartsWith(info.PostScriptName,
             "Code"))) && !(this.ProbablyBarcodeFont(fontDescriptor)))) {
             continue;
           }
-          if ((panose.GetSerifStyle() == info.GetPanose().GetSerifStyle())) {
+          if ((panose.SerifStyle == info.Panose.SerifStyle)) {
             match.score += 2;
           } else {
-            if (((((panose.GetSerifStyle() >= 2) && (panose.GetSerifStyle() <= 5))
-              && (info.GetPanose().GetSerifStyle() >= 2)) && (info.GetPanose().GetSerifStyle()
+            if (((((panose.SerifStyle >= 2) && (panose.SerifStyle <= 5))
+              && (info.Panose.SerifStyle >= 2)) && (info.Panose.SerifStyle
               <= 5))) {
               match.score += 1;
             } else {
-              if (((((panose.GetSerifStyle() >= 11) && (panose.GetSerifStyle() <= 13))
-                && (info.GetPanose().GetSerifStyle() >= 11)) && (info.GetPanose().GetSerifStyle()
+              if (((((panose.SerifStyle >= 11) && (panose.SerifStyle <= 13))
+                && (info.Panose.SerifStyle >= 11)) && (info.Panose.SerifStyle
                 <= 13))) {
                 match.score += 1;
               } else {
-                if (((panose.GetSerifStyle() != 0) && (info.GetPanose().GetSerifStyle() != 0))) {
+                if (((panose.SerifStyle != 0) && (info.Panose.SerifStyle != 0))) {
                   match.score -= 1;
                 }
               }
             }
           }
-          int weight = info.GetPanose().GetWeight();
-          int weightClass = info.GetWeightClassAsPanose();
+          int weight = info.Panose.Weight;
+          int weightClass = info.WeightClassAsPanose;
           if ((global::System.Math.Abs(unchecked((weight - weightClass))) > 2)) {
             weight = weightClass;
           }
-          if ((panose.GetWeight() == weight)) {
+          if ((panose.Weight == weight)) {
             match.score += 2;
           } else {
-            if (((panose.GetWeight() > 1) && (weight > 1))) {
-              float dist__631_31 = global::System.Math.Abs(unchecked((panose.GetWeight()
+            if (((panose.Weight > 1) && (weight > 1))) {
+              float dist__631_31 = global::System.Math.Abs(unchecked((panose.Weight
                 - weight)));
               match.score += (1 - (dist__631_31 * 0.5D));
             }
           }
         }
       } else {
-        if (((fontDescriptor.GetFontWeight() > 0) && (info.GetWeightClass() > 0))) {
-          float dist__642_23 = global::System.Math.Abs((fontDescriptor.GetFontWeight()
-            - info.GetWeightClass()));
+        if (((fontDescriptor.FontWeight > 0) && (info.WeightClass > 0))) {
+          float dist__642_23 = global::System.Math.Abs((fontDescriptor.FontWeight
+            - info.WeightClass));
           match.score += (1 - (((float)dist__642_23 / 100) * 0.5D));
         }
       }
@@ -466,11 +465,11 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
   }
 
   private bool ProbablyBarcodeFont(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor) {
-    string ff = fontDescriptor.GetFontFamily();
+    string ff = fontDescriptor.FontFamily;
     if ((ff == default!)) {
       ff = "";
     }
-    string fn = fontDescriptor.GetFontName();
+    string fn = fontDescriptor.FontName;
     if ((fn == default!)) {
       fn = "";
     }
@@ -482,24 +481,24 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
 
   private bool IsCharSetMatch(global::DripSharp.PdfCarton.PdModel.Font.PDCIDSystemInfo cidSystemInfo,
     global::DripSharp.PdfCarton.PdModel.Font.FontInfo info) {
-    string ordering = cidSystemInfo.GetOrdering();
+    string ordering = cidSystemInfo.Ordering;
     if ((ordering == default!)) {
       return false;
     }
-    if ((info.GetCIDSystemInfo() != default!)) {
-      return (global::DripSharp.Runtime.JavaCompat.Equals(info.GetCIDSystemInfo().GetRegistry(),
-        cidSystemInfo.GetRegistry())
-        && global::DripSharp.Runtime.JavaCompat.Equals(info.GetCIDSystemInfo().GetOrdering(),
+    if ((info.CIDSystemInfo != default!)) {
+      return (global::DripSharp.Runtime.JavaCompat.Equals(info.CIDSystemInfo.Registry,
+        cidSystemInfo.Registry)
+        && global::DripSharp.Runtime.JavaCompat.Equals(info.CIDSystemInfo.Ordering,
         ordering));
     } else {
-      long codePageRange = info.GetCodePageRange();
+      long codePageRange = info.CodePageRange;
       long JIS_JAPAN = (1 << unchecked((int)(17)));
       long CHINESE_SIMPLIFIED = (1 << unchecked((int)(18)));
       long KOREAN_WANSUNG = (1 << unchecked((int)(19)));
       long CHINESE_TRADITIONAL = (1 << unchecked((int)(20)));
       long KOREAN_JOHAB = (1 << unchecked((int)(21)));
       if (global::DripSharp.Runtime.JavaCompat.Equals("MalgunGothic-Semilight",
-        info.GetPostScriptName())) {
+        info.PostScriptName)) {
         codePageRange &= ~(((JIS_JAPAN | CHINESE_SIMPLIFIED) | CHINESE_TRADITIONAL));
       }
       if ((global::DripSharp.Runtime.JavaCompat.Equals(ordering, "GB1")
@@ -545,8 +544,8 @@ internal sealed class FontMapperImpl : global::DripSharp.PdfCarton.PdModel.Font.
       global::DripSharp.PdfCarton.PdModel.Font.FontMapperImpl.FontMatch match = queue.Poll();
       global::DripSharp.PdfCarton.PdModel.Font.FontInfo info = match.info;
       global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(match.score,
-        " | "), info.GetMacStyle()), " "), info.GetFamilyClass()), " "), info.GetPanose()), " "),
-        info.GetCIDSystemInfo()), " "), info.GetPostScriptName()), " "), info.GetFormat()));
+        " | "), info.MacStyle), " "), info.FamilyClass), " "), info.Panose), " "),
+        info.CIDSystemInfo), " "), info.PostScriptName), " "), info.Format));
     }
     global::DripSharp.Runtime.JavaCompat.@out.WriteLine("-------");
     return bestMatch;

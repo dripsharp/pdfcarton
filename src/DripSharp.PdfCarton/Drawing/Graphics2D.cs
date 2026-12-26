@@ -160,8 +160,7 @@ public class Graphics2D : IDisposable
     // (black-box probes of Java 25: 1 for TYPE_BYTE_BINARY, 8 for
     // TYPE_BYTE_GRAY, 24 for TYPE_INT_RGB and TYPE_3BYTE_BGR, 32 for
     // TYPE_INT_ARGB), so PDFRenderer draws a BINARY page aliased.
-    internal virtual GraphicsConfiguration GetDeviceConfiguration() =>
-        new(bitmap is null ? 32 : DrawingHelpers.GetImageType(bitmap) switch
+    internal virtual GraphicsConfiguration DeviceConfiguration => new(bitmap is null ? 32 : DrawingHelpers.GetImageType(bitmap) switch
         {
             DrawingHelpers.TYPE_BYTE_BINARY => 1,
             DrawingHelpers.TYPE_BYTE_GRAY => 8,
@@ -215,8 +214,7 @@ public class Graphics2D : IDisposable
     public virtual object? GetRenderingHint(object hintKey) =>
         renderingHints.GetValueOrDefault(hintKey);
 
-    public virtual RenderingHints GetRenderingHints() =>
-        new(renderingHints);
+    public virtual RenderingHints RenderingHints => new(renderingHints);
 
     public virtual bool DrawImage(
         Bitmap image,
@@ -406,31 +404,32 @@ public class Graphics2D : IDisposable
     public virtual void DrawRenderedImage(Bitmap image, SKMatrix imageTransform) =>
         DrawImage(image, imageTransform, null);
 
-    public virtual void SetColor(SKColor color) => SetColor(new RgbColor(color));
+    public virtual void SetColor(SKColor color) => Color = new RgbColor(color);
 
-    public virtual void SetColor(RgbColor color)
-    {
-        this.color = color ?? throw new ArgumentNullException(nameof(color));
-        paint = color;
-    }
+    public virtual RgbColor Color {
+    get => color;
+    set {
+          this.color = value ?? throw new ArgumentNullException(nameof(value));
+          paint = value;
+      }
+  }
+    public virtual RgbColor Background {
+    get => background;
+    set => background = value ?? throw new ArgumentNullException(nameof(value));
+  }
+    public virtual IPaint Paint {
+    get => paint;
+    set => this.paint = value ?? throw new ArgumentNullException(nameof(value));
+  }
+    public virtual IComposite Composite {
+    get => composite;
+    set => this.composite = value ?? throw new ArgumentNullException(nameof(value));
+  }
 
-    public virtual RgbColor GetColor() => color;
-    public virtual void SetBackground(RgbColor color) =>
-        background = color ?? throw new ArgumentNullException(nameof(color));
-    public virtual RgbColor GetBackground() => background;
-    public virtual void SetPaint(IPaint paint) =>
-        this.paint = paint ?? throw new ArgumentNullException(nameof(paint));
-    public virtual IPaint GetPaint() => paint;
-    public virtual void SetComposite(IComposite composite) =>
-        this.composite = composite ?? throw new ArgumentNullException(nameof(composite));
-    public virtual IComposite GetComposite() => composite;
-
-    public virtual void SetStroke(IStroke stroke)
-    {
-        this.stroke = stroke ?? throw new ArgumentNullException(nameof(stroke));
-    }
-
-    public virtual IStroke GetStroke() => stroke;
+    public virtual IStroke Stroke {
+    get => stroke;
+    set => this.stroke = value ?? throw new ArgumentNullException(nameof(value));
+  }
 
     public virtual void ClearRect(int x, int y, int width, int height)
     {
@@ -447,72 +446,72 @@ public class Graphics2D : IDisposable
     }
 
     public virtual void ClipRect(int x, int y, int width, int height) =>
-        IntersectClip(new SKRectI(x, y, x + width, y + height));
+        IntersectClipCore(new SKRectI(x, y, x + width, y + height));
 
     public virtual void SetClip(int x, int y, int width, int height) =>
-        SetClip(new SKRectI(x, y, x + width, y + height));
-
-    public virtual void SetClip(object? clip)
-    {
-        ClearClip();
-        if (clip is not null)
-        {
-            IntersectClip(clip);
-            return;
-        }
-        ResetCanvasState();
-    }
+        Clip = new SKRectI(x, y, x + width, y + height);
 
     // As in Java 2D, a rectangular clip comes back as a Rectangle2D while the
     // transform keeps it axis-aligned, and any other clip as a path.
-    public virtual object? GetClip()
-    {
-        if (clipPath is null || !transform.TryInvert(out var inverse)) return null;
-        if (clipRectangle is not null && AliasedFill.IsAxisAligned(inverse))
-            return inverse.MapRect(clipPath.Bounds);
-        // Java has no inverse fills; an inverse Skia path a caller clipped to
-        // comes back as such a path, which the caller owns.
-        if (clipPath.FillType is SKPathFillType.InverseWinding or SKPathFillType.InverseEvenOdd)
-        {
-            var inverted = new SKPath();
-            clipPath.Transform(in inverse, inverted);
-            return inverted;
-        }
-        using var userPath = new SKPath();
-        clipPath.Transform(in inverse, userPath);
-        var result = new Path2D(Path2D.WIND_NON_ZERO, userPath.VerbCount, doublePrecision: false);
-        result.ReadFrom(userPath);
-        return result;
-    }
+    public virtual object? Clip {
+    get {
+          if (clipPath is null || !transform.TryInvert(out var inverse)) return null;
+          if (clipRectangle is not null && AliasedFill.IsAxisAligned(inverse))
+              return inverse.MapRect(clipPath.Bounds);
+          // Java has no inverse fills; an inverse Skia path a caller clipped to
+          // comes back as such a path, which the caller owns.
+          if (clipPath.FillType is SKPathFillType.InverseWinding or SKPathFillType.InverseEvenOdd)
+          {
+              var inverted = new SKPath();
+              clipPath.Transform(in inverse, inverted);
+              return inverted;
+          }
+          using var userPath = new SKPath();
+          clipPath.Transform(in inverse, userPath);
+          var result = new Path2D(Path2D.WIND_NON_ZERO, userPath.VerbCount, doublePrecision: false);
+          result.ReadFrom(userPath);
+          return result;
+      }
+    set {
+          ClearClip();
+          if (value is not null)
+          {
+              IntersectClipCore(value);
+              return;
+          }
+          ResetCanvasState();
+      }
+  }
 
-    public virtual SKRectI GetClipBounds()
-    {
-        var userClip = GetClip();
-        if (userClip is SKRect rectangle)
-        {
-            return new SKRectI(
-                (int)Math.Floor(rectangle.Left),
-                (int)Math.Floor(rectangle.Top),
-                (int)Math.Ceiling(rectangle.Right),
-                (int)Math.Ceiling(rectangle.Bottom));
-        }
-        if (userClip is SKPath inverted)
-        {
-            using (inverted)
-            {
-                var bounds = inverted.Bounds;
-                return new SKRectI(
-                    (int)Math.Floor(bounds.Left), (int)Math.Floor(bounds.Top),
-                    (int)Math.Ceiling(bounds.Right), (int)Math.Ceiling(bounds.Bottom));
-            }
-        }
-        return userClip is Path2D path ? DrawingHelpers.PathBounds(path) : CanvasClipBounds();
-    }
+    public virtual SKRectI ClipBounds {
+    get {
+          var userClip = Clip;
+          if (userClip is SKRect rectangle)
+          {
+              return new SKRectI(
+                  (int)Math.Floor(rectangle.Left),
+                  (int)Math.Floor(rectangle.Top),
+                  (int)Math.Ceiling(rectangle.Right),
+                  (int)Math.Ceiling(rectangle.Bottom));
+          }
+          if (userClip is SKPath inverted)
+          {
+              using (inverted)
+              {
+                  var bounds = inverted.Bounds;
+                  return new SKRectI(
+                      (int)Math.Floor(bounds.Left), (int)Math.Floor(bounds.Top),
+                      (int)Math.Ceiling(bounds.Right), (int)Math.Ceiling(bounds.Bottom));
+              }
+          }
+          return userClip is Path2D path ? DrawingHelpers.PathBounds(path) : CanvasClipBounds();
+      }
+  }
 
-    public virtual void Clip(object shape)
+    public virtual void IntersectClip(object shape)
     {
         ArgumentNullException.ThrowIfNull(shape);
-        IntersectClip(shape);
+        IntersectClipCore(shape);
     }
 
     public virtual void CopyArea(
@@ -756,18 +755,18 @@ public class Graphics2D : IDisposable
         canvas?.SetMatrix(transform);
     }
 
-    public virtual void Transform(SKMatrix transform)
+    public virtual void ConcatTransform(SKMatrix transform)
     {
         DrawingHelpers.ConcatenateInPlace(ref this.transform, transform);
         canvas?.SetMatrix(this.transform);
     }
-
-    public virtual void SetTransform(SKMatrix transform)
-    {
-        this.transform = transform;
-        canvas?.SetMatrix(this.transform);
-    }
-    public virtual SKMatrix GetTransform() => transform;
+    public virtual SKMatrix Transform {
+    get => transform;
+    set {
+          this.transform = value;
+          canvas?.SetMatrix(this.transform);
+      }
+  }
     public virtual void SetPaintMode()
     {
     }
@@ -802,7 +801,7 @@ public class Graphics2D : IDisposable
     {
         var previous = color;
         var previousPaint = paint;
-        SetColor(backgroundColor);
+        Color = backgroundColor;
         FillRect(x, y, width, height);
         color = previous;
         paint = previousPaint;
@@ -853,7 +852,7 @@ public class Graphics2D : IDisposable
             return;
         }
 
-        if (fill && !IsAntialiasEnabled())
+        if (fill && !IsAntialiasEnabled)
         {
             FillAliased(shape);
             return;
@@ -870,7 +869,7 @@ public class Graphics2D : IDisposable
         // outline, takes Java 2D's coverage (AntialiasedFill). An
         // axis-aligned Rectangle2D keeps Skia's exact coverage, as in Java,
         // and a zero-width stroke stays a Skia hairline.
-        if (bitmap is not null && IsAntialiasEnabled() &&
+        if (bitmap is not null && IsAntialiasEnabled &&
             (fill ? shape is not (SKRect or SKRectI) : stroke is BasicStroke { Width: > 0 }) &&
             FillAntialiased(shape, stroked: !fill, paintBounds))
             return;
@@ -951,7 +950,7 @@ public class Graphics2D : IDisposable
             : paint is RgbColor paintColor ? paintColor : color;
         result.Shader = shader;
         result.IsStroke = stroked;
-        result.IsAntialias = IsAntialiasEnabled();
+        result.IsAntialias = IsAntialiasEnabled;
         // Java 2D draws an aliased BasicStroke at most one device pixel wide
         // (AliasedFill.IsThin) exactly as a zero-width one, dashes
         // included (black-box probes of Java 25 on random paths, transforms,
@@ -967,7 +966,7 @@ public class Graphics2D : IDisposable
         var result = new SKPaint
         {
             Color = SKColors.White,
-            IsAntialias = IsAntialiasEnabled()
+            IsAntialias = IsAntialiasEnabled
         };
         return result;
     }
@@ -1032,7 +1031,7 @@ public class Graphics2D : IDisposable
                 ? CreateImagePaint()
                 : CreateDrawingPaint(stroked, shader);
             ApplyFallbackComposite(directPaint);
-            if ((imagePaint || shader is not null) && IsBinaryDestination())
+            if ((imagePaint || shader is not null) && IsBinaryDestination)
             {
                 DrawSampledIntoBinary(bounds, deviceSpace, draw, directPaint);
                 return;
@@ -1167,7 +1166,7 @@ public class Graphics2D : IDisposable
             // With an alpha composite, the masked bands are drawn as images at
             // their device position (or, on a binary image, mapped as Java maps
             // a sampled colour).
-            if (composite is AlphaComposite && !IsBinaryDestination())
+            if (composite is AlphaComposite && !IsBinaryDestination)
             {
                 deviceCanvas = RequireCanvas();
                 deviceRestore = deviceCanvas.Save();
@@ -1199,7 +1198,7 @@ public class Graphics2D : IDisposable
                     var tile = new SKRectI(left, top,
                         Math.Min(bounds.Right, left + tileWidth), Math.Min(bounds.Bottom, top + tileHeight));
                     var raster = context.GetRaster(tile.Left, tile.Top, tile.Width, tile.Height);
-                    var colorModel = context.GetColorModel();
+                    var colorModel = context.ColorModel;
                     // Only the requested part of a larger raster is drawn.
                     if (raster.Width > tile.Width || raster.Height > tile.Height)
                         raster = raster.CopyRegion(0, 0, Math.Min(raster.Width, tile.Width),
@@ -1338,12 +1337,11 @@ public class Graphics2D : IDisposable
     {
         var drawingPaint = CreateImagePaint();
         ApplyFallbackComposite(drawingPaint);
-        if (!IsBinaryDestination()) ApplyDestinationLuma(drawingPaint);
+        if (!IsBinaryDestination) ApplyDestinationLuma(drawingPaint);
         return drawingPaint;
     }
 
-    private bool IsBinaryDestination() =>
-        bitmap is { ColorType: SKColorType.Gray8 } &&
+    private bool IsBinaryDestination => bitmap is { ColorType: SKColorType.Gray8 } &&
         DrawingHelpers.GetImageType(bitmap) == DrawingHelpers.TYPE_BYTE_BINARY;
 
     // Java 2D composites a sampled colour (an image's, a texture's or a
@@ -1489,12 +1487,12 @@ public class Graphics2D : IDisposable
     //   becomes the rectangle of the device pixels it touches, [floor(lo),
     //   ceil(hi)) on each axis; any other result is rasterised once (see
     //   AliasedFill.ClipRegion).
-    private void IntersectClip(object shape)
+    private void IntersectClipCore(object shape)
     {
         if (shape is Path2D managed)
         {
             using var managedLease = LeasePath(managed);
-            IntersectClip(managedLease.Path);
+            IntersectClipCore(managedLease.Path);
             return;
         }
         var rectangle = AliasedFill.TryDeviceRectangle(
@@ -1583,7 +1581,7 @@ public class Graphics2D : IDisposable
     // (an SVG or PDF document canvas, say) keeps the exact geometry.
     private bool NormalizesStrokes() =>
         bitmap is not null &&
-        IsAntialiasEnabled() &&
+        IsAntialiasEnabled &&
         !ReferenceEquals(
             renderingHints.GetValueOrDefault(RenderingHints.KEY_STROKE_CONTROL),
             RenderingHints.VALUE_STROKE_PURE);
@@ -1618,7 +1616,7 @@ public class Graphics2D : IDisposable
     // False when FillAntialiased would not draw it this way.
     private bool FillManagedAntialiased(Path2D shape)
     {
-        if (bitmap is null || !IsAntialiasEnabled() || paint is not RgbColor) return false;
+        if (bitmap is null || !IsAntialiasEnabled || paint is not RgbColor) return false;
         if (transform.Persp0 != 0 || transform.Persp1 != 0 || transform.Persp2 != 1)
             return false;
         var types = shape.DeviceSegments(transform, out var segmentCount, out var points, out var pathBounds);
@@ -1652,7 +1650,7 @@ public class Graphics2D : IDisposable
         SKColor drawn = paintColor;
         if (drawn.Alpha != byte.MaxValue || !RequireCanvas().IsClipRect) return false;
         AntialiasedFill.Blend(
-            bitmap.GetPixelSpan(), bitmap.RowBytes, mask, bounds, (uint)drawn);
+            bitmap.PixelSpan, bitmap.RowBytes, mask, bounds, (uint)drawn);
         return true;
     }
 
@@ -1747,8 +1745,7 @@ public class Graphics2D : IDisposable
     // with no hint match VALUE_ANTIALIAS_OFF pixel for pixel). A canvas given
     // directly (an SVG or PDF document canvas, say) has no Java counterpart
     // and keeps its exact, antialiased geometry unless told otherwise.
-    private bool IsAntialiasEnabled() =>
-        renderingHints.GetValueOrDefault(RenderingHints.KEY_ANTIALIASING) is var hint &&
+    private bool IsAntialiasEnabled => renderingHints.GetValueOrDefault(RenderingHints.KEY_ANTIALIASING) is var hint &&
         (ReferenceEquals(hint, RenderingHints.VALUE_ANTIALIAS_ON) ||
          (bitmap is null && !ReferenceEquals(hint, RenderingHints.VALUE_ANTIALIAS_OFF)));
 

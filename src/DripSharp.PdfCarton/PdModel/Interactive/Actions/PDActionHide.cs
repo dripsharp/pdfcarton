@@ -9,31 +9,25 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionHide : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "Hide";
+  public const string SubTypeValue = "Hide";
 
   public PDActionHide() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionHide.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionHide.SubTypeValue;
   }
 
   public PDActionHide(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetT() {
-    return this.Action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.T);
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase T {
+    get => this.action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.T);
+    set => this.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.T, value);
   }
 
-  public virtual void SetT(global::DripSharp.PdfCarton.Cos.COSBase t) {
-    this.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.T, t);
-  }
-
-  public virtual bool GetH() {
-    return this.Action.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.H, true);
-  }
-
-  public virtual void SetH(bool h) {
-    this.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.H,
-      global::DripSharp.PdfCarton.Cos.COSBoolean.GetBoolean(h));
+  public virtual bool H {
+    get => this.action.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.H, true);
+    set => this.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.H,
+        global::DripSharp.PdfCarton.Cos.COSBoolean.GetBoolean(value));
   }
 
   static PDActionHide() {

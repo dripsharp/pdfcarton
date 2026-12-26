@@ -13,15 +13,13 @@ public class PDStructureElementTest {
     global::System.Collections.Generic.ISet<string> classSet
       = new global::System.Collections.Generic.HashSet<string>(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElementTest.TARGETPDFDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4197.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElementTest.TARGETPDFDIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4197.pdf")));
       global::System.Exception __dripsharpPrimary_63_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot structureTreeRoot
-          = doc.GetDocumentCatalog().GetStructureTreeRoot();
-        this.CheckElement(structureTreeRoot.GetK(), attributeSet, structureTreeRoot.GetClassMap(),
+          = doc.DocumentCatalog.StructureTreeRoot;
+        this.CheckElement(structureTreeRoot.K, attributeSet, structureTreeRoot.ClassMap,
           classSet);
       } catch (global::System.Exception __dripsharpCaught_63_25_0) {
         __dripsharpPrimary_63_25_0 = __dripsharpCaught_63_25_0;
@@ -49,8 +47,8 @@ public class PDStructureElementTest {
       global::System.Exception __dripsharpPrimary_86_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot structureTreeRoot
-          = doc.GetDocumentCatalog().GetStructureTreeRoot();
-        this.CheckElement(structureTreeRoot.GetK(), attributeSet, structureTreeRoot.GetClassMap(),
+          = doc.DocumentCatalog.StructureTreeRoot;
+        this.CheckElement(structureTreeRoot.K, attributeSet, structureTreeRoot.ClassMap,
           classSet);
       } catch (global::System.Exception __dripsharpCaught_86_25_0) {
         __dripsharpPrimary_86_25_0 = __dripsharpCaught_86_25_0;
@@ -63,23 +61,23 @@ public class PDStructureElementTest {
       if ((r.Size() >= 2)) {
         global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDTableAttributeObject obj0
           = (global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDTableAttributeObject)(r.GetObject(0)!);
-        global::DripSharp.Testing.JavaAssertions.Equal("Table", obj0.GetOwner(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(2, obj0.GetColSpan(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("Table", obj0.Owner, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(2, obj0.ColSpan, null);
         global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject obj1
           = (global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDLayoutAttributeObject)(r.GetObject(1)!);
-        global::DripSharp.Testing.JavaAssertions.Equal("Layout", obj1.GetOwner(), null);
-        global::DripSharp.Testing.JavaAssertions.True(((global::DripSharp.Runtime.JavaCompat.UnboxObject<float>((float?)(obj1.GetWidth()))
+        global::DripSharp.Testing.JavaAssertions.Equal("Layout", obj1.Owner, null);
+        global::DripSharp.Testing.JavaAssertions.True(((global::DripSharp.Runtime.JavaCompat.UnboxObject<float>((float?)(obj1.Width))
           == 166.375F)
-          || (global::DripSharp.Runtime.JavaCompat.UnboxObject<float>((float?)(obj1.GetWidth()))
+          || (global::DripSharp.Runtime.JavaCompat.UnboxObject<float>((float?)(obj1.Width))
           == 246.75F)), null);
-        global::DripSharp.Testing.JavaAssertions.True(((global::DripSharp.Runtime.JavaCompat.UnboxObject<float>((float?)(obj1.GetHeight()))
+        global::DripSharp.Testing.JavaAssertions.True(((global::DripSharp.Runtime.JavaCompat.UnboxObject<float>((float?)(obj1.Height))
           == 14.0F)
-          || (global::DripSharp.Runtime.JavaCompat.UnboxObject<float>((float?)(obj1.GetHeight()))
+          || (global::DripSharp.Runtime.JavaCompat.UnboxObject<float>((float?)(obj1.Height))
           == 17.0F)), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Start", obj1.GetInlineAlign(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("Start", obj1.InlineAlign, null);
         global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.Runtime.JavaCompat.Equals("After",
-          obj1.GetBlockAlign()) || global::DripSharp.Runtime.JavaCompat.Equals("Before",
-          obj1.GetBlockAlign())), null);
+          obj1.BlockAlign) || global::DripSharp.Runtime.JavaCompat.Equals("Before",
+          obj1.BlockAlign)), null);
         global::DripSharp.Testing.JavaAssertions.Equal(0, r.GetRevisionNumber(0), null);
         global::DripSharp.Testing.JavaAssertions.Equal(0, r.GetRevisionNumber(1), null);
       }
@@ -113,10 +111,10 @@ public class PDStructureElementTest {
           global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement structureElement
             = new global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement(kdict);
           global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.Revisions<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject> attributes
-            = structureElement.GetAttributes();
+            = structureElement.Attributes;
           attributeSet.Add(attributes);
           global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.Revisions<string> classNames
-            = structureElement.GetClassNames();
+            = structureElement.ClassNames;
           if ((kdict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.C)
             && !(kdict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.A)))) {
             for (int i = 0; (i < classNames.Size()); ++i) {
@@ -142,66 +140,66 @@ public class PDStructureElementTest {
       = new global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "S"),
       (global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureNode)default!);
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement.Type,
-      structureElement.GetType(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("S", structureElement.GetStructureType(), null);
-    global::DripSharp.Testing.JavaAssertions.Null(structureElement.GetParent(), null);
-    structureElement.SetStructureType(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "T"));
-    global::DripSharp.Testing.JavaAssertions.Equal("T", structureElement.GetStructureType(), null);
-    structureElement.SetElementIdentifier(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Ident"));
-    global::DripSharp.Testing.JavaAssertions.Equal("Ident", structureElement.GetElementIdentifier(),
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement.TypeValue,
+      structureElement.Type, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("S", structureElement.StructureType, null);
+    global::DripSharp.Testing.JavaAssertions.Null(structureElement.Parent, null);
+    structureElement.StructureType = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "T");
+    global::DripSharp.Testing.JavaAssertions.Equal("T", structureElement.StructureType, null);
+    structureElement.ElementIdentifier = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "Ident");
+    global::DripSharp.Testing.JavaAssertions.Equal("Ident", structureElement.ElementIdentifier,
       null);
-    structureElement.SetRevisionNumber(33);
-    global::DripSharp.Testing.JavaAssertions.Equal(33, structureElement.GetRevisionNumber(), null);
+    structureElement.RevisionNumber = 33;
+    global::DripSharp.Testing.JavaAssertions.Equal(33, structureElement.RevisionNumber, null);
     structureElement.IncrementRevisionNumber();
-    global::DripSharp.Testing.JavaAssertions.Equal(34, structureElement.GetRevisionNumber(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(34, structureElement.RevisionNumber, null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => structureElement.SetRevisionNumber(unchecked(-1)), null);
-    structureElement.SetTitle(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Title"));
-    global::DripSharp.Testing.JavaAssertions.Equal("Title", structureElement.GetTitle(), null);
-    structureElement.SetLanguage(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Klingon"));
-    global::DripSharp.Testing.JavaAssertions.Equal("Klingon", structureElement.GetLanguage(), null);
-    structureElement.SetAlternateDescription(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Alto"));
+      => structureElement.RevisionNumber = unchecked(-1), null);
+    structureElement.Title = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "Title");
+    global::DripSharp.Testing.JavaAssertions.Equal("Title", structureElement.Title, null);
+    structureElement.Language = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "Klingon");
+    global::DripSharp.Testing.JavaAssertions.Equal("Klingon", structureElement.Language, null);
+    structureElement.AlternateDescription = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "Alto");
     global::DripSharp.Testing.JavaAssertions.Equal("Alto",
-      structureElement.GetAlternateDescription(), null);
-    structureElement.SetActualText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Actual"));
-    global::DripSharp.Testing.JavaAssertions.Equal("Actual", structureElement.GetActualText(),
+      structureElement.AlternateDescription, null);
+    structureElement.ActualText = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "Actual");
+    global::DripSharp.Testing.JavaAssertions.Equal("Actual", structureElement.ActualText,
       null);
-    structureElement.SetExpandedForm(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "ExpF"));
-    global::DripSharp.Testing.JavaAssertions.Equal("ExpF", structureElement.GetExpandedForm(),
+    structureElement.ExpandedForm = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "ExpF");
+    global::DripSharp.Testing.JavaAssertions.Equal("ExpF", structureElement.ExpandedForm,
       null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => structureElement.AppendKid(unchecked(-1)), null);
     structureElement.AppendKid(0);
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDMarkedContentReference mcr1
       = new global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDMarkedContentReference();
-    mcr1.SetMCID(1);
+    mcr1.MCID = 1;
     structureElement.AppendKid(mcr1);
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDMarkedContentReference mcr2
       = new global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDMarkedContentReference();
-    mcr2.SetMCID(2);
+    mcr2.MCID = 2;
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent mc2
       = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent.Create(global::DripSharp.PdfCarton.Cos.COSName.S,
-      mcr2.GetCOSObject());
+      mcr2.COSObject);
     structureElement.AppendKid(mc2);
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDMarkedContentReference mcrSubZero
       = new global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDMarkedContentReference();
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => mcrSubZero.SetMCID(unchecked(-1)), null);
-    mcrSubZero.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid, unchecked(-1));
+      => mcrSubZero.MCID = unchecked(-1), null);
+    mcrSubZero.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid, unchecked(-1));
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent mcSubZero
       = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDMarkedContent.Create(global::DripSharp.PdfCarton.Cos.COSName.S,
-      mcrSubZero.GetCOSObject());
+      mcrSubZero.COSObject);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => structureElement.AppendKid(mcSubZero), null);
-    global::System.Collections.Generic.IList<object> kids = structureElement.GetKids();
+    global::System.Collections.Generic.IList<object> kids = structureElement.Kids;
     global::DripSharp.Testing.JavaAssertions.Equal(3,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(kids), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0,
@@ -210,8 +208,8 @@ public class PDStructureElementTest {
       = (global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDMarkedContentReference)(global::DripSharp.Runtime.JavaCompat.ListGet(kids,
       1)!);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDMarkedContentReference.Type,
-      mcr1.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, mcr1.GetMCID(), null);
+      mcr1.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, mcr1.MCID, null);
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.Runtime.JavaCompat.ListGet(kids, 2), null);
   }

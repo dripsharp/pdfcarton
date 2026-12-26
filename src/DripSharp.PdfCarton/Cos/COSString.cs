@@ -123,35 +123,32 @@ public sealed class COSString : global::DripSharp.PdfCarton.Cos.COSBase {
     this.bytes = global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(value, value.Length);
   }
 
-  public void SetForceHexForm(bool value) {
-    this.forceHexForm = value;
+  public bool ForceHexForm {
+    get => this.forceHexForm;
+    set => this.forceHexForm = value;
   }
 
-  public bool GetForceHexForm() {
-    return this.forceHexForm;
-  }
-
-  public string GetString() {
-    if ((this.bytes.Length >= 2)) {
-      if ((((this.bytes[0] & 255) == 254) && ((this.bytes[1] & 255) == 255))) {
-        return global::DripSharp.Runtime.JavaCompat.NewString(this.bytes, 2,
-          unchecked((this.bytes.Length - 2)),
-          global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE);
-      } else {
-        if ((((this.bytes[0] & 255) == 255) && ((this.bytes[1] & 255) == 254))) {
+  public string String {
+    get {
+      if ((this.bytes.Length >= 2)) {
+        if ((((this.bytes[0] & 255) == 254) && ((this.bytes[1] & 255) == 255))) {
           return global::DripSharp.Runtime.JavaCompat.NewString(this.bytes, 2,
             unchecked((this.bytes.Length - 2)),
-            global::DripSharp.Runtime.JavaStandardCharsets.UTF16LE);
+            global::DripSharp.Runtime.JavaStandardCharsets.UTF16BE);
+        } else {
+          if ((((this.bytes[0] & 255) == 255) && ((this.bytes[1] & 255) == 254))) {
+            return global::DripSharp.Runtime.JavaCompat.NewString(this.bytes, 2,
+              unchecked((this.bytes.Length - 2)),
+              global::DripSharp.Runtime.JavaStandardCharsets.UTF16LE);
+          }
         }
       }
+      return global::DripSharp.PdfCarton.Cos.PDFDocEncoding.ToString(this.bytes);
     }
-    return global::DripSharp.PdfCarton.Cos.PDFDocEncoding.ToString(this.bytes);
   }
 
-  public string GetASCII() {
-    return global::DripSharp.Runtime.JavaCompat.NewString(this.bytes,
+  public string ASCII => global::DripSharp.Runtime.JavaCompat.NewString(this.bytes,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII);
-  }
 
   public byte[] GetBytes() {
     return global::DripSharp.Runtime.JavaCompat.CopyOf<byte>(this.bytes, this.bytes.Length);
@@ -169,7 +166,7 @@ public sealed class COSString : global::DripSharp.PdfCarton.Cos.COSBase {
     if ((obj is global::DripSharp.PdfCarton.Cos.COSString)) {
       global::DripSharp.PdfCarton.Cos.COSString strObj
         = (global::DripSharp.PdfCarton.Cos.COSString)(obj!);
-      return (global::DripSharp.Runtime.JavaCompat.Equals(this.GetString(), strObj.GetString())
+      return (global::DripSharp.Runtime.JavaCompat.Equals(this.String, strObj.String)
         && (this.forceHexForm == strObj.forceHexForm));
     }
     return false;
@@ -182,7 +179,7 @@ public sealed class COSString : global::DripSharp.PdfCarton.Cos.COSBase {
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("COSString{",
-      this.GetString()), "}");
+      this.String), "}");
   }
 
   static COSString() {

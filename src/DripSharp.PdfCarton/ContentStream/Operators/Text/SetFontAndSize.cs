@@ -36,22 +36,20 @@ public class SetFontAndSize
     global::DripSharp.PdfCarton.Cos.COSName fontName
       = (global::DripSharp.PdfCarton.Cos.COSName)(base0!);
     float fontSize = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base1!)).FloatValue();
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDTextState textState
-      = context.GetGraphicsState().GetTextState();
-    textState.SetFontSize(fontSize);
-    global::DripSharp.PdfCarton.PdModel.Font.PDFont font = context.GetResources().GetFont(fontName);
+      = context.GraphicsState.TextState;
+    textState.FontSize = fontSize;
+    global::DripSharp.PdfCarton.PdModel.Font.PDFont font = context.Resources.GetFont(fontName);
     if ((font == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.ContentStream.Operators.Text.SetFontAndSize.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("font '",
-        fontName.GetName()), "' not found in resources")));
+        fontName.Value), "' not found in resources")));
     }
-    textState.SetFont(font);
+    textState.Font = font;
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetFontAndSize;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetFontAndSize;
 
   static SetFontAndSize() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

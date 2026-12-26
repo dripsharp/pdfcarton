@@ -7,7 +7,7 @@ namespace DripSharp.PdfCarton.PdModel.Interactive.Form;
 public class TestUtils {
   public static global::System.Collections.Generic.IList<string> GetStringsFromStream(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field) {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-      = global::DripSharp.Runtime.JavaCompat.ListGet(field.GetWidgets(), 0);
+      = global::DripSharp.Runtime.JavaCompat.ListGet(field.Widgets, 0);
     global::DripSharp.PdfCarton.PdfParser.PDFStreamParser parser
       = new global::DripSharp.PdfCarton.PdfParser.PDFStreamParser(widget.GetNormalAppearanceStream());
     global::System.Collections.Generic.IList<object> tokens = parser.Parse();
@@ -15,7 +15,7 @@ public class TestUtils {
       (value0) => typeof(global::DripSharp.PdfCarton.Cos.COSString).IsInstanceOfType(value0)),
       (value0)
       => global::DripSharp.Runtime.JavaCompat.ClassCast<global::DripSharp.PdfCarton.Cos.COSString>(typeof(global::DripSharp.PdfCarton.Cos.COSString),
-      value0)), (value0) => value0.GetString()), (value0)
+      value0)), (value0) => value0.String), (value0)
       => global::DripSharp.Runtime.JavaCompat.StringTrim(value0)));
   }
 }

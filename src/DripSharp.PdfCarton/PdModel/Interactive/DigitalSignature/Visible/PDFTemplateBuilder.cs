@@ -91,7 +91,7 @@ public interface PDFTemplateBuilder {
   public void CreateWidgetDictionary(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField signatureField,
     global::DripSharp.PdfCarton.PdModel.PDResources holderFormResources);
 
-  public global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDFTemplateStructure GetStructure();
+  public global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.Visible.PDFTemplateStructure Structure { get; }
 
   public void CloseTemplate(global::DripSharp.PdfCarton.PdModel.PDDocument template);
 }

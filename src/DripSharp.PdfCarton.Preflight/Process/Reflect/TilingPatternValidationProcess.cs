@@ -11,8 +11,8 @@ namespace DripSharp.PdfCarton.Preflight.Process.Reflect;
 public class TilingPatternValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
-    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.GetValidationPath();
-    if (vPath.IsEmpty()) {
+    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.ValidationPath;
+    if (vPath.IsEmpty) {
       return;
     } else {
       if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern)))) {
@@ -33,7 +33,7 @@ public class TilingPatternValidationProcess
   protected internal virtual void ParseResources(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.PDPage page,
     global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern) {
-    global::DripSharp.PdfCarton.PdModel.PDResources resources = pattern.GetResources();
+    global::DripSharp.PdfCarton.PdModel.PDResources resources = pattern.Resources;
     if ((resources != default!)) {
       global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context, resources,
         global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.ResourcesProcess);
@@ -51,7 +51,7 @@ public class TilingPatternValidationProcess
   protected internal virtual void CheckMandatoryFields(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.PDPage page,
     global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dictionary = pattern.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary dictionary = pattern.COSObject;
     bool res = (dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Resources) != default!);
     res = (res && (dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Bbox) != default!));
     res = (res && (dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.PaintType)

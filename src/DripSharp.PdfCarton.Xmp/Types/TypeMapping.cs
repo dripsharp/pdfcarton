@@ -52,9 +52,9 @@ public sealed class TypeMapping {
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Types.Types>>();
     foreach (global::DripSharp.PdfCarton.Xmp.Types.Types type in global::DripSharp.PdfCarton.Xmp.Types.Types.Values()) {
-      if (type.IsStructured()) {
+      if (type.IsStructured) {
         global::System.Type clz
-          = global::DripSharp.Runtime.JavaCompat.ClassAsSubclass(type.GetImplementingClass(),
+          = global::DripSharp.Runtime.JavaCompat.ClassAsSubclass(type.ImplementingClass,
           typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType));
         global::DripSharp.PdfCarton.Xmp.Types.StructuredType st
           = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(clz,
@@ -138,7 +138,7 @@ public sealed class TypeMapping {
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.definedStructuredNamespaces2,
       @namespace);
     foreach (global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription propDesc in propDescList) {
-      if (global::DripSharp.Runtime.JavaCompat.CollectionContains(propDesc.GetPropertiesNames(),
+      if (global::DripSharp.Runtime.JavaCompat.CollectionContains(propDesc.PropertiesNames,
         pdfaFieldName)) {
         return propDesc;
       }
@@ -150,7 +150,7 @@ public sealed class TypeMapping {
     string propertyName) {
     try {
       global::System.Type propertyTypeClass
-        = global::DripSharp.Runtime.JavaCompat.ClassAsSubclass(type.GetImplementingClass(),
+        = global::DripSharp.Runtime.JavaCompat.ClassAsSubclass(type.ImplementingClass,
         typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType));
       global::System.Reflection.ConstructorInfo construct
         = global::DripSharp.Runtime.JavaCompat.ClassGetDeclaredConstructor(propertyTypeClass,
@@ -158,7 +158,7 @@ public sealed class TypeMapping {
       global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType tmp
         = global::DripSharp.Runtime.JavaCompat.ConstructorInvoke<global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType>(construct,
         this.metadata);
-      tmp.SetPropertyName(propertyName);
+      tmp.PropertyName = propertyName;
       return tmp;
     } catch (global::System.Exception e) when (e is global::System.Reflection.TargetInvocationException or global::System.ArgumentException or global::System.MemberAccessException or global::System.Security.SecurityException or global::System.MissingMethodException) {
       throw new global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException(global::DripSharp.Runtime.JavaCompat.Concat("Failed to instantiate structured type : ",
@@ -176,7 +176,7 @@ public sealed class TypeMapping {
     string prefix, string name, object value, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     object[] @params = new object[] { this.metadata, nsuri, prefix, name, value };
     global::System.Type clz
-      = global::DripSharp.Runtime.JavaCompat.ClassAsSubclass(type.GetImplementingClass(),
+      = global::DripSharp.Runtime.JavaCompat.ClassAsSubclass(type.ImplementingClass,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty));
     try {
       global::System.Reflection.ConstructorInfo cons
@@ -289,7 +289,7 @@ public sealed class TypeMapping {
         global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription propDesc__375_39
           = global::DripSharp.Runtime.JavaCompat.MapGet(this.structuredMappings, st);
         if (((factory == default!)
-          || global::DripSharp.Runtime.JavaCompat.CollectionContains(propDesc__375_39.GetPropertiesNames(),
+          || global::DripSharp.Runtime.JavaCompat.CollectionContains(propDesc__375_39.PropertiesNames,
           qName.Name))) {
           return global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(st,
             global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple);
@@ -308,7 +308,7 @@ public sealed class TypeMapping {
           global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription propDesc__393_43
             = global::DripSharp.Runtime.JavaCompat.MapGet(this.structuredMappings,
             type__391_28);
-          if (global::DripSharp.Runtime.JavaCompat.CollectionContains(propDesc__393_43.GetPropertiesNames(),
+          if (global::DripSharp.Runtime.JavaCompat.CollectionContains(propDesc__393_43.PropertiesNames,
             qName.Name)) {
             return global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(type__391_28,
               global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple);

@@ -11,16 +11,3 @@ namespace DripSharp.PdfCarton.PdModel.Fixup.Processor;
 public interface PDDocumentProcessor {
   public void Process();
 }
-
-public sealed class __PDDocumentProcessorFunctionalAdapter
-: global::DripSharp.PdfCarton.PdModel.Fixup.Processor.PDDocumentProcessor {
-  private readonly global::System.Action implementation;
-
-  public __PDDocumentProcessorFunctionalAdapter(global::System.Action implementation) {
-    this.implementation = implementation;
-  }
-
-  public void Process() {
-    this.implementation();
-  }
-}

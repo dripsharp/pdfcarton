@@ -16,16 +16,16 @@ public class TestRadioButtons {
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(doc);
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton radioButton
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton(form);
-        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.GetDefaultValue(), null);
+        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.DefaultValue, null);
         global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.GetSelectedExportValues(),
           null);
-        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.GetExportValues(), null);
-        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.ExportValues, null);
+        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.Value, null);
         global::System.Collections.Generic.IList<string> options
           = new global::System.Collections.Generic.List<string>();
         global::DripSharp.Runtime.JavaCompat.Add(options, "Value01");
         global::DripSharp.Runtime.JavaCompat.Add(options, "Value02");
-        radioButton.SetExportValues(options);
+        radioButton.ExportValues = options;
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets
           = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget>();
         for (int i = 0; (i < global::DripSharp.Runtime.JavaCompat.CollectionCount(options)); i++) {
@@ -42,8 +42,8 @@ public class TestRadioButtons {
             = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary();
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry appearanceNEntry
             = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry(apNDict);
-          appearance.SetNormalAppearance(appearanceNEntry);
-          widget.SetAppearance(appearance);
+          appearance.NormalAppearance = appearanceNEntry;
+          widget.Appearance = appearance;
           widget.SetAppearanceState(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "Off"));
           global::DripSharp.Runtime.JavaCompat.Add(widgets, widget);
@@ -51,7 +51,7 @@ public class TestRadioButtons {
         radioButton.SetWidgets(widgets);
         radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Value01"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Value01", radioButton.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("Value01", radioButton.Value, null);
         global::DripSharp.Testing.JavaAssertions.Equal(1,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(radioButton.GetSelectedExportValues()),
           null);
@@ -59,14 +59,14 @@ public class TestRadioButtons {
           global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetSelectedExportValues(), 0),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal("Value01",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 0).GetAppearanceState().GetName(),
+          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 0).AppearanceState.Value,
           null);
         global::DripSharp.Testing.JavaAssertions.Equal("Off",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 1).GetAppearanceState().GetName(),
+          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 1).AppearanceState.Value,
           null);
         radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Value02"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Value02", radioButton.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("Value02", radioButton.Value, null);
         global::DripSharp.Testing.JavaAssertions.Equal(1,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(radioButton.GetSelectedExportValues()),
           null);
@@ -74,38 +74,38 @@ public class TestRadioButtons {
           global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetSelectedExportValues(), 0),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal("Off",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 0).GetAppearanceState().GetName(),
+          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 0).AppearanceState.Value,
           null);
         global::DripSharp.Testing.JavaAssertions.Equal("Value02",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 1).GetAppearanceState().GetName(),
+          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 1).AppearanceState.Value,
           null);
         radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Off"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", radioButton.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("Off", radioButton.Value, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(radioButton.GetSelectedExportValues()),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal("Off",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 0).GetAppearanceState().GetName(),
+          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 0).AppearanceState.Value,
           null);
         global::DripSharp.Testing.JavaAssertions.Equal("Off",
-          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 1).GetAppearanceState().GetName(),
+          global::DripSharp.Runtime.JavaCompat.ListGet(widgets, 1).AppearanceState.Value,
           null);
         global::DripSharp.PdfCarton.Cos.COSArray optItem
-          = (global::DripSharp.PdfCarton.Cos.COSArray)(radioButton.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt)!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
+          = (global::DripSharp.PdfCarton.Cos.COSArray)(radioButton.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt)!);
+        global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(2, optItem.Size(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ListGet(options,
           0), optItem.GetString(0), null);
         global::System.Collections.Generic.IList<string> retrievedOptions
-          = radioButton.GetExportValues();
+          = radioButton.ExportValues;
         global::DripSharp.Testing.JavaAssertions.Equal(2,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(retrievedOptions), null);
         global::DripSharp.Testing.JavaAssertions.Equal(retrievedOptions, options, null);
-        radioButton.SetExportValues((global::System.Collections.Generic.IList<string>)default!);
-        global::DripSharp.Testing.JavaAssertions.Null(radioButton.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
+        radioButton.ExportValues = (global::System.Collections.Generic.IList<string>)default!;
+        global::DripSharp.Testing.JavaAssertions.Null(radioButton.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
           null);
-        global::DripSharp.Testing.JavaAssertions.Equal(radioButton.GetExportValues(),
+        global::DripSharp.Testing.JavaAssertions.Equal(radioButton.ExportValues,
           new global::System.Collections.Generic.List<object>(), null);
       } catch (global::System.Exception __dripsharpCaught_63_25_0) {
         __dripsharpPrimary_63_25_0 = __dripsharpCaught_63_25_0;
@@ -118,17 +118,15 @@ public class TestRadioButtons {
 
   internal virtual void TestPDFBox3656NotInUnison() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
       global::System.Exception __dripsharpPrimary_147_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison(),
+        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "the radio buttons can be selected individually although having the same ON value"));
       } catch (global::System.Exception __dripsharpCaught_147_25_0) {
@@ -142,24 +140,22 @@ public class TestRadioButtons {
 
   internal virtual void TestPDFBox3656ByValidExportValue() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
       global::System.Exception __dripsharpPrimary_167_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison(),
+        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "the radio buttons can be selected individually although having the same ON value"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.GetValue(),
+        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "initially no option shall be selected"));
         field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Checking"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Checking", field.GetValue(),
+        global::DripSharp.Testing.JavaAssertions.Equal("Checking", field.Value,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "setting by the export value should also return that"));
       } catch (global::System.Exception __dripsharpCaught_167_25_0) {
@@ -173,20 +169,18 @@ public class TestRadioButtons {
 
   internal virtual void TestPDFBox3656ByInvalidExportValue() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
       global::System.Exception __dripsharpPrimary_190_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison(),
+        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "the radio buttons can be selected individually although having the same ON value"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.GetValue(),
+        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "initially no option shall be selected"));
         global::System.Exception exception
@@ -199,7 +193,7 @@ public class TestRadioButtons {
         string actualMessage = global::DripSharp.Runtime.JavaCompat.ExceptionMessage(exception);
         global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.StringContains(actualMessage,
           expectedMessage), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.GetValue(),
+        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "no option shall be selected"));
         global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(field.GetSelectedExportValues()),
@@ -216,24 +210,22 @@ public class TestRadioButtons {
 
   internal virtual void TestPDFBox3656ByValidIndex() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
       global::System.Exception __dripsharpPrimary_226_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison(),
+        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "the radio buttons can be selected individually although having the same ON value"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.GetValue(),
+        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "initially no option shall be selected"));
         field.SetValue(4);
-        global::DripSharp.Testing.JavaAssertions.Equal("Checking", field.GetValue(),
+        global::DripSharp.Testing.JavaAssertions.Equal("Checking", field.Value,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "setting by the index value should return the corresponding export"));
       } catch (global::System.Exception __dripsharpCaught_226_25_0) {
@@ -247,20 +239,18 @@ public class TestRadioButtons {
 
   internal virtual void TestPDFBox3656ByInvalidIndex() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
       global::System.Exception __dripsharpPrimary_252_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison(),
+        global::DripSharp.Testing.JavaAssertions.False(field.IsRadiosInUnison,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "the radio buttons can be selected individually although having the same ON value"));
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.GetValue(),
+        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "initially no option shall be selected"));
         global::System.Exception exception
@@ -273,7 +263,7 @@ public class TestRadioButtons {
         string actualMessage = global::DripSharp.Runtime.JavaCompat.ExceptionMessage(exception);
         global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.StringContains(actualMessage,
           expectedMessage), null);
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.GetValue(),
+        global::DripSharp.Testing.JavaAssertions.Equal("Off", field.Value,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "no option shall be selected"));
         global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(field.GetSelectedExportValues()),
@@ -290,17 +280,15 @@ public class TestRadioButtons {
 
   internal virtual void TestPDFBox4617IndexNoneSelected() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
       global::System.Exception __dripsharpPrimary_285_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Checking/Savings"))!);
-        global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), field.GetSelectedIndex(),
+        global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), field.SelectedIndex,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "if there is no value set the index shall be -1"));
       } catch (global::System.Exception __dripsharpCaught_285_25_0) {
@@ -314,18 +302,16 @@ public class TestRadioButtons {
 
   internal virtual void TestPDFBox4617IndexForSetByOption() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
       global::System.Exception __dripsharpPrimary_302_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Checking/Savings"))!);
         field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Checking"));
-        global::DripSharp.Testing.JavaAssertions.Equal(0, field.GetSelectedIndex(),
+        global::DripSharp.Testing.JavaAssertions.Equal(0, field.SelectedIndex,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "the index shall be equal with the first entry of Checking which is 0"));
       } catch (global::System.Exception __dripsharpCaught_302_25_0) {
@@ -339,21 +325,19 @@ public class TestRadioButtons {
 
   internal virtual void TestPDFBox4617IndexForSetByIndex() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.PdModel.Interactive.Form.TestRadioButtons.TESTFILE3656);
       global::System.Exception __dripsharpPrimary_320_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Checking/Savings"))!);
         field.SetValue(4);
-        global::DripSharp.Testing.JavaAssertions.Equal("Checking", field.GetValue(),
+        global::DripSharp.Testing.JavaAssertions.Equal("Checking", field.Value,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "setting by the index value should return the corresponding export"));
-        global::DripSharp.Testing.JavaAssertions.Equal(4, field.GetSelectedIndex(),
+        global::DripSharp.Testing.JavaAssertions.Equal(4, field.SelectedIndex,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "the index shall be equals with the set value of 4"));
       } catch (global::System.Exception __dripsharpCaught_320_25_0) {
@@ -374,38 +358,38 @@ public class TestRadioButtons {
       global::System.Exception __dripsharpPrimary_343_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Formular1[0].Seite1[0].TF_P[0].Optionsfeldliste[0]"))!);
         field.SetValue(0);
-        global::DripSharp.Testing.JavaAssertions.Equal("1", field.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("1", field.Value, null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "0")),
-          field.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
+          field.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
           null);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, field.GetSelectedIndex(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(0, field.SelectedIndex, null);
         field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "1"));
-        global::DripSharp.Testing.JavaAssertions.Equal("1", field.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("1", field.Value, null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "0")),
-          field.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
+          field.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
           null);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, field.GetSelectedIndex(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(0, field.SelectedIndex, null);
         field.SetValue(1);
-        global::DripSharp.Testing.JavaAssertions.Equal("2", field.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("2", field.Value, null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "1")),
-          field.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
+          field.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
           null);
-        global::DripSharp.Testing.JavaAssertions.Equal(1, field.GetSelectedIndex(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, field.SelectedIndex, null);
         field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "2"));
-        global::DripSharp.Testing.JavaAssertions.Equal("2", field.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("2", field.Value, null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "1")),
-          field.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
+          field.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V),
           null);
-        global::DripSharp.Testing.JavaAssertions.Equal(1, field.GetSelectedIndex(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, field.SelectedIndex, null);
       } catch (global::System.Exception __dripsharpCaught_343_25_0) {
         __dripsharpPrimary_343_25_0 = __dripsharpCaught_343_25_0;
         throw;
@@ -425,20 +409,18 @@ public class TestRadioButtons {
     global::DripSharp.Runtime.JavaByteArrayOutputStream baos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(); {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__390_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
       global::System.Exception __dripsharpPrimary_390_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__392_24
-          = document__390_25.GetDocumentCatalog().GetAcroForm();
+          = document__390_25.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field__393_21
           = acroForm__392_24.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Geschlecht"));
         field__393_21.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "m\u00E4nnlich"));
         global::DripSharp.PdfCarton.Cos.COSName vEntry__398_21
-          = (global::DripSharp.PdfCarton.Cos.COSName)(field__393_21.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V)!);
+          = (global::DripSharp.PdfCarton.Cos.COSName)(field__393_21.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V)!);
         global::DripSharp.Testing.JavaAssertions.NotNull(vEntry__398_21,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should not be null after setValue"));
@@ -452,8 +434,8 @@ public class TestRadioButtons {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should contain ISO-8859-1 encoded \u00E4 (0xE4)"));
         global::DripSharp.PdfCarton.Cos.COSName asEntry__410_21
-          = (global::DripSharp.PdfCarton.Cos.COSName)(global::DripSharp.Runtime.JavaCompat.ListGet(field__393_21.GetWidgets(),
-          0).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As)!);
+          = (global::DripSharp.PdfCarton.Cos.COSName)(global::DripSharp.Runtime.JavaCompat.ListGet(field__393_21.Widgets,
+          0).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As)!);
         global::DripSharp.Testing.JavaAssertions.NotNull(asEntry__410_21,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should not be null after setValue"));
@@ -480,12 +462,12 @@ public class TestRadioButtons {
       global::System.Exception __dripsharpPrimary_426_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__428_24
-          = document__426_25.GetDocumentCatalog().GetAcroForm();
+          = document__426_25.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field__429_21
           = acroForm__428_24.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Geschlecht"));
         global::DripSharp.PdfCarton.Cos.COSName vEntry__432_21
-          = (global::DripSharp.PdfCarton.Cos.COSName)(field__429_21.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V)!);
+          = (global::DripSharp.PdfCarton.Cos.COSName)(field__429_21.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.V)!);
         global::DripSharp.Testing.JavaAssertions.NotNull(vEntry__432_21,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should not be null after reload"));
@@ -499,8 +481,8 @@ public class TestRadioButtons {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "V entry should still contain ISO-8859-1 \u00E4 after reload"));
         global::DripSharp.PdfCarton.Cos.COSName asEntry__442_21
-          = (global::DripSharp.PdfCarton.Cos.COSName)(global::DripSharp.Runtime.JavaCompat.ListGet(field__429_21.GetWidgets(),
-          0).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As)!);
+          = (global::DripSharp.PdfCarton.Cos.COSName)(global::DripSharp.Runtime.JavaCompat.ListGet(field__429_21.Widgets,
+          0).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As)!);
         global::DripSharp.Testing.JavaAssertions.NotNull(asEntry__442_21,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "AS entry should not be null after reload"));

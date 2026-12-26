@@ -17,10 +17,10 @@ public class GsubWorkerForDevanagariTest {
         global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForDevanagariTest.LOHIT_DEVANAGARI_TTF)));
       global::System.Exception __dripsharpPrimary_57_27_0 = null!;
       try {
-        this.cmapLookup = ttf.GetUnicodeCmapLookup();
+        this.cmapLookup = ttf.UnicodeCmapLookup;
         this.gsubWorkerForDevanagari
           = new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerFactory().GetGsubWorker(this.cmapLookup,
-          ttf.GetGsubData());
+          ttf.GsubData);
       } catch (global::System.Exception __dripsharpCaught_57_27_0) {
         __dripsharpPrimary_57_27_0 = __dripsharpCaught_57_27_0;
         throw;

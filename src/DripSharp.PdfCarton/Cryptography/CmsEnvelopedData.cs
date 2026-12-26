@@ -32,8 +32,8 @@ internal class RecipientId
         SerialNumber = serialNumber;
     }
 
-    protected string Issuer { get; }
-    protected BigInteger SerialNumber { get; }
+    public string Issuer { get; }
+    public BigInteger SerialNumber { get; }
 
     public virtual bool Match(object value) =>
         value is X509CertificateHolder holder &&
@@ -50,9 +50,6 @@ internal sealed class KeyTransRecipientId : RecipientId
         : base(issuer, serialNumber)
     {
     }
-
-    public BigInteger GetSerialNumber() => SerialNumber;
-    public string GetIssuer() => Issuer;
 }
 
 internal sealed class KeyTransEnvelopedRecipient
@@ -88,7 +85,7 @@ internal sealed class RecipientInformation
         this.contentAlgorithm = contentAlgorithm;
     }
 
-    public RecipientId GetRid() => recipientId;
+    public RecipientId Rid => recipientId;
 
     public byte[] GetContent(KeyTransEnvelopedRecipient recipient)
     {
@@ -147,7 +144,7 @@ internal sealed class CmsEnvelopedData
             Parse(unsigned));
     }
 
-    public RecipientInformationStore GetRecipientInfos() => recipientInfos;
+    public RecipientInformationStore RecipientInfos => recipientInfos;
 
     private static IReadOnlyCollection<RecipientInformation> Parse(
         byte[] encoded)

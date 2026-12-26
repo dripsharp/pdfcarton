@@ -74,7 +74,7 @@ public abstract class Filter {
     string errorCause) {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Imaging.ImageReader> readers
       = global::DripSharp.PdfCarton.Imaging.ImageIO.GetImageReadersByFormatName(formatName);
-    while (readers.HasNext()) {
+    while (readers.HasNext) {
       global::DripSharp.PdfCarton.Imaging.ImageReader reader = readers.Next()!;
       if ((reader != default!)) {
         return reader;
@@ -88,7 +88,7 @@ public abstract class Filter {
     string errorCause) {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Imaging.ImageReader> readers
       = global::DripSharp.PdfCarton.Imaging.ImageIO.GetImageReadersByFormatName(formatName);
-    while (readers.HasNext()) {
+    while (readers.HasNext) {
       global::DripSharp.PdfCarton.Imaging.ImageReader reader = readers.Next()!;
       if ((reader != default!)) {
         if (reader.CanReadRaster) {

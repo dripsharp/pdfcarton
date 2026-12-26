@@ -9,60 +9,60 @@ public class PDLabTest {
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDLab pdLab
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDLab();
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
-      = (global::DripSharp.PdfCarton.Cos.COSArray)(pdLab.GetCOSObject()!);
+      = (global::DripSharp.PdfCarton.Cos.COSArray)(pdLab.COSObject!);
     global::DripSharp.PdfCarton.Cos.COSDictionary dict
       = (global::DripSharp.PdfCarton.Cos.COSDictionary)(cosArray.GetObject(1)!);
-    global::DripSharp.Testing.JavaAssertions.Equal("Lab", pdLab.GetName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(3, pdLab.GetNumberOfComponents(), null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(pdLab.GetInitialColor(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Lab", pdLab.Name, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, pdLab.NumberOfComponents, null);
+    global::DripSharp.Testing.JavaAssertions.NotNull(pdLab.InitialColor, null);
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ArrayEquals(new float[] { 0,
-        0, 0 }, pdLab.GetInitialColor().GetComponents()), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, pdLab.GetBlackPoint().GetX(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, pdLab.GetBlackPoint().GetY(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, pdLab.GetBlackPoint().GetZ(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(1.0F, pdLab.GetWhitepoint().GetX(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(1.0F, pdLab.GetWhitepoint().GetY(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(1.0F, pdLab.GetWhitepoint().GetZ(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(-100.0F, pdLab.GetARange().GetMin(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(100.0F, pdLab.GetARange().GetMax(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(-100.0F, pdLab.GetBRange().GetMin(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(100.0F, pdLab.GetBRange().GetMax(), null, 0.0F);
+        0, 0 }, pdLab.InitialColor.Components), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, pdLab.BlackPoint.X, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, pdLab.BlackPoint.Y, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, pdLab.BlackPoint.Z, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(1.0F, pdLab.Whitepoint.X, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(1.0F, pdLab.Whitepoint.Y, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(1.0F, pdLab.Whitepoint.Z, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(-100.0F, pdLab.ARange.Min, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(100.0F, pdLab.ARange.Max, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(-100.0F, pdLab.BRange.Min, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(100.0F, pdLab.BRange.Max, null, 0.0F);
     global::DripSharp.Testing.JavaAssertions.Equal(0, dict.Size(),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "read operations should not change the size of /Lab objects"));
     dict.ToString();
     global::DripSharp.PdfCarton.PdModel.Common.PDRange pdRange
       = new global::DripSharp.PdfCarton.PdModel.Common.PDRange();
-    pdRange.SetMin((float)(unchecked(-1)));
-    pdRange.SetMax((float)(2));
-    pdLab.SetARange(pdRange);
+    pdRange.Min = (float)(unchecked(-1));
+    pdRange.Max = (float)(2);
+    pdLab.ARange = pdRange;
     pdRange = new global::DripSharp.PdfCarton.PdModel.Common.PDRange();
-    pdRange.SetMin((float)(3));
-    pdRange.SetMax((float)(4));
-    pdLab.SetBRange(pdRange);
-    global::DripSharp.Testing.JavaAssertions.Equal(-1.0F, pdLab.GetARange().GetMin(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(2.0F, pdLab.GetARange().GetMax(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(3.0F, pdLab.GetBRange().GetMin(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(4.0F, pdLab.GetBRange().GetMax(), null, 0.0F);
+    pdRange.Min = (float)(3);
+    pdRange.Max = (float)(4);
+    pdLab.BRange = pdRange;
+    global::DripSharp.Testing.JavaAssertions.Equal(-1.0F, pdLab.ARange.Min, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(2.0F, pdLab.ARange.Max, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(3.0F, pdLab.BRange.Min, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(4.0F, pdLab.BRange.Max, null, 0.0F);
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus pdTristimulus
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus();
-    pdTristimulus.SetX((float)(5));
-    pdTristimulus.SetY((float)(6));
-    pdTristimulus.SetZ((float)(7));
+    pdTristimulus.X = (float)(5);
+    pdTristimulus.Y = (float)(6);
+    pdTristimulus.Z = (float)(7);
     pdLab.SetWhitePoint(pdTristimulus);
     pdTristimulus = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDTristimulus();
-    pdTristimulus.SetX((float)(8));
-    pdTristimulus.SetY((float)(9));
-    pdTristimulus.SetZ((float)(10));
-    pdLab.SetBlackPoint(pdTristimulus);
-    global::DripSharp.Testing.JavaAssertions.Equal(5.0F, pdLab.GetWhitepoint().GetX(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(6.0F, pdLab.GetWhitepoint().GetY(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(7.0F, pdLab.GetWhitepoint().GetZ(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(8.0F, pdLab.GetBlackPoint().GetX(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(9.0F, pdLab.GetBlackPoint().GetY(), null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(10.0F, pdLab.GetBlackPoint().GetZ(), null, 0.0F);
+    pdTristimulus.X = (float)(8);
+    pdTristimulus.Y = (float)(9);
+    pdTristimulus.Z = (float)(10);
+    pdLab.BlackPoint = pdTristimulus;
+    global::DripSharp.Testing.JavaAssertions.Equal(5.0F, pdLab.Whitepoint.X, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(6.0F, pdLab.Whitepoint.Y, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(7.0F, pdLab.Whitepoint.Z, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(8.0F, pdLab.BlackPoint.X, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(9.0F, pdLab.BlackPoint.Y, null, 0.0F);
+    global::DripSharp.Testing.JavaAssertions.Equal(10.0F, pdLab.BlackPoint.Z, null, 0.0F);
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ArrayEquals(new float[] { 0,
-        0, 3 }, pdLab.GetInitialColor().GetComponents()), null);
+        0, 3 }, pdLab.InitialColor.Components), null);
   }
 
   [Xunit.Fact]

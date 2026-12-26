@@ -31,16 +31,16 @@ public sealed class PublicKeySecurityHandler
         "did you pass a null keyStore?"));
     }
     global::DripSharp.PdfCarton.PdModel.Encryption.PDCryptFilterDictionary defaultCryptFilterDictionary
-      = encryption.GetDefaultCryptFilterDictionary();
-    if (((defaultCryptFilterDictionary != default!) && (defaultCryptFilterDictionary.GetLength()
+      = encryption.DefaultCryptFilterDictionary;
+    if (((defaultCryptFilterDictionary != default!) && (defaultCryptFilterDictionary.Length
       != 0))) {
-      this.SetKeyLength(defaultCryptFilterDictionary.GetLength());
-      this.SetDecryptMetadata(defaultCryptFilterDictionary.IsEncryptMetaData());
+      this.KeyLength = defaultCryptFilterDictionary.Length;
+      this.IsDecryptMetadata = defaultCryptFilterDictionary.IsEncryptMetaData;
     } else {
-      int encryptionLength = encryption.GetLength();
+      int encryptionLength = encryption.Length;
       if ((encryptionLength != 0)) {
-        this.SetKeyLength(encryptionLength);
-        this.SetDecryptMetadata(encryption.IsEncryptMetaData());
+        this.KeyLength = encryptionLength;
+        this.IsDecryptMetadata = encryption.IsEncryptMetaData;
       }
     }
     global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyDecryptionMaterial material
@@ -48,7 +48,7 @@ public sealed class PublicKeySecurityHandler
     try {
       bool foundRecipient = false;
       global::System.Security.Cryptography.X509Certificates.X509Certificate2 certificate
-        = material.GetCertificate();
+        = material.Certificate;
       global::DripSharp.PdfCarton.Cryptography.X509CertificateHolder materialCert = default!;
       if ((certificate != default!)) {
         materialCert
@@ -56,10 +56,10 @@ public sealed class PublicKeySecurityHandler
       }
       byte[] envelopedData = default!;
       global::DripSharp.PdfCarton.Cos.COSArray array
-        = encryption.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Recipients);
+        = encryption.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Recipients);
       if (((array == default!) && (defaultCryptFilterDictionary != default!))) {
         array
-          = defaultCryptFilterDictionary.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Recipients);
+          = defaultCryptFilterDictionary.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Recipients);
       }
       if ((array == default!)) {
         throw new global::System.IO.IOException("/Recipients entry is missing in encryption dictionary");
@@ -74,10 +74,10 @@ public sealed class PublicKeySecurityHandler
         global::DripSharp.PdfCarton.Cryptography.CmsEnvelopedData data
           = new global::DripSharp.PdfCarton.Cryptography.CmsEnvelopedData(recipientBytes);
         global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Cryptography.RecipientInformation> recipCertificatesIt
-          = data.GetRecipientInfos().GetRecipients();
+          = data.RecipientInfos.GetRecipients();
         int j = 0;
         foreach (global::DripSharp.PdfCarton.Cryptography.RecipientInformation ri in recipCertificatesIt) {
-          global::DripSharp.PdfCarton.Cryptography.RecipientId rid = ri.GetRid();
+          global::DripSharp.PdfCarton.Cryptography.RecipientId rid = ri.Rid;
           if ((!foundRecipient && rid.Match(materialCert!))) {
             foundRecipient = true;
             global::System.Security.Cryptography.AsymmetricAlgorithm privateKey
@@ -113,7 +113,7 @@ public sealed class PublicKeySecurityHandler
       global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission currentAccessPermission
         = new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission(accessBytes);
       currentAccessPermission.SetReadOnly();
-      this.SetCurrentAccessPermission(currentAccessPermission);
+      this.CurrentAccessPermission = currentAccessPermission;
       byte[] sha1Input = new byte[unchecked((recipientFieldsLength + 20))];
       global::DripSharp.Runtime.JavaCompat.ArrayCopy(envelopedData!, 0, sha1Input, 0, 20);
       int sha1InputOffset = 20;
@@ -123,9 +123,9 @@ public sealed class PublicKeySecurityHandler
         sha1InputOffset += recipientFieldsByte.Length;
       }
       byte[] mdResult;
-      int encryptionVersion = encryption.GetVersion();
+      int encryptionVersion = encryption.Version;
       if (((encryptionVersion == 4) || (encryptionVersion == 5))) {
-        if (!(this.IsDecryptMetadata())) {
+        if (!(this.IsDecryptMetadata)) {
           sha1Input = global::DripSharp.Runtime.JavaCompat.CopyOf(sha1Input,
             unchecked((sha1Input.Length + 4)));
           global::DripSharp.Runtime.JavaCompat.ArrayCopy(new byte[] { unchecked((byte)0xFF),
@@ -141,18 +141,18 @@ public sealed class PublicKeySecurityHandler
         }
         if ((defaultCryptFilterDictionary != default!)) {
           global::DripSharp.PdfCarton.Cos.COSName cryptFilterMethod
-            = defaultCryptFilterDictionary.GetCryptFilterMethod();
-          this.SetAES((global::DripSharp.PdfCarton.Cos.COSName.Aesv2.Equals(cryptFilterMethod)
-            || global::DripSharp.PdfCarton.Cos.COSName.Aesv3.Equals(cryptFilterMethod)));
+            = defaultCryptFilterDictionary.CryptFilterMethod;
+          this.IsAES = (global::DripSharp.PdfCarton.Cos.COSName.Aesv2.Equals(cryptFilterMethod)
+            || global::DripSharp.PdfCarton.Cos.COSName.Aesv3.Equals(cryptFilterMethod));
         }
       } else {
         mdResult
           = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetSHA1().Digest(sha1Input);
       }
-      this.SetEncryptionKey(new byte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.GetKeyLength(),
-        8)]);
-      global::DripSharp.Runtime.JavaCompat.ArrayCopy(mdResult, 0, this.GetEncryptionKey(), 0,
-        global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.GetKeyLength(), 8));
+      this.EncryptionKey = new byte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.KeyLength,
+        8)];
+      global::DripSharp.Runtime.JavaCompat.ArrayCopy(mdResult, 0, this.EncryptionKey, 0,
+        global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.KeyLength, 8));
     } catch (global::System.Security.Cryptography.CryptographicException e) {
       throw new global::System.IO.IOException(null, e);
     }
@@ -162,7 +162,7 @@ public sealed class PublicKeySecurityHandler
     global::DripSharp.PdfCarton.Cryptography.KeyTransRecipientId ktRid,
     global::System.Security.Cryptography.X509Certificates.X509Certificate2 certificate,
     global::DripSharp.PdfCarton.Cryptography.X509CertificateHolder materialCert) {
-    global::System.Numerics.BigInteger ridSerialNumber = ktRid.GetSerialNumber();
+    global::System.Numerics.BigInteger ridSerialNumber = ktRid.SerialNumber;
     if ((ridSerialNumber != default!)) {
       string certSerial = "unknown";
       global::System.Numerics.BigInteger certSerialNumber
@@ -175,24 +175,24 @@ public sealed class PublicKeySecurityHandler
       extraInfo.Append(" vs. cert ");
       extraInfo.Append(certSerial);
       extraInfo.Append(" issuer: rid '");
-      extraInfo.Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(ktRid.GetIssuer()));
+      extraInfo.Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(ktRid.Issuer));
       extraInfo.Append("' vs. cert '");
       extraInfo.Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(((materialCert
-        == default!) ? (object)("null") : (object)(materialCert.GetIssuer()))));
+        == default!) ? (object)("null") : (object)(materialCert.Issuer))));
       extraInfo.Append("' ");
     }
   }
 
   public override void PrepareDocumentForEncryption(global::DripSharp.PdfCarton.PdModel.PDDocument doc) {
     try {
-      global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption dictionary = doc.GetEncryption();
+      global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption dictionary = doc.Encryption;
       if ((dictionary == default!)) {
         dictionary = new global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption();
       }
-      dictionary.SetFilter(global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeySecurityHandler.Filter);
-      dictionary.SetLength(this.GetKeyLength());
+      dictionary.Filter = global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeySecurityHandler.Filter;
+      dictionary.Length = this.KeyLength;
       int version = this.ComputeVersionNumber();
-      dictionary.SetVersion(version);
+      dictionary.Version = version;
       dictionary.RemoveV45filters();
       byte[] seed = new byte[20];
       global::DripSharp.Runtime.JavaKeyGenerator key;
@@ -220,32 +220,32 @@ public sealed class PublicKeySecurityHandler
       byte[] mdResult;
       switch (version) {
         case var __case_390_22_0 when __case_390_22_0 == 4:
-          dictionary.SetSubFilter(global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeySecurityHandler.SUBFILTER5);
+          dictionary.SubFilter = global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeySecurityHandler.SUBFILTER5;
           mdResult
             = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetSHA1().Digest(shaInput);
           this.PrepareEncryptionDictAES(dictionary, global::DripSharp.PdfCarton.Cos.COSName.Aesv2,
             recipientsFields);
           break;
         case var __case_395_22_0 when __case_395_22_0 == 5:
-          dictionary.SetSubFilter(global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeySecurityHandler.SUBFILTER5);
+          dictionary.SubFilter = global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeySecurityHandler.SUBFILTER5;
           mdResult
             = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetSHA256().Digest(shaInput);
           this.PrepareEncryptionDictAES(dictionary, global::DripSharp.PdfCarton.Cos.COSName.Aesv3,
             recipientsFields);
           break;
         default:
-          dictionary.SetSubFilter(global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeySecurityHandler.SUBFILTER4);
+          dictionary.SubFilter = global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeySecurityHandler.SUBFILTER4;
           mdResult
             = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetSHA1().Digest(shaInput);
           dictionary.SetRecipients(recipientsFields);
           break;
       }
-      this.SetEncryptionKey(new byte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.GetKeyLength(),
-        8)]);
-      global::DripSharp.Runtime.JavaCompat.ArrayCopy(mdResult, 0, this.GetEncryptionKey(), 0,
-        global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.GetKeyLength(), 8));
+      this.EncryptionKey = new byte[global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.KeyLength,
+        8)];
+      global::DripSharp.Runtime.JavaCompat.ArrayCopy(mdResult, 0, this.EncryptionKey, 0,
+        global::DripSharp.Runtime.JavaCompat.IntegralDivide(this.KeyLength, 8));
       doc.SetEncryptionDictionary(dictionary);
-      doc.GetDocument().SetEncryptionDictionary(dictionary.GetCOSObject());
+      doc.Document.EncryptionDictionary = dictionary.COSObject;
     } catch (global::System.Security.Cryptography.CryptographicException e) {
       throw new global::System.IO.IOException(null, e);
     }
@@ -255,34 +255,34 @@ public sealed class PublicKeySecurityHandler
     global::DripSharp.PdfCarton.Cos.COSName aesVName, byte[][] recipients) {
     global::DripSharp.PdfCarton.PdModel.Encryption.PDCryptFilterDictionary cryptFilterDictionary
       = new global::DripSharp.PdfCarton.PdModel.Encryption.PDCryptFilterDictionary();
-    cryptFilterDictionary.SetCryptFilterMethod(aesVName);
-    cryptFilterDictionary.SetLength(this.GetKeyLength());
+    cryptFilterDictionary.CryptFilterMethod = aesVName;
+    cryptFilterDictionary.Length = this.KeyLength;
     global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
     foreach (byte[] recipient in recipients) {
       array.Add(new global::DripSharp.PdfCarton.Cos.COSString(recipient));
     }
-    cryptFilterDictionary.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Recipients,
+    cryptFilterDictionary.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Recipients,
       array);
-    array.SetDirect(true);
-    encryptionDictionary.SetDefaultCryptFilterDictionary(cryptFilterDictionary);
-    encryptionDictionary.SetStreamFilterName(global::DripSharp.PdfCarton.Cos.COSName.DefaultCryptFilter);
-    encryptionDictionary.SetStringFilterName(global::DripSharp.PdfCarton.Cos.COSName.DefaultCryptFilter);
-    cryptFilterDictionary.GetCOSObject().SetDirect(true);
-    this.SetAES(true);
+    array.IsDirect = true;
+    encryptionDictionary.DefaultCryptFilterDictionary = cryptFilterDictionary;
+    encryptionDictionary.StreamFilterName = global::DripSharp.PdfCarton.Cos.COSName.DefaultCryptFilter;
+    encryptionDictionary.StringFilterName = global::DripSharp.PdfCarton.Cos.COSName.DefaultCryptFilter;
+    cryptFilterDictionary.COSObject.IsDirect = true;
+    this.IsAES = true;
   }
 
   private byte[][] ComputeRecipientsField(byte[] seed) {
     global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy protectionPolicy
-      = this.GetProtectionPolicy();
-    byte[][] recipientsField = new byte[protectionPolicy.GetNumberOfRecipients()][];
+      = this.ProtectionPolicy;
+    byte[][] recipientsField = new byte[protectionPolicy.NumberOfRecipients][];
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient> it
-      = protectionPolicy.GetRecipientsIterator();
+      = protectionPolicy.RecipientsIterator;
     int i = 0;
-    while (it.HasNext()) {
+    while (it.HasNext) {
       global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient recipient = it.Next()!;
       global::System.Security.Cryptography.X509Certificates.X509Certificate2 certificate
-        = recipient.GetX509();
-      int permission = recipient.GetPermission().GetPermissionBytesForPublicKey();
+        = recipient.X509;
+      int permission = recipient.Permission.GetPermissionBytesForPublicKey();
       byte[] pkcs7input = new byte[24];
       byte one = unchecked((byte)(unchecked((byte)(permission))));
       byte two = unchecked((byte)(unchecked((byte)((permission >>> unchecked((int)(8)))))));
@@ -306,13 +306,13 @@ public sealed class PublicKeySecurityHandler
 
   private global::DripSharp.PdfCarton.Cryptography.Asn1Primitive CreateDERForRecipient(byte[] @in,
     global::System.Security.Cryptography.X509Certificates.X509Certificate2 cert) {
-    string algorithm = global::DripSharp.PdfCarton.Cryptography.PkcsObjectIdentifiers.RC2_CBC.GetId();
+    string algorithm = global::DripSharp.PdfCarton.Cryptography.PkcsObjectIdentifiers.RC2_CBC.Id;
     global::DripSharp.Runtime.JavaAlgorithmParameterGenerator apg;
     global::DripSharp.Runtime.JavaKeyGenerator keygen;
     global::DripSharp.Runtime.JavaCipher cipher;
     try {
       object provider
-        = global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.GetProvider();
+        = global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.Provider;
       apg = global::DripSharp.Runtime.JavaAlgorithmParameterGenerator.GetInstance(algorithm,
         provider);
       keygen = global::DripSharp.Runtime.JavaKeyGenerator.GetInstance(algorithm, provider);
@@ -376,14 +376,14 @@ public sealed class PublicKeySecurityHandler
       }
     }
     global::DripSharp.PdfCarton.Cryptography.AlgorithmIdentifier algorithmId
-      = certificate.GetSubjectPublicKeyInfo().GetAlgorithm();
+      = certificate.SubjectPublicKeyInfo.Algorithm;
     global::DripSharp.PdfCarton.Cryptography.IssuerAndSerialNumber serial
-      = new global::DripSharp.PdfCarton.Cryptography.IssuerAndSerialNumber(certificate.GetIssuer(),
-      certificate.GetSerialNumber());
+      = new global::DripSharp.PdfCarton.Cryptography.IssuerAndSerialNumber(certificate.Issuer,
+      certificate.SerialNumber);
     global::DripSharp.Runtime.JavaCipher cipher;
     try {
-      cipher = global::DripSharp.Runtime.JavaCipher.GetInstance(algorithmId.GetAlgorithm().GetId(),
-        global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.GetProvider());
+      cipher = global::DripSharp.Runtime.JavaCipher.GetInstance(algorithmId.Algorithm.Id,
+        global::DripSharp.PdfCarton.PdModel.Encryption.SecurityProvider.Provider);
     } catch (global::System.Exception e) when (e is global::DripSharp.Runtime.JavaNoSuchAlgorithmException or global::DripSharp.Runtime.JavaNoSuchPaddingException) {
       throw new global::System.Exception("Could not find a suitable javax.crypto provider", e);
     }

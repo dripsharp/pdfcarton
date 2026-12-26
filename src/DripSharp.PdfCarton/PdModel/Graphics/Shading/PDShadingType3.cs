@@ -14,9 +14,7 @@ public class PDShadingType3 : global::DripSharp.PdfCarton.PdModel.Graphics.Shadi
 
   }
 
-  public override int GetShadingType() {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.ShadingType3;
-  }
+  public override int ShadingType => global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.ShadingType3;
 
   public override global::DripSharp.PdfCarton.Drawing.IPaint ToPaint(global::DripSharp.PdfCarton.Util.Matrix matrix) {
     return new global::DripSharp.PdfCarton.PdModel.Graphics.Shading.RadialShadingPaint(this,

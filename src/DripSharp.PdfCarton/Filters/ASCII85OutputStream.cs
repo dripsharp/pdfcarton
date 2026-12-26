@@ -39,27 +39,25 @@ internal sealed class ASCII85OutputStream : global::DripSharp.PdfCarton.IO.Filte
     this.terminator = '~';
   }
 
-  public void SetTerminator(char term) {
-    if (((((int)term < 118) || ((int)term > 126)) || ((int)term
-      == (int)(global::DripSharp.PdfCarton.Filters.ASCII85OutputStream.Z)))) {
-      throw new global::System.ArgumentException("Terminator must be 118-126 excluding z");
+  public char Terminator {
+    get => this.terminator;
+    set {
+      if (((((int)value < 118) || ((int)value > 126)) || ((int)value
+        == (int)(global::DripSharp.PdfCarton.Filters.ASCII85OutputStream.Z)))) {
+        throw new global::System.ArgumentException("Terminator must be 118-126 excluding z");
+      }
+      this.terminator = value;
     }
-    this.terminator = term;
   }
 
-  public char GetTerminator() {
-    return this.terminator;
-  }
-
-  public void SetLineLength(int l) {
-    if ((this.lineBreak > l)) {
-      this.lineBreak = l;
+  public int LineLength {
+    get => this.maxline;
+    set {
+      if ((this.lineBreak > value)) {
+        this.lineBreak = value;
+      }
+      this.maxline = value;
     }
-    this.maxline = l;
-  }
-
-  public int GetLineLength() {
-    return this.maxline;
   }
 
   private void TransformASCII85() {

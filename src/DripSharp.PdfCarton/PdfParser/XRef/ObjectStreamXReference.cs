@@ -29,33 +29,21 @@ public class ObjectStreamXReference
     this.parentKey = parentKey;
   }
 
-  public virtual int GetObjectStreamIndex() {
-    return this.objectStreamIndex;
-  }
+  public virtual int ObjectStreamIndex => this.objectStreamIndex;
 
-  public override global::DripSharp.PdfCarton.Cos.COSObjectKey GetReferencedKey() {
-    return this.key;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSObjectKey ReferencedKey => this.key;
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetObject() {
-    return this.@object;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase Object => this.@object;
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSObjectKey GetParentKey() {
-    return this.parentKey;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSObjectKey ParentKey => this.parentKey;
 
-  public override long GetSecondColumnValue() {
-    return this.GetParentKey().GetNumber();
-  }
+  public override long SecondColumnValue => this.ParentKey.Number;
 
-  public override long GetThirdColumnValue() {
-    return this.GetObjectStreamIndex();
-  }
+  public override long ThirdColumnValue => this.ObjectStreamIndex;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("ObjectStreamEntry{",
-      " key="), this.key), ", type="), this.GetType().GetNumericValue()), ", objectStreamIndex="),
+      " key="), this.key), ", type="), this.Type.NumericValue), ", objectStreamIndex="),
       this.objectStreamIndex), ", parent="), this.parentKey), " }");
   }
 

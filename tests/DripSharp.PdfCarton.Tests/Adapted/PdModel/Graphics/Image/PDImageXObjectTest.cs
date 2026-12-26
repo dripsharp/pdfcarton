@@ -104,20 +104,15 @@ public class PDImageXObjectTest {
             = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)));
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image
-            = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject),
-            "CreateFromFileByExtension",
-            new global::System.Type[] { typeof(global::System.IO.FileInfo),
-              typeof(global::DripSharp.PdfCarton.PdModel.PDDocument) },
-            new object[] { (global::DripSharp.Runtime.JavaFile)file,
-              (global::DripSharp.PdfCarton.PdModel.PDDocument)doc });
+            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromFileByExtension(file, doc);
           global::DripSharp.PdfCarton.Drawing.Bitmap bim
             = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(@is);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(doc,
             bim);
-          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
-            image.GetSuffix(), null);
-          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix,
+            image.Suffix, null);
+          this.CheckIdentARGB(image.Image, expectedImage.Image);
         } catch (global::System.Exception __dripsharpCaught_151_26_0) {
           __dripsharpPrimary_151_26_0 = __dripsharpCaught_151_26_0;
           throw;
@@ -142,22 +137,12 @@ public class PDImageXObjectTest {
           = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)));
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject),
-          "CreateFromFileByExtension",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo),
-            typeof(global::DripSharp.PdfCarton.PdModel.PDDocument) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)file,
-            (global::DripSharp.PdfCarton.PdModel.PDDocument)doc });
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromFileByExtension(file, doc);
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-          "CreateFromFile",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)doc,
-            (global::DripSharp.Runtime.JavaFile)file });
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(), image.GetSuffix(),
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(doc, file);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix, image.Suffix,
           null);
-        this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+        this.CheckIdentARGB(image.Image, expectedImage.Image);
       } catch (global::System.Exception __dripsharpCaught_167_25_0) {
         __dripsharpPrimary_167_25_0 = __dripsharpCaught_167_25_0;
         throw;
@@ -179,18 +164,13 @@ public class PDImageXObjectTest {
         global::System.Exception __dripsharpPrimary_184_26_0 = null!;
         try {
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image
-            = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject),
-            "CreateFromFileByExtension",
-            new global::System.Type[] { typeof(global::System.IO.FileInfo),
-              typeof(global::DripSharp.PdfCarton.PdModel.PDDocument) },
-            new object[] { (global::DripSharp.Runtime.JavaFile)file,
-              (global::DripSharp.PdfCarton.PdModel.PDDocument)doc });
+            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromFileByExtension(file, doc);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.CreateFromStream(doc,
             @is);
-          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
-            image.GetSuffix(), null);
-          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix,
+            image.Suffix, null);
+          this.CheckIdentARGB(image.Image, expectedImage.Image);
         } catch (global::System.Exception __dripsharpCaught_184_26_0) {
           __dripsharpPrimary_184_26_0 = __dripsharpCaught_184_26_0;
           throw;
@@ -227,9 +207,9 @@ public class PDImageXObjectTest {
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(doc,
             bim);
-          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
-            image.GetSuffix(), null);
-          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix,
+            image.Suffix, null);
+          this.CheckIdentARGB(image.Image, expectedImage.Image);
         } catch (global::System.Exception __dripsharpCaught_199_26_0) {
           __dripsharpPrimary_199_26_0 = __dripsharpCaught_199_26_0;
           throw;
@@ -257,15 +237,10 @@ public class PDImageXObjectTest {
           = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(file)), doc);
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-          "CreateFromFile",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)doc,
-            (global::DripSharp.Runtime.JavaFile)file });
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(), image.GetSuffix(),
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(doc, file);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix, image.Suffix,
           null);
-        this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+        this.CheckIdentARGB(image.Image, expectedImage.Image);
       } catch (global::System.Exception __dripsharpCaught_215_25_0) {
         __dripsharpPrimary_215_25_0 = __dripsharpCaught_215_25_0;
         throw;
@@ -292,9 +267,9 @@ public class PDImageXObjectTest {
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.CreateFromStream(doc,
             @is);
-          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
-            image.GetSuffix(), null);
-          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix,
+            image.Suffix, null);
+          this.CheckIdentARGB(image.Image, expectedImage.Image);
         } catch (global::System.Exception __dripsharpCaught_232_26_0) {
           __dripsharpPrimary_232_26_0 = __dripsharpCaught_232_26_0;
           throw;
@@ -324,20 +299,15 @@ public class PDImageXObjectTest {
             = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)));
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image
-            = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject),
-            "CreateFromFileByContent",
-            new global::System.Type[] { typeof(global::System.IO.FileInfo),
-              typeof(global::DripSharp.PdfCarton.PdModel.PDDocument) },
-            new object[] { (global::DripSharp.Runtime.JavaFile)file,
-              (global::DripSharp.PdfCarton.PdModel.PDDocument)doc });
+            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromFileByContent(file, doc);
           global::DripSharp.PdfCarton.Drawing.Bitmap bim
             = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(@is);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(doc,
             bim);
-          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
-            image.GetSuffix(), null);
-          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix,
+            image.Suffix, null);
+          this.CheckIdentARGB(image.Image, expectedImage.Image);
         } catch (global::System.Exception __dripsharpCaught_247_26_0) {
           __dripsharpPrimary_247_26_0 = __dripsharpCaught_247_26_0;
           throw;
@@ -362,21 +332,12 @@ public class PDImageXObjectTest {
           = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObjectTest),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)));
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject),
-          "CreateFromFileByContent", new global::System.Type[] { typeof(global::System.IO.FileInfo),
-            typeof(global::DripSharp.PdfCarton.PdModel.PDDocument) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)file,
-            (global::DripSharp.PdfCarton.PdModel.PDDocument)doc });
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromFileByContent(file, doc);
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-          "CreateFromFile",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)doc,
-            (global::DripSharp.Runtime.JavaFile)file });
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(), image.GetSuffix(),
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(doc, file);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix, image.Suffix,
           null);
-        this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+        this.CheckIdentARGB(image.Image, expectedImage.Image);
       } catch (global::System.Exception __dripsharpCaught_263_25_0) {
         __dripsharpPrimary_263_25_0 = __dripsharpCaught_263_25_0;
         throw;
@@ -398,18 +359,13 @@ public class PDImageXObjectTest {
         global::System.Exception __dripsharpPrimary_280_26_0 = null!;
         try {
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image
-            = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject),
-            "CreateFromFileByContent",
-            new global::System.Type[] { typeof(global::System.IO.FileInfo),
-              typeof(global::DripSharp.PdfCarton.PdModel.PDDocument) },
-            new object[] { (global::DripSharp.Runtime.JavaFile)file,
-              (global::DripSharp.PdfCarton.PdModel.PDDocument)doc });
+            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromFileByContent(file, doc);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.CreateFromStream(doc,
             @is);
-          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
-            image.GetSuffix(), null);
-          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix,
+            image.Suffix, null);
+          this.CheckIdentARGB(image.Image, expectedImage.Image);
         } catch (global::System.Exception __dripsharpCaught_280_26_0) {
           __dripsharpPrimary_280_26_0 = __dripsharpCaught_280_26_0;
           throw;
@@ -450,9 +406,9 @@ public class PDImageXObjectTest {
             global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
               = global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactory.CreateFromImage(doc,
               bim);
-            global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
-              image.GetSuffix(), null);
-            this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+            global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix,
+              image.Suffix, null);
+            this.CheckIdentARGB(image.Image, expectedImage.Image);
           } catch (global::System.Exception __dripsharpCaught_300_25_0) {
             __dripsharpPrimary_300_25_0 = __dripsharpCaught_300_25_0;
             throw;
@@ -490,15 +446,10 @@ public class PDImageXObjectTest {
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromByteArray(doc,
             byteArray, (string)default!);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
-            = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-            "CreateFromFile",
-            new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-              typeof(global::System.IO.FileInfo) },
-            new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)doc,
-              (global::DripSharp.Runtime.JavaFile)file });
-          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
-            image.GetSuffix(), null);
-          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(doc, file);
+          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix,
+            image.Suffix, null);
+          this.CheckIdentARGB(image.Image, expectedImage.Image);
         } catch (global::System.Exception __dripsharpCaught_318_25_0) {
           __dripsharpPrimary_318_25_0 = __dripsharpCaught_318_25_0;
           throw;
@@ -535,9 +486,9 @@ public class PDImageXObjectTest {
             global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
               = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.CreateFromStream(doc,
               is2);
-            global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
-              image.GetSuffix(), null);
-            this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+            global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix,
+              image.Suffix, null);
+            this.CheckIdentARGB(image.Image, expectedImage.Image);
           } catch (global::System.Exception __dripsharpCaught_336_25_0) {
             __dripsharpPrimary_336_25_0 = __dripsharpCaught_336_25_0;
             throw;
@@ -579,9 +530,9 @@ public class PDImageXObjectTest {
             customFactory);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject expectedImage
             = this.AlphaFlattenedJPEGFactory(doc, byteArray);
-          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.GetSuffix(),
-            image.GetSuffix(), null);
-          this.CheckIdentARGB(image.GetImage(), expectedImage.GetImage());
+          global::DripSharp.Testing.JavaAssertions.Equal(expectedImage.Suffix,
+            image.Suffix, null);
+          this.CheckIdentARGB(image.Image, expectedImage.Image);
         } catch (global::System.Exception __dripsharpCaught_353_25_0) {
           __dripsharpPrimary_353_25_0 = __dripsharpCaught_353_25_0;
           throw;
@@ -644,9 +595,9 @@ public class PDImageXObjectTest {
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
     global::DripSharp.PdfCarton.Drawing.Graphics2D g
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(flattened);
-    g.SetComposite(global::DripSharp.PdfCarton.Drawing.AlphaComposite.GetInstance(global::DripSharp.PdfCarton.Drawing.AlphaComposite.SRC_OVER,
-      1f));
-    g.SetColor(global::DripSharp.PdfCarton.Drawing.RgbColor.White);
+    g.Composite = global::DripSharp.PdfCarton.Drawing.AlphaComposite.GetInstance(global::DripSharp.PdfCarton.Drawing.AlphaComposite.SRC_OVER,
+      1f);
+    g.Color = global::DripSharp.PdfCarton.Drawing.RgbColor.White;
     g.FillRect(0, 0, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(flattened),
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(flattened));
     g.DrawImage(bim, 0, 0, (object)default!);

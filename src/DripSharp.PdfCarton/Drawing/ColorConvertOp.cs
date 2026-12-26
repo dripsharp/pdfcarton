@@ -133,7 +133,7 @@ internal sealed class ColorConvertOp
             !hasProfiles && (sourceColorSpace.OverridesArrayConversions ||
                 destinationColorSpace.OverridesArrayConversions);
         var colorimetric = throughCieXyz || sourceColorSpace is IccColorSpace icc &&
-            !icc.IsSrgb && icc.Profile.GetProfileClass() == IccProfile.CLASS_OUTPUT;
+            !icc.IsSrgb && icc.Profile.ProfileClass == IccProfile.CLASS_OUTPUT;
         // Each pixel is read once into a reused row buffer and converted once
         // through the D50 PCS, as Java's profile-to-profile transform does,
         // without allocating.

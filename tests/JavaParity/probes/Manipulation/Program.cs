@@ -84,7 +84,7 @@ internal static class Program
         var shared = new COSDictionary();
         shared.SetString(Probe, "shared");
 
-        var stream = source.GetDocument().CreateCOSStream();
+        var stream = source.Document.CreateCOSStream();
         using (var output = stream.CreateRawOutputStream())
         {
             WriteAscii(output, "clone-stream-payload");
@@ -141,7 +141,7 @@ internal static class Program
             "raw-bytes-and-metadata",
             ReadAscii(clonedStream.CreateRawInputStream()),
             clonedStream.GetInt(COSName.Length1),
-            ReferenceEquals(clonedStream.GetCOSObject(), clonedStream));
+            ReferenceEquals(clonedStream.COSObject, clonedStream));
     }
 
     private static void ObserveImportAndResourceCollisions()
@@ -151,23 +151,23 @@ internal static class Program
         using (var destination = new PDDocument())
         {
             var sourcePage = new PDPage(new PDRectangle(10, 20, 210, 320));
-            sourcePage.SetCropBox(new PDRectangle(20, 30, 180, 250));
-            sourcePage.SetRotation(90);
-            sourcePage.GetCOSObject().SetString(Probe, "import-source");
-            sourcePage.SetResources(ResourcesWithAlpha(0.25f));
+            sourcePage.CropBox = new PDRectangle(20, 30, 180, 250);
+            sourcePage.Rotation = 90;
+            sourcePage.COSObject.SetString(Probe, "import-source");
+            sourcePage.Resources = ResourcesWithAlpha(0.25f);
             source.AddPage(sourcePage);
             WritePageContent(source, sourcePage, "%import-source\n0 0 m 10 10 l S\n");
 
             var note = new PDAnnotationText();
-            note.SetContents("imported note");
-            note.SetRectangle(new PDRectangle(25, 35, 20, 20));
-            sourcePage.GetAnnotations().Add(note);
+            note.Contents = "imported note";
+            note.Rectangle = new PDRectangle(25, 35, 20, 20);
+            sourcePage.Annotations.Add(note);
 
             var first = destination.ImportPage(sourcePage);
             var second = destination.ImportPage(sourcePage);
-            Require(!ReferenceEquals(first.GetCOSObject(), sourcePage.GetCOSObject()),
+            Require(!ReferenceEquals(first.COSObject, sourcePage.COSObject),
                 "Imported page must be a new object");
-            Require(!ReferenceEquals(first.GetCOSObject(), second.GetCOSObject()),
+            Require(!ReferenceEquals(first.COSObject, second.COSObject),
                 "Repeated imports must create separate pages");
             Require(!ReferenceEquals(first.GetContents(), sourcePage.GetContents()),
                 "Imported content stream must be owned by destination");
@@ -176,17 +176,17 @@ internal static class Program
                 "import-page",
                 "geometry-annotations-and-stream",
                 PageGeometry(first),
-                first.GetRotation(),
-                first.GetAnnotations().Count,
+                first.Rotation,
+                first.Annotations.Count,
                 ReadPageContent(first).Contains("%import-source",
                     StringComparison.Ordinal),
-                first.GetResources().GetExtGState(SharedState)
-                    .GetNonStrokingAlphaConstant());
+                first.Resources.GetExtGState(SharedState)
+                    .NonStrokingAlphaConstant);
             Observe(
                 "repeated-import",
                 "identity-and-order",
-                destination.GetNumberOfPages(),
-                !ReferenceEquals(first.GetCOSObject(), second.GetCOSObject()),
+                destination.NumberOfPages,
+                !ReferenceEquals(first.COSObject, second.COSObject),
                 !ReferenceEquals(first.GetContents(), second.GetContents()),
                 PageOrder(destination),
                 ReadPageContent(second).Contains("%import-source",
@@ -201,10 +201,10 @@ internal static class Program
             Observe(
                 "import-page",
                 "destination-lifecycle-reopen",
-                reopened.GetNumberOfPages(),
+                reopened.NumberOfPages,
                 PageOrder(reopened),
                 PageGeometry(reopened.GetPage(0)),
-                reopened.GetPage(0).GetAnnotations().Count,
+                reopened.GetPage(0).Annotations.Count,
                 ReadPageContent(reopened.GetPage(1)).Contains(
                     "%import-source", StringComparison.Ordinal));
         }
@@ -217,10 +217,10 @@ internal static class Program
         var merger = new PDFMergerUtility();
         merger.AppendDocument(collisionDestination, firstSource);
         merger.AppendDocument(collisionDestination, secondSource);
-        var firstAlpha = collisionDestination.GetPage(0).GetResources()
-            .GetExtGState(SharedState).GetNonStrokingAlphaConstant();
-        var secondAlpha = collisionDestination.GetPage(1).GetResources()
-            .GetExtGState(SharedState).GetNonStrokingAlphaConstant();
+        var firstAlpha = collisionDestination.GetPage(0).Resources
+            .GetExtGState(SharedState).NonStrokingAlphaConstant;
+        var secondAlpha = collisionDestination.GetPage(1).Resources
+            .GetExtGState(SharedState).NonStrokingAlphaConstant;
         Require(firstAlpha == 0.25f && secondAlpha == 0.75f,
             "Page-local resources must survive name collisions");
         Observe(
@@ -239,15 +239,15 @@ internal static class Program
         var splitTwoPath = Path.Combine(exchange, "dotnet-split-two.pdf");
         using (var source = new PDDocument())
         {
-            source.SetVersion(1.7f);
-            source.GetDocumentInformation().SetTitle("split-source");
-            source.GetDocumentCatalog().SetLanguage("en-GB");
+            source.Version = 1.7f;
+            source.DocumentInformation.Title = "split-source";
+            source.DocumentCatalog.Language = "en-GB";
             for (var index = 1; index <= 5; index++)
             {
                 var page =
                     new PDPage(new PDRectangle(
                         100 + index * 10, 200 + index * 5));
-                page.GetCOSObject().SetString(Probe, $"p{index}");
+                page.COSObject.SetString(Probe, $"p{index}");
                 source.AddPage(page);
                 WritePageContent(source, page, $"%p{index}\n");
             }
@@ -268,9 +268,9 @@ internal static class Program
                 splits.Count,
                 SplitSizes(splits),
                 $"{PageOrder(splits[0])}|{PageOrder(splits[1])}",
-                splits[0].GetVersion(),
-                splits[0].GetDocumentInformation().GetTitle(),
-                splits[1].GetDocumentCatalog().GetLanguage());
+                splits[0].Version,
+                splits[0].DocumentInformation.Title,
+                splits[1].DocumentCatalog.Language);
 
             splits[0].Save(
                 new FileInfo(splitOnePath), CompressParameters.NoCompression);
@@ -283,15 +283,15 @@ internal static class Program
             using var empty = new PageExtractor(source, 4, 3).Extract();
             Require(PageOrder(extracted) == "p2,p3,p4",
                 "PageExtractor must retain inclusive ordering");
-            Require(empty.GetNumberOfPages() == 0,
+            Require(empty.NumberOfPages == 0,
                 "Reversed extraction range must be empty");
             Observe(
                 "page-extractor",
                 "inclusive-clamped-and-empty",
-                extracted.GetNumberOfPages(),
+                extracted.NumberOfPages,
                 PageOrder(extracted),
                 PageGeometry(extracted.GetPage(0)),
-                empty.GetNumberOfPages());
+                empty.NumberOfPages);
         }
 
         using var first = Loader.LoadPDF(new FileInfo(splitOnePath));
@@ -299,8 +299,8 @@ internal static class Program
         Observe(
             "split-lifecycle",
             "saved-before-source-close",
-            first.GetNumberOfPages(),
-            second.GetNumberOfPages(),
+            first.NumberOfPages,
+            second.NumberOfPages,
             $"{PageOrder(first)}|{PageOrder(second)}",
             ReadPageContent(first.GetPage(0)).Contains(
                 "%p2", StringComparison.Ordinal),
@@ -320,19 +320,19 @@ internal static class Program
         Require(splits.Count == 1,
             "Structured fixture should produce one split");
         using var split = splits[0];
-        var root = split.GetDocumentCatalog().GetStructureTreeRoot();
-        var annotations = split.GetPage(0).GetAnnotations();
+        var root = split.DocumentCatalog.StructureTreeRoot;
+        var annotations = split.GetPage(0).Annotations;
         var destinations = new List<int>();
         foreach (var annotation in annotations)
         {
             if (annotation is not PDAnnotationLink link)
                 continue;
-            var destination = (link.GetAction() as PDActionGoTo)
-                ?.GetDestination() as PDPageDestination;
+            var destination = (link.Action as PDActionGoTo)
+                ?.Destination as PDPageDestination;
             destinations.Add(
-                destination?.GetPage() is null
+                destination?.Page is null
                     ? -1
-                    : split.GetPages().IndexOf(destination.GetPage()));
+                    : split.Pages.IndexOf(destination.Page));
         }
         Require(root is not null,
             "Structured split must retain structure root");
@@ -341,10 +341,10 @@ internal static class Program
         Observe(
             "split-structure",
             "structure-annotations-and-destinations",
-            split.GetNumberOfPages(),
+            split.NumberOfPages,
             root is not null,
-            ParentTreeEntryCount(root.GetParentTree()),
-            root.GetRoleMap().Count,
+            ParentTreeEntryCount(root.ParentTree),
+            root.RoleMap.Count,
             annotations.Count,
             string.Join(",", destinations));
     }
@@ -372,7 +372,7 @@ internal static class Program
                     == "alpha-layer,beta-layer",
                 "Append merge must retain optional-content groups");
             Require(
-                destination.GetDocumentCatalog().GetStructureTreeRoot()
+                destination.DocumentCatalog.StructureTreeRoot
                     is not null,
                 "Append merge must retain logical structure");
 
@@ -380,8 +380,8 @@ internal static class Program
                 "merge-model",
                 "rich-document-structures",
                 PageOrder(destination),
-                destination.GetVersion(),
-                destination.GetDocumentInformation().GetTitle(),
+                destination.Version,
+                destination.DocumentInformation.Title,
                 MetadataText(destination),
                 FormNames(destination),
                 OutlineTitles(destination),
@@ -391,12 +391,12 @@ internal static class Program
             Observe(
                 "resource-collision",
                 "append-merge-page-local",
-                destination.GetPage(0).GetResources()
+                destination.GetPage(0).Resources
                     .GetExtGState(SharedState)
-                    .GetNonStrokingAlphaConstant(),
-                destination.GetPage(1).GetResources()
+                    .NonStrokingAlphaConstant,
+                destination.GetPage(1).Resources
                     .GetExtGState(SharedState)
-                    .GetNonStrokingAlphaConstant(),
+                    .NonStrokingAlphaConstant,
                 PageGeometry(destination.GetPage(0)),
                 PageGeometry(destination.GetPage(1)));
 
@@ -409,8 +409,8 @@ internal static class Program
             "merge-reopen",
             "rich-document-structures",
             PageOrder(reopened),
-            reopened.GetVersion(),
-            reopened.GetDocumentInformation().GetTitle(),
+            reopened.Version,
+            reopened.DocumentInformation.Title,
             MetadataText(reopened),
             FormNames(reopened),
             OutlineTitles(reopened),
@@ -437,7 +437,7 @@ internal static class Program
         merger.AddSource(new FileInfo(firstPath));
         merger.AddSource(new FileInfo(secondPath));
         merger.AddSource(new FileInfo(firstPath));
-        merger.SetDestinationFileName(mergedPath);
+        merger.DestinationFileName = mergedPath;
         merger.MergeDocuments(
             IOUtils.CreateMemoryOnlyStreamCache(),
             CompressParameters.NoCompression);
@@ -448,7 +448,7 @@ internal static class Program
         Observe(
             "repeated-import",
             "file-merge-source-list",
-            merged.GetNumberOfPages(),
+            merged.NumberOfPages,
             PageOrder(merged),
             PageGeometry(merged.GetPage(0)),
             PageGeometry(merged.GetPage(1)),
@@ -457,7 +457,7 @@ internal static class Program
             "merge-reopen",
             "file-api-output",
             new FileInfo(mergedPath).Length > 0,
-            merged.GetNumberOfPages(),
+            merged.NumberOfPages,
             PageOrder(merged),
             ReadPageContent(merged.GetPage(0)).Contains(
                 "%file-a", StringComparison.Ordinal),
@@ -491,11 +491,11 @@ internal static class Program
                 "overlay-geometry",
                 "mixed-page-size-and-rotation",
                 PageGeometry(result.GetPage(0)),
-                result.GetPage(0).GetRotation(),
+                result.GetPage(0).Rotation,
                 PageGeometry(result.GetPage(1)),
-                result.GetPage(1).GetRotation(),
+                result.GetPage(1).Rotation,
                 PageGeometry(result.GetPage(2)),
-                result.GetPage(2).GetRotation(),
+                result.GetPage(2).Rotation,
                 XObjectCounts(result));
         }
 
@@ -532,9 +532,9 @@ internal static class Program
         {
             var sourcePage =
                 new PDPage(new PDRectangle(0, 0, 300, 200));
-            sourcePage.SetCropBox(new PDRectangle(10, 20, 210, 170));
-            sourcePage.SetRotation(90);
-            sourcePage.SetResources(ResourcesWithAlpha(0.4f));
+            sourcePage.CropBox = new PDRectangle(10, 20, 210, 170);
+            sourcePage.Rotation = 90;
+            sourcePage.Resources = ResourcesWithAlpha(0.4f);
             source.AddPage(sourcePage);
             WritePageContent(
                 source, sourcePage, "%layer-source\n0 0 m 30 30 l S\n");
@@ -542,11 +542,11 @@ internal static class Program
                 source,
                 new MemoryStream(
                     Encoding.UTF8.GetBytes("<page-meta>layer</page-meta>")));
-            sourcePage.SetMetadata(pageMetadata);
+            sourcePage.Metadata = pageMetadata;
             var sourceProperties = new PDOptionalContentProperties();
             sourceProperties.AddGroup(
                 new PDOptionalContentGroup("source-oc"));
-            source.GetDocumentCatalog().SetOCProperties(sourceProperties);
+            source.DocumentCatalog.OCProperties = sourceProperties;
 
             var targetPage = new PDPage(new PDRectangle(400, 300));
             target.AddPage(targetPage);
@@ -567,19 +567,19 @@ internal static class Program
             Observe(
                 "layer-import",
                 "form-geometry-resources-and-metadata",
-                form.GetBBox().GetLowerLeftX(),
-                form.GetBBox().GetLowerLeftY(),
-                form.GetBBox().GetWidth(),
-                form.GetBBox().GetHeight(),
-                form.GetMatrix().GetScaleX(),
-                form.GetMatrix().GetScaleY(),
-                form.GetResources().GetExtGStateNames().Any(),
-                form.GetCOSObject().ContainsKey(COSName.Metadata));
+                form.BBox.LowerLeftX,
+                form.BBox.LowerLeftY,
+                form.BBox.Width,
+                form.BBox.Height,
+                form.Matrix.ScaleX,
+                form.Matrix.ScaleY,
+                form.Resources.ExtGStateNames.Any(),
+                form.COSObject.ContainsKey(COSName.Metadata));
             Observe(
                 "layer-optional",
                 "wrap-append-and-group-order",
-                ReferenceEquals(utility.GetDocument(), target),
-                layer.GetName(),
+                ReferenceEquals(utility.Document, target),
+                layer.Name,
                 OptionalGroupNames(target),
                 StreamKinds(targetPage),
                 Fails<ArgumentException>(
@@ -597,7 +597,7 @@ internal static class Program
         Observe(
             "layer-optional",
             "serialization-reopen",
-            reopened.GetNumberOfPages(),
+            reopened.NumberOfPages,
             OptionalGroupNames(reopened),
             StreamKinds(reopened.GetPage(0)),
             XObjectCount(reopened.GetPage(0)));
@@ -624,7 +624,7 @@ internal static class Program
         {
             var page = new PDPage();
             document.AddPage(page);
-            page.GetCOSObject().SetItem(COSName.Contents, COSInteger.One);
+            page.COSObject.SetItem(COSName.Contents, COSInteger.One);
             var utility = new LayerUtility(document);
             Observe(
                 "layer-failure",
@@ -650,7 +650,7 @@ internal static class Program
             Path.Combine(exchange, "malformed-merge-output.pdf");
         var malformedMerger = new PDFMergerUtility();
         malformedMerger.AddSource(new FileInfo(malformed));
-        malformedMerger.SetDestinationFileName(malformedOutput);
+        malformedMerger.DestinationFileName = malformedOutput;
         Observe(
             "malformed-input",
             "merge-truncated-source",
@@ -664,7 +664,7 @@ internal static class Program
             Path.Combine(exchange, "encrypted-merge-output.pdf");
         var encryptedMerger = new PDFMergerUtility();
         encryptedMerger.AddSource(new FileInfo(encrypted));
-        encryptedMerger.SetDestinationFileName(encryptedOutput);
+        encryptedMerger.DestinationFileName = encryptedOutput;
         Observe(
             "encrypted-input",
             "merge-without-credential",
@@ -728,14 +728,14 @@ internal static class Program
     private static void ObserveCrossRuntimeReopen(string path)
     {
         using var document = Loader.LoadPDF(new FileInfo(path));
-        Require(document.GetNumberOfPages() == 2,
+        Require(document.NumberOfPages == 2,
             "Foreign manipulation output must contain two pages");
         Require(PageOrder(document) == "cross-a,cross-b",
             "Foreign manipulation output page order differs");
         Observe(
             "cross-reopen",
             "foreign-merge-overlay-layer",
-            document.GetNumberOfPages(),
+            document.NumberOfPages,
             PageOrder(document),
             PageGeometry(document.GetPage(0)),
             PageGeometry(document.GetPage(1)),
@@ -750,8 +750,8 @@ internal static class Program
     {
         var document = new PDDocument();
         var page = new PDPage(new PDRectangle(width, height));
-        page.GetCOSObject().SetString(Probe, id);
-        page.SetResources(ResourcesWithAlpha(alpha));
+        page.COSObject.SetString(Probe, id);
+        page.Resources = ResourcesWithAlpha(alpha);
         document.AddPage(page);
         WritePageContent(document, page, $"%{id}\n/SharedState gs\n");
         return document;
@@ -772,11 +772,10 @@ internal static class Program
             var page = new PDPage(
                 new PDRectangle(
                     geometry[index].Width, geometry[index].Height));
-            page.SetRotation(rotations[index]);
-            page.GetCOSObject().SetString(
+            page.Rotation = rotations[index];
+            page.COSObject.SetString(
                 Probe, $"{prefix}-{index + 1}");
-            page.SetResources(
-                ResourcesWithAlpha(0.2f + index * 0.2f));
+            page.Resources = ResourcesWithAlpha(0.2f + index * 0.2f);
             document.AddPage(page);
             WritePageContent(
                 document, page, $"%{prefix}-{index + 1}\n");
@@ -793,62 +792,60 @@ internal static class Program
     {
         var document =
             OnePageDocument($"{prefix}-1", width, height, alpha);
-        document.SetVersion(version);
-        document.GetDocumentInformation().SetTitle($"{prefix}-title");
-        document.GetDocumentCatalog().SetLanguage("en-US");
-        document.GetDocumentCatalog().SetMetadata(
-            new PDMetadata(
+        document.Version = version;
+        document.DocumentInformation.Title = $"{prefix}-title";
+        document.DocumentCatalog.Language = "en-US";
+        document.DocumentCatalog.Metadata = new PDMetadata(
                 document,
                 new MemoryStream(
                     Encoding.UTF8.GetBytes(
-                        $"<metadata>{prefix}</metadata>"))));
+                        $"<metadata>{prefix}</metadata>")));
 
         var page = document.GetPage(0);
         var note = new PDAnnotationText();
-        note.SetContents($"{prefix}-annotation");
-        note.SetRectangle(new PDRectangle(10, 10, 20, 20));
-        page.GetAnnotations().Add(note);
+        note.Contents = $"{prefix}-annotation";
+        note.Rectangle = new PDRectangle(10, 10, 20, 20);
+        page.Annotations.Add(note);
 
         var form = new PDAcroForm(document);
         form.SetNeedAppearances(true);
-        form.SetDefaultResources(new PDResources());
-        document.GetDocumentCatalog().SetAcroForm(form);
-        form = document.GetDocumentCatalog().GetAcroForm();
+        form.DefaultResources = new PDResources();
+        document.DocumentCatalog.AcroForm = form;
+        form = document.DocumentCatalog.AcroForm;
         var field = new PDTextField(form);
-        field.SetPartialName($"{prefix}-field");
+        field.PartialName = $"{prefix}-field";
         field.SetValue($"{prefix}-value");
-        form.SetFields(new List<PDField> { field });
+        form.Fields = new List<PDField> { field };
 
         var outline = new PDDocumentOutline();
         var item = new PDOutlineItem();
-        item.SetTitle($"{prefix}-outline");
+        item.Title = $"{prefix}-outline";
         item.SetDestination(page);
         outline.AddLast(item);
-        document.GetDocumentCatalog().SetDocumentOutline(outline);
+        document.DocumentCatalog.DocumentOutline = outline;
 
         var properties = new PDOptionalContentProperties();
         properties.AddGroup(
             new PDOptionalContentGroup($"{prefix}-layer"));
-        document.GetDocumentCatalog().SetOCProperties(properties);
+        document.DocumentCatalog.OCProperties = properties;
 
         var root = new PDStructureTreeRoot();
         var element = new PDStructureElement("Sect", root);
-        element.SetTitle($"{prefix}-structure");
-        element.SetPage(page);
+        element.Title = $"{prefix}-structure";
+        element.Page = page;
         root.AppendKid(element);
-        page.SetStructParents(0);
+        page.StructParents = 0;
         var parentValues = new COSArray();
         parentValues.Add(element);
         var parentTree =
             new PDNumberTreeNode(typeof(PDParentTreeValue));
-        parentTree.SetNumbers(
-            new Dictionary<int, COSObjectable>
+        parentTree.Numbers = new Dictionary<int, COSObjectable>
             {
                 [0] = new PDParentTreeValue(parentValues)
-            });
-        root.SetParentTree(parentTree);
-        root.SetParentTreeNextKey(1);
-        document.GetDocumentCatalog().SetStructureTreeRoot(root);
+            };
+        root.ParentTree = parentTree;
+        root.ParentTreeNextKey = 1;
+        document.DocumentCatalog.StructureTreeRoot = root;
         return document;
     }
 
@@ -856,7 +853,7 @@ internal static class Program
     {
         var resources = new PDResources();
         var state = new PDExtendedGraphicsState();
-        state.SetNonStrokingAlphaConstant(alpha);
+        state.NonStrokingAlphaConstant = alpha;
         resources.Put(SharedState, state);
         return resources;
     }
@@ -897,61 +894,61 @@ internal static class Program
     private static string PageOrder(PDDocument document) =>
         string.Join(
             ",",
-            document.GetPages().Select(
-                page => page.GetCOSObject().GetString(Probe, "-")));
+            document.Pages.Select(
+                page => page.COSObject.GetString(Probe, "-")));
 
     private static string PageGeometry(PDPage page)
     {
-        var media = page.GetMediaBox();
-        var crop = page.GetCropBox();
+        var media = page.MediaBox;
+        var crop = page.CropBox;
         return Numbers(
-                   media.GetLowerLeftX(),
-                   media.GetLowerLeftY(),
-                   media.GetWidth(),
-                   media.GetHeight())
+                   media.LowerLeftX,
+                   media.LowerLeftY,
+                   media.Width,
+                   media.Height)
                + "/"
                + Numbers(
-                   crop.GetLowerLeftX(),
-                   crop.GetLowerLeftY(),
-                   crop.GetWidth(),
-                   crop.GetHeight());
+                   crop.LowerLeftX,
+                   crop.LowerLeftY,
+                   crop.Width,
+                   crop.Height);
     }
 
     private static string SplitSizes(IList<PDDocument> documents) =>
         string.Join(
-            ",", documents.Select(document => document.GetNumberOfPages()));
+            ",", documents.Select(document => document.NumberOfPages));
 
     private static string ResourceNames(PDPage page) =>
         string.Join(
             ",",
-            page.GetResources().GetExtGStateNames()
-                .Select(name => name.GetName())
+            page.Resources.ExtGStateNames
+                .Select(name => name.Value)
                 .OrderBy(name => name, StringComparer.Ordinal));
 
     private static string FormNames(PDDocument document)
     {
-        var form = document.GetDocumentCatalog().GetAcroForm();
+        var form = document.DocumentCatalog.AcroForm;
         return form is null
             ? ""
             : string.Join(
                 ",",
-                form.GetFieldTree()
-                    .Select(field => field.GetFullyQualifiedName())
+                form.FieldTree
+                    .Select(field => field.FullyQualifiedName)
                     .OrderBy(name => name, StringComparer.Ordinal));
     }
 
     private static string OutlineTitles(PDDocument document)
     {
-        var outline = document.GetDocumentCatalog().GetDocumentOutline();
+        var outline = document.DocumentCatalog.DocumentOutline;
         return outline is null
             ? ""
             : string.Join(
-                ",", outline.Children().Select(item => item.GetTitle()));
+                ",", outline.Children().Select(item => item.Title));
     }
 
     private static string OptionalGroupNames(PDDocument document)
     {
-        var properties = document.GetDocumentCatalog().GetOCProperties();
+        var properties = document.DocumentCatalog.OCProperties;
         return properties is null
             ? ""
             : string.Join(",", properties.GetGroupNames());
@@ -959,19 +956,19 @@ internal static class Program
 
     private static int StructureKidCount(PDDocument document)
     {
-        var root = document.GetDocumentCatalog().GetStructureTreeRoot();
-        return root is null ? 0 : root.GetKids().Count;
+        var root = document.DocumentCatalog.StructureTreeRoot;
+        return root is null ? 0 : root.Kids.Count;
     }
 
     private static string AnnotationCounts(PDDocument document) =>
         string.Join(
             ",",
-            document.GetPages()
-                .Select(page => page.GetAnnotations().Count));
+            document.Pages
+                .Select(page => page.Annotations.Count));
 
     private static string MetadataText(PDDocument document)
     {
-        var metadata = document.GetDocumentCatalog().GetMetadata();
+        var metadata = document.DocumentCatalog.Metadata;
         return metadata is null
             ? ""
             : ReadAscii(metadata.ExportXMPMetadata());
@@ -1006,17 +1003,17 @@ internal static class Program
 
     private static string XObjectCounts(PDDocument document) =>
         string.Join(
-            ",", document.GetPages().Select(XObjectCount));
+            ",", document.Pages.Select(XObjectCount));
 
     private static int XObjectCount(PDPage page) =>
-        page.GetResources().GetXObjectNames().Count();
+        page.Resources.XObjectNames.Count();
 
     private static int ParentTreeEntryCount(PDNumberTreeNode tree)
     {
         if (tree is null)
             return 0;
-        var count = tree.GetNumbers()?.Count ?? 0;
-        var kids = tree.GetKids();
+        var count = tree.Numbers?.Count ?? 0;
+        var kids = tree.Kids;
         if (kids is not null)
         {
             foreach (var kid in kids)

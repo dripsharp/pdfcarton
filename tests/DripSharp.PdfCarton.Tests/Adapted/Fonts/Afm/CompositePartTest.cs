@@ -9,9 +9,9 @@ public class CompositePartTest {
     global::DripSharp.PdfCarton.Fonts.Afm.CompositePart compositePart
       = new global::DripSharp.PdfCarton.Fonts.Afm.CompositePart(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "name"), 10, 20);
-    global::DripSharp.Testing.JavaAssertions.Equal("name", compositePart.GetName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(10, compositePart.GetXDisplacement(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(20, compositePart.GetYDisplacement(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("name", compositePart.Name, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(10, compositePart.XDisplacement, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(20, compositePart.YDisplacement, null);
   }
 
   [Xunit.Fact]

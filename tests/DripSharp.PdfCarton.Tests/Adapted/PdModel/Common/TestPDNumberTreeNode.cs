@@ -26,9 +26,7 @@ public class TestPDNumberTreeNode {
       this.value = cosInt.IntValue();
     }
 
-    public virtual global::DripSharp.PdfCarton.Cos.COSInteger GetCOSObject() {
-      return global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(this.value));
-    }
+    public virtual global::DripSharp.PdfCarton.Cos.COSInteger COSObject => global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(this.value));
 
     public override int GetHashCode() {
       int prime = 31;
@@ -52,8 +50,7 @@ public class TestPDNumberTreeNode {
       return (this.value == other.value);
     }
 
-    global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-      => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+    global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
   }
 
   internal virtual void SetUp() {
@@ -77,8 +74,8 @@ public class TestPDNumberTreeNode {
       new global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest(33));
     global::DripSharp.Runtime.JavaCompat.MapPut(Numbers, 7,
       new global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest(85));
-    this.node5.SetNumbers(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
-      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(Numbers));
+    this.node5.Numbers = global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
+      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(Numbers);
     this.node24
       = new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(typeof(global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest));
     Numbers = new global::DripSharp.Runtime.JavaTreeMap<int,
@@ -93,12 +90,12 @@ public class TestPDNumberTreeNode {
       new global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest(30));
     global::DripSharp.Runtime.JavaCompat.MapPut(Numbers, 12,
       new global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest(40));
-    this.node24.SetNumbers(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
-      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(Numbers));
+    this.node24.Numbers = global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
+      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(Numbers);
     this.node2
       = new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(typeof(global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest));
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> kids
-      = this.node2.GetKids();
+      = this.node2.Kids;
     if ((kids == default!)) {
       kids
         = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>();
@@ -107,7 +104,7 @@ public class TestPDNumberTreeNode {
     this.node2.SetKids(kids);
     this.node4
       = new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(typeof(global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest));
-    kids = this.node4.GetKids();
+    kids = this.node4.Kids;
     if ((kids == default!)) {
       kids
         = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>();
@@ -116,7 +113,7 @@ public class TestPDNumberTreeNode {
     this.node4.SetKids(kids);
     this.node1
       = new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(typeof(global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest));
-    kids = this.node1.GetKids();
+    kids = this.node1.Kids;
     if ((kids == default!)) {
       kids
         = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>();
@@ -132,53 +129,53 @@ public class TestPDNumberTreeNode {
     global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.PdModel.Common.TestPDNumberTreeNode.PDTest(70),
       this.node1.GetValue((int?)(9)), null);
     this.node1.SetKids((global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>)default!);
-    this.node1.SetNumbers(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
-      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(default!));
+    this.node1.Numbers = global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
+      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(default!);
     global::DripSharp.Testing.JavaAssertions.Null(this.node1.GetValue((int?)(0)), null);
   }
 
   internal virtual void TestUpperLimit() {
     global::DripSharp.Testing.JavaAssertions.Equal(7,
-      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node5.GetUpperLimit()))), null);
+      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node5.UpperLimit))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(7,
-      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node2.GetUpperLimit()))), null);
+      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node2.UpperLimit))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(12,
-      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node24.GetUpperLimit()))), null);
+      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node24.UpperLimit))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(12,
-      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node4.GetUpperLimit()))), null);
+      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node4.UpperLimit))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(12,
-      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node1.GetUpperLimit()))), null);
-    this.node24.SetNumbers(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
+      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node1.UpperLimit))), null);
+    this.node24.Numbers = global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
       global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
-      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>()));
-    global::DripSharp.Testing.JavaAssertions.Null(this.node24.GetUpperLimit(), null);
-    this.node5.SetNumbers(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
-      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(default!));
-    global::DripSharp.Testing.JavaAssertions.Null(this.node5.GetUpperLimit(), null);
+      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>());
+    global::DripSharp.Testing.JavaAssertions.Null(this.node24.UpperLimit, null);
+    this.node5.Numbers = global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
+      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(default!);
+    global::DripSharp.Testing.JavaAssertions.Null(this.node5.UpperLimit, null);
     this.node1.SetKids((global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>)default!);
-    global::DripSharp.Testing.JavaAssertions.Null(this.node1.GetUpperLimit(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.node1.UpperLimit, null);
   }
 
   internal virtual void TestLowerLimit() {
     global::DripSharp.Testing.JavaAssertions.Equal(1,
-      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node5.GetLowerLimit()))), null);
+      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node5.LowerLimit))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(1,
-      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node2.GetLowerLimit()))), null);
+      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node2.LowerLimit))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(8,
-      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node24.GetLowerLimit()))), null);
+      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node24.LowerLimit))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(8,
-      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node4.GetLowerLimit()))), null);
+      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node4.LowerLimit))), null);
     global::DripSharp.Testing.JavaAssertions.Equal(1,
-      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node1.GetLowerLimit()))), null);
-    this.node24.SetNumbers(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
+      (int)(global::DripSharp.Runtime.JavaCompat.Unbox((int)(this.node1.LowerLimit))), null);
+    this.node24.Numbers = global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
       global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
-      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>()));
-    global::DripSharp.Testing.JavaAssertions.Null(this.node24.GetLowerLimit(), null);
-    this.node5.SetNumbers(global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
-      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(default!));
-    global::DripSharp.Testing.JavaAssertions.Null(this.node5.GetLowerLimit(), null);
+      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>());
+    global::DripSharp.Testing.JavaAssertions.Null(this.node24.LowerLimit, null);
+    this.node5.Numbers = global::DripSharp.Runtime.JavaCompat.CastDictionary<int,
+      global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(default!);
+    global::DripSharp.Testing.JavaAssertions.Null(this.node5.LowerLimit, null);
     this.node1.SetKids((global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>)default!);
-    global::DripSharp.Testing.JavaAssertions.Null(this.node1.GetLowerLimit(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.node1.LowerLimit, null);
   }
 
   [Xunit.Fact]

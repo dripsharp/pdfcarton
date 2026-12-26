@@ -32,9 +32,7 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
     this.ReadEncoding();
   }
 
-  public override string GetName() {
-    return base.Dict.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name);
-  }
+  public override string Name => base.Dict.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name);
 
   protected internal override void ReadEncoding() {
     global::DripSharp.PdfCarton.Cos.COSBase encodingBase
@@ -42,47 +40,47 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
     if ((encodingBase is global::DripSharp.PdfCarton.Cos.COSName)) {
       global::DripSharp.PdfCarton.Cos.COSName encodingName
         = (global::DripSharp.PdfCarton.Cos.COSName)(encodingBase!);
-      base.Encoding
+      base.encoding
         = global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding.GetInstance(encodingName);
-      if ((base.Encoding == default!)) {
+      if ((base.encoding == default!)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType3Font.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Unknown encoding: ",
-          encodingName.GetName())));
+          encodingName.Value)));
       }
     } else {
       if ((encodingBase is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-        base.Encoding
+        base.encoding
           = new global::DripSharp.PdfCarton.PdModel.Font.Encodings.DictionaryEncoding((global::DripSharp.PdfCarton.Cos.COSDictionary)(encodingBase!));
       }
     }
-    base.GlyphList
-      = global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.GetAdobeGlyphList();
+    base.glyphList
+      = global::DripSharp.PdfCarton.PdModel.Font.Encodings.GlyphList.AdobeGlyphList;
   }
 
   protected internal override global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding ReadEncodingFromFont() {
     throw new global::System.NotSupportedException("not supported for Type 3 fonts");
   }
 
-  protected internal override bool? IsFontSymbolic() {
-    return false;
-  }
+  protected internal override bool? IsFontSymbolic => false;
 
   public override global::DripSharp.PdfCarton.Drawing.Path2D GetPath(string name) {
     throw new global::System.NotSupportedException("not supported for Type 3 fonts");
   }
 
   public override bool HasGlyph(string name) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary cp = this.GetCharProcs();
+    global::DripSharp.PdfCarton.Cos.COSDictionary cp = this.CharProcs;
     return ((cp != default!)
       && (cp.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(name)) != default!));
   }
 
-  public override global::DripSharp.PdfCarton.Fonts.FontBoxFont GetFontBoxFont() {
-    throw new global::System.NotSupportedException("not supported for Type 3 fonts");
+  public override global::DripSharp.PdfCarton.Fonts.FontBoxFont FontBoxFont {
+    get {
+      throw new global::System.NotSupportedException("not supported for Type 3 fonts");
+    }
   }
 
   public override global::DripSharp.PdfCarton.Util.Vector GetDisplacement(int code) {
-    return this.GetFontMatrix().Transform(new global::DripSharp.PdfCarton.Util.Vector(this.GetWidth(code),
+    return this.FontMatrix.Transform(new global::DripSharp.PdfCarton.Util.Vector(this.GetWidth(code),
       (float)(0)));
   }
 
@@ -92,7 +90,7 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
     int lastChar = base.Dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.LastChar,
       unchecked(-1));
     global::System.Collections.Generic.IList<float?> widths
-      = global::DripSharp.Runtime.JavaCompat.CastList<float?>(this.GetWidths());
+      = global::DripSharp.Runtime.JavaCompat.CastList<float?>(this.Widths);
     if (((!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(widths) && (code >= firstChar)) && (code
       <= lastChar))) {
       if ((unchecked((code - firstChar))
@@ -103,9 +101,9 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
         - firstChar)));
       return ((w == default!) ? 0 : global::DripSharp.Runtime.JavaCompat.Unbox(w));
     } else {
-      global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd = this.GetFontDescriptor();
+      global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd = this.FontDescriptor;
       if ((fd != default!)) {
-        return fd.GetMissingWidth();
+        return fd.MissingWidth;
       } else {
         return this.GetWidthFromFont(code);
       }
@@ -114,34 +112,32 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
 
   public override float GetWidthFromFont(int code) {
     global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc charProc = this.GetCharProc(code);
-    if (((charProc == default!) || (charProc.GetCOSObject().GetLength() == 0))) {
+    if (((charProc == default!) || (charProc.COSObject.Length == 0))) {
       return 0;
     }
     return charProc.GetWidth();
   }
 
-  public override bool IsEmbedded() {
-    return true;
-  }
+  public override bool IsEmbedded => true;
 
   public override float GetHeight(int code) {
-    global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor desc = this.GetFontDescriptor();
+    global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor desc = this.FontDescriptor;
     if ((desc != default!)) {
-      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = desc.GetFontBoundingBox();
+      global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox = desc.FontBoundingBox;
       float retval = 0;
       if ((bbox != default!)) {
-        retval = ((float)(bbox.GetHeight()) / 2);
+        retval = ((float)(bbox.Height) / 2);
       }
       if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(retval, (float)(0)) == 0)) {
-        retval = desc.GetCapHeight();
+        retval = desc.CapHeight;
       }
       if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(retval, (float)(0)) == 0)) {
-        retval = desc.GetAscent();
+        retval = desc.Ascent;
       }
       if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(retval, (float)(0)) == 0)) {
-        retval = desc.GetXHeight();
+        retval = desc.XHeight;
         if ((retval > 0)) {
-          retval -= desc.GetDescent();
+          retval -= desc.Descent;
         }
       }
       return retval;
@@ -157,14 +153,16 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
     return global::DripSharp.Runtime.JavaCompat.InputStreamRead(@in);
   }
 
-  public override global::DripSharp.PdfCarton.Util.Matrix GetFontMatrix() {
-    if ((this.fontMatrix == default!)) {
-      global::DripSharp.PdfCarton.Cos.COSArray matrix
-        = base.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.FontMatrix);
-      this.fontMatrix = (this.CheckFontMatrixValues(matrix)
-        ? global::DripSharp.PdfCarton.Util.Matrix.CreateMatrix(matrix) : base.GetFontMatrix());
+  public override global::DripSharp.PdfCarton.Util.Matrix FontMatrix {
+    get {
+      if ((this.fontMatrix == default!)) {
+        global::DripSharp.PdfCarton.Cos.COSArray matrix
+          = base.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.FontMatrix);
+        this.fontMatrix = (this.CheckFontMatrixValues(matrix)
+          ? global::DripSharp.PdfCarton.Util.Matrix.CreateMatrix(matrix) : base.FontMatrix);
+      }
+      return this.fontMatrix;
     }
-    return this.fontMatrix;
   }
 
   private bool CheckFontMatrixValues(global::DripSharp.PdfCarton.Cos.COSArray matrix) {
@@ -173,49 +171,51 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
       (value0) => value0 is not null));
   }
 
-  public override bool IsDamaged() {
-    return false;
-  }
+  public override bool IsDamaged => false;
 
-  public override bool IsStandard14() {
-    return false;
-  }
+  public override bool IsStandard14 => false;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDResources GetResources() {
-    if ((this.resources == default!)) {
-      global::DripSharp.PdfCarton.Cos.COSDictionary resDict
-        = base.Dict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Resources);
-      if ((resDict != default!)) {
-        this.resources = new global::DripSharp.PdfCarton.PdModel.PDResources(resDict,
-          this.resourceCache);
+  public virtual global::DripSharp.PdfCarton.PdModel.PDResources Resources {
+    get {
+      if ((this.resources == default!)) {
+        global::DripSharp.PdfCarton.Cos.COSDictionary resDict
+          = base.Dict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Resources);
+        if ((resDict != default!)) {
+          this.resources = new global::DripSharp.PdfCarton.PdModel.PDResources(resDict,
+            this.resourceCache);
+        }
       }
+      return this.resources;
     }
-    return this.resources;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetFontBBox() {
-    global::DripSharp.PdfCarton.Cos.COSArray bBox
-      = base.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.FontBbox);
-    return ((bBox != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(bBox)
-      : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle FontBBox {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray bBox
+        = base.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.FontBbox);
+      return ((bBox != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(bBox)
+        : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
+    }
   }
 
-  public override global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetBoundingBox() {
-    if ((this.fontBBox == default!)) {
-      this.fontBBox = this.GenerateBoundingBox();
+  public override global::DripSharp.PdfCarton.Fonts.Util.BoundingBox BoundingBox {
+    get {
+      if ((this.fontBBox == default!)) {
+        this.fontBBox = this.GenerateBoundingBox();
+      }
+      return this.fontBBox;
     }
-    return this.fontBBox;
   }
 
   private global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GenerateBoundingBox() {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.GetFontBBox();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.FontBBox;
     if ((rect == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDType3Font.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("FontBBox missing, returning empty rectangle"));
       return new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox();
     }
     if (!(this.IsNonZeroBoundingBox(rect))) {
-      global::DripSharp.PdfCarton.Cos.COSDictionary cp = this.GetCharProcs();
+      global::DripSharp.PdfCarton.Cos.COSDictionary cp = this.CharProcs;
       if ((cp != default!)) {
         foreach (global::DripSharp.PdfCarton.Cos.COSName name in cp.KeySet()) {
           global::DripSharp.PdfCarton.Cos.COSStream typ3CharProcStream = cp.GetCOSStream(name);
@@ -229,14 +229,14 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
               if ((glyphBBox == default!)) {
                 continue;
               }
-              rect.SetLowerLeftX(global::System.Math.Min(rect.GetLowerLeftX(),
-                glyphBBox.GetLowerLeftX()));
-              rect.SetLowerLeftY(global::System.Math.Min(rect.GetLowerLeftY(),
-                glyphBBox.GetLowerLeftY()));
-              rect.SetUpperRightX(global::System.Math.Max(rect.GetUpperRightX(),
-                glyphBBox.GetUpperRightX()));
-              rect.SetUpperRightY(global::System.Math.Max(rect.GetUpperRightY(),
-                glyphBBox.GetUpperRightY()));
+              rect.LowerLeftX = global::System.Math.Min(rect.LowerLeftX,
+                glyphBBox.LowerLeftX);
+              rect.LowerLeftY = global::System.Math.Min(rect.LowerLeftY,
+                glyphBBox.LowerLeftY);
+              rect.UpperRightX = global::System.Math.Max(rect.UpperRightX,
+                glyphBBox.UpperRightX);
+              rect.UpperRightY = global::System.Math.Max(rect.UpperRightY,
+                glyphBBox.UpperRightY);
             } catch (global::System.IO.IOException ex) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdModel.Font.PDType3Font.LOG,
                 (global::System.Exception)ex,
@@ -246,25 +246,27 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
         }
       }
     }
-    return new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox(rect.GetLowerLeftX(),
-      rect.GetLowerLeftY(), rect.GetUpperRightX(), rect.GetUpperRightY());
+    return new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox(rect.LowerLeftX,
+      rect.LowerLeftY, rect.UpperRightX, rect.UpperRightY);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCharProcs() {
-    if ((this.charProcs == default!)) {
-      this.charProcs
-        = base.Dict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.CharProcs);
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary CharProcs {
+    get {
+      if ((this.charProcs == default!)) {
+        this.charProcs
+          = base.Dict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.CharProcs);
+      }
+      return this.charProcs;
     }
-    return this.charProcs;
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc GetCharProc(int code) {
-    if (((this.GetEncoding() == default!) || (this.GetCharProcs() == default!))) {
+    if (((this.Encoding == default!) || (this.CharProcs == default!))) {
       return default!;
     }
-    string name = this.GetEncoding().GetName(code);
+    string name = this.Encoding.GetName(code);
     global::DripSharp.PdfCarton.Cos.COSStream stream
-      = this.GetCharProcs().GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(name));
+      = this.CharProcs.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(name));
     return ((stream != default!)
       ? new global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc(this, stream)
       : (global::DripSharp.PdfCarton.PdModel.Font.PDType3CharProc)(default!));

@@ -73,26 +73,26 @@ internal static class Program
             using var document = loaded;
             Attempt("info", () =>
             {
-                var info = document.GetDocumentInformation();
-                var form = document.GetDocumentCatalog().GetAcroForm(null!);
+                var info = document.DocumentInformation;
+                var form = document.DocumentCatalog.GetAcroForm(null!);
                 var fields = 0;
                 if (form != null)
                 {
-                    foreach (var _ in form.GetFieldTree())
+                    foreach (var _ in form.FieldTree)
                         fields++;
                 }
-                return document.GetNumberOfPages() + " pages, version "
-                    + document.GetVersion().ToString("F1", CultureInfo.InvariantCulture)
-                    + (document.IsEncrypted() ? ", encrypted, " : ", ") + fields + " fields, "
-                    + Hash((info.GetTitle() ?? "null") + "\n" + (info.GetAuthor() ?? "null") + "\n"
-                        + (info.GetProducer() ?? "null"));
+                return document.NumberOfPages + " pages, version "
+                    + document.Version.ToString("F1", CultureInfo.InvariantCulture)
+                    + (document.IsEncrypted ? ", encrypted, " : ", ") + fields + " fields, "
+                    + Hash((info.Title ?? "null") + "\n" + (info.Author ?? "null") + "\n"
+                        + (info.Producer ?? "null"));
             });
             Attempt("text", () =>
             {
                 var stripper = new PDFTextStripper();
-                stripper.SetLineSeparator("\n");
-                stripper.SetPageEnd("\n");
-                stripper.SetEndPage(50);
+                stripper.LineSeparator = "\n";
+                stripper.PageEnd = "\n";
+                stripper.EndPage = 50;
                 var text = stripper.GetText(document);
                 return text.Length + " chars, " + Hash(text);
             });
@@ -107,7 +107,7 @@ internal static class Program
                 var saved = new MemoryStream();
                 document.Save(saved);
                 using var again = Loader.LoadPDF(saved.ToArray());
-                return again.GetNumberOfPages() + " pages";
+                return again.NumberOfPages + " pages";
             });
         }
         catch (Exception)

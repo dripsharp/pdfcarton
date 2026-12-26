@@ -18,11 +18,7 @@ public class FontMapping<T> where T : global::DripSharp.PdfCarton.Fonts.FontBoxF
     this.__field_isFallback = isFallback;
   }
 
-  public virtual T GetFont() {
-    return this.font;
-  }
+  public virtual T Font => this.font;
 
-  public virtual bool IsFallback() {
-    return this.__field_isFallback;
-  }
+  public virtual bool IsFallback => this.__field_isFallback;
 }

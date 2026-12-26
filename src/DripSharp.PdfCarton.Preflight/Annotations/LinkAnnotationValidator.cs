@@ -29,12 +29,12 @@ public class LinkAnnotationValidator
 
   protected internal virtual bool CheckDest() {
     try {
-      if (((this.PdLink.GetDestination() != default!) && (this.PdLink.GetAction() != default!))) {
+      if (((this.PdLink.Destination != default!) && (this.PdLink.Action != default!))) {
         base.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotForbiddenDest,
           "Dest can't be used due to A element"));
         return false;
       }
-      global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.PdLink.GetCOSObject();
+      global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.PdLink.COSObject;
       global::DripSharp.PdfCarton.Cos.COSBase dest
         = dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Dest);
       if ((dest != default!)) {

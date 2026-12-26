@@ -822,8 +822,8 @@ internal static class DrawingHelpers
                 height,
                 gray ? SKColorType.Gray8 : SKColorType.Bgra8888,
                 opaque ? SKAlphaType.Opaque : SKAlphaType.Unpremul));
-            var input = converted is null ? source.GetPixelSpan() : converted.GetPixelSpan();
-            var output = destination.GetPixelSpan();
+            var input = converted is null ? source.PixelSpan : converted.GetPixelSpan();
+            var output = destination.PixelSpan;
             int inputRowBytes = converted?.RowBytes ?? source.RowBytes, outputRowBytes = destination.RowBytes;
             var channels = gray ? 1 : 4;
             var columns = AreaWeights(sourceWidth, width);
@@ -1187,8 +1187,8 @@ internal static class DrawingHelpers
         if (bitmap.ColorType is SKColorType.Bgra8888 or SKColorType.Rgba8888)
         {
             // Alpha is the fourth byte of every pixel, premultiplied or not.
-            var alpha = raster.GetByteData();
-            var pixels = bitmap.GetPixelSpan();
+            var alpha = raster.ByteData;
+            var pixels = bitmap.PixelSpan;
             var rowBytes = bitmap.RowBytes;
             var opaque = bitmap.AlphaType == SKAlphaType.Opaque;
             for (var y = 0; y < bitmap.Height; y++)
@@ -1370,7 +1370,7 @@ internal static class DrawingHelpers
             image = CreateIntermediate(tile.Width, tile.Height, TYPE_INT_ARGB);
         var rowLength = tile.Width * 4;
         var from = tile.GetPixelSpan();
-        var to = image.GetPixelSpan();
+        var to = image.PixelSpan;
         for (var y = 0; y < tile.Height; y++)
             from.Slice(y * tile.RowBytes, rowLength).CopyTo(to.Slice(y * image.RowBytes, rowLength));
         GC.KeepAlive(tile);

@@ -22,7 +22,7 @@ public class Type4Tester {
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester Pop(bool expected) {
-    bool value = global::DripSharp.Runtime.JavaCompat.Unbox((bool?)(this.context.GetStack().Pop()));
+    bool value = global::DripSharp.Runtime.JavaCompat.Unbox((bool?)(this.context.Stack.Pop()));
     global::DripSharp.Testing.JavaAssertions.Equal(expected, value, null);
     return this;
   }
@@ -34,7 +34,7 @@ public class Type4Tester {
   public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester PopReal(float expected,
     double delta) {
     float value
-      = global::DripSharp.Runtime.JavaCompat.Unbox((float?)(this.context.GetStack().Pop()));
+      = global::DripSharp.Runtime.JavaCompat.Unbox((float?)(this.context.Stack.Pop()));
     global::DripSharp.Testing.JavaAssertions.Equal((double)(expected), (double)(value), null,
       delta);
     return this;
@@ -59,9 +59,11 @@ public class Type4Tester {
     return this;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester IsEmpty() {
-    global::DripSharp.Testing.JavaAssertions.True(this.context.GetStack().IsEmpty, null);
-    return this;
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester IsEmpty {
+    get {
+      global::DripSharp.Testing.JavaAssertions.True(this.context.Stack.IsEmpty, null);
+      return this;
+    }
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext ToExecutionContext() {

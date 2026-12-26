@@ -16,22 +16,22 @@ public class UniquePropertiesValidation {
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError>();
-    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.GetDublinCoreSchema(),
-      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator, ve);
-    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.GetDublinCoreSchema(),
-      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Title, ve);
-    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.GetDublinCoreSchema(),
-      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Description, ve);
-    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.GetAdobePDFSchema(),
-      global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.Producer, ve);
-    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.GetAdobePDFSchema(),
-      global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.Keywords, ve);
-    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.GetXMPBasicSchema(),
-      global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Creatortool, ve);
-    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.GetXMPBasicSchema(),
-      global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Createdate, ve);
-    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.GetXMPBasicSchema(),
-      global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.Modifydate, ve);
+    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.DublinCoreSchema,
+      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CreatorKey, ve);
+    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.DublinCoreSchema,
+      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TitleKey, ve);
+    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.DublinCoreSchema,
+      global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.DescriptionKey, ve);
+    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.AdobePDFSchema,
+      global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.ProducerKey, ve);
+    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.AdobePDFSchema,
+      global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema.KeywordsKey, ve);
+    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.XMPBasicSchema,
+      global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.CreatortoolKey, ve);
+    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.XMPBasicSchema,
+      global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.CreatedateKey, ve);
+    global::DripSharp.PdfCarton.Preflight.Metadata.UniquePropertiesValidation.AnalyzePropertyUniqueness(metadata.XMPBasicSchema,
+      global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema.ModifydateKey, ve);
     return ve;
   }
 
@@ -41,13 +41,13 @@ public class UniquePropertiesValidation {
     if ((schema == default!)) {
       return;
     }
-    if ((global::System.Linq.Enumerable.LongCount(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(schema.GetAllProperties()),
+    if ((global::System.Linq.Enumerable.LongCount(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(schema.AllProperties),
       (field) => global::DripSharp.Runtime.JavaCompat.Equals(propertyName,
-      field.GetPropertyName()))) > 1)) {
+      field.PropertyName))) > 1)) {
       global::DripSharp.Runtime.JavaCompat.Add(ve,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataPropertyFormat,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("property '",
-        schema.GetPrefix()), ":"), propertyName), "' occurs multiple times")));
+        schema.Prefix), ":"), propertyName), "' occurs multiple times")));
     }
   }
 }

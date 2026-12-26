@@ -70,12 +70,12 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.PdModel.Common.
                 if ((resources != default!)) {
                   if (!(resources.HasColorSpace(name__100_21))) {
                     throw new global::DripSharp.PdfCarton.PdModel.MissingResourceException(global::DripSharp.Runtime.JavaCompat.Concat("Missing color space: ",
-                      name__100_21.GetName()));
+                      name__100_21.Value));
                   }
                   return resources.GetColorSpace(name__100_21);
                 } else {
                   throw new global::DripSharp.PdfCarton.PdModel.MissingResourceException(global::DripSharp.Runtime.JavaCompat.Concat("Unknown color space: ",
-                    name__100_21.GetName()));
+                    name__100_21.Value));
                 }
               }
             }
@@ -171,7 +171,7 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.PdModel.Common.
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace cs;
     if ((resources != default!)) {
       global::DripSharp.PdfCarton.PdModel.ResourceCache resourceCache
-        = resources.GetResourceCache();
+        = resources.ResourceCache;
       if ((resourceCache != default!)) {
         cs = resourceCache.GetColorSpace(colorSpace);
         if ((cs != default!)) {
@@ -193,13 +193,13 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.PdModel.Common.
 
   protected internal global::DripSharp.PdfCarton.Cos.COSArray Array = null!;
 
-  public abstract string GetName();
+  public abstract string Name { get; }
 
-  public abstract int GetNumberOfComponents();
+  public abstract int NumberOfComponents { get; }
 
   public abstract float[] GetDefaultDecode(int bitsPerComponent);
 
-  public abstract global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInitialColor();
+  public abstract global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InitialColor { get; }
 
   public abstract float[] ToRGB(float[] value);
 
@@ -212,7 +212,7 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.PdModel.Common.
     global::DripSharp.PdfCarton.Drawing.ColorModel colorModel
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ComponentColorModel(awtColorSpace, false,
       false, global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE,
-      raster.GetDataBuffer().DataType);
+      raster.DataBuffer.DataType);
     return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(colorModel, raster, false,
       (global::DripSharp.Runtime.JavaHashtable<object, object>)default!);
   }
@@ -221,7 +221,7 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.PdModel.Common.
     global::DripSharp.PdfCarton.Drawing.ColorSpace colorSpace) {
     global::DripSharp.PdfCarton.Drawing.ColorModel colorModel
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ComponentColorModel(colorSpace, false, false,
-      global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE, raster.GetDataBuffer().DataType);
+      global::DripSharp.PdfCarton.Drawing.Transparency.OPAQUE, raster.DataBuffer.DataType);
     global::DripSharp.PdfCarton.Drawing.Bitmap src
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateImage(colorModel, raster, false,
       (global::DripSharp.Runtime.JavaHashtable<object, object>)default!);
@@ -240,9 +240,7 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.PdModel.Common.
     return dest;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.Array;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.Array;
 
   public PDColorSpace() {}
 }

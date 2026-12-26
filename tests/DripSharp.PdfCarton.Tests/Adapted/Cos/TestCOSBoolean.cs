@@ -15,18 +15,18 @@ public class TestCOSBoolean : global::DripSharp.PdfCarton.Cos.TestCOSBase {
   }
 
   internal virtual void TestGetValue() {
-    global::DripSharp.Testing.JavaAssertions.True(this.cosBooleanTrue.GetValue(), null);
-    global::DripSharp.Testing.JavaAssertions.False(this.cosBooleanFalse.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.True(this.cosBooleanTrue.Value, null);
+    global::DripSharp.Testing.JavaAssertions.False(this.cosBooleanFalse.Value, null);
   }
 
   internal virtual void TestGetValueAsObject() {
-    global::DripSharp.Testing.JavaAssertions.True((this.cosBooleanTrue.GetValueAsObject() is bool),
+    global::DripSharp.Testing.JavaAssertions.True((this.cosBooleanTrue.ValueAsObject is bool),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(true, this.cosBooleanTrue.GetValueAsObject(),
+    global::DripSharp.Testing.JavaAssertions.Equal(true, this.cosBooleanTrue.ValueAsObject,
       null);
-    global::DripSharp.Testing.JavaAssertions.True((this.cosBooleanFalse.GetValueAsObject() is bool),
+    global::DripSharp.Testing.JavaAssertions.True((this.cosBooleanFalse.ValueAsObject is bool),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(false, this.cosBooleanFalse.GetValueAsObject(),
+    global::DripSharp.Testing.JavaAssertions.Equal(false, this.cosBooleanFalse.ValueAsObject,
       null);
   }
 

@@ -26,13 +26,9 @@ public class MapBackedGsubData : global::DripSharp.PdfCarton.Fonts.Ttf.Model.Gsu
     this.glyphSubstitutionMap = glyphSubstitutionMap;
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language GetLanguage() {
-    return this.language;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language Language => this.language;
 
-  public virtual string GetActiveScriptName() {
-    return this.activeScriptName;
-  }
+  public virtual string ActiveScriptName => this.activeScriptName;
 
   public virtual bool IsFeatureSupported(string featureName) {
     return global::DripSharp.Runtime.JavaCompat.MapContainsKey(this.glyphSubstitutionMap,
@@ -49,7 +45,5 @@ public class MapBackedGsubData : global::DripSharp.PdfCarton.Fonts.Ttf.Model.Gsu
       featureName));
   }
 
-  public virtual global::System.Collections.Generic.ISet<string> GetSupportedFeatures() {
-    return global::DripSharp.Runtime.JavaCompat.MapKeySet(this.glyphSubstitutionMap);
-  }
+  public virtual global::System.Collections.Generic.ISet<string> SupportedFeatures => global::DripSharp.Runtime.JavaCompat.MapKeySet(this.glyphSubstitutionMap);
 }

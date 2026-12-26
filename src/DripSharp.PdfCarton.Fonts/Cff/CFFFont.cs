@@ -15,78 +15,62 @@ public abstract class CFFFont : global::DripSharp.PdfCarton.Fonts.FontBoxFont {
 
   private global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ByteSource source = null!;
 
-  protected internal readonly global::System.Collections.Generic.IDictionary<string, object> TopDict
+  protected internal readonly global::System.Collections.Generic.IDictionary<string, object> topDict
     = new global::DripSharp.Runtime.JavaLinkedHashMap<string, object>();
 
   protected internal byte[][] CharStrings = null!;
 
-  protected internal byte[][] GlobalSubrIndex = null!;
+  protected internal byte[][] globalSubrIndex = null!;
 
-  public virtual string GetName() {
-    return this.fontName;
-  }
-
-  internal virtual void SetName(string name) {
-    this.fontName = name;
+  public virtual string Name {
+    get => this.fontName;
+    internal set => this.fontName = value;
   }
 
   public virtual void AddValueToTopDict(string name, object value) {
     if ((value != default!)) {
-      global::DripSharp.Runtime.JavaCompat.MapPut(this.TopDict, name, value);
+      global::DripSharp.Runtime.JavaCompat.MapPut(this.topDict, name, value);
     }
   }
 
-  public virtual global::System.Collections.Generic.IDictionary<string, object> GetTopDict() {
-    return this.TopDict;
-  }
+  public virtual global::System.Collections.Generic.IDictionary<string, object> TopDict => this.topDict;
 
-  public virtual global::System.Collections.Generic.IList<global::System.IConvertible> GetFontMatrix() {
-    return global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(this.TopDict,
+  public virtual global::System.Collections.Generic.IList<global::System.IConvertible> FontMatrix => global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(this.topDict,
       "FontMatrix"));
-  }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Util.BoundingBox GetFontBBox() {
-    global::System.Collections.Generic.IList<global::System.IConvertible> numbers
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(this.TopDict,
-      "FontBBox"));
-    if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) < 4)) {
-      throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("FontBBox must have 4 numbers, but is ",
-        numbers));
+  public virtual global::DripSharp.PdfCarton.Fonts.Util.BoundingBox FontBBox {
+    get {
+      global::System.Collections.Generic.IList<global::System.IConvertible> numbers
+        = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(this.topDict,
+        "FontBBox"));
+      if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(numbers) < 4)) {
+        throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("FontBBox must have 4 numbers, but is ",
+          numbers));
+      }
+      return new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox(numbers);
     }
-    return new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox(numbers);
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset GetCharset() {
-    return this.charset;
+  public virtual global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset Charset {
+    get => this.charset;
+    internal set => this.charset = value;
   }
 
-  internal virtual void SetCharset(global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset) {
-    this.charset = charset;
-  }
-
-  public global::System.Collections.Generic.IList<byte[]> GetCharStringBytes() {
-    return global::DripSharp.Runtime.JavaCompat.AsList<byte[]>(this.CharStrings);
-  }
+  public global::System.Collections.Generic.IList<byte[]> CharStringBytes => global::DripSharp.Runtime.JavaCompat.AsList<byte[]>(this.CharStrings);
 
   internal void SetData(global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.ByteSource source) {
     this.source = source;
   }
 
-  public virtual byte[] GetData() {
-    return this.source.GetBytes();
-  }
+  public virtual byte[] Data => this.source.GetBytes();
 
-  public virtual int GetNumCharStrings() {
-    return this.CharStrings.Length;
-  }
+  public virtual int NumCharStrings => this.CharStrings.Length;
 
   internal virtual void SetGlobalSubrIndex(byte[][] globalSubrIndexValue) {
-    this.GlobalSubrIndex = globalSubrIndexValue;
+    this.globalSubrIndex = globalSubrIndexValue;
   }
 
-  public virtual global::System.Collections.Generic.IList<byte[]> GetGlobalSubrIndex() {
-    return global::DripSharp.Runtime.JavaCompat.AsList<byte[]>(this.GlobalSubrIndex);
-  }
+  public virtual global::System.Collections.Generic.IList<byte[]> GlobalSubrIndex => global::DripSharp.Runtime.JavaCompat.AsList<byte[]>(this.globalSubrIndex);
 
   public virtual global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString GetType2CharString(int cidOrGid) {
     return ((global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString)(this.__DripSharpCovariantBridgeGetType2CharString(cidOrGid)));
@@ -94,7 +78,7 @@ public abstract class CFFFont : global::DripSharp.PdfCarton.Fonts.FontBoxFont {
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(((object)(this)).GetType().Name,
-      "[name="), this.fontName), ", topDict="), this.TopDict), ", charset="), this.charset),
+      "[name="), this.fontName), ", topDict="), this.topDict), ", charset="), this.charset),
       ", charStrings="),
       global::DripSharp.Runtime.JavaCompat.DeepArrayString(this.CharStrings)), "]");
   }

@@ -25,9 +25,7 @@ public class PDFCloneUtility {
     this.destination = dest;
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.PDDocument GetDestination() {
-    return this.destination;
-  }
+  internal virtual global::DripSharp.PdfCarton.PdModel.PDDocument Destination => this.destination;
 
   public virtual TCOSBASE CloneForNewDocument<TCOSBASE>(TCOSBASE @base) where TCOSBASE
   : global::DripSharp.PdfCarton.Cos.COSBase {
@@ -57,7 +55,7 @@ public class PDFCloneUtility {
         && ContainsArray(clonedArray))) {
         // It was an object of its own, so others may refer to it as well. Writing it out
         // for each of them could double the size at every level of such arrays.
-        clonedArray.SetDirect(false);
+        clonedArray.IsDirect = false;
       }
       return clone;
     }
@@ -100,7 +98,7 @@ public class PDFCloneUtility {
 
   private global::DripSharp.PdfCarton.Cos.COSStream CloneCOSStream(global::DripSharp.PdfCarton.Cos.COSStream stream) {
     global::DripSharp.PdfCarton.Cos.COSStream newStream
-      = this.destination.GetDocument().CreateCOSStream(); {
+      = this.destination.Document.CreateCOSStream(); {
       global::System.IO.Stream output = newStream.CreateRawOutputStream();
       global::System.Exception __dripsharpPrimary_149_27_0 = null!;
       try {
@@ -157,7 +155,7 @@ public class PDFCloneUtility {
     if (((@base == default!) || (@base == target))) {
       return;
     }
-    this.CloneMergeCOSBase(@base.GetCOSObject(), target.GetCOSObject());
+    this.CloneMergeCOSBase(@base.COSObject, target.COSObject);
   }
 
   private void CloneMergeCOSBase(global::DripSharp.PdfCarton.Cos.COSBase source,
@@ -210,7 +208,7 @@ public class PDFCloneUtility {
           = (global::DripSharp.PdfCarton.Cos.COSObject)(value!);
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(((object)(parent)).GetType().Name,
-          " object has a reference to itself: "), cosObj.GetKey())));
+          " object has a reference to itself: "), cosObj.Key)));
         return true;
       }
     }

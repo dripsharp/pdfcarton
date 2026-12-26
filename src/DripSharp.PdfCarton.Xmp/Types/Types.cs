@@ -285,29 +285,17 @@ public sealed class Types {
     this.clz = c;
   }
 
-  public bool IsSimple() {
-    return this.simple;
-  }
+  public bool IsSimple => this.simple;
 
-  public bool IsBasic() {
-    return (this.basic == default!);
-  }
+  public bool IsBasic => (this.basic == default!);
 
-  public bool IsStructured() {
-    return (this.basic == global::DripSharp.PdfCarton.Xmp.Types.Types.Structured);
-  }
+  public bool IsStructured => (this.basic == global::DripSharp.PdfCarton.Xmp.Types.Types.Structured);
 
-  public bool IsDefined() {
-    return (this == global::DripSharp.PdfCarton.Xmp.Types.Types.DefinedType);
-  }
+  public bool IsDefined => (this == global::DripSharp.PdfCarton.Xmp.Types.Types.DefinedType);
 
-  public global::DripSharp.PdfCarton.Xmp.Types.Types GetBasic() {
-    return this.basic;
-  }
+  public global::DripSharp.PdfCarton.Xmp.Types.Types Basic => this.basic;
 
-  public global::System.Type GetImplementingClass() {
-    return this.clz;
-  }
+  public global::System.Type ImplementingClass => this.clz;
 
   public static Types[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<Types>();

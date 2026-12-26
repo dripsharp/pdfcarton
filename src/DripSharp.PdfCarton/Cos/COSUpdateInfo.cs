@@ -9,11 +9,12 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public interface COSUpdateInfo : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
-  public bool IsNeedToBeUpdated();
-
-  public void SetNeedToBeUpdated(bool flag);
+  public bool IsNeedToBeUpdated {
+    get;
+    set;
+  }
 
   public global::DripSharp.PdfCarton.Cos.COSIncrement ToIncrement();
 
-  public global::DripSharp.PdfCarton.Cos.COSUpdateState GetUpdateState();
+  public global::DripSharp.PdfCarton.Cos.COSUpdateState UpdateState { get; }
 }

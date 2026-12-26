@@ -10,8 +10,8 @@ public class PDICCBasedTest {
       = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased iccBased
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased(doc);
-    global::DripSharp.Testing.JavaAssertions.Equal("ICCBased", iccBased.GetName(), null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(iccBased.GetPDStream(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("ICCBased", iccBased.Name, null);
+    global::DripSharp.Testing.JavaAssertions.NotNull(iccBased.PDStream, null);
   }
 
   [Xunit.Fact]

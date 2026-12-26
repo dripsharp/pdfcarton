@@ -23,14 +23,14 @@ public class TestSymmetricKeyEncryption {
       "JCE unlimited strength jurisdiction policy files are not installed"));
     global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission
       = new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission();
-    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.SetCanAssembleDocument(false);
-    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.SetCanExtractContent(false);
-    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.SetCanExtractForAccessibility(true);
-    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.SetCanFillInForm(false);
-    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.SetCanModify(false);
-    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.SetCanModifyAnnotations(false);
-    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.SetCanPrint(true);
-    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.SetCanPrintFaithful(false);
+    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.CanAssembleDocument = false;
+    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.CanExtractContent = false;
+    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.CanExtractForAccessibility = true;
+    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.CanFillInForm = false;
+    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.CanModify = false;
+    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.CanModifyAnnotations = false;
+    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.CanPrint = true;
+    global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.CanPrintFaithful = false;
     global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.permission.SetReadOnly();
   }
 
@@ -39,14 +39,14 @@ public class TestSymmetricKeyEncryption {
       = new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission();
     global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission restrAP
       = new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission();
-    restrAP.SetCanPrint(false);
-    restrAP.SetCanExtractContent(false);
-    restrAP.SetCanModify(false);
+    restrAP.CanPrint = false;
+    restrAP.CanExtractContent = false;
+    restrAP.CanModify = false;
     this.CheckSeveralPerms(this.GetFileResourceAsByteArray(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PasswordSample-40bit.pdf")), fullAP, restrAP);
-    restrAP.SetCanAssembleDocument(false);
-    restrAP.SetCanExtractForAccessibility(false);
-    restrAP.SetCanPrintFaithful(false);
+    restrAP.CanAssembleDocument = false;
+    restrAP.CanExtractForAccessibility = false;
+    restrAP.CanPrintFaithful = false;
     this.CheckSeveralPerms(this.GetFileResourceAsByteArray(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PasswordSample-128bit.pdf")), fullAP, restrAP);
     this.CheckSeveralPerms(this.GetFileResourceAsByteArray(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -79,29 +79,29 @@ public class TestSymmetricKeyEncryption {
       global::System.Exception __dripsharpPrimary_159_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission currentAccessPermission
-          = doc.GetCurrentAccessPermission();
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.IsOwnerPermission(),
-          currentAccessPermission.IsOwnerPermission(), null);
-        if (!(expectedPermissions.IsOwnerPermission())) {
-          global::DripSharp.Testing.JavaAssertions.Equal(true, currentAccessPermission.IsReadOnly(),
+          = doc.CurrentAccessPermission;
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.IsOwnerPermission,
+          currentAccessPermission.IsOwnerPermission, null);
+        if (!(expectedPermissions.IsOwnerPermission)) {
+          global::DripSharp.Testing.JavaAssertions.Equal(true, currentAccessPermission.IsReadOnly,
             null);
         }
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanAssembleDocument(),
-          currentAccessPermission.CanAssembleDocument(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanExtractContent(),
-          currentAccessPermission.CanExtractContent(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanExtractForAccessibility(),
-          currentAccessPermission.CanExtractForAccessibility(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanFillInForm(),
-          currentAccessPermission.CanFillInForm(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanModify(),
-          currentAccessPermission.CanModify(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanModifyAnnotations(),
-          currentAccessPermission.CanModifyAnnotations(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanPrint(),
-          currentAccessPermission.CanPrint(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanPrintFaithful(),
-          currentAccessPermission.CanPrintFaithful(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanAssembleDocument,
+          currentAccessPermission.CanAssembleDocument, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanExtractContent,
+          currentAccessPermission.CanExtractContent, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanExtractForAccessibility,
+          currentAccessPermission.CanExtractForAccessibility, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanFillInForm,
+          currentAccessPermission.CanFillInForm, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanModify,
+          currentAccessPermission.CanModify, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanModifyAnnotations,
+          currentAccessPermission.CanModifyAnnotations, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanPrint,
+          currentAccessPermission.CanPrint, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(expectedPermissions.CanPrintFaithful,
+          currentAccessPermission.CanPrintFaithful, null);
         new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc).RenderImage(0);
       } catch (global::System.Exception __dripsharpCaught_159_25_0) {
         __dripsharpPrimary_159_25_0 = __dripsharpCaught_159_25_0;
@@ -174,9 +174,7 @@ public class TestSymmetricKeyEncryption {
       "target/pdfs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBOX-5955-48bit.pdf")); {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__239_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file40bit });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file40bit);
       global::System.Exception __dripsharpPrimary_239_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper__241_29
@@ -193,10 +191,7 @@ public class TestSymmetricKeyEncryption {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__245_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file40bit,
-          (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ownerpass") });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file40bit, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ownerpass"));
       global::System.Exception __dripsharpPrimary_245_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper__247_29
@@ -213,9 +208,7 @@ public class TestSymmetricKeyEncryption {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__251_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file48bit });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file48bit);
       global::System.Exception __dripsharpPrimary_251_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper__253_29
@@ -232,10 +225,7 @@ public class TestSymmetricKeyEncryption {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__257_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file48bit,
-          (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ownerpass") });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file48bit, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ownerpass"));
       global::System.Exception __dripsharpPrimary_257_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper__259_29
@@ -301,7 +291,7 @@ public class TestSymmetricKeyEncryption {
         for (int i__310_22 = 0; (i__310_22 < TESTCOUNT); ++i__310_22) {
           global::DripSharp.PdfCarton.Cos.COSDictionary dict__314_31
             = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-          doc__307_25.GetPage(0).GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          doc__307_25.GetPage(0).COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             global::DripSharp.Runtime.JavaCompat.Concat("_Test-", i__310_22))), dict__314_31);
           dict__314_31.SetString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "key1"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "3"));
@@ -312,12 +302,10 @@ public class TestSymmetricKeyEncryption {
           = new global::DripSharp.PdfCarton.PdModel.Encryption.StandardProtectionPolicy(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "12345"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ""),
           new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission());
-        spp.SetEncryptionKeyLength(40);
-        spp.SetPreferAES(false);
+        spp.EncryptionKeyLength = 40;
+        spp.IsPreferAES = false;
         doc__307_25.Protect(spp);
-        global::DripSharp.Runtime.JavaFileBridge.Call(doc__307_25, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        doc__307_25.Save(file);
       } catch (global::System.Exception __dripsharpCaught_307_25_0) {
         __dripsharpPrimary_307_25_0 = __dripsharpCaught_307_25_0;
         throw;
@@ -327,15 +315,13 @@ public class TestSymmetricKeyEncryption {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc__331_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
       global::System.Exception __dripsharpPrimary_331_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.True(doc__331_25.IsEncrypted(), null);
+        global::DripSharp.Testing.JavaAssertions.True(doc__331_25.IsEncrypted, null);
         for (int i__334_22 = 0; (i__334_22 < TESTCOUNT); ++i__334_22) {
           global::DripSharp.PdfCarton.Cos.COSDictionary dict__336_31
-            = doc__331_25.GetPage(0).GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+            = doc__331_25.GetPage(0).COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             global::DripSharp.Runtime.JavaCompat.Concat("_Test-", i__334_22))));
           global::DripSharp.Testing.JavaAssertions.Equal("3",
             dict__336_31.GetString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -360,13 +346,10 @@ public class TestSymmetricKeyEncryption {
       "target/pdfs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "PDFBOX-5639.pdf")); {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file,
-          (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "JUL2023rfi") });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "JUL2023rfi"));
       global::System.Exception __dripsharpPrimary_353_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(2, document.GetNumberOfPages(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(2, document.NumberOfPages, null);
       } catch (global::System.Exception __dripsharpCaught_353_25_0) {
         __dripsharpPrimary_353_25_0 = __dripsharpCaught_353_25_0;
         throw;
@@ -382,7 +365,7 @@ public class TestSymmetricKeyEncryption {
     global::DripSharp.PdfCarton.PdModel.PDDocument document
       = global::DripSharp.PdfCarton.Loader.LoadPDF(inputFileAsByteArray);
     string prefix = global::DripSharp.Runtime.JavaCompat.Concat(filename, "-Simple-");
-    int numSrcPages = document.GetNumberOfPages();
+    int numSrcPages = document.NumberOfPages;
     global::DripSharp.PdfCarton.Rendering.PDFRenderer pdfRenderer
       = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(document);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Drawing.Bitmap> srcImgTab
@@ -413,10 +396,10 @@ public class TestSymmetricKeyEncryption {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ownerpassword));
       global::System.Exception __dripsharpPrimary_379_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(numSrcPages, encryptedDoc.GetNumberOfPages(),
+        global::DripSharp.Testing.JavaAssertions.Equal(numSrcPages, encryptedDoc.NumberOfPages,
           null);
         pdfRenderer = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(encryptedDoc);
-        for (int i__384_22 = 0; (i__384_22 < encryptedDoc.GetNumberOfPages()); ++i__384_22) {
+        for (int i__384_22 = 0; (i__384_22 < encryptedDoc.NumberOfPages); ++i__384_22) {
           global::DripSharp.PdfCarton.Drawing.Bitmap bim
             = pdfRenderer.RenderImage(i__384_22);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(bim,
@@ -445,10 +428,8 @@ public class TestSymmetricKeyEncryption {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(prefix,
           keyLength), "-bit-"), (preferAES ? "AES" : "RC4")), "-decrypted.pdf")));
-        encryptedDoc.SetAllSecurityToBeRemoved(true);
-        global::DripSharp.Runtime.JavaFileBridge.Call(encryptedDoc, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+        encryptedDoc.IsAllSecurityToBeRemoved = true;
+        encryptedDoc.Save(pdfFile);
       } catch (global::System.Exception __dripsharpCaught_379_25_0) {
         __dripsharpPrimary_379_25_0 = __dripsharpCaught_379_25_0;
         throw;
@@ -467,18 +448,16 @@ public class TestSymmetricKeyEncryption {
       = new global::DripSharp.PdfCarton.PdModel.Encryption.StandardProtectionPolicy(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       ownerpassword), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", userpassword),
       permission);
-    spp.SetEncryptionKeyLength(keyLength);
-    spp.SetPreferAES(preferAES);
-    doc.SetAllSecurityToBeRemoved(true);
+    spp.EncryptionKeyLength = keyLength;
+    spp.IsPreferAES = preferAES;
+    doc.IsAllSecurityToBeRemoved = true;
     doc.Protect(spp);
     global::DripSharp.Runtime.JavaFile pdfFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(prefix,
       keyLength), "-bit-"), (preferAES ? "AES" : "RC4")), "-encrypted.pdf")));
-    global::DripSharp.Runtime.JavaFileBridge.Call(doc, "Save",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+    doc.Save(pdfFile);
     doc.Dispose();
     long sizeEncrypted = pdfFile.Length;
     global::DripSharp.Testing.JavaAssertions.NotEqual(sizeEncrypted, (long)(sizePriorToEncr),
@@ -487,26 +466,23 @@ public class TestSymmetricKeyEncryption {
       "-bit "), (preferAES ? "AES" : "RC4")),
       " encrypted pdf should not have same size as plain one"))); {
       global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc__429_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile,
-          (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ownerpassword) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", ownerpassword));
       global::System.Exception __dripsharpPrimary_429_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.True(encryptedDoc__429_25.IsEncrypted(), null);
-        global::DripSharp.Testing.JavaAssertions.True(encryptedDoc__429_25.GetCurrentAccessPermission().IsOwnerPermission(),
+        global::DripSharp.Testing.JavaAssertions.True(encryptedDoc__429_25.IsEncrypted, null);
+        global::DripSharp.Testing.JavaAssertions.True(encryptedDoc__429_25.CurrentAccessPermission.IsOwnerPermission,
           null);
         global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption encryption
-          = encryptedDoc__429_25.GetEncryption();
-        int revision = encryption.GetRevision();
+          = encryptedDoc__429_25.Encryption;
+        int revision = encryption.Revision;
         if ((revision < 5)) {
           global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler standardSecurityHandler
             = new global::DripSharp.PdfCarton.PdModel.Encryption.StandardSecurityHandler();
-          int keyLengthInBytes = ((encryption.GetVersion() == 1) ? 5
-            : global::DripSharp.Runtime.JavaCompat.IntegralDivide(encryption.GetLength(), 8));
+          int keyLengthInBytes = ((encryption.Version == 1) ? 5
+            : global::DripSharp.Runtime.JavaCompat.IntegralDivide(encryption.Length, 8));
           byte[] computedUserPassword
             = standardSecurityHandler.GetUserPassword(global::DripSharp.Runtime.JavaCompat.StringGetBytes(ownerpassword,
-            global::DripSharp.Runtime.JavaStandardCharsets.ISO88591), encryption.GetOwnerKey(),
+            global::DripSharp.Runtime.JavaStandardCharsets.ISO88591), encryption.OwnerKey,
             revision, keyLengthInBytes);
           global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.StringSubstring(userpassword,
             0, 32), global::DripSharp.Runtime.JavaCompat.NewString(computedUserPassword,
@@ -521,15 +497,12 @@ public class TestSymmetricKeyEncryption {
       }
     }
     global::DripSharp.PdfCarton.PdModel.PDDocument encryptedDoc__451_20
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", userpassword) });
-    global::DripSharp.Testing.JavaAssertions.True(encryptedDoc__451_20.IsEncrypted(), null);
-    global::DripSharp.Testing.JavaAssertions.False(encryptedDoc__451_20.GetCurrentAccessPermission().IsOwnerPermission(),
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", userpassword));
+    global::DripSharp.Testing.JavaAssertions.True(encryptedDoc__451_20.IsEncrypted, null);
+    global::DripSharp.Testing.JavaAssertions.False(encryptedDoc__451_20.CurrentAccessPermission.IsOwnerPermission,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(permission.GetPermissionBytes(),
-      encryptedDoc__451_20.GetCurrentAccessPermission().GetPermissionBytes(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(permission.PermissionBytes,
+      encryptedDoc__451_20.CurrentAccessPermission.PermissionBytes, null);
     return encryptedDoc__451_20;
   }
 
@@ -538,13 +511,13 @@ public class TestSymmetricKeyEncryption {
     global::DripSharp.PdfCarton.PdModel.PDDocument docWithEmbeddedFile
       = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfSource);
     global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-      = docWithEmbeddedFile.GetDocumentCatalog();
-    global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = catalog.GetNames();
+      = docWithEmbeddedFile.DocumentCatalog;
+    global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = catalog.Names;
     global::DripSharp.PdfCarton.PdModel.PDEmbeddedFilesNameTreeNode embeddedFiles
-      = names.GetEmbeddedFiles();
+      = names.EmbeddedFiles;
     global::System.Collections.Generic.IDictionary<string,
       global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification> embeddedFileNames
-      = embeddedFiles.GetNames();
+      = embeddedFiles.Names;
     global::DripSharp.Testing.JavaAssertions.Equal(1,
       global::DripSharp.Runtime.JavaCompat.MapCount(embeddedFileNames), null);
     global::DripSharp.Runtime.JavaMapEntry<string,
@@ -556,7 +529,7 @@ public class TestSymmetricKeyEncryption {
     global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDComplexFileSpecification complexFileSpec
       = entry.Value;
     global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDEmbeddedFile embeddedFile
-      = complexFileSpec.GetEmbeddedFile();
+      = complexFileSpec.EmbeddedFile;
     global::DripSharp.Runtime.JavaFile resultFile
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.TESTRESULTSDIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", name)); {
@@ -583,8 +556,8 @@ public class TestSymmetricKeyEncryption {
     }
     global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Encryption.TestSymmetricKeyEncryption.LOG,
       global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("  size: ",
-      embeddedFile.GetSize())));
-    global::DripSharp.Testing.JavaAssertions.Equal((long)(embeddedFile.GetSize()),
+      embeddedFile.Size)));
+    global::DripSharp.Testing.JavaAssertions.Equal((long)(embeddedFile.Size),
       resultFile.Length, null);
     return resultFile;
   }
@@ -608,10 +581,8 @@ public class TestSymmetricKeyEncryption {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("DecryptedContainsEmbedded-",
           keyLength), "-bit-"), (preferAES ? "AES" : "RC4")), ".pdf")));
-        encryptedDoc.SetAllSecurityToBeRemoved(true);
-        global::DripSharp.Runtime.JavaFileBridge.Call(encryptedDoc, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)decryptedFile });
+        encryptedDoc.IsAllSecurityToBeRemoved = true;
+        encryptedDoc.Save(decryptedFile);
         global::DripSharp.Runtime.JavaFile extractedEmbeddedFile
           = this.ExtractEmbeddedFile(new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(decryptedFile),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",

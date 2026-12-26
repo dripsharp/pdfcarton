@@ -6,108 +6,108 @@ namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 
 public class TestOperators {
   internal virtual void TestAdd() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "5 6 add")).Pop(11).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "5 0.23 add")).Pop(5.23F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "5 6 add")).Pop(11).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "5 0.23 add")).Pop(5.23F).IsEmpty;
     int bigValue = unchecked((int.MaxValue - 2));
     global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context
       = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(bigValue,
       " "), bigValue), " add"))).ToExecutionContext();
     float floatResult
-      = global::DripSharp.Runtime.JavaCompat.Unbox((float?)(context.GetStack().Pop()));
+      = global::DripSharp.Runtime.JavaCompat.Unbox((float?)(context.Stack.Pop()));
     global::DripSharp.Testing.JavaAssertions.Equal((float)(unchecked((unchecked((2
       * (long)(int.MaxValue))) - 4))), floatResult, null, (float)(1));
-    global::DripSharp.Testing.JavaAssertions.True(context.GetStack().IsEmpty, null);
+    global::DripSharp.Testing.JavaAssertions.True(context.Stack.IsEmpty, null);
   }
 
   internal virtual void TestAbs() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-3 abs 2.1 abs -2.1 abs -7.5 abs")).Pop(7.5F).Pop(2.1F).Pop(2.1F).Pop(3).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-3 abs 2.1 abs -2.1 abs -7.5 abs")).Pop(7.5F).Pop(2.1F).Pop(2.1F).Pop(3).IsEmpty;
   }
 
   internal virtual void TestAnd() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true true and true false and")).Pop(false).Pop(true).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "99 1 and 52 7 and")).Pop(4).Pop(1).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true true and true false and")).Pop(false).Pop(true).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "99 1 and 52 7 and")).Pop(4).Pop(1).IsEmpty;
   }
 
   internal virtual void TestAtan() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "0 1 atan")).Pop(0.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 0 atan")).Pop(90.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-100 0 atan")).Pop(270.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "4 4 atan")).Pop(45.0F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "0 1 atan")).Pop(0.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 0 atan")).Pop(90.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-100 0 atan")).Pop(270.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "4 4 atan")).Pop(45.0F).IsEmpty;
   }
 
   internal virtual void TestCeiling() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "3.2 ceiling -4.8 ceiling 99 ceiling")).Pop(99).Pop(-4.0F).Pop(4.0F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "3.2 ceiling -4.8 ceiling 99 ceiling")).Pop(99).Pop(-4.0F).Pop(4.0F).IsEmpty;
   }
 
   internal virtual void TestCos() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "0 cos")).PopReal(1.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "90 cos")).PopReal(0.0F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "0 cos")).PopReal(1.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "90 cos")).PopReal(0.0F).IsEmpty;
   }
 
   internal virtual void TestCvi() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-47.8 cvi")).Pop(unchecked(-47)).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "520.9 cvi")).Pop(520).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-47.8 cvi")).Pop(unchecked(-47)).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "520.9 cvi")).Pop(520).IsEmpty;
   }
 
   internal virtual void TestCvr() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-47.8 cvr")).PopReal(-47.8F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "520.9 cvr")).PopReal(520.9F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "77 cvr")).PopReal(77.0F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-47.8 cvr")).PopReal(-47.8F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "520.9 cvr")).PopReal(520.9F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "77 cvr")).PopReal(77.0F).IsEmpty;
     global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context
       = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "77 77 cvr")).ToExecutionContext();
-    global::DripSharp.Testing.JavaAssertions.True((context.GetStack().Pop() is float),
+    global::DripSharp.Testing.JavaAssertions.True((context.Stack.Pop() is float),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Expected a real as the result of 'cvr'"));
-    global::DripSharp.Testing.JavaAssertions.True((context.GetStack().Pop() is int),
+    global::DripSharp.Testing.JavaAssertions.True((context.Stack.Pop() is int),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Expected an int from an integer literal"));
   }
 
   internal virtual void TestDiv() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "3 2 div")).PopReal(1.5F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "4 2 div")).PopReal(2.0F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "3 2 div")).PopReal(1.5F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "4 2 div")).PopReal(2.0F).IsEmpty;
   }
 
   internal virtual void TestExp() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "9 0.5 exp")).PopReal(3.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-9 -1 exp")).PopReal(-0.111111F, 1.0E-6D).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "9 0.5 exp")).PopReal(3.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-9 -1 exp")).PopReal(-0.111111F, 1.0E-6D).IsEmpty;
   }
 
   internal virtual void TestFloor() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "3.2 floor -4.8 floor 99 floor")).Pop(99).Pop(-5.0F).Pop(3.0F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "3.2 floor -4.8 floor 99 floor")).Pop(99).Pop(-5.0F).Pop(3.0F).IsEmpty;
   }
 
   internal virtual void TestIDiv() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "3 2 idiv")).Pop(1).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "4 2 idiv")).Pop(2).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-5 2 idiv")).Pop(unchecked(-2)).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "3 2 idiv")).Pop(1).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "4 2 idiv")).Pop(2).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-5 2 idiv")).Pop(unchecked(-2)).IsEmpty;
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.InvalidCastException>(()
       => global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "4.4 2 idiv")), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -115,26 +115,26 @@ public class TestOperators {
   }
 
   internal virtual void TestLn() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "10 ln")).PopReal(2.30259F, (double)(1.0E-5F)).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "100 ln")).PopReal(4.60517F, (double)(1.0E-5F)).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "10 ln")).PopReal(2.30259F, (double)(1.0E-5F)).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "100 ln")).PopReal(4.60517F, (double)(1.0E-5F)).IsEmpty;
   }
 
   internal virtual void TestLog() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "10 log")).PopReal(1.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "100 log")).PopReal(2.0F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "10 log")).PopReal(1.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "100 log")).PopReal(2.0F).IsEmpty;
   }
 
   internal virtual void TestMod() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "5 3 mod")).Pop(2).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "5 2 mod")).Pop(1).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-5 3 mod")).Pop(unchecked(-2)).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "5 3 mod")).Pop(2).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "5 2 mod")).Pop(1).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-5 3 mod")).Pop(unchecked(-2)).IsEmpty;
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.InvalidCastException>(()
       => global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "4.4 2 mod")), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -142,62 +142,62 @@ public class TestOperators {
   }
 
   internal virtual void TestMul() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 2 mul")).Pop(2).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1.5 2 mul")).PopReal(3.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1.5 2.1 mul")).PopReal(3.15F, 0.001D).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 2 mul")).Pop(2).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1.5 2 mul")).PopReal(3.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1.5 2.1 mul")).PopReal(3.15F, 0.001D).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(unchecked((int.MaxValue - 3)),
       " 2 mul"))).PopReal((float)(unchecked((2L * unchecked((int.MaxValue - 3))))),
-      0.001D).IsEmpty();
+      0.001D).IsEmpty;
   }
 
   internal virtual void TestNeg() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "4.5 neg")).PopReal(-4.5F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-3 neg")).Pop(3).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "4.5 neg")).PopReal(-4.5F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-3 neg")).Pop(3).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(unchecked((int.MinValue + 1)),
-      " neg"))).Pop(int.MaxValue).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      " neg"))).Pop(int.MaxValue).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(int.MinValue,
-      " neg"))).PopReal(-(float)(int.MinValue)).IsEmpty();
+      " neg"))).PopReal(-(float)(int.MinValue)).IsEmpty;
   }
 
   internal virtual void TestRound() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "3.2 round")).PopReal(3.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "6.5 round")).PopReal(7.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-4.8 round")).PopReal(-5.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-6.5 round")).PopReal(-6.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "99 round")).Pop(99).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "3.2 round")).PopReal(3.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "6.5 round")).PopReal(7.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-4.8 round")).PopReal(-5.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-6.5 round")).PopReal(-6.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "99 round")).Pop(99).IsEmpty;
   }
 
   internal virtual void TestSin() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "0 sin")).PopReal(0.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "90 sin")).PopReal(1.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-90.0 sin")).PopReal(-1.0F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "0 sin")).PopReal(0.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "90 sin")).PopReal(1.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-90.0 sin")).PopReal(-1.0F).IsEmpty;
   }
 
   internal virtual void TestSqrt() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "0 sqrt")).PopReal(0.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 sqrt")).PopReal(1.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "4 sqrt")).PopReal(2.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "4.4 sqrt")).PopReal(2.097617F, 1.0E-6D).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "0 sqrt")).PopReal(0.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 sqrt")).PopReal(1.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "4 sqrt")).PopReal(2.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "4.4 sqrt")).PopReal(2.097617F, 1.0E-6D).IsEmpty;
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "-4.1 sqrt")), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -205,80 +205,80 @@ public class TestOperators {
   }
 
   internal virtual void TestSub() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "5 2 sub -7.5 1 sub")).Pop(-8.5F).Pop(3).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "5 2 sub -7.5 1 sub")).Pop(-8.5F).Pop(3).IsEmpty;
   }
 
   internal virtual void TestTruncate() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "3.2 truncate")).PopReal(3.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "-4.8 truncate")).PopReal(-4.0F).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "99 truncate")).Pop(99).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "3.2 truncate")).PopReal(3.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "-4.8 truncate")).PopReal(-4.0F).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "99 truncate")).Pop(99).IsEmpty;
   }
 
   internal virtual void TestBitshift() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "7 3 bitshift 142 -3 bitshift")).Pop(17).Pop(56).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "7 3 bitshift 142 -3 bitshift")).Pop(17).Pop(56).IsEmpty;
   }
 
   internal virtual void TestEq() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "7 7 eq 7 6 eq 7 -7 eq true true eq false true eq 7.7 7.7 eq")).Pop(true).Pop(false).Pop(true).Pop(false).Pop(false).Pop(true).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "7 7 eq 7 6 eq 7 -7 eq true true eq false true eq 7.7 7.7 eq")).Pop(true).Pop(false).Pop(true).Pop(false).Pop(false).Pop(true).IsEmpty;
   }
 
   internal virtual void TestGe() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "5 7 ge 7 5 ge 7 7 ge -1 2 ge")).Pop(false).Pop(true).Pop(true).Pop(false).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "5 7 ge 7 5 ge 7 7 ge -1 2 ge")).Pop(false).Pop(true).Pop(true).Pop(false).IsEmpty;
   }
 
   internal virtual void TestGt() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "5 7 gt 7 5 gt 7 7 gt -1 2 gt")).Pop(false).Pop(false).Pop(true).Pop(false).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "5 7 gt 7 5 gt 7 7 gt -1 2 gt")).Pop(false).Pop(false).Pop(true).Pop(false).IsEmpty;
   }
 
   internal virtual void TestLe() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "5 7 le 7 5 le 7 7 le -1 2 le")).Pop(true).Pop(true).Pop(false).Pop(true).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "5 7 le 7 5 le 7 7 le -1 2 le")).Pop(true).Pop(true).Pop(false).Pop(true).IsEmpty;
   }
 
   internal virtual void TestLt() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "5 7 lt 7 5 lt 7 7 lt -1 2 lt")).Pop(true).Pop(false).Pop(false).Pop(true).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "5 7 lt 7 5 lt 7 7 lt -1 2 lt")).Pop(true).Pop(false).Pop(false).Pop(true).IsEmpty;
   }
 
   internal virtual void TestNe() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "7 7 ne 7 6 ne 7 -7 ne true true ne false true ne 7.7 7.7 ne")).Pop(false).Pop(true).Pop(false).Pop(true).Pop(true).Pop(false).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "7 7 ne 7 6 ne 7 -7 ne true true ne false true ne 7.7 7.7 ne")).Pop(false).Pop(true).Pop(false).Pop(true).Pop(true).Pop(false).IsEmpty;
   }
 
   internal virtual void TestNot() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true not false not")).Pop(true).Pop(false).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "52 not -37 not")).Pop(37).Pop(unchecked(-52)).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true not false not")).Pop(true).Pop(false).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "52 not -37 not")).Pop(37).Pop(unchecked(-52)).IsEmpty;
   }
 
   internal virtual void TestOr() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true true or true false or false false or")).Pop(false).Pop(true).Pop(true).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "17 5 or 1 1 or")).Pop(1).Pop(21).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true true or true false or false false or")).Pop(false).Pop(true).Pop(true).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "17 5 or 1 1 or")).Pop(1).Pop(21).IsEmpty;
   }
 
   internal virtual void TestXor() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true true xor true false xor false false xor")).Pop(false).Pop(true).Pop(false).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true true xor true false xor false false xor")).Pop(false).Pop(true).Pop(false).IsEmpty;
     global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "7 3 xor 12 3 or")).Pop(15).Pop(4);
   }
 
   internal virtual void TestIf() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true { 2 1 add } if")).Pop(3).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "false { 2 1 add } if")).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true { 2 1 add } if")).Pop(3).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "false { 2 1 add } if")).IsEmpty;
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.InvalidCastException>(()
       => global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "0 { 2 1 add } if")), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -286,52 +286,52 @@ public class TestOperators {
   }
 
   internal virtual void TestIfElse() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true { 2 1 add } { 2 1 sub } ifelse")).Pop(3).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "false { 2 1 add } { 2 1 sub } ifelse")).Pop(1).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true { 2 1 add } { 2 1 sub } ifelse")).Pop(3).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "false { 2 1 add } { 2 1 sub } ifelse")).Pop(1).IsEmpty;
   }
 
   internal virtual void TestCopy() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true 1 2 3 3 copy")).Pop(3).Pop(2).Pop(1).Pop(3).Pop(2).Pop(1).Pop(true).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true 1 2 3 3 copy")).Pop(3).Pop(2).Pop(1).Pop(3).Pop(2).Pop(1).Pop(true).IsEmpty;
   }
 
   internal virtual void TestDup() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true 1 2 dup")).Pop(2).Pop(2).Pop(1).Pop(true).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true dup")).Pop(true).Pop(true).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true 1 2 dup")).Pop(2).Pop(2).Pop(1).Pop(true).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true dup")).Pop(true).Pop(true).IsEmpty;
   }
 
   internal virtual void TestExch() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "true 1 exch")).Pop(true).Pop(1).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 2.5 exch")).Pop(1).Pop(2.5F).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "true 1 exch")).Pop(true).Pop(1).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 2.5 exch")).Pop(1).Pop(2.5F).IsEmpty;
   }
 
   internal virtual void TestIndex() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 2 3 4 0 index")).Pop(4).Pop(4).Pop(3).Pop(2).Pop(1).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 2 3 4 3 index")).Pop(1).Pop(4).Pop(3).Pop(2).Pop(1).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 2 3 4 0 index")).Pop(4).Pop(4).Pop(3).Pop(2).Pop(1).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 2 3 4 3 index")).Pop(1).Pop(4).Pop(3).Pop(2).Pop(1).IsEmpty;
   }
 
   internal virtual void TestPop() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 pop 7 2 pop")).Pop(7).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 2 3 pop pop")).Pop(1).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 pop 7 2 pop")).Pop(7).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 2 3 pop pop")).Pop(1).IsEmpty;
   }
 
   internal virtual void TestRoll() {
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 2 3 4 5 5 -2 roll")).Pop(2).Pop(1).Pop(5).Pop(4).Pop(3).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 2 3 4 5 5 2 roll")).Pop(3).Pop(2).Pop(1).Pop(5).Pop(4).IsEmpty();
-    global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "1 2 3 3 0 roll")).Pop(3).Pop(2).Pop(1).IsEmpty();
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 2 3 4 5 5 -2 roll")).Pop(2).Pop(1).Pop(5).Pop(4).Pop(3).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 2 3 4 5 5 2 roll")).Pop(3).Pop(2).Pop(1).Pop(5).Pop(4).IsEmpty;
+    _ = global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Type4Tester.Create(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "1 2 3 3 0 roll")).Pop(3).Pop(2).Pop(1).IsEmpty;
   }
 
   [Xunit.Fact]

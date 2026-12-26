@@ -15,16 +15,14 @@ public sealed class PDXFAResource : global::DripSharp.PdfCarton.PdModel.Common.C
     this.xfa = xfaBase;
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.xfa;
-  }
+  public global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.xfa;
 
   public byte[] GetBytes() {
-    if ((this.GetCOSObject() is global::DripSharp.PdfCarton.Cos.COSArray)) {
-      return global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDXFAResource.GetBytesFromPacket((global::DripSharp.PdfCarton.Cos.COSArray)(this.GetCOSObject()!));
+    if ((this.COSObject is global::DripSharp.PdfCarton.Cos.COSArray)) {
+      return global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDXFAResource.GetBytesFromPacket((global::DripSharp.PdfCarton.Cos.COSArray)(this.COSObject!));
     } else {
-      if ((this.xfa.GetCOSObject() is global::DripSharp.PdfCarton.Cos.COSStream)) {
-        return global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDXFAResource.GetBytesFromStream((global::DripSharp.PdfCarton.Cos.COSStream)(this.GetCOSObject()!));
+      if ((this.xfa.COSObject is global::DripSharp.PdfCarton.Cos.COSStream)) {
+        return global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDXFAResource.GetBytesFromStream((global::DripSharp.PdfCarton.Cos.COSStream)(this.COSObject!));
       }
     }
     return new byte[0];
@@ -41,7 +39,7 @@ public sealed class PDXFAResource : global::DripSharp.PdfCarton.PdModel.Common.C
           global::DripSharp.PdfCarton.Cos.COSBase cosObj = cosArray.GetObject(i);
           if ((cosObj is global::DripSharp.PdfCarton.Cos.COSStream)) {
             global::DripSharp.PdfCarton.Cos.COSStream packet
-              = (global::DripSharp.PdfCarton.Cos.COSStream)(cosObj.GetCOSObject()!);
+              = (global::DripSharp.PdfCarton.Cos.COSStream)(cosObj.COSObject!);
             byte[] bytes
               = global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDXFAResource.GetBytesFromStream(packet);
             limit.Add(packet, bytes.Length);
@@ -72,8 +70,6 @@ public sealed class PDXFAResource : global::DripSharp.PdfCarton.PdModel.Common.C
     }
   }
 
-  public global::System.Xml.XmlDocument GetDocument() {
-    return global::DripSharp.PdfCarton.Util.XMLUtil.Parse(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(this.GetBytes()),
+  public global::System.Xml.XmlDocument Document => global::DripSharp.PdfCarton.Util.XMLUtil.Parse(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(this.GetBytes()),
       true);
-  }
 }

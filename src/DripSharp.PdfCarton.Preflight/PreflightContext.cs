@@ -45,28 +45,19 @@ public class PreflightContext : global::System.IDisposable {
     this.config = configuration;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.XMPMetadata GetMetadata() {
-    return this.metadata;
+  public virtual global::DripSharp.PdfCarton.Xmp.XMPMetadata Metadata {
+    get => this.metadata;
+    set => this.metadata = value;
   }
 
-  public virtual void SetMetadata(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) {
-    this.metadata = metadata;
+  public virtual global::DripSharp.PdfCarton.Preflight.PreflightDocument Document {
+    get => this.document;
+    set => this.document = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.Preflight.PreflightDocument GetDocument() {
-    return this.document;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver GetXrefTrailerResolver() {
-    return this.xrefTrailerResolver;
-  }
-
-  public virtual void SetXrefTrailerResolver(global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver xrefTrailerResolver) {
-    this.xrefTrailerResolver = xrefTrailerResolver;
-  }
-
-  public virtual void SetDocument(global::DripSharp.PdfCarton.Preflight.PreflightDocument document) {
-    this.document = document;
+  public virtual global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver XrefTrailerResolver {
+    get => this.xrefTrailerResolver;
+    set => this.xrefTrailerResolver = value;
   }
 
   public virtual void AddFontContainer(global::DripSharp.PdfCarton.Cos.COSBase cBase,
@@ -78,20 +69,14 @@ public class PreflightContext : global::System.IDisposable {
     return global::DripSharp.Runtime.JavaCompat.MapGet(this.fontContainers, cBase);
   }
 
-  public virtual global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper GetIccProfileWrapper() {
-    return this.iccProfileWrapper;
+  public virtual global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper IccProfileWrapper {
+    get => this.iccProfileWrapper;
+    set => this.iccProfileWrapper = value;
   }
 
-  public virtual void SetIccProfileWrapper(global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper iccProfileWrapper) {
-    this.iccProfileWrapper = iccProfileWrapper;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Preflight.PreflightConfiguration GetConfig() {
-    return this.config;
-  }
-
-  public virtual void SetConfig(global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config) {
-    this.config = config;
+  public virtual global::DripSharp.PdfCarton.Preflight.PreflightConfiguration Config {
+    get => this.config;
+    set => this.config = value;
   }
 
   public virtual void Dispose() {
@@ -100,7 +85,7 @@ public class PreflightContext : global::System.IDisposable {
 
   public virtual void AddValidationError(global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error) {
     global::DripSharp.PdfCarton.Preflight.PreflightDocument pfDoc = this.document;
-    error.SetPageNumber((int?)(this.currentPageNumber));
+    error.PageNumber = (int?)(this.currentPageNumber);
     pfDoc.AddValidationError(error);
   }
 
@@ -108,36 +93,24 @@ public class PreflightContext : global::System.IDisposable {
     global::DripSharp.Runtime.JavaCompat.ForEach(errors, this.document.AddValidationError);
   }
 
-  public virtual global::DripSharp.PdfCarton.Preflight.PreflightPath GetValidationPath() {
-    return this.validationPath;
+  public virtual global::DripSharp.PdfCarton.Preflight.PreflightPath ValidationPath {
+    get => this.validationPath;
+    set => this.validationPath = value;
   }
 
-  public virtual void SetValidationPath(global::DripSharp.PdfCarton.Preflight.PreflightPath validationPath) {
-    this.validationPath = validationPath;
+  public virtual bool IsIccProfileAlreadySearched {
+    get => this.iccProfileAlreadySearched;
+    set => this.iccProfileAlreadySearched = value;
   }
 
-  public virtual bool IsIccProfileAlreadySearched() {
-    return this.iccProfileAlreadySearched;
+  public virtual int? CurrentPageNumber {
+    get => this.currentPageNumber;
+    set => this.currentPageNumber = value;
   }
 
-  public virtual void SetIccProfileAlreadySearched(bool iccProfileAlreadySearched) {
-    this.iccProfileAlreadySearched = iccProfileAlreadySearched;
-  }
-
-  public virtual void SetCurrentPageNumber(int? currentPageNumber) {
-    this.currentPageNumber = currentPageNumber;
-  }
-
-  public virtual int? GetCurrentPageNumber() {
-    return this.currentPageNumber;
-  }
-
-  public virtual void SetFileLen(long fileLen) {
-    this.fileLen = fileLen;
-  }
-
-  public virtual long GetFileLen() {
-    return this.fileLen;
+  public virtual long FileLen {
+    get => this.fileLen;
+    set => this.fileLen = value;
   }
 
   public virtual void AddToProcessedSet(global::DripSharp.PdfCarton.PdModel.Common.COSObjectable cos) {

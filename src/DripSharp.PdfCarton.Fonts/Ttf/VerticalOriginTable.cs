@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class VerticalOriginTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "VORG";
+  public const string TableTag = "VORG";
 
   private float version = default;
 
@@ -32,12 +32,10 @@ public class VerticalOriginTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTabl
       int y = data.ReadSignedShort();
       global::DripSharp.Runtime.JavaCompat.MapPut(this.origins, g, y);
     }
-    base.Initialized = true;
+    base.initialized = true;
   }
 
-  public virtual float GetVersion() {
-    return this.version;
-  }
+  public virtual float Version => this.version;
 
   public virtual int GetOriginY(int gid) {
     return global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetOrDefault(this.origins,

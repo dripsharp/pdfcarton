@@ -15,12 +15,10 @@ public class ControlCharacterTest {
 
   internal virtual void SetUp() {
     this.document
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.ControlCharacterTest.IN_DIR,
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.ControlCharacterTest.IN_DIR,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.ControlCharacterTest.NAME_OF_PDF)) });
-    this.acroForm = this.document.GetDocumentCatalog().GetAcroForm();
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.ControlCharacterTest.NAME_OF_PDF)));
+    this.acroForm = this.document.DocumentCatalog.AcroForm;
   }
 
   internal virtual void CharacterNUL() {

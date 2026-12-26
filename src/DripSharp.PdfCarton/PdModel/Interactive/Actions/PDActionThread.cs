@@ -9,38 +9,29 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionThread : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "Thread";
+  public const string SubTypeValue = "Thread";
 
   public PDActionThread() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionThread.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionThread.SubTypeValue;
   }
 
   public PDActionThread(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {
 
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetD() {
-    return base.Action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.D);
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase D {
+    get => base.action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.D);
+    set => base.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, value);
   }
 
-  public virtual void SetD(global::DripSharp.PdfCarton.Cos.COSBase d) {
-    base.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, d);
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification File {
+    get => global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(base.action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F));
+    set => base.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification GetFile() {
-    return global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(base.Action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F));
-  }
-
-  public virtual void SetFile(global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification fs) {
-    base.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.F, fs);
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetB() {
-    return base.Action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.B);
-  }
-
-  public virtual void SetB(global::DripSharp.PdfCarton.Cos.COSBase b) {
-    base.Action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.B, b);
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase B {
+    get => base.action.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.B);
+    set => base.action.SetItem(global::DripSharp.PdfCarton.Cos.COSName.B, value);
   }
 
   static PDActionThread() {

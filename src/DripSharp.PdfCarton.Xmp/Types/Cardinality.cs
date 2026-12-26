@@ -35,9 +35,7 @@ public sealed class Cardinality {
     this.array = a;
   }
 
-  public bool IsArray() {
-    return this.array;
-  }
+  public bool IsArray => this.array;
 
   public static Cardinality[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<Cardinality>();

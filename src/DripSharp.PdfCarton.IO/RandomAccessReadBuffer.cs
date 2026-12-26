@@ -99,7 +99,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
   }
 
   public virtual void Dispose() {
-    if (!(this.IsClosed())) {
+    if (!(this.IsClosed)) {
       if ((this.rarbCopies != null)) {
         global::DripSharp.Runtime.JavaCompat.ForEach(this.rarbCopies.Values,
           global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly);
@@ -138,9 +138,11 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
     this.CurrentBuffer.position(this.CurrentBufferPointer);
   }
 
-  public virtual long GetPosition() {
-    this.CheckClosed();
-    return this.Pointer;
+  public virtual long Position {
+    get {
+      this.CheckClosed();
+      return this.Pointer;
+    }
   }
 
   public virtual int Read() {
@@ -240,13 +242,13 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
     }
   }
 
-  public virtual bool IsClosed() {
-    return (this.CurrentBuffer == default!);
-  }
+  public virtual bool IsClosed => (this.CurrentBuffer == default!);
 
-  public virtual bool IsEOF() {
-    this.CheckClosed();
-    return (this.Pointer >= this.Size);
+  public virtual bool IsEOF {
+    get {
+      this.CheckClosed();
+      return (this.Pointer >= this.Size);
+    }
   }
 
   public virtual global::DripSharp.PdfCarton.IO.RandomAccessReadView CreateView(long startPosition,
@@ -259,7 +261,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
     long currentThreadID = global::DripSharp.Runtime.JavaThread.CurrentThread().getId();
     global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer randomAccessReadBuffer
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.rarbCopies, currentThreadID);
-    if (((randomAccessReadBuffer == default!) || randomAccessReadBuffer.IsClosed())) {
+    if (((randomAccessReadBuffer == default!) || randomAccessReadBuffer.IsClosed)) {
       randomAccessReadBuffer = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(this);
       global::DripSharp.Runtime.JavaCompat.MapPut(this.rarbCopies, currentThreadID,
         randomAccessReadBuffer);
@@ -291,7 +293,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
   }
 
   public virtual int Available() {
-    return (int)(global::System.Math.Min(unchecked((this.Length() - this.GetPosition())),
+    return (int)(global::System.Math.Min(unchecked((this.Length() - this.Position)),
       (long)(int.MaxValue)));
   }
 
@@ -316,7 +318,7 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
   }
 
   public virtual void ReadFully(byte[] b, int offset, int length) {
-    if ((unchecked((this.Length() - this.GetPosition())) < length)) {
+    if ((unchecked((this.Length() - this.Position)) < length)) {
       throw new global::System.IO.EndOfStreamException("Premature end of buffer reached");
     }
     int bytesReadTotal = 0;
@@ -339,10 +341,10 @@ public class RandomAccessReadBuffer : global::DripSharp.PdfCarton.IO.RandomAcces
       this.CurrentBuffer.position(this.CurrentBufferPointer);
       return;
     }
-    this.Seek(unchecked((this.GetPosition() - bytes)));
+    this.Seek(unchecked((this.Position - bytes)));
   }
 
   public virtual void Skip(int length) {
-    this.Seek(unchecked((this.GetPosition() + length)));
+    this.Seek(unchecked((this.Position + length)));
   }
 }

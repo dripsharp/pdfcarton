@@ -24,8 +24,8 @@ public class PDFileAttachmentAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFileAttachment annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFileAttachment)(this.GetAnnotation()!);
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.GetRectangle();
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFileAttachment)(this.Annotation!);
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.Rectangle;
     if ((rect == default!)) {
       return;
     }
@@ -34,14 +34,14 @@ public class PDFileAttachmentAppearanceHandler
           = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_57_40_0 = null!;
         try {
-          this.SetOpacity(contentStream, annotation.GetConstantOpacity());
+          this.SetOpacity(contentStream, annotation.ConstantOpacity);
           int size = 18;
-          rect.SetUpperRightX((rect.GetLowerLeftX() + size));
-          rect.SetLowerLeftY((rect.GetUpperRightY() - size));
-          annotation.SetRectangle(rect);
-          annotation.GetNormalAppearanceStream().SetBBox(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(size),
-            (float)(size)));
-          string attachmentName = annotation.GetAttachmentName();
+          rect.UpperRightX = (rect.LowerLeftX + size);
+          rect.LowerLeftY = (rect.UpperRightY - size);
+          annotation.Rectangle = rect;
+          annotation.GetNormalAppearanceStream().BBox = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(size),
+            (float)(size));
+          string attachmentName = annotation.AttachmentName;
           switch (attachmentName) {
             case var __case_72_22_0 when global::System.Object.Equals(__case_72_22_0, "Paperclip"):
               this.DrawPaperclip(contentStream);

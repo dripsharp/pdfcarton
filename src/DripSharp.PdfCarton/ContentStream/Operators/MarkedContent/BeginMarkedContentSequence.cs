@@ -23,13 +23,11 @@ public class BeginMarkedContentSequence
         tag = (global::DripSharp.PdfCarton.Cos.COSName)(argument!);
       }
     }
-    this.GetContext().BeginMarkedContentSequence(tag!,
+    this.Context.BeginMarkedContentSequence(tag!,
       (global::DripSharp.PdfCarton.Cos.COSDictionary)default!);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginMarkedContent;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.BeginMarkedContent;
 
   static BeginMarkedContentSequence() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

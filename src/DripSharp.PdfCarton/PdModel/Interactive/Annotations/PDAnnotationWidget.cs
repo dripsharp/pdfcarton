@@ -13,86 +13,81 @@ public class PDAnnotationWidget
   public const string SubType = "Widget";
 
   public PDAnnotationWidget() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget.SubType);
   }
 
   public PDAnnotationWidget(global::DripSharp.PdfCarton.Cos.COSDictionary field) : base(field) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget.SubType);
   }
 
-  public virtual string GetHighlightingMode() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.H, "I");
-  }
-
-  public virtual void SetHighlightingMode(string highlightingMode) {
-    if (((((((highlightingMode == default!) || global::DripSharp.Runtime.JavaCompat.Equals("N",
-      highlightingMode)) || global::DripSharp.Runtime.JavaCompat.Equals("I", highlightingMode))
-      || global::DripSharp.Runtime.JavaCompat.Equals("O", highlightingMode))
-      || global::DripSharp.Runtime.JavaCompat.Equals("P", highlightingMode))
-      || global::DripSharp.Runtime.JavaCompat.Equals("T", highlightingMode))) {
-      this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.H, highlightingMode);
-    } else {
-      throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Valid values for highlighting mode are ",
-        "'N', 'N', 'O', 'P' or 'T'"));
+  public virtual string HighlightingMode {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.H, "I");
+    set {
+      if (((((((value == default!) || global::DripSharp.Runtime.JavaCompat.Equals("N",
+        value)) || global::DripSharp.Runtime.JavaCompat.Equals("I", value))
+        || global::DripSharp.Runtime.JavaCompat.Equals("O", value))
+        || global::DripSharp.Runtime.JavaCompat.Equals("P", value))
+        || global::DripSharp.Runtime.JavaCompat.Equals("T", value))) {
+        this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.H, value);
+      } else {
+        throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Valid values for highlighting mode are ",
+          "'N', 'N', 'O', 'P' or 'T'"));
+      }
     }
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary GetAppearanceCharacteristics() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary mk
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Mk);
-    return ((mk != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary(mk)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary AppearanceCharacteristics {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary mk
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Mk);
+      return ((mk != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary(mk)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Mk,
+        value);
   }
 
-  public virtual void SetAppearanceCharacteristics(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary appearanceCharacteristics) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Mk,
-      appearanceCharacteristics);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction Action {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary action
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.A);
+      return ((action != default!)
+        ? global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction(action)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.A, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction GetAction() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary action
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.A);
-    return ((action != default!)
-      ? global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction(action)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAnnotationAdditionalActions Actions {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary actions
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Aa);
+      return ((actions != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAnnotationAdditionalActions(actions)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAnnotationAdditionalActions)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Aa, value);
   }
 
-  public virtual void SetAction(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction action) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.A, action);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAnnotationAdditionalActions GetActions() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary actions
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Aa);
-    return ((actions != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAnnotationAdditionalActions(actions)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAnnotationAdditionalActions)(default!));
-  }
-
-  public virtual void SetActions(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAnnotationAdditionalActions actions) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Aa, actions);
-  }
-
-  public virtual void SetBorderStyle(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bs, bs);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary GetBorderStyle() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary bs
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Bs);
-    return ((bs != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary(bs)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary BorderStyle {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary bs
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Bs);
+      return ((bs != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary(bs)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bs, value);
   }
 
   public virtual void SetParent(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTerminalField field) {
-    if (global::DripSharp.Runtime.JavaCompat.Equals(this.GetCOSObject(), field.GetCOSObject())) {
+    if (global::DripSharp.Runtime.JavaCompat.Equals(this.COSObject, field.COSObject)) {
       throw new global::System.ArgumentException("setParent() is not to be called for a field that shares a dictionary with its only widget");
     }
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent, field);
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Parent, field);
   }
 
   static PDAnnotationWidget() {

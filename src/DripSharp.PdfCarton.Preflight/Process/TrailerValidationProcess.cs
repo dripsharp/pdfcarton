@@ -11,33 +11,33 @@ namespace DripSharp.PdfCarton.Preflight.Process;
 public class TrailerValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.PdModel.PDDocument pdfDoc = ctx.GetDocument();
+    global::DripSharp.PdfCarton.PdModel.PDDocument pdfDoc = ctx.Document;
     global::DripSharp.PdfCarton.Cos.COSDictionary linearizedDict
-      = pdfDoc.GetDocument().GetLinearizedDictionary();
-    if ((((linearizedDict != default!) && (ctx.GetXrefTrailerResolver().GetTrailerCount() == 2))
-      && (ctx.GetFileLen() == linearizedDict.GetLong(global::DripSharp.PdfCarton.Cos.COSName.L)))) {
+      = pdfDoc.Document.GetLinearizedDictionary();
+    if ((((linearizedDict != default!) && (ctx.XrefTrailerResolver.TrailerCount == 2))
+      && (ctx.FileLen == linearizedDict.GetLong(global::DripSharp.PdfCarton.Cos.COSName.L)))) {
       this.CheckLinearizedDictionary(ctx, linearizedDict);
-      float pdfVersion = pdfDoc.GetVersion();
+      float pdfVersion = pdfDoc.Version;
       if ((pdfVersion <= 1.4F)) {
         this.CheckTrailersForLinearizedPDF14(ctx);
       } else {
         this.CheckTrailersForLinearizedPDF15(ctx);
       }
     } else {
-      this.CheckMainTrailer(ctx, pdfDoc.GetDocument().GetTrailer());
+      this.CheckMainTrailer(ctx, pdfDoc.Document.Trailer);
     }
   }
 
   protected internal virtual void CheckTrailersForLinearizedPDF14(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
     global::DripSharp.PdfCarton.Cos.COSDictionary first
-      = ctx.GetXrefTrailerResolver().GetFirstTrailer();
+      = ctx.XrefTrailerResolver.FirstTrailer;
     if ((first == default!)) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailer,
         "There are no trailer in the PDF file"));
     } else {
       global::DripSharp.PdfCarton.Cos.COSDictionary last
-        = ctx.GetXrefTrailerResolver().GetLastTrailer();
+        = ctx.XrefTrailerResolver.LastTrailer;
       this.CheckMainTrailer(ctx, first);
       if (!(this.CompareIds(first, last))) {
         this.AddValidationError(ctx,
@@ -48,7 +48,7 @@ public class TrailerValidationProcess
   }
 
   protected internal virtual void CheckTrailersForLinearizedPDF15(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.Cos.COSDocument cosDocument = ctx.GetDocument().GetDocument();
+    global::DripSharp.PdfCarton.Cos.COSDocument cosDocument = ctx.Document.Document;
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObject> xrefs
       = cosDocument.GetObjectsByType(global::DripSharp.PdfCarton.Cos.COSName.Xref);
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(xrefs)) {
@@ -60,8 +60,8 @@ public class TrailerValidationProcess
       global::DripSharp.PdfCarton.Cos.COSDictionary lastTrailer = default!;
       foreach (global::DripSharp.PdfCarton.Cos.COSObject co in xrefs) {
         long offset
-          = global::DripSharp.Runtime.JavaCompat.UnboxObject<long>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(cosDocument.GetXrefTable(),
-          co.GetKey()));
+          = global::DripSharp.Runtime.JavaCompat.UnboxObject<long>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(cosDocument.XrefTable,
+          co.Key));
         if ((offset < min)) {
           min = offset;
           firstTrailer = (global::DripSharp.PdfCarton.Cos.COSDictionary)(co.GetObject()!);
@@ -94,13 +94,13 @@ public class TrailerValidationProcess
       bool isEqual = true;
       foreach (global::DripSharp.PdfCarton.Cos.COSBase of in (global::DripSharp.PdfCarton.Cos.COSArray)(idFirst!)) {
         bool oneIsEquals = false;
-        string ofString = ((global::DripSharp.PdfCarton.Cos.COSString)(of!)).GetString();
+        string ofString = ((global::DripSharp.PdfCarton.Cos.COSString)(of!)).String;
         foreach (global::DripSharp.PdfCarton.Cos.COSBase ol in (global::DripSharp.PdfCarton.Cos.COSArray)(idLast!)) {
           if (oneIsEquals) {
             break;
           }
           oneIsEquals
-            = global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.Cos.COSString)(ol!)).GetString(),
+            = global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.Cos.COSString)(ol!)).String,
             ofString);
         }
         isEqual &= oneIsEquals;

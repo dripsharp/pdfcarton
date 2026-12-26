@@ -19,89 +19,74 @@ public class PDDocumentInformation : global::DripSharp.PdfCarton.PdModel.Common.
     this.info = dic;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.info;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.info;
 
   public virtual object GetPropertyStringValue(string propertyKey) {
     return this.info.GetString(propertyKey);
   }
 
-  public virtual string GetTitle() {
-    return this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Title);
+  public virtual string Title {
+    get => this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Title);
+    set => this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Title, value);
   }
 
-  public virtual void SetTitle(string title) {
-    this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Title, title);
+  public virtual string Author {
+    get => this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Author);
+    set => this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Author, value);
   }
 
-  public virtual string GetAuthor() {
-    return this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Author);
+  public virtual string Subject {
+    get => this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Subject);
+    set => this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Subject, value);
   }
 
-  public virtual void SetAuthor(string author) {
-    this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Author, author);
+  public virtual string Keywords {
+    get => this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Keywords);
+    set => this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Keywords, value);
   }
 
-  public virtual string GetSubject() {
-    return this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Subject);
+  public virtual string Creator {
+    get => this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Creator);
+    set => this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Creator, value);
   }
 
-  public virtual void SetSubject(string subject) {
-    this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Subject, subject);
+  public virtual string Producer {
+    get => this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Producer);
+    set => this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Producer, value);
   }
 
-  public virtual string GetKeywords() {
-    return this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Keywords);
+  public virtual global::System.DateTimeOffset? CreationDate {
+    get => this.info.GetDate(global::DripSharp.PdfCarton.Cos.COSName.CreationDate);
+    set => this.info.SetDate(global::DripSharp.PdfCarton.Cos.COSName.CreationDate, value);
   }
 
-  public virtual void SetKeywords(string keywords) {
-    this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Keywords, keywords);
+  public virtual global::System.DateTimeOffset? ModificationDate {
+    get => this.info.GetDate(global::DripSharp.PdfCarton.Cos.COSName.ModDate);
+    set => this.info.SetDate(global::DripSharp.PdfCarton.Cos.COSName.ModDate, value);
   }
 
-  public virtual string GetCreator() {
-    return this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Creator);
-  }
-
-  public virtual void SetCreator(string creator) {
-    this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Creator, creator);
-  }
-
-  public virtual string GetProducer() {
-    return this.info.GetString(global::DripSharp.PdfCarton.Cos.COSName.Producer);
-  }
-
-  public virtual void SetProducer(string producer) {
-    this.info.SetString(global::DripSharp.PdfCarton.Cos.COSName.Producer, producer);
-  }
-
-  public virtual global::System.DateTimeOffset? GetCreationDate() {
-    return this.info.GetDate(global::DripSharp.PdfCarton.Cos.COSName.CreationDate);
-  }
-
-  public virtual void SetCreationDate(global::System.DateTimeOffset? date) {
-    this.info.SetDate(global::DripSharp.PdfCarton.Cos.COSName.CreationDate, date);
-  }
-
-  public virtual global::System.DateTimeOffset? GetModificationDate() {
-    return this.info.GetDate(global::DripSharp.PdfCarton.Cos.COSName.ModDate);
-  }
-
-  public virtual void SetModificationDate(global::System.DateTimeOffset? date) {
-    this.info.SetDate(global::DripSharp.PdfCarton.Cos.COSName.ModDate, date);
-  }
-
-  public virtual string GetTrapped() {
-    return this.info.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Trapped);
-  }
-
-  public virtual global::System.Collections.Generic.ISet<string> GetMetadataKeys() {
-    global::System.Collections.Generic.ISet<string> keys
-      = global::DripSharp.Runtime.JavaCompat.NewSortedSet<string>();
-    foreach (global::DripSharp.PdfCarton.Cos.COSName key in this.info.KeySet()) {
-      keys.Add(key.GetName());
+  public virtual string Trapped {
+    get => this.info.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Trapped);
+    set {
+      if (((((value != default!) && !global::DripSharp.Runtime.JavaCompat.Equals(value, "True"))
+        && !global::DripSharp.Runtime.JavaCompat.Equals(value, "False"))
+        && !global::DripSharp.Runtime.JavaCompat.Equals(value, "Unknown"))) {
+        throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Valid values for trapped are ",
+          "'True', 'False', or 'Unknown'"));
+      }
+      this.info.SetName(global::DripSharp.PdfCarton.Cos.COSName.Trapped, value);
     }
-    return keys;
+  }
+
+  public virtual global::System.Collections.Generic.ISet<string> MetadataKeys {
+    get {
+      global::System.Collections.Generic.ISet<string> keys
+        = global::DripSharp.Runtime.JavaCompat.NewSortedSet<string>();
+      foreach (global::DripSharp.PdfCarton.Cos.COSName key in this.info.KeySet()) {
+        keys.Add(key.Value);
+      }
+      return keys;
+    }
   }
 
   public virtual string GetCustomMetadataValue(string fieldName) {
@@ -112,16 +97,5 @@ public class PDDocumentInformation : global::DripSharp.PdfCarton.PdModel.Common.
     this.info.SetString(fieldName, fieldValue);
   }
 
-  public virtual void SetTrapped(string value) {
-    if (((((value != default!) && !global::DripSharp.Runtime.JavaCompat.Equals(value, "True"))
-      && !global::DripSharp.Runtime.JavaCompat.Equals(value, "False"))
-      && !global::DripSharp.Runtime.JavaCompat.Equals(value, "Unknown"))) {
-      throw new global::System.ArgumentException(global::DripSharp.Runtime.JavaCompat.Concat("Valid values for trapped are ",
-        "'True', 'False', or 'Unknown'"));
-    }
-    this.info.SetName(global::DripSharp.PdfCarton.Cos.COSName.Trapped, value);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

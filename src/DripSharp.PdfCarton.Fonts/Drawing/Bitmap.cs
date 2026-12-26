@@ -105,7 +105,7 @@ public sealed class Bitmap
     internal bool HasPixels => Volatile.Read(ref pixels) is not null;
 
     // The pixel bytes, row by row (RowBytes apart).
-    internal Span<byte> GetPixelSpan() => Storage switch
+    internal Span<byte> PixelSpan => Storage switch
     {
         int[] ints => MemoryMarshal.AsBytes(ints.AsSpan()).Slice(0, (int)ByteCount),
         byte[] bytes => bytes,
@@ -193,7 +193,7 @@ public sealed class Bitmap
     {
         // Resolve the pixels first: a deferred render can throw, and must not
         // leave a native bitmap behind for the finalizer.
-        var source = GetPixelSpan();
+        var source = PixelSpan;
         var bitmap = new SKBitmap(Info);
         try
         {

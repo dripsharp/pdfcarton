@@ -8,7 +8,7 @@ public class CIDRangeTest {
   internal virtual void TestCIDRangeOneByte() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange cidRange
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange(0, 20, 65, 1);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, cidRange.GetCodeLength(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, cidRange.CodeLength, null);
     global::DripSharp.Testing.JavaAssertions.Equal(65,
       cidRange.Map(new byte[] { unchecked((byte)(0)) }), null);
     global::DripSharp.Testing.JavaAssertions.Equal(75,
@@ -29,7 +29,7 @@ public class CIDRangeTest {
   internal virtual void TestCIDRangeTwoByte() {
     global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange cidRange
       = new global::DripSharp.PdfCarton.Fonts.Cmap.CIDRange(256, 280, 65, 2);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, cidRange.GetCodeLength(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, cidRange.CodeLength, null);
     global::DripSharp.Testing.JavaAssertions.Equal(65,
       cidRange.Map(new byte[] { unchecked((byte)(1)), unchecked((byte)(0)) }), null);
     global::DripSharp.Testing.JavaAssertions.Equal(75,

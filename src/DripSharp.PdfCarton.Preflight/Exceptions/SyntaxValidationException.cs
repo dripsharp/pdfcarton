@@ -27,9 +27,7 @@ public class SyntaxValidationException
     this.result = result;
   }
 
-  public virtual global::DripSharp.PdfCarton.Preflight.ValidationResult GetResult() {
-    return this.result;
-  }
+  public virtual global::DripSharp.PdfCarton.Preflight.ValidationResult Result => this.result;
 
   static SyntaxValidationException() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException).TypeHandle);

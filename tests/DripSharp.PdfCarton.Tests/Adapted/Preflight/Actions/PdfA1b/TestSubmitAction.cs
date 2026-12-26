@@ -23,16 +23,13 @@ public class TestSubmitAction
   : global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification {
     public Anonymous_38_35() {}
 
-    public override global::DripSharp.PdfCarton.Cos.COSName GetCOSObject() {
-      return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+    public override global::DripSharp.PdfCarton.Cos.COSName COSObject => global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         "value"));
-    }
 
-    public override void SetFile(string file) {}
-
-    public override string GetFile() {
-      return default!;
-    }
+    public override string File {
+    get => default!;
+    set {}
+  }
   }
 
   internal virtual void Test() {

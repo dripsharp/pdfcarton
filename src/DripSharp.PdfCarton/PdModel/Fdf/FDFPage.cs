@@ -19,45 +19,40 @@ public class FDFPage : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable 
     this.page = p;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.page;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.page;
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate> GetTemplates() {
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.page.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Templates);
-    if ((array != default!)) {
-      global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate> objects
-        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate>(array.Size());
-      for (int i = 0; (i < array.Size()); i++) {
-        global::DripSharp.Runtime.JavaCompat.Add(objects,
-          new global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate((global::DripSharp.PdfCarton.Cos.COSDictionary)(array.GetObject(i)!)));
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate> Templates {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.page.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Templates);
+      if ((array != default!)) {
+        global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate> objects
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate>(array.Size());
+        for (int i = 0; (i < array.Size()); i++) {
+          global::DripSharp.Runtime.JavaCompat.Add(objects,
+            new global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate((global::DripSharp.PdfCarton.Cos.COSDictionary)(array.GetObject(i)!)));
+        }
+        return new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate>(objects,
+          array);
       }
-      return new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate>(objects,
-        array);
+      return default!;
     }
-    return default!;
+    set => this.page.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Templates,
+        new global::DripSharp.PdfCarton.Cos.COSArray(value));
   }
 
-  public virtual void SetTemplates(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFTemplate> templates) {
-    this.page.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Templates,
-      new global::DripSharp.PdfCarton.Cos.COSArray(templates));
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Fdf.FDFPageInfo GetPageInfo() {
-    global::DripSharp.PdfCarton.PdModel.Fdf.FDFPageInfo retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict
-      = this.page.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Info);
-    if ((dict != default!)) {
-      retval = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFPageInfo(dict);
+  public virtual global::DripSharp.PdfCarton.PdModel.Fdf.FDFPageInfo PageInfo {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Fdf.FDFPageInfo retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSDictionary dict
+        = this.page.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Info);
+      if ((dict != default!)) {
+        retval = new global::DripSharp.PdfCarton.PdModel.Fdf.FDFPageInfo(dict);
+      }
+      return retval!;
     }
-    return retval!;
+    set => this.page.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Info, value);
   }
 
-  public virtual void SetPageInfo(global::DripSharp.PdfCarton.PdModel.Fdf.FDFPageInfo info) {
-    this.page.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Info, info);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

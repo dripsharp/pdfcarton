@@ -13,7 +13,7 @@ internal class ConditionalOperators {
 
   internal class If : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence proc
         = (global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence)(stack.Pop()!);
       bool condition = global::DripSharp.Runtime.JavaCompat.Unbox((bool?)(stack.Pop()));
@@ -25,7 +25,7 @@ internal class ConditionalOperators {
 
   internal class IfElse : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence proc2
         = (global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence)(stack.Pop()!);
       global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.InstructionSequence proc1

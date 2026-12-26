@@ -21,22 +21,16 @@ public class FreeXReference : global::DripSharp.PdfCarton.PdfParser.XRef.Abstrac
     this.nextFreeObject = nextFreeObject;
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSObjectKey GetReferencedKey() {
-    return this.key;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSObjectKey ReferencedKey => this.key;
 
-  public override long GetSecondColumnValue() {
-    return this.nextFreeObject;
-  }
+  public override long SecondColumnValue => this.nextFreeObject;
 
-  public override long GetThirdColumnValue() {
-    return this.GetReferencedKey().GetGeneration();
-  }
+  public override long ThirdColumnValue => this.ReferencedKey.Generation;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("FreeReference{",
       "key="), this.key), ", nextFreeObject="), this.nextFreeObject), ", type="),
-      this.GetType().GetNumericValue()), " }");
+      this.Type.NumericValue), " }");
   }
 
   static FreeXReference() {

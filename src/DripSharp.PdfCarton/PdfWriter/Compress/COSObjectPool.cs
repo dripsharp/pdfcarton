@@ -35,9 +35,9 @@ public class COSObjectPool {
     if (((actualKey == default!) || this.Contains(actualKey))) {
       this.highestXRefObjectNumber++;
       actualKey = new global::DripSharp.PdfCarton.Cos.COSObjectKey(this.highestXRefObjectNumber, 0);
-      @object.SetKey(actualKey);
+      @object.Key = actualKey;
     } else {
-      this.highestXRefObjectNumber = global::System.Math.Max(key.GetNumber(),
+      this.highestXRefObjectNumber = global::System.Math.Max(key.Number,
         this.highestXRefObjectNumber);
     }
     global::DripSharp.Runtime.JavaCompat.MapPut(this.keyPool, actualKey, @object);
@@ -72,7 +72,5 @@ public class COSObjectPool {
       || global::DripSharp.Runtime.JavaCompat.MapContainsKey(this.objectPool, @object));
   }
 
-  public virtual long GetHighestXRefObjectNumber() {
-    return this.highestXRefObjectNumber;
-  }
+  public virtual long HighestXRefObjectNumber => this.highestXRefObjectNumber;
 }

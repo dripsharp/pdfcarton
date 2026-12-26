@@ -27,16 +27,16 @@ public class GlyphSubstitutionTableTest {
             global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable testClass
               = new global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable();
             testClass.Read((global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont)default!, rarbds);
-            global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData = testClass.GetGsubData();
+            global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubData gsubData = testClass.GsubData;
             global::DripSharp.Testing.JavaAssertions.NotNull(gsubData, null);
             global::DripSharp.Testing.JavaAssertions.NotEqual(global::DripSharp.PdfCarton.Fonts.Ttf.Model.GsubDataStatics.NoDataFound,
               gsubData, null);
             global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language.Bengali,
-              gsubData.GetLanguage(), null);
-            global::DripSharp.Testing.JavaAssertions.Equal("bng2", gsubData.GetActiveScriptName(),
+              gsubData.Language, null);
+            global::DripSharp.Testing.JavaAssertions.Equal("bng2", gsubData.ActiveScriptName,
               null);
             global::DripSharp.Testing.JavaAssertions.Equal(new global::System.Collections.Generic.HashSet<string>(global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTableTest.EXPECTED_FEATURE_NAMES),
-              gsubData.GetSupportedFeatures(), null);
+              gsubData.SupportedFeatures, null);
             string templatePathToFile = "/gsub/lohit_bengali/bng2/%s.txt";
             foreach (string featureName in global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTableTest.EXPECTED_FEATURE_NAMES) {
               global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",

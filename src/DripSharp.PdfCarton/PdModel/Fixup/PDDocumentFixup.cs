@@ -11,16 +11,3 @@ namespace DripSharp.PdfCarton.PdModel.Fixup;
 public interface PDDocumentFixup {
   public void Apply();
 }
-
-public sealed class __PDDocumentFixupFunctionalAdapter
-: global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup {
-  private readonly global::System.Action implementation;
-
-  public __PDDocumentFixupFunctionalAdapter(global::System.Action implementation) {
-    this.implementation = implementation;
-  }
-
-  public void Apply() {
-    this.implementation();
-  }
-}

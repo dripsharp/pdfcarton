@@ -20,13 +20,9 @@ public class ZapfDingbatsEncoding : global::DripSharp.PdfCarton.PdModel.Font.Enc
     }
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName("ZapfDingbatsEncoding");
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject => global::DripSharp.PdfCarton.Cos.COSName.GetPDFName("ZapfDingbatsEncoding");
 
-  public override string GetEncodingName() {
-    return "ZapfDingbatsEncoding";
-  }
+  public override string EncodingName => "ZapfDingbatsEncoding";
 
   static ZapfDingbatsEncoding() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding).TypeHandle);

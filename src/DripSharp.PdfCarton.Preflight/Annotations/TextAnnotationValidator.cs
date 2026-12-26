@@ -23,8 +23,8 @@ public class TextAnnotationValidator
 
   protected internal override bool CheckFlags() {
     bool result = base.CheckFlags();
-    result = (result && this.PdAnnot.IsNoRotate());
-    result = (result && this.PdAnnot.IsNoZoom());
+    result = (result && this.PdAnnot.IsNoRotate);
+    result = (result && this.PdAnnot.IsNoZoom);
     if (!result) {
       base.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotNotRecommendedFlag));
     }

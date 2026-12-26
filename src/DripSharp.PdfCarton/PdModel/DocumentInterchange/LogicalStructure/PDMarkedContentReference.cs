@@ -23,36 +23,31 @@ public class PDMarkedContentReference : global::DripSharp.PdfCarton.PdModel.Comm
     this.dictionary = dictionary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.PDPage GetPage() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary pg
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Pg);
-    return ((pg != default!) ? new global::DripSharp.PdfCarton.PdModel.PDPage(pg)
-      : (global::DripSharp.PdfCarton.PdModel.PDPage)(default!));
-  }
-
-  public virtual void SetPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Pg, page);
-  }
-
-  public virtual int GetMCID() {
-    return this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid);
-  }
-
-  public virtual void SetMCID(int mcid) {
-    if ((mcid < 0)) {
-      throw new global::System.ArgumentException("MCID is negative");
+  public virtual global::DripSharp.PdfCarton.PdModel.PDPage Page {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary pg
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Pg);
+      return ((pg != default!) ? new global::DripSharp.PdfCarton.PdModel.PDPage(pg)
+        : (global::DripSharp.PdfCarton.PdModel.PDPage)(default!));
     }
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid, mcid);
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Pg, value);
+  }
+
+  public virtual int MCID {
+    get => this.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid);
+    set {
+      if ((value < 0)) {
+        throw new global::System.ArgumentException("MCID is negative");
+      }
+      this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid, value);
+    }
   }
 
   public override string ToString() {
-    return global::DripSharp.Runtime.JavaCompat.Concat("mcid=", this.GetMCID());
+    return global::DripSharp.Runtime.JavaCompat.Concat("mcid=", this.MCID);
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

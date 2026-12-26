@@ -37,9 +37,7 @@ public class COSWriterObjectStream {
     }
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> GetPreparedKeys() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.preparedKeys);
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> PreparedKeys => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.preparedKeys);
 
   public virtual global::DripSharp.PdfCarton.Cos.COSStream WriteObjectsToStream(global::DripSharp.PdfCarton.Cos.COSStream stream) {
     int objectCount = global::DripSharp.Runtime.JavaCompat.CollectionCount(this.preparedKeys);
@@ -56,7 +54,7 @@ public class COSWriterObjectStream {
         global::System.Exception __dripsharpPrimary_119_52_0 = null!;
         try {
           global::DripSharp.Runtime.JavaCompat.Add(objectNumbers,
-            global::DripSharp.Runtime.JavaCompat.ListGet(this.preparedKeys, i__117_18).GetNumber());
+            global::DripSharp.Runtime.JavaCompat.ListGet(this.preparedKeys, i__117_18).Number);
           global::DripSharp.PdfCarton.Cos.COSBase @base
             = global::DripSharp.Runtime.JavaCompat.ListGet(this.preparedObjects, i__117_18);
           this.WriteObject(partialOutput__119_52, @base, true);
@@ -133,7 +131,7 @@ public class COSWriterObjectStream {
     if ((@object is global::DripSharp.PdfCarton.Cos.COSObject)) {
       if (!topLevel) {
         global::DripSharp.PdfCarton.Cos.COSObjectKey actualKey
-          = ((global::DripSharp.PdfCarton.Cos.COSObject)(@object!)).GetKey();
+          = ((global::DripSharp.PdfCarton.Cos.COSObject)(@object!)).Key;
         if ((actualKey != default!)) {
           this.WriteObjectReference(output, actualKey);
           return;
@@ -273,12 +271,12 @@ public class COSWriterObjectStream {
   private void WriteObjectReference(global::System.IO.Stream output,
     global::DripSharp.PdfCarton.Cos.COSObjectKey indirectReference) {
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
-      global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(indirectReference.GetNumber()),
+      global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(indirectReference.Number),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
-      global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(indirectReference.GetGeneration()),
+      global::DripSharp.Runtime.JavaCompat.StringGetBytes(global::DripSharp.Runtime.JavaCompat.StringValueOf(indirectReference.Generation),
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591));
     global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output,
       global::DripSharp.PdfCarton.PdfWriter.COSWriter.Space);

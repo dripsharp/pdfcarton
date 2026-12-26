@@ -33,7 +33,7 @@ public class PDPrintFieldAttributeObject
   public const string CheckedStateNeutral = "neutral";
 
   public PDPrintFieldAttributeObject() {
-    this.SetOwner(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.OwnerPrintField);
+    this.Owner = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.OwnerPrintField;
   }
 
   public PDPrintFieldAttributeObject(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary)
@@ -41,45 +41,36 @@ public class PDPrintFieldAttributeObject
 
   }
 
-  public virtual string GetRole() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.ROLE);
+  public virtual string Role {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.ROLE);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.ROLE,
+        value);
   }
 
-  public virtual void SetRole(string role) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.ROLE,
-      role);
+  public virtual string CheckedState {
+    get => this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.CHECKED,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.CheckedStateOff);
+    set => this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.CHECKED,
+        value);
   }
 
-  public virtual string GetCheckedState() {
-    return this.GetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.CHECKED,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.CheckedStateOff);
-  }
-
-  public virtual void SetCheckedState(string checkedState) {
-    this.SetName(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.CHECKED,
-      checkedState);
-  }
-
-  public virtual string GetAlternateName() {
-    return this.GetString(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.DESC);
-  }
-
-  public virtual void SetAlternateName(string alternateName) {
-    this.SetString(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.DESC,
-      alternateName);
+  public virtual string AlternateName {
+    get => this.GetString(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.DESC);
+    set => this.SetString(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.DESC,
+        value);
   }
 
   public override string ToString() {
     global::System.Text.StringBuilder sb
       = new global::System.Text.StringBuilder().Append(base.ToString());
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.ROLE)) {
-      sb.Append(", Role=").Append(this.GetRole());
+      sb.Append(", Role=").Append(this.Role);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.CHECKED)) {
-      sb.Append(", Checked=").Append(this.GetCheckedState());
+      sb.Append(", Checked=").Append(this.CheckedState);
     }
     if (this.IsSpecified(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDPrintFieldAttributeObject.DESC)) {
-      sb.Append(", Desc=").Append(this.GetAlternateName());
+      sb.Append(", Desc=").Append(this.AlternateName);
     }
     return sb.ToString();
   }

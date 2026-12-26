@@ -23,43 +23,28 @@ public class PDWindowsLaunchParams : global::DripSharp.PdfCarton.PdModel.Common.
     this.@Params = p;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.@Params;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.@Params;
+
+  public virtual string Filename {
+    get => this.@Params.GetString(global::DripSharp.PdfCarton.Cos.COSName.F);
+    set => this.@Params.SetString(global::DripSharp.PdfCarton.Cos.COSName.F, value);
   }
 
-  public virtual string GetFilename() {
-    return this.@Params.GetString(global::DripSharp.PdfCarton.Cos.COSName.F);
+  public virtual string Directory {
+    get => this.@Params.GetString(global::DripSharp.PdfCarton.Cos.COSName.D);
+    set => this.@Params.SetString(global::DripSharp.PdfCarton.Cos.COSName.D, value);
   }
 
-  public virtual void SetFilename(string file) {
-    this.@Params.SetString(global::DripSharp.PdfCarton.Cos.COSName.F, file);
+  public virtual string Operation {
+    get => this.@Params.GetString(global::DripSharp.PdfCarton.Cos.COSName.O,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDWindowsLaunchParams.OperationOpen);
+    set => this.@Params.SetString(global::DripSharp.PdfCarton.Cos.COSName.D, value);
   }
 
-  public virtual string GetDirectory() {
-    return this.@Params.GetString(global::DripSharp.PdfCarton.Cos.COSName.D);
+  public virtual string ExecuteParam {
+    get => this.@Params.GetString(global::DripSharp.PdfCarton.Cos.COSName.P);
+    set => this.@Params.SetString(global::DripSharp.PdfCarton.Cos.COSName.P, value);
   }
 
-  public virtual void SetDirectory(string dir) {
-    this.@Params.SetString(global::DripSharp.PdfCarton.Cos.COSName.D, dir);
-  }
-
-  public virtual string GetOperation() {
-    return this.@Params.GetString(global::DripSharp.PdfCarton.Cos.COSName.O,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDWindowsLaunchParams.OperationOpen);
-  }
-
-  public virtual void SetOperation(string op) {
-    this.@Params.SetString(global::DripSharp.PdfCarton.Cos.COSName.D, op);
-  }
-
-  public virtual string GetExecuteParam() {
-    return this.@Params.GetString(global::DripSharp.PdfCarton.Cos.COSName.P);
-  }
-
-  public virtual void SetExecuteParam(string param) {
-    this.@Params.SetString(global::DripSharp.PdfCarton.Cos.COSName.P, param);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

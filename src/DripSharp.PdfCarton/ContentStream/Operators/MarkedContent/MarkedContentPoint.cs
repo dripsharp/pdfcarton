@@ -26,13 +26,11 @@ public class MarkedContentPoint
     if (!((base0 is global::DripSharp.PdfCarton.Cos.COSName))) {
       return;
     }
-    this.GetContext().MarkedContentPoint((global::DripSharp.PdfCarton.Cos.COSName)(base0!),
+    this.Context.MarkedContentPoint((global::DripSharp.PdfCarton.Cos.COSName)(base0!),
       (global::DripSharp.PdfCarton.Cos.COSDictionary)default!);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MarkedContentPoint;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MarkedContentPoint;
 
   static MarkedContentPoint() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

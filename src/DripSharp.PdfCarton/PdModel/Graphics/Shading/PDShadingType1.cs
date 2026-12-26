@@ -16,13 +16,9 @@ public class PDShadingType1 : global::DripSharp.PdfCarton.PdModel.Graphics.Shadi
     this.domain = default!;
   }
 
-  public override int GetShadingType() {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.ShadingType1;
-  }
+  public override int ShadingType => global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.ShadingType1;
 
-  public virtual global::DripSharp.PdfCarton.Util.Matrix GetMatrix() {
-    return global::DripSharp.PdfCarton.Util.Matrix.CreateMatrix(this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Matrix));
-  }
+  public virtual global::DripSharp.PdfCarton.Util.Matrix Matrix => global::DripSharp.PdfCarton.Util.Matrix.CreateMatrix(this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Matrix));
 
   public virtual void SetMatrix(global::SkiaSharp.SKMatrix transform) {
     global::DripSharp.PdfCarton.Cos.COSArray matrix
@@ -32,19 +28,20 @@ public class PDShadingType1 : global::DripSharp.PdfCarton.PdModel.Graphics.Shadi
     foreach (double v in values) {
       matrix.Add(new global::DripSharp.PdfCarton.Cos.COSFloat((float)((float)v)));
     }
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Matrix, matrix);
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Matrix, matrix);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetDomain() {
-    if ((this.domain == default!)) {
-      this.domain = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Domain);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray Domain {
+    get {
+      if ((this.domain == default!)) {
+        this.domain = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Domain);
+      }
+      return this.domain;
     }
-    return this.domain;
-  }
-
-  public virtual void SetDomain(global::DripSharp.PdfCarton.Cos.COSArray newDomain) {
-    this.domain = newDomain;
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Domain, newDomain);
+    set {
+      this.domain = value;
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Domain, value);
+    }
   }
 
   public override global::DripSharp.PdfCarton.Drawing.IPaint ToPaint(global::DripSharp.PdfCarton.Util.Matrix matrix) {

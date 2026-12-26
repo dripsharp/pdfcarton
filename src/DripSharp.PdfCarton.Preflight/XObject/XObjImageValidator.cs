@@ -16,7 +16,7 @@ public class XObjImageValidator
 
   public XObjImageValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject xobj) : base(context,
-    xobj.GetCOSObject()) {
+    xobj.COSObject) {
     this.XImage = default!;
 
     this.XImage = xobj;
@@ -53,12 +53,12 @@ public class XObjImageValidator
       && !(global::DripSharp.PdfCarton.Preflight.Utils.RenderingIntents.Contains(renderingIntent)))) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicUnexpectedValueForKey,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Unexpected value '",
-        renderingIntent.GetName()), "' for Intent key in image")));
+        renderingIntent.Value), "' for Intent key in image")));
     }
   }
 
   protected internal virtual void CheckBPC() {
-    int bpc = this.XImage.GetBitsPerComponent();
+    int bpc = this.XImage.BitsPerComponent;
     if (((((bpc != 1) && (bpc != 2)) && (bpc != 4)) && (bpc != 8))) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicUnexpectedValueForKey,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Unexpected value ",
@@ -73,7 +73,7 @@ public class XObjImageValidator
       = this.Xobject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.BitsPerComponent);
     global::DripSharp.PdfCarton.Cos.COSBase mask
       = this.Xobject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Mask);
-    if (this.IsImageMaskTrue()) {
+    if (this.IsImageMaskTrue) {
       if (((csImg != default!) || (mask != default!))) {
         base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicUnexpectedKey,
           "ImageMask entry is true, ColorSpace and Mask are forbidden."));
@@ -86,9 +86,9 @@ public class XObjImageValidator
     } else {
       try {
         global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config
-          = base.Context.GetConfig();
+          = base.Context.Config;
         global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory csFact
-          = config.GetColorSpaceHelperFact();
+          = config.ColorSpaceHelperFact;
         global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace pdCS
           = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(csImg);
         global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelper csh
@@ -105,12 +105,14 @@ public class XObjImageValidator
     }
   }
 
-  private bool IsImageMaskTrue() {
-    global::DripSharp.PdfCarton.Cos.COSBase imgMask = this.Xobject.GetItem("ImageMask");
-    if ((imgMask is global::DripSharp.PdfCarton.Cos.COSBoolean)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSBoolean)(imgMask!)).GetValue();
-    } else {
-      return false;
+  private bool IsImageMaskTrue {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase imgMask = this.Xobject.GetItem("ImageMask");
+      if ((imgMask is global::DripSharp.PdfCarton.Cos.COSBoolean)) {
+        return ((global::DripSharp.PdfCarton.Cos.COSBoolean)(imgMask!)).Value;
+      } else {
+        return false;
+      }
     }
   }
 

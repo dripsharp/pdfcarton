@@ -18,7 +18,7 @@ public class ThreadAction : global::DripSharp.PdfCarton.Preflight.Actions.Abstra
 
   protected internal override bool InnerValid() {
     global::DripSharp.PdfCarton.Cos.COSBase d
-      = this.ActionDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.D);
+      = this.actionDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.D);
     if ((d == default!)) {
       base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionMisingKey,
         "D entry is mandatory for the ThreadAction"));

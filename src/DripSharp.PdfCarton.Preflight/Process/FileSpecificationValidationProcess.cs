@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Preflight.Process;
 public class FileSpecificationValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.Cos.COSDocument cDoc = ctx.GetDocument().GetDocument();
+    global::DripSharp.PdfCarton.Cos.COSDocument cDoc = ctx.Document.Document;
     global::DripSharp.Runtime.JavaCompat.ForEach(cDoc.GetObjectsByType(global::DripSharp.PdfCarton.Cos.COSName.Filespec,
       global::DripSharp.PdfCarton.Cos.COSName.F), (o) => this.ValidateFileSpecification(ctx,
       (global::DripSharp.PdfCarton.Cos.COSDictionary)(o.GetObject()!)));

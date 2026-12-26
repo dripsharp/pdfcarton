@@ -36,11 +36,11 @@ internal sealed class JBIG2Filter : global::DripSharp.PdfCarton.Filters.Filter {
     }
     int bits = parameters.GetInt(global::DripSharp.PdfCarton.Cos.COSName.BitsPerComponent, 1);
     global::DripSharp.PdfCarton.Cos.COSDictionary @params = this.GetDecodeParams(parameters, index);
-    global::DripSharp.PdfCarton.Imaging.ImageReadParam irp = reader.GetDefaultReadParam();
-    irp.SetSourceSubsampling(options.GetSubsamplingX(), options.GetSubsamplingY(),
-      options.GetSubsamplingOffsetX(), options.GetSubsamplingOffsetY());
-    irp.SetSourceRegion(options.GetSourceRegion());
-    options.SetFilterSubsampled(true);
+    global::DripSharp.PdfCarton.Imaging.ImageReadParam irp = reader.DefaultReadParam;
+    irp.SetSourceSubsampling(options.SubsamplingX, options.SubsamplingY,
+      options.SubsamplingOffsetX, options.SubsamplingOffsetY);
+    irp.SetSourceRegion(options.SourceRegion);
+    options.IsFilterSubsampled = true;
     global::System.IO.Stream source = encoded;
     if ((@params != default!)) {
       global::DripSharp.PdfCarton.Cos.COSStream globals
@@ -79,11 +79,11 @@ internal sealed class JBIG2Filter : global::DripSharp.PdfCarton.Filters.Filter {
             image = packedImage;
           }
           global::DripSharp.PdfCarton.Drawing.DataBuffer dBuf
-            = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageData(image).GetDataBuffer();
+            = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageData(image).DataBuffer;
           if ((dBuf.DataType
             == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE)) {
             global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded,
-              ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)(dBuf!)).GetData());
+              ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)(dBuf!)).Data);
           } else {
             throw new global::System.IO.IOException("Unexpected image buffer type");
           }

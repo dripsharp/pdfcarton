@@ -20,9 +20,7 @@ public class LookupTypeMultipleSubstitutionFormat1
     this.sequenceTables = sequenceTables;
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.SequenceTable[] GetSequenceTables() {
-    return this.sequenceTables;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.SequenceTable[] SequenceTables => this.sequenceTables;
 
   public override int DoSubstitution(int gid, int coverageIndex) {
     throw new global::System.NotSupportedException("not applicable");

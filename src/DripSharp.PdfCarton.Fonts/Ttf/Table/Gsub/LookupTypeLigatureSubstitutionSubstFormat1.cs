@@ -24,14 +24,12 @@ public class LookupTypeLigatureSubstitutionSubstFormat1
     throw new global::System.NotSupportedException("not applicable");
   }
 
-  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureSetTable[] GetLigatureSetTables() {
-    return this.ligatureSetTables;
-  }
+  public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureSetTable[] LigatureSetTables => this.ligatureSetTables;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("%s[substFormat=%d]",
       typeof(global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LookupTypeLigatureSubstitutionSubstFormat1).Name,
-      this.GetSubstFormat());
+      this.SubstFormat);
   }
 
   static LookupTypeLigatureSubstitutionSubstFormat1() {

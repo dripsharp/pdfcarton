@@ -9,7 +9,7 @@ public class TestGotoAction
   internal virtual void TestGoto_OK() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo();
-    gotoAction.SetDestination(new Anonymous_38_35());
+    gotoAction.Destination = new Anonymous_38_35();
     this.Valid(gotoAction, true);
   }
 
@@ -17,16 +17,14 @@ public class TestGotoAction
   : global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination {
     public Anonymous_38_35() {}
 
-    public override global::DripSharp.PdfCarton.Cos.COSName GetCOSObject() {
-      return global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
+    public override global::DripSharp.PdfCarton.Cos.COSName COSObject => global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
         "ADest"));
-    }
   }
 
   internal virtual void TestGoto_KO_invalidContent() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo gotoAction
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionGoTo();
-    gotoAction.SetDestination(new Anonymous_54_35());
+    gotoAction.Destination = new Anonymous_54_35();
     this.Valid(gotoAction, false, global::DripSharp.PdfCarton.Tests.Support.TestPath("preflight",
       global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxDictInvalid));
   }
@@ -35,9 +33,7 @@ public class TestGotoAction
   : global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDDestination {
     public Anonymous_54_35() {}
 
-    public override global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-      return new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    }
+    public override global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => new global::DripSharp.PdfCarton.Cos.COSDictionary();
   }
 
   internal virtual void TestGoto_KO_missingD() {

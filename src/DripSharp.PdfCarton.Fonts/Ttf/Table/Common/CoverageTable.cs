@@ -19,9 +19,7 @@ public abstract class CoverageTable {
 
   public abstract int GetGlyphId(int index);
 
-  public abstract int GetSize();
+  public abstract int Size { get; }
 
-  public virtual int GetCoverageFormat() {
-    return this.coverageFormat;
-  }
+  public virtual int CoverageFormat => this.coverageFormat;
 }

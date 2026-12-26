@@ -44,19 +44,19 @@ internal class RadialShadingContext
     global::DripSharp.PdfCarton.Util.Matrix matrix, global::SkiaSharp.SKRectI deviceBounds)
   : base(shading, colorModel, xform, matrix) {
     this.radialShadingType = shading;
-    this.coords = shading.GetCoords().ToFloatArray();
-    if ((this.radialShadingType.GetDomain() != default!)) {
-      this.domain = shading.GetDomain().ToFloatArray();
+    this.coords = shading.Coords.ToFloatArray();
+    if ((this.radialShadingType.Domain != default!)) {
+      this.domain = shading.Domain.ToFloatArray();
     } else {
       this.domain = new float[] { 0, 1 };
     }
-    global::DripSharp.PdfCarton.Cos.COSArray extendValues = shading.GetExtend();
+    global::DripSharp.PdfCarton.Cos.COSArray extendValues = shading.Extend;
     if ((extendValues != default!)) {
       this.extend = new bool[2];
       this.extend[0]
-        = ((global::DripSharp.PdfCarton.Cos.COSBoolean)(extendValues.GetObject(0)!)).GetValue();
+        = ((global::DripSharp.PdfCarton.Cos.COSBoolean)(extendValues.GetObject(0)!)).Value;
       this.extend[1]
-        = ((global::DripSharp.PdfCarton.Cos.COSBoolean)(extendValues.GetObject(1)!)).GetValue();
+        = ((global::DripSharp.PdfCarton.Cos.COSBoolean)(extendValues.GetObject(1)!)).Value;
     } else {
       this.extend = new bool[] { false, false };
     }
@@ -114,7 +114,7 @@ internal class RadialShadingContext
 
   public override global::DripSharp.PdfCarton.Drawing.Raster GetRaster(int x, int y, int w, int h) {
     global::DripSharp.PdfCarton.Drawing.Raster raster
-      = this.GetColorModel().CreateCompatibleWritableRaster(w, h);
+      = this.ColorModel.CreateCompatibleWritableRaster(w, h);
     float inputValue = unchecked(-1);
     bool useBackground;
     int[] data = new int[unchecked((unchecked((w * h)) * 4))];
@@ -129,7 +129,7 @@ internal class RadialShadingContext
         useBackground = false;
         float[] inputValues = this.CalculateInputValues((double)(values[0]), (double)(values[1]));
         if ((float.IsNaN(inputValues[0]) && float.IsNaN(inputValues[1]))) {
-          if ((this.GetBackground() == default!)) {
+          if ((this.Background == default!)) {
             continue;
           }
           useBackground = true;
@@ -153,7 +153,7 @@ internal class RadialShadingContext
                   if (this.extend[1]) {
                     inputValue = inputValues[1];
                   } else {
-                    if ((this.GetBackground() != default!)) {
+                    if ((this.Background != default!)) {
                       useBackground = true;
                     } else {
                       continue;
@@ -167,7 +167,7 @@ internal class RadialShadingContext
             if ((this.extend[1] && (this.coords[5] > 0))) {
               inputValue = 1;
             } else {
-              if ((this.GetBackground() == default!)) {
+              if ((this.Background == default!)) {
                 continue;
               }
               useBackground = true;
@@ -177,7 +177,7 @@ internal class RadialShadingContext
               if ((this.extend[0] && (this.coords[2] > 0))) {
                 inputValue = 0;
               } else {
-                if ((this.GetBackground() == default!)) {
+                if ((this.Background == default!)) {
                   continue;
                 }
                 useBackground = true;
@@ -187,7 +187,7 @@ internal class RadialShadingContext
         }
         int value;
         if (useBackground) {
-          value = this.GetRgbBackground();
+          value = this.RgbBackground;
         } else {
           int key = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((inputValue
             * this.factor))));
@@ -221,21 +221,13 @@ internal class RadialShadingContext
     }
   }
 
-  public virtual float[] GetCoords() {
-    return this.coords;
-  }
+  public virtual float[] Coords => this.coords;
 
-  public virtual float[] GetDomain() {
-    return this.domain;
-  }
+  public virtual float[] Domain => this.domain;
 
-  public virtual bool[] GetExtend() {
-    return this.extend;
-  }
+  public virtual bool[] Extend => this.extend;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction GetFunction() {
-    return this.radialShadingType.GetFunction();
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction Function => this.radialShadingType.Function;
 
   static RadialShadingContext() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadingContext).TypeHandle);

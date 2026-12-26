@@ -31,10 +31,10 @@ public sealed class PreflightConsumerTests
                    (PreflightDocument)new PreflightParser(input).Parse())
             {
                 ValidationResult result = document.Validate();
-                Assert.False(result.IsValid());
-                Assert.NotEmpty(result.GetErrorsList());
+                Assert.False(result.IsValid);
+                Assert.NotEmpty(result.ErrorsList);
             }
-            Assert.True(input.IsClosed());
+            Assert.True(input.IsClosed);
 
             string malformed = Path.Combine(root, "malformed.pdf");
             File.WriteAllText(malformed, "%PDF-1.4\nbroken", Encoding.ASCII);
@@ -42,8 +42,8 @@ public sealed class PreflightConsumerTests
                 new RandomAccessReadBufferedFile(new FileInfo(malformed));
             var error = Assert.Throws<SyntaxValidationException>(
                 () => new PreflightParser(malformedInput).Parse());
-            Assert.False(error.GetResult().IsValid());
-            Assert.NotEmpty(error.GetResult().GetErrorsList());
+            Assert.False(error.Result.IsValid);
+            Assert.NotEmpty(error.Result.ErrorsList);
         }
         finally
         {

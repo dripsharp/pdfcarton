@@ -10,8 +10,8 @@ namespace DripSharp.PdfCarton.Preflight.Process.Reflect;
 
 public class FontValidationProcess : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
-    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.GetValidationPath();
-    if (vPath.IsEmpty()) {
+    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.ValidationPath;
+    if (vPath.IsEmpty) {
       return;
     }
     if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.Font.PDFont)))) {
@@ -20,7 +20,7 @@ public class FontValidationProcess : global::DripSharp.PdfCarton.Preflight.Proce
     } else {
       global::DripSharp.PdfCarton.PdModel.Font.PDFont font
         = (global::DripSharp.PdfCarton.PdModel.Font.PDFont)(vPath.Peek()!);
-      var fontContainer = context.GetFontContainer(font.GetCOSObject());
+      var fontContainer = context.GetFontContainer(font.COSObject);
       if ((fontContainer == default!)) {
         var validator = this.GetFontValidator(context, font);
         if ((validator != default!)) {
@@ -32,7 +32,7 @@ public class FontValidationProcess : global::DripSharp.PdfCarton.Preflight.Proce
 
   protected internal virtual global::DripSharp.PdfCarton.Preflight.Font.IFontValidator GetFontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
-    string subtype = font.GetSubType();
+    string subtype = font.SubType;
     if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConstants.FontDictionaryValueTruetype,
       subtype)) {
       return new global::DripSharp.PdfCarton.Preflight.Font.TrueTypeFontValidator(context,

@@ -21,9 +21,7 @@ public class MacOSRomanEncoding
     }
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return default!;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject => default!;
 
   static MacOSRomanEncoding() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.Encodings.MacRomanEncoding).TypeHandle);

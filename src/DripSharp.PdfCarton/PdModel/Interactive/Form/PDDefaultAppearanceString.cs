@@ -57,7 +57,7 @@ internal class PDDefaultAppearanceString {
 
   private void ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
-    switch (@operator.GetName()) {
+    switch (@operator.Name) {
       case var __case_127_18_0 when global::System.Object.Equals(__case_127_18_0,
           global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetFontAndSize):
         this.ProcessSetFont(operands);
@@ -96,11 +96,11 @@ internal class PDDefaultAppearanceString {
     float fontSize = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base1!)).FloatValue();
     if ((font == default!)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Could not find font: /",
-        fontName.GetName()));
+        fontName.Value));
     }
-    this.SetFontName(fontName);
-    this.SetFont(font);
-    this.SetFontSize(fontSize);
+    this.FontName = fontName;
+    this.Font = font;
+    this.FontSize = fontSize;
   }
 
   private void ProcessSetFontColor(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
@@ -121,63 +121,51 @@ internal class PDDefaultAppearanceString {
     }
     global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
     array.AddAll(operands);
-    this.SetFontColor(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(array,
-      colorSpace));
+    this.FontColor = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(array,
+      colorSpace);
   }
 
-  internal virtual global::DripSharp.PdfCarton.Cos.COSName GetFontName() {
-    return this.fontName;
+  internal virtual global::DripSharp.PdfCarton.Cos.COSName FontName {
+    get => this.fontName;
+    set => this.fontName = value;
   }
 
-  internal virtual void SetFontName(global::DripSharp.PdfCarton.Cos.COSName fontName) {
-    this.fontName = fontName;
+  internal virtual global::DripSharp.PdfCarton.PdModel.Font.PDFont Font {
+    get => this.font;
+    set => this.font = value;
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Font.PDFont GetFont() {
-    return this.font;
+  public virtual float FontSize {
+    get => this.fontSize;
+    internal set => this.fontSize = value;
   }
 
-  internal virtual void SetFont(global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
-    this.font = font;
-  }
-
-  public virtual float GetFontSize() {
-    return this.fontSize;
-  }
-
-  internal virtual void SetFontSize(float fontSize) {
-    this.fontSize = fontSize;
-  }
-
-  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetFontColor() {
-    return this.fontColor;
-  }
-
-  internal virtual void SetFontColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor fontColor) {
-    this.fontColor = fontColor;
+  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor FontColor {
+    get => this.fontColor;
+    set => this.fontColor = value;
   }
 
   internal virtual void WriteTo(global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contents,
     float zeroFontSize) {
-    float fontSize = this.GetFontSize();
+    float fontSize = this.FontSize;
     if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(fontSize, (float)(0)) == 0)) {
       fontSize = zeroFontSize;
     }
-    contents.SetFont(this.GetFont(), fontSize);
-    if ((this.GetFontColor() != default!)) {
-      contents.SetNonStrokingColor(this.GetFontColor());
+    contents.SetFont(this.Font, fontSize);
+    if ((this.FontColor != default!)) {
+      contents.SetNonStrokingColor(this.FontColor);
     }
   }
 
   internal virtual void CopyNeededResourcesTo(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream) {
     global::DripSharp.PdfCarton.PdModel.PDResources streamResources
-      = appearanceStream.GetResources();
+      = appearanceStream.Resources;
     if ((streamResources == default!)) {
       streamResources = new global::DripSharp.PdfCarton.PdModel.PDResources();
-      appearanceStream.SetResources(streamResources);
+      appearanceStream.Resources = streamResources;
     }
     if ((streamResources.GetFont(this.fontName) == default!)) {
-      streamResources.Put(this.fontName, this.GetFont());
+      streamResources.Put(this.fontName, this.Font);
     }
   }
 }

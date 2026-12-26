@@ -39,12 +39,7 @@ public class TestFontEmbedding {
           "target/fonts/ipag00303"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "ipag.ttf"));
         global::DripSharp.PdfCarton.PdModel.Font.PDType0Font vfont
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Font.PDType0Font>(typeof(global::DripSharp.PdfCarton.PdModel.Font.PDType0Font),
-          "LoadVertical",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)document,
-            (global::DripSharp.Runtime.JavaFile)ipafont }); {
+          = global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.LoadVertical(document, ipafont); {
           global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
             = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document, page);
           global::System.Exception __dripsharpPrimary_122_38_0 = null!;
@@ -67,14 +62,12 @@ public class TestFontEmbedding {
           text));
         int cid = unchecked((((encode[0] & 255) << unchecked((int)(8))) + (encode[1] & 255)));
         global::DripSharp.Testing.JavaAssertions.Equal(7392, cid, null);
-        global::DripSharp.PdfCarton.Cos.COSDictionary fontDict = vfont.GetCOSObject();
+        global::DripSharp.PdfCarton.Cos.COSDictionary fontDict = vfont.COSObject;
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.IdentityV,
           fontDict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Encoding), null);
-        global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)pdf });
+        document.Save(pdf);
         global::DripSharp.PdfCarton.Cos.COSDictionary descFontDict
-          = vfont.GetDescendantFont().GetCOSObject();
+          = vfont.DescendantFont.COSObject;
         global::DripSharp.PdfCarton.Cos.COSArray dw2
           = (global::DripSharp.PdfCarton.Cos.COSArray)(descFontDict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Dw2)!);
         global::DripSharp.Testing.JavaAssertions.Null(dw2, null);
@@ -113,12 +106,7 @@ public class TestFontEmbedding {
           "target/fonts/ipagp00303"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "ipagp.ttf"));
         global::DripSharp.PdfCarton.PdModel.Font.PDType0Font vfont
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Font.PDType0Font>(typeof(global::DripSharp.PdfCarton.PdModel.Font.PDType0Font),
-          "LoadVertical",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)document,
-            (global::DripSharp.Runtime.JavaFile)ipafont }); {
+          = global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.LoadVertical(document, ipafont); {
           global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
             = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document, page);
           global::System.Exception __dripsharpPrimary_171_38_0 = null!;
@@ -141,14 +129,12 @@ public class TestFontEmbedding {
           text));
         int cid = unchecked((((encode[0] & 255) << unchecked((int)(8))) + (encode[1] & 255)));
         global::DripSharp.Testing.JavaAssertions.Equal(12607, cid, null);
-        global::DripSharp.PdfCarton.Cos.COSDictionary fontDict = vfont.GetCOSObject();
+        global::DripSharp.PdfCarton.Cos.COSDictionary fontDict = vfont.COSObject;
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.IdentityV,
           fontDict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Encoding), null);
-        global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)pdf });
+        document.Save(pdf);
         global::DripSharp.PdfCarton.Cos.COSDictionary descFontDict
-          = vfont.GetDescendantFont().GetCOSObject();
+          = vfont.DescendantFont.COSObject;
         global::DripSharp.PdfCarton.Cos.COSArray dw2
           = (global::DripSharp.PdfCarton.Cos.COSArray)(descFontDict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Dw2)!);
         global::DripSharp.Testing.JavaAssertions.Null(dw2, null);
@@ -225,9 +211,7 @@ public class TestFontEmbedding {
               __dripsharpPrimary_227_38_0);
           }
         }
-        global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)pdf });
+        document.Save(pdf);
       } catch (global::System.Exception __dripsharpCaught_220_25_0) {
         __dripsharpPrimary_220_25_0 = __dripsharpCaught_220_25_0;
         throw;
@@ -235,13 +219,9 @@ public class TestFontEmbedding {
         global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_220_25_0);
       }
     }
-    if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
-      "DoTestFile", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(string) }, new object[] { (global::DripSharp.Runtime.JavaFile)pdf,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR)) }))) {
+    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(pdf, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR))))) {
       global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
         pdf), " failed or is not identical to expected rendering in "),
@@ -304,9 +284,7 @@ public class TestFontEmbedding {
               __dripsharpPrimary_274_38_0);
           }
         }
-        global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)pdf });
+        document.Save(pdf);
       } catch (global::System.Exception __dripsharpCaught_267_25_0) {
         __dripsharpPrimary_267_25_0 = __dripsharpCaught_267_25_0;
         throw;
@@ -314,13 +292,9 @@ public class TestFontEmbedding {
         global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_267_25_0);
       }
     }
-    if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
-      "DoTestFile", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(string) }, new object[] { (global::DripSharp.Runtime.JavaFile)pdf,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR)) }))) {
+    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(pdf, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR))))) {
       global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
         pdf), " failed or is not identical to expected rendering in "),
@@ -376,9 +350,7 @@ public class TestFontEmbedding {
             global::DripSharp.Runtime.JavaCompat.CloseResource(cs, __dripsharpPrimary_326_38_0);
           }
         }
-        global::DripSharp.Runtime.JavaFileBridge.Call(doc, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)pdf });
+        doc.Save(pdf);
       } catch (global::System.Exception __dripsharpCaught_315_25_0) {
         __dripsharpPrimary_315_25_0 = __dripsharpCaught_315_25_0;
         throw;
@@ -386,13 +358,9 @@ public class TestFontEmbedding {
         global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_315_25_0);
       }
     }
-    if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
-      "DoTestFile", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(string) }, new object[] { (global::DripSharp.Runtime.JavaFile)pdf,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR)) }))) {
+    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(pdf, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR))))) {
       global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
         pdf), " failed or is not identical to expected rendering in "),
@@ -454,9 +422,7 @@ public class TestFontEmbedding {
               __dripsharpPrimary_374_38_0);
           }
         }
-        global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)pdf });
+        document.Save(pdf);
       } catch (global::System.Exception __dripsharpCaught_367_25_0) {
         __dripsharpPrimary_367_25_0 = __dripsharpCaught_367_25_0;
         throw;
@@ -464,13 +430,9 @@ public class TestFontEmbedding {
         global::DripSharp.Runtime.JavaCompat.CloseResource(document, __dripsharpPrimary_367_25_0);
       }
     }
-    if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
-      "DoTestFile", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(string) }, new object[] { (global::DripSharp.Runtime.JavaFile)pdf,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR)) }))) {
+    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(pdf, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR))))) {
       global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
         pdf), " failed or is not identical to expected rendering in "),
@@ -505,12 +467,7 @@ public class TestFontEmbedding {
           "target/fonts/ipag00303"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "ipag.ttf"));
         global::DripSharp.PdfCarton.PdModel.Font.PDType0Font font
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Font.PDType0Font>(typeof(global::DripSharp.PdfCarton.PdModel.Font.PDType0Font),
-          "Load",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)document,
-            (global::DripSharp.Runtime.JavaFile)ipafont }); {
+          = global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.Load(document, ipafont); {
           global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
             = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document, page);
           global::System.Exception __dripsharpPrimary_432_38_0 = null!;
@@ -532,9 +489,7 @@ public class TestFontEmbedding {
         file
           = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-4302-test.pdf"));
-        global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        document.Save(file);
       } catch (global::System.Exception __dripsharpCaught_426_25_0) {
         __dripsharpPrimary_426_25_0 = __dripsharpCaught_426_25_0;
         throw;
@@ -554,8 +509,8 @@ public class TestFontEmbedding {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.GetNotoCjk()));
       global::System.Exception __dripsharpPrimary_464_27_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmap = ttf.GetUnicodeCmapLookup();
-        int numGlyphs = ttf.GetMaximumProfile().GetNumGlyphs();
+        global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmap = ttf.UnicodeCmapLookup;
+        int numGlyphs = ttf.MaximumProfile.NumGlyphs;
         bool cjkPair = false;
         for (int gid = 1; ((gid <= numGlyphs) && !cjkPair); gid++) {
           global::System.Collections.Generic.IList<int> codes = cmap.GetCharCodes(gid);
@@ -605,7 +560,7 @@ public class TestFontEmbedding {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.GetNotoCjk()));
       global::System.Exception __dripsharpPrimary_525_27_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmap = ttf.GetUnicodeCmapLookup();
+        global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup cmap = ttf.UnicodeCmapLookup;
         int gid = cmap.GetGlyphId(ideograph);
         global::DripSharp.Testing.JavaAssertions.True(((gid > 0) && (gid
           == cmap.GetGlyphId(radical))),
@@ -665,9 +620,7 @@ public class TestFontEmbedding {
             global::DripSharp.Runtime.JavaCompat.CloseResource(stream, __dripsharpPrimary_552_38_0);
           }
         }
-        global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        document.Save(file);
       } catch (global::System.Exception __dripsharpCaught_547_25_0) {
         __dripsharpPrimary_547_25_0 = __dripsharpCaught_547_25_0;
         throw;
@@ -717,9 +670,7 @@ public class TestFontEmbedding {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("CIDFontType2",
           (useSubset ? "-useSubset" : "")), ".pdf")));
-        global::DripSharp.Runtime.JavaFileBridge.Call(document, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        document.Save(file);
       } catch (global::System.Exception __dripsharpCaught_569_25_0) {
         __dripsharpPrimary_569_25_0 = __dripsharpCaught_569_25_0;
         throw;
@@ -734,9 +685,7 @@ public class TestFontEmbedding {
 
   private string GetUnicodeText(global::DripSharp.Runtime.JavaFile file) { {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
       global::System.Exception __dripsharpPrimary_596_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
@@ -803,7 +752,7 @@ public class TestFontEmbedding {
       try {
         global::DripSharp.PdfCarton.PdModel.PDPage page__634_20 = document__632_25.GetPage(0);
         global::DripSharp.PdfCarton.PdModel.Font.PDFont font__635_20
-          = page__634_20.GetResources().GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          = page__634_20.Resources.GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "F1"))); {
           global::DripSharp.PdfCarton.PdModel.PDPageContentStream stream__636_38
             = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(document__632_25,
@@ -902,30 +851,30 @@ public class TestFontEmbedding {
           = global::DripSharp.Testing.JavaMockito.Mock<global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont>();
         global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable mockOS2
           = global::DripSharp.Testing.JavaMockito.Mock<global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable>();
-        global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows()).WillReturn(mockOS2);
+        global::DripSharp.Testing.JavaMockito.Given(mockTtf.OS2Windows).WillReturn(mockOS2);
         bool embeddingIsPermitted;
-        global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(0);
+        global::DripSharp.Testing.JavaMockito.Given(mockTtf.OS2Windows.FsType).WillReturn(0);
         embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
-        global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(2);
+        global::DripSharp.Testing.JavaMockito.Given(mockTtf.OS2Windows.FsType).WillReturn(2);
         embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.False(embeddingIsPermitted, null);
-        global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(4);
+        global::DripSharp.Testing.JavaMockito.Given(mockTtf.OS2Windows.FsType).WillReturn(4);
         embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
-        global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(6);
+        global::DripSharp.Testing.JavaMockito.Given(mockTtf.OS2Windows.FsType).WillReturn(6);
         embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
-        global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(8);
+        global::DripSharp.Testing.JavaMockito.Given(mockTtf.OS2Windows.FsType).WillReturn(8);
         embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
-        global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(10);
+        global::DripSharp.Testing.JavaMockito.Given(mockTtf.OS2Windows.FsType).WillReturn(10);
         embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
-        global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(12);
+        global::DripSharp.Testing.JavaMockito.Given(mockTtf.OS2Windows.FsType).WillReturn(12);
         embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
-        global::DripSharp.Testing.JavaMockito.Given(mockTtf.GetOS2Windows().GetFsType()).WillReturn(14);
+        global::DripSharp.Testing.JavaMockito.Given(mockTtf.OS2Windows.FsType).WillReturn(14);
         embeddingIsPermitted = tester.IsEmbeddingPermitted(mockTtf);
         global::DripSharp.Testing.JavaAssertions.True(embeddingIsPermitted, null);
       } catch (global::System.Exception __dripsharpCaught_686_25_0) {
@@ -955,12 +904,7 @@ public class TestFontEmbedding {
           "target/fonts/ipag00303"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "ipag.ttf"));
         global::DripSharp.PdfCarton.PdModel.Font.PDFont font
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Font.PDType0Font>(typeof(global::DripSharp.PdfCarton.PdModel.Font.PDType0Font),
-          "Load",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)doc__779_25,
-            (global::DripSharp.Runtime.JavaFile)ipafont }); {
+          = global::DripSharp.PdfCarton.PdModel.Font.PDType0Font.Load(doc__779_25, ipafont); {
           global::DripSharp.PdfCarton.PdModel.PDPageContentStream contents
             = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream(doc__779_25, page);
           global::System.Exception __dripsharpPrimary_785_38_0 = null!;
@@ -981,9 +925,7 @@ public class TestFontEmbedding {
         }
         baos = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
         doc__779_25.Save(baos);
-        global::DripSharp.Runtime.JavaFileBridge.Call(doc__779_25, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)pdf });
+        doc__779_25.Save(pdf);
       } catch (global::System.Exception __dripsharpCaught_779_25_0) {
         __dripsharpPrimary_779_25_0 = __dripsharpCaught_779_25_0;
         throw;
@@ -1009,13 +951,9 @@ public class TestFontEmbedding {
           __dripsharpPrimary_798_25_0);
       }
     }
-    if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
-      "DoTestFile", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(string) }, new object[] { (global::DripSharp.Runtime.JavaFile)pdf,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR)) }))) {
+    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(pdf, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Font.TestFontEmbedding.OUT_DIR))))) {
       global::DripSharp.PdfCarton.Tests.Support.ErrorStream.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
         pdf), " failed or is not identical to expected rendering in "),
@@ -1168,9 +1106,9 @@ public class TestFontEmbedding {
         global::DripSharp.Testing.JavaAssertions.Equal(7, extractedText.Length, null);
         global::DripSharp.Testing.JavaAssertions.Equal('\u200C', extractedText[3], null);
         global::DripSharp.PdfCarton.PdModel.PDPage page__898_20 = document__888_25.GetPage(0);
-        global::DripSharp.PdfCarton.PdModel.PDResources resources = page__898_20.GetResources();
+        global::DripSharp.PdfCarton.PdModel.PDResources resources = page__898_20.Resources;
         global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.Cos.COSName> fontNames
-          = resources.GetFontNames();
+          = resources.FontNames;
         global::DripSharp.PdfCarton.Cos.COSName fontName
           = global::DripSharp.Runtime.JavaCompat.Iterator(fontNames).Next()!;
         global::DripSharp.PdfCarton.PdModel.Font.PDType0Font font__902_25
@@ -1183,7 +1121,7 @@ public class TestFontEmbedding {
           font__902_25.GetWidthFromFont(code), null);
         global::DripSharp.Testing.JavaAssertions.True(font__902_25.GetPath(code).Bounds.IsEmpty,
           null);
-        global::DripSharp.Testing.JavaAssertions.False(font__902_25.IsDamaged(), null);
+        global::DripSharp.Testing.JavaAssertions.False(font__902_25.IsDamaged, null);
       } catch (global::System.Exception __dripsharpCaught_888_25_0) {
         __dripsharpPrimary_888_25_0 = __dripsharpCaught_888_25_0;
         throw;

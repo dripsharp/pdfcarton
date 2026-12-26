@@ -11,18 +11,16 @@ namespace DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline;
 public sealed class PDDocumentOutline
 : global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineNode {
   public PDDocumentOutline() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
-      global::DripSharp.PdfCarton.Cos.COSName.Outlines.GetName());
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
+      global::DripSharp.PdfCarton.Cos.COSName.Outlines.Value);
   }
 
   public PDDocumentOutline(global::DripSharp.PdfCarton.Cos.COSDictionary dic) : base(dic) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
-      global::DripSharp.PdfCarton.Cos.COSName.Outlines.GetName());
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
+      global::DripSharp.PdfCarton.Cos.COSName.Outlines.Value);
   }
 
-  public override bool IsNodeOpen() {
-    return true;
-  }
+  public override bool IsNodeOpen => true;
 
   public override void OpenNode() {}
 

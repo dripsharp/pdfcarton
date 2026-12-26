@@ -17,28 +17,24 @@ public class PDAppearanceEntry : global::DripSharp.PdfCarton.PdModel.Common.COSO
     this.entry = entry;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.entry;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.entry;
 
-  public virtual bool IsSubDictionary() {
-    return !((this.entry is global::DripSharp.PdfCarton.Cos.COSStream));
-  }
+  public virtual bool IsSubDictionary => !((this.entry is global::DripSharp.PdfCarton.Cos.COSStream));
 
-  public virtual bool IsStream() {
-    return (this.entry is global::DripSharp.PdfCarton.Cos.COSStream);
-  }
+  public virtual bool IsStream => (this.entry is global::DripSharp.PdfCarton.Cos.COSStream);
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream GetAppearanceStream() {
-    if (!(this.IsStream())) {
-      throw new global::System.InvalidOperationException("This entry is not an appearance stream");
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream AppearanceStream {
+    get {
+      if (!(this.IsStream)) {
+        throw new global::System.InvalidOperationException("This entry is not an appearance stream");
+      }
+      return new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream((global::DripSharp.PdfCarton.Cos.COSStream)(this.entry!));
     }
-    return new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream((global::DripSharp.PdfCarton.Cos.COSStream)(this.entry!));
   }
 
   public virtual global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSName,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream> GetSubDictionary() {
-    if (!(this.IsSubDictionary())) {
+    if (!(this.IsSubDictionary)) {
       throw new global::System.InvalidOperationException("This entry is not an appearance subdictionary");
     }
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.entry;
@@ -57,6 +53,5 @@ public class PDAppearanceEntry : global::DripSharp.PdfCarton.PdModel.Common.COSO
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream>(map, dict);
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

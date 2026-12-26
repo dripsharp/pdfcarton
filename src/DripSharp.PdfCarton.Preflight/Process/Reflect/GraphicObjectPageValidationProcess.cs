@@ -11,25 +11,25 @@ namespace DripSharp.PdfCarton.Preflight.Process.Reflect;
 public class GraphicObjectPageValidationProcess
 : global::DripSharp.PdfCarton.Preflight.Process.AbstractProcess {
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
-    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.GetValidationPath();
+    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.ValidationPath;
     global::DripSharp.PdfCarton.Preflight.XObject.XObjectValidator validator = default!;
-    if ((!(vPath.IsEmpty())
+    if ((!(vPath.IsEmpty)
       && vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)))) {
       validator = new global::DripSharp.PdfCarton.Preflight.XObject.XObjImageValidator(context,
         (global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)(vPath.Peek()!));
     } else {
-      if ((!(vPath.IsEmpty())
+      if ((!(vPath.IsEmpty)
         && vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)))) {
         validator = new global::DripSharp.PdfCarton.Preflight.XObject.XObjFormValidator(context,
           (global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)(vPath.Peek()!));
       } else {
-        if ((!(vPath.IsEmpty())
+        if ((!(vPath.IsEmpty)
           && vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.PDPostScriptXObject)))) {
           validator
             = new global::DripSharp.PdfCarton.Preflight.XObject.XObjPostscriptValidator(context,
             (global::DripSharp.PdfCarton.PdModel.Graphics.PDPostScriptXObject)(vPath.Peek()!));
         } else {
-          if ((!(vPath.IsEmpty())
+          if ((!(vPath.IsEmpty)
             && vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.Cos.COSStream)))) {
             context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicXobjectInvalidType,
               "Invalid XObject subtype"));

@@ -16,7 +16,7 @@ public class PDAnnotationSound
     = null!;
 
   public PDAnnotationSound() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSound.SubType);
   }
 

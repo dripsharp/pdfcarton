@@ -10,7 +10,7 @@ public class PlainTextTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "CR\rCR"));
     global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.GetParagraphs()), null);
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.Paragraphs), null);
   }
 
   internal virtual void CharacterLF() {
@@ -18,7 +18,7 @@ public class PlainTextTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "LF\nLF"));
     global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.GetParagraphs()), null);
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.Paragraphs), null);
   }
 
   internal virtual void CharacterCRLF() {
@@ -26,7 +26,7 @@ public class PlainTextTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "CRLF\r\nCRLF"));
     global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.GetParagraphs()), null);
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.Paragraphs), null);
   }
 
   internal virtual void CharacterLFCR() {
@@ -34,7 +34,7 @@ public class PlainTextTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "LFCR\n\rLFCR"));
     global::DripSharp.Testing.JavaAssertions.Equal(3,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.GetParagraphs()), null);
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.Paragraphs), null);
   }
 
   internal virtual void CharacterUnicodeLinebreak() {
@@ -42,7 +42,7 @@ public class PlainTextTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "linebreak\u2028linebreak"));
     global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.GetParagraphs()), null);
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.Paragraphs), null);
   }
 
   internal virtual void CharacterUnicodeParagraphbreak() {
@@ -50,7 +50,7 @@ public class PlainTextTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PlainText(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "paragraphbreak\u2029paragraphbreak"));
     global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.GetParagraphs()), null);
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(text.Paragraphs), null);
   }
 
   [Xunit.Fact]

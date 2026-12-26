@@ -34,8 +34,8 @@ public sealed class FilterHelper {
   public static void IsAuthorizedFilter(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
     string filter) {
     global::DripSharp.PdfCarton.Preflight.PreflightDocument preflightDocument
-      = context.GetDocument();
-    switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(preflightDocument.GetSpecification())) {
+      = context.Document;
+    switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(preflightDocument.Specification)) {
       case 1:
         global::DripSharp.PdfCarton.Preflight.Utils.FilterHelper.IsAuthorizedFilterInPDFA(context,
           filter);

@@ -24,20 +24,20 @@ public class PDFieldTest {
   }
 
   internal virtual void TestPartialName() {
-    global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetPartialName(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.textField.PartialName, null);
     string testName = "testField";
-    this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      testName));
-    global::DripSharp.Testing.JavaAssertions.Equal(testName, this.textField.GetPartialName(), null);
+    this.textField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      testName);
+    global::DripSharp.Testing.JavaAssertions.Equal(testName, this.textField.PartialName, null);
     string newName = "anotherField";
-    this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      newName));
-    global::DripSharp.Testing.JavaAssertions.Equal(newName, this.textField.GetPartialName(), null);
+    this.textField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      newName);
+    global::DripSharp.Testing.JavaAssertions.Equal(newName, this.textField.PartialName, null);
   }
 
   internal virtual void TestSetPartialNameNull() {
     global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
-      => this.textField.SetPartialName((string)default!),
+      => this.textField.PartialName = (string)default!,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Setting partial name to null should not throw an exception"));
   }
@@ -46,145 +46,145 @@ public class PDFieldTest {
     string nameWithPeriod = "test.field";
     global::System.ArgumentException exception
       = global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
-      => this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      nameWithPeriod)), null);
+      => this.textField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      nameWithPeriod), null);
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.StringContains(global::DripSharp.Runtime.JavaCompat.ExceptionMessage(exception),
       "period character"), null);
   }
 
   internal virtual void TestFullyQualifiedName() {
-    this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "childField"));
-    string fullyQualifiedName = this.textField.GetFullyQualifiedName();
+    this.textField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "childField");
+    string fullyQualifiedName = this.textField.FullyQualifiedName;
     global::DripSharp.Testing.JavaAssertions.Equal("childField", fullyQualifiedName, null);
   }
 
   internal virtual void TestFullyQualifiedNameNullPartialName() {
-    string fullyQualifiedName = this.textField.GetFullyQualifiedName();
+    string fullyQualifiedName = this.textField.FullyQualifiedName;
     global::DripSharp.Testing.JavaAssertions.Null(fullyQualifiedName, null);
   }
 
   internal virtual void TestFullyQualifiedNameWithParent() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField parentField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField(this.acroForm);
-    parentField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "parentField"));
+    parentField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "parentField");
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField childField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm,
       new global::DripSharp.PdfCarton.Cos.COSDictionary(), parentField);
-    childField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "childField"));
-    string fullyQualifiedName = childField.GetFullyQualifiedName();
+    childField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "childField");
+    string fullyQualifiedName = childField.FullyQualifiedName;
     global::DripSharp.Testing.JavaAssertions.Equal("parentField.childField", fullyQualifiedName,
       null);
   }
 
   internal virtual void TestAlternateFieldName() {
-    global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetAlternateFieldName(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.textField.AlternateFieldName, null);
     string alternateName = "Alternate Name For Field";
-    this.textField.SetAlternateFieldName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      alternateName));
+    this.textField.AlternateFieldName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      alternateName);
     global::DripSharp.Testing.JavaAssertions.Equal(alternateName,
-      this.textField.GetAlternateFieldName(), null);
+      this.textField.AlternateFieldName, null);
     string newAlternateName = "New Alternate Name";
-    this.textField.SetAlternateFieldName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      newAlternateName));
+    this.textField.AlternateFieldName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      newAlternateName);
     global::DripSharp.Testing.JavaAssertions.Equal(newAlternateName,
-      this.textField.GetAlternateFieldName(), null);
+      this.textField.AlternateFieldName, null);
   }
 
   internal virtual void TestMappingName() {
-    global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetMappingName(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.textField.MappingName, null);
     string mappingName = "mappingName";
-    this.textField.SetMappingName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      mappingName));
-    global::DripSharp.Testing.JavaAssertions.Equal(mappingName, this.textField.GetMappingName(),
+    this.textField.MappingName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      mappingName);
+    global::DripSharp.Testing.JavaAssertions.Equal(mappingName, this.textField.MappingName,
       null);
     string newMappingName = "newMappingName";
-    this.textField.SetMappingName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      newMappingName));
-    global::DripSharp.Testing.JavaAssertions.Equal(newMappingName, this.textField.GetMappingName(),
+    this.textField.MappingName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      newMappingName);
+    global::DripSharp.Testing.JavaAssertions.Equal(newMappingName, this.textField.MappingName,
       null);
   }
 
   internal virtual void TestReadOnlyFlag() {
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsReadOnly(), null);
-    this.textField.SetReadOnly(true);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsReadOnly(), null);
-    this.textField.SetReadOnly(false);
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsReadOnly(), null);
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsReadOnly, null);
+    this.textField.IsReadOnly = true;
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsReadOnly, null);
+    this.textField.IsReadOnly = false;
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsReadOnly, null);
   }
 
   internal virtual void TestRequiredFlag() {
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsRequired(), null);
-    this.textField.SetRequired(true);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired(), null);
-    this.textField.SetRequired(false);
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsRequired(), null);
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsRequired, null);
+    this.textField.IsRequired = true;
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired, null);
+    this.textField.IsRequired = false;
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsRequired, null);
   }
 
   internal virtual void TestNoExportFlag() {
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport(), null);
-    this.textField.SetNoExport(true);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsNoExport(), null);
-    this.textField.SetNoExport(false);
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport(), null);
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport, null);
+    this.textField.IsNoExport = true;
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsNoExport, null);
+    this.textField.IsNoExport = false;
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport, null);
   }
 
   internal virtual void TestMultipleFlagsIndependently() {
-    this.textField.SetReadOnly(true);
-    this.textField.SetRequired(true);
-    this.textField.SetNoExport(false);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsReadOnly(), null);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired(), null);
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport(), null);
-    this.textField.SetReadOnly(false);
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsReadOnly(), null);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired(), null);
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport(), null);
+    this.textField.IsReadOnly = true;
+    this.textField.IsRequired = true;
+    this.textField.IsNoExport = false;
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsReadOnly, null);
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired, null);
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport, null);
+    this.textField.IsReadOnly = false;
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsReadOnly, null);
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired, null);
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport, null);
   }
 
   internal virtual void TestSetFieldFlagsZeroAndClearing() {
-    this.textField.SetReadOnly(true);
-    this.textField.SetRequired(true);
-    this.textField.SetNoExport(true);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsReadOnly(), null);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired(), null);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsNoExport(), null);
-    this.textField.SetFieldFlags(0);
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsReadOnly(), null);
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsRequired(), null);
-    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, this.textField.GetFieldFlags(), null);
+    this.textField.IsReadOnly = true;
+    this.textField.IsRequired = true;
+    this.textField.IsNoExport = true;
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsReadOnly, null);
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired, null);
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsNoExport, null);
+    this.textField.FieldFlags = 0;
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsReadOnly, null);
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsRequired, null);
+    global::DripSharp.Testing.JavaAssertions.False(this.textField.IsNoExport, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, this.textField.FieldFlags, null);
   }
 
   internal virtual void TestGetFieldType() {
-    string fieldType = this.textField.GetFieldType();
+    string fieldType = this.textField.FieldType;
     global::DripSharp.Testing.JavaAssertions.NotNull(fieldType, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Tx", fieldType, null);
   }
 
   internal virtual void TestSetValueAndGetValueAsString() {
-    global::DripSharp.Testing.JavaAssertions.Equal("", this.textField.GetValueAsString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("", this.textField.ValueAsString, null);
   }
 
   internal virtual void TestGetWidgets() {
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.GetWidgets(), null);
-    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.textField.GetWidgets())
+    global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.Widgets, null);
+    global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.textField.Widgets)
       >= 0), null);
   }
 
   internal virtual void TestGetActionsNonNull() {
-    global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetActions(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.textField.Actions, null);
     global::DripSharp.PdfCarton.Cos.COSDictionary aaDict
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    this.textField.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Aa, aaDict);
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.GetActions(), null);
+    this.textField.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Aa, aaDict);
+    global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.Actions, null);
   }
 
   internal virtual void TestToStringWithValue() {
-    this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "fieldWithValue"));
+    this.textField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "fieldWithValue");
     string stringRepresentation = this.textField.ToString();
     global::DripSharp.Testing.JavaAssertions.NotNull(stringRepresentation, null);
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.StringContains(stringRepresentation,
@@ -194,24 +194,24 @@ public class PDFieldTest {
   }
 
   internal virtual void TestGetAcroForm() {
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.GetAcroForm(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.acroForm, this.textField.GetAcroForm(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.AcroForm, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.acroForm, this.textField.AcroForm,
       null);
   }
 
   internal virtual void TestGetParent() {
-    global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetParent(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.textField.Parent, null);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField parent
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField(this.acroForm);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField childField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm,
       new global::DripSharp.PdfCarton.Cos.COSDictionary(), parent);
-    global::DripSharp.Testing.JavaAssertions.Equal(parent, childField.GetParent(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(parent, childField.Parent, null);
   }
 
   internal virtual void TestGetCOSObject() {
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.GetCOSObject(), null);
-    global::DripSharp.Testing.JavaAssertions.True((this.textField.GetCOSObject() is global::DripSharp.PdfCarton.Cos.COSDictionary),
+    global::DripSharp.Testing.JavaAssertions.NotNull(this.textField.COSObject, null);
+    global::DripSharp.Testing.JavaAssertions.True((this.textField.COSObject is global::DripSharp.PdfCarton.Cos.COSDictionary),
       null);
   }
 
@@ -220,15 +220,15 @@ public class PDFieldTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field2
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
-    field1.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "testField"));
+    field1.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "testField");
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field3
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm,
-      field1.GetCOSObject(),
+      field1.COSObject,
       (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField)default!);
     global::DripSharp.Testing.JavaAssertions.Equal(field1, field3, null);
-    field2.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "differentField"));
+    field2.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "differentField");
     global::DripSharp.Testing.JavaAssertions.NotEqual(field1, field2, null);
     global::DripSharp.Testing.JavaAssertions.Equal(field1, field1, null);
     global::DripSharp.Testing.JavaAssertions.NotNull(field1, null);
@@ -240,7 +240,7 @@ public class PDFieldTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm);
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField field2
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(this.acroForm,
-      field1.GetCOSObject(),
+      field1.COSObject,
       (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDNonTerminalField)default!);
     global::DripSharp.Testing.JavaAssertions.Equal(field1.GetHashCode(), field2.GetHashCode(),
       null);
@@ -250,8 +250,8 @@ public class PDFieldTest {
   }
 
   internal virtual void TestToString() {
-    this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "myField"));
+    this.textField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "myField");
     string stringRepresentation = this.textField.ToString();
     global::DripSharp.Testing.JavaAssertions.NotNull(stringRepresentation, null);
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.StringContains(stringRepresentation,
@@ -261,26 +261,26 @@ public class PDFieldTest {
   }
 
   internal virtual void TestGetActions() {
-    global::DripSharp.Testing.JavaAssertions.Null(this.textField.GetActions(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.textField.Actions, null);
   }
 
   internal virtual void TestMultiplePropertiesTogether() {
-    this.textField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "complexField"));
-    this.textField.SetAlternateFieldName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "Complex Field"));
-    this.textField.SetMappingName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "complex_field"));
-    this.textField.SetReadOnly(true);
-    this.textField.SetRequired(true);
-    global::DripSharp.Testing.JavaAssertions.Equal("complexField", this.textField.GetPartialName(),
+    this.textField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "complexField");
+    this.textField.AlternateFieldName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "Complex Field");
+    this.textField.MappingName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "complex_field");
+    this.textField.IsReadOnly = true;
+    this.textField.IsRequired = true;
+    global::DripSharp.Testing.JavaAssertions.Equal("complexField", this.textField.PartialName,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal("Complex Field",
-      this.textField.GetAlternateFieldName(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("complex_field", this.textField.GetMappingName(),
+      this.textField.AlternateFieldName, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("complex_field", this.textField.MappingName,
       null);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsReadOnly(), null);
-    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired(), null);
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsReadOnly, null);
+    global::DripSharp.Testing.JavaAssertions.True(this.textField.IsRequired, null);
   }
 
   [Xunit.Fact]

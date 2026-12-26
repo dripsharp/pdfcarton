@@ -20,17 +20,12 @@ public class PDSimpleFileSpecification
     this.file = fileName;
   }
 
-  public override string GetFile() {
-    return this.file.GetString();
+  public override string File {
+    get => this.file.String;
+    set => this.file = new global::DripSharp.PdfCarton.Cos.COSString(value);
   }
 
-  public override void SetFile(string fileName) {
-    this.file = new global::DripSharp.PdfCarton.Cos.COSString(fileName);
-  }
-
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.file;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.file;
 
   static PDSimpleFileSpecification() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification).TypeHandle);

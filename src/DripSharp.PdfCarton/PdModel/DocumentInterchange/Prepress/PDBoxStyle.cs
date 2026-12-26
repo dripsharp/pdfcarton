@@ -23,22 +23,22 @@ public class PDBoxStyle : global::DripSharp.PdfCarton.PdModel.Common.COSObjectab
     this.dictionary = dic;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetGuidelineColor() {
-    global::DripSharp.PdfCarton.Cos.COSArray colorValues
-      = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.C);
-    if ((colorValues == default!)) {
-      colorValues = new global::DripSharp.PdfCarton.Cos.COSArray();
-      colorValues.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
-      colorValues.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
-      colorValues.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
-      this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.C, colorValues);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GuidelineColor {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray colorValues
+        = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.C);
+      if ((colorValues == default!)) {
+        colorValues = new global::DripSharp.PdfCarton.Cos.COSArray();
+        colorValues.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
+        colorValues.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
+        colorValues.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
+        this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.C, colorValues);
+      }
+      return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(colorValues.ToFloatArray(),
+        global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance);
     }
-    return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(colorValues.ToFloatArray(),
-      global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance);
   }
 
   public virtual void SetGuideLineColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
@@ -49,35 +49,31 @@ public class PDBoxStyle : global::DripSharp.PdfCarton.PdModel.Common.COSObjectab
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.C, values!);
   }
 
-  public virtual float GetGuidelineWidth() {
-    return this.dictionary.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.W, (float)(1));
+  public virtual float GuidelineWidth {
+    get => this.dictionary.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.W, (float)(1));
+    set => this.dictionary.SetFloat(global::DripSharp.PdfCarton.Cos.COSName.W, value);
   }
 
-  public virtual void SetGuidelineWidth(float width) {
-    this.dictionary.SetFloat(global::DripSharp.PdfCarton.Cos.COSName.W, width);
+  public virtual string GuidelineStyle {
+    get => this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.S,
+        global::DripSharp.PdfCarton.PdModel.DocumentInterchange.Prepress.PDBoxStyle.GuidelineStyleSolid);
+    set => this.dictionary.SetName(global::DripSharp.PdfCarton.Cos.COSName.S, value);
   }
 
-  public virtual string GetGuidelineStyle() {
-    return this.dictionary.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.S,
-      global::DripSharp.PdfCarton.PdModel.DocumentInterchange.Prepress.PDBoxStyle.GuidelineStyleSolid);
-  }
-
-  public virtual void SetGuidelineStyle(string style) {
-    this.dictionary.SetName(global::DripSharp.PdfCarton.Cos.COSName.S, style);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern GetLineDashPattern() {
-    global::DripSharp.PdfCarton.Cos.COSArray d
-      = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.D);
-    if ((d == default!)) {
-      d = new global::DripSharp.PdfCarton.Cos.COSArray();
-      d.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Three);
-      this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, d);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern LineDashPattern {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray d
+        = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.D);
+      if ((d == default!)) {
+        d = new global::DripSharp.PdfCarton.Cos.COSArray();
+        d.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Three);
+        this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, d);
+      }
+      global::DripSharp.PdfCarton.Cos.COSArray lineArray
+        = new global::DripSharp.PdfCarton.Cos.COSArray();
+      lineArray.Add(d);
+      return new global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern(lineArray, 0);
     }
-    global::DripSharp.PdfCarton.Cos.COSArray lineArray
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    lineArray.Add(d);
-    return new global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern(lineArray, 0);
   }
 
   public virtual void SetLineDashPattern(global::DripSharp.PdfCarton.Cos.COSArray dashArray) {
@@ -88,6 +84,5 @@ public class PDBoxStyle : global::DripSharp.PdfCarton.PdModel.Common.COSObjectab
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, array!);
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

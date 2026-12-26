@@ -28,7 +28,7 @@ public class FDFAnnotationSquare : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAn
       int colorValue
         = global::DripSharp.Runtime.JavaCompat.ParseInt(global::DripSharp.Runtime.JavaCompat.StringSubstring(color,
         1, 7), 16);
-      this.SetInteriorColor(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ColorFromRgb(colorValue));
+      this.InteriorColor = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ColorFromRgb(colorValue);
     }
     this.InitFringe(element);
   }
@@ -39,34 +39,32 @@ public class FDFAnnotationSquare : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAn
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
         = this.CreateRectangleFromAttributes(fringe,
         "Error: wrong amount of numbers in attribute 'fringe'");
-      this.SetFringe(rect);
+      this.Fringe = rect;
     }
   }
 
-  public void SetInteriorColor(global::DripSharp.PdfCarton.Drawing.RgbColor color) {
-    global::DripSharp.PdfCarton.Cos.COSArray array = default!;
-    if ((color != default!)) {
-      float[] colors = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgbColorComponents(color,
-        (float[])default!);
-      array = new global::DripSharp.PdfCarton.Cos.COSArray();
-      array!.SetFloatArray(colors);
+  public virtual global::DripSharp.PdfCarton.Drawing.RgbColor InteriorColor {
+    get => this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
+    set {
+      global::DripSharp.PdfCarton.Cos.COSArray array = default!;
+      if ((value != default!)) {
+        float[] colors = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgbColorComponents(value,
+          (float[])default!);
+        array = new global::DripSharp.PdfCarton.Cos.COSArray();
+        array!.SetFloatArray(colors);
+      }
+      base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ic, array!);
     }
-    base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ic, array!);
   }
 
-  public virtual global::DripSharp.PdfCarton.Drawing.RgbColor GetInteriorColor() {
-    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
-  }
-
-  public void SetFringe(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle fringe) {
-    base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, fringe);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetFringe() {
-    global::DripSharp.PdfCarton.Cos.COSArray rd
-      = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
-    return ((rd != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(rd)
-      : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle Fringe {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray rd
+        = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
+      return ((rd != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(rd)
+        : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
+    }
+    set => base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, value);
   }
 
   static FDFAnnotationSquare() {

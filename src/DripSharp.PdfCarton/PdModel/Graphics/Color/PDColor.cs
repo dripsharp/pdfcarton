@@ -59,10 +59,10 @@ public sealed class PDColor {
     this.components = global::DripSharp.Runtime.JavaCompat.Clone(components);
     this.patternName = default!;
     this.colorSpace = colorSpace;
-    if (((colorSpace != default!) && (colorSpace.GetNumberOfComponents() != components.Length))) {
+    if (((colorSpace != default!) && (colorSpace.NumberOfComponents != components.Length))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Colorspace component count ",
-        colorSpace.GetNumberOfComponents()), " doesn't match components length "),
+        colorSpace.NumberOfComponents), " doesn't match components length "),
         components.Length)));
     }
   }
@@ -81,31 +81,29 @@ public sealed class PDColor {
     this.colorSpace = colorSpace;
     if ((colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace ucs
-        = ((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)(colorSpace!)).GetUnderlyingColorSpace();
-      if (((ucs != default!) && (ucs.GetNumberOfComponents() != components.Length))) {
+        = ((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)(colorSpace!)).UnderlyingColorSpace;
+      if (((ucs != default!) && (ucs.NumberOfComponents != components.Length))) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Pattern colorspace component count ",
-          ucs.GetNumberOfComponents()), " doesn't match components length "), components.Length)));
+          ucs.NumberOfComponents), " doesn't match components length "), components.Length)));
       }
     }
   }
 
-  public float[] GetComponents() {
-    if (((this.colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)
-      || (this.colorSpace == default!))) {
-      return global::DripSharp.Runtime.JavaCompat.Clone(this.components);
+  public float[] Components {
+    get {
+      if (((this.colorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern)
+        || (this.colorSpace == default!))) {
+        return global::DripSharp.Runtime.JavaCompat.Clone(this.components);
+      }
+      return global::DripSharp.Runtime.JavaCompat.CopyOf<float>(this.components,
+        this.colorSpace.NumberOfComponents);
     }
-    return global::DripSharp.Runtime.JavaCompat.CopyOf<float>(this.components,
-      this.colorSpace.GetNumberOfComponents());
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSName GetPatternName() {
-    return this.patternName;
-  }
+  public global::DripSharp.PdfCarton.Cos.COSName PatternName => this.patternName;
 
-  public bool IsPattern() {
-    return (this.patternName != default!);
-  }
+  public bool IsPattern => (this.patternName != default!);
 
   public int ToRGB() {
     float[] floats = this.colorSpace.ToRGB(this.components);
@@ -127,9 +125,7 @@ public sealed class PDColor {
     return array;
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetColorSpace() {
-    return this.colorSpace;
-  }
+  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace ColorSpace => this.colorSpace;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("PDColor{components=",

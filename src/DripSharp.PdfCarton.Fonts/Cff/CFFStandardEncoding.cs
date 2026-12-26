@@ -86,9 +86,7 @@ public sealed class CFFStandardEncoding : global::DripSharp.PdfCarton.Fonts.Cff.
     }
   }
 
-  public static global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding GetInstance() {
-    return global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding.INSTANCE;
-  }
+  public static global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding Instance => global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding.INSTANCE;
 
   private static readonly global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding INSTANCE;
 

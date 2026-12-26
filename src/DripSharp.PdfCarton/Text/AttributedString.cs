@@ -55,8 +55,7 @@ internal sealed class AttributedString
         attributes[attribute] = value;
     }
 
-    public AttributedCharacterIterator GetIterator() =>
-        new(text, attributes);
+    public AttributedCharacterIterator Iterator => new(text, attributes);
 }
 
 internal sealed class AttributedCharacterIterator

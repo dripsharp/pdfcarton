@@ -53,10 +53,10 @@ public class PDRectangle : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
 
   public PDRectangle(global::DripSharp.PdfCarton.Fonts.Util.BoundingBox box) {
     this.rectArray = new global::DripSharp.PdfCarton.Cos.COSArray();
-    this.rectArray.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(box.GetLowerLeftX()));
-    this.rectArray.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(box.GetLowerLeftY()));
-    this.rectArray.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(box.GetUpperRightX()));
-    this.rectArray.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(box.GetUpperRightY()));
+    this.rectArray.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(box.LowerLeftX));
+    this.rectArray.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(box.LowerLeftY));
+    this.rectArray.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(box.UpperRightX));
+    this.rectArray.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(box.UpperRightY));
   }
 
   public PDRectangle(global::DripSharp.PdfCarton.Cos.COSArray array) {
@@ -78,70 +78,52 @@ public class PDRectangle : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
   }
 
   public virtual bool Contains(float x, float y) {
-    float llx = this.GetLowerLeftX();
-    float urx = this.GetUpperRightX();
-    float lly = this.GetLowerLeftY();
-    float ury = this.GetUpperRightY();
+    float llx = this.LowerLeftX;
+    float urx = this.UpperRightX;
+    float lly = this.LowerLeftY;
+    float ury = this.UpperRightY;
     return ((((x >= llx) && (x <= urx)) && (y >= lly)) && (y <= ury));
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle CreateRetranslatedRectangle() {
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle retval
       = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle();
-    retval.SetUpperRightX(this.GetWidth());
-    retval.SetUpperRightY(this.GetHeight());
+    retval.UpperRightX = this.Width;
+    retval.UpperRightY = this.Height;
     return retval;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetCOSArray() {
-    return this.rectArray;
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray COSArray => this.rectArray;
+
+  public virtual float LowerLeftX {
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(0)!)).FloatValue();
+    set => this.rectArray.Set(0, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public virtual float GetLowerLeftX() {
-    return ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(0)!)).FloatValue();
+  public virtual float LowerLeftY {
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(1)!)).FloatValue();
+    set => this.rectArray.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public virtual void SetLowerLeftX(float value) {
-    this.rectArray.Set(0, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
+  public virtual float UpperRightX {
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(2)!)).FloatValue();
+    set => this.rectArray.Set(2, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public virtual float GetLowerLeftY() {
-    return ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(1)!)).FloatValue();
+  public virtual float UpperRightY {
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(3)!)).FloatValue();
+    set => this.rectArray.Set(3, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public virtual void SetLowerLeftY(float value) {
-    this.rectArray.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
-  }
+  public virtual float Width => (this.UpperRightX - this.LowerLeftX);
 
-  public virtual float GetUpperRightX() {
-    return ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(2)!)).FloatValue();
-  }
-
-  public virtual void SetUpperRightX(float value) {
-    this.rectArray.Set(2, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
-  }
-
-  public virtual float GetUpperRightY() {
-    return ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(3)!)).FloatValue();
-  }
-
-  public virtual void SetUpperRightY(float value) {
-    this.rectArray.Set(3, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
-  }
-
-  public virtual float GetWidth() {
-    return (this.GetUpperRightX() - this.GetLowerLeftX());
-  }
-
-  public virtual float GetHeight() {
-    return (this.GetUpperRightY() - this.GetLowerLeftY());
-  }
+  public virtual float Height => (this.UpperRightY - this.LowerLeftY);
 
   public virtual global::DripSharp.PdfCarton.Drawing.Path2D Transform(global::DripSharp.PdfCarton.Util.Matrix matrix) {
-    float x1 = this.GetLowerLeftX();
-    float y1 = this.GetLowerLeftY();
-    float x2 = this.GetUpperRightX();
-    float y2 = this.GetUpperRightY();
+    float x1 = this.LowerLeftX;
+    float y1 = this.LowerLeftY;
+    float x2 = this.UpperRightX;
+    float y2 = this.UpperRightY;
     global::DripSharp.PdfCarton.Drawing.Point2D p0 = matrix.TransformPoint(x1, y1);
     global::DripSharp.PdfCarton.Drawing.Point2D p1 = matrix.TransformPoint(x2, y1);
     global::DripSharp.PdfCarton.Drawing.Point2D p2 = matrix.TransformPoint(x2, y2);
@@ -156,15 +138,13 @@ public class PDRectangle : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
     return path;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.rectArray;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.rectArray;
 
   public virtual global::DripSharp.PdfCarton.Drawing.Path2D ToGeneralPath() {
-    float x1 = this.GetLowerLeftX();
-    float y1 = this.GetLowerLeftY();
-    float x2 = this.GetUpperRightX();
-    float y2 = this.GetUpperRightY();
+    float x1 = this.LowerLeftX;
+    float y1 = this.LowerLeftY;
+    float x2 = this.UpperRightX;
+    float y2 = this.UpperRightY;
     global::DripSharp.PdfCarton.Drawing.Path2D path
       = global::DripSharp.PdfCarton.Drawing.PathHelpers.CreatePath();
     global::DripSharp.PdfCarton.Drawing.PathHelpers.MoveTo(path, x1, y1);
@@ -177,8 +157,8 @@ public class PDRectangle : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("[",
-      this.GetLowerLeftX()), ","), this.GetLowerLeftY()), ","), this.GetUpperRightX()), ","),
-      this.GetUpperRightY()), "]");
+      this.LowerLeftX), ","), this.LowerLeftY), ","), this.UpperRightX), ","),
+      this.UpperRightY), "]");
   }
 
   static PDRectangle() {

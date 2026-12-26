@@ -37,10 +37,10 @@ public sealed class PdfConsumerTests
             using (var document = new PDDocument())
             {
                 document.AddPage(new PDPage());
-                var stream = document.GetDocument().CreateCOSStream();
+                var stream = document.Document.CreateCOSStream();
                 using (var output = stream.CreateOutputStream())
                     output.Write(payload);
-                document.GetDocumentCatalog().GetCOSObject()
+                document.DocumentCatalog.COSObject
                     .SetItem(COSName.GetPDFName("Payload"), stream);
                 using var file = File.Create(path);
                 document.Save(file);
@@ -64,7 +64,7 @@ public sealed class PdfConsumerTests
             Assert.True(allocated < 6 << 20, $"Load and save allocated {allocated} bytes for {length}.");
             using var reloaded = Loader.LoadPDF(new RandomAccessReadBuffer(
                 saved.ToArray()));
-            using var input = reloaded.GetDocumentCatalog().GetCOSObject()
+            using var input = reloaded.DocumentCatalog.COSObject
                 .GetCOSStream(COSName.GetPDFName("Payload")).CreateInputStream();
             var roundTrip = new MemoryStream();
             input.CopyTo(roundTrip);
@@ -86,16 +86,16 @@ public sealed class PdfConsumerTests
         {
             using (var document = new PDDocument())
             {
-                document.GetDocumentInformation().SetTitle("Product checkout");
+                document.DocumentInformation.Title = "Product checkout";
                 document.AddPage(new PDPage(PDRectangle.A4));
                 document.Save(file);
             }
 
             using var reopened = Loader.LoadPDF(new FileInfo(file));
-            Assert.Equal(1, reopened.GetNumberOfPages());
+            Assert.Equal(1, reopened.NumberOfPages);
             Assert.Equal(
                 "Product checkout",
-                reopened.GetDocumentInformation().GetTitle());
+                reopened.DocumentInformation.Title);
             Assert.True(new FileInfo(file).Length > 0);
         }
         finally
@@ -115,8 +115,8 @@ public sealed class PdfConsumerTests
         var pdf = IccRenderFixtures.ImagePdf(width, height, document =>
         {
             var image = JPEGFactory.CreateFromByteArray(document, IccRenderFixtures.Signed(jpeg));
-            image.SetColorSpace(IccRenderFixtures.IccSpace(
-                document, IccRenderFixtures.JpegIccProfile(jpeg), 3));
+            image.ColorSpace = IccRenderFixtures.IccSpace(
+                document, IccRenderFixtures.JpegIccProfile(jpeg), 3);
             return image;
         });
 
@@ -348,7 +348,7 @@ public sealed class PdfConsumerTests
             {
                 graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
                     global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON);
-                graphics.SetPaint(paint);
+                graphics.Paint = paint;
                 graphics.Fill(path);
             }
             return image.Pixels.Select(pixel => (uint)pixel).ToArray();
@@ -381,7 +381,7 @@ public sealed class PdfConsumerTests
                 colorModel, deviceBounds, userBounds, transform, hints);
         }
 
-        public int GetTransparency() => new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red).GetTransparency();
+        public int Transparency => new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red).Transparency;
     }
 
     // The fastest of five renders of page, its allocation and its count of
@@ -541,11 +541,11 @@ public sealed class PdfConsumerTests
                 text.Append(count == 1 ? Literal(all) : line).Append(" '\n");
             text.Append("ET\n");
             var page = new PDPage(PDRectangle.Letter);
-            page.GetCOSObject().SetItem(COSName.Resources, resources);
-            var contents = document.GetDocument().CreateCOSStream();
+            page.COSObject.SetItem(COSName.Resources, resources);
+            var contents = document.Document.CreateCOSStream();
             using (var output = contents.CreateOutputStream())
                 output.Write(System.Text.Encoding.ASCII.GetBytes(text.ToString()));
-            page.GetCOSObject().SetItem(COSName.Contents, contents);
+            page.COSObject.SetItem(COSName.Contents, contents);
             document.AddPage(page);
         }
         using var saved = new MemoryStream();
@@ -1297,8 +1297,8 @@ public sealed class PdfConsumerTests
     {
         var calRgb = new PDCalRGB();
         calRgb.SetWhitePoint(new PDTristimulus(new[] { 1f, 1f, 1f }));
-        calRgb.SetGamma(new PDGamma(CieFloats(2.2f, 2.2f, 2.2f)));
-        ((COSDictionary)((COSArray)calRgb.GetCOSObject()).GetObject(1)).SetItem(
+        calRgb.Gamma = new PDGamma(CieFloats(2.2f, 2.2f, 2.2f));
+        ((COSDictionary)((COSArray)calRgb.COSObject).GetObject(1)).SetItem(
             COSName.Matrix,
             CieFloats(0.4360747f, 0.2225045f, 0.0139322f, 0.3850649f, 0.7168786f,
                 0.0971045f, 0.1430804f, 0.0606169f, 0.7141733f));
@@ -1309,7 +1309,7 @@ public sealed class PdfConsumerTests
     {
         var calGray = new PDCalGray();
         calGray.SetWhitePoint(new PDTristimulus(new[] { 1f, 1f, 1f }));
-        calGray.SetGamma(2.2f);
+        calGray.Gamma = 2.2f;
         return calGray;
     }
 
@@ -1423,13 +1423,13 @@ public sealed class PdfConsumerTests
         foreach (var (x, argb) in pixels)
             AssertPixel(argb, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(rendered, x, 5), $"page x={x}");
 
-        var labPixels = labImage.GetImage();
+        var labPixels = labImage.Image;
         AssertPixel(0xffd2abdd, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(labPixels, 0, 0), "Lab image 0");
         AssertPixel(0xff787776, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(labPixels, 1, 0), "Lab image 1");
-        var calPixels = calImage.GetImage();
+        var calPixels = calImage.Image;
         AssertPixel(0xff2f669a, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(calPixels, 0, 0), "CalRGB image 0");
         AssertPixel(0xff818081, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(calPixels, 1, 0), "CalRGB image 1");
-        var grayPixels = grayImage.GetImage();
+        var grayPixels = grayImage.Image;
         AssertPixel(0xff3e3c45, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(grayPixels, 0, 0), "CalGray image 0");
         AssertPixel(0xffc2bdd4, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(grayPixels, 1, 0), "CalGray image 1");
     }
@@ -1601,7 +1601,7 @@ internal static class IccRenderFixtures
 
     internal static PDICCBased IccSpace(PDDocument document, byte[] profile, int components)
     {
-        var stream = document.GetDocument().CreateCOSStream();
+        var stream = document.Document.CreateCOSStream();
         stream.SetInt(COSName.N, components);
         using (var output = stream.CreateOutputStream())
             output.Write(profile);
@@ -1909,16 +1909,16 @@ internal static class IccRenderFixtures
 
     internal static PDColorSpace ImageColorSpace(PDDocument document)
     {
-        var resources = document.GetPage(0).GetResources();
-        var image = (PDImageXObject)resources.GetXObject(resources.GetXObjectNames().Single());
-        return image.GetColorSpace();
+        var resources = document.GetPage(0).Resources;
+        var image = (PDImageXObject)resources.GetXObject(resources.XObjectNames.Single());
+        return image.ColorSpace;
     }
 
     internal static PdfCartonImage Bitmap(SKAlphaType alphaType, params SKColor[] colors)
     {
         var bitmap = new PdfCartonImage(new SKImageInfo(
             colors.Length, 1, SKColorType.Bgra8888, alphaType));
-        var pixels = bitmap.GetPixelSpan();
+        var pixels = bitmap.PixelSpan;
         for (var index = 0; index < colors.Length; index++)
         {
             pixels[index * 4] = colors[index].Blue;
@@ -1935,7 +1935,7 @@ internal static class IccRenderFixtures
     {
         Assert.Equal(SKColorType.Bgra8888, bitmap.ColorType);
         Assert.Equal(1, bitmap.Height);
-        var pixels = bitmap.GetPixelSpan();
+        var pixels = bitmap.PixelSpan;
         var colors = new SKColor[bitmap.Width];
         for (var index = 0; index < colors.Length; index++)
         {
@@ -2021,7 +2021,7 @@ public sealed class RasterConversionConsumerTests
             var own = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
             var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(own);
             if (raster.TransferType == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE)
-                _ = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)raster.GetDataBuffer()).GetData();
+                _ = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)raster.DataBuffer).Data;
             Fill(raster, 255, type);
             global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetImageData(own, raster);
             AssertStored($"type {type} own raster", own, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorModel(own), raster);
@@ -2058,7 +2058,7 @@ public sealed class RasterConversionConsumerTests
                 : global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, targetType);
             if (targetType != global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB)
                 global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetImageData(target, source);
-            var pixels = target.GetPixelSpan();
+            var pixels = target.PixelSpan;
             var sample = new int[source.NumberOfBands];
             for (var y = 0; y < Height; y++)
             {
@@ -2148,13 +2148,13 @@ public sealed class RasterConversionConsumerTests
             allocated = GC.GetAllocatedBytesForCurrentThread() - allocated;
             Assert.True(allocated <= 4L * 500 * 400 + 1024, $"type {type}: {allocated} bytes.");
             Assert.Equal(pixel.Length, raster.NumberOfBands);
-            Assert.Equal(500 * 400, raster.GetDataBuffer().Size);
+            Assert.Equal(500 * 400, raster.DataBuffer.Size);
 
             raster.SetPixel(1, 2, pixel);
             var element = Assert.IsType<int[]>(raster.GetDataElements(1, 2, null));
             Assert.Equal(new[] { packed }, element);
             Assert.Equal(pixel, raster.GetPixel(1, 2, (int[]?)null));
-            Assert.Equal(packed, raster.GetDataBuffer().GetElement(2 * 500 + 1));
+            Assert.Equal(packed, raster.DataBuffer.GetElement(2 * 500 + 1));
             Assert.Equal(pixel[..3], new[] { model.GetRed(element), model.GetGreen(element), model.GetBlue(element) });
             // A reused larger buffer holds the packed pixel in element zero.
             var reused = raster.GetDataElements(1, 2, new int[4]);
@@ -2193,10 +2193,10 @@ public sealed class RasterConversionConsumerTests
             using var document = new PDDocument();
             PDImageXObject Image() => new(document, new MemoryStream(samples), null!,
                 width, height, bitsPerComponent, space);
-            _ = Image().GetImage();
+            _ = Image().Image;
             var image = Image();
             var allocated = GC.GetAllocatedBytesForCurrentThread();
-            var bitmap = image.GetImage();
+            var bitmap = image.Image;
             allocated = GC.GetAllocatedBytesForCurrentThread() - allocated;
             Assert.True(allocated < 8L * width * height,
                 $"{name}: decoding allocated {allocated} bytes for {width * height} pixels.");
@@ -2391,7 +2391,7 @@ public sealed class RasterConversionConsumerTests
                 PdfStream("", "/Sh1 sh"),
             ]);
             using var document = Loader.LoadPDF(IccRenderFixtures.Signed(pdf));
-            var shading = document.GetPage(0).GetResources().GetShading(COSName.GetPDFName("Sh1"));
+            var shading = document.GetPage(0).Resources.GetShading(COSName.GetPDFName("Sh1"));
             var paint = new TileRecordingPaint(shading.ToPaint(new DripSharp.PdfCarton.Util.Matrix()), 4096);
             var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
                 width, height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_RGB);
@@ -2400,7 +2400,7 @@ public sealed class RasterConversionConsumerTests
             {
                 graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
                     global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON);
-                graphics.SetPaint(paint);
+                graphics.Paint = paint;
                 var allocated = MeasureFill(graphics, area);
                 var compatAllocated = allocated - paint.RasterAllocated;
                 // An int[] of n elements takes 24 + 4n bytes.
@@ -2452,7 +2452,7 @@ public sealed class RasterConversionConsumerTests
             PdfStream("", "/Sh1 sh"),
         ]);
         using var document = Loader.LoadPDF(IccRenderFixtures.Signed(pdf));
-        var shading = document.GetPage(0).GetResources().GetShading(COSName.GetPDFName("Sh1"));
+        var shading = document.GetPage(0).Resources.GetShading(COSName.GetPDFName("Sh1"));
         var paint = new TileRecordingPaint(shading.ToPaint(new DripSharp.PdfCarton.Util.Matrix()), 4096);
         using var path = new SKPath();
 #pragma warning disable CS0618 // SKPath mutation is SkiaSharp m150's Java GeneralPath bridge.
@@ -2471,7 +2471,7 @@ public sealed class RasterConversionConsumerTests
         {
             graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
                 global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
-            graphics.SetPaint(paint);
+            graphics.Paint = paint;
             var allocated = MeasureFill(graphics, path);
             var compatAllocated = allocated - paint.RasterAllocated;
             var bands = paint.Requests.Count;
@@ -2503,11 +2503,11 @@ public sealed class RasterConversionConsumerTests
             SKRect userBounds, SKMatrix transform, global::DripSharp.PdfCarton.Drawing.RenderingHints hints) =>
             new Context(this, inner.CreateContext(colorModel, deviceBounds, userBounds, transform, hints));
 
-        public int GetTransparency() => inner.GetTransparency();
+        public int Transparency => inner.Transparency;
 
         private sealed class Context(TileRecordingPaint owner, global::DripSharp.PdfCarton.Drawing.IPaintContext context) : global::DripSharp.PdfCarton.Drawing.IPaintContext
         {
-            public global::DripSharp.PdfCarton.Drawing.ColorModel GetColorModel() => context.GetColorModel();
+            public global::DripSharp.PdfCarton.Drawing.ColorModel ColorModel => context.ColorModel;
 
             public global::DripSharp.PdfCarton.Drawing.Raster GetRaster(int x, int y, int width, int height)
             {
@@ -3074,7 +3074,7 @@ public sealed class RasterConversionConsumerTests
         {
             var mask = AliasedMask(12, 1, alpha, graphics =>
             {
-                if (wide) graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(3));
+                if (wide) graphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(3);
                 fill(graphics);
             });
             Assert.True(expected.SequenceEqual(mask), $"{name}: {string.Join(" ", mask)}");
@@ -3114,7 +3114,7 @@ public sealed class RasterConversionConsumerTests
         {
             var mask = AliasedMask(16, 1, alpha, graphics =>
             {
-                graphics.SetTransform(transform);
+                graphics.Transform = transform;
                 fill(graphics);
             });
             Assert.True(expected.SequenceEqual(mask), $"{name}: {string.Join(" ", mask)}");
@@ -3153,7 +3153,7 @@ public sealed class RasterConversionConsumerTests
         line.LineTo(28, 8.1f);
         var thin = ArgbMask(32, null, graphics =>
         {
-            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.5f));
+            graphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.5f);
             graphics.Draw(line);
         });
         for (var y = 0; y < 32; y++)
@@ -3170,8 +3170,8 @@ public sealed class RasterConversionConsumerTests
         {
             Action<global::DripSharp.PdfCarton.Drawing.Graphics2D> draw = graphics =>
             {
-                graphics.SetTransform(new SKMatrix(1.1f, -0.25f, 0.4f, 0.3f, 0.95f, 0.15f, 0, 0, 1));
-                graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(width));
+                graphics.Transform = new SKMatrix(1.1f, -0.25f, 0.4f, 0.3f, 0.95f, 0.15f, 0, 0, 1);
+                graphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(width);
                 graphics.Draw(curve);
                 graphics.Fill(new SKRect(20.3f, 2.6f, 27.45f, 9.1f));
             };
@@ -3186,7 +3186,7 @@ public sealed class RasterConversionConsumerTests
         tile.Erase(SKColors.Red);
         Action<global::DripSharp.PdfCarton.Drawing.Graphics2D> drawImage = graphics =>
         {
-            graphics.Transform(SKMatrix.CreateTranslation(20, 20)
+            graphics.ConcatTransform(SKMatrix.CreateTranslation(20, 20)
                 .PreConcat(SKMatrix.CreateRotation(0.5f)).PreConcat(SKMatrix.CreateScale(3, 3)));
             graphics.DrawImage(tile, -3, -2, null);
         };
@@ -3259,7 +3259,7 @@ public sealed class RasterConversionConsumerTests
                     graphics.SetRenderingHint(
                         global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_STROKE_CONTROL,
                         global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_STROKE_PURE);
-                graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.72f));
+                graphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.72f);
                 graphics.Draw(line);
             });
             Assert.Equal(new byte[] { 0, (byte)alpha, 0 }, new[] { mask[4 * 16 + 6], mask[5 * 16 + 6], mask[6 * 16 + 6] });
@@ -3275,8 +3275,8 @@ public sealed class RasterConversionConsumerTests
             graphics.SetRenderingHint(
                 global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_STROKE_CONTROL,
                 global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_STROKE_PURE);
-            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(
-                0.6f, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_BUTT, global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10f, null, 0f));
+            graphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(
+                0.6f, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_BUTT, global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10f, null, 0f);
             graphics.Draw(polyline);
         });
         byte[] java =
@@ -3405,8 +3405,8 @@ public sealed class RasterConversionConsumerTests
                 global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
             graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_INTERPOLATION,
                 global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            graphics.SetTransform(new SKMatrix(1.2f, -0.3f, 5.5f, 0.4f, 1.1f, 7.25f, 0, 0, 1));
-            graphics.SetPaint(new global::DripSharp.PdfCarton.Drawing.TexturePaint(tile, new SKRect(0.3f, 0.7f, 12.95f, 12.1f)));
+            graphics.Transform = new SKMatrix(1.2f, -0.3f, 5.5f, 0.4f, 1.1f, 7.25f, 0, 0, 1);
+            graphics.Paint = new global::DripSharp.PdfCarton.Drawing.TexturePaint(tile, new SKRect(0.3f, 0.7f, 12.95f, 12.1f));
             graphics.Fill(new SKRect(0, 0, 150, 150));
         }
         foreach (var (x, y, rgb) in new (int X, int Y, int[] Rgb)[]
@@ -3458,8 +3458,8 @@ public sealed class RasterConversionConsumerTests
             {
                 for (var index = 0; index < hints.Length; index += 2)
                     graphics.SetRenderingHint(hints[index], hints[index + 1]);
-                graphics.SetTransform(new SKMatrix(4, 0, 0.5f, 0, 4, 0, 0, 0, 1));
-                graphics.SetPaint(new global::DripSharp.PdfCarton.Drawing.TexturePaint(tile, new SKRect(0, 0, 2, 1)));
+                graphics.Transform = new SKMatrix(4, 0, 0.5f, 0, 4, 0, 0, 0, 1);
+                graphics.Paint = new global::DripSharp.PdfCarton.Drawing.TexturePaint(tile, new SKRect(0, 0, 2, 1));
                 graphics.Fill(new SKRect(-0.125f, 0, 2.25f, 1));
             }
             using var pixels = new SKBitmap(9, 4);
@@ -3502,7 +3502,7 @@ public sealed class RasterConversionConsumerTests
                             antialias
                                 ? global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON
                                 : global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
-                        graphics.SetPaint(new global::DripSharp.PdfCarton.Drawing.TexturePaint(tile, new SKRect(0, 0, 8, 8)));
+                        graphics.Paint = new global::DripSharp.PdfCarton.Drawing.TexturePaint(tile, new SKRect(0, 0, 8, 8));
                         if (asPath)
                         {
                             using var builder = new SKPathBuilder();
@@ -3619,7 +3619,7 @@ public sealed class RasterConversionConsumerTests
         global::DripSharp.PdfCarton.Drawing.ColorModel model,
         global::DripSharp.PdfCarton.Drawing.Raster raster)
     {
-        var pixels = image.GetPixelSpan();
+        var pixels = image.PixelSpan;
         object? pixel = null;
         for (var y = 0; y < raster.Height; y++)
         {
@@ -3730,7 +3730,7 @@ public sealed class RasterConversionConsumerTests
             _ = padding;
             var info = new SKImageInfo(Width, Height, color, alpha);
             var bitmap = new PdfCartonImage(info);
-            var pixels = bitmap.GetPixelSpan();
+            var pixels = bitmap.PixelSpan;
             var random = new Random(name.Length);
             random.NextBytes(pixels);
             if (alpha == SKAlphaType.Premul)
@@ -3751,8 +3751,8 @@ public sealed class RasterConversionConsumerTests
 
             var snapshot = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageData(bitmap);
             var materialized = new global::DripSharp.PdfCarton.Drawing.Raster(bitmap);
-            var materializedData = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)materialized.GetDataBuffer()).GetData();
-            var snapshotData = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)snapshot.GetDataBuffer()).GetData();
+            var materializedData = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)materialized.DataBuffer).Data;
+            var snapshotData = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)snapshot.DataBuffer).Data;
 
             for (var y = 0; y < Height; y++)
             {
@@ -3808,7 +3808,7 @@ public sealed class RasterConversionConsumerTests
             var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bitmap);
             var rows = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(expected);
             var bands = raster.NumberOfBands;
-            var buffer = raster.GetDataBuffer();
+            var buffer = raster.DataBuffer;
             var random = new Random(name.Length);
             var pixel = new int[bands];
             var floats = new float[bands];
@@ -3842,7 +3842,7 @@ public sealed class RasterConversionConsumerTests
                     }
                 }
             }
-            Assert.True(expected.GetPixelSpan().SequenceEqual(bitmap.GetPixelSpan()), name);
+            Assert.True(expected.PixelSpan.SequenceEqual(bitmap.PixelSpan), name);
             for (var y = 0; y < Height; y++)
             {
                 var row = rows.GetPixels(0, y, Width, 1, (int[]?)null);
@@ -3869,7 +3869,7 @@ public sealed class RasterConversionConsumerTests
                     raster.SetDataElements(x, y, elements);
                 }
             }
-            Assert.True(expected.GetPixelSpan().SequenceEqual(bitmap.GetPixelSpan()), $"{name} round trip");
+            Assert.True(expected.PixelSpan.SequenceEqual(bitmap.PixelSpan), $"{name} round trip");
         }
     }
 
@@ -3971,7 +3971,7 @@ public sealed class RasterConversionConsumerTests
             {
                 graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
                     global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
-                graphics.SetComposite(BlendComposite.GetInstance(BlendMode.Multiply, 1));
+                graphics.Composite = BlendComposite.GetInstance(BlendMode.Multiply, 1);
                 graphics.SetColor(new SKColor(128, 192, 224));
                 graphics.FillRect(4, 4, 16, 8);
             }
@@ -4055,7 +4055,7 @@ public sealed class RasterConversionConsumerTests
         {
             graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
                 global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
-            graphics.SetComposite(BlendComposite.GetInstance(BlendMode.Multiply, 1));
+            graphics.Composite = BlendComposite.GetInstance(BlendMode.Multiply, 1);
             for (var index = 0; index < 256; index++)
             {
                 graphics.SetColor(ColorAt(index));
@@ -4084,7 +4084,7 @@ public sealed class RasterConversionConsumerTests
         {
             graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
                 global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
-            graphics.SetComposite(BlendComposite.GetInstance(BlendMode.Multiply, 1));
+            graphics.Composite = BlendComposite.GetInstance(BlendMode.Multiply, 1);
             graphics.SetColor(new SKColor(128, 192, 224));
             graphics.FillRect(0, 0, 8, 8);
             var before = GC.GetAllocatedBytesForCurrentThread();
@@ -4135,8 +4135,8 @@ public sealed class RasterConversionConsumerTests
             for (var index = 0; index < expected.Length; index++)
             {
                 var state = new PdModel.Graphics.State.PDExtendedGraphicsState();
-                state.SetBlendMode(expected[index].Mode);
-                state.SetNonStrokingAlphaConstant(0.7f);
+                state.BlendMode = expected[index].Mode;
+                state.NonStrokingAlphaConstant = 0.7f;
                 content.SaveGraphicsState();
                 content.SetGraphicsStateParameters(state);
                 content.SetNonStrokingColor(0.8f, 0.4f, 0.2f);
@@ -4184,9 +4184,9 @@ public sealed class RasterConversionConsumerTests
         {
             var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
             var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
-            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferInt)raster.GetDataBuffer()).GetData();
+            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferInt)raster.DataBuffer).Data;
             Assert.Same(data,
-                ((global::DripSharp.PdfCarton.Drawing.DataBufferInt)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData());
+                ((global::DripSharp.PdfCarton.Drawing.DataBufferInt)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).DataBuffer).Data);
             Assert.Equal(Width * Height, data.Length);
 
             // Skia drawing into the image is visible in the array.
@@ -4232,9 +4232,9 @@ public sealed class RasterConversionConsumerTests
         var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
             Width, Height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
         var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
-        var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)raster.GetDataBuffer()).GetData();
+        var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)raster.DataBuffer).Data;
         Assert.Same(data,
-            ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData());
+            ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).DataBuffer).Data);
         Assert.Equal(Width * Height, data.Length);
 
         // Writes into the array are what Skia reads, with no draw in between.
@@ -4265,7 +4265,7 @@ public sealed class RasterConversionConsumerTests
 
         // A raster built over the image's data buffer shares that storage.
         var shared = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateInterleavedRaster(
-            raster.GetDataBuffer(), Width, Height, Width, 1, [0], new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0));
+            raster.DataBuffer, Width, Height, Width, 1, [0], new global::DripSharp.PdfCarton.Drawing.PixelPoint(0, 0));
         shared.SetPixel(4, 3, [99]);
         Assert.Equal(99, ((sbyte)data[3 * Width + 4]));
         Assert.Equal(new SKColor(99, 99, 99), image.GetPixel(4, 3));
@@ -4335,11 +4335,11 @@ public sealed class RasterConversionConsumerTests
     {
         var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
             2000, 2000, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
-        var buffer = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer();
-        var first = buffer.GetData();
+        var buffer = (global::DripSharp.PdfCarton.Drawing.DataBufferInt)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).DataBuffer;
+        var first = buffer.Data;
         var allocated = GC.GetAllocatedBytesForCurrentThread();
         for (var call = 0; call < 100; call++)
-            Assert.Same(first, buffer.GetData());
+            Assert.Same(first, buffer.Data);
         allocated = GC.GetAllocatedBytesForCurrentThread() - allocated;
         Assert.True(allocated < 1024, $"100 GetData calls allocated {allocated} bytes.");
     }
@@ -4361,9 +4361,9 @@ public sealed class RasterConversionConsumerTests
             var bands = bgr ? 3 : 1;
             var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
             using var early = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image);
-            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData();
+            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).DataBuffer).Data;
             Assert.Same(data,
-                ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData());
+                ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).DataBuffer).Data);
             Assert.Equal(Width * Height * bands, data.Length);
 
             // Java's 3BYTE_BGR stores blue, green, red; BYTE_GRAY one gray byte.
@@ -4424,7 +4424,7 @@ public sealed class RasterConversionConsumerTests
         {
             var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
             using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image);
-            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData();
+            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).DataBuffer).Data;
             var bands = type == global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR ? 3 : 1;
             SKColor Drawn(int x, int y)
             {
@@ -4441,7 +4441,7 @@ public sealed class RasterConversionConsumerTests
             graphics.SetColor(SKColors.White);
             graphics.FillRect(10, 10, 2, 2);
             Restore(10, 10);
-            graphics.SetComposite(BlendComposite.GetInstance(BlendMode.Screen, 1));
+            graphics.Composite = BlendComposite.GetInstance(BlendMode.Screen, 1);
             graphics.FillRect(20, 10, 2, 2);
             Restore(20, 10);
             foreach (var (x, y) in new[] { (3, 3), (10, 10), (20, 10) })
@@ -4470,14 +4470,14 @@ public sealed class RasterConversionConsumerTests
             global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(source, 1, 0, unchecked((int)0x80112233));
             var copy = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageData(source);
             Assert.Equal(new byte[] { 0x80, 0x33, 0x22, 0x11 },
-                Bytes(((global::DripSharp.PdfCarton.Drawing.DataBufferByte)copy.GetDataBuffer()).GetData(), 4));
+                Bytes(((global::DripSharp.PdfCarton.Drawing.DataBufferByte)copy.DataBuffer).Data, 4));
             Assert.Equal(new[] { 0x11, 0x22, 0x33, 0x80 }, copy.GetPixel(1, 0, (int[]?)null));
         }
 
         var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.SetRgb(image, 0, 0, unchecked((int)0x80112233));
         var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
-        var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)raster.GetDataBuffer()).GetData();
+        var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)raster.DataBuffer).Data;
         Assert.Equal(Width * Height * 4, data.Length);
         Assert.Equal(new byte[] { 0x80, 0x33, 0x22, 0x11 }, Bytes(data, 0));
         Assert.Equal(new[] { 0x11, 0x22, 0x33, 0x80 }, raster.GetPixel(0, 0, (int[]?)null));
@@ -4538,7 +4538,7 @@ public sealed class RasterConversionConsumerTests
             var bands = bgr ? 3 : 1;
             var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(Width, Height, type);
             using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image);
-            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData();
+            var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).DataBuffer).Data;
             // Backdrop (80, 120, 160), or gray 100, written through the array.
             for (var index = 0; index < data.Length; index += bands)
             {
@@ -4553,7 +4553,7 @@ public sealed class RasterConversionConsumerTests
             }
             graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
                 global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_OFF);
-            graphics.SetComposite(BlendComposite.GetInstance(BlendMode.Multiply, 1));
+            graphics.Composite = BlendComposite.GetInstance(BlendMode.Multiply, 1);
             graphics.SetColor(bgr ? new SKColor(128, 192, 224) : new SKColor(128, 128, 128));
             graphics.FillRect(4, 4, 16, 8);
 
@@ -4600,7 +4600,7 @@ public sealed class RasterConversionConsumerTests
     {
         var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
             1000, 1000, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_3BYTE_BGR);
-        var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).GetDataBuffer()).GetData();
+        var data = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image).DataBuffer).Data;
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.EnsureNativePixels(image);
         data[(500 * 1000 + 500) * 3 + 2] = 120;
         // On a loaded machine the runtime sometimes charges the thread a single
@@ -4715,7 +4715,7 @@ public sealed class RasterConversionConsumerTests
         var gif = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DecodeImage(TransparentGif());
         // Pixels compat has no metadata for.
         var foreign = new PdfCartonImage(source.Info);
-        source.GetPixelSpan().CopyTo(foreign.GetPixelSpan());
+        source.PixelSpan.CopyTo(foreign.PixelSpan);
         foreach (var (image, expected) in new[]
                  {
                      (decodedPng, global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT),
@@ -4755,18 +4755,18 @@ public sealed class RasterConversionConsumerTests
         var image = BinaryAlphaArgbImage();
         using var document = new PDDocument();
         var xobject = LosslessFactory.CreateFromImage(document, image);
-        var mask = xobject.GetSoftMask();
+        var mask = xobject.SoftMask;
         Assert.NotNull(mask);
-        Assert.Equal(8, mask.GetBitsPerComponent());
-        var alpha = mask.GetImage();
+        Assert.Equal(8, mask.BitsPerComponent);
+        var alpha = mask.Image;
         Assert.Equal(unchecked((int)0xff000000), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(alpha, 0, 0));
         Assert.Equal(unchecked((int)0xffffffff), global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRgb(alpha, 1, 0));
 
         var jpeg = JPEGFactory.CreateFromImage(document, image);
-        var jpegMask = jpeg.GetSoftMask();
+        var jpegMask = jpeg.SoftMask;
         Assert.NotNull(jpegMask);
-        Assert.Equal(8, jpegMask.GetBitsPerComponent());
-        Assert.Equal(COSName.DctDecode, jpegMask.GetCOSObject().GetFilters());
+        Assert.Equal(8, jpegMask.BitsPerComponent);
+        Assert.Equal(COSName.DctDecode, jpegMask.COSObject.Filters);
     }
 
     // 20x10 TYPE_INT_ARGB: transparent black where (x + y) % 3 == 0, else
@@ -4810,7 +4810,7 @@ public sealed class RasterConversionConsumerTests
         using (var document = new PDDocument())
         {
             var jpeg = JPEGFactory.CreateFromImage(document, image);
-            AssertJavaSoftMask(jpeg.GetSoftMask());
+            AssertJavaSoftMask(jpeg.SoftMask);
             var page = new PDPage(new PDRectangle(20, 10));
             document.AddPage(page);
             using (var content = new PDPageContentStream(document, page))
@@ -4821,10 +4821,10 @@ public sealed class RasterConversionConsumerTests
         }
 
         using var loaded = Loader.LoadPDF(pdf);
-        var resources = loaded.GetPage(0).GetResources();
-        var reloaded = (PDImageXObject)resources.GetXObject(resources.GetXObjectNames().Single());
-        Assert.Equal(COSName.DctDecode, reloaded.GetCOSObject().GetFilters());
-        AssertJavaSoftMask(reloaded.GetSoftMask());
+        var resources = loaded.GetPage(0).Resources;
+        var reloaded = (PDImageXObject)resources.GetXObject(resources.XObjectNames.Single());
+        Assert.Equal(COSName.DctDecode, reloaded.COSObject.Filters);
+        AssertJavaSoftMask(reloaded.SoftMask);
     }
 
     private static void AssertJavaSoftMask(PDImageXObject mask)
@@ -4832,9 +4832,9 @@ public sealed class RasterConversionConsumerTests
         const int width = 20;
         const int height = 10;
         Assert.NotNull(mask);
-        Assert.IsType<PDDeviceGray>(mask.GetColorSpace());
-        Assert.Equal(8, mask.GetBitsPerComponent());
-        Assert.Equal(COSName.DctDecode, mask.GetCOSObject().GetFilters());
+        Assert.IsType<PDDeviceGray>(mask.ColorSpace);
+        Assert.Equal(8, mask.BitsPerComponent);
+        Assert.Equal(COSName.DctDecode, mask.COSObject.Filters);
         using (var stream = mask.CreateInputStream())
         using (var decoded = new MemoryStream())
         {
@@ -4842,8 +4842,8 @@ public sealed class RasterConversionConsumerTests
             Assert.Equal(width * height, decoded.Length);
         }
 
-        Assert.Equal(1, mask.GetRawRaster().NumberOfBands);
-        var alpha = mask.GetImage();
+        Assert.Equal(1, mask.RawRaster.NumberOfBands);
+        var alpha = mask.Image;
         Assert.Equal((width, height), (alpha.Width, alpha.Height));
         var actual = new byte[width * height];
         for (var y = 0; y < height; y++)
@@ -4915,7 +4915,7 @@ public sealed class RasterConversionConsumerTests
         _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bgrPage);
         _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(intBgr);
         // DataBufferByte.getData() moves the samples into a managed array.
-        _ = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(materialized).GetDataBuffer()).GetData();
+        _ = ((global::DripSharp.PdfCarton.Drawing.DataBufferByte)global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(materialized).DataBuffer).Data;
         foreach (var (name, image) in new[]
                  {
                      ("gray + alpha", gray), ("BYTE_GRAY", grayPage), ("3BYTE_BGR", bgrPage),
@@ -5035,7 +5035,7 @@ public sealed class RasterConversionConsumerTests
             {
                 var image = new PdfCartonImage(new SKImageInfo(Width, Height, colorType, alphaType));
                 images.Add(($"plain {colorType} {alphaType}", image));
-                new Random((int)colorType * 10 + (int)alphaType).NextBytes(image.GetPixelSpan());
+                new Random((int)colorType * 10 + (int)alphaType).NextBytes(image.PixelSpan);
             }
 
             const int Offset = 5, Sentinel = 0x5a5a5a5a;
@@ -5487,11 +5487,11 @@ public sealed class RasterConversionConsumerTests
                     content.SetNonStrokingColor(0.5f);
                     content.AddRect(20, 0, 10, 10);
                     content.Fill();
-                    state.SetBlendMode(BlendMode.Multiply);
+                    state.BlendMode = BlendMode.Multiply;
                 }
                 else
                 {
-                    state.SetNonStrokingAlphaConstant(0.5f);
+                    state.NonStrokingAlphaConstant = 0.5f;
                 }
                 content.SetGraphicsStateParameters(state);
                 content.SetNonStrokingColor(blend ? 0.8f : 0.2f, 0.4f, blend ? 0.2f : 0.8f);
@@ -5541,8 +5541,8 @@ public sealed class RasterConversionConsumerTests
                 for (var index = 0; index < modes.Length; index++)
                 {
                     var state = new PdModel.Graphics.State.PDExtendedGraphicsState();
-                    state.SetBlendMode(modes[index].Mode);
-                    state.SetNonStrokingAlphaConstant(0.7f);
+                    state.BlendMode = modes[index].Mode;
+                    state.NonStrokingAlphaConstant = 0.7f;
                     content.SaveGraphicsState();
                     content.SetGraphicsStateParameters(state);
                     content.SetNonStrokingColor(0.8f, 0.4f, 0.2f);
@@ -5716,16 +5716,16 @@ public sealed class RasterConversionConsumerTests
         function.SetInt(COSName.N, 1);
         var shading = new PdModel.Graphics.Shading.PDShadingType2(new COSDictionary());
         shading.SetShadingType(PdModel.Graphics.Shading.PDShading.ShadingType2);
-        shading.SetColorSpace(PDDeviceRGB.Instance);
-        shading.SetCoords(Floats(0, 0, 48, 0));
-        shading.SetFunction(new PdModel.Common.Function.PDFunctionType2(function));
+        shading.ColorSpace = PDDeviceRGB.Instance;
+        shading.Coords = Floats(0, 0, 48, 0);
+        shading.Function = new PdModel.Common.Function.PDFunctionType2(function);
         PDImageXObject Masked(byte value)
         {
             var image = new PDImageXObject(document, new MemoryStream(Enumerable.Repeat(value, 18).ToArray()),
                 null!, 6, 1, 8, PDDeviceRGB.Instance);
             var mask = new PDImageXObject(document, new MemoryStream([120, 126, 127, 128, 129, 135]),
                 null!, 6, 1, 8, PDDeviceGray.Instance);
-            image.GetCOSObject().SetItem(COSName.Smask, mask);
+            image.COSObject.SetItem(COSName.Smask, mask);
             return image;
         }
         using (var content = new PDPageContentStream(document, page))
@@ -6086,22 +6086,22 @@ public sealed class FlateConsumerTests
                 using Stream font = OpenLiberationSans();
                 resources.Add(PDType0Font.Load(document, font, false));
             }
-            page.SetResources(resources);
+            page.Resources = resources;
             using var output = new MemoryStream();
             document.Save(output);
             saved = output.ToArray();
         }
 
         using PDDocument reopened = Loader.LoadPDF(Signed(saved));
-        PDResources loaded = reopened.GetPage(0).GetResources();
+        PDResources loaded = reopened.GetPage(0).Resources;
         int fonts = 0;
-        foreach (COSName name in loaded.GetFontNames())
+        foreach (COSName name in loaded.FontNames)
         {
             var font = Assert.IsType<PDType0Font>(loaded.GetFont(name));
-            Assert.Equal("LiberationSans", font.GetDescendantFont().GetBaseFont());
+            Assert.Equal("LiberationSans", font.DescendantFont.BaseFont);
             Assert.True(font.GetStringWidth("PdfCarton") > 0);
-            PDStream file = font.GetDescendantFont().GetFontDescriptor().GetFontFile2();
-            Assert.Equal(COSName.FlateDecode, file.GetFilters()[0]);
+            PDStream file = font.DescendantFont.FontDescriptor.FontFile2;
+            Assert.Equal(COSName.FlateDecode, file.Filters[0]);
             long before = GC.GetAllocatedBytesForCurrentThread();
             byte[] decoded = file.ToByteArray();
             long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
@@ -6675,7 +6675,7 @@ public sealed class JavaArrayHashAndLinkedMapConsumerTests
             for (int index = 0; index < pages; index++)
             {
                 var page = new PDPage();
-                page.GetCOSObject().SetInt(COSName.GetPDFName("Marker"), index);
+                page.COSObject.SetInt(COSName.GetPDFName("Marker"), index);
                 document.AddPage(page);
             }
             using var output = new MemoryStream();
@@ -6685,16 +6685,16 @@ public sealed class JavaArrayHashAndLinkedMapConsumerTests
 
         using var loaded = Loader.LoadPDF(pdf);
         var compressed = 0;
-        foreach (var offset in loaded.GetDocument().GetXrefTable().Values)
+        foreach (var offset in loaded.Document.XrefTable.Values)
             if (offset < 0) compressed++;
         Assert.True(compressed >= pages, $"{compressed} objects in object streams");
-        Assert.Equal(pages, loaded.GetPages().GetCOSObject().GetCOSArray(COSName.Kids).Size());
-        Assert.Equal(pages, loaded.GetNumberOfPages());
+        Assert.Equal(pages, loaded.Pages.COSObject.GetCOSArray(COSName.Kids).Size());
+        Assert.Equal(pages, loaded.NumberOfPages);
         for (int index = pages - 1; index >= 0; index--)
         {
             var page = loaded.GetPage(index);
-            Assert.Equal(index, page.GetCOSObject().GetInt(COSName.GetPDFName("Marker")));
-            Assert.Equal(index, loaded.GetPages().IndexOf(page));
+            Assert.Equal(index, page.COSObject.GetInt(COSName.GetPDFName("Marker")));
+            Assert.Equal(index, loaded.Pages.IndexOf(page));
         }
         Assert.Throws<ArgumentOutOfRangeException>(() => loaded.GetPage(pages));
     }
@@ -7706,7 +7706,7 @@ public sealed class BitSetConsumerTests
         using var reloaded = Loader.LoadPDF(
             resaved, "", null!, null!,
             MemoryUsageSetting.SetupMixed(1024 * 1024).StreamCache);
-        var payloads = (COSArray)reloaded.GetDocumentCatalog().GetCOSObject()
+        var payloads = (COSArray)reloaded.DocumentCatalog.COSObject
             .GetDictionaryObject(COSName.GetPDFName("Payloads"));
         Assert.Equal(StreamCount, payloads.Size());
         foreach (int index in new[] { 0, 1, StreamCount / 2, StreamCount - 1 })
@@ -7725,17 +7725,17 @@ public sealed class BitSetConsumerTests
         RandomAccessStreamCache.StreamCacheCreateFunction streamCache)
     {
         using var document = new PDDocument(streamCache);
-        document.SetDocumentId(20261019L);
+        document.DocumentId = 20261019L;
         document.AddPage(new PDPage());
         var payloads = new COSArray();
         for (var index = 0; index < StreamCount; index++)
         {
-            var stream = document.GetDocument().CreateCOSStream();
+            var stream = document.Document.CreateCOSStream();
             using (var output = stream.CreateOutputStream())
                 output.Write(Payload(index));
             payloads.Add(stream);
         }
-        document.GetDocumentCatalog().GetCOSObject()
+        document.DocumentCatalog.COSObject
             .SetItem(COSName.GetPDFName("Payloads"), payloads);
         using var saved = new MemoryStream();
         document.Save(saved);
@@ -8207,7 +8207,7 @@ public sealed class DecodeFilterBitmapLifetimeTests
         {
             Assert.ThrowsAny<IOException>(() => Decode(Encoded([0xff, 0xd8, 1, 2, 3], filter)));
             Settle();
-            AssertUnchanged(live, bytes, $"malformed {filter.GetName()}");
+            AssertUnchanged(live, bytes, $"malformed {filter.Value}");
         }
     }
 
@@ -8462,7 +8462,7 @@ public sealed class DecodeFilterBitmapLifetimeTests
         using var encoded = stream.CreateRawInputStream();
         using var decoded = new MemoryStream();
         var result = new JPXFilter().Decode(encoded, decoded, stream, 0);
-        var smask = result.GetJPXSMask();
+        var smask = result.JPXSMask;
         Assert.Equal((40, 24), (smask.Width, smask.Height));
         return decoded.ToArray();
     }
@@ -8471,7 +8471,7 @@ public sealed class DecodeFilterBitmapLifetimeTests
     {
         var bitmap = new PdfCartonImage(
             new SKImageInfo(width, height, SKColorType.Gray8, SKAlphaType.Opaque));
-        var pixels = bitmap.GetPixelSpan();
+        var pixels = bitmap.PixelSpan;
         for (var index = 0; index < pixels.Length; index++)
             pixels[index] = (byte)(index * 5);
         return bitmap.Encode(SKEncodedImageFormat.Jpeg, 90);
@@ -8575,7 +8575,7 @@ public sealed class ImagePixelLifetimeTests
         GC.Collect();
         GC.WaitForPendingFinalizers();
         GC.Collect();
-        copy.SetColor(new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Lime));
+        copy.Color = new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Lime);
         copy.FillRect(0, 0, 16, 16);
         Assert.Equal(SKColors.Lime, image.GetPixel(8, 8));
         copy.Dispose();
@@ -8657,7 +8657,7 @@ public sealed class ImagePixelLifetimeTests
     {
         var image = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(size, size, type);
         var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(image);
-        graphics.SetColor(new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red));
+        graphics.Color = new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red);
         graphics.FillRect(0, 0, size / 2, size / 2);
         if (disposeGraphics) graphics.Dispose();
         _ = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(image);
@@ -8794,7 +8794,7 @@ public sealed class ImageCodecAdapterTests
             using var document = Loader.LoadPDF(new FileInfo(pdf));
             var image = new PDFRenderer(document).RenderImage(0, 0.6f, type);
             Assert.Equal((367, 475), (image.Width, image.Height));
-            return image.GetPixelSpan().ToArray();
+            return image.PixelSpan.ToArray();
         }
 
         foreach (var (name, type) in new[] { ("RGB", ImageType.Rgb), ("ARGB", ImageType.Argb) })
@@ -9104,7 +9104,7 @@ public sealed class ImageCodecAdapterTests
         using var encoded = stream.CreateRawInputStream();
         using var decoded = new MemoryStream();
         var result = new JPXFilter().Decode(encoded, decoded, stream, 0);
-        var smask = result.GetJPXSMask();
+        var smask = result.JPXSMask;
         Assert.NotNull(smask);
         Assert.Equal(40 * 24 * 3, decoded.Length);
         for (var index = 0; index < 40 * 24; index++)
@@ -9131,7 +9131,7 @@ public sealed class ImageCodecAdapterTests
         using var encoded = stream.CreateRawInputStream();
         using var decoded = new MemoryStream();
         var result = new JPXFilter().Decode(encoded, decoded, stream, 0);
-        var smask = result.GetJPXSMask();
+        var smask = result.JPXSMask;
         Assert.NotNull(smask);
         var alpha = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(smask)
             .GetSamples(0, 0, width, height, 0, null);
@@ -9183,12 +9183,12 @@ public sealed class ImageCodecAdapterTests
         Assert.NotNull(smask);
         Assert.Equal(alpha, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(smask!)
             .GetSamples(0, 0, width, height, 0, null));
-        Assert.Equal(3, colourSpace.GetNumberOfComponents());
+        Assert.Equal(3, colourSpace.NumberOfComponents);
         Assert.Equal(overBlack.SelectMany(value => new[] { value, value, value }).ToArray(), colour);
 
         var (interleaved, noMask, graySpace, _) = DecodeJpxFilter(data, smaskInData: false);
         Assert.Null(noMask);
-        Assert.Equal(1, graySpace.GetNumberOfComponents());
+        Assert.Equal(1, graySpace.NumberOfComponents);
         Assert.Equal(
             gray.Zip(alpha, (g, a) => new[] { (byte)g, (byte)a }).SelectMany(pair => pair).ToArray(),
             interleaved);
@@ -9225,7 +9225,7 @@ public sealed class ImageCodecAdapterTests
         Assert.NotNull(smask);
         Assert.Equal(samples[4], global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(smask!)
             .GetSamples(0, 0, 8, 4, 0, null));
-        Assert.Equal(3, colourSpace.GetNumberOfComponents());
+        Assert.Equal(3, colourSpace.NumberOfComponents);
         Assert.Equal(8 * 4 * 3, colour3.Length);
     }
 
@@ -9262,7 +9262,7 @@ public sealed class ImageCodecAdapterTests
             Assert.Null(smask);
             Assert.Equal(indexes.Select(index => (byte)index), decoded);
             Assert.Equal(8, bitsPerComponent);
-            Assert.Equal(3, colourSpace.GetNumberOfComponents());
+            Assert.Equal(3, colourSpace.NumberOfComponents);
         }
         // Columns 1, 3 and 5 of rows 0 and 2.
         Assert.Equal(new byte[] { 1, 3, 1, 1, 3, 1 }, DecodeJpxFilter(data, false, RegionEveryOther()).Decoded);
@@ -9301,8 +9301,8 @@ public sealed class ImageCodecAdapterTests
             new byte[] { 1, 35, 69, 103, 137, 171, 205, 239, 1, 35, 69, 103, 137, 171, 205, 239 },
             decoded);
         Assert.Equal(4, bitsPerComponent);
-        Assert.Equal(3, colourSpace.GetNumberOfComponents());
-        Assert.ThrowsAny<IOException>(() => JpxImage(data).GetImage());
+        Assert.Equal(3, colourSpace.NumberOfComponents);
+        Assert.ThrowsAny<IOException>(() => JpxImage(data).Image);
         Assert.Equal(new byte[] { 0x13, 0x50, 0x13, 0x50 }, DecodeJpxFilter(data, false, RegionEveryOther()).Decoded);
 
         // 1-bit indexes.
@@ -9310,7 +9310,7 @@ public sealed class ImageCodecAdapterTests
         (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
         Assert.Equal(new byte[] { 51, 51, 51, 51 }, decoded);
         Assert.Equal(1, bitsPerComponent);
-        Assert.Equal(1, colourSpace.GetNumberOfComponents());
+        Assert.Equal(1, colourSpace.NumberOfComponents);
         Assert.Equal(new byte[] { 0x40, 0x40 }, DecodeJpxFilter(data, false, RegionEveryOther()).Decoded);
         AssertJpxImageRendersAs(
             data, Enumerable.Range(0, pixels).Select(index => (index >> 1 & 1) == 0 ? 0xff000000 : 0xffffffff).ToArray());
@@ -9324,8 +9324,8 @@ public sealed class ImageCodecAdapterTests
             Enumerable.Range(0, pixels).SelectMany(index => new[] { (byte)(index * 9 >> 8), (byte)(index * 9) }),
             decoded);
         Assert.Equal(12, bitsPerComponent);
-        Assert.Equal(3, colourSpace.GetNumberOfComponents());
-        Assert.ThrowsAny<IOException>(() => JpxImage(data).GetImage());
+        Assert.Equal(3, colourSpace.NumberOfComponents);
+        Assert.ThrowsAny<IOException>(() => JpxImage(data).Image);
 
         // One-, two- and five-column palettes: 8-bit CS_GRAY indexes.
         foreach (var palette in new[] { new[] { new[] { 0 }, [77], [180], [255] },
@@ -9336,7 +9336,7 @@ public sealed class ImageCodecAdapterTests
             (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
             Assert.Equal(twoBit.Select(index => (byte)index), decoded);
             Assert.Equal(8, bitsPerComponent);
-            Assert.Equal(1, colourSpace.GetNumberOfComponents());
+            Assert.Equal(1, colourSpace.NumberOfComponents);
             uint[] linearGray = [0xff000000, 0xff0d0d0d, 0xff161616, 0xff1c1c1c];
             AssertJpxImageRendersAs(data, twoBit.Select(index => linearGray[index]).ToArray());
         }
@@ -9348,7 +9348,7 @@ public sealed class ImageCodecAdapterTests
         (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
         Assert.Equal(Enumerable.Range(0, pixels).Select(index => (byte)(index & 7)), decoded);
         Assert.Equal(8, bitsPerComponent);
-        Assert.Equal(1, colourSpace.GetNumberOfComponents());
+        Assert.Equal(1, colourSpace.NumberOfComponents);
 
         data = PaletteJpx(12, Enumerable.Range(0, 300).Select(e => new[] { e & 255 }).ToArray(), index => index * 9);
         (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
@@ -9356,7 +9356,7 @@ public sealed class ImageCodecAdapterTests
             Enumerable.Range(0, pixels).SelectMany(index => new[] { (byte)(index * 9 >> 8), (byte)(index * 9) }),
             decoded);
         Assert.Equal(16, bitsPerComponent);
-        Assert.Equal(1, colourSpace.GetNumberOfComponents());
+        Assert.Equal(1, colourSpace.NumberOfComponents);
         AssertJpxImageRendersAs(
             data, Enumerable.Range(0, pixels).Select(index => index < 15 ? 0xff000000 : 0xff0d0d0d).ToArray());
 
@@ -9369,8 +9369,8 @@ public sealed class ImageCodecAdapterTests
         (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
         Assert.Equal(Enumerable.Repeat((byte)0x1b, 8), decoded);
         Assert.Equal(2, bitsPerComponent);
-        Assert.Equal(3, colourSpace.GetNumberOfComponents());
-        Assert.ThrowsAny<IOException>(() => JpxImage(data).GetImage());
+        Assert.Equal(3, colourSpace.NumberOfComponents);
+        Assert.ThrowsAny<IOException>(() => JpxImage(data).Image);
 
         data = PaletteJpx(
             4, Enumerable.Range(0, 16).Select(e => new[] { e * 17, 255 - e }).ToArray(), index => index & 15);
@@ -9379,13 +9379,13 @@ public sealed class ImageCodecAdapterTests
             new byte[] { 1, 35, 69, 103, 137, 171, 205, 239, 1, 35, 69, 103, 137, 171, 205, 239 },
             decoded);
         Assert.Equal(4, bitsPerComponent);
-        Assert.Equal(3, colourSpace.GetNumberOfComponents());
+        Assert.Equal(3, colourSpace.NumberOfComponents);
 
         data = PaletteJpx(1, [[0], [255]], index => index >> 1 & 1);
         (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
         Assert.Equal(new byte[] { 51, 51, 51, 51 }, decoded);
         Assert.Equal(1, bitsPerComponent);
-        Assert.Equal(1, colourSpace.GetNumberOfComponents());
+        Assert.Equal(1, colourSpace.NumberOfComponents);
 
         // An alpha channel: translucent, bitmask or, when every entry is
         // opaque, an opaque model without alpha.
@@ -9405,7 +9405,7 @@ public sealed class ImageCodecAdapterTests
             Assert.Null(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetAlphaRaster(palette));
             (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
             Assert.Equal(twoBit.Select(index => (byte)index), decoded);
-            Assert.Equal(3, colourSpace.GetNumberOfComponents());
+            Assert.Equal(3, colourSpace.NumberOfComponents);
             if (transparency == global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT)
                 Assert.ThrowsAny<Exception>(() => DecodeJpxFilter(data, true));
             else
@@ -9453,7 +9453,7 @@ public sealed class ImageCodecAdapterTests
             var (decoded, _, colourSpace, bitsPerComponent) = DecodeJpxFilter(data, false);
             Assert.True(indexes.SequenceEqual(decoded), name);
             Assert.Equal(8, bitsPerComponent);
-            Assert.Equal(3, colourSpace.GetNumberOfComponents());
+            Assert.Equal(3, colourSpace.NumberOfComponents);
         }
 
         // Five columns of which the mapping uses three: grey indexes.
@@ -9462,7 +9462,7 @@ public sealed class ImageCodecAdapterTests
             cmap: [0, 1, 2]);
         var (grey, _, greySpace, _) = DecodeJpxFilter(fiveColumns, false);
         Assert.Equal(indexes, grey);
-        Assert.Equal(1, greySpace.GetNumberOfComponents());
+        Assert.Equal(1, greySpace.NumberOfComponents);
 
         foreach (var cmap in new byte[][] { [1], [0, 1, 5] })
         {
@@ -9476,7 +9476,7 @@ public sealed class ImageCodecAdapterTests
     private static DecodeOptions RegionEveryOther()
     {
         var options = new DecodeOptions(2);
-        options.SetSourceRegion(SKRectI.Create(1, 0, 6, 4));
+        options.SourceRegion = SKRectI.Create(1, 0, 6, 4);
         return options;
     }
 
@@ -9484,7 +9484,7 @@ public sealed class ImageCodecAdapterTests
     // /BitsPerComponent, so both come from JPXFilter.
     private static PDImageXObject JpxImage(byte[] data, PDDocument? document = null)
     {
-        var stream = document?.GetDocument().CreateCOSStream() ?? new COSStream();
+        var stream = document?.Document.CreateCOSStream() ?? new COSStream();
         using (var output = stream.CreateRawOutputStream())
             output.Write(data);
         stream.SetItem(COSName.Type, COSName.Xobject);
@@ -9499,7 +9499,7 @@ public sealed class ImageCodecAdapterTests
     // rendered at 72 dpi, both give these ARGB pixels.
     private static void AssertJpxImageRendersAs(byte[] data, uint[] argb)
     {
-        AssertArgb(argb, JpxImage(data).GetImage(), "getImage");
+        AssertArgb(argb, JpxImage(data).Image, "getImage");
         using var document = new PDDocument();
         var page = new PDPage(new PDRectangle(8, 4));
         document.AddPage(page);
@@ -9531,8 +9531,8 @@ public sealed class ImageCodecAdapterTests
         using var encoded = stream.CreateRawInputStream();
         using var decoded = new MemoryStream();
         var result = new JPXFilter().Decode(encoded, decoded, stream, 0, options ?? DecodeOptions.Default);
-        return (decoded.ToArray(), result.GetJPXSMask(), result.GetJPXColorSpace(),
-            result.GetParameters().GetInt(COSName.BitsPerComponent));
+        return (decoded.ToArray(), result.JPXSMask, result.JPXColorSpace,
+            result.Parameters.GetInt(COSName.BitsPerComponent));
     }
 
     // A lossless 8x4 grey + alpha JP2 as OpenJPEG writes one: colr
@@ -9958,7 +9958,7 @@ public sealed class ImageReadParameterTests
         Assert.Equal(SKColorType.Gray8, expected.ColorType);
         using var document = new PDDocument();
         var image = JPEGFactory.CreateFromByteArray(document, IccRenderFixtures.Signed(jpeg));
-        Assert.IsType<PDDeviceGray>(image.GetColorSpace());
+        Assert.IsType<PDDeviceGray>(image.ColorSpace);
         using (var stream = image.CreateInputStream(new DecodeOptions(0, 0, width, height)))
         using (var decoded = new MemoryStream())
         {
@@ -9966,9 +9966,9 @@ public sealed class ImageReadParameterTests
             Assert.Equal(width * height, decoded.Length);
         }
 
-        var raw = image.GetRawRaster();
+        var raw = image.RawRaster;
         Assert.Equal(1, raw.NumberOfBands);
-        var rgb = image.GetImage();
+        var rgb = image.Image;
         Assert.Equal((width, height), (rgb.Width, rgb.Height));
         var samples = expected.GetPixelSpan();
         var sample = new int[1];
@@ -10062,9 +10062,9 @@ public sealed class ImageReaderSizeTests
             using (var document = new PDDocument())
             {
                 var image = JPEGFactory.CreateFromByteArray(document, IccRenderFixtures.Signed(data));
-                Assert.Equal((width, height), (image.GetWidth(), image.GetHeight()));
+                Assert.Equal((width, height), (image.Width, image.Height));
                 // The upstream PDDeviceCMYKTest replaces PDDeviceCMYK.INSTANCE with a subclass.
-                Assert.IsAssignableFrom(colorSpace, image.GetColorSpace());
+                Assert.IsAssignableFrom(colorSpace, image.ColorSpace);
             }
             Assert.True(decodes == global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread, $"{name} decoded pixels.");
 
@@ -10107,11 +10107,11 @@ public sealed class ImageReaderSizeTests
             using var decoded = new MemoryStream();
             var decodes = global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread;
             var result = new JPXFilter().Decode(encoded, decoded, stream, 0);
-            var smask = result.GetJPXSMask();
+            var smask = result.JPXSMask;
             Assert.True(decodes + 1 == global::DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread,
                 $"{name}: {DripSharp.PdfCarton.Imaging.ImageReader.DecodesOnCurrentThread - decodes} decodes.");
-            Assert.Equal(40, result.GetParameters().GetInt(COSName.Width));
-            Assert.Equal(24, result.GetParameters().GetInt(COSName.Height));
+            Assert.Equal(40, result.Parameters.GetInt(COSName.Width));
+            Assert.Equal(24, result.Parameters.GetInt(COSName.Height));
             Assert.Equal(40 * 24 * bands, decoded.Length);
         }
         Assert.Equal("ftyp", System.Text.Encoding.ASCII.GetString(
@@ -10329,13 +10329,13 @@ public sealed class BitmapDrawCopyTests
                 2 => global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_BILINEAR,
                 _ => global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_INTERPOLATION_BICUBIC,
             });
-        graphics.SetTransform(transform switch
+        graphics.Transform = transform switch
         {
             0 => SKMatrix.Identity,
             1 => SKMatrix.CreateScaleTranslation(1.7f, 1.3f, 0.4f, 0.3f),
             2 => SKMatrix.Concat(SKMatrix.CreateTranslation(20, -10), SKMatrix.CreateRotation(0.3f)),
             _ => SKMatrix.CreateScale(0.35f, 0.5f),
-        });
+        };
     }
 
     // The same draws through a bitmap-backed graphics (live pixels) and a
@@ -10356,11 +10356,11 @@ public sealed class BitmapDrawCopyTests
             {
                 Configure(graphics, hint, transform);
                 graphics.DrawImage(page, 3, 5, 103, 95, 150, 100, 250, 190, null);
-                graphics.SetComposite(global::DripSharp.PdfCarton.Drawing.AlphaComposite.GetInstance(global::DripSharp.PdfCarton.Drawing.AlphaComposite.SRC_OVER, 0.6f));
+                graphics.Composite = global::DripSharp.PdfCarton.Drawing.AlphaComposite.GetInstance(global::DripSharp.PdfCarton.Drawing.AlphaComposite.SRC_OVER, 0.6f);
                 graphics.DrawImage(page, SKMatrix.CreateScaleTranslation(0.4f, 0.45f, 30.5f, 20.25f), null);
             }
         }
-        Assert.Equal(copied.Bytes, live.GetPixelSpan().ToArray());
+        Assert.Equal(copied.Bytes, live.PixelSpan.ToArray());
     }
 
     // CopyArea snapshots only the source area under an integer translation;
@@ -10388,7 +10388,7 @@ public sealed class BitmapDrawCopyTests
             using (var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(actual))
             {
                 Configure(graphics, hint, 0);
-                graphics.SetTransform(translation);
+                graphics.Transform = translation;
                 graphics.CopyArea(x, y, width, height, dx, dy);
             }
             using (var snapshot = expected.ToSKBitmap())
@@ -10406,7 +10406,7 @@ public sealed class BitmapDrawCopyTests
                 canvas.DrawBitmap(snapshot, new SKRect(x, y, x + width, y + height),
                     new SKRect(x + dx, y + dy, x + dx + width, y + dy + height), options, paint);
             }
-            Assert.True(expected.GetPixelSpan().SequenceEqual(actual.GetPixelSpan()),
+            Assert.True(expected.PixelSpan.SequenceEqual(actual.PixelSpan),
                 $"hint {hint} transform {transform} area ({x},{y},{width},{height}) by ({dx},{dy})");
         }
     }
@@ -10462,7 +10462,7 @@ public sealed class RenderingBitmapLifetimeTests
                     AssertUnchangedButPageImage(live, bytes, renderer, $"page {page} as {name}");
                 }
         }
-        Assert.True(renderer.GetPageImage() is not null,
+        Assert.True(renderer.PageImage is not null,
             "the renderer no longer holds the page image of its last render.");
 
         // Printing rasterizes each page into an image of its own first, at
@@ -10472,7 +10472,7 @@ public sealed class RenderingBitmapLifetimeTests
         var paper = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
             612, 792, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         var format = new global::DripSharp.PdfCarton.Printing.PageFormat();
-        var printRaster = (long)(format.GetWidth() * 2) * (long)(format.GetHeight() * 2) * 4;
+        var printRaster = (long)(format.Width * 2) * (long)(format.Height * 2) * 4;
         live = CompatPixels.LiveCount;
         bytes = CompatPixels.OutstandingBytes;
         foreach (var page in Pages)
@@ -10499,12 +10499,12 @@ public sealed class RenderingBitmapLifetimeTests
     public void ImageDecodingLeavesOnlyCollectableIntermediateBitmaps()
     {
         using var document = Loader.LoadPDF(Signed(Fixture()));
-        var resources = document.GetPage(Images).GetResources();
+        var resources = document.GetPage(Images).Resources;
         var streams = ImageNames.Concat(["ImBad"]).ToDictionary(
             name => name,
-            name => (COSStream)resources.GetXObject(COSName.GetPDFName(name)).GetCOSObject());
+            name => (COSStream)resources.GetXObject(COSName.GetPDFName(name)).COSObject);
         PDImageXObject Fresh(string name) => new(new PDStream(streams[name]), resources);
-        var expected = ImageNames.ToDictionary(name => name, name => ImageHash(() => Fresh(name).GetImage()));
+        var expected = ImageNames.ToDictionary(name => name, name => ImageHash(() => Fresh(name).Image));
         Settle();
         var live = CompatPixels.LiveCount;
         var bytes = CompatPixels.OutstandingBytes;
@@ -10513,12 +10513,12 @@ public sealed class RenderingBitmapLifetimeTests
         {
             foreach (var name in ImageNames)
             {
-                Assert.Equal(expected[name], ImageHash(() => Fresh(name).GetImage()));
+                Assert.Equal(expected[name], ImageHash(() => Fresh(name).Image));
                 left = Math.Max(left, CollectImageGarbage(bytes));
                 AssertUnchanged(live, bytes, name);
             }
             // The soft mask fails to decode after the image itself decoded.
-            Assert.ThrowsAny<Exception>(() => Fresh("ImBad").GetImage());
+            Assert.ThrowsAny<Exception>(() => Fresh("ImBad").Image);
             left = Math.Max(left, CollectImageGarbage(bytes));
             AssertUnchanged(live, bytes, "image with a corrupt soft mask");
         }
@@ -10659,7 +10659,7 @@ public sealed class RenderingBitmapLifetimeTests
     {
         using var graphics = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(canvas);
         new PDFRenderer(document).RenderPageToGraphics(page, graphics);
-        if (page == OneMaskedFill) Assert.IsType<SoftMask>(graphics.GetPaint());
+        if (page == OneMaskedFill) Assert.IsType<SoftMask>(graphics.Paint);
         Settle();
         // The graphics keeps the page's flipped transform, as in PDFBox: the
         // fill covers device pixel (35, 109), blank after the masked page and
@@ -10683,10 +10683,10 @@ public sealed class RenderingBitmapLifetimeTests
         using var document = Loader.LoadPDF(Signed(Fixture()));
         var renderer = new PDFRenderer(document);
         var image = renderer.RenderImage(OneMaskedFill, 2, ImageType.Argb);
-            Assert.Same(image, renderer.GetPageImage());
+            Assert.Same(image, renderer.PageImage);
         var blended = renderer.RenderImage(GroupsAndBlending, 2, ImageType.Rgb);
         {
-            var pageImage = renderer.GetPageImage();
+            var pageImage = renderer.PageImage;
             Assert.NotSame(blended, pageImage);
             Assert.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB,
                 global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageType(pageImage));
@@ -10739,11 +10739,11 @@ public sealed class RenderingBitmapLifetimeTests
 
     private static object[] PinImages(PDPage page)
     {
-        var resources = page.GetResources();
+        var resources = page.Resources;
         return ImageNames.SelectMany(name =>
         {
             var image = (PDImageXObject)resources.GetXObject(COSName.GetPDFName(name));
-            return new object[] { image, image.GetImage() };
+            return new object[] { image, image.Image };
         }).ToArray();
     }
 
@@ -10828,7 +10828,7 @@ public sealed class RenderingBitmapLifetimeTests
     // renderer keeps (PDFRenderer.getPageImage, unless already disposed).
     private static (long Live, long Bytes) CountersButPageImage(PDFRenderer renderer)
     {
-        var kept = renderer.GetPageImage();
+        var kept = renderer.PageImage;
         var held = kept is not null;
         return (CompatPixels.LiveCount - (held ? 1 : 0),
             CompatPixels.OutstandingBytes - (held && kept!.HasPixels ? kept.ByteCount : 0));
@@ -11110,12 +11110,12 @@ public sealed class FourComponentJpegTests
         using var document = new PDDocument();
         var image = JPEGFactory.CreateFromByteArray(document, Signed(jpeg));
         // The upstream PDDeviceCMYKTest replaces PDDeviceCMYK.INSTANCE with a subclass.
-        Assert.IsAssignableFrom<PDDeviceCMYK>(image.GetColorSpace());
+        Assert.IsAssignableFrom<PDDeviceCMYK>(image.ColorSpace);
         using var stream = image.CreateInputStream();
         using var samples = new MemoryStream();
         stream.CopyTo(samples);
         Assert.Equal(width * height * 4, samples.Length);
-        Assert.Equal(4, image.GetRawRaster().NumberOfBands);
+        Assert.Equal(4, image.RawRaster.NumberOfBands);
         return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(samples.ToArray()))
             .ToLowerInvariant();
     }
@@ -11149,7 +11149,7 @@ public sealed class FourComponentJpegTests
         const int tolerance = 4;
         using var document = new PDDocument();
         var image = JPEGFactory.CreateFromByteArray(document, Signed(Fixture(fixture)));
-        var rgb = image.GetImage();
+        var rgb = image.Image;
         Assert.Equal((61, 45), (rgb.Width, rgb.Height));
         var expected = Convert.FromHexString(colours);
         var index = 0;
@@ -11257,7 +11257,7 @@ public sealed class PathIteratorTests
                     Segments(global::DripSharp.PdfCarton.Drawing.PathHelpers.ShapePathIterator(shape, transform)));
             }
             var iterator = global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(path, transform);
-            Assert.Equal(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_EVEN_ODD, iterator.GetWindingRule());
+            Assert.Equal(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_EVEN_ODD, iterator.WindingRule);
             var floats = new float[6];
             Assert.Equal(global::DripSharp.PdfCarton.Drawing.PathIterator.SEG_MOVETO, iterator.CurrentSegment(floats));
             Assert.Equal(expected[0], Segment(0, floats.Take(2).Select(value => (double)value)));
@@ -11270,7 +11270,7 @@ public sealed class PathIteratorTests
             Segments(global::DripSharp.PdfCarton.Drawing.PathHelpers.ShapePathIterator(rectangle, rotation)));
         var ellipse = new global::DripSharp.PdfCarton.Drawing.Ellipse(0, 0, 40, 20).GetPathIterator(rotation, 0.5);
         Assert.Equal("4:", Segments(ellipse)[^1]);
-        Assert.True(ellipse.IsDone());
+        Assert.True(ellipse.IsDone);
         ellipse.Dispose();
     }
 
@@ -11281,10 +11281,10 @@ public sealed class PathIteratorTests
         var small = Polyline(10);
         long Allocated(global::DripSharp.PdfCarton.Drawing.Path2D path)
         {
-            global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(path, null).IsDone();
+            _ = global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(path, null).IsDone;
             var before = GC.GetAllocatedBytesForCurrentThread();
             var iterator = global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(path, null);
-            Assert.False(iterator.IsDone());
+            Assert.False(iterator.IsDone);
             var coordinates = new double[6];
             for (var segment = 0; segment < 5; segment++, iterator.Next())
                 iterator.CurrentSegment(coordinates);
@@ -11328,7 +11328,7 @@ public sealed class PathIteratorTests
         iterator.Next();
         iterator.Next();
         global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(target, iterator, false);
-        Assert.True(iterator.IsDone());
+        Assert.True(iterator.IsDone);
         Assert.Equal(new[] { "0:0,0", "1:7,0", "1:8,1", "4:" },
             Segments(global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(target, null)));
         // A partially read iterator appended to its own path reads the
@@ -11391,8 +11391,8 @@ public sealed class PathIteratorTests
             using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(image);
             using var inverse = new SKPath { FillType = SKPathFillType.InverseWinding };
             inverse.AddRect(new SKRect(3, 2, 7, 4));
-            graphics.SetClip(inverse);
-            if (roundTrip) graphics.SetClip(graphics.GetClip());
+            graphics.Clip = inverse;
+            if (roundTrip) graphics.Clip = graphics.Clip;
             graphics.SetColor(SKColors.Black);
             graphics.FillRect(0, 0, 10, 6);
             return image.Pixels.Select(pixel => (uint)pixel).ToArray();
@@ -11543,8 +11543,8 @@ public sealed class PathIteratorTests
             public override void MoveTo(float x, float y)
             {
                 base.MoveTo(x, y);
-                GetLinePath().MoveTo(x + 30, y + 40);
-                points.Add(Point(GetCurrentPoint()));
+                LinePath.MoveTo(x + 30, y + 40);
+                points.Add(Point(CurrentPoint));
             }
 
             public override void LineTo(float x, float y)
@@ -11552,14 +11552,14 @@ public sealed class PathIteratorTests
                 base.LineTo(x, y);
                 if (points.Count == 1)
                 {
-                    GetLinePath().MoveTo(5, 6);
-                    GetLinePath().Transform(SKMatrix.CreateTranslation(1, 1));
+                    LinePath.MoveTo(5, 6);
+                    LinePath.Transform(SKMatrix.CreateTranslation(1, 1));
                 }
                 else
                 {
-                    GetLinePath().Reset();
+                    LinePath.Reset();
                 }
-                points.Add(Point(GetCurrentPoint()));
+                points.Add(Point(CurrentPoint));
             }
         }
     }
@@ -11834,9 +11834,9 @@ public sealed class PathIteratorTests
             var bitmap = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(
                 1, 1, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
             using var graphics = new global::DripSharp.PdfCarton.Drawing.Graphics2D(bitmap);
-            graphics.SetTransform(start);
+            graphics.Transform = start;
             graphics.Rotate(Radians(degrees));
-            return graphics.GetTransform();
+            return graphics.Transform;
         }
         static float[] Linear(SKMatrix m) => [m.ScaleX, m.SkewY, m.SkewX, m.ScaleY, m.TransX, m.TransY];
 
@@ -11923,7 +11923,7 @@ public sealed class PathIteratorTests
                         global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_STROKE_PURE);
                 }
                 graphics.SetColor(SKColors.Black);
-                graphics.Transform(transform);
+                graphics.ConcatTransform(transform);
                 draw(graphics);
             }
             return Enumerable.Range(0, height).Select(y => Enumerable.Range(0, width)
@@ -11942,7 +11942,7 @@ public sealed class PathIteratorTests
         // included (its right side at x 20.849 covers column 20 only).
         void Rectangle(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics)
         {
-            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(1));
+            graphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(1);
             graphics.Draw(new SKRect(1, 1, 20.849f, 14.168f));
         }
         var rectangle = Alpha(24, 18, pure: false, SKMatrix.Identity, Rectangle);
@@ -11964,8 +11964,8 @@ public sealed class PathIteratorTests
         // Device x 6.25 moves to 6.5 (pure: stays); the stroke is 1.35 px wide.
         void Vertical(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics)
         {
-            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.9f, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_BUTT,
-                global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10, null, 0));
+            graphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(0.9f, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_BUTT,
+                global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10, null, 0);
             using var path = new SKPath();
             path.MoveTo(4.1f, 1.3f);
             path.LineTo(4.1f, 8.6f);
@@ -11978,8 +11978,8 @@ public sealed class PathIteratorTests
         // rasterisers differ slightly, so its column sums are compared.
         void Curve(global::DripSharp.PdfCarton.Drawing.Graphics2D graphics)
         {
-            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(1.3f, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_ROUND,
-                global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10, null, 0));
+            graphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(1.3f, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_ROUND,
+                global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10, null, 0);
             using var path = new SKPath();
             path.MoveTo(1.2f, 1.3f);
             path.CubicTo(2.1f, 9.7f, 7.3f, 9.9f, 9.3f, 2.2f);
@@ -12010,8 +12010,8 @@ public sealed class PathIteratorTests
         // it is visible (x 0..2 dash with square caps from x -0.5).
         var dashed = Alpha(24, 16, pure: false, SKMatrix.Identity, graphics =>
         {
-            graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(1, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_SQUARE,
-                global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10, [2, 2], 0));
+            graphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(1, global::DripSharp.PdfCarton.Drawing.BasicStroke.CAP_SQUARE,
+                global::DripSharp.PdfCarton.Drawing.BasicStroke.JOIN_MITER, 10, [2, 2], 0);
             using var path = new SKPath();
             path.MoveTo(-3000000, 10.5f);
             path.LineTo(3000000, 10.5f);
@@ -12028,8 +12028,8 @@ public sealed class PathIteratorTests
             var recording = new BoundsRecordingPaint();
             Alpha(16, 16, pure: false, SKMatrix.Identity, graphics =>
             {
-                graphics.SetPaint(recording);
-                graphics.SetStroke(new global::DripSharp.PdfCarton.Drawing.BasicStroke(width));
+                graphics.Paint = recording;
+                graphics.Stroke = new global::DripSharp.PdfCarton.Drawing.BasicStroke(width);
                 graphics.Draw(new SKRect(1.2f, 1.2f, 10.2f, 10.2f));
             });
             Assert.Equal(new SKRect(1.2f, 1.2f, 10.2f, 10.2f), recording.UserBounds);
@@ -12048,7 +12048,7 @@ public sealed class PathIteratorTests
                 colorModel, deviceBounds, userBounds, transform, hints);
         }
 
-        public int GetTransparency() => new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red).GetTransparency();
+        public int Transparency => new global::DripSharp.PdfCarton.Drawing.RgbColor(SKColors.Red).Transparency;
     }
 
     // Java 2D keeps a Rectangle2D clip that its transform keeps axis-aligned
@@ -12067,7 +12067,7 @@ public sealed class PathIteratorTests
                 graphics.SetRenderingHint(global::DripSharp.PdfCarton.Drawing.RenderingHints.KEY_ANTIALIASING,
                     global::DripSharp.PdfCarton.Drawing.RenderingHints.VALUE_ANTIALIAS_ON);
                 clip(graphics);
-                graphics.SetTransform(SKMatrix.Identity);
+                graphics.Transform = SKMatrix.Identity;
                 graphics.SetColor(SKColors.Red);
                 graphics.FillRect(0, 0, 10, 6);
             }
@@ -12086,27 +12086,27 @@ public sealed class PathIteratorTests
         // Pixel centres x 2.5 and y 1.5 lie on the left and top edges, inside.
         Assert.Equal(
             ["..........", "..###.....", "..###.....", "..........", "..........", ".........."],
-            Mask(graphics => graphics.SetClip(new SKRect(2.5f, 1.5f, 5.5f, 3.49f))));
+            Mask(graphics => graphics.Clip = new SKRect(2.5f, 1.5f, 5.5f, 3.49f)));
         // Device x 1.6..7.6 and y 1.6..5.35, then clipped to x < 7.1; a
         // rectangle and its clip stay a rectangle, which GetClip returns.
         Assert.Equal(
             ["..........", "..........", "..#####...", "..#####...", "..#####...", ".........."],
             Mask(graphics =>
             {
-                graphics.SetTransform(flip);
-                graphics.SetClip(new SKRect(1, 0.5f, 5, 3));
-                Assert.IsType<SKRect>(graphics.GetClip());
-                graphics.SetTransform(SKMatrix.Identity);
-                graphics.Clip(new SKRect(0.5f, 0, 7.1f, 6));
+                graphics.Transform = flip;
+                graphics.Clip = new SKRect(1, 0.5f, 5, 3);
+                Assert.IsType<SKRect>(graphics.Clip);
+                graphics.Transform = SKMatrix.Identity;
+                graphics.IntersectClip(new SKRect(0.5f, 0, 7.1f, 6));
             }));
         // The same rectangle as a path keeps x 1.25..7.25 and y 1.25..5.25.
         Assert.Equal(
             ["..........", ".######...", ".######...", ".######...", ".######...", ".........."],
             Mask(graphics =>
             {
-                graphics.SetTransform(flip);
+                graphics.Transform = flip;
                 using var path = RectanglePath(1, 0.5f, 5, 3);
-                graphics.SetClip(path);
+                graphics.Clip = path;
             }));
         // Cut by a rectangle, that path clip becomes the rectangle of the
         // pixels it touches, x 1..8 and y 1..6.
@@ -12114,11 +12114,11 @@ public sealed class PathIteratorTests
             ["..........", ".#######..", ".#######..", ".#######..", ".#######..", ".#######.."],
             Mask(graphics =>
             {
-                graphics.SetTransform(flip);
+                graphics.Transform = flip;
                 using var path = RectanglePath(1, 0.5f, 5, 3);
-                graphics.SetClip(path);
-                graphics.SetTransform(SKMatrix.Identity);
-                graphics.Clip(new SKRect(0.5f, 0, 7.1f, 6));
+                graphics.Clip = path;
+                graphics.Transform = SKMatrix.Identity;
+                graphics.IntersectClip(new SKRect(0.5f, 0, 7.1f, 6));
             }));
         // Java has no inverse fills; an inverse SKPath clip keeps what lies
         // outside its outline, also after a rectangle holding the outline
@@ -12129,8 +12129,8 @@ public sealed class PathIteratorTests
             {
                 using var path = RectanglePath(3, 2, 7, 4);
                 path.FillType = SKPathFillType.InverseWinding;
-                graphics.SetClip(path);
-                graphics.Clip(new SKRect(1, 1, 9, 5));
+                graphics.Clip = path;
+                graphics.IntersectClip(new SKRect(1, 1, 9, 5));
             }));
     }
 
@@ -12323,15 +12323,16 @@ public sealed class PathIteratorTests
     {
         internal List<(bool Frame, bool Hole)> Clips { get; } = [];
 
-        public override void SetClip(object? clip)
-        {
-            if (clip is global::DripSharp.PdfCarton.Drawing.Area area)
-            {
-                using var path = area.ToSKPath();
-                Clips.Add((path.Contains(200, 702), path.Contains(200, 695)));
-            }
-            base.SetClip(clip);
-        }
+        public override object? Clip {
+    set {
+              if (value is global::DripSharp.PdfCarton.Drawing.Area area)
+              {
+                  using var path = area.ToSKPath();
+                  Clips.Add((path.Contains(200, 702), path.Contains(200, 695)));
+              }
+              base.Clip = value;
+          }
+  }
     }
 
     // A square page whose content may fill with /P1, a solid red tiling
@@ -12356,12 +12357,13 @@ public sealed class PathIteratorTests
         internal List<WeakReference<global::DripSharp.PdfCarton.Drawing.Path2D>> Clips { get; } = [];
         internal List<string> Fills { get; } = [];
 
-        public override object? GetClip()
-        {
-            var clip = base.GetClip();
-            if (clip is global::DripSharp.PdfCarton.Drawing.Path2D path) Clips.Add(new WeakReference<global::DripSharp.PdfCarton.Drawing.Path2D>(path));
-            return clip;
-        }
+        public override object? Clip {
+    get {
+              var clip = base.Clip;
+              if (clip is global::DripSharp.PdfCarton.Drawing.Path2D path) Clips.Add(new WeakReference<global::DripSharp.PdfCarton.Drawing.Path2D>(path));
+              return clip;
+          }
+  }
 
         public override void Fill(object shape)
         {
@@ -12405,7 +12407,7 @@ public sealed class PathIteratorTests
     internal static List<string> Segments(global::DripSharp.PdfCarton.Drawing.PathIterator iterator)
     {
         var result = new List<string>();
-        for (; !iterator.IsDone(); iterator.Next())
+        for (; !iterator.IsDone; iterator.Next())
         {
             var coordinates = new double[6];
             var type = iterator.CurrentSegment(coordinates);
@@ -12800,6 +12802,6 @@ public sealed class JavaSortConsumerTests
             + "110,102,55,36,28,39,113,83,94,84,45,56,47,67,29,114,87,68,79,60,58,75,48,59,2,106,112,"
             + "40,20,1,85,66,12,86,51,32,117,0,77,105,31,4,21,116,97,108,78,89,43,13,24,98,5,70,81,"
             + "62,109,90,35,16,50,100,54,27,8"),
-            positions.Select(position => int.Parse(position.GetUnicode())));
+            positions.Select(position => int.Parse(position.Unicode)));
     }
 }

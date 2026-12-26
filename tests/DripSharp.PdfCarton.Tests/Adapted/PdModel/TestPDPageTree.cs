@@ -18,11 +18,11 @@ public class TestPDPageTree {
       = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDPageTree),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "with_outline.pdf"))));
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline outline
-      = this.doc.GetDocumentCatalog().GetDocumentOutline();
+      = this.doc.DocumentCatalog.DocumentOutline;
     foreach (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem current in outline.Children()) {
-      if (global::DripSharp.Runtime.JavaCompat.StringContains(current.GetTitle(), "Second")) {
+      if (global::DripSharp.Runtime.JavaCompat.StringContains(current.Title, "Second")) {
         global::DripSharp.Testing.JavaAssertions.Equal(2,
-          this.doc.GetPages().IndexOf(current.FindDestinationPage(this.doc)), null);
+          this.doc.Pages.IndexOf(current.FindDestinationPage(this.doc)), null);
       }
     }
   }
@@ -31,9 +31,9 @@ public class TestPDPageTree {
     this.doc
       = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDPageTree),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "with_outline.pdf"))));
-    for (int i = 0; (i < this.doc.GetNumberOfPages()); i++) {
+    for (int i = 0; (i < this.doc.NumberOfPages); i++) {
       global::DripSharp.Testing.JavaAssertions.Equal(i,
-        this.doc.GetPages().IndexOf(this.doc.GetPage(i)), null);
+        this.doc.Pages.IndexOf(this.doc.GetPage(i)), null);
     }
   }
 
@@ -42,9 +42,9 @@ public class TestPDPageTree {
       = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDPageTree),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "page_tree_multiple_levels.pdf"))));
-    for (int i = 0; (i < this.doc.GetNumberOfPages()); i++) {
+    for (int i = 0; (i < this.doc.NumberOfPages); i++) {
       global::DripSharp.Testing.JavaAssertions.Equal(i,
-        this.doc.GetPages().IndexOf(this.doc.GetPage(i)), null);
+        this.doc.Pages.IndexOf(this.doc.GetPage(i)), null);
     }
   }
 
@@ -53,7 +53,7 @@ public class TestPDPageTree {
       = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDPageTree),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "with_outline.pdf"))));
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
-      this.doc.GetPages().IndexOf(new global::DripSharp.PdfCarton.PdModel.PDPage()), null);
+      this.doc.Pages.IndexOf(new global::DripSharp.PdfCarton.PdModel.PDPage()), null);
   }
 
   internal virtual void TestInsertBeforeBlankPage() { {
@@ -69,14 +69,14 @@ public class TestPDPageTree {
           = new global::DripSharp.PdfCarton.PdModel.PDPage();
         document.AddPage(pageOne);
         document.AddPage(pageTwo);
-        document.GetPages().InsertBefore(pageThree, pageTwo);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, document.GetPages().IndexOf(pageOne),
+        document.Pages.InsertBefore(pageThree, pageTwo);
+        global::DripSharp.Testing.JavaAssertions.Equal(0, document.Pages.IndexOf(pageOne),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Page one should be placed at index 0."));
-        global::DripSharp.Testing.JavaAssertions.Equal(2, document.GetPages().IndexOf(pageTwo),
+        global::DripSharp.Testing.JavaAssertions.Equal(2, document.Pages.IndexOf(pageTwo),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Page two should be placed at index 2."));
-        global::DripSharp.Testing.JavaAssertions.Equal(1, document.GetPages().IndexOf(pageThree),
+        global::DripSharp.Testing.JavaAssertions.Equal(1, document.Pages.IndexOf(pageThree),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Page three should be placed at index 1."));
       } catch (global::System.Exception __dripsharpCaught_97_25_0) {
@@ -101,14 +101,14 @@ public class TestPDPageTree {
           = new global::DripSharp.PdfCarton.PdModel.PDPage();
         document.AddPage(pageOne);
         document.AddPage(pageTwo);
-        document.GetPages().InsertAfter(pageThree, pageTwo);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, document.GetPages().IndexOf(pageOne),
+        document.Pages.InsertAfter(pageThree, pageTwo);
+        global::DripSharp.Testing.JavaAssertions.Equal(0, document.Pages.IndexOf(pageOne),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Page one should be placed at index 0."));
-        global::DripSharp.Testing.JavaAssertions.Equal(1, document.GetPages().IndexOf(pageTwo),
+        global::DripSharp.Testing.JavaAssertions.Equal(1, document.Pages.IndexOf(pageTwo),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Page two should be placed at index 1."));
-        global::DripSharp.Testing.JavaAssertions.Equal(2, document.GetPages().IndexOf(pageThree),
+        global::DripSharp.Testing.JavaAssertions.Equal(2, document.Pages.IndexOf(pageThree),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Page three should be placed at index 2."));
       } catch (global::System.Exception __dripsharpCaught_116_25_0) {
@@ -124,7 +124,7 @@ public class TestPDPageTree {
     this.doc
       = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.CreateBufferFromStream(global::DripSharp.PdfCarton.Tests.Support.ResourceStream(typeof(global::DripSharp.PdfCarton.PdModel.TestPDPageTree),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-6040-nodeloop.pdf"))));
-    global::DripSharp.Testing.JavaAssertions.Null(this.doc.GetPage(0).GetResources(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.doc.GetPage(0).Resources, null);
   }
 
   [Xunit.Fact]

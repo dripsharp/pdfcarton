@@ -280,7 +280,7 @@ public class Path2D
     {
         ArgumentNullException.ThrowIfNull(iterator);
         var segment = new double[6];
-        for (; !iterator.IsDone(); iterator.Next())
+        for (; !iterator.IsDone; iterator.Next())
         {
             switch (iterator.CurrentSegment(segment))
             {

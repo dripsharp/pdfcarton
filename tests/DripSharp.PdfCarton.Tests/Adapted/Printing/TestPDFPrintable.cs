@@ -49,10 +49,10 @@ public class TestPDFPrintable {
           = (global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Blue;
         global::DripSharp.PdfCarton.Drawing.IStroke originalStroke
           = new global::DripSharp.PdfCarton.Drawing.BasicStroke(3.7F);
-        g2d.SetColor(originalColor);
-        g2d.SetBackground(originalBackground);
-        g2d.SetStroke(originalStroke);
-        global::SkiaSharp.SKMatrix originalTransform = g2d.GetTransform();
+        g2d.Color = originalColor;
+        g2d.Background = originalBackground;
+        g2d.Stroke = originalStroke;
+        global::SkiaSharp.SKMatrix originalTransform = g2d.Transform;
         global::SkiaSharp.SKRect originalClipDeviceBounds
           = global::DripSharp.PdfCarton.Printing.TestPDFPrintable.DeviceClipBounds(g2d);
         global::DripSharp.PdfCarton.Printing.PageFormat pf
@@ -61,16 +61,16 @@ public class TestPDFPrintable {
         int result = printable.Print(g2d, pf, 0);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Printing.PrintConstants.PAGE_EXISTS,
           result, null);
-        global::DripSharp.Testing.JavaAssertions.Equal(originalColor, g2d.GetColor(),
+        global::DripSharp.Testing.JavaAssertions.Equal(originalColor, g2d.Color,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "color should be unchanged after print()"));
-        global::DripSharp.Testing.JavaAssertions.Equal(originalBackground, g2d.GetBackground(),
+        global::DripSharp.Testing.JavaAssertions.Equal(originalBackground, g2d.Background,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "background should be unchanged after print()"));
-        global::DripSharp.Testing.JavaAssertions.Equal(originalStroke, g2d.GetStroke(),
+        global::DripSharp.Testing.JavaAssertions.Equal(originalStroke, g2d.Stroke,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "stroke should be unchanged after print()"));
-        global::DripSharp.Testing.JavaAssertions.Equal(originalTransform, g2d.GetTransform(),
+        global::DripSharp.Testing.JavaAssertions.Equal(originalTransform, g2d.Transform,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "transform should be unchanged after print() (translate/scale inside print() must not leak)"));
         global::DripSharp.Testing.JavaAssertions.Equal(originalClipDeviceBounds,
@@ -88,11 +88,11 @@ public class TestPDFPrintable {
   }
 
   private static global::SkiaSharp.SKRect DeviceClipBounds(global::DripSharp.PdfCarton.Drawing.Graphics2D g2d) {
-    object clip = g2d.GetClip();
+    object clip = g2d.Clip;
     if ((clip == default!)) {
       return default!;
     }
-    return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformedShapeBounds(g2d.GetTransform(),
+    return global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformedShapeBounds(g2d.Transform,
       clip);
   }
 
@@ -147,7 +147,7 @@ public class TestPDFPrintable {
           global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_INT_ARGB);
         global::DripSharp.PdfCarton.Drawing.Graphics2D g2d
           = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateGraphics(output);
-        g2d.SetColor(global::DripSharp.PdfCarton.Drawing.RgbColor.White);
+        g2d.Color = global::DripSharp.PdfCarton.Drawing.RgbColor.White;
         g2d.FillRect(0, 0, global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_WIDTH,
           global::DripSharp.PdfCarton.Printing.TestPDFPrintable.IMAGE_HEIGHT);
         global::DripSharp.PdfCarton.Printing.PageFormat pf
@@ -207,7 +207,7 @@ public class TestPDFPrintable {
     paper.SetSize(width, height);
     paper.SetImageableArea((double)(0), (double)(0), width, height);
     global::DripSharp.PdfCarton.Printing.PageFormat pf = new global::DripSharp.PdfCarton.Printing.PageFormat();
-    pf.SetPaper(paper);
+    pf.Paper = paper;
     return pf;
   }
 

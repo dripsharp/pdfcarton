@@ -21,9 +21,7 @@ public class BooleanType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleP
 
   }
 
-  public new virtual bool? GetValue() {
-    return this.booleanValue;
-  }
+  public new virtual bool? Value => this.booleanValue;
 
   public override void SetValue(object value) {
     if ((value is bool)) {
@@ -48,16 +46,14 @@ public class BooleanType : global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleP
     }
   }
 
-  public override string GetStringValue() {
-    return (this.booleanValue ? global::DripSharp.PdfCarton.Xmp.Types.BooleanType.True
+  public override string StringValue => (this.booleanValue ? global::DripSharp.PdfCarton.Xmp.Types.BooleanType.True
       : global::DripSharp.PdfCarton.Xmp.Types.BooleanType.False);
-  }
 
   static BooleanType() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty).TypeHandle);
   }
 
   protected override object __DripSharpCovariantBridgeGetValue() {
-    return this.GetValue();
+    return this.Value;
   }
 }

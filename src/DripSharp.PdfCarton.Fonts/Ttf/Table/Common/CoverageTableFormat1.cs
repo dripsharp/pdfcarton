@@ -24,17 +24,13 @@ public class CoverageTableFormat1
     return this.glyphArray[index];
   }
 
-  public override int GetSize() {
-    return this.glyphArray.Length;
-  }
+  public override int Size => this.glyphArray.Length;
 
-  public virtual int[] GetGlyphArray() {
-    return this.glyphArray;
-  }
+  public virtual int[] GlyphArray => this.glyphArray;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("CoverageTableFormat1[coverageFormat=%d,glyphArray=%s]",
-      this.GetCoverageFormat(),
+      this.CoverageFormat,
       global::DripSharp.Runtime.JavaCompat.ArrayToString(this.glyphArray));
   }
 

@@ -28,12 +28,10 @@ public class SetTextHorizontalScaling
     }
     global::DripSharp.PdfCarton.Cos.COSNumber scaling
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-    this.GetContext().GetGraphicsState().GetTextState().SetHorizontalScaling(scaling.FloatValue());
+    this.Context.GraphicsState.TextState.HorizontalScaling = scaling.FloatValue();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextHorizontalScaling;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextHorizontalScaling;
 
   static SetTextHorizontalScaling() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

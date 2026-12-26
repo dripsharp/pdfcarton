@@ -8,11 +8,11 @@ public class TestPreflightPath {
   internal virtual void Test() {
     global::DripSharp.PdfCarton.Preflight.PreflightPath path
       = new global::DripSharp.PdfCarton.Preflight.PreflightPath();
-    global::DripSharp.Testing.JavaAssertions.True(path.IsEmpty(), null);
+    global::DripSharp.Testing.JavaAssertions.True(path.IsEmpty, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0, path.Size(), null);
     path.PushObject("a");
     global::DripSharp.Testing.JavaAssertions.Equal(1, path.Size(), null);
-    global::DripSharp.Testing.JavaAssertions.False(path.IsEmpty(), null);
+    global::DripSharp.Testing.JavaAssertions.False(path.IsEmpty, null);
     int position = path.GetClosestTypePosition(typeof(string));
     global::DripSharp.Testing.JavaAssertions.Equal(0, position, null);
     path.PushObject(6);
@@ -38,7 +38,7 @@ public class TestPreflightPath {
     global::DripSharp.Testing.JavaAssertions.Equal(typeof(string), ((object)(str)).GetType(), null);
     global::DripSharp.Testing.JavaAssertions.Equal("b", str, null);
     path.Clear();
-    global::DripSharp.Testing.JavaAssertions.True(path.IsEmpty(), null);
+    global::DripSharp.Testing.JavaAssertions.True(path.IsEmpty, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0, path.Size(), null);
   }
 

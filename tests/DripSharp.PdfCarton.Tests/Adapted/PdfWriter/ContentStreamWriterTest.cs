@@ -26,14 +26,12 @@ public class ContentStreamWriterTest {
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "target/pdfs"), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)); {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
       global::System.Exception __dripsharpPrimary_74_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.Rendering.PDFRenderer r
           = new global::DripSharp.PdfCarton.Rendering.PDFRenderer(doc);
-        for (int i = 0; (i < doc.GetNumberOfPages()); ++i) {
+        for (int i = 0; (i < doc.NumberOfPages); ++i) {
           global::DripSharp.PdfCarton.Drawing.Bitmap bim1 = r.RenderImageWithDPI(i,
             (float)(96));
           global::DripSharp.PdfCarton.Tests.Support.WriteImage(bim1,
@@ -63,10 +61,8 @@ public class ContentStreamWriterTest {
           }
           page.SetContents(newContent);
         }
-        global::DripSharp.Runtime.JavaFileBridge.Call(doc, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN,
-            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)) });
+        doc.Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN,
+            global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)));
       } catch (global::System.Exception __dripsharpCaught_74_25_0) {
         __dripsharpPrimary_74_25_0 = __dripsharpCaught_74_25_0;
         throw;
@@ -74,15 +70,10 @@ public class ContentStreamWriterTest {
         global::DripSharp.Runtime.JavaCompat.CloseResource(doc, __dripsharpPrimary_74_25_0);
       }
     }
-    if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
-      "DoTestFile", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(string) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN,
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIROUT)) }))) {
+    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN,
+        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIRIN)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdfWriter.ContentStreamWriterTest.TESTDIROUT))))) {
       global::DripSharp.Testing.JavaAssertions.Fail("Assertion failed.");
     }
   }

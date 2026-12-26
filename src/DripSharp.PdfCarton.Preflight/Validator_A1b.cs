@@ -47,11 +47,7 @@ public class Validator_A1b {
             global::DripSharp.Runtime.JavaCompat.CollectionCount(ftp)));
           foreach (global::DripSharp.Runtime.JavaFile file__107_31 in ftp) {
             global::System.Xml.XmlElement result__109_33
-              = global::DripSharp.Runtime.JavaFileBridge.Call<global::System.Xml.XmlElement>(xrp__99_33,
-              "Validate", new global::System.Type[] { typeof(global::System.Xml.XmlDocument),
-                typeof(global::System.IO.FileInfo) },
-              new object[] { (global::System.Xml.XmlDocument)document__103_30,
-                (global::DripSharp.Runtime.JavaFile)file__107_31 });
+              = xrp__99_33.Validate(document__103_30, file__107_31);
             root.AppendChild(result__109_33);
           }
           global::DripSharp.Runtime.JavaCompat.XmlTransform(transformer__96_29, document__103_30,
@@ -60,9 +56,7 @@ public class Validator_A1b {
         } else {
           foreach (global::DripSharp.Runtime.JavaFile file__118_31 in ftp) {
             global::System.Xml.XmlElement result__120_33
-              = global::DripSharp.Runtime.JavaFileBridge.Call<global::System.Xml.XmlElement>(xrp__99_33,
-              "Validate", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-              new object[] { (global::DripSharp.Runtime.JavaFile)file__118_31 });
+              = xrp__99_33.Validate(file__118_31);
             global::System.Xml.XmlDocument document__121_34 = result__120_33.OwnerDocument!;
             document__121_34.AppendChild(result__120_33);
             global::DripSharp.Runtime.JavaCompat.XmlTransform(transformer__96_29, document__121_34,
@@ -78,9 +72,7 @@ public class Validator_A1b {
         global::DripSharp.PdfCarton.Preflight.Parser.XmlResultParser xrp__139_33
           = new global::DripSharp.PdfCarton.Preflight.Parser.XmlResultParser();
         global::System.Xml.XmlElement result__140_25
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::System.Xml.XmlElement>(xrp__139_33,
-          "Validate", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(args[posFile]) });
+          = xrp__139_33.Validate(global::DripSharp.Runtime.JavaCompat.NewJavaFile(args[posFile]));
         global::System.Xml.XmlDocument document__141_26 = result__140_25.OwnerDocument!;
         document__141_26.AppendChild(result__140_25);
         global::System.Xml.XmlWriterSettings transformer__144_29
@@ -109,10 +101,8 @@ public class Validator_A1b {
 
   private static int RunSimple(global::DripSharp.Runtime.JavaFile file) {
     global::DripSharp.PdfCarton.Preflight.ValidationResult result
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.Preflight.ValidationResult>(typeof(global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser),
-      "Validate", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)file });
-    if (result.IsValid()) {
+      = global::DripSharp.PdfCarton.Preflight.Parser.PreflightParser.Validate(file);
+    if (result.IsValid) {
       global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The file ",
         file.Name), " is a valid PDF/A-1b file"));
       (global::DripSharp.Runtime.JavaCompat.@out).WriteLine();
@@ -120,12 +110,12 @@ public class Validator_A1b {
     } else {
       global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The file ",
         file.Name), " is not a valid PDF/A-1b file, error(s) :"));
-      foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error in result.GetErrorsList()) {
-        (global::DripSharp.Runtime.JavaCompat.@out).Write(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(error.GetErrorCode(),
-          " : "), error.GetDetails()));
-        if ((error.GetPageNumber() != default!)) {
+      foreach (global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error in result.ErrorsList) {
+        (global::DripSharp.Runtime.JavaCompat.@out).Write(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(error.ErrorCode,
+          " : "), error.Details));
+        if ((error.PageNumber != default!)) {
           global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.Runtime.JavaCompat.Concat(" on page ",
-            unchecked((global::DripSharp.Runtime.JavaCompat.Unbox(error.GetPageNumber()) + 1))));
+            unchecked((global::DripSharp.Runtime.JavaCompat.Unbox(error.PageNumber) + 1))));
         } else {
           (global::DripSharp.Runtime.JavaCompat.@out).WriteLine();
         }

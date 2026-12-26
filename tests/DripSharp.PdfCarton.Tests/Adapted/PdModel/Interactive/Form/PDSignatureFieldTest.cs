@@ -18,20 +18,20 @@ public class PDSignatureFieldTest {
   internal virtual void CreateDefaultSignatureField() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField sigField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField(this.acroForm);
-    sigField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "SignatureField"));
-    global::DripSharp.Testing.JavaAssertions.Equal(sigField.GetFieldType(),
-      sigField.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Sig", sigField.GetFieldType(), null);
+    sigField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "SignatureField");
+    global::DripSharp.Testing.JavaAssertions.Equal(sigField.FieldType,
+      sigField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Sig", sigField.FieldType, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
-      sigField.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
+      sigField.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget.SubType,
-      sigField.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
+      sigField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
       null);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
     global::DripSharp.Runtime.JavaCompat.Add(fields, sigField);
-    this.acroForm.SetFields(fields);
+    this.acroForm.Fields = fields;
     global::DripSharp.Testing.JavaAssertions.NotNull(this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "SignatureField")), null);
   }
@@ -39,8 +39,8 @@ public class PDSignatureFieldTest {
   internal virtual void SetValueForAbstractedSignatureField() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField sigField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDSignatureField(this.acroForm);
-    sigField.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "SignatureField"));
+    sigField.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "SignatureField");
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(() => {
         sigField.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         "Can't set value using String"));
@@ -50,7 +50,7 @@ public class PDSignatureFieldTest {
   internal virtual void TestGetContents() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature signature
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DigitalSignature.PDSignature();
-    signature.SetByteRange(new int[] { 0, 10, 30, 10 });
+    signature.ByteRange = new int[] { 0, 10, 30, 10 };
     byte[] by
       = global::DripSharp.Runtime.JavaCompat.StringGetBytes("AAAAAAAAAA<313233343536373839>BBBBBBBBBB",
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);

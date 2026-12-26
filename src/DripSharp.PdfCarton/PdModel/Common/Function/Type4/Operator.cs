@@ -11,16 +11,3 @@ namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 public interface Operator {
   public void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context);
 }
-
-public sealed class __OperatorFunctionalAdapter
-: global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
-  private readonly global::System.Action<global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext> implementation;
-
-  public __OperatorFunctionalAdapter(global::System.Action<global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext> implementation) {
-    this.implementation = implementation;
-  }
-
-  public void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-    this.implementation(context);
-  }
-}

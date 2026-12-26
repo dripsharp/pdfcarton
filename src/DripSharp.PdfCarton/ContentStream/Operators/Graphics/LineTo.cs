@@ -38,10 +38,10 @@ public class LineTo
     global::DripSharp.PdfCarton.Cos.COSNumber y
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(base1!);
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
-      = this.GetGraphicsContext();
+      = this.GraphicsContext;
     global::DripSharp.PdfCarton.Drawing.Point2D pos = context.TransformedPoint(x.FloatValue(),
       y.FloatValue());
-    if ((context.GetCurrentPoint() == default!)) {
+    if ((context.CurrentPoint == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.LineTo.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("LineTo (",
         (float)(pos.X)), ","), (float)(pos.Y)), ") without initial MoveTo")));
@@ -51,9 +51,7 @@ public class LineTo
     }
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.LineTo;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.LineTo;
 
   static LineTo() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

@@ -38,17 +38,14 @@ public class DomXmpParser {
         = global::DripSharp.Runtime.JavaCompat.XmlReaderSettingsClone(dbFactory);
       this.nsFinder = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser.NamespaceFinder();
     } catch (global::System.Xml.XmlException e) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Configuration,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Configuration,
         "Failed to initialize", e);
     }
   }
 
-  public virtual bool IsStrictParsing() {
-    return this.strictParsing;
-  }
-
-  public virtual void SetStrictParsing(bool strictParsing) {
-    this.strictParsing = strictParsing;
+  public virtual bool IsStrictParsing {
+    get => this.strictParsing;
+    set => this.strictParsing = value;
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.XMPMetadata Parse(byte[] xmp) {
@@ -64,7 +61,7 @@ public class DomXmpParser {
         (object)default!);
       document = global::DripSharp.Runtime.JavaCompat.XmlParse(this.dBuilder, input);
     } catch (global::System.Exception e) when (e is global::System.Xml.XmlException or global::System.IO.IOException) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Undefined,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Undefined,
         global::DripSharp.Runtime.JavaCompat.Concat("Failed to parse: ",
         global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e)), e);
     }
@@ -73,7 +70,7 @@ public class DomXmpParser {
     global::System.Xml.XmlNode node = document!.FirstChild;
     if (!((node is global::System.Xml.XmlProcessingInstruction))) {
       if (this.strictParsing) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadStart,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadStart,
           "xmp should start with a processing instruction");
       }
       xmp
@@ -90,7 +87,7 @@ public class DomXmpParser {
     }
     global::System.Xml.XmlElement root = default!;
     if (!((node is global::System.Xml.XmlElement))) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoRootElement,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoRootElement,
         "xmp should contain a root element");
     } else {
       root = (global::System.Xml.XmlElement)(node!);
@@ -98,16 +95,16 @@ public class DomXmpParser {
     }
     if (!((node is global::System.Xml.XmlProcessingInstruction))) {
       if (this.strictParsing) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadEnd,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadEnd,
           "xmp should end with a processing instruction");
       }
-      xmp!.SetEndXPacket(global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultXpacketEnd);
+      xmp!.EndXPacket = global::DripSharp.PdfCarton.Xmp.XmpConstants.DefaultXpacketEnd;
     } else {
       this.ParseEndPacket(xmp!, (global::System.Xml.XmlProcessingInstruction)(node!));
       node = node.NextSibling;
     }
     if ((node != default!)) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadEnd,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadEnd,
         "xmp should end after xpacket end processing instruction");
     }
     this.nsFinder.Push(root!);
@@ -142,7 +139,7 @@ public class DomXmpParser {
 
   private void MaybeAddNonStandardNamespace(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp,
     global::System.Xml.XmlAttribute attr) {
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.TypeMapping;
     string @namespace = attr.Value;
     if ((((!global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Xmp.XmpConstants.RdfNamespace,
       @namespace) && !(tm.IsStructuredTypeNamespace(@namespace))) && (xmp.GetSchema(@namespace)
@@ -159,7 +156,7 @@ public class DomXmpParser {
 
   private void ParseSchemaExtensions(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp,
     global::System.Xml.XmlElement description) {
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.TypeMapping;
     this.nsFinder.Push(description);
     try {
       global::System.Collections.Generic.IList<global::System.Xml.XmlElement> schemaExtensions
@@ -172,7 +169,7 @@ public class DomXmpParser {
         string @namespace
           = global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(schemaExtension);
         if (!(tm.IsDefinedSchema(@namespace))) {
-          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoSchema,
+          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoSchema,
             global::DripSharp.Runtime.JavaCompat.Concat("This namespace is not from a schema: ",
             @namespace));
         }
@@ -184,11 +181,11 @@ public class DomXmpParser {
           global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(schemaExtension));
         this.LoadAttributes(schema, description);
         global::DripSharp.PdfCarton.Xmp.Types.ComplexPropertyContainer container
-          = schema.GetContainer();
+          = schema.Container;
         this.CreateProperty(xmp, schemaExtension, type, container);
       }
     } catch (global::DripSharp.PdfCarton.Xmp.Schema.XmpSchemaException e) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Undefined,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Undefined,
         "Parsing failed", e);
     } finally {
       this.nsFinder.Pop();
@@ -198,7 +195,7 @@ public class DomXmpParser {
   private void ParseDescriptionRoot(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp,
     global::System.Xml.XmlElement description) {
     this.nsFinder.Push(description);
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.TypeMapping;
     try {
       global::System.Collections.Generic.IList<global::System.Xml.XmlElement> properties
         = global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetElementChildren(description);
@@ -224,7 +221,7 @@ public class DomXmpParser {
       }
       this.ParseChildrenAsProperties(xmp, properties, tm, description);
     } catch (global::DripSharp.PdfCarton.Xmp.Schema.XmpSchemaException e) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Undefined,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Undefined,
         "Parsing failed", e);
     } finally {
       this.nsFinder.Pop();
@@ -244,14 +241,14 @@ public class DomXmpParser {
     }
     if ((schema != default!)) {
       global::DripSharp.PdfCarton.Xmp.Types.ComplexPropertyContainer container
-        = schema.GetContainer();
+        = schema.Container;
       global::DripSharp.PdfCarton.Xmp.Types.PropertyType type = this.CheckPropertyDefinition(tm,
         global::DripSharp.Runtime.JavaCompat.NewXmlQualifiedName(global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(attr),
         attr.LocalName, global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(attr)),
         (string)default!);
       if ((type == default!)) {
         if (this.strictParsing) {
-          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.InvalidType,
+          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("No type defined for {",
             global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(attr)), "}"),
             attr.LocalName));
@@ -260,10 +257,10 @@ public class DomXmpParser {
           = global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text,
           global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple);
       } else {
-        if (((!(type.Type().IsSimple()) || type.Card().IsArray()) || (type.Type()
+        if (((!(type.Type().IsSimple) || type.Card().IsArray) || (type.Type()
           == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt))) {
           if (this.strictParsing) {
-            throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.InvalidType,
+            throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
               global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The type '",
               global::DripSharp.Runtime.JavaCompat.EnumName(type.Type())), "' in '"),
               global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(attr)), ":"),
@@ -281,13 +278,13 @@ public class DomXmpParser {
       }
       try {
         global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty sp
-          = tm.InstanciateSimpleProperty(@namespace, schema.GetPrefix(), attr.LocalName, attr.Value,
+          = tm.InstanciateSimpleProperty(@namespace, schema.Prefix, attr.LocalName, attr.Value,
           type.Type());
         container.AddProperty(sp);
       } catch (global::System.ArgumentException e) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e),
-          " in "), schema.GetPrefix()), ":"), attr.LocalName), e);
+          " in "), schema.Prefix), ":"), attr.LocalName), e);
       }
     }
   }
@@ -303,7 +300,7 @@ public class DomXmpParser {
       global::DripSharp.PdfCarton.Xmp.Types.PropertyType type = this.CheckPropertyDefinition(tm,
         global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetQName(property), (string)default!);
       if (!(tm.IsDefinedSchema(@namespace))) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoSchema,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoSchema,
           global::DripSharp.Runtime.JavaCompat.Concat("This namespace is not from a schema: ",
           @namespace));
       }
@@ -317,7 +314,7 @@ public class DomXmpParser {
         this.LoadAttributes(schema, description);
       }
       global::DripSharp.PdfCarton.Xmp.Types.ComplexPropertyContainer container
-        = schema.GetContainer();
+        = schema.Container;
       this.CreateProperty(xmp, property, type, container);
       this.nsFinder.Pop();
     }
@@ -335,7 +332,7 @@ public class DomXmpParser {
     try {
       if ((type == default!)) {
         if (this.strictParsing) {
-          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.InvalidType,
+          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("No type defined for {",
             @namespace), "}"), name));
         }
@@ -345,13 +342,13 @@ public class DomXmpParser {
         if ((type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)) {
           this.ManageLangAlt(xmp, property, container);
         } else {
-          if (type.Card().IsArray()) {
+          if (type.Card().IsArray) {
             this.ManageArray(xmp, property, type, container);
           } else {
-            if (type.Type().IsSimple()) {
+            if (type.Type().IsSimple) {
               this.ManageSimpleType(xmp, property, type.Type(), container);
             } else {
-              if (type.Type().IsStructured()) {
+              if (type.Type().IsStructured) {
                 this.ManageStructuredType(xmp, property, prefix, container);
               } else {
                 if ((type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.DefinedType)) {
@@ -363,7 +360,7 @@ public class DomXmpParser {
         }
       }
     } catch (global::System.ArgumentException e) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.ExceptionMessage(e),
         " in "), prefix), ":"), name), e);
     } finally {
@@ -379,7 +376,7 @@ public class DomXmpParser {
         = this.ParseLiDescription(xmp,
         global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetQName(property), property);
       if ((ast__492_36 == default!)) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
           global::DripSharp.Runtime.JavaCompat.Concat("property should contain child elements : ",
           property));
       }
@@ -389,7 +386,7 @@ public class DomXmpParser {
       global::System.Xml.XmlElement inner
         = global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetFirstChildElement(property);
       if ((inner == default!)) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
           global::DripSharp.Runtime.JavaCompat.Concat("property should contain child element : ",
           property));
       }
@@ -397,7 +394,7 @@ public class DomXmpParser {
         = this.ParseLiDescription(xmp,
         global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetQName(property), inner);
       if ((ast__509_36 == default!)) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
           global::DripSharp.Runtime.JavaCompat.Concat("inner element should contain child elements : ",
           inner));
       }
@@ -427,7 +424,7 @@ public class DomXmpParser {
             = this.ParseLiDescription(xmp,
             global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetQName(property), inner);
           if ((ast__540_44 == default!)) {
-            throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+            throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
               global::DripSharp.Runtime.JavaCompat.Concat("inner element should contain child elements : ",
               inner));
           }
@@ -443,7 +440,7 @@ public class DomXmpParser {
   private void ManageSimpleType(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp,
     global::System.Xml.XmlElement property, global::DripSharp.PdfCarton.Xmp.Types.Types type,
     global::DripSharp.PdfCarton.Xmp.Types.ComplexPropertyContainer container) {
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.TypeMapping;
     string prefix = global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(property);
     string name = property.LocalName;
     string @namespace
@@ -457,7 +454,7 @@ public class DomXmpParser {
   private void ManageArray(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp,
     global::System.Xml.XmlElement property, global::DripSharp.PdfCarton.Xmp.Types.PropertyType type,
     global::DripSharp.PdfCarton.Xmp.Types.ComplexPropertyContainer container) {
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.TypeMapping;
     string prefix = global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(property);
     string name = property.LocalName;
     string @namespace
@@ -482,14 +479,14 @@ public class DomXmpParser {
           ? "Text" : global::DripSharp.Runtime.JavaCompat.ClassName(((object)(firstChild)).GetType(),
           "DripSharp.PdfCarton.Xmp", "org.apache.xmpbox"));
       }
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid array definition, expecting ",
         type.Card()), " and found "), whatFound), " [prefix="), prefix), "; name="), name), "]"));
     }
     if ((this.strictParsing
       && !global::DripSharp.Runtime.JavaCompat.Equals(bagOrSeq.LocalName,
       global::DripSharp.Runtime.JavaCompat.EnumName(type.Card())))) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid array type, expecting ",
         type.Card()), " and found "), bagOrSeq.LocalName), " [prefix="), prefix), "; name="), name),
         "]"));
@@ -522,7 +519,7 @@ public class DomXmpParser {
     global::System.Xml.XmlElement description,
     global::DripSharp.PdfCarton.Xmp.Types.ComplexPropertyContainer parentContainer) {
     this.nsFinder.Push(description);
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.TypeMapping;
     try {
       global::System.Collections.Generic.IList<global::System.Xml.XmlElement> properties
         = global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetElementChildren(description);
@@ -564,8 +561,8 @@ public class DomXmpParser {
       }
     }
     string text = liElement.InnerText;
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.GetTypeMapping();
-    if (type.IsSimple()) {
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.TypeMapping;
+    if (type.IsSimple) {
       global::DripSharp.PdfCarton.Xmp.Types.AbstractField af__693_27
         = tm.InstanciateSimpleProperty(descriptor.Namespace,
         global::DripSharp.Runtime.JavaCompat.XmlQualifiedNamePrefix(descriptor),
@@ -577,12 +574,12 @@ public class DomXmpParser {
     try {
       af__699_32 = tm.InstanciateStructuredType(type, descriptor.Name);
     } catch (global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException ex) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.InvalidType,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
         "Parsing of structured type failed", ex);
     }
     this.LoadAttributes(af__699_32, liElement);
     global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription pm;
-    if (type.IsStructured()) {
+    if (type.IsStructured) {
       pm = tm.GetStructuredPropMapping(type);
     } else {
       pm
@@ -625,7 +622,7 @@ public class DomXmpParser {
   private global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType ParseLiDescription(global::DripSharp.PdfCarton.Xmp.XMPMetadata xmp,
     global::System.Xml.XmlQualifiedName parentQName,
     global::System.Xml.XmlElement liDescriptionElement) {
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = xmp.TypeMapping;
     global::System.Collections.Generic.IList<global::System.Xml.XmlElement> liDescriptionElementChildren
       = global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetElementChildren(liDescriptionElement);
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(liDescriptionElementChildren)) {
@@ -645,7 +642,7 @@ public class DomXmpParser {
     global::DripSharp.PdfCarton.Xmp.Types.PropertyType ctype = this.CheckPropertyDefinition(tm,
       firstChildQName, parentQName.Name);
     if ((ctype == default!)) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoType,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoType,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Property '",
         global::DripSharp.Runtime.JavaCompat.XmlQualifiedNamePrefix(firstChildQName)),
         ":"), firstChildQName.Name), "' not defined in "), firstChildQName.Namespace));
@@ -657,7 +654,7 @@ public class DomXmpParser {
     ast.SetNamespace(global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(firstLiDescriptionElementChild));
     ast.SetPrefix(global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(firstLiDescriptionElementChild));
     global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription pm;
-    if (tt.IsStructured()) {
+    if (tt.IsStructured) {
       pm = tm.GetStructuredPropMapping(tt);
     } else {
       pm
@@ -673,7 +670,7 @@ public class DomXmpParser {
       global::DripSharp.PdfCarton.Xmp.Types.PropertyType type = pm.GetPropertyType(name);
       if ((type == default!)) {
         if (this.strictParsing) {
-          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoType,
+          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoType,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Type '",
             prefix), ":"), name), "' not defined in "),
             global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(liDescriptionElementChild)));
@@ -682,10 +679,10 @@ public class DomXmpParser {
           = global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text,
           global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple);
       }
-      if (type.Card().IsArray()) {
+      if (type.Card().IsArray) {
         global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty array
           = tm.CreateArrayProperty(@namespace, prefix, name, type.Card());
-        ast.GetContainer().AddProperty(array);
+        ast.Container.AddProperty(array);
         global::System.Xml.XmlElement bagOrSeq
           = global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetUniqueElementChild(liDescriptionElementChild);
         global::System.Collections.Generic.IList<global::System.Xml.XmlElement> lis
@@ -698,21 +695,21 @@ public class DomXmpParser {
           }
         }
       } else {
-        if (type.Type().IsSimple()) {
+        if (type.Type().IsSimple) {
           global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty sp
             = tm.InstanciateSimpleProperty(@namespace, prefix, name,
             liDescriptionElementChild.InnerText, type.Type());
           this.LoadAttributes(sp, liDescriptionElementChild);
-          ast.GetContainer().AddProperty(sp);
+          ast.Container.AddProperty(sp);
         } else {
-          if (type.Type().IsStructured()) {
+          if (type.Type().IsStructured) {
             global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType inner
               = this.InstanciateStructured(tm, type.Type(), name, (string)default!);
             inner.SetNamespace(@namespace);
             inner.SetPrefix(prefix);
-            ast.GetContainer().AddProperty(inner);
+            ast.Container.AddProperty(inner);
             global::DripSharp.PdfCarton.Xmp.Types.ComplexPropertyContainer cpc
-              = inner.GetContainer();
+              = inner.Container;
             if (global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.IsParseTypeResource(liDescriptionElementChild)) {
               this.ParseDescriptionInner(xmp, liDescriptionElementChild, cpc);
             } else {
@@ -723,7 +720,7 @@ public class DomXmpParser {
               }
             }
           } else {
-            throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoType,
+            throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoType,
               global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Unidentified element to parse ",
               liDescriptionElementChild), " (type="), type), ")"));
           }
@@ -737,7 +734,7 @@ public class DomXmpParser {
 
   private global::DripSharp.PdfCarton.Xmp.XMPMetadata ParseInitialXpacket(global::System.Xml.XmlProcessingInstruction pi) {
     if (!global::DripSharp.Runtime.JavaCompat.Equals("xpacket", pi.Name)) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadStart,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadStart,
         global::DripSharp.Runtime.JavaCompat.Concat("Bad processing instruction name : ",
         pi.Name));
     }
@@ -752,7 +749,7 @@ public class DomXmpParser {
       string token = tokens.nextToken();
       if ((!global::DripSharp.Runtime.JavaCompat.StringEndsWith(token, "\"")
         && !global::DripSharp.Runtime.JavaCompat.StringEndsWith(token, "'"))) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadStart,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadStart,
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Cannot understand PI data part : '",
           token), "' in '"), data), "'"));
       }
@@ -760,14 +757,14 @@ public class DomXmpParser {
       int pos = token.IndexOf(global::DripSharp.Runtime.JavaCompat.Concat("=", quote),
         global::System.StringComparison.Ordinal);
       if ((pos <= 0)) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadStart,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadStart,
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Cannot understand PI data part : '",
           token), "' in '"), data), "'"));
       }
       string name = global::DripSharp.Runtime.JavaCompat.StringSubstring(token, 0,
         pos);
       if ((unchecked((token.Length - 1)) < unchecked((pos + 2)))) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadStart,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadStart,
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Cannot understand PI data part : '",
           token), "' in '"), data), "'"));
       }
@@ -787,7 +784,7 @@ public class DomXmpParser {
           encoding = value;
           break;
         default:
-          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadStart,
+          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadStart,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Unknown attribute in xpacket PI : '",
             token), "'"));
       }
@@ -802,13 +799,13 @@ public class DomXmpParser {
     if (global::DripSharp.Runtime.JavaCompat.StringStartsWith(xpackData, "end=")) {
       char end = xpackData[5];
       if ((((int)end != (int)'r') && ((int)end != (int)'w'))) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadEnd,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadEnd,
           "Expected xpacket 'end' attribute with value 'r' or 'w' ");
       } else {
-        metadata.SetEndXPacket(global::DripSharp.Runtime.JavaCompat.CodePointToString(end));
+        metadata.EndXPacket = global::DripSharp.Runtime.JavaCompat.CodePointToString(end);
       }
     } else {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.XpacketBadEnd,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.XpacketBadEnd,
         "Expected xpacket 'end' attribute (must be present and placed in first)");
     }
   }
@@ -825,15 +822,15 @@ public class DomXmpParser {
       }
       global::System.Xml.XmlNodeList nl = root.ChildNodes;
       if ((nl.Count == 0)) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
           "No rdf description found in xmp");
       } else {
         if ((nl.Count > 1)) {
-          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
             "More than one element found in x:xmpmeta");
         } else {
           if (!((root.FirstChild is global::System.Xml.XmlElement))) {
-            throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+            throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
               global::DripSharp.Runtime.JavaCompat.Concat("x:xmpmeta does not contains rdf:RDF element but ",
               root.FirstChild));
           }
@@ -853,7 +850,7 @@ public class DomXmpParser {
     string ln) {
     if (((ns != default!) && !global::DripSharp.Runtime.JavaCompat.Equals(ns,
       global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(element)))) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expecting namespace '",
         ns), "' and found '"),
         global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(element)), "'"));
@@ -861,14 +858,14 @@ public class DomXmpParser {
       if (((prefix != default!)
         && !global::DripSharp.Runtime.JavaCompat.Equals(prefix,
         global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(element)))) {
-        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+        throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expecting prefix '",
           prefix), "' and found '"),
           global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(element)), "'"));
       } else {
         if (((ln != default!) && !global::DripSharp.Runtime.JavaCompat.Equals(ln,
           element.LocalName))) {
-          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Format,
+          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expecting local name '",
             ln), "' and found '"), element.LocalName), "'"));
         }
@@ -908,19 +905,19 @@ public class DomXmpParser {
   private global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType InstanciateStructured(global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm,
     global::DripSharp.PdfCarton.Xmp.Types.Types type, string name, string structuredNamespace) {
     try {
-      if (type.IsStructured()) {
+      if (type.IsStructured) {
         return tm.InstanciateStructuredType(type, name);
       } else {
-        if (type.IsDefined()) {
+        if (type.IsDefined) {
           return tm.InstanciateDefinedType(name, structuredNamespace);
         } else {
-          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.InvalidType,
+          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
             global::DripSharp.Runtime.JavaCompat.Concat("Type not structured : ",
             type));
         }
       }
     } catch (global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException e) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.InvalidType,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
         "Parsing failed", e);
     }
   }
@@ -929,14 +926,14 @@ public class DomXmpParser {
     global::System.Xml.XmlQualifiedName qName, string parentTypeName) {
     string nsuri = qName.Namespace;
     if (!(this.nsFinder.ContainsNamespace(nsuri))) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoSchema,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoSchema,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Schema is not set in this document : ",
         nsuri), ", property: "),
         global::DripSharp.Runtime.JavaCompat.XmlQualifiedNamePrefix(qName)), ":"),
         qName.Name));
     }
     if (!(tm.IsDefinedNamespace(nsuri))) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoSchema,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoSchema,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Cannot find a definition for the namespace ",
         nsuri), ", property: "),
         global::DripSharp.Runtime.JavaCompat.XmlQualifiedNamePrefix(qName)), ":"),
@@ -945,7 +942,7 @@ public class DomXmpParser {
     try {
       return tm.GetSpecifiedPropertyType(qName, parentTypeName);
     } catch (global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException e) {
-      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.InvalidType,
+      throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
         global::DripSharp.Runtime.JavaCompat.Concat("Failed to retrieve property definition for ",
         qName), e);
     }
@@ -978,14 +975,14 @@ public class DomXmpParser {
         global::DripSharp.PdfCarton.Xmp.Types.PropertyType ctype = this.CheckPropertyDefinition(tm,
           attrQName, (string)default!);
         if ((ctype == default!)) {
-          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.NoType,
+          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoType,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Property '",
             attrQName.Name), "' not defined in "), attrQName.Namespace));
         }
         global::DripSharp.PdfCarton.Xmp.Types.Types tt = ctype.Type();
         ast = this.InstanciateStructured(tm, tt, qName.Name,
           global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(attr));
-        if (tt.IsStructured()) {
+        if (tt.IsStructured) {
           pm = tm.GetStructuredPropMapping(tt);
         } else {
           pm
@@ -999,7 +996,7 @@ public class DomXmpParser {
         global::DripSharp.PdfCarton.Xmp.Types.PropertyType type = pm.GetPropertyType(attr.LocalName);
         if ((type == default!)) {
           if (this.strictParsing) {
-            throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.InvalidType,
+            throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
               global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("No type defined for {",
               global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(attr)), "}"),
               attr.LocalName));
@@ -1008,10 +1005,10 @@ public class DomXmpParser {
             = global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text,
             global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple);
         } else {
-          if (((!(type.Type().IsSimple()) || type.Card().IsArray()) || (type.Type()
+          if (((!(type.Type().IsSimple) || type.Card().IsArray) || (type.Type()
             == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt))) {
             if (this.strictParsing) {
-              throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.InvalidType,
+              throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
                 global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The type '",
                 global::DripSharp.Runtime.JavaCompat.EnumName(type.Type())),
                 "' in '"), global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(attr)),
@@ -1030,7 +1027,7 @@ public class DomXmpParser {
           = tm.InstanciateSimpleProperty(global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(attr),
           global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(attr), attr.LocalName,
           attr.Value, type.Type());
-        ast.GetContainer().AddProperty(asp);
+        ast.Container.AddProperty(asp);
       }
     }
     return ast;

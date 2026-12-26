@@ -50,35 +50,39 @@ public class Type1CharString {
       (float)(0));
   }
 
-  public virtual string GetName() {
-    return this.glyphName;
+  public virtual string Name => this.glyphName;
+
+  public virtual global::SkiaSharp.SKRect Bounds {
+    get {
+      lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
+        if ((this.path == default!)) {
+          this.Render();
+        }
+      }
+      return this.path.Bounds;
+    }
   }
 
-  public virtual global::SkiaSharp.SKRect GetBounds() {
-    lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
-      if ((this.path == default!)) {
-        this.Render();
+  public virtual int Width {
+    get {
+      lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
+        if ((this.path == default!)) {
+          this.Render();
+        }
       }
+      return this.width;
     }
-    return this.path.Bounds;
   }
 
-  public virtual int GetWidth() {
-    lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
-      if ((this.path == default!)) {
-        this.Render();
+  public virtual global::DripSharp.PdfCarton.Drawing.Path2D Path {
+    get {
+      lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
+        if ((this.path == default!)) {
+          this.Render();
+        }
       }
+      return this.path;
     }
-    return this.width;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Drawing.Path2D GetPath() {
-    lock (global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG) {
-      if ((this.path == default!)) {
-        this.Render();
-      }
-    }
-    return this.path;
   }
 
   private void Render() {
@@ -102,8 +106,8 @@ public class Type1CharString {
   private void HandleType1Command(global::System.Collections.Generic.IList<global::System.IConvertible> numbers,
     global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand command) {
     this.commandCount++;
-    global::DripSharp.PdfCarton.Fonts.Cff.CharStringCommand.Type1KeyWord type1KeyWord
-      = command.GetType1KeyWord();
+    global::DripSharp.PdfCarton.Fonts.Cff.Type1KeyWord type1KeyWord
+      = command.Type1KeyWord;
     if ((type1KeyWord == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Unknown charstring command in glyph ",
@@ -407,7 +411,7 @@ public class Type1CharString {
       global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString @base
         = this.font.GetType1CharString(baseName);
       global::DripSharp.PdfCarton.Drawing.PathHelpers.AppendPath(this.path,
-        global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(@base.GetPath(),
+        global::DripSharp.PdfCarton.Drawing.PathHelpers.PathIterator(@base.Path,
         (global::SkiaSharp.SKMatrix)default!), false);
     } catch (global::System.IO.IOException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
@@ -420,7 +424,7 @@ public class Type1CharString {
     try {
       global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString accent
         = this.font.GetType1CharString(accentName);
-      global::DripSharp.PdfCarton.Drawing.Path2D accentPath = accent.GetPath();
+      global::DripSharp.PdfCarton.Drawing.Path2D accentPath = accent.Path;
       if ((this.path == accentPath)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Cff.Type1CharString.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Path for ",
@@ -452,17 +456,17 @@ public class Type1CharString {
     global::DripSharp.Runtime.JavaCompat.Add(this.type1Sequence, command);
   }
 
-  protected internal virtual bool IsSequenceEmpty() {
-    return global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.type1Sequence);
-  }
+  protected internal virtual bool IsSequenceEmpty => global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.type1Sequence);
 
-  protected internal virtual object GetLastSequenceEntry() {
-    if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.type1Sequence)) {
-      return global::DripSharp.Runtime.JavaCompat.ListGet(this.type1Sequence,
-        unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.type1Sequence)
-        - 1)));
+  protected internal virtual object LastSequenceEntry {
+    get {
+      if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.type1Sequence)) {
+        return global::DripSharp.Runtime.JavaCompat.ListGet(this.type1Sequence,
+          unchecked((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.type1Sequence)
+          - 1)));
+      }
+      return default!;
     }
-    return default!;
   }
 
   public override string ToString() {

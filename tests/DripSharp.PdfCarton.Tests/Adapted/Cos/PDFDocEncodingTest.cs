@@ -98,7 +98,7 @@ public class PDFDocEncodingTest {
         global::DripSharp.PdfCarton.Cos.COSString cosString
         = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         deviation));
-        global::DripSharp.Testing.JavaAssertions.Equal(cosString.GetString(), deviation, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(cosString.String, deviation, null);
       });
   }
 
@@ -112,7 +112,7 @@ public class PDFDocEncodingTest {
         hex));
       global::DripSharp.PdfCarton.Cos.COSString cs2
         = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        cs1.GetString()));
+        cs1.String));
       global::DripSharp.Testing.JavaAssertions.Equal(cs1, cs2, null);
     }
   }

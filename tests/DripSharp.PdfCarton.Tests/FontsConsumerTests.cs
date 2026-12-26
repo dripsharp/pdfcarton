@@ -10,8 +10,8 @@ public sealed class FontsConsumerTests
     {
         var bounds = new BoundingBox(1, 2, 6, 10);
 
-        Assert.Equal(5, bounds.GetWidth());
-        Assert.Equal(8, bounds.GetHeight());
+        Assert.Equal(5, bounds.Width);
+        Assert.Equal(8, bounds.Height);
         Assert.True(bounds.Contains(3, 4));
         Assert.False(bounds.Contains(7, 4));
     }
@@ -30,8 +30,8 @@ public sealed class RasterTests
             const int height = 5;
             var expected = Bitmap(width + 2, height + 2);
             var actual = Bitmap(width + 2, height + 2);
-            expected.GetPixelSpan().Fill(0xa5);
-            actual.GetPixelSpan().Fill(0xa5);
+            expected.PixelSpan.Fill(0xa5);
+            actual.PixelSpan.Fill(0xa5);
             var reference = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(expected);
             var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(actual);
             var samples = Samples(width * height);
@@ -43,7 +43,7 @@ public sealed class RasterTests
                 reference.SetPixel(column + 1, row + 1, pixel);
             }
             raster.SetPixels(1, 1, width, height, samples);
-            Assert.Equal(expected.GetPixelSpan().ToArray(), actual.GetPixelSpan().ToArray());
+            Assert.Equal(expected.PixelSpan.ToArray(), actual.PixelSpan.ToArray());
             var destination = Enumerable.Repeat(-12345, samples.Length + 17).ToArray();
             Assert.Same(destination, raster.GetPixels(1, 1, width, height, destination));
             for (var i = 0; i < samples.Length; i++)
@@ -52,7 +52,7 @@ public sealed class RasterTests
             Assert.Equal(destination.Take(samples.Length), raster.GetPixels(1, 1, width, height, null));
 
             // Read independent raw BGRA bytes, including RGB under zero alpha.
-            var bytes = actual.GetPixelSpan();
+            var bytes = actual.PixelSpan;
             for (var i = 0; i < bytes.Length; i++) bytes[i] = unchecked((byte)(i * 73 + 19));
             var read = raster.GetPixels(0, 0, actual.Width, actual.Height, null);
             for (var row = 0; row < actual.Height; row++)
@@ -81,9 +81,9 @@ public sealed class RasterTests
             samples[pixel * 4 + 2] = pixel;
             samples[pixel * 4 + 3] = 255 - pixel;
         }
-        bitmap.GetPixelSpan().Fill(0xa5);
+        bitmap.PixelSpan.Fill(0xa5);
         raster.SetPixels(0, 0, bitmap.Width, bitmap.Height, samples);
-        var bytes = bitmap.GetPixelSpan();
+        var bytes = bitmap.PixelSpan;
         for (var row = 0; row < bitmap.Height; row++)
         for (var column = 0; column < bitmap.Width; column++)
         {
@@ -111,8 +111,8 @@ public sealed class RasterTests
             var info = new SkiaSharp.SKImageInfo(19, 5, format, alpha);
             var expected = new global::DripSharp.PdfCarton.Drawing.Bitmap(info);
             var actual = new global::DripSharp.PdfCarton.Drawing.Bitmap(info);
-            expected.GetPixelSpan().Fill(0x5a);
-            actual.GetPixelSpan().Fill(0x5a);
+            expected.PixelSpan.Fill(0x5a);
+            actual.PixelSpan.Fill(0x5a);
             var reference = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(expected);
             var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(actual);
             var bands = raster.NumberOfBands;
@@ -125,7 +125,7 @@ public sealed class RasterTests
                 reference.SetPixel(column + 1, row + 1, pixel);
             }
             raster.SetPixels(1, 1, 17, 3, samples);
-            Assert.Equal(expected.GetPixelSpan().ToArray(), actual.GetPixelSpan().ToArray());
+            Assert.Equal(expected.PixelSpan.ToArray(), actual.PixelSpan.ToArray());
             var read = raster.GetPixels(1, 1, 17, 3, null);
             for (var row = 0; row < 3; row++)
             for (var column = 0; column < 17; column++)
@@ -164,9 +164,9 @@ public sealed class RasterTests
     public void BoundsAndEmptyRectanglesPreserveBuffers()
     {
         var bitmap = Bitmap(19, 5);
-        bitmap.GetPixelSpan().Fill(0xa5);
+        bitmap.PixelSpan.Fill(0xa5);
         var raster = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(bitmap);
-        var before = bitmap.GetPixelSpan().ToArray();
+        var before = bitmap.PixelSpan.ToArray();
         foreach (var region in new[] { (-1, 0, 1, 1), (0, -1, 1, 1), (0, 0, -1, 1), (0, 0, 1, -1),
                      (19, 0, 1, 1), (0, 5, 1, 1), (18, 0, 2, 1), (0, 4, 1, 2),
                      (int.MaxValue, 0, 1, 1), (0, 0, int.MaxValue, 1) })
@@ -184,7 +184,7 @@ public sealed class RasterTests
             Assert.Equal(-777, output[0]);
             raster.SetPixels(region.Item1, region.Item2, region.Item3, region.Item4, Array.Empty<int>());
         }
-        Assert.Equal(before, bitmap.GetPixelSpan().ToArray());
+        Assert.Equal(before, bitmap.PixelSpan.ToArray());
     }
 
     [Fact]

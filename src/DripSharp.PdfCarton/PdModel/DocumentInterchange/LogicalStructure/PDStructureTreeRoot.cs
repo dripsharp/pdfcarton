@@ -23,61 +23,55 @@ public class PDStructureTreeRoot
 
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetK() {
-    return this.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.K);
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase K {
+    get => this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.K);
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.K, value);
   }
 
-  public virtual void SetK(global::DripSharp.PdfCarton.Cos.COSBase k) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.K, k);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> GetIDTree() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary idTree
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.IdTree);
-    return ((idTree != default!)
-      ? (global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement>)(new global::DripSharp.PdfCarton.PdModel.PDStructureElementNameTreeNode(idTree))
-      : (global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement>)(default!));
-  }
-
-  public virtual void SetIDTree(global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> idTree) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.IdTree, idTree);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode GetParentTree() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary parentTree
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ParentTree);
-    return ((parentTree != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(parentTree,
-      typeof(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDParentTreeValue))
-      : (global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode)(default!));
-  }
-
-  public virtual void SetParentTree(global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode parentTree) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.ParentTree, parentTree);
-  }
-
-  public virtual int GetParentTreeNextKey() {
-    return this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.ParentTreeNextKey);
-  }
-
-  public virtual void SetParentTreeNextKey(int parentTreeNextkey) {
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.ParentTreeNextKey,
-      parentTreeNextkey);
-  }
-
-  public virtual global::System.Collections.Generic.IDictionary<string, object> GetRoleMap() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary rm
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.RoleMap);
-    if ((rm != default!)) {
-      try {
-        return global::DripSharp.PdfCarton.PdModel.Common.COSDictionaryMap<object,
-          object>.ConvertBasicTypesToMap(rm);
-      } catch (global::System.IO.IOException e) {
-        global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot.LOG,
-          (global::System.Exception)e, global::DripSharp.Runtime.JavaCompat.StringValueOf(e));
-      }
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement> IDTree {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary idTree
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.IdTree);
+      return ((idTree != default!)
+        ? (global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement>)(new global::DripSharp.PdfCarton.PdModel.PDStructureElementNameTreeNode(idTree))
+        : (global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement>)(default!));
     }
-    return global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, object>();
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.IdTree, value);
+  }
+
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode ParentTree {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary parentTree
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ParentTree);
+      return ((parentTree != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode(parentTree,
+        typeof(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDParentTreeValue))
+        : (global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ParentTree, value);
+  }
+
+  public virtual int ParentTreeNextKey {
+    get => this.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.ParentTreeNextKey);
+    set => this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.ParentTreeNextKey,
+        value);
+  }
+
+  public virtual global::System.Collections.Generic.IDictionary<string, object> RoleMap {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary rm
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.RoleMap);
+      if ((rm != default!)) {
+        try {
+          return global::DripSharp.PdfCarton.PdModel.Common.COSDictionaryMap<object,
+            object>.ConvertBasicTypesToMap(rm);
+        } catch (global::System.IO.IOException e) {
+          global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureTreeRoot.LOG,
+            (global::System.Exception)e, global::DripSharp.Runtime.JavaCompat.StringValueOf(e));
+        }
+      }
+      return global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, object>();
+    }
   }
 
   public virtual void SetRoleMap(global::System.Collections.Generic.IDictionary<string,
@@ -85,65 +79,65 @@ public class PDStructureTreeRoot
     global::DripSharp.PdfCarton.Cos.COSDictionary rmDic
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     global::DripSharp.Runtime.JavaCompat.ForEach(roleMap, rmDic.SetName);
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.RoleMap, rmDic);
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.RoleMap, rmDic);
   }
 
-  public virtual global::System.Collections.Generic.IDictionary<string, object> GetClassMap() {
-    global::System.Collections.Generic.IDictionary<string, object> classMap
-      = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, object>();
-    global::DripSharp.PdfCarton.Cos.COSDictionary classMapDictionary
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ClassMap);
-    if ((classMapDictionary == default!)) {
+  public virtual global::System.Collections.Generic.IDictionary<string, object> ClassMap {
+    get {
+      global::System.Collections.Generic.IDictionary<string, object> classMap
+        = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, object>();
+      global::DripSharp.PdfCarton.Cos.COSDictionary classMapDictionary
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ClassMap);
+      if ((classMapDictionary == default!)) {
+        return classMap;
+      }
+      classMapDictionary.ForEach((name, @base) => {
+          if ((@base is global::DripSharp.PdfCarton.Cos.COSObject)) {
+            @base = ((global::DripSharp.PdfCarton.Cos.COSObject)(@base!)).GetObject();
+          }
+          if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
+            global::DripSharp.Runtime.JavaCompat.MapPut(classMap, name.Value,
+            global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!)));
+          } else {
+            if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
+              global::DripSharp.PdfCarton.Cos.COSArray array
+              = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
+              global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject> list
+              = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject>();
+              for (int i = 0; (i < array.Size()); ++i) {
+                global::DripSharp.PdfCarton.Cos.COSBase base2 = array.GetObject(i);
+                if ((base2 is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
+                  global::DripSharp.Runtime.JavaCompat.Add(list,
+                  global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(base2!)));
+                }
+              }
+              global::DripSharp.Runtime.JavaCompat.MapPut(classMap, name.Value, list);
+            }
+          }
+        });
       return classMap;
     }
-    classMapDictionary.ForEach((name, @base) => {
-        if ((@base is global::DripSharp.PdfCarton.Cos.COSObject)) {
-          @base = ((global::DripSharp.PdfCarton.Cos.COSObject)(@base!)).GetObject();
-        }
-        if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-          global::DripSharp.Runtime.JavaCompat.MapPut(classMap, name.GetName(),
-          global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(@base!)));
-        } else {
-          if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
-            global::DripSharp.PdfCarton.Cos.COSArray array
-            = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
-            global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject> list
-            = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject>();
-            for (int i = 0; (i < array.Size()); ++i) {
-              global::DripSharp.PdfCarton.Cos.COSBase base2 = array.GetObject(i);
-              if ((base2 is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-                global::DripSharp.Runtime.JavaCompat.Add(list,
-                global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(base2!)));
-              }
-            }
-            global::DripSharp.Runtime.JavaCompat.MapPut(classMap, name.GetName(), list);
-          }
-        }
-      });
-    return classMap;
-  }
-
-  public virtual void SetClassMap(global::System.Collections.Generic.IDictionary<string,
-    object> classMap) {
-    if (((classMap == default!) || global::DripSharp.Runtime.JavaCompat.MapIsEmpty(classMap))) {
-      this.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.ClassMap);
-      return;
-    }
-    global::DripSharp.PdfCarton.Cos.COSDictionary classMapDictionary
-      = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    global::DripSharp.Runtime.JavaCompat.ForEach(classMap, (name, @object) => {
-        if ((@object is global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject)) {
-          classMapDictionary.SetItem(name,
-          ((global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject)(@object!)).GetCOSObject());
-        } else {
-          if ((@object is global::System.Collections.IList)) {
+    set {
+      if (((value == default!) || global::DripSharp.Runtime.JavaCompat.MapIsEmpty(value))) {
+        this.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.ClassMap);
+        return;
+      }
+      global::DripSharp.PdfCarton.Cos.COSDictionary classMapDictionary
+        = new global::DripSharp.PdfCarton.Cos.COSDictionary();
+      global::DripSharp.Runtime.JavaCompat.ForEach(value, (name, @object) => {
+          if ((@object is global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject)) {
             classMapDictionary.SetItem(name,
-            new global::DripSharp.PdfCarton.Cos.COSArray(global::DripSharp.Runtime.JavaCompat.CastList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject>(@object)));
+            ((global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject)(@object!)).COSObject);
+          } else {
+            if ((@object is global::System.Collections.IList)) {
+              classMapDictionary.SetItem(name,
+              new global::DripSharp.PdfCarton.Cos.COSArray(global::DripSharp.Runtime.JavaCompat.CastList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject>(@object)));
+            }
           }
-        }
-      });
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.ClassMap,
-      classMapDictionary);
+        });
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ClassMap,
+        classMapDictionary);
+    }
   }
 
   static PDStructureTreeRoot() {

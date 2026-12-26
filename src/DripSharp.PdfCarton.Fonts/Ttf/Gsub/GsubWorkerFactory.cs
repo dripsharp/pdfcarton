@@ -16,9 +16,9 @@ public class GsubWorkerFactory {
     if (global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerFactory.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerFactory.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Language: ",
-        gsubData.GetLanguage())));
+        gsubData.Language)));
     }
-    switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(gsubData.GetLanguage())) {
+    switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(gsubData.Language)) {
       case 0:
         return new global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GsubWorkerForBengali(cmapLookup,
           gsubData);

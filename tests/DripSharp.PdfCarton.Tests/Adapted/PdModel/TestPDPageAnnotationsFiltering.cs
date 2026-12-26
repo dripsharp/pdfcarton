@@ -12,9 +12,9 @@ public class TestPDPageAnnotationsFiltering {
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     global::DripSharp.PdfCarton.Cos.COSArray annotsDictionary
       = new global::DripSharp.PdfCarton.Cos.COSArray();
-    annotsDictionary.Add(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationRubberStamp().GetCOSObject());
-    annotsDictionary.Add(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare().GetCOSObject());
-    annotsDictionary.Add(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink().GetCOSObject());
+    annotsDictionary.Add(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationRubberStamp().COSObject);
+    annotsDictionary.Add(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare().COSObject);
+    annotsDictionary.Add(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink().COSObject);
     mockedPageWithAnnotations.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Annots,
       annotsDictionary);
     this.page = new global::DripSharp.PdfCarton.PdModel.PDPage(mockedPageWithAnnotations);
@@ -22,7 +22,7 @@ public class TestPDPageAnnotationsFiltering {
 
   internal virtual void ValidateNoFiltering() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
-      = this.page.GetAnnotations();
+      = this.page.Annotations;
     global::DripSharp.Testing.JavaAssertions.Equal(3,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(annotations), null);
     global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.Runtime.JavaCompat.ListGet(annotations,

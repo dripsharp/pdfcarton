@@ -29,15 +29,15 @@ public class DeviceColorSpaceHelper
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed indexed
       = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed)(colorSpace!);
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace baseColorSpace
-      = indexed.GetBaseColorSpace();
+      = indexed.BaseColorSpace;
     global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces colorSpaces
-      = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.ValueOf(baseColorSpace.GetName());
+      = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.ValueOf(baseColorSpace.Name);
     switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(colorSpaces)) {
       case 4:
       case 5:
       case 6:
         base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicInvalidColorSpaceForbidden,
-          global::DripSharp.Runtime.JavaCompat.Concat(colorSpaces.GetLabel(),
+          global::DripSharp.Runtime.JavaCompat.Concat(colorSpaces.Label,
           " ColorSpace is forbidden")));
         break;
       default:

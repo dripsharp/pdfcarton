@@ -40,19 +40,19 @@ internal class AxialShadingContext
     global::DripSharp.PdfCarton.Util.Matrix matrix, global::SkiaSharp.SKRectI deviceBounds)
   : base(shading, colorModel, xform, matrix) {
     this.axialShadingType = shading;
-    this.coords = shading.GetCoords().ToFloatArray();
-    if ((shading.GetDomain() != default!)) {
-      this.domain = shading.GetDomain().ToFloatArray();
+    this.coords = shading.Coords.ToFloatArray();
+    if ((shading.Domain != default!)) {
+      this.domain = shading.Domain.ToFloatArray();
     } else {
       this.domain = new float[] { 0, 1 };
     }
-    global::DripSharp.PdfCarton.Cos.COSArray extendValues = shading.GetExtend();
+    global::DripSharp.PdfCarton.Cos.COSArray extendValues = shading.Extend;
     if ((extendValues != default!)) {
       this.extend = new bool[2];
       this.extend[0]
-        = ((global::DripSharp.PdfCarton.Cos.COSBoolean)(extendValues.GetObject(0)!)).GetValue();
+        = ((global::DripSharp.PdfCarton.Cos.COSBoolean)(extendValues.GetObject(0)!)).Value;
       this.extend[1]
-        = ((global::DripSharp.PdfCarton.Cos.COSBoolean)(extendValues.GetObject(1)!)).GetValue();
+        = ((global::DripSharp.PdfCarton.Cos.COSBoolean)(extendValues.GetObject(1)!)).Value;
     } else {
       this.extend = new bool[] { false, false };
     }
@@ -107,7 +107,7 @@ internal class AxialShadingContext
 
   public override global::DripSharp.PdfCarton.Drawing.Raster GetRaster(int x, int y, int w, int h) {
     global::DripSharp.PdfCarton.Drawing.Raster raster
-      = this.GetColorModel().CreateCompatibleWritableRaster(w, h);
+      = this.ColorModel.CreateCompatibleWritableRaster(w, h);
     bool useBackground;
     int[] data = new int[unchecked((unchecked((w * h)) * 4))];
     float[] values = new float[2];
@@ -122,7 +122,7 @@ internal class AxialShadingContext
         double inputValue = ((this.x1x0 * (values[0] - this.coords[0])) + (this.y1y0 * (values[1]
           - this.coords[1])));
         if ((global::DripSharp.Runtime.JavaCompat.CompareDouble(this.denom, (double)(0)) == 0)) {
-          if ((this.GetBackground() == default!)) {
+          if ((this.Background == default!)) {
             continue;
           }
           useBackground = true;
@@ -133,7 +133,7 @@ internal class AxialShadingContext
           if (this.extend[0]) {
             inputValue = this.domain[0];
           } else {
-            if ((this.GetBackground() == default!)) {
+            if ((this.Background == default!)) {
               continue;
             }
             useBackground = true;
@@ -143,7 +143,7 @@ internal class AxialShadingContext
             if (this.extend[1]) {
               inputValue = this.domain[1];
             } else {
-              if ((this.GetBackground() == default!)) {
+              if ((this.Background == default!)) {
                 continue;
               }
               useBackground = true;
@@ -152,7 +152,7 @@ internal class AxialShadingContext
         }
         int value;
         if (useBackground) {
-          value = this.GetRgbBackground();
+          value = this.RgbBackground;
         } else {
           int key = unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue((inputValue
             * this.factor))));
@@ -171,21 +171,13 @@ internal class AxialShadingContext
     return raster;
   }
 
-  public virtual float[] GetCoords() {
-    return this.coords;
-  }
+  public virtual float[] Coords => this.coords;
 
-  public virtual float[] GetDomain() {
-    return this.domain;
-  }
+  public virtual float[] Domain => this.domain;
 
-  public virtual bool[] GetExtend() {
-    return this.extend;
-  }
+  public virtual bool[] Extend => this.extend;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction GetFunction() {
-    return this.axialShadingType.GetFunction();
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction Function => this.axialShadingType.Function;
 
   static AxialShadingContext() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.ShadingContext).TypeHandle);

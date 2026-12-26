@@ -61,25 +61,17 @@ public abstract class PDAttributeObject
   private global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement structureElement
     = null!;
 
-  private global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement GetStructureElement() {
-    return this.structureElement;
+  protected internal virtual global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement StructureElement {
+    get => this.structureElement;
+    set => this.structureElement = value;
   }
 
-  protected internal virtual void SetStructureElement(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDStructureElement structureElement) {
-    this.structureElement = structureElement;
+  public virtual string Owner {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.O);
+    protected internal set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.O, value);
   }
 
-  public virtual string GetOwner() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.O);
-  }
-
-  protected internal virtual void SetOwner(string owner) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.O, owner);
-  }
-
-  public virtual bool IsEmpty() {
-    return ((this.GetCOSObject().Size() == 1) && (this.GetOwner() != default!));
-  }
+  public virtual bool IsEmpty => ((this.COSObject.Size() == 1) && (this.Owner != default!));
 
   protected internal virtual void PotentiallyNotifyChanged(global::DripSharp.PdfCarton.Cos.COSBase oldBase,
     global::DripSharp.PdfCarton.Cos.COSBase newBase) {
@@ -97,13 +89,13 @@ public abstract class PDAttributeObject
   }
 
   protected internal virtual void NotifyChanged() {
-    if ((this.GetStructureElement() != default!)) {
-      this.GetStructureElement().AttributeChanged(this);
+    if ((this.StructureElement != default!)) {
+      this.StructureElement.AttributeChanged(this);
     }
   }
 
   public override string ToString() {
-    return global::DripSharp.Runtime.JavaCompat.Concat("O=", this.GetOwner());
+    return global::DripSharp.Runtime.JavaCompat.Concat("O=", this.Owner);
   }
 
   protected internal static string ArrayToString(object[] array) {

@@ -33,11 +33,11 @@ public interface IPaint
         SKMatrix transform,
         RenderingHints hints);
 
-    int GetTransparency();
+    int Transparency { get; }
 }
 
 internal interface IPaintContext : IDisposable
 {
-    ColorModel GetColorModel();
+    ColorModel ColorModel { get; }
     Raster GetRaster(int x, int y, int width, int height);
 }

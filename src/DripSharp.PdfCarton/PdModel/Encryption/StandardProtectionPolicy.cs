@@ -26,28 +26,19 @@ public sealed class StandardProtectionPolicy
     this.permissions = permissions;
   }
 
-  public global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission GetPermissions() {
-    return this.permissions;
+  public global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission Permissions {
+    get => this.permissions;
+    set => this.permissions = value;
   }
 
-  public void SetPermissions(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permissions) {
-    this.permissions = permissions;
+  public string OwnerPassword {
+    get => this.ownerPassword;
+    set => this.ownerPassword = value;
   }
 
-  public string GetOwnerPassword() {
-    return this.ownerPassword;
-  }
-
-  public void SetOwnerPassword(string ownerPassword) {
-    this.ownerPassword = ownerPassword;
-  }
-
-  public string GetUserPassword() {
-    return this.userPassword;
-  }
-
-  public void SetUserPassword(string userPassword) {
-    this.userPassword = userPassword;
+  public string UserPassword {
+    get => this.userPassword;
+    set => this.userPassword = value;
   }
 
   static StandardProtectionPolicy() {

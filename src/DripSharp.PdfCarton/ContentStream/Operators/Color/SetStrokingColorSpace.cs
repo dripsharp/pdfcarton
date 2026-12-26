@@ -25,19 +25,17 @@ public class SetStrokingColorSpace
     if (!((@base is global::DripSharp.PdfCarton.Cos.COSName))) {
       return;
     }
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
-    if (!(context.IsShouldProcessColorOperators())) {
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
+    if (!(context.IsShouldProcessColorOperators)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace cs
-      = context.GetResources().GetColorSpace((global::DripSharp.PdfCarton.Cos.COSName)(@base!));
-    context.GetGraphicsState().SetStrokingColorSpace(cs);
-    context.GetGraphicsState().SetStrokingColor(cs.GetInitialColor());
+      = context.Resources.GetColorSpace((global::DripSharp.PdfCarton.Cos.COSName)(@base!));
+    context.GraphicsState.StrokingColorSpace = cs;
+    context.GraphicsState.StrokingColor = cs.InitialColor;
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColorspace;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColorspace;
 
   static SetStrokingColorSpace() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

@@ -15,7 +15,7 @@ public sealed class XmpConsumerTests
         var metadata = new DomXmpParser().Parse(input);
         Assert.False(input.CanRead);
 
-        var dublinCore = metadata.GetDublinCoreSchema();
+        var dublinCore = metadata.DublinCoreSchema;
         Assert.NotNull(dublinCore);
         Assert.Equal(
             "PdfCarton consumer fixture",
@@ -31,6 +31,6 @@ public sealed class XmpConsumerTests
             new DomXmpParser().Parse(new MemoryStream(output.ToArray()));
         Assert.Equal(
             "Generated repository",
-            reparsed.GetDublinCoreSchema()!.GetTitle("en-US"));
+            reparsed.DublinCoreSchema!.GetTitle("en-US"));
     }
 }

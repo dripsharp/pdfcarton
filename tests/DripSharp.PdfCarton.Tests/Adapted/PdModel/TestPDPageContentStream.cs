@@ -56,7 +56,7 @@ public class TestPDPageContentStream {
           3)!)).FloatValue(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingCmyk,
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(pageTokens,
-          4)!)).GetName(), null);
+          4)!)).Name, null);
         page = new global::DripSharp.PdfCarton.PdModel.PDPage();
         doc.AddPage(page); {
           global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream__86_39
@@ -101,7 +101,7 @@ public class TestPDPageContentStream {
           3)!)).FloatValue(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColorCmyk,
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(pageTokens,
-          4)!)).GetName(), null);
+          4)!)).Name, null);
       } catch (global::System.Exception __dripsharpCaught_47_25_0) {
         __dripsharpPrimary_47_25_0 = __dripsharpCaught_47_25_0;
         throw;
@@ -156,13 +156,13 @@ public class TestPDPageContentStream {
           2)!)).FloatValue(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingRgb,
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(pageTokens,
-          3)!)).GetName(), null);
+          3)!)).Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0.8F,
           ((global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(pageTokens,
           4)!)).FloatValue(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingGray,
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(pageTokens,
-          5)!)).GetName(), null);
+          5)!)).Name, null);
         page = new global::DripSharp.PdfCarton.PdModel.PDPage();
         doc.AddPage(page); {
           global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream__157_38
@@ -201,13 +201,13 @@ public class TestPDPageContentStream {
           2)!)).FloatValue(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColorRgb,
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(pageTokens,
-          3)!)).GetName(), null);
+          3)!)).Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0.8F,
           ((global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(pageTokens,
           4)!)).FloatValue(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColorGray,
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(pageTokens,
-          5)!)).GetName(), null);
+          5)!)).Name, null);
       } catch (global::System.Exception __dripsharpCaught_121_25_0) {
         __dripsharpPrimary_121_25_0 = __dripsharpCaught_121_25_0;
         throw;

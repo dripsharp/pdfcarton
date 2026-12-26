@@ -21,13 +21,13 @@ public class DoubleSameTypeSchemaTest {
     global::DripSharp.Runtime.JavaCompat.Add(creators, "creator1");
     global::DripSharp.Runtime.JavaCompat.Add(creators, "creator2");
     string format = "application/pdf";
-    dc1.SetFormat(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", format));
+    dc1.Format = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", format);
     dc1.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.Runtime.JavaCompat.ListGet(creators, 0)));
     dc1.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.Runtime.JavaCompat.ListGet(creators, 1)));
     string coverage = "Coverage";
-    dc2.SetCoverage(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", coverage));
+    dc2.Coverage = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", coverage);
     dc2.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.Runtime.JavaCompat.ListGet(creators, 0)));
     dc2.AddCreator(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
@@ -38,17 +38,17 @@ public class DoubleSameTypeSchemaTest {
     global::DripSharp.Testing.JavaAssertions.Equal(format,
       ((global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(this.metadata.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       stDub.PreferedPrefix()), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      stDub.@Namespace()))!)).GetFormat(), null);
+      stDub.@Namespace()))!)).Format, null);
     global::DripSharp.Testing.JavaAssertions.Equal(coverage,
       ((global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(this.metadata.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       ownPrefix), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      stDub.@Namespace()))!)).GetCoverage(), null);
+      stDub.@Namespace()))!)).Coverage, null);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> schems
-      = this.metadata.GetAllSchemas();
+      = this.metadata.AllSchemas;
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc;
     foreach (global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema xmpSchema in schems) {
       dc = (global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(xmpSchema!);
-      global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ContainsAll(dc.GetCreators(),
+      global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ContainsAll(dc.Creators,
         global::DripSharp.Runtime.JavaCompat.CastObjects(creators)), null);
     }
   }

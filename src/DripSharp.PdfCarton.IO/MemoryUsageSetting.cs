@@ -79,12 +79,7 @@ public sealed class MemoryUsageSetting {
       maxStorageBytes);
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public global::DripSharp.PdfCarton.IO.MemoryUsageSetting SetTempDir(global::System.IO.FileInfo tempDir) {
-    return __JavaFile_SetTempDir(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(tempDir));
-  }
-
-  internal global::DripSharp.PdfCarton.IO.MemoryUsageSetting __JavaFile_SetTempDir(global::DripSharp.Runtime.JavaFile tempDir) {
     this.tempDir = tempDir;
     return this;
   }
@@ -97,41 +92,26 @@ public sealed class MemoryUsageSetting {
     return this.__field_useTempFile;
   }
 
-  public bool IsMainMemoryRestricted() {
-    return (this.maxMainMemoryBytes >= 0);
-  }
+  public bool IsMainMemoryRestricted => (this.maxMainMemoryBytes >= 0);
 
-  public bool IsStorageRestricted() {
-    return (this.maxStorageBytes > 0);
-  }
+  public bool IsStorageRestricted => (this.maxStorageBytes > 0);
 
-  public long GetMaxMainMemoryBytes() {
-    return this.maxMainMemoryBytes;
-  }
+  public long MaxMainMemoryBytes => this.maxMainMemoryBytes;
 
-  public long GetMaxStorageBytes() {
-    return this.maxStorageBytes;
-  }
+  public long MaxStorageBytes => this.maxStorageBytes;
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
-  public global::System.IO.FileInfo GetTempDir() {
-    return global::DripSharp.Runtime.JavaFileBridge.Export<global::System.IO.FileInfo>(__JavaFile_GetTempDir());
-  }
-
-  internal global::DripSharp.Runtime.JavaFile __JavaFile_GetTempDir() {
-    return this.tempDir;
-  }
+  public global::System.IO.FileInfo TempDir => this.tempDir;
 
   public override string ToString() {
     return (this.__field_useMainMemory ? (this.__field_useTempFile
       ? global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Mixed mode with max. of ",
-      this.maxMainMemoryBytes), " main memory bytes"), (this.IsStorageRestricted()
+      this.maxMainMemoryBytes), " main memory bytes"), (this.IsStorageRestricted
       ? global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(" and max. of ",
       this.maxStorageBytes), " storage bytes") : " and unrestricted scratch file size"))
-      : (this.IsMainMemoryRestricted()
+      : (this.IsMainMemoryRestricted
       ? global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Main memory only with max. of ",
       this.maxMainMemoryBytes), " bytes") : "Main memory only with no size restriction"))
-      : (this.IsStorageRestricted()
+      : (this.IsStorageRestricted
       ? global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Scratch file only with max. of ",
       this.maxStorageBytes), " bytes") : "Scratch file only with no size restriction"));
   }

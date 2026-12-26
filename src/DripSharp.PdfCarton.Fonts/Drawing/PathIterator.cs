@@ -47,11 +47,11 @@ public sealed class PathIterator : IDisposable
         }
     }
 
-    public bool IsDone() => segment >= count;
+    public bool IsDone => segment >= count;
 
     public void Next()
     {
-        if (IsDone()) return;
+        if (IsDone) return;
         point += Path2D.PointCount(source.TypeAt(segment));
         segment++;
     }
@@ -73,7 +73,7 @@ public sealed class PathIterator : IDisposable
         return source.TypeAt(segment);
     }
 
-    public int GetWindingRule() => source.WindingRule;
+    public int WindingRule => source.WindingRule;
 
     public void Dispose() => segment = count;
 
@@ -81,7 +81,7 @@ public sealed class PathIterator : IDisposable
     // or as floats once mapped.
     private int Load(int capacity)
     {
-        if (IsDone()) throw new InvalidOperationException("Path iterator is exhausted.");
+        if (IsDone) throw new InvalidOperationException("Path iterator is exhausted.");
         var length = Path2D.PointCount(source.TypeAt(segment));
         if (capacity < length * 2)
             throw new IndexOutOfRangeException("Path coordinate array is too small.");

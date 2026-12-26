@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class MaximumProfileTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "maxp";
+  public const string TableTag = "maxp";
 
   private float version = default;
 
@@ -43,124 +43,79 @@ public class MaximumProfileTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTabl
 
   internal MaximumProfileTable() {}
 
-  public virtual int GetMaxComponentDepth() {
-    return this.maxComponentDepth;
+  public virtual int MaxComponentDepth {
+    get => this.maxComponentDepth;
+    set => this.maxComponentDepth = value;
   }
 
-  public virtual void SetMaxComponentDepth(int maxComponentDepthValue) {
-    this.maxComponentDepth = maxComponentDepthValue;
+  public virtual int MaxComponentElements {
+    get => this.maxComponentElements;
+    set => this.maxComponentElements = value;
   }
 
-  public virtual int GetMaxComponentElements() {
-    return this.maxComponentElements;
+  public virtual int MaxCompositeContours {
+    get => this.maxCompositeContours;
+    set => this.maxCompositeContours = value;
   }
 
-  public virtual void SetMaxComponentElements(int maxComponentElementsValue) {
-    this.maxComponentElements = maxComponentElementsValue;
+  public virtual int MaxCompositePoints {
+    get => this.maxCompositePoints;
+    set => this.maxCompositePoints = value;
   }
 
-  public virtual int GetMaxCompositeContours() {
-    return this.maxCompositeContours;
+  public virtual int MaxContours {
+    get => this.maxContours;
+    set => this.maxContours = value;
   }
 
-  public virtual void SetMaxCompositeContours(int maxCompositeContoursValue) {
-    this.maxCompositeContours = maxCompositeContoursValue;
+  public virtual int MaxFunctionDefs {
+    get => this.maxFunctionDefs;
+    set => this.maxFunctionDefs = value;
   }
 
-  public virtual int GetMaxCompositePoints() {
-    return this.maxCompositePoints;
+  public virtual int MaxInstructionDefs {
+    get => this.maxInstructionDefs;
+    set => this.maxInstructionDefs = value;
   }
 
-  public virtual void SetMaxCompositePoints(int maxCompositePointsValue) {
-    this.maxCompositePoints = maxCompositePointsValue;
+  public virtual int MaxPoints {
+    get => this.maxPoints;
+    set => this.maxPoints = value;
   }
 
-  public virtual int GetMaxContours() {
-    return this.maxContours;
+  public virtual int MaxSizeOfInstructions {
+    get => this.maxSizeOfInstructions;
+    set => this.maxSizeOfInstructions = value;
   }
 
-  public virtual void SetMaxContours(int maxContoursValue) {
-    this.maxContours = maxContoursValue;
+  public virtual int MaxStackElements {
+    get => this.maxStackElements;
+    set => this.maxStackElements = value;
   }
 
-  public virtual int GetMaxFunctionDefs() {
-    return this.maxFunctionDefs;
+  public virtual int MaxStorage {
+    get => this.maxStorage;
+    set => this.maxStorage = value;
   }
 
-  public virtual void SetMaxFunctionDefs(int maxFunctionDefsValue) {
-    this.maxFunctionDefs = maxFunctionDefsValue;
+  public virtual int MaxTwilightPoints {
+    get => this.maxTwilightPoints;
+    set => this.maxTwilightPoints = value;
   }
 
-  public virtual int GetMaxInstructionDefs() {
-    return this.maxInstructionDefs;
+  public virtual int MaxZones {
+    get => this.maxZones;
+    set => this.maxZones = value;
   }
 
-  public virtual void SetMaxInstructionDefs(int maxInstructionDefsValue) {
-    this.maxInstructionDefs = maxInstructionDefsValue;
+  public virtual int NumGlyphs {
+    get => this.numGlyphs;
+    set => this.numGlyphs = value;
   }
 
-  public virtual int GetMaxPoints() {
-    return this.maxPoints;
-  }
-
-  public virtual void SetMaxPoints(int maxPointsValue) {
-    this.maxPoints = maxPointsValue;
-  }
-
-  public virtual int GetMaxSizeOfInstructions() {
-    return this.maxSizeOfInstructions;
-  }
-
-  public virtual void SetMaxSizeOfInstructions(int maxSizeOfInstructionsValue) {
-    this.maxSizeOfInstructions = maxSizeOfInstructionsValue;
-  }
-
-  public virtual int GetMaxStackElements() {
-    return this.maxStackElements;
-  }
-
-  public virtual void SetMaxStackElements(int maxStackElementsValue) {
-    this.maxStackElements = maxStackElementsValue;
-  }
-
-  public virtual int GetMaxStorage() {
-    return this.maxStorage;
-  }
-
-  public virtual void SetMaxStorage(int maxStorageValue) {
-    this.maxStorage = maxStorageValue;
-  }
-
-  public virtual int GetMaxTwilightPoints() {
-    return this.maxTwilightPoints;
-  }
-
-  public virtual void SetMaxTwilightPoints(int maxTwilightPointsValue) {
-    this.maxTwilightPoints = maxTwilightPointsValue;
-  }
-
-  public virtual int GetMaxZones() {
-    return this.maxZones;
-  }
-
-  public virtual void SetMaxZones(int maxZonesValue) {
-    this.maxZones = maxZonesValue;
-  }
-
-  public virtual int GetNumGlyphs() {
-    return this.numGlyphs;
-  }
-
-  public virtual void SetNumGlyphs(int numGlyphsValue) {
-    this.numGlyphs = numGlyphsValue;
-  }
-
-  public virtual float GetVersion() {
-    return this.version;
-  }
-
-  public virtual void SetVersion(float versionValue) {
-    this.version = versionValue;
+  public virtual float Version {
+    get => this.version;
+    set => this.version = value;
   }
 
   internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
@@ -185,7 +140,7 @@ public class MaximumProfileTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTabl
         this.maxComponentDepth = 1;
       }
     }
-    base.Initialized = true;
+    base.initialized = true;
   }
 
   static MaximumProfileTable() {

@@ -18,9 +18,7 @@ public class MissingValidationProcessException
     this.processName = process;
   }
 
-  public virtual string GetProcessName() {
-    return this.processName;
-  }
+  public virtual string ProcessName => this.processName;
 
   static MissingValidationProcessException() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Preflight.Exceptions.ValidationException).TypeHandle);

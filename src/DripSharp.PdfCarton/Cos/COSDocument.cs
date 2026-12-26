@@ -110,7 +110,7 @@ public class COSDocument : global::DripSharp.PdfCarton.Cos.COSBase, global::Syst
       = new global::DripSharp.PdfCarton.Cos.COSStream(this.streamCache,
       this.parser.CreateRandomAccessReadView(startPosition, streamLength));
     dictionary.ForEach(stream.SetItem);
-    stream.SetKey(dictionary.GetKey());
+    stream.Key = dictionary.Key;
     return stream;
   }
 
@@ -179,59 +179,42 @@ public class COSDocument : global::DripSharp.PdfCarton.Cos.COSBase, global::Syst
     return retval;
   }
 
-  public virtual void SetVersion(float versionValue) {
-    this.version = versionValue;
-  }
-
-  public virtual float GetVersion() {
-    return this.version;
+  public virtual float Version {
+    get => this.version;
+    set => this.version = value;
   }
 
   public virtual void SetDecrypted() {
     this.__field_isDecrypted = true;
   }
 
-  public virtual bool IsDecrypted() {
-    return this.__field_isDecrypted;
-  }
+  public virtual bool IsDecrypted => this.__field_isDecrypted;
 
-  public virtual bool IsEncrypted() {
-    return ((this.trailer != default!)
+  public virtual bool IsEncrypted => ((this.trailer != default!)
       && (this.trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Encrypt)
       != default!));
+
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary EncryptionDictionary {
+    get => this.trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Encrypt);
+    set => this.trailer.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Encrypt, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetEncryptionDictionary() {
-    return this.trailer.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Encrypt);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray DocumentID {
+    get => this.Trailer.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Id);
+    set => this.Trailer.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Id, value);
   }
 
-  public virtual void SetEncryptionDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary encDictionary) {
-    this.trailer.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Encrypt, encDictionary);
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary Trailer {
+    get => this.trailer;
+    set {
+      this.trailer = value;
+      this.trailer.UpdateState.OriginDocumentState = this.documentState;
+    }
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetDocumentID() {
-    return this.GetTrailer().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Id);
-  }
-
-  public virtual void SetDocumentID(global::DripSharp.PdfCarton.Cos.COSArray id) {
-    this.GetTrailer().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Id, id);
-  }
-
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetTrailer() {
-    return this.trailer;
-  }
-
-  public virtual void SetTrailer(global::DripSharp.PdfCarton.Cos.COSDictionary newTrailer) {
-    this.trailer = newTrailer;
-    this.trailer.GetUpdateState().SetOriginDocumentState(this.documentState);
-  }
-
-  public virtual long GetHighestXRefObjectNumber() {
-    return this.highestXRefObjectNumber;
-  }
-
-  public virtual void SetHighestXRefObjectNumber(long highestXRefObjectNumber) {
-    this.highestXRefObjectNumber = highestXRefObjectNumber;
+  public virtual long HighestXRefObjectNumber {
+    get => this.highestXRefObjectNumber;
+    set => this.highestXRefObjectNumber = value;
   }
 
   public override void Accept(global::DripSharp.PdfCarton.Cos.ICOSVisitor visitor) {
@@ -244,7 +227,7 @@ public class COSDocument : global::DripSharp.PdfCarton.Cos.COSBase, global::Syst
     }
     global::System.IO.IOException firstException = default!;
     foreach (global::DripSharp.PdfCarton.Cos.COSObject @object in this.objectPool.Values) {
-      if (!(@object.IsObjectNull())) {
+      if (!(@object.IsObjectNull)) {
         global::DripSharp.PdfCarton.Cos.COSBase cosObject = @object.GetObject();
         if ((cosObject is global::DripSharp.PdfCarton.Cos.COSStream)) {
           firstException
@@ -267,9 +250,7 @@ public class COSDocument : global::DripSharp.PdfCarton.Cos.COSBase, global::Syst
     }
   }
 
-  public virtual bool IsClosed() {
-    return this.closed;
-  }
+  public virtual bool IsClosed => this.closed;
 
   public virtual global::DripSharp.PdfCarton.Cos.COSObject GetObjectFromPool(global::DripSharp.PdfCarton.Cos.COSObjectKey key) {
     global::DripSharp.PdfCarton.Cos.COSObject obj = default!;
@@ -288,37 +269,25 @@ public class COSDocument : global::DripSharp.PdfCarton.Cos.COSBase, global::Syst
   }
 
   public virtual global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-    long> GetXrefTable() {
-    return this.xrefTable;
+    long> XrefTable => this.xrefTable;
+
+  public virtual long StartXref {
+    get => this.startXref;
+    set => this.startXref = value;
   }
 
-  public virtual void SetStartXref(long startXrefValue) {
-    this.startXref = startXrefValue;
+  public virtual bool IsXRefStream {
+    get => this.__field_isXRefStream;
+    set => this.__field_isXRefStream = value;
   }
 
-  public virtual long GetStartXref() {
-    return this.startXref;
-  }
-
-  public virtual bool IsXRefStream() {
-    return this.__field_isXRefStream;
-  }
-
-  public virtual void SetIsXRefStream(bool isXRefStreamValue) {
-    this.__field_isXRefStream = isXRefStreamValue;
-  }
-
-  public virtual bool HasHybridXRef() {
-    return this.__field_hasHybridXRef;
-  }
+  public virtual bool HasHybridXRef => this.__field_hasHybridXRef;
 
   public virtual void SetHasHybridXRef() {
     this.__field_hasHybridXRef = true;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDocumentState GetDocumentState() {
-    return this.documentState;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDocumentState DocumentState => this.documentState;
 
   static COSDocument() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Cos.COSBase).TypeHandle);

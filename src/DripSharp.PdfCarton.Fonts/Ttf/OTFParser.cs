@@ -35,12 +35,12 @@ public sealed class OTFParser : global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser 
       case var __case_72_18_0 when global::System.Object.Equals(__case_72_18_0, "GDEF"):
       case var __case_73_18_0 when global::System.Object.Equals(__case_73_18_0, "GPOS"):
       case var __case_74_18_0 when global::System.Object.Equals(__case_74_18_0,
-          global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable.Tag):
+          global::DripSharp.PdfCarton.Fonts.Ttf.GlyphSubstitutionTable.TableTag):
       case var __case_75_18_0 when global::System.Object.Equals(__case_75_18_0,
-          global::DripSharp.PdfCarton.Fonts.Ttf.OTLTable.Tag):
+          global::DripSharp.PdfCarton.Fonts.Ttf.OTLTable.TableTag):
         return new global::DripSharp.PdfCarton.Fonts.Ttf.OTLTable();
       case var __case_77_18_0 when global::System.Object.Equals(__case_77_18_0,
-          global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.Tag):
+          global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable.TableTag):
         return new global::DripSharp.PdfCarton.Fonts.Ttf.CFFTable();
       default:
         return base.ReadTable(tag);

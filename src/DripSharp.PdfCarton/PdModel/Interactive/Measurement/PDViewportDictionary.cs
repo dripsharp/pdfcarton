@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Measurement;
 
 public class PDViewportDictionary : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
-  public const string Type = "Viewport";
+  public const string TypeValue = "Viewport";
 
   private readonly global::DripSharp.PdfCarton.Cos.COSDictionary viewportDictionary = null!;
 
@@ -21,45 +21,35 @@ public class PDViewportDictionary : global::DripSharp.PdfCarton.PdModel.Common.C
     this.viewportDictionary = dictionary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.viewportDictionary;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.viewportDictionary;
+
+  public virtual string Type => global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDViewportDictionary.TypeValue;
+
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle BBox {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray bbox
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Bbox);
+      return ((bbox != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(bbox)
+        : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bbox, value);
   }
 
-  public new virtual string GetType() {
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDViewportDictionary.Type;
+  public virtual string Name {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name);
+    set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetBBox() {
-    global::DripSharp.PdfCarton.Cos.COSArray bbox
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Bbox);
-    return ((bbox != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(bbox)
-      : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary Measure {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary @base
+        = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Measure);
+      return ((@base != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary(@base)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary)(default!));
+    }
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Measure, value);
   }
 
-  public virtual void SetBBox(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Bbox, rectangle);
-  }
-
-  public virtual string GetName() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name);
-  }
-
-  public virtual void SetName(string name) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, name);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary GetMeasure() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary @base
-      = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Measure);
-    return ((@base != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary(@base)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary)(default!));
-  }
-
-  public virtual void SetMeasure(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary measure) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Measure, measure);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

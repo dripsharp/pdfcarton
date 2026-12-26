@@ -26,13 +26,9 @@ public sealed class PDPageContentStream
     public static readonly global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode Prepend
       = new global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode();
 
-    public bool IsOverwrite() {
-      return (this == global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Overwrite);
-    }
+    public bool IsOverwrite => (this == global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Overwrite);
 
-    public bool IsPrepend() {
-      return (this == global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Prepend);
-    }
+    public bool IsPrepend => (this == global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Prepend);
 
     private AppendMode() {}
 
@@ -68,8 +64,8 @@ public sealed class PDPageContentStream
     global::DripSharp.PdfCarton.PdModel.PDPage sourcePage,
     global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode appendContent, bool compress,
     bool resetContext) : this(document, sourcePage, appendContent, compress, resetContext,
-    new global::DripSharp.PdfCarton.PdModel.Common.PDStream(document), ((sourcePage.GetResources()
-    != default!) ? sourcePage.GetResources()
+    new global::DripSharp.PdfCarton.PdModel.Common.PDStream(document), ((sourcePage.Resources
+    != default!) ? sourcePage.Resources
     : new global::DripSharp.PdfCarton.PdModel.PDResources())) {
 
   }
@@ -83,12 +79,12 @@ public sealed class PDPageContentStream
     : (global::DripSharp.PdfCarton.Cos.COSName)(default!))), resources) {
     this.sourcePageHadContents = false;
 
-    if ((sourcePage.GetResources() == default!)) {
-      sourcePage.SetResources(resources);
+    if ((sourcePage.Resources == default!)) {
+      sourcePage.Resources = resources;
     }
-    if ((!(appendContent.IsOverwrite()) && sourcePage.HasContents())) {
+    if ((!(appendContent.IsOverwrite) && sourcePage.HasContents)) {
       global::DripSharp.PdfCarton.Cos.COSBase contents
-        = sourcePage.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
+        = sourcePage.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
       global::DripSharp.PdfCarton.Cos.COSArray array;
       if ((contents is global::DripSharp.PdfCarton.Cos.COSArray)) {
         array = (global::DripSharp.PdfCarton.Cos.COSArray)(contents!);
@@ -96,8 +92,8 @@ public sealed class PDPageContentStream
         array = new global::DripSharp.PdfCarton.Cos.COSArray();
         array.Add(contents);
       }
-      if (appendContent.IsPrepend()) {
-        array.Add(0, stream.GetCOSObject());
+      if (appendContent.IsPrepend) {
+        array.Add(0, stream.COSObject);
       } else {
         array.Add(stream);
       }
@@ -119,14 +115,14 @@ public sealed class PDPageContentStream
               __dripsharpPrimary_173_35_0);
           }
         }
-        array.Add(0, prefixStream.GetCOSObject());
+        array.Add(0, prefixStream.COSObject);
       }
-      sourcePage.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Contents, array);
+      sourcePage.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Contents, array);
       if (resetContext) {
         this.RestoreGraphicsState();
       }
     } else {
-      this.sourcePageHadContents = sourcePage.HasContents();
+      this.sourcePageHadContents = sourcePage.HasContents;
       sourcePage.SetContents(stream);
     }
     this.SetMaximumFractionDigits(5);
@@ -134,13 +130,13 @@ public sealed class PDPageContentStream
 
   public PDPageContentStream(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearance)
-  : this(doc, appearance, appearance.GetStream().CreateOutputStream()) {
+  : this(doc, appearance, appearance.Stream.CreateOutputStream()) {
 
   }
 
   public PDPageContentStream(global::DripSharp.PdfCarton.PdModel.PDDocument doc,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearance,
-    global::System.IO.Stream outputStream) : base(doc, outputStream, appearance.GetResources()) {
+    global::System.IO.Stream outputStream) : base(doc, outputStream, appearance.Resources) {
     this.sourcePageHadContents = false;
   }
 

@@ -21,7 +21,7 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
 
   protected internal global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont Ttf = null!;
 
-  protected internal global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor FontDescriptor
+  protected internal global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor
     = null!;
 
   protected internal readonly global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup CmapLookup = null!;
@@ -40,7 +40,7 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
     this.document = document;
     this.embedSubset = embedSubset;
     this.Ttf = ttf;
-    this.FontDescriptor = this.CreateFontDescriptor(ttf);
+    this.fontDescriptor = this.CreateFontDescriptor(ttf);
     if (!(this.IsEmbeddingPermitted(ttf))) {
       throw new global::System.IO.IOException("This font does not permit embedding");
     }
@@ -63,12 +63,12 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
       global::DripSharp.PdfCarton.PdModel.Common.PDStream stream
         = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(document, @is,
         global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
-      stream.GetCOSObject().SetLong(global::DripSharp.PdfCarton.Cos.COSName.Length1,
-        ttf.GetOriginalDataSize());
-      this.FontDescriptor.SetFontFile2(stream);
+      stream.COSObject.SetLong(global::DripSharp.PdfCarton.Cos.COSName.Length1,
+        ttf.OriginalDataSize);
+      this.fontDescriptor.FontFile2 = stream;
     }
-    dict.SetName(global::DripSharp.PdfCarton.Cos.COSName.BaseFont, ttf.GetName());
-    this.CmapLookup = ttf.GetUnicodeCmapLookup();
+    dict.SetName(global::DripSharp.PdfCarton.Cos.COSName.BaseFont, ttf.Name);
+    this.CmapLookup = ttf.UnicodeCmapLookup;
   }
 
   public void BuildFontFile2(global::System.IO.Stream ttfStream) {
@@ -82,8 +82,8 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
         if (!(this.IsEmbeddingPermitted(this.Ttf))) {
           throw new global::System.IO.IOException("This font does not permit embedding");
         }
-        if ((this.FontDescriptor == default!)) {
-          this.FontDescriptor = this.CreateFontDescriptor(this.Ttf);
+        if ((this.fontDescriptor == default!)) {
+          this.fontDescriptor = this.CreateFontDescriptor(this.Ttf);
         }
       } catch (global::System.Exception __dripsharpCaught_128_26_0) {
         __dripsharpPrimary_128_26_0 = __dripsharpCaught_128_26_0;
@@ -92,15 +92,15 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
         global::DripSharp.Runtime.JavaCompat.CloseResource(input, __dripsharpPrimary_128_26_0);
       }
     }
-    stream.GetCOSObject().SetLong(global::DripSharp.PdfCarton.Cos.COSName.Length1,
-      this.Ttf.GetOriginalDataSize());
-    this.FontDescriptor.SetFontFile2(stream);
+    stream.COSObject.SetLong(global::DripSharp.PdfCarton.Cos.COSName.Length1,
+      this.Ttf.OriginalDataSize);
+    this.fontDescriptor.FontFile2 = stream;
   }
 
   internal bool IsEmbeddingPermitted(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = ttf.GetOS2Windows();
+    global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = ttf.OS2Windows;
     if ((os2 != default!)) {
-      int fsType = os2.GetFsType();
+      int fsType = os2.FsType;
       int maskedFsType = (fsType & 15);
       if ((maskedFsType
         == (int)(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.FstypeRestricted))) {
@@ -116,9 +116,9 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
   }
 
   private bool IsSubsettingPermitted(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
-    global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = ttf.GetOS2Windows();
+    global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = ttf.OS2Windows;
     if ((os2 != default!)) {
-      int fsType = os2.GetFsType();
+      int fsType = os2.FsType;
       if (((fsType & global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.FstypeNoSubsetting)
         == (int)(global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.FstypeNoSubsetting))) {
         return false;
@@ -128,26 +128,26 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
   }
 
   private global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor CreateFontDescriptor(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
-    string ttfName = ttf.GetName();
-    global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = ttf.GetOS2Windows();
+    string ttfName = ttf.Name;
+    global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = ttf.OS2Windows;
     if ((os2 == default!)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("os2 table is missing in font ",
         ttfName));
     }
-    global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable post = ttf.GetPostScript();
+    global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable post = ttf.PostScript;
     if ((post == default!)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("post table is missing in font ",
         ttfName));
     }
     global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fd
       = new global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor();
-    fd.SetFontName(ttfName);
-    global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable hhea = ttf.GetHorizontalHeader();
-    fd.SetFixedPitch(((post.GetIsFixedPitch() > 0) || (hhea.GetNumberOfHMetrics() == 1)));
-    int fsSelection = os2.GetFsSelection();
-    fd.SetItalic(((fsSelection & (global::DripSharp.PdfCarton.PdModel.Font.TrueTypeEmbedder.ITALIC | global::DripSharp.PdfCarton.PdModel.Font.TrueTypeEmbedder.OBLIQUE))
-      != 0));
-    switch (os2.GetFamilyClass()) {
+    fd.FontName = ttfName;
+    global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable hhea = ttf.HorizontalHeader;
+    fd.IsFixedPitch = ((post.IsFixedPitch > 0) || (hhea.NumberOfHMetrics == 1));
+    int fsSelection = os2.FsSelection;
+    fd.IsItalic = ((fsSelection & (global::DripSharp.PdfCarton.PdModel.Font.TrueTypeEmbedder.ITALIC | global::DripSharp.PdfCarton.PdModel.Font.TrueTypeEmbedder.OBLIQUE))
+      != 0);
+    switch (os2.FamilyClass) {
       case var __case_218_18_0 when __case_218_18_0
         == global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.FamilyClassClaredonSerifs:
       case var __case_219_18_0 when __case_219_18_0
@@ -158,64 +158,60 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
         == global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.FamilyClassOldstyleSerifs:
       case var __case_222_18_0 when __case_222_18_0
         == global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.FamilyClassSlabSerifs:
-      fd.SetSerif(true);
+      fd.IsSerif = true;
       break;
       case var __case_225_18_0 when __case_225_18_0
         == global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.FamilyClassScripts:
-      fd.SetScript(true);
+      fd.IsScript = true;
       break;
       default:
         break;
     }
-    fd.SetFontWeight((float)(os2.GetWeightClass()));
-    fd.SetSymbolic(true);
-    fd.SetNonSymbolic(false);
-    fd.SetItalicAngle(post.GetItalicAngle());
-    global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable header = ttf.GetHeader();
+    fd.FontWeight = (float)(os2.WeightClass);
+    fd.IsSymbolic = true;
+    fd.IsNonSymbolic = false;
+    fd.ItalicAngle = post.ItalicAngle;
+    global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable header = ttf.Header;
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
       = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle();
-    float scaling = ((float)1000.0F / header.GetUnitsPerEm());
-    rect.SetLowerLeftX((header.GetXMin() * scaling));
-    rect.SetLowerLeftY((header.GetYMin() * scaling));
-    rect.SetUpperRightX((header.GetXMax() * scaling));
-    rect.SetUpperRightY((header.GetYMax() * scaling));
-    fd.SetFontBoundingBox(rect);
-    fd.SetAscent((hhea.GetAscender() * scaling));
-    fd.SetDescent((hhea.GetDescender() * scaling));
-    if ((os2.GetVersion() >= 1.2D)) {
-      fd.SetCapHeight((os2.GetCapHeight() * scaling));
-      fd.SetXHeight((os2.GetHeight() * scaling));
+    float scaling = ((float)1000.0F / header.UnitsPerEm);
+    rect.LowerLeftX = (header.XMin * scaling);
+    rect.LowerLeftY = (header.YMin * scaling);
+    rect.UpperRightX = (header.XMax * scaling);
+    rect.UpperRightY = (header.YMax * scaling);
+    fd.FontBoundingBox = rect;
+    fd.Ascent = (hhea.Ascender * scaling);
+    fd.Descent = (hhea.Descender * scaling);
+    if ((os2.Version >= 1.2D)) {
+      fd.CapHeight = (os2.CapHeight * scaling);
+      fd.XHeight = (os2.Height * scaling);
     } else {
       global::DripSharp.PdfCarton.Drawing.Path2D capHPath = ttf.GetPath("H");
       if ((capHPath != default!)) {
-        fd.SetCapHeight((global::DripSharp.Runtime.JavaCompat.MathRound(capHPath.Bounds.Bottom)
-          * scaling));
+        fd.CapHeight = (global::DripSharp.Runtime.JavaCompat.MathRound(capHPath.Bounds.Bottom)
+          * scaling);
       } else {
-        fd.SetCapHeight((unchecked((os2.GetTypoAscender() + os2.GetTypoDescender())) * scaling));
+        fd.CapHeight = (unchecked((os2.TypoAscender + os2.TypoDescender)) * scaling);
       }
       global::DripSharp.PdfCarton.Drawing.Path2D xPath = ttf.GetPath("x");
       if ((xPath != default!)) {
-        fd.SetXHeight((global::DripSharp.Runtime.JavaCompat.MathRound(xPath.Bounds.Bottom)
-          * scaling));
+        fd.XHeight = (global::DripSharp.Runtime.JavaCompat.MathRound(xPath.Bounds.Bottom)
+          * scaling);
       } else {
-        fd.SetXHeight(((os2.GetTypoAscender() / (float)2.0F) * scaling));
+        fd.XHeight = ((os2.TypoAscender / (float)2.0F) * scaling);
       }
     }
-    fd.SetStemV((fd.GetFontBoundingBox().GetWidth() * 0.13F));
+    fd.StemV = (fd.FontBoundingBox.Width * 0.13F);
     return fd;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor GetFontDescriptor() {
-    return this.FontDescriptor;
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor FontDescriptor => this.fontDescriptor;
 
   public virtual void AddToSubset(int codePoint) {
     this.subsetCodePoints.Add(codePoint);
   }
 
-  internal virtual global::System.Collections.Generic.ISet<int> GetSubsetCodePoints() {
-    return this.subsetCodePoints;
-  }
+  internal virtual global::System.Collections.Generic.ISet<int> SubsetCodePoints => this.subsetCodePoints;
 
   public virtual void AddGlyphIds(global::System.Collections.Generic.ISet<int> glyphIds) {
     global::DripSharp.Runtime.JavaCompat.AddAll(this.allGlyphIds, glyphIds);

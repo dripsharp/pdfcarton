@@ -19,9 +19,7 @@ public class CIDKeyedType2CharString : global::DripSharp.PdfCarton.Fonts.Cff.Typ
     this.cid = cid;
   }
 
-  public virtual int GetCID() {
-    return this.cid;
-  }
+  public virtual int CID => this.cid;
 
   static CIDKeyedType2CharString() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Cff.Type2CharString).TypeHandle);

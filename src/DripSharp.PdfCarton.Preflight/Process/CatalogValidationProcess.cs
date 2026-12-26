@@ -22,8 +22,8 @@ public class CatalogValidationProcess
   }
 
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.PdModel.PDDocument pdfbox = ctx.GetDocument();
-    this.catalog = pdfbox.GetDocumentCatalog();
+    global::DripSharp.PdfCarton.PdModel.PDDocument pdfbox = ctx.Document;
+    this.catalog = pdfbox.DocumentCatalog;
     if ((this.catalog == default!)) {
       ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNocatalog,
         "There are no Catalog entry in the Document"));
@@ -38,9 +38,9 @@ public class CatalogValidationProcess
 
   private void ValidateActions(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
     global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(ctx,
-      this.catalog.GetCOSObject(),
+      this.catalog.COSObject,
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.ActionsProcess);
-    if (this.catalog.GetCOSObject().ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Aa)) {
+    if (this.catalog.COSObject.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Aa)) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionForbiddenAdditionalAction,
         "The AA field is forbidden for the Catalog  when the PDF is a PDF/A"));
@@ -48,7 +48,7 @@ public class CatalogValidationProcess
   }
 
   private void ValidateLang(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    string lang = this.catalog.GetLanguage();
+    string lang = this.catalog.Language;
     if ((((lang != default!) && !((lang.Length == 0)))
       && !global::DripSharp.Runtime.JavaCompat.StringMatches(lang,
       "[A-Za-z]{1,8}(-[A-Za-z]{1,8})*"))) {
@@ -58,14 +58,14 @@ public class CatalogValidationProcess
   }
 
   private void ValidateNames(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = this.catalog.GetNames();
+    global::DripSharp.PdfCarton.PdModel.PDDocumentNameDictionary names = this.catalog.Names;
     if ((names != default!)) {
-      if ((names.GetEmbeddedFiles() != default!)) {
+      if ((names.EmbeddedFiles != default!)) {
         this.AddValidationError(ctx,
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerCatalogEmbeddedfiles,
           "EmbeddedFile entry is present in the Names dictionary"));
       }
-      if ((names.GetJavaScript() != default!)) {
+      if ((names.JavaScript != default!)) {
         this.AddValidationError(ctx,
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorActionForbiddenActionsNamed,
           "Javascript entry is present in the Names dictionary"));
@@ -74,7 +74,7 @@ public class CatalogValidationProcess
   }
 
   private void ValidateOCProperties(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
-    if ((this.catalog.GetOCProperties() != default!)) {
+    if ((this.catalog.OCProperties != default!)) {
       this.AddValidationError(ctx,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTrailerCatalogOcproperties,
         "A Catalog shall not contain the OCPProperties entry"));
@@ -83,7 +83,7 @@ public class CatalogValidationProcess
 
   private void ValidateOutputIntent(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx) {
     global::DripSharp.PdfCarton.Cos.COSArray outputIntents
-      = this.catalog.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.OutputIntents);
+      = this.catalog.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.OutputIntents);
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
       bool> tmpDestOutputProfile
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
@@ -118,15 +118,15 @@ public class CatalogValidationProcess
         global::DripSharp.PdfCarton.Cos.COSBase destOutputProfile
           = outputIntentDict.GetItem(global::DripSharp.PdfCarton.Cos.COSName.DestOutputProfile);
         this.ValidateICCProfile(destOutputProfile, tmpDestOutputProfile, ctx);
-        global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = ctx.GetConfig();
-        if ((config.IsLazyValidation()
+        global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = ctx.Config;
+        if ((config.IsLazyValidation
           && !(this.IsStandardICCCharacterization(outputConditionIdentifier)))) {
           string info = outputIntentDict.GetString(global::DripSharp.PdfCarton.Cos.COSName.Info);
           if (((info == default!) || (info.Length == 0))) {
             global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error
               = new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicOutputIntentInvalidEntry,
               "The Info entry of a OutputIntent dictionary is missing");
-            error.SetWarning(true);
+            error.IsWarning = true;
             this.AddValidationError(ctx, error);
           }
         }
@@ -147,7 +147,7 @@ public class CatalogValidationProcess
       }
       global::DripSharp.PdfCarton.Cos.COSObject cosObj
         = (global::DripSharp.PdfCarton.Cos.COSObject)(destOutputProfile!);
-      global::DripSharp.PdfCarton.Cos.COSObjectKey key = cosObj.GetKey();
+      global::DripSharp.PdfCarton.Cos.COSObjectKey key = cosObj.Key;
       if (global::DripSharp.Runtime.JavaCompat.MapContainsKey(mapDestOutputProfile, key)) {
         return;
       } else {
@@ -176,18 +176,18 @@ public class CatalogValidationProcess
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased iccBased
         = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.Create(array,
         (global::DripSharp.PdfCarton.PdModel.PDResources)default!);
-      global::DripSharp.PdfCarton.Preflight.PreflightConfiguration cfg = ctx.GetConfig();
+      global::DripSharp.PdfCarton.Preflight.PreflightConfiguration cfg = ctx.Config;
       global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory csFact
-        = cfg.GetColorSpaceHelperFact();
+        = cfg.ColorSpaceHelperFact;
       global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelper csHelper
         = csFact.GetColorSpaceHelper(ctx, iccBased,
         global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory.ColorSpaceRestriction.NoRestriction);
       csHelper.Validate();
-      if ((ctx.GetIccProfileWrapper() == default!)) { {
+      if ((ctx.IccProfileWrapper == default!)) { {
           global::System.IO.Stream @is = stream.CreateInputStream();
           global::System.Exception __dripsharpPrimary_328_34_0 = null!;
           try {
-            ctx.SetIccProfileWrapper(new global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(@is)));
+            ctx.IccProfileWrapper = new global::DripSharp.PdfCarton.Preflight.Graphic.ICCProfileWrapper(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(@is));
           } catch (global::System.Exception __dripsharpCaught_328_34_0) {
             __dripsharpPrimary_328_34_0 = __dripsharpCaught_328_34_0;
             throw;

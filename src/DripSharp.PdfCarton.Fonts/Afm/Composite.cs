@@ -18,15 +18,11 @@ public class Composite {
     this.name = name;
   }
 
-  public virtual string GetName() {
-    return this.name;
-  }
+  public virtual string Name => this.name;
 
   public virtual void AddPart(global::DripSharp.PdfCarton.Fonts.Afm.CompositePart part) {
     global::DripSharp.Runtime.JavaCompat.Add(this.parts, part);
   }
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.CompositePart> GetParts() {
-    return global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.parts);
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Afm.CompositePart> Parts => global::DripSharp.Runtime.JavaCompat.UnmodifiableList(this.parts);
 }

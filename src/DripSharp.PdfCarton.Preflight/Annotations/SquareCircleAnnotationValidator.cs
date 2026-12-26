@@ -14,7 +14,7 @@ public abstract class SquareCircleAnnotationValidator
 
   public SquareCircleAnnotationValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquareCircle annotation)
-  : base(ctx, annotation.GetCOSObject()) {
+  : base(ctx, annotation.COSObject) {
     this.PdSquareCircle = default!;
 
     this.PdSquareCircle = annotation;
@@ -28,7 +28,7 @@ public abstract class SquareCircleAnnotationValidator
   }
 
   protected internal virtual bool CheckIColors() {
-    if (((this.PdSquareCircle.GetInteriorColor() != default!) && !(this.SearchRGBProfile()))) {
+    if (((this.PdSquareCircle.InteriorColor != default!) && !(this.SearchRGBProfile()))) {
       base.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotForbiddenColor,
         "Annotation uses a Color profile which isn't the same than the profile contained by the OutputIntent"));
       return false;

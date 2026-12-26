@@ -19,21 +19,15 @@ public sealed class PDDeviceGray
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[] { 0 }, this);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.Cos.COSName.Devicegray.GetName();
-  }
+  public override string Name => global::DripSharp.PdfCarton.Cos.COSName.Devicegray.Value;
 
-  public override int GetNumberOfComponents() {
-    return 1;
-  }
+  public override int NumberOfComponents => 1;
 
   public override float[] GetDefaultDecode(int bitsPerComponent) {
     return new float[] { 0, 1 };
   }
 
-  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInitialColor() {
-    return this.initialColor;
-  }
+  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InitialColor => this.initialColor;
 
   public override float[] ToRGB(float[] value) {
     return new float[] { value[0], value[0], value[0] };

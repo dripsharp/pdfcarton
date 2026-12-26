@@ -9,8 +9,8 @@ public class LigatureTest {
     global::DripSharp.PdfCarton.Fonts.Afm.Ligature ligature
       = new global::DripSharp.PdfCarton.Fonts.Afm.Ligature(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "successor"), global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "ligature"));
-    global::DripSharp.Testing.JavaAssertions.Equal("successor", ligature.GetSuccessor(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("ligature", ligature.GetLigature(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("successor", ligature.Successor, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("ligature", ligature.LigatureName, null);
   }
 
   [Xunit.Fact]

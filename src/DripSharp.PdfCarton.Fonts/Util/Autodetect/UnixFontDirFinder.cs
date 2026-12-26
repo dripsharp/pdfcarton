@@ -10,11 +10,9 @@ namespace DripSharp.PdfCarton.Fonts.Util.Autodetect;
 
 public class UnixFontDirFinder
 : global::DripSharp.PdfCarton.Fonts.Util.Autodetect.NativeFontDirFinder {
-  protected internal override string[] GetSearchableDirectories() {
-    return new string[] { global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.GetProperty("user.home"),
+  protected internal override string[] SearchableDirectories => new string[] { global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.GetProperty("user.home"),
         "/.fonts"), "/usr/local/fonts", "/usr/local/share/fonts", "/usr/share/fonts",
       "/usr/X11R6/lib/X11/fonts", "/usr/share/X11/fonts" };
-  }
 
   static UnixFontDirFinder() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Util.Autodetect.NativeFontDirFinder).TypeHandle);

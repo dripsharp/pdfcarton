@@ -53,45 +53,30 @@ public class XMPMetadata {
       xpacketEncoding);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.TypeMapping GetTypeMapping() {
-    return this.typeMapping;
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TypeMapping TypeMapping => this.typeMapping;
 
-  public virtual string GetXpacketBytes() {
-    return this.xpacketBytes;
-  }
+  public virtual string XpacketBytes => this.xpacketBytes;
 
-  public virtual string GetXpacketEncoding() {
-    return this.xpacketEncoding;
-  }
+  public virtual string XpacketEncoding => this.xpacketEncoding;
 
-  public virtual string GetXpacketBegin() {
-    return this.xpacketBegin;
-  }
+  public virtual string XpacketBegin => this.xpacketBegin;
 
-  public virtual string GetXpacketId() {
-    return this.xpacketId;
-  }
+  public virtual string XpacketId => this.xpacketId;
 
-  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> GetAllSchemas() {
-    return new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema>(this.schemas);
-  }
+  public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> AllSchemas => new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema>(this.schemas);
 
-  public virtual void SetEndXPacket(string data) {
-    this.xpacketEndData = data;
-  }
-
-  public virtual string GetEndXPacket() {
-    return this.xpacketEndData;
+  public virtual string EndXPacket {
+    get => this.xpacketEndData;
+    set => this.xpacketEndData = value;
   }
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema GetSchema(string nsURI) {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> it
       = global::DripSharp.Runtime.JavaCompat.Iterator(this.schemas);
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema tmp;
-    while (it.HasNext()) {
+    while (it.HasNext) {
       tmp = it.Next()!;
-      if (global::DripSharp.Runtime.JavaCompat.Equals(tmp.GetNamespace(), nsURI)) {
+      if (global::DripSharp.Runtime.JavaCompat.Equals(tmp.Namespace, nsURI)) {
         return tmp;
       }
     }
@@ -108,12 +93,12 @@ public class XMPMetadata {
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema GetSchema(string prefix,
     string nsURI) {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema> it
-      = global::DripSharp.Runtime.JavaCompat.Iterator(this.GetAllSchemas());
+      = global::DripSharp.Runtime.JavaCompat.Iterator(this.AllSchemas);
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema tmp;
-    while (it.HasNext()) {
+    while (it.HasNext) {
       tmp = it.Next()!;
-      if ((global::DripSharp.Runtime.JavaCompat.Equals(tmp.GetNamespace(), nsURI)
-        && global::DripSharp.Runtime.JavaCompat.Equals(tmp.GetPrefix(), prefix))) {
+      if ((global::DripSharp.Runtime.JavaCompat.Equals(tmp.Namespace, nsURI)
+        && global::DripSharp.Runtime.JavaCompat.Equals(tmp.Prefix, prefix))) {
         return tmp;
       }
     }
@@ -146,9 +131,7 @@ public class XMPMetadata {
     return pdfAExt;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema GetPDFExtensionSchema() {
-    return (global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema))!);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema PDFExtensionSchema => (global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema))!);
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema CreateAndAddPDFAIdentificationSchema() {
     global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema pdfAId
@@ -158,9 +141,7 @@ public class XMPMetadata {
     return pdfAId;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema GetPDFAIdentificationSchema() {
-    return (global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema))!);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema PDFAIdentificationSchema => (global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema))!);
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema CreateAndAddDublinCoreSchema() {
     global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc
@@ -170,9 +151,7 @@ public class XMPMetadata {
     return dc;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema GetDublinCoreSchema() {
-    return (global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema))!);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema DublinCoreSchema => (global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema))!);
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema CreateAndAddBasicJobTicketSchema() {
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema sc
@@ -182,9 +161,7 @@ public class XMPMetadata {
     return sc;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema GetBasicJobTicketSchema() {
-    return (global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema))!);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema BasicJobTicketSchema => (global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicJobTicketSchema))!);
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema CreateAndAddXMPRightsManagementSchema() {
     global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema rights
@@ -194,9 +171,7 @@ public class XMPMetadata {
     return rights;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema GetXMPRightsManagementSchema() {
-    return (global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema))!);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema XMPRightsManagementSchema => (global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema))!);
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema CreateAndAddXMPBasicSchema() {
     global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema xmpB
@@ -206,9 +181,7 @@ public class XMPMetadata {
     return xmpB;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema GetXMPBasicSchema() {
-    return (global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema))!);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema XMPBasicSchema => (global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPBasicSchema))!);
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema CreateAndAddXMPMediaManagementSchema() {
     global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema xmpMM
@@ -226,13 +199,9 @@ public class XMPMetadata {
     return photoshop;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema GetPhotoshopSchema() {
-    return (global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema))!);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema PhotoshopSchema => (global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PhotoshopSchema))!);
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema GetXMPMediaManagementSchema() {
-    return (global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema))!);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema XMPMediaManagementSchema => (global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPMediaManagementSchema))!);
 
   public virtual global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema CreateAndAddAdobePDFSchema() {
     global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema pdf
@@ -242,9 +211,7 @@ public class XMPMetadata {
     return pdf;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema GetAdobePDFSchema() {
-    return (global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema))!);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema AdobePDFSchema => (global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.AdobePDFSchema))!);
 
   public virtual void AddSchema(global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema obj) {
     global::DripSharp.Runtime.JavaCompat.Add(this.schemas, obj);
@@ -266,7 +233,5 @@ public class XMPMetadata {
     return pageText;
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema GetPageTextSchema() {
-    return (global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema))!);
-  }
+  public virtual global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema PageTextSchema => (global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema)(this.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPageTextSchema))!);
 }

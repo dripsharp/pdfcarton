@@ -16,7 +16,7 @@ public class PDShadingPattern
   private global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shading = null!;
 
   public PDShadingPattern() {
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.PatternType,
+    this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.PatternType,
       global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern.TypeShadingPattern);
   }
 
@@ -25,42 +25,42 @@ public class PDShadingPattern
 
   }
 
-  public override int GetPatternType() {
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern.TypeShadingPattern;
-  }
+  public override int PatternType => global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern.TypeShadingPattern;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState GetExtendedGraphicsState() {
-    if ((this.extendedGraphicsState == default!)) {
-      global::DripSharp.PdfCarton.Cos.COSDictionary @base
-        = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ExtGState);
-      if ((@base != default!)) {
-        this.extendedGraphicsState
-          = new global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState(@base);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState ExtendedGraphicsState {
+    get {
+      if ((this.extendedGraphicsState == default!)) {
+        global::DripSharp.PdfCarton.Cos.COSDictionary @base
+          = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.ExtGState);
+        if ((@base != default!)) {
+          this.extendedGraphicsState
+            = new global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState(@base);
+        }
       }
+      return this.extendedGraphicsState;
     }
-    return this.extendedGraphicsState;
+    set {
+      this.extendedGraphicsState = value;
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.ExtGState,
+        value);
+    }
   }
 
-  public virtual void SetExtendedGraphicsState(global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState extendedGraphicsState) {
-    this.extendedGraphicsState = extendedGraphicsState;
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.ExtGState,
-      extendedGraphicsState);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading GetShading() {
-    if ((this.shading == default!)) {
-      global::DripSharp.PdfCarton.Cos.COSDictionary @base
-        = this.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Shading);
-      if ((@base != default!)) {
-        this.shading = global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.Create(@base);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading Shading {
+    get {
+      if ((this.shading == default!)) {
+        global::DripSharp.PdfCarton.Cos.COSDictionary @base
+          = this.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Shading);
+        if ((@base != default!)) {
+          this.shading = global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading.Create(@base);
+        }
       }
+      return this.shading;
     }
-    return this.shading;
-  }
-
-  public virtual void SetShading(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shadingResources) {
-    this.shading = shadingResources;
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Shading, shadingResources);
+    set {
+      this.shading = value;
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Shading, value);
+    }
   }
 
   static PDShadingPattern() {

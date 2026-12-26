@@ -45,23 +45,23 @@ public class TestPublicKeyEncryption {
 
   internal virtual void SetUp() {
     this.permission1 = new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission();
-    this.permission1.SetCanAssembleDocument(false);
-    this.permission1.SetCanExtractContent(false);
-    this.permission1.SetCanExtractForAccessibility(true);
-    this.permission1.SetCanFillInForm(false);
-    this.permission1.SetCanModify(false);
-    this.permission1.SetCanModifyAnnotations(false);
-    this.permission1.SetCanPrint(false);
-    this.permission1.SetCanPrintFaithful(false);
+    this.permission1.CanAssembleDocument = false;
+    this.permission1.CanExtractContent = false;
+    this.permission1.CanExtractForAccessibility = true;
+    this.permission1.CanFillInForm = false;
+    this.permission1.CanModify = false;
+    this.permission1.CanModifyAnnotations = false;
+    this.permission1.CanPrint = false;
+    this.permission1.CanPrintFaithful = false;
     this.permission2 = new global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission();
-    this.permission2.SetCanAssembleDocument(false);
-    this.permission2.SetCanExtractContent(false);
-    this.permission2.SetCanExtractForAccessibility(true);
-    this.permission2.SetCanFillInForm(false);
-    this.permission2.SetCanModify(false);
-    this.permission2.SetCanModifyAnnotations(false);
-    this.permission2.SetCanPrint(true);
-    this.permission2.SetCanPrintFaithful(false);
+    this.permission2.CanAssembleDocument = false;
+    this.permission2.CanExtractContent = false;
+    this.permission2.CanExtractForAccessibility = true;
+    this.permission2.CanFillInForm = false;
+    this.permission2.CanModify = false;
+    this.permission2.CanModifyAnnotations = false;
+    this.permission2.CanPrint = true;
+    this.permission2.CanPrintFaithful = false;
     this.recipient1
       = global::DripSharp.PdfCarton.Encryption.TestPublicKeyEncryption.GetRecipient(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "test1.der"), this.permission1);
@@ -73,13 +73,11 @@ public class TestPublicKeyEncryption {
     this.keyStore1 = "test1.pfx";
     this.keyStore2 = "test2.pfx";
     this.document
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
-        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test.pdf"))) });
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.Tests.Support.ResourceUri(((object)(this)).GetType(),
+        global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "test.pdf"))));
     this.text = new global::DripSharp.PdfCarton.Text.PDFTextStripper().GetText(this.document);
-    this.producer = this.document.GetDocumentInformation().GetProducer();
-    this.document.SetVersion(1.7F);
+    this.producer = this.document.DocumentInformation.Producer;
+    this.document.Version = 1.7F;
   }
 
   internal virtual void TearDown() {
@@ -90,7 +88,7 @@ public class TestPublicKeyEncryption {
     global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy policy
       = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy();
     policy.AddRecipient(this.recipient1);
-    policy.SetEncryptionKeyLength(keyLength);
+    policy.EncryptionKeyLength = keyLength;
     this.document.Protect(policy);
     global::DripSharp.Runtime.JavaFile file
       = this.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -111,7 +109,7 @@ public class TestPublicKeyEncryption {
     global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy policy
       = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy();
     policy.AddRecipient(this.recipient1);
-    policy.SetEncryptionKeyLength(keyLength);
+    policy.EncryptionKeyLength = keyLength;
     this.document.Protect(policy);
     global::DripSharp.Runtime.JavaFile file
       = this.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "testProtection")); {
@@ -121,18 +119,18 @@ public class TestPublicKeyEncryption {
         this.keyStore1)));
       global::System.Exception __dripsharpPrimary_194_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.True(encryptedDoc.IsEncrypted(), null);
+        global::DripSharp.Testing.JavaAssertions.True(encryptedDoc.IsEncrypted, null);
         global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission
-          = encryptedDoc.GetCurrentAccessPermission();
-        global::DripSharp.Testing.JavaAssertions.False(permission.CanAssembleDocument(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission.CanExtractContent(), null);
-        global::DripSharp.Testing.JavaAssertions.True(permission.CanExtractForAccessibility(),
+          = encryptedDoc.CurrentAccessPermission;
+        global::DripSharp.Testing.JavaAssertions.False(permission.CanAssembleDocument, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission.CanExtractContent, null);
+        global::DripSharp.Testing.JavaAssertions.True(permission.CanExtractForAccessibility,
           null);
-        global::DripSharp.Testing.JavaAssertions.False(permission.CanFillInForm(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission.CanModify(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission.CanModifyAnnotations(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission.CanPrint(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission.CanPrintFaithful(), null);
+        global::DripSharp.Testing.JavaAssertions.False(permission.CanFillInForm, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission.CanModify, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission.CanModifyAnnotations, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission.CanPrint, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission.CanPrintFaithful, null);
       } catch (global::System.Exception __dripsharpCaught_194_25_0) {
         __dripsharpPrimary_194_25_0 = __dripsharpCaught_194_25_0;
         throw;
@@ -148,7 +146,7 @@ public class TestPublicKeyEncryption {
       = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyProtectionPolicy();
     policy.AddRecipient(this.recipient1);
     policy.AddRecipient(this.recipient2);
-    policy.SetEncryptionKeyLength(keyLength);
+    policy.EncryptionKeyLength = keyLength;
     this.document.Protect(policy);
     global::DripSharp.Runtime.JavaFile file
       = this.Save(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -160,19 +158,19 @@ public class TestPublicKeyEncryption {
       global::System.Exception __dripsharpPrimary_228_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission__230_30
-          = encryptedDoc1.GetCurrentAccessPermission();
-        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanAssembleDocument(),
+          = encryptedDoc1.CurrentAccessPermission;
+        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanAssembleDocument,
           null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanExtractContent(),
+        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanExtractContent,
           null);
-        global::DripSharp.Testing.JavaAssertions.True(permission__230_30.CanExtractForAccessibility(),
+        global::DripSharp.Testing.JavaAssertions.True(permission__230_30.CanExtractForAccessibility,
           null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanFillInForm(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanModify(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanModifyAnnotations(),
+        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanFillInForm, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanModify, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanModifyAnnotations,
           null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanPrint(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanPrintFaithful(), null);
+        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanPrint, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission__230_30.CanPrintFaithful, null);
       } catch (global::System.Exception __dripsharpCaught_228_25_0) {
         __dripsharpPrimary_228_25_0 = __dripsharpCaught_228_25_0;
         throw;
@@ -188,19 +186,19 @@ public class TestPublicKeyEncryption {
       global::System.Exception __dripsharpPrimary_242_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission permission__244_30
-          = encryptedDoc2.GetCurrentAccessPermission();
-        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanAssembleDocument(),
+          = encryptedDoc2.CurrentAccessPermission;
+        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanAssembleDocument,
           null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanExtractContent(),
+        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanExtractContent,
           null);
-        global::DripSharp.Testing.JavaAssertions.True(permission__244_30.CanExtractForAccessibility(),
+        global::DripSharp.Testing.JavaAssertions.True(permission__244_30.CanExtractForAccessibility,
           null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanFillInForm(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanModify(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanModifyAnnotations(),
+        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanFillInForm, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanModify, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanModifyAnnotations,
           null);
-        global::DripSharp.Testing.JavaAssertions.True(permission__244_30.CanPrint(), null);
-        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanPrintFaithful(), null);
+        global::DripSharp.Testing.JavaAssertions.True(permission__244_30.CanPrint, null);
+        global::DripSharp.Testing.JavaAssertions.False(permission__244_30.CanPrintFaithful, null);
       } catch (global::System.Exception __dripsharpCaught_242_25_0) {
         __dripsharpPrimary_242_25_0 = __dripsharpCaught_242_25_0;
         throw;
@@ -214,19 +212,12 @@ public class TestPublicKeyEncryption {
   private global::DripSharp.PdfCarton.PdModel.PDDocument Reload(global::DripSharp.Runtime.JavaFile file,
     string decryptionPassword, global::System.IO.Stream keyStore) {
     global::DripSharp.PdfCarton.PdModel.PDDocument doc2
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(global::System.IO.Stream), typeof(string),
-        typeof(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)file,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", decryptionPassword),
-        (global::System.IO.Stream)keyStore, (string)((string)default!),
-        (global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction)(global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache()) });
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(file, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", decryptionPassword), keyStore, (string)default!, global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache());
     global::DripSharp.Testing.JavaAssertions.Equal(this.text,
       new global::DripSharp.PdfCarton.Text.PDFTextStripper().GetText(doc2),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Extracted text is different"));
     global::DripSharp.Testing.JavaAssertions.Equal(this.producer,
-      doc2.GetDocumentInformation().GetProducer(),
+      doc2.DocumentInformation.Producer,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Producer is different"));
     return doc2;
   }
@@ -243,8 +234,8 @@ public class TestPublicKeyEncryption {
           "X.509"));
         global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient recipient
           = new global::DripSharp.PdfCarton.PdModel.Encryption.PublicKeyRecipient();
-        recipient.SetPermission(permission);
-        recipient.SetX509((global::System.Security.Cryptography.X509Certificates.X509Certificate2)(factory.GenerateCertificate(input)!));
+        recipient.Permission = permission;
+        recipient.X509 = (global::System.Security.Cryptography.X509Certificates.X509Certificate2)(factory.GenerateCertificate(input)!);
         return recipient;
       } catch (global::System.Exception __dripsharpCaught_290_26_0) {
         __dripsharpPrimary_290_26_0 = __dripsharpCaught_290_26_0;
@@ -266,9 +257,7 @@ public class TestPublicKeyEncryption {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(name,
       "-"), this.KeyLength), "bit.pdf")));
-    global::DripSharp.Runtime.JavaFileBridge.Call(this.document, "Save",
-      new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)file });
+    this.document.Save(file);
     return file;
   }
 
@@ -283,9 +272,9 @@ public class TestPublicKeyEncryption {
       global::System.Exception __dripsharpPrimary_321_25_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal("PublicKeySecurityHandler",
-          ((object)(doc.GetEncryption().GetSecurityHandler())).GetType().Name, null);
+          ((object)(doc.Encryption.SecurityHandler)).GetType().Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal(128,
-          doc.GetEncryption().GetSecurityHandler().GetKeyLength(), null);
+          doc.Encryption.SecurityHandler.KeyLength, null);
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
           = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
         global::DripSharp.Testing.JavaAssertions.Equal("Key length: 128",
@@ -310,9 +299,9 @@ public class TestPublicKeyEncryption {
       global::System.Exception __dripsharpPrimary_345_25_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal("PublicKeySecurityHandler",
-          ((object)(doc.GetEncryption().GetSecurityHandler())).GetType().Name, null);
+          ((object)(doc.Encryption.SecurityHandler)).GetType().Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal(256,
-          doc.GetEncryption().GetSecurityHandler().GetKeyLength(), null);
+          doc.Encryption.SecurityHandler.KeyLength, null);
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
           = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
         global::DripSharp.Testing.JavaAssertions.Equal("Key length: 256",
@@ -338,13 +327,13 @@ public class TestPublicKeyEncryption {
       global::System.Exception __dripsharpPrimary_369_25_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal("PublicKeySecurityHandler",
-          ((object)(doc.GetEncryption().GetSecurityHandler())).GetType().Name, null);
+          ((object)(doc.Encryption.SecurityHandler)).GetType().Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal(128,
-          doc.GetEncryption().GetSecurityHandler().GetKeyLength(), null);
+          doc.Encryption.SecurityHandler.KeyLength, null);
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
           = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
-        stripper.SetLineSeparator(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "\n"));
+        stripper.LineSeparator = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "\n");
         global::DripSharp.Testing.JavaAssertions.Equal("AES key length: 128\nwith exposed Metadata",
           global::DripSharp.Runtime.JavaCompat.StringTrim(stripper.GetText(doc)), null);
       } catch (global::System.Exception __dripsharpCaught_369_25_0) {
@@ -368,13 +357,13 @@ public class TestPublicKeyEncryption {
       global::System.Exception __dripsharpPrimary_393_25_0 = null!;
       try {
         global::DripSharp.Testing.JavaAssertions.Equal("PublicKeySecurityHandler",
-          ((object)(doc.GetEncryption().GetSecurityHandler())).GetType().Name, null);
+          ((object)(doc.Encryption.SecurityHandler)).GetType().Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal(256,
-          doc.GetEncryption().GetSecurityHandler().GetKeyLength(), null);
+          doc.Encryption.SecurityHandler.KeyLength, null);
         global::DripSharp.PdfCarton.Text.PDFTextStripper stripper
           = new global::DripSharp.PdfCarton.Text.PDFTextStripper();
-        stripper.SetLineSeparator(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "\n"));
+        stripper.LineSeparator = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "\n");
         global::DripSharp.Testing.JavaAssertions.Equal("AES key length: 256 \nwith exposed Metadata",
           global::DripSharp.Runtime.JavaCompat.StringTrim(stripper.GetText(doc)), null);
       } catch (global::System.Exception __dripsharpCaught_393_25_0) {

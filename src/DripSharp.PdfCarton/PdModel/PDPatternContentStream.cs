@@ -12,7 +12,7 @@ public sealed class PDPatternContentStream
 : global::DripSharp.PdfCarton.PdModel.PDAbstractContentStream {
   public PDPatternContentStream(global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDTilingPattern pattern)
   : base((global::DripSharp.PdfCarton.PdModel.PDDocument)default!,
-    pattern.GetContentStream().CreateOutputStream(), pattern.GetResources()) {
+    pattern.ContentStream.CreateOutputStream(), pattern.Resources) {
 
   }
 

@@ -20,7 +20,7 @@ public class TestXMPWithDefinedSchemas {
         global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser builder
           = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
         global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp = builder.Parse(@is);
-        global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(rxmp.GetAllSchemas()),
+        global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(rxmp.AllSchemas),
           null);
       } catch (global::System.Exception __dripsharpCaught_54_26_0) {
         __dripsharpPrimary_54_26_0 = __dripsharpCaught_54_26_0;

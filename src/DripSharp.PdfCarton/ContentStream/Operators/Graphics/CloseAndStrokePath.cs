@@ -17,16 +17,14 @@ public class CloseAndStrokePath
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ClosePath,
       arguments);
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokePath,
       arguments);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CloseAndStroke;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CloseAndStroke;
 
   static CloseAndStrokePath() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

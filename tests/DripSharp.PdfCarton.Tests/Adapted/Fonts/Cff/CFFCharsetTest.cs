@@ -8,7 +8,7 @@ public class CFFCharsetTest {
   internal virtual void TestEmbeddedCharset() {
     global::DripSharp.PdfCarton.Fonts.Cff.EmbeddedCharset embeddedCharsetCID
       = new global::DripSharp.PdfCarton.Fonts.Cff.EmbeddedCharset(true);
-    global::DripSharp.Testing.JavaAssertions.True(embeddedCharsetCID.IsCIDFont(), null);
+    global::DripSharp.Testing.JavaAssertions.True(embeddedCharsetCID.IsCIDFont, null);
     embeddedCharsetCID.AddCID(10, 20);
     global::DripSharp.Testing.JavaAssertions.Equal(10, embeddedCharsetCID.GetGIDForCID(20), null);
     global::DripSharp.Testing.JavaAssertions.Equal(20, embeddedCharsetCID.GetCIDForGID(10), null);
@@ -28,7 +28,7 @@ public class CFFCharsetTest {
       => embeddedCharsetCID.GetNameForGID(0), null);
     global::DripSharp.PdfCarton.Fonts.Cff.EmbeddedCharset embeddedCharsetType1
       = new global::DripSharp.PdfCarton.Fonts.Cff.EmbeddedCharset(false);
-    global::DripSharp.Testing.JavaAssertions.False(embeddedCharsetType1.IsCIDFont(), null);
+    global::DripSharp.Testing.JavaAssertions.False(embeddedCharsetType1.IsCIDFont, null);
     embeddedCharsetType1.AddSID(10, 20,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "test"));
     global::DripSharp.Testing.JavaAssertions.Equal(20,
@@ -49,7 +49,7 @@ public class CFFCharsetTest {
   internal virtual void TestCFFCharsetCID() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharsetCID cffCharsetCID
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFCharsetCID();
-    global::DripSharp.Testing.JavaAssertions.True(cffCharsetCID.IsCIDFont(), null);
+    global::DripSharp.Testing.JavaAssertions.True(cffCharsetCID.IsCIDFont, null);
     cffCharsetCID.AddCID(10, 20);
     global::DripSharp.Testing.JavaAssertions.Equal(10, cffCharsetCID.GetGIDForCID(20), null);
     global::DripSharp.Testing.JavaAssertions.Equal(20, cffCharsetCID.GetCIDForGID(10), null);
@@ -72,7 +72,7 @@ public class CFFCharsetTest {
   internal virtual void TestCFFCharsetType1() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharsetType1 cffCharsetType1
       = new global::DripSharp.PdfCarton.Fonts.Cff.CFFCharsetType1();
-    global::DripSharp.Testing.JavaAssertions.False(cffCharsetType1.IsCIDFont(), null);
+    global::DripSharp.Testing.JavaAssertions.False(cffCharsetType1.IsCIDFont, null);
     cffCharsetType1.AddSID(10, 20, global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       "test"));
     global::DripSharp.Testing.JavaAssertions.Equal(20,
@@ -92,7 +92,7 @@ public class CFFCharsetTest {
 
   internal virtual void TestCFFExpertCharset() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset cffExpertCharset
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset.GetInstance();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertCharset.Instance;
     global::DripSharp.Testing.JavaAssertions.Equal(0, cffExpertCharset.GetSIDForGID(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0,
       cffExpertCharset.GetSID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -121,7 +121,7 @@ public class CFFCharsetTest {
 
   internal virtual void TestCFFExpertSubsetCharset() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertSubsetCharset cffExpertSubsetCharset
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertSubsetCharset.GetInstance();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFExpertSubsetCharset.Instance;
     global::DripSharp.Testing.JavaAssertions.Equal(0, cffExpertSubsetCharset.GetSIDForGID(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0,
       cffExpertSubsetCharset.GetSID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -153,7 +153,7 @@ public class CFFCharsetTest {
 
   internal virtual void TestCFFISOAdobeCharset() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset cffISOAdobeCharset
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.GetInstance();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFISOAdobeCharset.Instance;
     global::DripSharp.Testing.JavaAssertions.Equal(0, cffISOAdobeCharset.GetSIDForGID(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0,
       cffISOAdobeCharset.GetSID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",

@@ -16,7 +16,7 @@ public class PDAnnotationPolyline
     = null!;
 
   public PDAnnotationPolyline() {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationPolyline.SubType);
   }
 
@@ -24,74 +24,74 @@ public class PDAnnotationPolyline
 
   }
 
-  public virtual void SetStartPointEndingStyle(string style) {
-    string actualStyle = ((style == default!)
-      ? global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone : style);
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
-    if (((array == default!) || (array.Size() == 0))) {
-      array = new global::DripSharp.PdfCarton.Cos.COSArray();
-      array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(actualStyle));
-      array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone));
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Le, array);
-    } else {
-      array.SetName(0, actualStyle);
+  public virtual string StartPointEndingStyle {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
+      if (((array != default!) && (array.Size() >= 2))) {
+        return array.GetName(0,
+          global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone);
+      }
+      return global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone;
+    }
+    set {
+      string actualStyle = ((value == default!)
+        ? global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone : value);
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
+      if (((array == default!) || (array.Size() == 0))) {
+        array = new global::DripSharp.PdfCarton.Cos.COSArray();
+        array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(actualStyle));
+        array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone));
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Le, array);
+      } else {
+        array.SetName(0, actualStyle);
+      }
     }
   }
 
-  public virtual string GetStartPointEndingStyle() {
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
-    if (((array != default!) && (array.Size() >= 2))) {
-      return array.GetName(0,
-        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone);
+  public virtual string EndPointEndingStyle {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
+      if (((array != default!) && (array.Size() >= 2))) {
+        return array.GetName(1,
+          global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone);
+      }
+      return global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone;
     }
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone;
-  }
-
-  public virtual void SetEndPointEndingStyle(string style) {
-    string actualStyle = ((style == default!)
-      ? global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone : style);
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
-    if (((array == default!) || (array.Size() < 2))) {
-      array = new global::DripSharp.PdfCarton.Cos.COSArray();
-      array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone));
-      array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(actualStyle));
-      this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Le, array);
-    } else {
-      array.SetName(1, actualStyle);
+    set {
+      string actualStyle = ((value == default!)
+        ? global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone : value);
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
+      if (((array == default!) || (array.Size() < 2))) {
+        array = new global::DripSharp.PdfCarton.Cos.COSArray();
+        array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone));
+        array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(actualStyle));
+        this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Le, array);
+      } else {
+        array.SetName(1, actualStyle);
+      }
     }
   }
 
-  public virtual string GetEndPointEndingStyle() {
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
-    if (((array != default!) && (array.Size() >= 2))) {
-      return array.GetName(1,
-        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone);
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InteriorColor {
+    get => this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
+    set => this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ic, value.ToCOSArray());
+  }
+
+  public virtual float[] Vertices {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray vertices
+        = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Vertices);
+      return ((vertices != default!) ? vertices.ToFloatArray() : (float[])(default!));
     }
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone;
-  }
-
-  public virtual void SetInteriorColor(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor ic) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ic, ic.ToCOSArray());
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInteriorColor() {
-    return this.GetColor(global::DripSharp.PdfCarton.Cos.COSName.Ic);
-  }
-
-  public virtual float[] GetVertices() {
-    global::DripSharp.PdfCarton.Cos.COSArray vertices
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Vertices);
-    return ((vertices != default!) ? vertices.ToFloatArray() : (float[])(default!));
-  }
-
-  public virtual void SetVertices(float[] points) {
-    global::DripSharp.PdfCarton.Cos.COSArray ar = new global::DripSharp.PdfCarton.Cos.COSArray();
-    ar.SetFloatArray(points);
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Vertices, ar);
+    set {
+      global::DripSharp.PdfCarton.Cos.COSArray ar = new global::DripSharp.PdfCarton.Cos.COSArray();
+      ar.SetFloatArray(value);
+      this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Vertices, ar);
+    }
   }
 
   public virtual void SetCustomAppearanceHandler(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDAppearanceHandler appearanceHandler) {

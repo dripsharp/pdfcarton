@@ -34,27 +34,15 @@ public sealed class PageDrawerParameters {
     this.imageDownscalingOptimizationThreshold = imageDownscalingOptimizationThreshold;
   }
 
-  public global::DripSharp.PdfCarton.PdModel.PDPage GetPage() {
-    return this.page;
-  }
+  public global::DripSharp.PdfCarton.PdModel.PDPage Page => this.page;
 
-  internal global::DripSharp.PdfCarton.Rendering.PDFRenderer GetRenderer() {
-    return this.renderer;
-  }
+  internal global::DripSharp.PdfCarton.Rendering.PDFRenderer Renderer => this.renderer;
 
-  public bool IsSubsamplingAllowed() {
-    return this.subsamplingAllowed;
-  }
+  public bool IsSubsamplingAllowed => this.subsamplingAllowed;
 
-  public global::DripSharp.PdfCarton.Rendering.RenderDestination GetDestination() {
-    return this.destination;
-  }
+  public global::DripSharp.PdfCarton.Rendering.RenderDestination Destination => this.destination;
 
-  public global::DripSharp.PdfCarton.Drawing.RenderingHints GetRenderingHints() {
-    return this.renderingHints;
-  }
+  public global::DripSharp.PdfCarton.Drawing.RenderingHints RenderingHints => this.renderingHints;
 
-  public float GetImageDownscalingOptimizationThreshold() {
-    return this.imageDownscalingOptimizationThreshold;
-  }
+  public float ImageDownscalingOptimizationThreshold => this.imageDownscalingOptimizationThreshold;
 }

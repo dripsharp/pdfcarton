@@ -18,23 +18,23 @@ public class CFFParserTest {
 
   internal virtual void TestFontname() {
     global::DripSharp.Testing.JavaAssertions.Equal("SourceSansPro-Bold",
-      global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetName(), null);
+      global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.Name, null);
   }
 
   internal virtual void TestFontBBox() {
     global::DripSharp.PdfCarton.Fonts.Util.BoundingBox fontBBox
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetFontBBox();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.FontBBox;
     global::DripSharp.Testing.JavaAssertions.NotNull(fontBBox,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "FontBBox must not be null"));
-    global::DripSharp.Testing.JavaAssertions.Equal(-231.0F, fontBBox.GetLowerLeftX(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(-384.0F, fontBBox.GetLowerLeftY(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1223.0F, fontBBox.GetUpperRightX(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(974.0F, fontBBox.GetUpperRightY(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(-231.0F, fontBBox.LowerLeftX, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(-384.0F, fontBBox.LowerLeftY, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1223.0F, fontBBox.UpperRightX, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(974.0F, fontBBox.UpperRightY, null);
   }
 
   internal virtual void TestFontMatrix() {
     global::System.Collections.Generic.IList<global::System.IConvertible> fontMatrix
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetFontMatrix();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.FontMatrix;
     global::DripSharp.Testing.JavaAssertions.NotNull(fontMatrix,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "FontMatrix must not be null"));
     this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
@@ -45,10 +45,10 @@ public class CFFParserTest {
 
   internal virtual void TestCharset() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFCharset charset
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetCharset();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.Charset;
     global::DripSharp.Testing.JavaAssertions.NotNull(charset,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Charset must not be null"));
-    global::DripSharp.Testing.JavaAssertions.False(charset.IsCIDFont(),
+    global::DripSharp.Testing.JavaAssertions.False(charset.IsCIDFont,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "isCIDFont has to be false"));
     global::DripSharp.Testing.JavaAssertions.Equal("Format1Charset",
       ((object)(charset)).GetType().Name,
@@ -108,7 +108,7 @@ public class CFFParserTest {
 
   internal virtual void VoidEncoding() {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFEncoding encoding
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetEncoding();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.Encoding;
     global::DripSharp.Testing.JavaAssertions.NotNull(encoding,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "Encoding must not be null"));
     global::DripSharp.Testing.JavaAssertions.InstanceOf<global::DripSharp.PdfCarton.Fonts.Cff.CFFStandardEncoding>(encoding,
@@ -118,11 +118,11 @@ public class CFFParserTest {
 
   internal virtual void TestCharStringBytess() {
     global::System.Collections.Generic.IList<byte[]> charStringBytes
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetCharStringBytes();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.CharStringBytes;
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(charStringBytes),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(824,
-      global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetNumCharStrings(),
+      global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.NumCharStrings,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)0xFC),
         unchecked((byte)(15)), unchecked((byte)(14)) },
@@ -169,7 +169,7 @@ public class CFFParserTest {
 
   internal virtual void TestGlobalSubrIndex() {
     global::System.Collections.Generic.IList<byte[]> globalSubrIndex
-      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetGlobalSubrIndex();
+      = global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GlobalSubrIndex;
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(globalSubrIndex),
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(278,
@@ -201,42 +201,42 @@ public class CFFParserTest {
 
   internal virtual void TestDeltaLists() {
     global::System.Collections.Generic.IList<global::System.IConvertible> blues
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
+      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
       "BlueValues"));
     this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("Blue values are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(blues))), new int[] { unchecked(-12), 0,
         496, 508, 578, 590, 635, 647, 652, 664, 701, 713 }, blues);
     global::System.Collections.Generic.IList<global::System.IConvertible> otherBlues
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
+      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
       "OtherBlues"));
     this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("Other blues are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(otherBlues))), new int[] { unchecked(-196),
         unchecked(-184) }, otherBlues);
     global::System.Collections.Generic.IList<global::System.IConvertible> familyBlues
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
+      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
       "FamilyBlues"));
     this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("Other blues are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(familyBlues))), new int[] { unchecked(-12),
         0, 486, 498, 574, 586, 638, 650, 656, 668, 712, 724 }, familyBlues);
     global::System.Collections.Generic.IList<global::System.IConvertible> familyOtherBlues
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
+      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
       "FamilyOtherBlues"));
     this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("Other blues are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(familyOtherBlues))),
       new int[] { unchecked(-217), unchecked(-205) }, familyOtherBlues);
     global::System.Collections.Generic.IList<global::System.IConvertible> stemSnapH
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
+      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
       "StemSnapH"));
     this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("StemSnapH values are different than expected: ",
       global::DripSharp.Runtime.JavaCompat.StringValueOf(stemSnapH))), new int[] { 115 },
       stemSnapH);
     global::System.Collections.Generic.IList<global::System.IConvertible> stemSnapV
-      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.GetPrivateDict(),
+      = global::DripSharp.Runtime.JavaCompat.CastList<global::System.IConvertible>(global::DripSharp.Runtime.JavaCompat.MapGet(global::DripSharp.PdfCarton.Fonts.Cff.CFFParserTest.testCFFType1Font.PrivateDict,
       "StemSnapV"));
     this.AssertNumberList(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
       global::DripSharp.Runtime.JavaCompat.Concat("StemSnapV values are different than expected: ",

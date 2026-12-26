@@ -28,23 +28,24 @@ public abstract class FDFAnnotationTextMarkup
       throw new global::System.IO.IOException("Error: too little numbers in attribute 'coords'");
     }
     float[] values = this.ParseFloats(coordsValues);
-    this.SetCoords(values);
+    this.Coords = values;
   }
 
-  public virtual void SetCoords(float[] coords) {
-    global::DripSharp.PdfCarton.Cos.COSArray newQuadPoints
-      = new global::DripSharp.PdfCarton.Cos.COSArray();
-    newQuadPoints.SetFloatArray(coords);
-    base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints, newQuadPoints);
-  }
-
-  public virtual float[] GetCoords() {
-    global::DripSharp.PdfCarton.Cos.COSArray quadPoints
-      = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints);
-    if ((quadPoints != default!)) {
-      return quadPoints.ToFloatArray();
-    } else {
-      return default!;
+  public virtual float[] Coords {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray quadPoints
+        = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints);
+      if ((quadPoints != default!)) {
+        return quadPoints.ToFloatArray();
+      } else {
+        return default!;
+      }
+    }
+    set {
+      global::DripSharp.PdfCarton.Cos.COSArray newQuadPoints
+        = new global::DripSharp.PdfCarton.Cos.COSArray();
+      newQuadPoints.SetFloatArray(value);
+      base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Quadpoints, newQuadPoints);
     }
   }
 

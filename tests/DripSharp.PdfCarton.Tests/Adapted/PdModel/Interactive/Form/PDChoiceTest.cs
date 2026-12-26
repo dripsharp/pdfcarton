@@ -24,19 +24,19 @@ public class PDChoiceTest {
   internal virtual void CreateListBox() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice choiceField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDListBox(this.acroForm);
-    global::DripSharp.Testing.JavaAssertions.Equal(choiceField.GetFieldType(),
-      choiceField.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Ch", choiceField.GetFieldType(), null);
-    global::DripSharp.Testing.JavaAssertions.False(choiceField.IsCombo(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(choiceField.FieldType,
+      choiceField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Ch", choiceField.FieldType, null);
+    global::DripSharp.Testing.JavaAssertions.False(choiceField.IsCombo, null);
   }
 
   internal virtual void CreateComboBox() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice choiceField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDComboBox(this.acroForm);
-    global::DripSharp.Testing.JavaAssertions.Equal(choiceField.GetFieldType(),
-      choiceField.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Ch", choiceField.GetFieldType(), null);
-    global::DripSharp.Testing.JavaAssertions.True(choiceField.IsCombo(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(choiceField.FieldType,
+      choiceField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Ch", choiceField.FieldType, null);
+    global::DripSharp.Testing.JavaAssertions.True(choiceField.IsCombo, null);
   }
 
   internal virtual void GetOptionsFromStrings() {
@@ -50,9 +50,9 @@ public class PDChoiceTest {
       "A")));
     choiceFieldOptions.Add(new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "B")));
-    choiceField.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt,
+    choiceField.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt,
       choiceFieldOptions);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.options, choiceField.GetOptions(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.options, choiceField.Options, null);
   }
 
   internal virtual void GetOptionsFromCOSArray() {
@@ -72,9 +72,9 @@ public class PDChoiceTest {
     entry.Add(new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "B")));
     choiceFieldOptions.Add(entry);
-    choiceField.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt,
+    choiceField.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt,
       choiceFieldOptions);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.options, choiceField.GetOptions(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.options, choiceField.Options, null);
   }
 
   internal virtual void GetOptionsFromMixed() {
@@ -92,9 +92,9 @@ public class PDChoiceTest {
     entry.Add(new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "B")));
     choiceFieldOptions.Add(entry);
-    choiceField.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt,
+    choiceField.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt,
       choiceFieldOptions);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.options, choiceField.GetOptions(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.options, choiceField.Options, null);
   }
 
   internal virtual void PDFBox6150() {
@@ -105,19 +105,17 @@ public class PDChoiceTest {
       return;
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
       global::System.Exception __dripsharpPrimary_165_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = document.GetDocumentCatalog().GetAcroForm();
+          = document.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDChoice)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "shipping_country"))!);
         field.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "DE"));
         global::DripSharp.Testing.JavaAssertions.Equal("DE",
-          global::DripSharp.Runtime.JavaCompat.ListGet(field.GetValue(), 0),
+          global::DripSharp.Runtime.JavaCompat.ListGet(field.Value, 0),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The fields value should be set to DE"));
         global::System.Collections.Generic.IList<string> content

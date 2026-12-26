@@ -13,7 +13,7 @@ public class PDFAIdentificationValidation {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError>();
     global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema id
-      = metadata.GetPDFAIdentificationSchema();
+      = metadata.PDFAIdentificationSchema;
     if ((id == default!)) {
       global::DripSharp.Runtime.JavaCompat.Add(ve,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataPdfaIdMissing,
@@ -29,10 +29,10 @@ public class PDFAIdentificationValidation {
     global::DripSharp.PdfCarton.Xmp.Types.StructuredType stPdfaIdent
       = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema),
       typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
-    if (!global::DripSharp.Runtime.JavaCompat.Equals(id.GetPrefix(),
+    if (!global::DripSharp.Runtime.JavaCompat.Equals(id.Prefix,
       stPdfaIdent.PreferedPrefix())) {
       if ((metadata.GetSchema(stPdfaIdent.PreferedPrefix(), stBasic.@Namespace()) == default!)) {
-        global::DripSharp.Runtime.JavaCompat.Add(ve, this.UnexpectedPrefixFoundError(id.GetPrefix(),
+        global::DripSharp.Runtime.JavaCompat.Add(ve, this.UnexpectedPrefixFoundError(id.Prefix,
           stPdfaIdent.PreferedPrefix(),
           global::DripSharp.Runtime.JavaCompat.ClassName(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema),
           "DripSharp.PdfCarton.Preflight", "org.apache.pdfbox.preflight")));
@@ -42,10 +42,10 @@ public class PDFAIdentificationValidation {
           stPdfaIdent.@Namespace())!);
       }
     }
-    this.CheckConformanceLevel(ve, id.GetConformance());
-    this.CheckPartNumber(ve, ((id.GetPart() == default!) ? unchecked(-1)
-      : global::DripSharp.Runtime.JavaCompat.Unbox(id.GetPart())));
-    if ((id.GetRevProperty() != default!)) {
+    this.CheckConformanceLevel(ve, id.Conformance);
+    this.CheckPartNumber(ve, ((id.Part == default!) ? unchecked(-1)
+      : global::DripSharp.Runtime.JavaCompat.Unbox(id.Part)));
+    if ((id.RevProperty != default!)) {
       global::DripSharp.Runtime.JavaCompat.Add(ve,
         new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataPropertyUnknown,
         "'rev' isn't defined for PDF/A-1"));

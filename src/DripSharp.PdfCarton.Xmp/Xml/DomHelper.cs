@@ -17,7 +17,7 @@ public sealed class DomHelper {
     for (int i = 0; (i < nl.Count); i++) {
       if ((nl.Item(i) is global::System.Xml.XmlElement)) {
         if ((pos >= 0)) {
-          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException.ErrorType.Undefined,
+          throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Undefined,
             global::DripSharp.Runtime.JavaCompat.Concat("Found two child elements in ",
             description));
         } else {

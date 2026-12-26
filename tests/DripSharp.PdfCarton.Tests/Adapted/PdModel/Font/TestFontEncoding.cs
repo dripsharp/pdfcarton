@@ -7,11 +7,11 @@ namespace DripSharp.PdfCarton.PdModel.Font;
 public class TestFontEncoding {
   internal virtual void TestAdd() {
     int codeForSpace
-      = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.PdModel.Font.Encodings.WinAnsiEncoding.Instance.GetNameToCodeMap(),
+      = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.PdModel.Font.Encodings.WinAnsiEncoding.Instance.NameToCodeMap,
       "space"));
     global::DripSharp.Testing.JavaAssertions.Equal(32, codeForSpace, null);
     codeForSpace
-      = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.PdModel.Font.Encodings.MacRomanEncoding.Instance.GetNameToCodeMap(),
+      = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::DripSharp.Runtime.JavaCompat.MapGetNullable(global::DripSharp.PdfCarton.PdModel.Font.Encodings.MacRomanEncoding.Instance.NameToCodeMap,
       "space"));
     global::DripSharp.Testing.JavaAssertions.Equal(32, codeForSpace, null);
   }
@@ -32,10 +32,10 @@ public class TestFontEncoding {
     global::DripSharp.PdfCarton.PdModel.Font.Encodings.DictionaryEncoding dictEncoding
       = new global::DripSharp.PdfCarton.PdModel.Font.Encodings.DictionaryEncoding(dictEncodingDict,
       false, (global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding)default!);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.Runtime.JavaCompat.MapGetNullable(dictEncoding.GetNameToCodeMap(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.Runtime.JavaCompat.MapGetNullable(dictEncoding.NameToCodeMap,
       "space"), null);
     global::DripSharp.Testing.JavaAssertions.Equal(32,
-      global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.Runtime.JavaCompat.MapGetNullable(dictEncoding.GetNameToCodeMap(),
+      global::DripSharp.Runtime.JavaCompat.Unbox(global::DripSharp.Runtime.JavaCompat.MapGetNullable(dictEncoding.NameToCodeMap,
       "a")), null);
   }
 

@@ -13,8 +13,8 @@ public class ShadingPatternValidationProcess
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOGGER;
 
   public override void Validate(global::DripSharp.PdfCarton.Preflight.PreflightContext context) {
-    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.GetValidationPath();
-    if (vPath.IsEmpty()) {
+    global::DripSharp.PdfCarton.Preflight.PreflightPath vPath = context.ValidationPath;
+    if (vPath.IsEmpty) {
       return;
     }
     if (!(vPath.IsExpectedType(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading)))) {
@@ -35,10 +35,10 @@ public class ShadingPatternValidationProcess
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shadingRes) {
     try {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace pColorSpace
-        = shadingRes.GetColorSpace();
-      global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.GetConfig();
+        = shadingRes.ColorSpace;
+      global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.Config;
       global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory csFact
-        = config.GetColorSpaceHelperFact();
+        = config.ColorSpaceHelperFact;
       global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelper csh
         = csFact.GetColorSpaceHelper(context, pColorSpace,
         global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory.ColorSpaceRestriction.NoPattern);
@@ -56,7 +56,7 @@ public class ShadingPatternValidationProcess
     global::DripSharp.PdfCarton.PdModel.PDPage page,
     global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading shadingRes) {
     global::DripSharp.PdfCarton.Cos.COSDictionary resources
-      = (global::DripSharp.PdfCarton.Cos.COSDictionary)(shadingRes.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.ExtGState)!);
+      = (global::DripSharp.PdfCarton.Cos.COSDictionary)(shadingRes.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.ExtGState)!);
     if ((resources != default!)) {
       global::DripSharp.PdfCarton.Preflight.Utils.ContextHelper.ValidateElement(context, resources,
         global::DripSharp.PdfCarton.Preflight.PreflightConfiguration.ExtgstateProcess);

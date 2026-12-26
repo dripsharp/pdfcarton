@@ -164,7 +164,7 @@ public abstract class PreflightStreamEngine
   protected internal virtual void ValidateRenderingIntent(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
     if (((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetRenderingintent,
-      @operator.GetName()) && (global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
+      @operator.Name) && (global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
       0) is global::DripSharp.PdfCarton.Cos.COSName))
       && !(global::DripSharp.PdfCarton.Preflight.Utils.RenderingIntents.Contains((global::DripSharp.PdfCarton.Cos.COSName)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
       0)!))))) {
@@ -176,8 +176,8 @@ public abstract class PreflightStreamEngine
 
   protected internal virtual void ValidateNumberOfGraphicStates(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator) {
     if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Save,
-      @operator.GetName())) {
-      int numberOfGraphicStates = this.GetGraphicsStackSize();
+      @operator.Name)) {
+      int numberOfGraphicStates = this.GraphicsStackSize;
       if ((numberOfGraphicStates > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxGraphicStates)) {
         this.RegisterError("Too many graphic states",
           global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicTooManyGraphicStates);
@@ -186,33 +186,33 @@ public abstract class PreflightStreamEngine
   }
 
   protected internal virtual void ValidateInlineImageFilter(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict = @operator.GetImageParameters();
+    global::DripSharp.PdfCarton.Cos.COSDictionary dict = @operator.ImageParameters;
     global::DripSharp.PdfCarton.Cos.COSBase filter
       = dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F,
       global::DripSharp.PdfCarton.Cos.COSName.Filter);
     global::DripSharp.PdfCarton.Preflight.Utils.FilterHelper.IsAuthorizedFilter(this.Context,
       ((filter is global::DripSharp.PdfCarton.Cos.COSName)
-      ? ((global::DripSharp.PdfCarton.Cos.COSName)(filter!)).GetName() : (string)(default!)));
+      ? ((global::DripSharp.PdfCarton.Cos.COSName)(filter!)).Value : (string)(default!)));
   }
 
   protected internal virtual void ValidateInlineImageColorSpace(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict = @operator.GetImageParameters();
+    global::DripSharp.PdfCarton.Cos.COSDictionary dict = @operator.ImageParameters;
     global::DripSharp.PdfCarton.Cos.COSBase csInlinedBase
       = dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Cs,
       global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
     global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelper csHelper = default!;
     if ((csInlinedBase != default!)) {
       if ((csInlinedBase is global::DripSharp.PdfCarton.Cos.COSName)) {
-        string colorSpace = ((global::DripSharp.PdfCarton.Cos.COSName)(csInlinedBase!)).GetName();
+        string colorSpace = ((global::DripSharp.PdfCarton.Cos.COSName)(csInlinedBase!)).Value;
         global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces cs = default!;
         try {
           cs = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.ValueOf(colorSpace);
         } catch (global::System.ArgumentException) {
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace pdCS__298_34
-            = this.GetResources().GetColorSpace(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(colorSpace));
+            = this.Resources.GetColorSpace(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(colorSpace));
           if ((pdCS__298_34 != default!)) {
             cs
-              = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.ValueOf(pdCS__298_34.GetName());
+              = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.ValueOf(pdCS__298_34.Name);
             csHelper = this.GetColorSpaceHelper(pdCS__298_34);
           }
         }
@@ -249,9 +249,9 @@ public abstract class PreflightStreamEngine
   }
 
   private global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelper GetColorSpaceHelper(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace pdCS) {
-    global::DripSharp.PdfCarton.Preflight.PreflightConfiguration cfg = this.Context.GetConfig();
+    global::DripSharp.PdfCarton.Preflight.PreflightConfiguration cfg = this.Context.Config;
     global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory csFact
-      = cfg.GetColorSpaceHelperFact();
+      = cfg.ColorSpaceHelperFact;
     return csFact.GetColorSpaceHelper(this.Context, pdCS,
       global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory.ColorSpaceRestriction.OnlyDevice);
   }
@@ -319,7 +319,7 @@ public abstract class PreflightStreamEngine
 
   internal virtual void ValidateDefaultColorSpace(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator) {
     bool v = false;
-    string op = @operator.GetName();
+    string op = @operator.Name;
     if ((((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowText,
       op)
       || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextAdjusted,
@@ -329,13 +329,13 @@ public abstract class PreflightStreamEngine
       || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowTextLineAndSpace,
       op))) {
       global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode rm
-        = this.GetGraphicsState().GetTextState().GetRenderingMode();
-      if ((rm.IsFill()
-        && (this.GetGraphicsState().GetNonStrokingColor().GetColorSpace() is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray))) {
+        = this.GraphicsState.TextState.RenderingMode;
+      if ((rm.IsFill
+        && (this.GraphicsState.NonStrokingColor.ColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray))) {
         v = true;
       }
-      if ((rm.IsStroke()
-        && (this.GetGraphicsState().GetStrokingColor().GetColorSpace() is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray))) {
+      if ((rm.IsStroke
+        && (this.GraphicsState.StrokingColor.ColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray))) {
         v = true;
       }
     }
@@ -353,7 +353,7 @@ public abstract class PreflightStreamEngine
       op))
       || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CloseFillEvenOddAndStroke,
       op))
-      && (this.GetGraphicsState().GetNonStrokingColor().GetColorSpace() is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray))) {
+      && (this.GraphicsState.NonStrokingColor.ColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray))) {
       v = true;
     }
     if (((((((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.FillNonZeroAndStroke,
@@ -368,7 +368,7 @@ public abstract class PreflightStreamEngine
       op))
       || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokePath,
       op))
-      && (this.GetGraphicsState().GetStrokingColor().GetColorSpace() is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray))) {
+      && (this.GraphicsState.StrokingColor.ColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray))) {
       v = true;
     }
     if ((v
@@ -398,9 +398,9 @@ public abstract class PreflightStreamEngine
       }
       switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(expectedType)) {
         case 0:
-          return profileWrapper.IsRGBColorSpace();
+          return profileWrapper.IsRGBColorSpace;
         case 1:
-          return profileWrapper.IsCMYKColorSpace();
+          return profileWrapper.IsCMYKColorSpace;
         default:
           return true;
       }
@@ -414,7 +414,7 @@ public abstract class PreflightStreamEngine
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     if ((cs is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)) {
       int type
-        = ((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(cs!)).GetColorSpaceType();
+        = ((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(cs!)).ColorSpaceType;
       switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(expectedIccType)) {
         case 0:
           return (type == global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_RGB);
@@ -425,7 +425,7 @@ public abstract class PreflightStreamEngine
       }
     } else {
       if ((cs is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation)) {
-        return this.IsDeviceIndependent(((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation)(cs!)).GetAlternateColorSpace(),
+        return this.IsDeviceIndependent(((global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSeparation)(cs!)).AlternateColorSpace,
           expectedIccType);
       } else {
         return (cs is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDCIEBasedColorSpace);
@@ -434,7 +434,7 @@ public abstract class PreflightStreamEngine
   }
 
   private global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetColorSpace(string operation) {
-    if ((this.GetGraphicsState() == default!)) {
+    if ((this.GraphicsState == default!)) {
       return default!;
     }
     if ((((((global::DripSharp.Runtime.JavaCompat.Equals(operation, "rg")
@@ -443,18 +443,18 @@ public abstract class PreflightStreamEngine
       || global::DripSharp.Runtime.JavaCompat.Equals(operation, "f"))
       || global::DripSharp.Runtime.JavaCompat.Equals(operation, "F"))
       || global::DripSharp.Runtime.JavaCompat.Equals(operation, "f*"))) {
-      return this.GetGraphicsState().GetNonStrokingColorSpace();
+      return this.GraphicsState.NonStrokingColorSpace;
     } else {
-      return this.GetGraphicsState().GetStrokingColorSpace();
+      return this.GraphicsState.StrokingColorSpace;
     }
   }
 
   protected internal virtual void CheckSetColorSpaceOperators(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
     if ((!global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.StrokingColorspace,
-      @operator.GetName())
+      @operator.Name)
       && !global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingColorspace,
-      @operator.GetName()))) {
+      @operator.Name))) {
       return;
     }
     string colorSpaceName;
@@ -468,11 +468,11 @@ public abstract class PreflightStreamEngine
         0) is global::DripSharp.PdfCarton.Cos.COSName)) {
         colorSpaceName
           = ((global::DripSharp.PdfCarton.Cos.COSName)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
-          0)!)).GetName();
+          0)!)).Value;
       } else {
         this.RegisterError(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The operand ",
           global::DripSharp.Runtime.JavaCompat.ListGet(arguments, 0)), " for colorSpace operator "),
-          @operator.GetName()), " doesn't have the expected type"),
+          @operator.Name), " doesn't have the expected type"),
           global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicUnexpectedValueForKey);
         return;
       }
@@ -483,14 +483,14 @@ public abstract class PreflightStreamEngine
       cs = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.ValueOf(colorSpaceName);
     } catch (global::System.ArgumentException) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace pdCS__605_26
-        = this.GetResources().GetColorSpace(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(colorSpaceName));
+        = this.Resources.GetColorSpace(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(colorSpaceName));
       if ((pdCS__605_26 != default!)) {
         cs
-          = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.ValueOf(pdCS__605_26.GetName());
+          = global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaces.ValueOf(pdCS__605_26.Name);
         global::DripSharp.PdfCarton.Preflight.PreflightConfiguration cfg__609_40
-          = this.Context.GetConfig();
+          = this.Context.Config;
         global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory csFact__610_41
-          = cfg__609_40.GetColorSpaceHelperFact();
+          = cfg__609_40.ColorSpaceHelperFact;
         csHelper = csFact__610_41.GetColorSpaceHelper(this.Context, pdCS__605_26,
           global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory.ColorSpaceRestriction.NoRestriction);
       }
@@ -505,9 +505,9 @@ public abstract class PreflightStreamEngine
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace pdCS__623_26
         = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(colorSpaceName));
       global::DripSharp.PdfCarton.Preflight.PreflightConfiguration cfg__624_36
-        = this.Context.GetConfig();
+        = this.Context.Config;
       global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory csFact__625_37
-        = cfg__624_36.GetColorSpaceHelperFact();
+        = cfg__624_36.ColorSpaceHelperFact;
       csHelper = csFact__625_37.GetColorSpaceHelper(this.Context, pdCS__623_26,
         global::DripSharp.PdfCarton.Preflight.Graphic.ColorSpaceHelperFactory.ColorSpaceRestriction.NoRestriction);
     }
@@ -531,7 +531,7 @@ public abstract class PreflightStreamEngine
     global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error
       = new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(errorCode, msg,
       cause);
-    error.SetWarning(warning);
+    error.IsWarning = warning;
     this.Context.AddValidationError(error);
   }
 }

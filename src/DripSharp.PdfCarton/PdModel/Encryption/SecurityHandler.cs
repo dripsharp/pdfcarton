@@ -51,15 +51,12 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
   protected internal SecurityHandler(TPOLICY protectionPolicy) {
     this.protectionPolicy = protectionPolicy;
     this.keyLength
-      = unchecked((short)(unchecked((short)(protectionPolicy.GetEncryptionKeyLength()))));
+      = unchecked((short)(unchecked((short)(protectionPolicy.EncryptionKeyLength))));
   }
 
-  protected internal virtual void SetDecryptMetadata(bool decryptMetadata) {
-    this.decryptMetadata = decryptMetadata;
-  }
-
-  public virtual bool IsDecryptMetadata() {
-    return this.decryptMetadata;
+  public virtual bool IsDecryptMetadata {
+    get => this.decryptMetadata;
+    protected internal set => this.decryptMetadata = value;
   }
 
   protected internal virtual void SetStringFilterName(global::DripSharp.PdfCarton.Cos.COSName stringFilterName) {
@@ -215,16 +212,14 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
           ivSize), " bytes read instead of "), iv.Length));
       }
     } else {
-      global::System.Security.Cryptography.RandomNumberGenerator rnd = this.GetSecureRandom();
+      global::System.Security.Cryptography.RandomNumberGenerator rnd = this.SecureRandom;
       rnd.GetBytes(iv);
       global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(output, iv);
     }
     return true;
   }
 
-  private global::System.Security.Cryptography.RandomNumberGenerator GetSecureRandom() {
-    return this.customSecureRandom ?? DefaultRandom;
-  }
+  private global::System.Security.Cryptography.RandomNumberGenerator SecureRandom => this.customSecureRandom ?? DefaultRandom;
 
   private global::DripSharp.PdfCarton.Cos.COSBase DecryptStringIfAbsent(global::DripSharp.PdfCarton.Cos.COSString @string,
     long objNum, long genNum) {
@@ -347,7 +342,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
 
   public virtual void EncryptStream(global::DripSharp.PdfCarton.Cos.COSStream stream, long objNum,
     int genNum) {
-    if (!(stream.HasData())) {
+    if (!(stream.HasData)) {
       return;
     }
     byte[] rawData; {
@@ -458,55 +453,38 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
     return array;
   }
 
-  public virtual int GetKeyLength() {
-    return this.keyLength;
+  public virtual int KeyLength {
+    get => this.keyLength;
+    set => this.keyLength = unchecked((short)(unchecked((short)(value))));
   }
 
-  public virtual void SetKeyLength(int keyLen) {
-    this.keyLength = unchecked((short)(unchecked((short)(keyLen))));
+  public virtual global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission CurrentAccessPermission {
+    get => this.currentAccessPermission;
+    set => this.currentAccessPermission = value;
   }
 
-  public virtual void SetCurrentAccessPermission(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission currentAccessPermission) {
-    this.currentAccessPermission = currentAccessPermission;
+  public virtual bool IsAES {
+    get => this.useAES;
+    set => this.useAES = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission GetCurrentAccessPermission() {
-    return this.currentAccessPermission;
+  public virtual bool HasProtectionPolicy => (this.protectionPolicy is not null);
+
+  protected internal virtual TPOLICY ProtectionPolicy {
+    get => this.protectionPolicy;
+    set => this.protectionPolicy = value;
   }
 
-  public virtual bool IsAES() {
-    return this.useAES;
-  }
-
-  public virtual void SetAES(bool aesValue) {
-    this.useAES = aesValue;
-  }
-
-  public virtual bool HasProtectionPolicy() {
-    return (this.protectionPolicy is not null);
-  }
-
-  protected internal virtual TPOLICY GetProtectionPolicy() {
-    return this.protectionPolicy;
-  }
-
-  protected internal virtual void SetProtectionPolicy(TPOLICY protectionPolicy) {
-    this.protectionPolicy = protectionPolicy;
-  }
-
-  public virtual byte[] GetEncryptionKey() {
-    return this.encryptionKey;
-  }
-
-  public virtual void SetEncryptionKey(byte[] encryptionKey) {
-    this.encryptionKey = encryptionKey;
+  public virtual byte[] EncryptionKey {
+    get => this.encryptionKey;
+    set => this.encryptionKey = value;
   }
 
   protected internal virtual int ComputeVersionNumber() {
     if (((int)(this.keyLength) == 40)) {
       return 1;
     } else {
-      if ((((int)(this.keyLength) == 128) && this.protectionPolicy.IsPreferAES())) {
+      if ((((int)(this.keyLength) == 128) && this.protectionPolicy.IsPreferAES)) {
         return 4;
       } else {
         if (((int)(this.keyLength) == 256)) {
@@ -524,7 +502,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
   }
 
   void ISecurityHandler.SetDecryptMetadata(bool decryptMetadata)
-    => this.SetDecryptMetadata(decryptMetadata);
+    => this.IsDecryptMetadata = decryptMetadata;
 
   void ISecurityHandler.SetStringFilterName(global::DripSharp.PdfCarton.Cos.COSName stringFilterName)
     => this.SetStringFilterName(stringFilterName);
@@ -538,18 +516,17 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
   void ISecurityHandler.EncryptDataRC4(byte[] finalKey, byte[] input,
     global::System.IO.Stream output) => this.EncryptDataRC4(finalKey, input, output);
 
-  global::DripSharp.PdfCarton.PdModel.Encryption.ProtectionPolicy ISecurityHandler.GetProtectionPolicy()
-    => this.GetProtectionPolicy();
+  global::DripSharp.PdfCarton.PdModel.Encryption.ProtectionPolicy ISecurityHandler.ProtectionPolicy => this.ProtectionPolicy;
 
   void ISecurityHandler.SetProtectionPolicy(global::DripSharp.PdfCarton.PdModel.Encryption.ProtectionPolicy protectionPolicy)
-    => this.SetProtectionPolicy((TPOLICY)(object)protectionPolicy);
+    => this.ProtectionPolicy = (TPOLICY)(object)protectionPolicy;
 
   int ISecurityHandler.ComputeVersionNumber() => this.ComputeVersionNumber();
 }
 
 public interface ISecurityHandler {
   void SetDecryptMetadata(bool decryptMetadata);
-  bool IsDecryptMetadata();
+  bool IsDecryptMetadata { get; }
   void SetStringFilterName(global::DripSharp.PdfCarton.Cos.COSName stringFilterName);
   void SetStreamFilterName(global::DripSharp.PdfCarton.Cos.COSName streamFilterName);
   void SetCustomSecureRandom(global::System.Security.Cryptography.RandomNumberGenerator customSecureRandom);
@@ -565,16 +542,24 @@ public interface ISecurityHandler {
   void DecryptStream(global::DripSharp.PdfCarton.Cos.COSStream stream, long objNum, long genNum);
   void EncryptStream(global::DripSharp.PdfCarton.Cos.COSStream stream, long objNum, int genNum);
   void EncryptString(global::DripSharp.PdfCarton.Cos.COSString @string, long objNum, int genNum);
-  int GetKeyLength();
-  void SetKeyLength(int keyLen);
-  void SetCurrentAccessPermission(global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission currentAccessPermission);
-  global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission GetCurrentAccessPermission();
-  bool IsAES();
-  void SetAES(bool aesValue);
-  bool HasProtectionPolicy();
-  global::DripSharp.PdfCarton.PdModel.Encryption.ProtectionPolicy GetProtectionPolicy();
+  int KeyLength {
+    get;
+    set;
+  }
+  global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission CurrentAccessPermission {
+    get;
+    set;
+  }
+  bool IsAES {
+    get;
+    set;
+  }
+  bool HasProtectionPolicy { get; }
+  global::DripSharp.PdfCarton.PdModel.Encryption.ProtectionPolicy ProtectionPolicy { get; }
   void SetProtectionPolicy(global::DripSharp.PdfCarton.PdModel.Encryption.ProtectionPolicy protectionPolicy);
-  byte[] GetEncryptionKey();
-  void SetEncryptionKey(byte[] encryptionKey);
+  byte[] EncryptionKey {
+    get;
+    set;
+  }
   int ComputeVersionNumber();
 }

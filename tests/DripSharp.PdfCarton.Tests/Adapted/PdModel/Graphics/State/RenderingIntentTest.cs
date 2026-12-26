@@ -60,7 +60,7 @@ public class RenderingIntentTest {
   internal virtual void TestIsFill() {
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode objectUnderTest
       = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Fill;
-    bool retval = objectUnderTest.IsFill();
+    bool retval = objectUnderTest.IsFill;
     global::DripSharp.Testing.JavaAssertions.Equal(true, retval, null);
   }
 

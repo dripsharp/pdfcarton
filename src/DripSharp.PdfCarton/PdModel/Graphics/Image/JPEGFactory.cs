@@ -54,7 +54,7 @@ public sealed class JPEGFactory {
       decode.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
       decode.Add(global::DripSharp.PdfCarton.Cos.COSInteger.One);
       decode.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
-      pdImage.SetDecode(decode);
+      pdImage.Decode = decode;
     }
     return pdImage;
   }
@@ -198,7 +198,7 @@ public sealed class JPEGFactory {
       global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage xAlpha
         = global::DripSharp.PdfCarton.PdModel.Graphics.Image.JPEGFactory.CreateFromImage(document,
         awtAlphaImage, quality);
-      pdImage.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Smask, xAlpha);
+      pdImage.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Smask, xAlpha);
     }
     return pdImage;
   }
@@ -206,12 +206,12 @@ public sealed class JPEGFactory {
   private static global::DripSharp.PdfCarton.Imaging.ImageWriter GetJPEGImageWriter() {
     global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Imaging.ImageWriter> writers
       = global::DripSharp.PdfCarton.Imaging.ImageIO.GetImageWritersBySuffix("jpeg");
-    while (writers.HasNext()) {
+    while (writers.HasNext) {
       global::DripSharp.PdfCarton.Imaging.ImageWriter writer = writers.Next()!;
       if ((writer == default!)) {
         continue;
       }
-      if ((writer.GetDefaultWriteParam() is global::DripSharp.PdfCarton.Imaging.ImageWriteParam)) {
+      if ((writer.DefaultWriteParam is global::DripSharp.PdfCarton.Imaging.ImageWriteParam)) {
         return writer;
       }
       writer.Dispose();
@@ -235,7 +235,7 @@ public sealed class JPEGFactory {
           }
           imageWriter.SetOutput(ios);
           global::DripSharp.PdfCarton.Imaging.ImageWriteParam jpegParam
-            = imageWriter.GetDefaultWriteParam();
+            = imageWriter.DefaultWriteParam;
           jpegParam.SetCompressionMode(global::DripSharp.PdfCarton.Imaging.ImageWriteParam.MODE_EXPLICIT);
           jpegParam.SetCompressionQuality(quality);
           global::DripSharp.PdfCarton.Imaging.ImageTypeSpecifier imageTypeSpecifier

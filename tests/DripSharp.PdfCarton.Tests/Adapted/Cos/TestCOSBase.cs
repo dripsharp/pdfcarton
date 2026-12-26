@@ -9,17 +9,17 @@ public abstract class TestCOSBase {
 
   internal virtual void TestGetCOSObject() {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase,
-      global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.GetCOSObject(), null);
+      global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.COSObject, null);
   }
 
   internal abstract void TestAccept();
 
   internal virtual void TestIsSetDirect() {
-    global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.SetDirect(true);
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect(),
+    global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect = true;
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect,
       null);
-    global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.SetDirect(false);
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect(),
+    global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect = false;
+    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.Cos.TestCOSBase.__field_TestCOSBase.IsDirect,
       null);
   }
 

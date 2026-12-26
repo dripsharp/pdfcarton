@@ -16,9 +16,7 @@ public class StandardDecryptionMaterial
     this.password = pwd;
   }
 
-  public virtual string GetPassword() {
-    return this.password;
-  }
+  public virtual string Password => this.password;
 
   static StandardDecryptionMaterial() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Encryption.DecryptionMaterial).TypeHandle);

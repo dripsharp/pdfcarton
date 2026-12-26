@@ -25,21 +25,13 @@ public class LangSysTable {
     this.featureIndices = featureIndices;
   }
 
-  public virtual int GetLookupOrder() {
-    return this.lookupOrder;
-  }
+  public virtual int LookupOrder => this.lookupOrder;
 
-  public virtual int GetRequiredFeatureIndex() {
-    return this.requiredFeatureIndex;
-  }
+  public virtual int RequiredFeatureIndex => this.requiredFeatureIndex;
 
-  public virtual int GetFeatureIndexCount() {
-    return this.featureIndexCount;
-  }
+  public virtual int FeatureIndexCount => this.featureIndexCount;
 
-  public virtual int[] GetFeatureIndices() {
-    return this.featureIndices;
-  }
+  public virtual int[] FeatureIndices => this.featureIndices;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("LangSysTable[requiredFeatureIndex=%d]",

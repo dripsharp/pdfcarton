@@ -26,7 +26,7 @@ public class FDFAnnotationCaret : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
     this.InitFringe(element);
     string symbol = element.GetAttribute("symbol");
     if (((symbol != default!) && !((symbol.Length == 0)))) {
-      this.SetSymbol(symbol);
+      this.Symbol = symbol;
     }
   }
 
@@ -36,31 +36,29 @@ public class FDFAnnotationCaret : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnn
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
         = this.CreateRectangleFromAttributes(fringe,
         "Error: wrong amount of numbers in attribute 'fringe'");
-      this.SetFringe(rect);
+      this.Fringe = rect;
     }
   }
 
-  public void SetFringe(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle fringe) {
-    base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, fringe);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle GetFringe() {
-    global::DripSharp.PdfCarton.Cos.COSArray rd
-      = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
-    return ((rd != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(rd)
-      : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
-  }
-
-  public void SetSymbol(string symbol) {
-    string newSymbol = "None";
-    if (global::DripSharp.Runtime.JavaCompat.Equals("paragraph", symbol)) {
-      newSymbol = "P";
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRectangle Fringe {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSArray rd
+        = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rd);
+      return ((rd != default!) ? new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(rd)
+        : (global::DripSharp.PdfCarton.PdModel.Common.PDRectangle)(default!));
     }
-    base.Annot.SetString(global::DripSharp.PdfCarton.Cos.COSName.Sy, newSymbol);
+    set => base.Annot.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Rd, value);
   }
 
-  public virtual string GetSymbol() {
-    return base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.Sy);
+  public virtual string Symbol {
+    get => base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.Sy);
+    set {
+      string newSymbol = "None";
+      if (global::DripSharp.Runtime.JavaCompat.Equals("paragraph", value)) {
+        newSymbol = "P";
+      }
+      base.Annot.SetString(global::DripSharp.PdfCarton.Cos.COSName.Sy, newSymbol);
+    }
   }
 
   static FDFAnnotationCaret() {

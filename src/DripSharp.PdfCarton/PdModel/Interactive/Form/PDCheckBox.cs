@@ -21,38 +21,38 @@ public sealed class PDCheckBox : global::DripSharp.PdfCarton.PdModel.Interactive
 
   }
 
-  public bool IsChecked() {
-    return (global::DripSharp.Runtime.JavaCompat.StringCompareTo(this.GetValue(), this.GetOnValue())
+  public bool IsChecked => (global::DripSharp.Runtime.JavaCompat.StringCompareTo(this.Value, this.OnValue)
       == 0);
-  }
 
   public void Check() {
-    this.SetValue(this.GetOnValue());
+    this.SetValue(this.OnValue);
   }
 
   public void UnCheck() {
-    this.SetValue(global::DripSharp.PdfCarton.Cos.COSName.Off.GetName());
+    this.SetValue(global::DripSharp.PdfCarton.Cos.COSName.Off.Value);
   }
 
-  public string GetOnValue() {
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-      = global::DripSharp.Runtime.JavaCompat.ListGet(this.GetWidgets(), 0);
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary apDictionary
-      = widget.GetAppearance();
-    if ((apDictionary != default!)) {
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry normalAppearance
-        = apDictionary.GetNormalAppearance();
-      if ((normalAppearance != default!)) {
-        global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSName> entries
-          = global::DripSharp.Runtime.JavaCompat.MapKeySet(normalAppearance.GetSubDictionary());
-        foreach (global::DripSharp.PdfCarton.Cos.COSName entry in entries) {
-          if ((global::DripSharp.PdfCarton.Cos.COSName.Off.CompareTo(entry) != 0)) {
-            return entry.GetName();
+  public string OnValue {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
+        = global::DripSharp.Runtime.JavaCompat.ListGet(this.Widgets, 0);
+      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary apDictionary
+        = widget.Appearance;
+      if ((apDictionary != default!)) {
+        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry normalAppearance
+          = apDictionary.NormalAppearance;
+        if ((normalAppearance != default!)) {
+          global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSName> entries
+            = global::DripSharp.Runtime.JavaCompat.MapKeySet(normalAppearance.GetSubDictionary());
+          foreach (global::DripSharp.PdfCarton.Cos.COSName entry in entries) {
+            if ((global::DripSharp.PdfCarton.Cos.COSName.Off.CompareTo(entry) != 0)) {
+              return entry.Value;
+            }
           }
         }
       }
+      return "";
     }
-    return "";
   }
 
   static PDCheckBox() {

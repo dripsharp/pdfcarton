@@ -14,16 +14,16 @@ public class PDFAIdentificationSchema : global::DripSharp.PdfCarton.Xmp.Schema.X
   private static readonly global::System.Collections.Generic.ISet<string> VALID_VALUES;
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Part = "part";
+  public const string PartKey = "part";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Amd = "amd";
+  public const string AmdKey = "amd";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Conformance = "conformance";
+  public const string ConformanceKey = "conformance";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Rev = "rev";
+  public const string RevKey = "rev";
 
   public PDFAIdentificationSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata)
   : base(metadata) {
@@ -37,166 +37,166 @@ public class PDFAIdentificationSchema : global::DripSharp.PdfCarton.Xmp.Schema.X
 
   public virtual void SetPartValueWithString(string value) {
     global::DripSharp.PdfCarton.Xmp.Types.IntegerType part
-      = (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Part,
+      = (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.PartKey,
       value)!);
     this.AddProperty(part);
   }
 
   public virtual void SetPartValueWithInt(int value) {
     global::DripSharp.PdfCarton.Xmp.Types.IntegerType part
-      = (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Part,
+      = (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.PartKey,
       value)!);
     this.AddProperty(part);
   }
 
-  public virtual void SetPart(int? value) {
-    this.SetPartValueWithInt((int)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
-  }
-
-  public virtual void SetPartProperty(global::DripSharp.PdfCarton.Xmp.Types.IntegerType part) {
-    this.AddProperty(part);
-  }
-
-  public virtual void SetAmd(string value) {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType amd
-      = this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Amd,
-      value);
-    this.AddProperty(amd);
-  }
-
-  public virtual void SetAmdProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType amd) {
-    this.AddProperty(amd);
-  }
-
-  public virtual void SetConformance(string value) {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType conf
-      = this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Conformance,
-      value);
-    this.SetConformanceProperty(conf);
-  }
-
-  public virtual void SetConformanceProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType conf) {
-    string value = conf.GetStringValue();
-    if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.VALID_VALUES,
-      value)) {
-      this.AddProperty(conf);
-    } else {
-      throw new global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The value '",
-        value), "' isn't a valid PDF/A conformance level (must be A, B, U, e or f)"));
+  public virtual int? Part {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.IntegerType tmp = this.PartProperty;
+      if ((tmp == default!)) {
+        return default!;
+      }
+      return tmp.Value;
     }
+    set => this.SetPartValueWithInt((int)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
   }
 
-  public virtual int? GetPart() {
-    global::DripSharp.PdfCarton.Xmp.Types.IntegerType tmp = this.GetPartProperty();
-    if ((tmp == default!)) {
-      return default!;
-    }
-    return tmp.GetValue();
-  }
-
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.IntegerType GetPartProperty() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Part);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.IntegerType)) {
-      return (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(tmp!);
-    }
-    return default!;
-  }
-
-  public virtual string GetAmendment() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Amd);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).GetStringValue();
-    }
-    return default!;
-  }
-
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetAmdProperty() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Amd);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-      return (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!);
-    }
-    return default!;
-  }
-
-  public virtual string GetAmd() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tmp = this.GetAmdProperty();
-    if ((tmp == default!)) {
-      foreach (global::DripSharp.PdfCarton.Xmp.Types.Attribute attribute in this.GetAllAttributes()) {
-        if (global::DripSharp.Runtime.JavaCompat.Equals(attribute.GetName(),
-          global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Amd)) {
-          return attribute.GetValue();
-        }
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.IntegerType PartProperty {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.PartKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.IntegerType)) {
+        return (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(tmp!);
       }
       return default!;
-    } else {
-      return tmp.GetStringValue();
     }
+    set => this.AddProperty(value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetConformanceProperty() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Conformance);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-      return (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!);
-    }
-    return default!;
-  }
-
-  public virtual string GetConformance() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt = this.GetConformanceProperty();
-    if ((tt == default!)) {
-      foreach (global::DripSharp.PdfCarton.Xmp.Types.Attribute attribute in this.GetAllAttributes()) {
-        if (global::DripSharp.Runtime.JavaCompat.Equals(attribute.GetName(),
-          global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Conformance)) {
-          return attribute.GetValue();
-        }
+  public virtual string Amendment {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.AmdKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).StringValue;
       }
       return default!;
-    } else {
-      return tt.GetStringValue();
+    }
+  }
+
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType AmdProperty {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.AmdKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
+        return (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!);
+      }
+      return default!;
+    }
+    set => this.AddProperty(value);
+  }
+
+  public virtual string Amd {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tmp = this.AmdProperty;
+      if ((tmp == default!)) {
+        foreach (global::DripSharp.PdfCarton.Xmp.Types.Attribute attribute in this.AllAttributes) {
+          if (global::DripSharp.Runtime.JavaCompat.Equals(attribute.Name,
+            global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.AmdKey)) {
+            return attribute.Value;
+          }
+        }
+        return default!;
+      } else {
+        return tmp.StringValue;
+      }
+    }
+    set {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType amd
+        = this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.AmdKey,
+        value);
+      this.AddProperty(amd);
+    }
+  }
+
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType ConformanceProperty {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.ConformanceKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
+        return (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!);
+      }
+      return default!;
+    }
+    set {
+      string item = value.StringValue;
+      if (global::DripSharp.Runtime.JavaCompat.CollectionContains(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.VALID_VALUES,
+        item)) {
+        this.AddProperty(value);
+      } else {
+        throw new global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The value '",
+          item), "' isn't a valid PDF/A conformance level (must be A, B, U, e or f)"));
+      }
+    }
+  }
+
+  public virtual string Conformance {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt = this.ConformanceProperty;
+      if ((tt == default!)) {
+        foreach (global::DripSharp.PdfCarton.Xmp.Types.Attribute attribute in this.AllAttributes) {
+          if (global::DripSharp.Runtime.JavaCompat.Equals(attribute.Name,
+            global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.ConformanceKey)) {
+            return attribute.Value;
+          }
+        }
+        return default!;
+      } else {
+        return tt.StringValue;
+      }
+    }
+    set {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType conf
+        = this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.ConformanceKey,
+        value);
+      this.ConformanceProperty = conf;
     }
   }
 
   public virtual void SetRevValueWithString(string value) {
     global::DripSharp.PdfCarton.Xmp.Types.IntegerType rev
-      = (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Rev,
+      = (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.RevKey,
       value)!);
     this.AddProperty(rev);
   }
 
   public virtual void SetRevValueWithInt(int value) {
     global::DripSharp.PdfCarton.Xmp.Types.IntegerType rev
-      = (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Rev,
+      = (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(this.InstanciateSimple(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.RevKey,
       value)!);
     this.AddProperty(rev);
   }
 
-  public virtual void SetRev(int? value) {
-    this.SetRevValueWithInt((int)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
-  }
-
-  public virtual void SetRevProperty(global::DripSharp.PdfCarton.Xmp.Types.IntegerType rev) {
-    this.AddProperty(rev);
-  }
-
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.IntegerType GetRevProperty() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.Rev);
-    if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.IntegerType)) {
-      return (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(tmp!);
-    }
-    return default!;
-  }
-
-  public virtual int? GetRev() {
-    global::DripSharp.PdfCarton.Xmp.Types.IntegerType tmp = this.GetRevProperty();
-    if ((tmp == default!)) {
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.IntegerType RevProperty {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema.RevKey);
+      if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.IntegerType)) {
+        return (global::DripSharp.PdfCarton.Xmp.Types.IntegerType)(tmp!);
+      }
       return default!;
     }
-    return tmp.GetValue();
+    set => this.AddProperty(value);
+  }
+
+  public virtual int? Rev {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.IntegerType tmp = this.RevProperty;
+      if ((tmp == default!)) {
+        return default!;
+      }
+      return tmp.Value;
+    }
+    set => this.SetRevValueWithInt((int)(global::DripSharp.Runtime.JavaCompat.Unbox(value)));
   }
 
   static PDFAIdentificationSchema() {

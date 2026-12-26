@@ -33,17 +33,13 @@ internal class TTCDataStream : global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStre
     return this.stream.Read(b, off, len);
   }
 
-  public override long GetCurrentPosition() {
-    return this.stream.GetCurrentPosition();
-  }
+  public override long CurrentPosition => this.stream.CurrentPosition;
 
   public override global::System.IO.Stream GetOriginalData() {
     return this.stream.GetOriginalData();
   }
 
-  public override long GetOriginalDataSize() {
-    return this.stream.GetOriginalDataSize();
-  }
+  public override long OriginalDataSize => this.stream.OriginalDataSize;
 
   public override global::DripSharp.PdfCarton.IO.RandomAccessRead CreateSubView(long length) {
     return this.stream.CreateSubView(length);

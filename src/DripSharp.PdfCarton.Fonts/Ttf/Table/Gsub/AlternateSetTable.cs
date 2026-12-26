@@ -18,13 +18,9 @@ public class AlternateSetTable {
     this.alternateGlyphIDs = alternateGlyphIDs;
   }
 
-  public virtual int GetGlyphCount() {
-    return this.glyphCount;
-  }
+  public virtual int GlyphCount => this.glyphCount;
 
-  public virtual int[] GetAlternateGlyphIDs() {
-    return this.alternateGlyphIDs;
-  }
+  public virtual int[] AlternateGlyphIDs => this.alternateGlyphIDs;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("AlternateSetTable{",

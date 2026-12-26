@@ -18,11 +18,11 @@ public class TTFSubsetterTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_60_27_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, subset.GetNumberOfGlyphs(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, subset.NumberOfGlyphs, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0,
           subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           ".notdef")), null);
-        global::DripSharp.Testing.JavaAssertions.NotNull(subset.GetGlyph().GetGlyph(0), null);
+        global::DripSharp.Testing.JavaAssertions.NotNull(subset.Glyph.GetGlyph(0), null);
       } catch (global::System.Exception __dripsharpCaught_60_27_0) {
         __dripsharpPrimary_60_27_0 = __dripsharpCaught_60_27_0;
         throw;
@@ -57,11 +57,11 @@ public class TTFSubsetterTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_95_27_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, subset.GetNumberOfGlyphs(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(1, subset.NumberOfGlyphs, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0,
           subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           ".notdef")), null);
-        global::DripSharp.Testing.JavaAssertions.NotNull(subset.GetGlyph().GetGlyph(0), null);
+        global::DripSharp.Testing.JavaAssertions.NotNull(subset.Glyph.GetGlyph(0), null);
       } catch (global::System.Exception __dripsharpCaught_95_27_0) {
         __dripsharpPrimary_95_27_0 = __dripsharpCaught_95_27_0;
         throw;
@@ -85,23 +85,23 @@ public class TTFSubsetterTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_118_27_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(2, subset.GetNumberOfGlyphs(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(2, subset.NumberOfGlyphs, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0,
           subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           ".notdef")), null);
         global::DripSharp.Testing.JavaAssertions.Equal(1,
           subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox", "a")),
           null);
-        global::DripSharp.Testing.JavaAssertions.NotNull(subset.GetGlyph().GetGlyph(0), null);
-        global::DripSharp.Testing.JavaAssertions.NotNull(subset.GetGlyph().GetGlyph(1), null);
-        global::DripSharp.Testing.JavaAssertions.Null(subset.GetGlyph().GetGlyph(2), null);
+        global::DripSharp.Testing.JavaAssertions.NotNull(subset.Glyph.GetGlyph(0), null);
+        global::DripSharp.Testing.JavaAssertions.NotNull(subset.Glyph.GetGlyph(1), null);
+        global::DripSharp.Testing.JavaAssertions.Null(subset.Glyph.GetGlyph(2), null);
         global::DripSharp.Testing.JavaAssertions.Equal(full.GetAdvanceWidth(full.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           "a"))),
           subset.GetAdvanceWidth(subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           "a"))), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(full.GetHorizontalMetrics().GetLeftSideBearing(full.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+        global::DripSharp.Testing.JavaAssertions.Equal(full.HorizontalMetrics.GetLeftSideBearing(full.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           "a"))),
-          subset.GetHorizontalMetrics().GetLeftSideBearing(subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+          subset.HorizontalMetrics.GetLeftSideBearing(subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           "a"))), null);
       } catch (global::System.Exception __dripsharpCaught_118_27_0) {
         __dripsharpPrimary_118_27_0 = __dripsharpCaught_118_27_0;
@@ -162,15 +162,15 @@ public class TTFSubsetterTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_186_27_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(6, subset.GetNumberOfGlyphs(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(6, subset.NumberOfGlyphs, null);
         foreach (global::DripSharp.Runtime.JavaMapEntry<int,
           int> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(ttfSubsetter.GetGIDMap())) {
           int newGID = entry.Key;
           int oldGID = entry.Value;
           global::DripSharp.Testing.JavaAssertions.Equal(full.GetAdvanceWidth((int)(oldGID)),
             subset.GetAdvanceWidth((int)(newGID)), null);
-          global::DripSharp.Testing.JavaAssertions.Equal(full.GetHorizontalMetrics().GetLeftSideBearing((int)(oldGID)),
-            subset.GetHorizontalMetrics().GetLeftSideBearing((int)(newGID)), null);
+          global::DripSharp.Testing.JavaAssertions.Equal(full.HorizontalMetrics.GetLeftSideBearing((int)(oldGID)),
+            subset.HorizontalMetrics.GetLeftSideBearing((int)(newGID)), null);
         }
       } catch (global::System.Exception __dripsharpCaught_186_27_0) {
         __dripsharpPrimary_186_27_0 = __dripsharpCaught_186_27_0;
@@ -197,7 +197,7 @@ public class TTFSubsetterTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser().Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_218_27_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(4, subset.GetNumberOfGlyphs(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(4, subset.NumberOfGlyphs, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0,
           subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           ".notdef")), null);
@@ -216,9 +216,9 @@ public class TTFSubsetterTest {
             name))),
             subset.GetAdvanceWidth(subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
             name))), null);
-          global::DripSharp.Testing.JavaAssertions.Equal(full.GetHorizontalMetrics().GetLeftSideBearing(full.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+          global::DripSharp.Testing.JavaAssertions.Equal(full.HorizontalMetrics.GetLeftSideBearing(full.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
             name))),
-            subset.GetHorizontalMetrics().GetLeftSideBearing(subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
+            subset.HorizontalMetrics.GetLeftSideBearing(subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
             name))), null);
         }
       } catch (global::System.Exception __dripsharpCaught_218_27_0) {
@@ -247,7 +247,7 @@ public class TTFSubsetterTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_253_27_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(5, subset.GetNumberOfGlyphs(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(5, subset.NumberOfGlyphs, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0,
           subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           ".notdef")), null);
@@ -263,7 +263,7 @@ public class TTFSubsetterTest {
         global::DripSharp.Testing.JavaAssertions.Equal(4,
           subset.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           "dieresis.uc")), null);
-        global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable pst = subset.GetPostScript();
+        global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable pst = subset.PostScript;
         global::DripSharp.Testing.JavaAssertions.Equal(".notdef", pst.GetName(0), null);
         global::DripSharp.Testing.JavaAssertions.Equal("O", pst.GetName(1), null);
         global::DripSharp.Testing.JavaAssertions.Equal("Odieresis", pst.GetName(2), null);
@@ -291,10 +291,10 @@ public class TTFSubsetterTest {
         "target/fonts/NotoMono-Regular.ttf")));
       global::System.Exception __dripsharpPrimary_286_27_0 = null!;
       try {
-        global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable postScript = ttf.GetPostScript();
-        global::DripSharp.Testing.JavaAssertions.Equal(3.0D, (double)(postScript.GetFormatType()),
+        global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable postScript = ttf.PostScript;
+        global::DripSharp.Testing.JavaAssertions.Equal(3.0D, (double)(postScript.FormatType),
           null);
-        global::DripSharp.Testing.JavaAssertions.Null(postScript.GetGlyphNames(), null);
+        global::DripSharp.Testing.JavaAssertions.Null(postScript.GlyphNames, null);
         global::DripSharp.PdfCarton.Fonts.Ttf.TTFSubsetter subsetter
           = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFSubsetter(ttf);
         subsetter.Add((int)('a'));
@@ -328,7 +328,7 @@ public class TTFSubsetterTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos.ToArray()));
       global::System.Exception __dripsharpPrimary_318_27_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(4, subset__318_27.GetNumberOfGlyphs(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(4, subset__318_27.NumberOfGlyphs, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0,
           subset__318_27.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           ".notdef")), null);
@@ -342,7 +342,7 @@ public class TTFSubsetterTest {
           subset__318_27.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           "uni200C")), null);
         global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable pst__327_29
-          = subset__318_27.GetPostScript();
+          = subset__318_27.PostScript;
         global::DripSharp.Testing.JavaAssertions.Equal(".notdef", pst__327_29.GetName(0), null);
         global::DripSharp.Testing.JavaAssertions.Equal("A", pst__327_29.GetName(1), null);
         global::DripSharp.Testing.JavaAssertions.Equal("B", pst__327_29.GetName(2), null);
@@ -385,7 +385,7 @@ public class TTFSubsetterTest {
         = new global::DripSharp.PdfCarton.Fonts.Ttf.TTFParser(true).Parse(new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(baos2.ToArray()));
       global::System.Exception __dripsharpPrimary_347_27_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(4, subset__347_27.GetNumberOfGlyphs(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(4, subset__347_27.NumberOfGlyphs, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0,
           subset__347_27.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           ".notdef")), null);
@@ -399,7 +399,7 @@ public class TTFSubsetterTest {
           subset__347_27.NameToGID(global::DripSharp.PdfCarton.Tests.Support.TestPath("fontbox",
           "uni200C")), null);
         global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable pst__356_29
-          = subset__347_27.GetPostScript();
+          = subset__347_27.PostScript;
         global::DripSharp.Testing.JavaAssertions.Equal(".notdef", pst__356_29.GetName(0), null);
         global::DripSharp.Testing.JavaAssertions.Equal("A", pst__356_29.GetName(1), null);
         global::DripSharp.Testing.JavaAssertions.Equal("B", pst__356_29.GetName(2), null);
@@ -442,7 +442,7 @@ public class TTFSubsetterTest {
       global::System.Exception __dripsharpPrimary_379_27_0 = null!;
       try {
         global::DripSharp.PdfCarton.Fonts.Ttf.CmapLookup unicodeCmapLookup
-          = ttf.GetUnicodeCmapLookup();
+          = ttf.UnicodeCmapLookup;
         global::DripSharp.Testing.JavaAssertions.Equal(185,
           unicodeCmapLookup.GetGlyphId((int)('a')), null);
         global::DripSharp.Testing.JavaAssertions.Equal(210,

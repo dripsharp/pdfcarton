@@ -16,19 +16,19 @@ public class PDSquareAnnotationTest {
   internal static void SetUp() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle
       = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle();
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.SetLowerLeftX(91.5958F);
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.SetLowerLeftY(741.91F);
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.SetUpperRightX(113.849F);
-    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.SetUpperRightY(757.078F);
+    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.LowerLeftX = 91.5958F;
+    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.LowerLeftY = 741.91F;
+    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.UpperRightX = 113.849F;
+    global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.UpperRightY = 757.078F;
   }
 
   internal virtual void CreateDefaultSquareAnnotation() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare();
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Annot,
-      annotation.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
+      annotation.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Type), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare.SubType,
-      annotation.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
+      annotation.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype),
       null);
   }
 
@@ -42,20 +42,20 @@ public class PDSquareAnnotationTest {
           = new global::DripSharp.PdfCarton.PdModel.PDPage();
         document.AddPage(page);
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
-          = page.GetAnnotations();
+          = page.Annotations;
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquareCircle annotation
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare();
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary borderThin
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary();
-        borderThin.SetWidth((float)(borderWidth));
+        borderThin.Width = (float)(borderWidth);
         global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor red
           = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[] { 1, 0, 0 },
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance);
-        annotation.SetContents(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "Square Annotation"));
-        annotation.SetColor(red);
-        annotation.SetBorderStyle(borderThin);
-        annotation.SetRectangle(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle);
+        annotation.Contents = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "Square Annotation");
+        annotation.Color = red;
+        annotation.BorderStyle = borderThin;
+        annotation.Rectangle = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle;
         annotation.ConstructAppearances();
         global::DripSharp.Runtime.JavaCompat.Add(annotations, annotation);
       } catch (global::System.Exception __dripsharpCaught_83_25_0) {
@@ -75,51 +75,49 @@ public class PDSquareAnnotationTest {
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.NAME_OF_PDF));
     {
       global::DripSharp.PdfCarton.PdModel.PDDocument document
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
       global::System.Exception __dripsharpPrimary_114_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDPage page = document.GetPage(0);
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
-          = page.GetAnnotations();
+          = page.Annotations;
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquareCircle annotation
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquareCircle)(global::DripSharp.Runtime.JavaCompat.ListGet(annotations,
           0)!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(annotation.GetAppearance(),
+        global::DripSharp.Testing.JavaAssertions.NotNull(annotation.Appearance,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Appearance dictionary shall not be null"));
-        global::DripSharp.Testing.JavaAssertions.NotNull(annotation.GetAppearance().GetNormalAppearance(),
+        global::DripSharp.Testing.JavaAssertions.NotNull(annotation.Appearance.NormalAppearance,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Normal appearance shall not be null"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream
-          = annotation.GetAppearance().GetNormalAppearance().GetAppearanceStream();
+          = annotation.Appearance.NormalAppearance.AppearanceStream;
         global::DripSharp.Testing.JavaAssertions.NotNull(appearanceStream,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Appearance stream shall not be null"));
-        global::DripSharp.Testing.JavaAssertions.Equal((double)(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.GetLowerLeftX()),
-          (double)(appearanceStream.GetBBox().GetLowerLeftX()), null,
+        global::DripSharp.Testing.JavaAssertions.Equal((double)(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.LowerLeftX),
+          (double)(appearanceStream.BBox.LowerLeftX), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
-        global::DripSharp.Testing.JavaAssertions.Equal((double)(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.GetLowerLeftY()),
-          (double)(appearanceStream.GetBBox().GetLowerLeftY()), null,
+        global::DripSharp.Testing.JavaAssertions.Equal((double)(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.LowerLeftY),
+          (double)(appearanceStream.BBox.LowerLeftY), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
-        global::DripSharp.Testing.JavaAssertions.Equal((double)(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.GetWidth()),
-          (double)(appearanceStream.GetBBox().GetWidth()), null,
+        global::DripSharp.Testing.JavaAssertions.Equal((double)(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.Width),
+          (double)(appearanceStream.BBox.Width), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
-        global::DripSharp.Testing.JavaAssertions.Equal((double)(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.GetHeight()),
-          (double)(appearanceStream.GetBBox().GetHeight()), null,
+        global::DripSharp.Testing.JavaAssertions.Equal((double)(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.Height),
+          (double)(appearanceStream.BBox.Height), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
-        global::DripSharp.PdfCarton.Util.Matrix matrix = appearanceStream.GetMatrix();
+        global::DripSharp.PdfCarton.Util.Matrix matrix = appearanceStream.Matrix;
         global::DripSharp.Testing.JavaAssertions.NotNull(matrix,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Matrix shall not be null"));
-        global::DripSharp.Testing.JavaAssertions.Equal((double)(-(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.GetLowerLeftX())),
-          (double)(matrix.GetTranslateX()), null,
+        global::DripSharp.Testing.JavaAssertions.Equal((double)(-(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.LowerLeftX)),
+          (double)(matrix.TranslateX), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
-        global::DripSharp.Testing.JavaAssertions.Equal((double)(-(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.GetLowerLeftY())),
-          (double)(matrix.GetTranslateY()), null,
+        global::DripSharp.Testing.JavaAssertions.Equal((double)(-(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.LowerLeftY)),
+          (double)(matrix.TranslateY), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
         global::DripSharp.PdfCarton.PdModel.Common.PDStream contentStream
-          = appearanceStream.GetContentStream();
+          = appearanceStream.ContentStream;
         global::DripSharp.Testing.JavaAssertions.NotNull(contentStream,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Content stream shall not be null"));
@@ -139,33 +137,33 @@ public class PDSquareAnnotationTest {
           2)!)).IntValue(), null);
         global::DripSharp.Testing.JavaAssertions.Equal("RG",
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-          3)!)).GetName(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.GetLowerLeftX()
+          3)!)).Name, null);
+        global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.LowerLeftX
           + borderWidth)),
           (double)(((global::DripSharp.PdfCarton.Cos.COSFloat)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
           4)!)).FloatValue()), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
-        global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.GetLowerLeftY()
+        global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.LowerLeftY
           + borderWidth)),
           (double)(((global::DripSharp.PdfCarton.Cos.COSFloat)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
           5)!)).FloatValue()), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
-        global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.GetWidth()
+        global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.Width
           - unchecked((2 * borderWidth)))),
           (double)(((global::DripSharp.PdfCarton.Cos.COSFloat)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
           6)!)).FloatValue()), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
-        global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.GetHeight()
+        global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.Height
           - unchecked((2 * borderWidth)))),
           (double)(((global::DripSharp.PdfCarton.Cos.COSFloat)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
           7)!)).FloatValue()), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
         global::DripSharp.Testing.JavaAssertions.Equal("re",
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-          8)!)).GetName(), null);
+          8)!)).Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal("S",
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-          9)!)).GetName(), null);
+          9)!)).Name, null);
       } catch (global::System.Exception __dripsharpCaught_114_25_0) {
         __dripsharpPrimary_114_25_0 = __dripsharpCaught_114_25_0;
         throw;

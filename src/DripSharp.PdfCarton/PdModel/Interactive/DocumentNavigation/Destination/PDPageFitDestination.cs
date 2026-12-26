@@ -24,19 +24,18 @@ public class PDPageFitDestination
 
   }
 
-  public virtual bool FitBoundingBox() {
-    return global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitDestination.TypeBounded,
-      base.Array.GetName(1));
-  }
-
-  public virtual void SetFitBoundingBox(bool fitBoundingBox) {
-    base.Array.GrowToSize(2);
-    if (fitBoundingBox) {
-      base.Array.SetName(1,
-        global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitDestination.TypeBounded);
-    } else {
-      base.Array.SetName(1,
-        global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitDestination.Type);
+  public virtual bool FitBoundingBox {
+    get => global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitDestination.TypeBounded,
+        base.Array.GetName(1));
+    set {
+      base.Array.GrowToSize(2);
+      if (value) {
+        base.Array.SetName(1,
+          global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitDestination.TypeBounded);
+      } else {
+        base.Array.SetName(1,
+          global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageFitDestination.Type);
+      }
     }
   }
 

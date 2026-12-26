@@ -21,20 +21,14 @@ public sealed class CIDSystemInfo {
     this.supplement = supplement;
   }
 
-  public string GetRegistry() {
-    return this.registry;
-  }
+  public string Registry => this.registry;
 
-  public string GetOrdering() {
-    return this.ordering;
-  }
+  public string Ordering => this.ordering;
 
-  public int GetSupplement() {
-    return this.supplement;
-  }
+  public int Supplement => this.supplement;
 
   public override string ToString() {
-    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.GetRegistry(),
-      "-"), this.GetOrdering()), "-"), this.GetSupplement());
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Registry,
+      "-"), this.Ordering), "-"), this.Supplement);
   }
 }

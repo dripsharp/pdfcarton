@@ -113,25 +113,25 @@ internal static class Program
         var state = new COSDocumentState();
         state.SetParsing(false);
         var array = new COSArray();
-        array.GetUpdateState().SetOriginDocumentState(state);
+        array.UpdateState.OriginDocumentState = state;
         var indirect = new COSDictionary();
         var indirectKey = new COSObjectKey(7, 2);
-        indirect.SetDirect(false);
-        indirect.SetKey(indirectKey);
+        indirect.IsDirect = false;
+        indirect.Key = indirectKey;
         array.Add(indirect);
         Observe(
             "cos-mutation",
             "array-wrap-dereference-update",
             Join(
-                array.IsDirect(),
+                array.IsDirect,
                 array.Size(),
                 array.Get(0) is COSObject,
                 ReferenceEquals(array.GetObject(0), indirect),
                 array.IndexOfObject(indirect),
-                ((COSUpdateInfo)array).IsNeedToBeUpdated()));
+                ((COSUpdateInfo)array).IsNeedToBeUpdated));
 
         var dictionary = new COSDictionary();
-        dictionary.GetUpdateState().SetOriginDocumentState(state);
+        dictionary.UpdateState.OriginDocumentState = state;
         dictionary.SetInt(COSName.Count, 3);
         dictionary.SetString(COSName.Title, "low-level");
         dictionary.SetItem(COSName.A, array);
@@ -145,7 +145,7 @@ internal static class Program
                 ReferenceEquals(
                     (COSDictionary)dictionary.GetObjectFromPath("A/\\[0\\]"), indirect),
                 dictionary.GetString(COSName.Title),
-                ((COSUpdateInfo)dictionary).IsNeedToBeUpdated()));
+                ((COSUpdateInfo)dictionary).IsNeedToBeUpdated));
 
         var key = new COSObjectKey(12, 4);
         var same = new COSObjectKey(12, 4, 8);
@@ -174,8 +174,8 @@ internal static class Program
         var rootKey = new COSObjectKey(1, 0);
         var childKey = new COSObjectKey(2, 0);
         var leafKey = new COSObjectKey(3, 0);
-        root.SetKey(rootKey);
-        child.SetKey(childKey);
+        root.Key = rootKey;
+        child.Key = childKey;
         var children = new COSArray();
         children.Add(new COSObject(child, childKey));
         children.Add(new COSObject(COSInteger.One, leafKey));
@@ -196,15 +196,15 @@ internal static class Program
             "document-object-pool",
             Join(
                 ReferenceEquals(pooled1, pooled2),
-                pooled1.GetObjectNumber(),
-                pooled1.GetGenerationNumber(),
-                document.GetXrefTable().Count));
+                pooled1.ObjectNumber,
+                pooled1.GenerationNumber,
+                document.XrefTable.Count));
         document.Dispose();
         document.Dispose();
         Observe(
             "cos-lifecycle",
             "document-and-owned-stream-close",
-            Join(document.IsClosed(), FailureKind(() => owned.CreateInputStream())));
+            Join(document.IsClosed, FailureKind(() => owned.CreateInputStream())));
 
         using var regression = new COSDocument();
         regression.AddXRefTable(new Dictionary<COSObjectKey, long>());
@@ -255,7 +255,7 @@ internal static class Program
             var decodedBytes = decoded.ToArray();
             Observe(
                 "filter-roundtrip",
-                name.GetName(),
+                name.Value,
                 COSName.FlateDecode.Equals(name)
                     ? Join(
                         "runtime-zlib",
@@ -438,15 +438,15 @@ internal static class Program
         using (var document = new PDDocument())
         {
             document.AddPage(new PDPage());
-            document.GetDocumentInformation().SetTitle("baseline");
-            document.GetDocumentInformation().SetCustomMetadataValue(
+            document.DocumentInformation.Title = "baseline";
+            document.DocumentInformation.SetCustomMetadataValue(
                 "Probe", "low-level");
             document.Save(new FileInfo(full), CompressParameters.NoCompression);
         }
         using (var document = new PDDocument())
         {
             document.AddPage(new PDPage());
-            document.GetDocumentInformation().SetTitle("compressed");
+            document.DocumentInformation.Title = "compressed";
             document.Save(
                 new FileInfo(compressed), CompressParameters.DefaultCompression);
         }
@@ -469,9 +469,9 @@ internal static class Program
             Path.Combine(exchange, implementation + "-incremental.pdf");
         using (var document = Loader.LoadPDF(new FileInfo(full)))
         {
-            document.GetDocumentInformation().SetTitle("incremental");
-            ((COSUpdateInfo)document.GetDocumentInformation().GetCOSObject())
-                .SetNeedToBeUpdated(true);
+            document.DocumentInformation.Title = "incremental";
+            ((COSUpdateInfo)document.DocumentInformation.COSObject)
+                .IsNeedToBeUpdated = true;
             using var output = File.Create(incremental);
             document.SaveIncremental(output);
         }
@@ -541,10 +541,10 @@ internal static class Program
             "parser-encryption",
             "password-and-permissions",
             Join(
-                user.GetNumberOfPages(),
-                user.IsEncrypted(),
-                user.GetCurrentAccessPermission().IsOwnerPermission(),
-                owner.GetCurrentAccessPermission().IsOwnerPermission(),
+                user.NumberOfPages,
+                user.IsEncrypted,
+                user.CurrentAccessPermission.IsOwnerPermission,
+                owner.CurrentAccessPermission.IsOwnerPermission,
                 FailureKind(
                     () => Loader.LoadPDF(new FileInfo(encrypted), "wrong"))));
     }
@@ -679,22 +679,22 @@ internal static class Program
     {
         using (document)
         {
-            var cos = document.GetDocument();
+            var cos = document.Document;
             long maximum = 0;
             var objectStreamEntries = 0;
-            foreach (var entry in cos.GetXrefTable())
+            foreach (var entry in cos.XrefTable)
             {
                 if (entry.Key is not null)
-                    maximum = Math.Max(maximum, entry.Key.GetNumber());
+                    maximum = Math.Max(maximum, entry.Key.Number);
                 if (entry.Value < 0)
                     objectStreamEntries++;
             }
-            var size = cos.GetTrailer().GetLong(COSName.Size);
+            var size = cos.Trailer.GetLong(COSName.Size);
             return Join(
-                document.GetNumberOfPages(),
-                document.GetDocumentInformation().GetTitle(),
-                cos.IsXRefStream(),
-                cos.GetXrefTable().Count,
+                document.NumberOfPages,
+                document.DocumentInformation.Title,
+                cos.IsXRefStream,
+                cos.XrefTable.Count,
                 size,
                 maximum + 1 == size,
                 objectStreamEntries);
@@ -841,8 +841,8 @@ internal static class Program
         return string.Join(
             ",",
             values.Select(value =>
-                $"{value.GetNumber().ToString(CultureInfo.InvariantCulture)}:" +
-                value.GetGeneration().ToString(CultureInfo.InvariantCulture)));
+                $"{value.Number.ToString(CultureInfo.InvariantCulture)}:" +
+                value.Generation.ToString(CultureInfo.InvariantCulture)));
     }
 
     private static string Value(object value)

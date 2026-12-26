@@ -42,7 +42,7 @@ public class PDFParser : global::DripSharp.PdfCarton.PdfParser.COSParser {
     if ((root == default!)) {
       throw new global::System.IO.IOException("Missing root object specification in trailer.");
     }
-    if ((this.IsLenient() && !(root.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Type)))) {
+    if ((this.IsLenient && !(root.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Type)))) {
       root.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Type,
         global::DripSharp.PdfCarton.Cos.COSName.Catalog);
     }
@@ -61,7 +61,7 @@ public class PDFParser : global::DripSharp.PdfCarton.PdfParser.COSParser {
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.PDDocument Parse(bool lenient) {
-    this.SetLenient(lenient);
+    this.IsLenient = lenient;
     bool exceptionOccurred = true;
     try {
       if ((!(this.ParsePDFHeader()) && !(this.ParseFDFHeader()))) {
@@ -77,7 +77,7 @@ public class PDFParser : global::DripSharp.PdfCarton.PdfParser.COSParser {
       }
       exceptionOccurred = false;
       global::DripSharp.PdfCarton.PdModel.PDDocument pdDocument = this.CreateDocument();
-      pdDocument.SetEncryptionDictionary(this.GetEncryption());
+      pdDocument.SetEncryptionDictionary(this.Encryption);
       return pdDocument;
     } finally {
       if ((exceptionOccurred && (base.Document != default!))) {
@@ -89,32 +89,16 @@ public class PDFParser : global::DripSharp.PdfCarton.PdfParser.COSParser {
 
   protected internal virtual global::DripSharp.PdfCarton.PdModel.PDDocument CreateDocument() {
     return new global::DripSharp.PdfCarton.PdModel.PDDocument(base.Document, base.Source,
-      this.GetAccessPermission());
+      this.AccessPermission);
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public static global::DripSharp.PdfCarton.PdModel.PDDocument Load(global::System.IO.FileInfo file) {
-    return __JavaFile_Load(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
+    return global::DripSharp.PdfCarton.Loader.LoadPDF(file);
   }
 
-  internal static global::DripSharp.PdfCarton.PdModel.PDDocument __JavaFile_Load(global::DripSharp.Runtime.JavaFile file) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)file });
-  }
-
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public static global::DripSharp.PdfCarton.PdModel.PDDocument Load(global::System.IO.FileInfo file,
     string password) {
-    return __JavaFile_Load(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
-      password);
-  }
-
-  internal static global::DripSharp.PdfCarton.PdModel.PDDocument __JavaFile_Load(global::DripSharp.Runtime.JavaFile file,
-    string password) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)file, (string)password });
+    return global::DripSharp.PdfCarton.Loader.LoadPDF(file, password);
   }
 
   static PDFParser() {

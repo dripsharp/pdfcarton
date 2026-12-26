@@ -400,8 +400,8 @@ internal static class Support
             throw new global::System.ArgumentException(
                 "Requested subimage is outside the source image.");
         var result = new global::DripSharp.PdfCarton.Drawing.Bitmap(source.Info.WithSize(width, height));
-        var from = source.GetPixelSpan();
-        var to = result.GetPixelSpan();
+        var from = source.PixelSpan;
+        var to = result.PixelSpan;
         var rowLength = width * source.BytesPerPixel;
         for (int row = 0; row < height; row++)
             from.Slice((y + row) * source.RowBytes + x * source.BytesPerPixel, rowLength)
@@ -564,6 +564,24 @@ internal static class Support
         return new global::DripSharp.PdfCarton.Drawing.Raster(
             dataType, width, height, 1);
     }
+
+    // The schema tests build accessor names such as "getTitle" and "setTitle"
+    // from property names. Those are properties here, or methods where the
+    // setter takes another type than the getter returns.
+    internal static System.Reflection.MethodInfo ReflectMethod(Type type, string name, params Type[] parameterTypes)
+    {
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance |
+            System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+        string method = char.ToUpperInvariant(name[0]) + name.Substring(1);
+        return type.GetMethod(method, flags, null, parameterTypes, null)
+            ?? (method.StartsWith("Get") || method.StartsWith("Set")
+                ? type.GetMethod(method.Substring(0, 3).ToLowerInvariant() + "_" + method.Substring(3), flags, null, parameterTypes, null)
+                : null)
+            ?? throw new MissingMethodException(type.FullName, name);
+    }
+
+    internal static global::DripSharp.Runtime.JavaFile ToJavaFile(object? value) =>
+        value as global::DripSharp.Runtime.JavaFile ?? ((global::DripSharp.Runtime.JavaFile?)(value as FileInfo))!;
 
     internal static global::DripSharp.Runtime.JavaFile TestFile(string path)
         => new(path is null || path.Length == 0 || path.IndexOf('\0') >= 0 ? path! : TestPath(string.Empty, path));
@@ -1257,30 +1275,29 @@ internal static class JavaDiffUtils
 
 internal sealed class JavaPatch<T>
 {
-    private readonly global::System.Collections.Generic.List<JavaDelta<T>> Deltas = new();
+    private readonly global::System.Collections.Generic.List<JavaDelta<T>> deltas = new();
 
-    internal void AddDelta(JavaDelta<T> delta) => Deltas.Add(delta);
+    internal void AddDelta(JavaDelta<T> delta) => this.deltas.Add(delta);
 
-    internal global::System.Collections.Generic.IList<JavaDelta<T>> GetDeltas() =>
-        Deltas;
+    internal global::System.Collections.Generic.IList<JavaDelta<T>> Deltas => this.deltas;
 }
 
 internal abstract class JavaDelta<T>
 {
-    private readonly JavaChunk<T> Original;
-    private readonly JavaChunk<T> Revised;
+    private readonly JavaChunk<T> original;
+    private readonly JavaChunk<T> revised;
 
     protected JavaDelta(JavaChunk<T> original, JavaChunk<T> revised)
     {
-        Original = original;
-        Revised = revised;
+        this.original = original;
+        this.revised = revised;
     }
 
-    internal JavaChunk<T> GetOriginal() => Original;
+    internal JavaChunk<T> Original => this.original;
 
-    internal JavaChunk<T> GetRevised() => Revised;
+    internal JavaChunk<T> Revised => this.revised;
 
-    public override string ToString() => $"{Original} -> {Revised}";
+    public override string ToString() => $"{this.original} -> {this.revised}";
 }
 
 internal interface JavaChangeDelta

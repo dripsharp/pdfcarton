@@ -85,29 +85,21 @@ public sealed class Operator {
   private static readonly global::DripSharp.PdfCarton.ContentStream.Operators.Operator[] Known
     = new global::DripSharp.PdfCarton.ContentStream.Operators.Operator[1024];
 
-  public string GetName() {
-    return this.theOperator;
-  }
+  public string Name => this.theOperator;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("PDFOperator{",
       this.theOperator), "}");
   }
 
-  public byte[] GetImageData() {
-    return this.imageData;
+  public byte[] ImageData {
+    get => this.imageData;
+    set => this.imageData = value;
   }
 
-  public void SetImageData(byte[] imageDataArray) {
-    this.imageData = imageDataArray;
-  }
-
-  public global::DripSharp.PdfCarton.Cos.COSDictionary GetImageParameters() {
-    return this.imageParameters;
-  }
-
-  public void SetImageParameters(global::DripSharp.PdfCarton.Cos.COSDictionary @params) {
-    this.imageParameters = @params;
+  public global::DripSharp.PdfCarton.Cos.COSDictionary ImageParameters {
+    get => this.imageParameters;
+    set => this.imageParameters = value;
   }
 
   static Operator() {

@@ -31,61 +31,52 @@ public class FDFIconFit : global::DripSharp.PdfCarton.PdModel.Common.COSObjectab
     this.fit = f;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.fit;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.fit;
 
-  public virtual string GetScaleOption() {
-    string retval = this.fit.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Sw);
-    if ((retval == default!)) {
-      retval = global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit.ScaleOptionAlways;
+  public virtual string ScaleOption {
+    get {
+      string retval = this.fit.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Sw);
+      if ((retval == default!)) {
+        retval = global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit.ScaleOptionAlways;
+      }
+      return retval;
     }
-    return retval;
+    set => this.fit.SetName(global::DripSharp.PdfCarton.Cos.COSName.Sw, value);
   }
 
-  public virtual void SetScaleOption(string option) {
-    this.fit.SetName(global::DripSharp.PdfCarton.Cos.COSName.Sw, option);
-  }
-
-  public virtual string GetScaleType() {
-    string retval = this.fit.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.S);
-    if ((retval == default!)) {
-      retval = global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit.ScaleTypeProportional;
+  public virtual string ScaleType {
+    get {
+      string retval = this.fit.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.S);
+      if ((retval == default!)) {
+        retval = global::DripSharp.PdfCarton.PdModel.Fdf.FDFIconFit.ScaleTypeProportional;
+      }
+      return retval;
     }
-    return retval;
+    set => this.fit.SetName(global::DripSharp.PdfCarton.Cos.COSName.S, value);
   }
 
-  public virtual void SetScaleType(string scale) {
-    this.fit.SetName(global::DripSharp.PdfCarton.Cos.COSName.S, scale);
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetFractionalSpaceToAllocate() {
-    global::DripSharp.PdfCarton.PdModel.Common.PDRange retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSArray array
-      = this.fit.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.A);
-    if ((array == default!)) {
-      retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange();
-      retval!.SetMin(0.5F);
-      retval!.SetMax(0.5F);
-      this.SetFractionalSpaceToAllocate(retval!);
-    } else {
-      retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange(array);
+  public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange FractionalSpaceToAllocate {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Common.PDRange retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSArray array
+        = this.fit.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.A);
+      if ((array == default!)) {
+        retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange();
+        retval!.Min = 0.5F;
+        retval!.Max = 0.5F;
+        this.FractionalSpaceToAllocate = retval!;
+      } else {
+        retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange(array);
+      }
+      return retval!;
     }
-    return retval!;
+    set => this.fit.SetItem(global::DripSharp.PdfCarton.Cos.COSName.A, value);
   }
 
-  public virtual void SetFractionalSpaceToAllocate(global::DripSharp.PdfCarton.PdModel.Common.PDRange space) {
-    this.fit.SetItem(global::DripSharp.PdfCarton.Cos.COSName.A, space);
+  public virtual bool ShouldScaleToFitAnnotation {
+    get => this.fit.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Fb, false);
+    set => this.fit.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Fb, value);
   }
 
-  public virtual bool ShouldScaleToFitAnnotation() {
-    return this.fit.GetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Fb, false);
-  }
-
-  public virtual void SetScaleToFitAnnotation(bool value) {
-    this.fit.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Fb, value);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

@@ -17,30 +17,30 @@ public class PDAcroFormTest {
     this.document = new global::DripSharp.PdfCarton.PdModel.PDDocument();
     this.acroForm
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
-    this.document.GetDocumentCatalog().SetAcroForm(this.acroForm);
+    this.document.DocumentCatalog.AcroForm = this.acroForm;
   }
 
   internal virtual void TestFieldsEntry() {
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.acroForm.GetFields(), null);
+    global::DripSharp.Testing.JavaAssertions.NotNull(this.acroForm.Fields, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(this.acroForm.GetFields()), null);
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(this.acroForm.Fields), null);
     global::DripSharp.Testing.JavaAssertions.Null(this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "foo")), null);
-    this.acroForm.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Fields);
-    global::DripSharp.Testing.JavaAssertions.NotNull(this.acroForm.GetFields(), null);
+    this.acroForm.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.Fields);
+    global::DripSharp.Testing.JavaAssertions.NotNull(this.acroForm.Fields, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0,
-      global::DripSharp.Runtime.JavaCompat.CollectionCount(this.acroForm.GetFields()), null);
+      global::DripSharp.Runtime.JavaCompat.CollectionCount(this.acroForm.Fields), null);
     global::DripSharp.Testing.JavaAssertions.Null(this.acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "foo")), null);
   }
 
   internal virtual void TestAcroFormProperties() {
-    global::DripSharp.Testing.JavaAssertions.True((this.acroForm.GetDefaultAppearance().Length
+    global::DripSharp.Testing.JavaAssertions.True((this.acroForm.DefaultAppearance.Length
       == 0), null);
-    this.acroForm.SetDefaultAppearance(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "/Helv 0 Tf 0 g"));
+    this.acroForm.DefaultAppearance = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+      "/Helv 0 Tf 0 g");
     global::DripSharp.Testing.JavaAssertions.Equal("/Helv 0 Tf 0 g",
-      this.acroForm.GetDefaultAppearance(), null);
+      this.acroForm.DefaultAppearance, null);
   }
 
   internal virtual void TestFlatten() {
@@ -49,18 +49,14 @@ public class PDAcroFormTest {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AlignmentTests-flattened.pdf"));
     {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.IN_DIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AlignmentTests.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.IN_DIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AlignmentTests.pdf")));
       global::System.Exception __dripsharpPrimary_115_25_0 = null!;
       try {
-        testPdf.GetDocumentCatalog().GetAcroForm().Flatten();
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(testPdf.GetDocumentCatalog().GetAcroForm().GetFields()),
+        testPdf.DocumentCatalog.AcroForm.Flatten();
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(testPdf.DocumentCatalog.AcroForm.Fields),
           null);
-        global::DripSharp.Runtime.JavaFileBridge.Call(testPdf, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        testPdf.Save(file);
       } catch (global::System.Exception __dripsharpCaught_115_25_0) {
         __dripsharpPrimary_115_25_0 = __dripsharpCaught_115_25_0;
         throw;
@@ -68,13 +64,9 @@ public class PDAcroFormTest {
         global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_115_25_0);
       }
     }
-    if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
-      "DoTestFile", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(string) }, new object[] { (global::DripSharp.Runtime.JavaFile)file,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.IN_DIR)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.OUT_DIR)) }))) {
+    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(file, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.OUT_DIR))))) {
       global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
         file), " failed or is not identical to expected rendering in "),
@@ -89,27 +81,23 @@ public class PDAcroFormTest {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "AlignmentTests-flattened-noRef.pdf")); {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.IN_DIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AlignmentTests.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.IN_DIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AlignmentTests.pdf")));
       global::System.Exception __dripsharpPrimary_140_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroFormToTest
-          = testPdf.GetDocumentCatalog().GetAcroForm();
-        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in acroFormToTest.GetFieldTree()) {
-          global::DripSharp.Runtime.JavaCompat.ForEach(field.GetWidgets(), (widget)
-            => widget.GetCOSObject().RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.P));
+          = testPdf.DocumentCatalog.AcroForm;
+        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field in acroFormToTest.FieldTree) {
+          global::DripSharp.Runtime.JavaCompat.ForEach(field.Widgets, (widget)
+            => widget.COSObject.RemoveItem(global::DripSharp.PdfCarton.Cos.COSName.P));
         }
         acroFormToTest.Flatten();
         global::DripSharp.Testing.JavaAssertions.Equal(36,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(testPdf.GetPage(0).GetAnnotations()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(testPdf.GetPage(0).Annotations),
           null);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(acroFormToTest.GetFields()),
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(acroFormToTest.Fields),
           null);
-        global::DripSharp.Runtime.JavaFileBridge.Call(testPdf, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        testPdf.Save(file);
       } catch (global::System.Exception __dripsharpCaught_140_25_0) {
         __dripsharpPrimary_140_25_0 = __dripsharpCaught_140_25_0;
         throw;
@@ -117,13 +105,9 @@ public class PDAcroFormTest {
         global::DripSharp.Runtime.JavaCompat.CloseResource(testPdf, __dripsharpPrimary_140_25_0);
       }
     }
-    if (!(global::DripSharp.Runtime.JavaFileBridge.Call<bool>(typeof(global::DripSharp.PdfCarton.Rendering.TestPDFToImage),
-      "DoTestFile", new global::System.Type[] { typeof(global::System.IO.FileInfo), typeof(string),
-        typeof(string) }, new object[] { (global::DripSharp.Runtime.JavaFile)file,
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.IN_DIR)),
-        (string)global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.OUT_DIR)) }))) {
+    if (!(global::DripSharp.PdfCarton.Rendering.TestPDFToImage.DoTestFile(file, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.IN_DIR)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.OUT_DIR))))) {
       global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Rendering of ",
         file), " failed or is not identical to expected rendering in "),
@@ -141,16 +125,14 @@ public class PDAcroFormTest {
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
     {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.IN_DIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AlignmentTests.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormTest.IN_DIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "AlignmentTests.pdf")));
       global::System.Exception __dripsharpPrimary_170_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroFormToFlatten
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         int numFieldsBeforeFlatten
-          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroFormToFlatten.GetFields());
+          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroFormToFlatten.Fields);
         int numWidgetsBeforeFlatten = this.CountWidgets(testPdf);
         global::DripSharp.Runtime.JavaCompat.Add(fieldsToFlatten,
           acroFormToFlatten.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -166,7 +148,7 @@ public class PDAcroFormTest {
           "AlignLeft-Border_Wide_Clipped-Filled")));
         acroFormToFlatten.Flatten(fieldsToFlatten, true);
         int numFieldsAfterFlatten
-          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroFormToFlatten.GetFields());
+          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroFormToFlatten.Fields);
         int numWidgetsAfterFlatten = this.CountWidgets(testPdf);
         global::DripSharp.Testing.JavaAssertions.Equal(numFieldsBeforeFlatten,
           unchecked((numFieldsAfterFlatten
@@ -174,9 +156,7 @@ public class PDAcroFormTest {
         global::DripSharp.Testing.JavaAssertions.Equal(numWidgetsBeforeFlatten,
           unchecked((numWidgetsAfterFlatten
           + global::DripSharp.Runtime.JavaCompat.CollectionCount(fieldsToFlatten))), null);
-        global::DripSharp.Runtime.JavaFileBridge.Call(testPdf, "Save",
-          new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        testPdf.Save(file);
       } catch (global::System.Exception __dripsharpCaught_170_25_0) {
         __dripsharpPrimary_170_25_0 = __dripsharpCaught_170_25_0;
         throw;
@@ -194,9 +174,9 @@ public class PDAcroFormTest {
         global::System.Exception __dripsharpPrimary_204_29_0 = null!;
         try {
           global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog documentCatalog
-            = pdfDocument.GetDocumentCatalog();
+            = pdfDocument.DocumentCatalog;
           global::DripSharp.PdfCarton.Cos.COSDictionary catalogDictionary
-            = documentCatalog.GetCOSObject();
+            = documentCatalog.COSObject;
           global::DripSharp.PdfCarton.Cos.COSDictionary acroFormDictionary
             = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalogDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
           global::DripSharp.Testing.JavaAssertions.Null(acroFormDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Da),
@@ -225,24 +205,24 @@ public class PDAcroFormTest {
         global::System.Exception __dripsharpPrimary_235_29_0 = null!;
         try {
           global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog documentCatalog
-            = pdfDocument.GetDocumentCatalog();
+            = pdfDocument.DocumentCatalog;
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm theAcroForm
-            = documentCatalog.GetAcroForm();
+            = documentCatalog.AcroForm;
           global::DripSharp.Testing.JavaAssertions.Equal("/Helv 0 Tf 0 g ",
-            theAcroForm.GetDefaultAppearance(), null);
-          global::DripSharp.Testing.JavaAssertions.NotNull(theAcroForm.GetDefaultResources(), null);
+            theAcroForm.DefaultAppearance, null);
+          global::DripSharp.Testing.JavaAssertions.NotNull(theAcroForm.DefaultResources, null);
           global::DripSharp.PdfCarton.PdModel.PDResources acroFormResources
-            = theAcroForm.GetDefaultResources();
+            = theAcroForm.DefaultResources;
           global::DripSharp.Testing.JavaAssertions.NotNull(acroFormResources.GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "Helv"))), null);
           global::DripSharp.Testing.JavaAssertions.Equal("Helvetica",
             acroFormResources.GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "Helv"))).GetName(), null);
+            "Helv"))).Name, null);
           global::DripSharp.Testing.JavaAssertions.NotNull(acroFormResources.GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
             "ZaDb"))), null);
           global::DripSharp.Testing.JavaAssertions.Equal("ZapfDingbats",
             acroFormResources.GetFont(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "ZaDb"))).GetName(), null);
+            "ZaDb"))).Name, null);
         } catch (global::System.Exception __dripsharpCaught_235_29_0) {
           __dripsharpPrimary_235_29_0 = __dripsharpCaught_235_29_0;
           throw;
@@ -267,23 +247,23 @@ public class PDAcroFormTest {
         doc.AddPage(page);
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm theAcroForm
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
-        doc.GetDocumentCatalog().SetAcroForm(theAcroForm);
-        theAcroForm.SetDefaultResources(new global::DripSharp.PdfCarton.PdModel.PDResources());
+        doc.DocumentCatalog.AcroForm = theAcroForm;
+        theAcroForm.DefaultResources = new global::DripSharp.PdfCarton.PdModel.PDResources();
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textBox
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(theAcroForm);
-        textBox.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "SampleField"));
-        textBox.SetDefaultAppearance(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "/Helv 0 tf 0 g"));
-        global::DripSharp.Runtime.JavaCompat.Add(theAcroForm.GetFields(), textBox);
+        textBox.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "SampleField");
+        textBox.DefaultAppearance = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "/Helv 0 tf 0 g");
+        global::DripSharp.Runtime.JavaCompat.Add(theAcroForm.Fields, textBox);
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-          = global::DripSharp.Runtime.JavaCompat.ListGet(textBox.GetWidgets(), 0);
+          = global::DripSharp.Runtime.JavaCompat.ListGet(textBox.Widgets, 0);
         global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
           = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(50), (float)(750),
           (float)(200), (float)(20));
-        widget.SetRectangle(rect);
-        widget.SetPage(page);
-        global::DripSharp.Runtime.JavaCompat.Add(page.GetAnnotations(), widget);
+        widget.Rectangle = rect;
+        widget.Page = page;
+        global::DripSharp.Runtime.JavaCompat.Add(page.Annotations, widget);
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
           => textBox.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "huhu")),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -309,25 +289,25 @@ public class PDAcroFormTest {
         doc__306_25.AddPage(page);
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm2__310_24
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(doc__306_25);
-        doc__306_25.GetDocumentCatalog().SetAcroForm(acroForm2__310_24);
+        doc__306_25.DocumentCatalog.AcroForm = acroForm2__310_24;
         global::DripSharp.PdfCarton.PdModel.PDResources defaultResources__312_25
-          = acroForm2__310_24.GetDefaultResources();
+          = acroForm2__310_24.DefaultResources;
         global::DripSharp.Testing.JavaAssertions.Null(defaultResources__312_25, null);
         defaultResources__312_25 = new global::DripSharp.PdfCarton.PdModel.PDResources();
-        acroForm2__310_24.SetDefaultResources(defaultResources__312_25);
+        acroForm2__310_24.DefaultResources = defaultResources__312_25;
         global::DripSharp.Testing.JavaAssertions.Null(defaultResources__312_25.GetFont(global::DripSharp.PdfCarton.Cos.COSName.Helv),
           null);
         global::DripSharp.Testing.JavaAssertions.Null(defaultResources__312_25.GetFont(global::DripSharp.PdfCarton.Cos.COSName.ZaDb),
           null);
-        acroForm2__310_24 = doc__306_25.GetDocumentCatalog().GetAcroForm();
-        defaultResources__312_25 = acroForm2__310_24.GetDefaultResources();
+        acroForm2__310_24 = doc__306_25.DocumentCatalog.AcroForm;
+        defaultResources__312_25 = acroForm2__310_24.DefaultResources;
         global::DripSharp.Testing.JavaAssertions.NotNull(defaultResources__312_25.GetFont(global::DripSharp.PdfCarton.Cos.COSName.Helv),
           null);
         global::DripSharp.Testing.JavaAssertions.NotNull(defaultResources__312_25.GetFont(global::DripSharp.PdfCarton.Cos.COSName.ZaDb),
           null);
-        doc__306_25.GetDocumentCatalog().SetAcroForm(new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(doc__306_25));
-        acroForm2__310_24 = doc__306_25.GetDocumentCatalog().GetAcroForm();
-        defaultResources__312_25 = acroForm2__310_24.GetDefaultResources();
+        doc__306_25.DocumentCatalog.AcroForm = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(doc__306_25);
+        acroForm2__310_24 = doc__306_25.DocumentCatalog.AcroForm;
+        defaultResources__312_25 = acroForm2__310_24.DefaultResources;
         global::DripSharp.PdfCarton.PdModel.Font.PDFont helv__330_20
           = defaultResources__312_25.GetFont(global::DripSharp.PdfCarton.Cos.COSName.Helv);
         global::DripSharp.PdfCarton.PdModel.Font.PDFont zadb__331_20
@@ -348,9 +328,9 @@ public class PDAcroFormTest {
       global::System.Exception __dripsharpPrimary_336_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm2__338_24
-          = doc__336_25.GetDocumentCatalog().GetAcroForm();
+          = doc__336_25.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.PDResources defaultResources__339_25
-          = acroForm2__338_24.GetDefaultResources();
+          = acroForm2__338_24.DefaultResources;
         global::DripSharp.PdfCarton.PdModel.Font.PDFont helv__340_20
           = defaultResources__339_25.GetFont(global::DripSharp.PdfCarton.Cos.COSName.Helv);
         global::DripSharp.PdfCarton.PdModel.Font.PDFont zadb__341_20
@@ -365,12 +345,12 @@ public class PDAcroFormTest {
           = (global::DripSharp.PdfCarton.PdModel.Font.PDType1Font)(helv__340_20!);
         global::DripSharp.PdfCarton.PdModel.Font.PDType1Font zadbType1
           = (global::DripSharp.PdfCarton.PdModel.Font.PDType1Font)(zadb__341_20!);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica.GetName(),
-          helv__340_20.GetName(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.ZapfDingbats.GetName(),
-          zadb__341_20.GetName(), null);
-        global::DripSharp.Testing.JavaAssertions.Null(helvType1.GetType1Font(), null);
-        global::DripSharp.Testing.JavaAssertions.Null(zadbType1.GetType1Font(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica.Name,
+          helv__340_20.Name, null);
+        global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.ZapfDingbats.Name,
+          zadb__341_20.Name, null);
+        global::DripSharp.Testing.JavaAssertions.Null(helvType1.Type1Font, null);
+        global::DripSharp.Testing.JavaAssertions.Null(zadbType1.Type1Font, null);
       } catch (global::System.Exception __dripsharpCaught_336_25_0) {
         __dripsharpPrimary_336_25_0 = __dripsharpCaught_336_25_0;
         throw;
@@ -389,8 +369,8 @@ public class PDAcroFormTest {
       global::System.Exception __dripsharpPrimary_367_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-          = testPdf.GetDocumentCatalog();
-        global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => catalog.GetAcroForm(),
+          = testPdf.DocumentCatalog;
+        global::DripSharp.Testing.JavaAssertions.DoesNotThrow(() => catalog.AcroForm,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Getting the AcroForm shall not throw an exception"));
       } catch (global::System.Exception __dripsharpCaught_367_25_0) {
@@ -412,24 +392,24 @@ public class PDAcroFormTest {
       global::System.Exception __dripsharpPrimary_387_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field
-          = doc.GetDocumentCatalog().GetAcroForm().GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          = doc.DocumentCatalog.AcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Krematorier"));
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget> widgets
-          = field.GetWidgets();
+          = field.Widgets;
         global::System.Collections.Generic.ISet<string> set
           = global::DripSharp.Runtime.JavaCompat.NewSortedSet<string>();
         foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget annot in widgets) {
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary ap
-            = annot.GetAppearance();
+            = annot.Appearance;
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry normalAppearance
-            = ap.GetNormalAppearance();
+            = ap.NormalAppearance;
           global::System.Collections.Generic.ISet<global::DripSharp.PdfCarton.Cos.COSName> nameSet
             = global::DripSharp.Runtime.JavaCompat.MapKeySet(normalAppearance.GetSubDictionary());
           global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(nameSet,
             global::DripSharp.PdfCarton.Cos.COSName.Off), null);
           foreach (global::DripSharp.PdfCarton.Cos.COSName name in nameSet) {
             if (!(name.Equals(global::DripSharp.PdfCarton.Cos.COSName.Off))) {
-              set.Add(name.GetName());
+              set.Add(name.Value);
             }
           }
         }
@@ -446,10 +426,8 @@ public class PDAcroFormTest {
 
   internal virtual void TestPDFBox5797() { {
       global::DripSharp.PdfCarton.PdModel.PDDocument doc
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "src/test/resources/org/apache/pdfbox/pdmodel/interactive/annotation/PDFBOX-5797-SO79271803.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "src/test/resources/org/apache/pdfbox/pdmodel/interactive/annotation/PDFBOX-5797-SO79271803.pdf")));
       global::System.Exception __dripsharpPrimary_418_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Font.PDType0Font load
@@ -458,23 +436,23 @@ public class PDAcroFormTest {
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "/org/apache/pdfbox/resources/ttf/LiberationSans-Regular.ttf")), false);
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm theAcroForm
-          = doc.GetDocumentCatalog().GetAcroForm();
+          = doc.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.PDResources resources
-          = theAcroForm.GetDefaultResources();
-        string fontName = resources.Add(load).GetName();
+          = theAcroForm.DefaultResources;
+        string fontName = resources.Add(load).Value;
         string defaultAppearanceString
           = global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("/",
           fontName), " 12 Tf 0 g");
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField myField
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField)(theAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Name"))!);
-        myField.SetDefaultAppearance(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          defaultAppearanceString));
-        global::DripSharp.Runtime.JavaCompat.ListGet(myField.GetWidgets(),
-          0).SetAppearance((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary)default!);
+        myField.DefaultAppearance = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          defaultAppearanceString);
+        global::DripSharp.Runtime.JavaCompat.ListGet(myField.Widgets,
+          0).Appearance = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceDictionary)default!;
         myField.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "\u015E\u015E"));
-        global::DripSharp.Testing.JavaAssertions.Equal("\u015E\u015E", myField.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("\u015E\u015E", myField.Value, null);
       } catch (global::System.Exception __dripsharpCaught_418_25_0) {
         __dripsharpPrimary_418_25_0 = __dripsharpCaught_418_25_0;
         throw;
@@ -502,20 +480,20 @@ public class PDAcroFormTest {
           tmpDocument.AddPage(page);
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm newAcroForm
             = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
-          tmpDocument.GetDocumentCatalog().SetAcroForm(newAcroForm);
+          tmpDocument.DocumentCatalog.AcroForm = newAcroForm;
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField textBox
             = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField(newAcroForm);
-          textBox.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            "SampleField"));
-          global::DripSharp.Runtime.JavaCompat.Add(newAcroForm.GetFields(), textBox);
+          textBox.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+            "SampleField");
+          global::DripSharp.Runtime.JavaCompat.Add(newAcroForm.Fields, textBox);
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-            = global::DripSharp.Runtime.JavaCompat.ListGet(textBox.GetWidgets(), 0);
+            = global::DripSharp.Runtime.JavaCompat.ListGet(textBox.Widgets, 0);
           global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect
             = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(50), (float)(750),
             (float)(200), (float)(20));
-          widget.SetRectangle(rect);
-          widget.SetPage(page);
-          global::DripSharp.Runtime.JavaCompat.Add(page.GetAnnotations(), widget);
+          widget.Rectangle = rect;
+          widget.Page = page;
+          global::DripSharp.Runtime.JavaCompat.Add(page.Annotations, widget);
           tmpDocument.Save(baos);
           return baos.ToArray();
         } catch (global::System.Exception __dripsharpCaught_449_39_0) {
@@ -536,9 +514,9 @@ public class PDAcroFormTest {
 
   private int CountWidgets(global::DripSharp.PdfCarton.PdModel.PDDocument documentToTest) {
     int count = 0;
-    foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in documentToTest.GetPages()) {
+    foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in documentToTest.Pages) {
       try {
-        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation in page.GetAnnotations()) {
+        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation in page.Annotations) {
           if ((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget)) {
             count++;
           }

@@ -27,20 +27,19 @@ public sealed class ReleaseSmokePdfTests
         {
             using (var document = new PDDocument())
             {
-                document.GetDocumentInformation().SetTitle(
-                    "PdfCarton release smoke");
+                document.DocumentInformation.Title = "PdfCarton release smoke";
                 document.AddPage(new PDPage(PDRectangle.A4));
                 document.Save(file);
             }
 
             Assert.True(new FileInfo(file).Length > 100);
             using var reopened = Loader.LoadPDF(new FileInfo(file));
-            Assert.Equal(1, reopened.GetNumberOfPages());
+            Assert.Equal(1, reopened.NumberOfPages);
             Assert.Equal(
                 "PdfCarton release smoke",
-                reopened.GetDocumentInformation().GetTitle());
-            Assert.Equal(PDRectangle.A4.GetWidth(), reopened.GetPage(0).GetMediaBox().GetWidth());
-            Assert.Equal(PDRectangle.A4.GetHeight(), reopened.GetPage(0).GetMediaBox().GetHeight());
+                reopened.DocumentInformation.Title);
+            Assert.Equal(PDRectangle.A4.Width, reopened.GetPage(0).MediaBox.Width);
+            Assert.Equal(PDRectangle.A4.Height, reopened.GetPage(0).MediaBox.Height);
         }
         finally
         {
@@ -186,13 +185,13 @@ internal static class FontCacheRegression
             string output = Path.Combine(root, "font.pdf");
             document.Save(output);
             using var reopened = Loader.LoadPDF(new FileInfo(output));
-            if (reopened.GetNumberOfPages() != 1) throw new Exception("Font PDF roundtrip failed: " + scenario);
+            if (reopened.NumberOfPages != 1) throw new Exception("Font PDF roundtrip failed: " + scenario);
 
             // Observe the chosen directory even on hosts with no installed
             // fonts, where upstream legitimately does not create a cache.
             var provider = typeof(PDDocument).Assembly.GetType("DripSharp.PdfCarton.PdModel.Font.FileSystemFontProvider", true)!;
             var instance = System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(provider);
-            object selected = provider.GetMethod("GetDiskCacheFile", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(instance, null)!;
+            object selected = provider.GetProperty("DiskCacheFile", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(instance)!;
             if (Path.GetFullPath(selected.ToString()!) != Path.Combine(expected, ".pdfbox.cache"))
                 throw new Exception("Wrong cache directory: " + scenario + ": " + selected);
         }

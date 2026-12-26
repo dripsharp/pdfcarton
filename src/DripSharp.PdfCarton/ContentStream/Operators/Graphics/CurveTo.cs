@@ -45,14 +45,14 @@ public class CurveTo
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(operands,
       5)!);
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
-      = this.GetGraphicsContext();
+      = this.GraphicsContext;
     global::DripSharp.PdfCarton.Drawing.Point2D point1 = context.TransformedPoint(x1.FloatValue(),
       y1.FloatValue());
     global::DripSharp.PdfCarton.Drawing.Point2D point2 = context.TransformedPoint(x2.FloatValue(),
       y2.FloatValue());
     global::DripSharp.PdfCarton.Drawing.Point2D point3 = context.TransformedPoint(x3.FloatValue(),
       y3.FloatValue());
-    if ((context.GetCurrentPoint() == default!)) {
+    if ((context.CurrentPoint == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.CurveTo.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("curveTo (",
         (float)(point3.X)), ","), (float)(point3.Y)), ") without initial MoveTo")));
@@ -63,9 +63,7 @@ public class CurveTo
     }
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CurveTo;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.CurveTo;
 
   static CurveTo() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

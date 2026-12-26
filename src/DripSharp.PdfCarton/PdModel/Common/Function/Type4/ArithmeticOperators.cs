@@ -15,9 +15,9 @@ internal class ArithmeticOperators {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       global::System.IConvertible num = context.PopNumber();
       if ((num is int)) {
-        context.GetStack().Push(global::System.Math.Abs(global::DripSharp.Runtime.JavaCompat.NumberIntValue(num)));
+        context.Stack.Push(global::System.Math.Abs(global::DripSharp.Runtime.JavaCompat.NumberIntValue(num)));
       } else {
-        context.GetStack().Push(global::System.Math.Abs(global::System.Convert.ToSingle(num,
+        context.Stack.Push(global::System.Math.Abs(global::System.Convert.ToSingle(num,
           global::System.Globalization.CultureInfo.InvariantCulture)));
       }
     }
@@ -31,16 +31,16 @@ internal class ArithmeticOperators {
         long sum__62_22 = unchecked((global::DripSharp.Runtime.JavaCompat.NumberLongValue(num1)
           + global::DripSharp.Runtime.JavaCompat.NumberLongValue(num2)));
         if (((sum__62_22 < int.MinValue) || (sum__62_22 > int.MaxValue))) {
-          context.GetStack().Push((float)sum__62_22);
+          context.Stack.Push((float)sum__62_22);
         } else {
-          context.GetStack().Push((int)sum__62_22);
+          context.Stack.Push((int)sum__62_22);
         }
       } else {
         float sum__74_23 = (global::System.Convert.ToSingle(num1,
           global::System.Globalization.CultureInfo.InvariantCulture)
           + global::System.Convert.ToSingle(num2,
           global::System.Globalization.CultureInfo.InvariantCulture));
-        context.GetStack().Push(sum__74_23);
+        context.Stack.Push(sum__74_23);
       }
     }
   }
@@ -54,7 +54,7 @@ internal class ArithmeticOperators {
       if ((atan < 0)) {
         atan = (atan + 360);
       }
-      context.GetStack().Push(atan);
+      context.Stack.Push(atan);
     }
   }
 
@@ -62,9 +62,9 @@ internal class ArithmeticOperators {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       global::System.IConvertible num = context.PopNumber();
       if ((num is int)) {
-        context.GetStack().Push(num);
+        context.Stack.Push(num);
       } else {
-        context.GetStack().Push((float)(global::System.Math.Ceiling((double)(global::System.Convert.ToDouble(num,
+        context.Stack.Push((float)(global::System.Math.Ceiling((double)(global::System.Convert.ToDouble(num,
           global::System.Globalization.CultureInfo.InvariantCulture)))));
       }
     }
@@ -75,21 +75,21 @@ internal class ArithmeticOperators {
       float angle = context.PopReal();
       float cos
         = (float)(global::System.Math.Cos(global::DripSharp.Runtime.JavaCompat.ToRadians((double)(angle))));
-      context.GetStack().Push(cos);
+      context.Stack.Push(cos);
     }
   }
 
   internal class Cvi : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       global::System.IConvertible num = context.PopNumber();
-      context.GetStack().Push(global::DripSharp.Runtime.JavaCompat.NumberIntValue(num));
+      context.Stack.Push(global::DripSharp.Runtime.JavaCompat.NumberIntValue(num));
     }
   }
 
   internal class Cvr : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       global::System.IConvertible num = context.PopNumber();
-      context.GetStack().Push(global::System.Convert.ToSingle(num,
+      context.Stack.Push(global::System.Convert.ToSingle(num,
         global::System.Globalization.CultureInfo.InvariantCulture));
     }
   }
@@ -98,7 +98,7 @@ internal class ArithmeticOperators {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       global::System.IConvertible num2 = context.PopNumber();
       global::System.IConvertible num1 = context.PopNumber();
-      context.GetStack().Push(((float)(global::System.Convert.ToSingle(num1,
+      context.Stack.Push(((float)(global::System.Convert.ToSingle(num1,
         global::System.Globalization.CultureInfo.InvariantCulture))
         / (float)(global::System.Convert.ToSingle(num2,
         global::System.Globalization.CultureInfo.InvariantCulture))));
@@ -113,7 +113,7 @@ internal class ArithmeticOperators {
         global::System.Globalization.CultureInfo.InvariantCulture),
         global::System.Convert.ToDouble(exp,
         global::System.Globalization.CultureInfo.InvariantCulture));
-      context.GetStack().Push((float)value);
+      context.Stack.Push((float)value);
     }
   }
 
@@ -121,9 +121,9 @@ internal class ArithmeticOperators {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       global::System.IConvertible num = context.PopNumber();
       if ((num is int)) {
-        context.GetStack().Push(num);
+        context.Stack.Push(num);
       } else {
-        context.GetStack().Push((float)(global::System.Math.Floor(global::System.Convert.ToDouble(num,
+        context.Stack.Push((float)(global::System.Math.Floor(global::System.Convert.ToDouble(num,
           global::System.Globalization.CultureInfo.InvariantCulture))));
       }
     }
@@ -133,14 +133,14 @@ internal class ArithmeticOperators {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       int num2 = context.PopInt();
       int num1 = context.PopInt();
-      context.GetStack().Push(global::DripSharp.Runtime.JavaCompat.IntegralDivide(num1, num2));
+      context.Stack.Push(global::DripSharp.Runtime.JavaCompat.IntegralDivide(num1, num2));
     }
   }
 
   internal class Ln : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       global::System.IConvertible num = context.PopNumber();
-      context.GetStack().Push((float)(global::System.Math.Log(global::System.Convert.ToDouble(num,
+      context.Stack.Push((float)(global::System.Math.Log(global::System.Convert.ToDouble(num,
         global::System.Globalization.CultureInfo.InvariantCulture))));
     }
   }
@@ -148,7 +148,7 @@ internal class ArithmeticOperators {
   internal class Log : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       global::System.IConvertible num = context.PopNumber();
-      context.GetStack().Push((float)(global::System.Math.Log10(global::System.Convert.ToDouble(num,
+      context.Stack.Push((float)(global::System.Math.Log10(global::System.Convert.ToDouble(num,
         global::System.Globalization.CultureInfo.InvariantCulture))));
     }
   }
@@ -157,7 +157,7 @@ internal class ArithmeticOperators {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       int int2 = context.PopInt();
       int int1 = context.PopInt();
-      context.GetStack().Push(global::DripSharp.Runtime.JavaCompat.IntegralRemainder(int1, int2));
+      context.Stack.Push(global::DripSharp.Runtime.JavaCompat.IntegralRemainder(int1, int2));
     }
   }
 
@@ -169,16 +169,16 @@ internal class ArithmeticOperators {
         long result__262_22 = unchecked((global::DripSharp.Runtime.JavaCompat.NumberLongValue(num1)
           * global::DripSharp.Runtime.JavaCompat.NumberLongValue(num2)));
         if (((result__262_22 >= int.MinValue) && (result__262_22 <= int.MaxValue))) {
-          context.GetStack().Push((int)result__262_22);
+          context.Stack.Push((int)result__262_22);
         } else {
-          context.GetStack().Push((float)result__262_22);
+          context.Stack.Push((float)result__262_22);
         }
       } else {
         double result__274_24 = (global::System.Convert.ToDouble(num1,
           global::System.Globalization.CultureInfo.InvariantCulture)
           * global::System.Convert.ToDouble(num2,
           global::System.Globalization.CultureInfo.InvariantCulture));
-        context.GetStack().Push((float)result__274_24);
+        context.Stack.Push((float)result__274_24);
       }
     }
   }
@@ -189,13 +189,13 @@ internal class ArithmeticOperators {
       if ((num is int)) {
         int v = global::DripSharp.Runtime.JavaCompat.NumberIntValue(num);
         if ((v == int.MinValue)) {
-          context.GetStack().Push(-(global::System.Convert.ToSingle(num,
+          context.Stack.Push(-(global::System.Convert.ToSingle(num,
             global::System.Globalization.CultureInfo.InvariantCulture)));
         } else {
-          context.GetStack().Push(unchecked(-global::DripSharp.Runtime.JavaCompat.NumberIntValue(num)));
+          context.Stack.Push(unchecked(-global::DripSharp.Runtime.JavaCompat.NumberIntValue(num)));
         }
       } else {
-        context.GetStack().Push(-(global::System.Convert.ToSingle(num,
+        context.Stack.Push(-(global::System.Convert.ToSingle(num,
           global::System.Globalization.CultureInfo.InvariantCulture)));
       }
     }
@@ -205,9 +205,9 @@ internal class ArithmeticOperators {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       global::System.IConvertible num = context.PopNumber();
       if ((num is int)) {
-        context.GetStack().Push(global::DripSharp.Runtime.JavaCompat.NumberIntValue(num));
+        context.Stack.Push(global::DripSharp.Runtime.JavaCompat.NumberIntValue(num));
       } else {
-        context.GetStack().Push((float)global::DripSharp.Runtime.JavaCompat.MathRound(global::System.Convert.ToDouble(num,
+        context.Stack.Push((float)global::DripSharp.Runtime.JavaCompat.MathRound(global::System.Convert.ToDouble(num,
           global::System.Globalization.CultureInfo.InvariantCulture)));
       }
     }
@@ -218,7 +218,7 @@ internal class ArithmeticOperators {
       float angle = context.PopReal();
       float sin
         = (float)(global::System.Math.Sin(global::DripSharp.Runtime.JavaCompat.ToRadians((double)(angle))));
-      context.GetStack().Push(sin);
+      context.Stack.Push(sin);
     }
   }
 
@@ -228,13 +228,13 @@ internal class ArithmeticOperators {
       if ((num < 0)) {
         throw new global::System.ArgumentException("argument must be nonnegative");
       }
-      context.GetStack().Push((float)(global::System.Math.Sqrt((double)(num))));
+      context.Stack.Push((float)(global::System.Math.Sqrt((double)(num))));
     }
   }
 
   internal class Sub : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       global::System.IConvertible num2 = context.PopNumber();
       global::System.IConvertible num1 = context.PopNumber();
       if (((num1 is int) && (num2 is int))) {
@@ -259,9 +259,9 @@ internal class ArithmeticOperators {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
       global::System.IConvertible num = context.PopNumber();
       if ((num is int)) {
-        context.GetStack().Push(global::DripSharp.Runtime.JavaCompat.NumberIntValue(num));
+        context.Stack.Push(global::DripSharp.Runtime.JavaCompat.NumberIntValue(num));
       } else {
-        context.GetStack().Push((float)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Convert.ToSingle(num,
+        context.Stack.Push((float)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::System.Convert.ToSingle(num,
           global::System.Globalization.CultureInfo.InvariantCulture))))));
       }
     }

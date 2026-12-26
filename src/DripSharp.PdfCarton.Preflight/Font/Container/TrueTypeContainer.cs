@@ -16,7 +16,7 @@ public class TrueTypeContainer
   }
 
   public override bool HasGlyph(int code) {
-    if (base.Font.IsEmbedded()) {
+    if (base.Font.IsEmbedded) {
       int gid = base.Font.CodeToGID(code);
       return (gid != 0);
     }

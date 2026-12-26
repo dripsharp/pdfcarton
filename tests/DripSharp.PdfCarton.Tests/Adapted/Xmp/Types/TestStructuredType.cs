@@ -9,7 +9,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
     global::System.Type clz, string fieldName, global::DripSharp.PdfCarton.Xmp.Types.Types type) {
     global::DripSharp.Testing.JavaAssertions.Null(structured.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       fieldName)), null);
-    global::System.Reflection.MethodInfo get = global::DripSharp.Runtime.JavaCompat.GetMethod(clz,
+    global::System.Reflection.MethodInfo get = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(clz,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.CalculateSimpleGetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       fieldName))));
@@ -78,7 +78,7 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
     global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty asp
       = (global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)(structured.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       fieldName))!);
-    global::DripSharp.Testing.JavaAssertions.Equal(type.GetImplementingClass(),
+    global::DripSharp.Testing.JavaAssertions.Equal(type.ImplementingClass,
       ((object)(asp)).GetType(), null);
   }
 
@@ -104,13 +104,13 @@ public class TestStructuredType : global::DripSharp.PdfCarton.Xmp.Types.Abstract
       = this.CalculateSimpleSetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       fieldName));
     object value = this.GetJavaValue(type);
-    global::System.Reflection.MethodInfo set = global::DripSharp.Runtime.JavaCompat.GetMethod(clz,
+    global::System.Reflection.MethodInfo set = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(clz,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", setter), this.GetJavaType(type));
     set.Invoke(structured, new object?[] { value });
     global::DripSharp.Testing.JavaAssertions.Equal(value,
       ((global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty)(structured.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      fieldName))!)).GetValue(), null);
-    global::System.Reflection.MethodInfo get = global::DripSharp.Runtime.JavaCompat.GetMethod(clz,
+      fieldName))!)).Value, null);
+    global::System.Reflection.MethodInfo get = global::DripSharp.PdfCarton.Tests.Support.ReflectMethod(clz,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       this.CalculateSimpleGetter(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       fieldName))));

@@ -32,11 +32,11 @@ public class PDFreeTextAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFreeText annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFreeText)(this.GetAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFreeText)(this.Annotation!);
     float[] pathsArray;
     if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFreeText.ItFreeTextCallout,
-      annotation.GetIntent())) {
-      pathsArray = annotation.GetCallout();
+      annotation.Intent)) {
+      pathsArray = annotation.Callout;
       if (((pathsArray == default!) || ((pathsArray.Length != 4) && (pathsArray.Length != 6)))) {
         pathsArray = new float[0];
       }
@@ -45,19 +45,19 @@ public class PDFreeTextAppearanceHandler
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
       = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(annotation,
-      annotation.GetBorderStyle());
+      annotation.BorderStyle);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
           = this.GetNormalAppearanceAsContentStream(true);
         global::System.Exception __dripsharpPrimary_90_40_0 = null!;
         try {
-          bool hasBackground = cs.SetNonStrokingColorOnDemand(annotation.GetColor());
-          this.SetOpacity(cs, annotation.GetConstantOpacity());
+          bool hasBackground = cs.SetNonStrokingColorOnDemand(annotation.Color);
+          this.SetOpacity(cs, annotation.ConstantOpacity);
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor strokingColor
             = this.ExtractNonStrokingColor(annotation);
           bool hasStroke = cs.SetStrokingColorOnDemand(strokingColor);
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor textColor = strokingColor;
-          string defaultStyleString = annotation.GetDefaultStyleString();
+          string defaultStyleString = annotation.DefaultStyleString;
           if ((defaultStyleString != default!)) {
             global::DripSharp.Runtime.JavaRegexMatcher m
               = global::DripSharp.Runtime.JavaCompat.RegexMatcher(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.PDFreeTextAppearanceHandler.COLOR_PATTERN,
@@ -76,7 +76,7 @@ public class PDFreeTextAppearanceHandler
             cs.SetLineDashPattern(ab.dashArray, (float)(0));
           }
           cs.SetLineWidth(ab.width);
-          string lineEndingStyle = annotation.GetLineEndingStyle();
+          string lineEndingStyle = annotation.LineEndingStyle;
           for (int i__126_22 = 0;
             (i__126_22 < global::DripSharp.Runtime.JavaCompat.IntegralDivide(pathsArray.Length, 2));
             ++i__126_22) {
@@ -105,7 +105,7 @@ public class PDFreeTextAppearanceHandler
             cs.Stroke();
           }
           if (((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFreeText.ItFreeTextCallout,
-            annotation.GetIntent())
+            annotation.Intent)
             && !global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone,
             lineEndingStyle)) && (pathsArray.Length >= 4))) {
             float x2 = pathsArray[2];
@@ -129,52 +129,52 @@ public class PDFreeTextAppearanceHandler
           }
           global::DripSharp.PdfCarton.PdModel.Common.PDRectangle borderBox;
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary borderEffect
-            = annotation.GetBorderEffect();
+            = annotation.BorderEffect;
           if (((borderEffect != default!)
-            && global::DripSharp.Runtime.JavaCompat.Equals(borderEffect.GetStyle(),
+            && global::DripSharp.Runtime.JavaCompat.Equals(borderEffect.Style,
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderEffectDictionary.StyleCloudy))) {
-            borderBox = this.ApplyRectDifferences(this.GetRectangle(),
-              annotation.GetRectDifferences());
+            borderBox = this.ApplyRectDifferences(this.Rectangle,
+              annotation.RectDifferences);
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder cloudyBorder
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.CloudyBorder(cs,
-              (double)(borderEffect.GetIntensity()), (double)(ab.width), this.GetRectangle());
-            cloudyBorder.CreateCloudyRectangle(annotation.GetRectDifference());
-            annotation.SetRectangle(cloudyBorder.GetRectangle());
-            annotation.SetRectDifference(cloudyBorder.GetRectDifference());
+              (double)(borderEffect.Intensity), (double)(ab.width), this.Rectangle);
+            cloudyBorder.CreateCloudyRectangle(annotation.RectDifference);
+            annotation.Rectangle = cloudyBorder.Rectangle;
+            annotation.RectDifference = cloudyBorder.RectDifference;
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearanceStream
               = annotation.GetNormalAppearanceStream();
-            appearanceStream.SetBBox(cloudyBorder.GetBBox());
-            appearanceStream.SetMatrix(cloudyBorder.GetMatrix());
+            appearanceStream.BBox = cloudyBorder.BBox;
+            appearanceStream.SetMatrix(cloudyBorder.Matrix);
           } else {
-            borderBox = this.ApplyRectDifferences(this.GetRectangle(),
-              annotation.GetRectDifferences());
-            annotation.GetNormalAppearanceStream().SetBBox(borderBox);
+            borderBox = this.ApplyRectDifferences(this.Rectangle,
+              annotation.RectDifferences);
+            annotation.GetNormalAppearanceStream().BBox = borderBox;
             global::DripSharp.PdfCarton.PdModel.Common.PDRectangle paddedRectangle
               = this.GetPaddedRectangle(borderBox, ((float)(ab.width) / 2));
-            cs.AddRect(paddedRectangle.GetLowerLeftX(), paddedRectangle.GetLowerLeftY(),
-              paddedRectangle.GetWidth(), paddedRectangle.GetHeight());
+            cs.AddRect(paddedRectangle.LowerLeftX, paddedRectangle.LowerLeftY,
+              paddedRectangle.Width, paddedRectangle.Height);
           }
           cs.DrawShape(ab.width, hasStroke, hasBackground);
           int rotation
-            = annotation.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.Rotate, 0);
+            = annotation.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Rotate, 0);
           cs.Transform(global::DripSharp.PdfCarton.Util.Matrix.GetRotateInstance(global::DripSharp.Runtime.JavaCompat.ToRadians((double)(rotation)),
             (float)(0), (float)(0)));
           float xOffset;
           float yOffset;
-          float width = (((rotation == 90) || (rotation == 270)) ? borderBox.GetHeight()
-            : borderBox.GetWidth());
+          float width = (((rotation == 90) || (rotation == 270)) ? borderBox.Height
+            : borderBox.Width);
           global::DripSharp.PdfCarton.PdModel.Font.PDFont font = default!;
           float clipY;
           float clipWidth = (width - (ab.width * 4));
-          float clipHeight = (((rotation == 90) || (rotation == 270)) ? (borderBox.GetWidth()
-            - (ab.width * 4)) : (borderBox.GetHeight() - (ab.width * 4)));
+          float clipHeight = (((rotation == 90) || (rotation == 270)) ? (borderBox.Width
+            - (ab.width * 4)) : (borderBox.Height - (ab.width * 4)));
           this.ExtractFontDetails(annotation);
           if ((base.Document != default!)) {
             global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-              = base.Document.GetDocumentCatalog().GetAcroForm();
+              = base.Document.DocumentCatalog.AcroForm;
             if ((acroForm != default!)) {
               global::DripSharp.PdfCarton.PdModel.PDResources defaultResources
-                = acroForm.GetDefaultResources();
+                = acroForm.DefaultResources;
               if ((defaultResources != default!)) {
                 global::DripSharp.PdfCarton.PdModel.Font.PDFont defaultResourcesFont
                   = defaultResources.GetFont(this.fontName);
@@ -185,45 +185,45 @@ public class PDFreeTextAppearanceHandler
             }
           }
           if ((font! == default!)) {
-            font = this.GetDefaultFont();
+            font = this.DefaultFont;
           }
           float yDelta = 0.7896F;
           switch (rotation) {
             case var __case_266_22_0 when __case_266_22_0 == 180:
-              xOffset = (-(borderBox.GetUpperRightX()) + (ab.width * 2));
-              yOffset = ((-(borderBox.GetLowerLeftY()) - (ab.width * 2)) - (yDelta
+              xOffset = (-(borderBox.UpperRightX) + (ab.width * 2));
+              yOffset = ((-(borderBox.LowerLeftY) - (ab.width * 2)) - (yDelta
                 * this.fontSize));
-              clipY = (-(borderBox.GetUpperRightY()) + (ab.width * 2));
+              clipY = (-(borderBox.UpperRightY) + (ab.width * 2));
               break;
             case var __case_271_22_0 when __case_271_22_0 == 90:
-              xOffset = (borderBox.GetLowerLeftY() + (ab.width * 2));
-              yOffset = ((-(borderBox.GetLowerLeftX()) - (ab.width * 2)) - (yDelta
+              xOffset = (borderBox.LowerLeftY + (ab.width * 2));
+              yOffset = ((-(borderBox.LowerLeftX) - (ab.width * 2)) - (yDelta
                 * this.fontSize));
-              clipY = (-(borderBox.GetUpperRightX()) + (ab.width * 2));
+              clipY = (-(borderBox.UpperRightX) + (ab.width * 2));
               break;
             case var __case_276_22_0 when __case_276_22_0 == 270:
-              xOffset = (-(borderBox.GetUpperRightY()) + (ab.width * 2));
-              yOffset = ((borderBox.GetUpperRightX() - (ab.width * 2)) - (yDelta * this.fontSize));
-              clipY = (borderBox.GetLowerLeftX() + (ab.width * 2));
+              xOffset = (-(borderBox.UpperRightY) + (ab.width * 2));
+              yOffset = ((borderBox.UpperRightX - (ab.width * 2)) - (yDelta * this.fontSize));
+              clipY = (borderBox.LowerLeftX + (ab.width * 2));
               break;
             case var __case_281_22_0 when __case_281_22_0 == 0:
             default:
-              xOffset = (borderBox.GetLowerLeftX() + (ab.width * 2));
-              yOffset = ((borderBox.GetUpperRightY() - (ab.width * 2)) - (yDelta * this.fontSize));
-              clipY = (borderBox.GetLowerLeftY() + (ab.width * 2));
+              xOffset = (borderBox.LowerLeftX + (ab.width * 2));
+              yOffset = ((borderBox.UpperRightY - (ab.width * 2)) - (yDelta * this.fontSize));
+              clipY = (borderBox.LowerLeftY + (ab.width * 2));
               break;
           }
           cs.AddRect(xOffset, clipY, clipWidth, clipHeight);
           cs.Clip();
-          string annotationContents = annotation.GetContents();
+          string annotationContents = annotation.Contents;
           if ((annotationContents != default!)) {
             cs.BeginText();
             cs.SetFont(font!, this.fontSize);
-            cs.SetNonStrokingColor(textColor.GetComponents());
+            cs.SetNonStrokingColor(textColor.Components);
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.AppearanceStyle appearanceStyle
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.AppearanceStyle();
-            appearanceStyle.SetFont(font!);
-            appearanceStyle.SetFontSize(this.fontSize);
+            appearanceStyle.Font = font!;
+            appearanceStyle.FontSize = this.fontSize;
             global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainTextFormatter formatter
               = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainTextFormatter.Builder(cs).Style(appearanceStyle).Text(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Layout.PlainText(annotationContents)).Width((width
               - (ab.width * 4))).WrapLines(true).InitialOffset(xOffset, yOffset).Build();
@@ -236,7 +236,7 @@ public class PDFreeTextAppearanceHandler
             }
           }
           if ((pathsArray.Length > 0)) {
-            global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.GetRectangle();
+            global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.Rectangle;
             float minX = float.MaxValue;
             float minY = float.MaxValue;
             float maxX = float.Epsilon;
@@ -251,16 +251,16 @@ public class PDFreeTextAppearanceHandler
               maxX = global::System.Math.Max(maxX, x__340_27);
               maxY = global::System.Math.Max(maxY, y__341_27);
             }
-            rect.SetLowerLeftX(global::System.Math.Min((minX - (ab.width * 10)),
-              rect.GetLowerLeftX()));
-            rect.SetLowerLeftY(global::System.Math.Min((minY - (ab.width * 10)),
-              rect.GetLowerLeftY()));
-            rect.SetUpperRightX(global::System.Math.Max((maxX + (ab.width * 10)),
-              rect.GetUpperRightX()));
-            rect.SetUpperRightY(global::System.Math.Max((maxY + (ab.width * 10)),
-              rect.GetUpperRightY()));
-            annotation.SetRectangle(rect);
-            annotation.GetNormalAppearanceStream().SetBBox(this.GetRectangle());
+            rect.LowerLeftX = global::System.Math.Min((minX - (ab.width * 10)),
+              rect.LowerLeftX);
+            rect.LowerLeftY = global::System.Math.Min((minY - (ab.width * 10)),
+              rect.LowerLeftY);
+            rect.UpperRightX = global::System.Math.Max((maxX + (ab.width * 10)),
+              rect.UpperRightX);
+            rect.UpperRightY = global::System.Math.Max((maxY + (ab.width * 10)),
+              rect.UpperRightY);
+            annotation.Rectangle = rect;
+            annotation.GetNormalAppearanceStream().BBox = this.Rectangle;
           }
         } catch (global::System.Exception __dripsharpCaught_90_40_0) {
           __dripsharpPrimary_90_40_0 = __dripsharpCaught_90_40_0;
@@ -279,7 +279,7 @@ public class PDFreeTextAppearanceHandler
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor strokingColor
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[] { 0 },
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
-    string defaultAppearance = annotation.GetDefaultAppearance();
+    string defaultAppearance = annotation.DefaultAppearance;
     if ((defaultAppearance == default!)) {
       return strokingColor;
     }
@@ -296,7 +296,7 @@ public class PDFreeTextAppearanceHandler
         if ((token is global::DripSharp.PdfCarton.ContentStream.Operators.Operator)) {
           global::DripSharp.PdfCarton.ContentStream.Operators.Operator op
             = (global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(token!);
-          string name = op.GetName();
+          string name = op.Name;
           if (((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingGray,
             name)
             || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingRgb,
@@ -312,7 +312,7 @@ public class PDFreeTextAppearanceHandler
         }
       }
       if ((graphicOp! != default!)) {
-        switch (graphicOp!.GetName()) {
+        switch (graphicOp!.Name) {
           case var __case_412_26_0 when global::System.Object.Equals(__case_412_26_0,
               global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingGray):
             strokingColor = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(colors!,
@@ -341,12 +341,12 @@ public class PDFreeTextAppearanceHandler
   }
 
   private void ExtractFontDetails(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationFreeText annotation) {
-    string defaultAppearance = annotation.GetDefaultAppearance();
+    string defaultAppearance = annotation.DefaultAppearance;
     if (((defaultAppearance == default!) && (base.Document != default!))) {
       global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm pdAcroForm
-        = base.Document.GetDocumentCatalog().GetAcroForm();
+        = base.Document.DocumentCatalog.AcroForm;
       if ((pdAcroForm != default!)) {
-        defaultAppearance = pdAcroForm.GetDefaultAppearance();
+        defaultAppearance = pdAcroForm.DefaultAppearance;
       }
     }
     if ((defaultAppearance == default!)) {
@@ -365,7 +365,7 @@ public class PDFreeTextAppearanceHandler
         if ((token is global::DripSharp.PdfCarton.ContentStream.Operators.Operator)) {
           global::DripSharp.PdfCarton.ContentStream.Operators.Operator op
             = (global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(token!);
-          string name = op.GetName();
+          string name = op.Name;
           if (global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetFontAndSize,
             name)) {
             fontArguments = arguments;

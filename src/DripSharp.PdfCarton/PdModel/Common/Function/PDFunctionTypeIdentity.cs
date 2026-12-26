@@ -15,17 +15,17 @@ public class PDFunctionTypeIdentity
 
   }
 
-  public override int GetFunctionType() {
-    throw new global::System.NotSupportedException();
+  public override int FunctionType {
+    get {
+      throw new global::System.NotSupportedException();
+    }
   }
 
   public override float[] Eval(float[] input) {
     return input;
   }
 
-  protected internal override global::DripSharp.PdfCarton.Cos.COSArray GetRangeValues() {
-    return default!;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSArray RangeValues => default!;
 
   public override string ToString() {
     return "FunctionTypeIdentity";

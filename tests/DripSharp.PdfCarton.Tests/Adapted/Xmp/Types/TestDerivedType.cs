@@ -54,10 +54,10 @@ public class TestDerivedType {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       global::DripSharp.PdfCarton.Xmp.Types.TestDerivedType.Name),
       global::DripSharp.PdfCarton.Xmp.Types.TestDerivedType.Value);
-    global::DripSharp.Testing.JavaAssertions.Null(element.GetNamespace(), null);
-    global::DripSharp.Testing.JavaAssertions.True((element.GetValue() is string), null);
+    global::DripSharp.Testing.JavaAssertions.Null(element.Namespace, null);
+    global::DripSharp.Testing.JavaAssertions.True((element.Value is string), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Xmp.Types.TestDerivedType.Value,
-      element.GetValue(), null);
+      element.Value, null);
   }
 
   public static global::System.Collections.Generic.IEnumerable<object[]> __Data_a6844f8ada0a8b25() {

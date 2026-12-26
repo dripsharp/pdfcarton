@@ -12,19 +12,19 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "exif")]
 public class FlashType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Boolean", "Simple")]
-  public const string Fired = "Fired";
+  public const string FiredKey = "Fired";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Boolean", "Simple")]
-  public const string Function = "Function";
+  public const string FunctionKey = "Function";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Boolean", "Simple")]
-  public const string RedEyeMode = "RedEyeMode";
+  public const string RedEyeModeKey = "RedEyeMode";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Mode = "Mode";
+  public const string ModeKey = "Mode";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Return = "Return";
+  public const string ReturnKey = "Return";
 
   public FlashType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 

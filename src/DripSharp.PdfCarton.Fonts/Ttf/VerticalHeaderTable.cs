@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class VerticalHeaderTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "vhea";
+  public const string TableTag = "vhea";
 
   private float version = default;
 
@@ -68,76 +68,42 @@ public class VerticalHeaderTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTabl
     this.reserved4 = data.ReadSignedShort();
     this.metricDataFormat = data.ReadSignedShort();
     this.numberOfVMetrics = data.ReadUnsignedShort();
-    base.Initialized = true;
+    base.initialized = true;
   }
 
-  public virtual int GetAdvanceHeightMax() {
-    return this.advanceHeightMax;
-  }
+  public virtual int AdvanceHeightMax => this.advanceHeightMax;
 
-  public virtual short GetAscender() {
-    return this.ascender;
-  }
+  public virtual short Ascender => this.ascender;
 
-  public virtual short GetCaretSlopeRise() {
-    return this.caretSlopeRise;
-  }
+  public virtual short CaretSlopeRise => this.caretSlopeRise;
 
-  public virtual short GetCaretSlopeRun() {
-    return this.caretSlopeRun;
-  }
+  public virtual short CaretSlopeRun => this.caretSlopeRun;
 
-  public virtual short GetCaretOffset() {
-    return this.caretOffset;
-  }
+  public virtual short CaretOffset => this.caretOffset;
 
-  public virtual short GetDescender() {
-    return this.descender;
-  }
+  public virtual short Descender => this.descender;
 
-  public virtual short GetLineGap() {
-    return this.lineGap;
-  }
+  public virtual short LineGap => this.lineGap;
 
-  public virtual short GetMetricDataFormat() {
-    return this.metricDataFormat;
-  }
+  public virtual short MetricDataFormat => this.metricDataFormat;
 
-  public virtual short GetMinTopSideBearing() {
-    return this.minTopSideBearing;
-  }
+  public virtual short MinTopSideBearing => this.minTopSideBearing;
 
-  public virtual short GetMinBottomSideBearing() {
-    return this.minBottomSideBearing;
-  }
+  public virtual short MinBottomSideBearing => this.minBottomSideBearing;
 
-  public virtual int GetNumberOfVMetrics() {
-    return this.numberOfVMetrics;
-  }
+  public virtual int NumberOfVMetrics => this.numberOfVMetrics;
 
-  public virtual short GetReserved1() {
-    return this.reserved1;
-  }
+  public virtual short Reserved1 => this.reserved1;
 
-  public virtual short GetReserved2() {
-    return this.reserved2;
-  }
+  public virtual short Reserved2 => this.reserved2;
 
-  public virtual short GetReserved3() {
-    return this.reserved3;
-  }
+  public virtual short Reserved3 => this.reserved3;
 
-  public virtual short GetReserved4() {
-    return this.reserved4;
-  }
+  public virtual short Reserved4 => this.reserved4;
 
-  public virtual float GetVersion() {
-    return this.version;
-  }
+  public virtual float Version => this.version;
 
-  public virtual short GetYMaxExtent() {
-    return this.yMaxExtent;
-  }
+  public virtual short YMaxExtent => this.yMaxExtent;
 
   static VerticalHeaderTable() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable).TypeHandle);

@@ -20,7 +20,7 @@ internal class AnnotationBorder {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder();
     if ((borderStyle == default!)) {
-      global::DripSharp.PdfCarton.Cos.COSArray border = annotation.GetBorder();
+      global::DripSharp.PdfCarton.Cos.COSArray border = annotation.Border;
       if ((border.Size() >= 3)) {
         global::DripSharp.PdfCarton.Cos.COSBase @base = border.GetObject(2);
         if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
@@ -34,11 +34,11 @@ internal class AnnotationBorder {
         }
       }
     } else {
-      ab.width = borderStyle.GetWidth();
-      string style = borderStyle.GetStyle();
+      ab.width = borderStyle.Width;
+      string style = borderStyle.Style;
       if (global::DripSharp.Runtime.JavaCompat.Equals(style,
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary.StyleDashed)) {
-        ab.dashArray = borderStyle.GetDashStyle().GetDashArray();
+        ab.dashArray = borderStyle.DashStyle.DashArray;
       }
       if (global::DripSharp.Runtime.JavaCompat.Equals(style,
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary.StyleUnderline)) {

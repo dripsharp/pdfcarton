@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Measurement;
 
 public class PDNumberFormatDictionary : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
-  public const string Type = "NumberFormat";
+  public const string TypeValue = "NumberFormat";
 
   public const string LabelSuffixToValue = "S";
 
@@ -28,123 +28,92 @@ public class PDNumberFormatDictionary : global::DripSharp.PdfCarton.PdModel.Comm
   public PDNumberFormatDictionary() {
     this.numberFormatDictionary = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     this.numberFormatDictionary.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.Type);
+      global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.TypeValue);
   }
 
   public PDNumberFormatDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
     this.numberFormatDictionary = dictionary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.numberFormatDictionary;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.numberFormatDictionary;
+
+  public virtual string Type => global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.TypeValue;
+
+  public virtual string Units {
+    get => this.COSObject.GetString("U");
+    set => this.COSObject.SetString("U", value);
   }
 
-  public new virtual string GetType() {
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.Type;
+  public virtual float ConversionFactor {
+    get => this.COSObject.GetFloat("C");
+    set => this.COSObject.SetFloat("C", value);
   }
 
-  public virtual string GetUnits() {
-    return this.GetCOSObject().GetString("U");
-  }
-
-  public virtual void SetUnits(string units) {
-    this.GetCOSObject().SetString("U", units);
-  }
-
-  public virtual float GetConversionFactor() {
-    return this.GetCOSObject().GetFloat("C");
-  }
-
-  public virtual void SetConversionFactor(float conversionFactor) {
-    this.GetCOSObject().SetFloat("C", conversionFactor);
-  }
-
-  public virtual string GetFractionalDisplay() {
-    return this.GetCOSObject().GetString("F",
-      global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.FractionalDisplayDecimal);
-  }
-
-  public virtual void SetFractionalDisplay(string fractionalDisplay) {
-    if ((((((fractionalDisplay == default!)
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.FractionalDisplayDecimal,
-      fractionalDisplay))
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.FractionalDisplayFraction,
-      fractionalDisplay))
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.FractionalDisplayRound,
-      fractionalDisplay))
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.FractionalDisplayTruncate,
-      fractionalDisplay))) {
-      this.GetCOSObject().SetString("F", fractionalDisplay);
-    } else {
-      throw new global::System.ArgumentException("Value must be \"D\", \"F\", \"R\", or \"T\", (or null).");
+  public virtual string FractionalDisplay {
+    get => this.COSObject.GetString("F",
+        global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.FractionalDisplayDecimal);
+    set {
+      if ((((((value == default!)
+        || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.FractionalDisplayDecimal,
+        value))
+        || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.FractionalDisplayFraction,
+        value))
+        || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.FractionalDisplayRound,
+        value))
+        || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.FractionalDisplayTruncate,
+        value))) {
+        this.COSObject.SetString("F", value);
+      } else {
+        throw new global::System.ArgumentException("Value must be \"D\", \"F\", \"R\", or \"T\", (or null).");
+      }
     }
   }
 
-  public virtual int GetDenominator() {
-    return this.GetCOSObject().GetInt("D");
+  public virtual int Denominator {
+    get => this.COSObject.GetInt("D");
+    set => this.COSObject.SetInt("D", value);
   }
 
-  public virtual void SetDenominator(int denominator) {
-    this.GetCOSObject().SetInt("D", denominator);
+  public virtual bool IsFD {
+    get => this.COSObject.GetBoolean("FD", false);
+    set => this.COSObject.SetBoolean("FD", value);
   }
 
-  public virtual bool IsFD() {
-    return this.GetCOSObject().GetBoolean("FD", false);
+  public virtual string ThousandsSeparator {
+    get => this.COSObject.GetString("RT", ",");
+    set => this.COSObject.SetString("RT", value);
   }
 
-  public virtual void SetFD(bool fd) {
-    this.GetCOSObject().SetBoolean("FD", fd);
+  public virtual string DecimalSeparator {
+    get => this.COSObject.GetString("RD", ".");
+    set => this.COSObject.SetString("RD", value);
   }
 
-  public virtual string GetThousandsSeparator() {
-    return this.GetCOSObject().GetString("RT", ",");
+  public virtual string LabelPrefixString {
+    get => this.COSObject.GetString("PS", " ");
+    set => this.COSObject.SetString("PS", value);
   }
 
-  public virtual void SetThousandsSeparator(string thousandsSeparator) {
-    this.GetCOSObject().SetString("RT", thousandsSeparator);
+  public virtual string LabelSuffixString {
+    get => this.COSObject.GetString("SS", " ");
+    set => this.COSObject.SetString("SS", value);
   }
 
-  public virtual string GetDecimalSeparator() {
-    return this.GetCOSObject().GetString("RD", ".");
-  }
-
-  public virtual void SetDecimalSeparator(string decimalSeparator) {
-    this.GetCOSObject().SetString("RD", decimalSeparator);
-  }
-
-  public virtual string GetLabelPrefixString() {
-    return this.GetCOSObject().GetString("PS", " ");
-  }
-
-  public virtual void SetLabelPrefixString(string labelPrefixString) {
-    this.GetCOSObject().SetString("PS", labelPrefixString);
-  }
-
-  public virtual string GetLabelSuffixString() {
-    return this.GetCOSObject().GetString("SS", " ");
-  }
-
-  public virtual void SetLabelSuffixString(string labelSuffixString) {
-    this.GetCOSObject().SetString("SS", labelSuffixString);
-  }
-
-  public virtual string GetLabelPositionToValue() {
-    return this.GetCOSObject().GetString("O",
-      global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.LabelSuffixToValue);
-  }
-
-  public virtual void SetLabelPositionToValue(string labelPositionToValue) {
-    if ((((labelPositionToValue == default!)
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.LabelPrefixToValue,
-      labelPositionToValue))
-      || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.LabelSuffixToValue,
-      labelPositionToValue))) {
-      this.GetCOSObject().SetString("O", labelPositionToValue);
-    } else {
-      throw new global::System.ArgumentException("Value must be \"S\", or \"P\" (or null).");
+  public virtual string LabelPositionToValue {
+    get => this.COSObject.GetString("O",
+        global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.LabelSuffixToValue);
+    set {
+      if ((((value == default!)
+        || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.LabelPrefixToValue,
+        value))
+        || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary.LabelSuffixToValue,
+        value))) {
+        this.COSObject.SetString("O", value);
+      } else {
+        throw new global::System.ArgumentException("Value must be \"S\", or \"P\" (or null).");
+      }
     }
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

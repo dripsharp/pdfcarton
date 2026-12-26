@@ -24,36 +24,36 @@ public class PDCaretAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCaret annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCaret)(this.GetAnnotation()!);
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationCaret)(this.Annotation!);
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream contentStream
           = this.GetNormalAppearanceAsContentStream();
         global::System.Exception __dripsharpPrimary_54_40_0 = null!;
         try {
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = this.GetColor();
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = this.Color;
           contentStream.SetStrokingColor(color);
           contentStream.SetNonStrokingColor(color);
-          this.SetOpacity(contentStream, annotation.GetConstantOpacity());
-          global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.GetRectangle();
-          float rectWidth = rect.GetWidth();
-          float rectHeight = rect.GetHeight();
+          this.SetOpacity(contentStream, annotation.ConstantOpacity);
+          global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = this.Rectangle;
+          float rectWidth = rect.Width;
+          float rectHeight = rect.Height;
           global::DripSharp.PdfCarton.PdModel.Common.PDRectangle bbox
             = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(rectWidth, rectHeight);
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream pdAppearanceStream
             = annotation.GetNormalAppearanceStream();
-          if (!(annotation.GetCOSObject().ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Rd))) {
+          if (!(annotation.COSObject.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Rd))) {
             float rd = global::System.Math.Min(((float)rectHeight / 10), (float)(5));
             annotation.SetRectDifferences(rd);
             bbox = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(-rd, -rd, (rectWidth
               + (2 * rd)), (rectHeight + (2 * rd)));
-            global::DripSharp.PdfCarton.Util.Matrix matrix = pdAppearanceStream.GetMatrix();
+            global::DripSharp.PdfCarton.Util.Matrix matrix = pdAppearanceStream.Matrix;
             pdAppearanceStream.SetMatrix(matrix.CreateAffineTransform());
             global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect2
-              = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((rect.GetLowerLeftX()
-              - rd), (rect.GetLowerLeftY() - rd), (rectWidth + (2 * rd)), (rectHeight + (2 * rd)));
-            annotation.SetRectangle(rect2);
+              = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((rect.LowerLeftX
+              - rd), (rect.LowerLeftY - rd), (rectWidth + (2 * rd)), (rectHeight + (2 * rd)));
+            annotation.Rectangle = rect2;
           }
-          pdAppearanceStream.SetBBox(bbox);
+          pdAppearanceStream.BBox = bbox;
           float halfX = ((float)rectWidth / 2);
           float halfY = ((float)rectHeight / 2);
           contentStream.MoveTo((float)(0), (float)(0));

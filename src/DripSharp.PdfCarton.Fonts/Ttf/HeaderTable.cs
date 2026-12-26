@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class HeaderTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "head";
+  public const string TableTag = "head";
 
   public const int MacStyleBold = 1;
 
@@ -56,9 +56,9 @@ public class HeaderTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
   internal override void ReadHeaders(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data,
     global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders outHeaders) {
-    data.Seek(unchecked((data.GetCurrentPosition() + 44)));
+    data.Seek(unchecked((data.CurrentPosition + 44)));
     this.macStyle = data.ReadUnsignedShort();
-    outHeaders.SetHeaderMacStyle((int?)(this.macStyle));
+    outHeaders.HeaderMacStyle = (int?)(this.macStyle);
   }
 
   internal override void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
@@ -80,143 +80,92 @@ public class HeaderTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
     this.fontDirectionHint = data.ReadSignedShort();
     this.indexToLocFormat = data.ReadSignedShort();
     this.glyphDataFormat = data.ReadSignedShort();
-    base.Initialized = true;
+    base.initialized = true;
   }
 
-  public virtual long GetCheckSumAdjustment() {
-    return this.checkSumAdjustment;
+  public virtual long CheckSumAdjustment {
+    get => this.checkSumAdjustment;
+    set => this.checkSumAdjustment = value;
   }
 
-  public virtual void SetCheckSumAdjustment(long checkSumAdjustmentValue) {
-    this.checkSumAdjustment = checkSumAdjustmentValue;
+  public virtual global::System.DateTimeOffset? Created {
+    get => this.created;
+    set => this.created = value;
   }
 
-  public virtual global::System.DateTimeOffset? GetCreated() {
-    return this.created;
+  public virtual int Flags {
+    get => this.flags;
+    set => this.flags = value;
   }
 
-  public virtual void SetCreated(global::System.DateTimeOffset? createdValue) {
-    this.created = createdValue;
+  public virtual short FontDirectionHint {
+    get => this.fontDirectionHint;
+    set => this.fontDirectionHint = value;
   }
 
-  public virtual int GetFlags() {
-    return this.flags;
+  public virtual float FontRevision {
+    get => this.fontRevision;
+    set => this.fontRevision = value;
   }
 
-  public virtual void SetFlags(int flagsValue) {
-    this.flags = flagsValue;
+  public virtual short GlyphDataFormat {
+    get => this.glyphDataFormat;
+    set => this.glyphDataFormat = value;
   }
 
-  public virtual short GetFontDirectionHint() {
-    return this.fontDirectionHint;
+  public virtual short IndexToLocFormat {
+    get => this.indexToLocFormat;
+    set => this.indexToLocFormat = value;
   }
 
-  public virtual void SetFontDirectionHint(short fontDirectionHintValue) {
-    this.fontDirectionHint = fontDirectionHintValue;
+  public virtual int LowestRecPPEM {
+    get => this.lowestRecPPEM;
+    set => this.lowestRecPPEM = value;
   }
 
-  public virtual float GetFontRevision() {
-    return this.fontRevision;
+  public virtual int MacStyle {
+    get => this.macStyle;
+    set => this.macStyle = value;
   }
 
-  public virtual void SetFontRevision(float fontRevisionValue) {
-    this.fontRevision = fontRevisionValue;
+  public virtual long MagicNumber {
+    get => this.magicNumber;
+    set => this.magicNumber = value;
   }
 
-  public virtual short GetGlyphDataFormat() {
-    return this.glyphDataFormat;
+  public virtual global::System.DateTimeOffset? Modified {
+    get => this.modified;
+    set => this.modified = value;
   }
 
-  public virtual void SetGlyphDataFormat(short glyphDataFormatValue) {
-    this.glyphDataFormat = glyphDataFormatValue;
+  public virtual int UnitsPerEm {
+    get => this.unitsPerEm;
+    set => this.unitsPerEm = value;
   }
 
-  public virtual short GetIndexToLocFormat() {
-    return this.indexToLocFormat;
+  public virtual float Version {
+    get => this.version;
+    set => this.version = value;
   }
 
-  public virtual void SetIndexToLocFormat(short indexToLocFormatValue) {
-    this.indexToLocFormat = indexToLocFormatValue;
+  public virtual short XMax {
+    get => this.xMax;
+    set => this.xMax = value;
   }
 
-  public virtual int GetLowestRecPPEM() {
-    return this.lowestRecPPEM;
+  public virtual short XMin {
+    get => this.xMin;
+    set => this.xMin = value;
   }
 
-  public virtual void SetLowestRecPPEM(int lowestRecPPEMValue) {
-    this.lowestRecPPEM = lowestRecPPEMValue;
+  public virtual short YMax {
+    get => this.yMax;
+    set => this.yMax = value;
   }
 
-  public virtual int GetMacStyle() {
-    return this.macStyle;
-  }
-
-  public virtual void SetMacStyle(int macStyleValue) {
-    this.macStyle = macStyleValue;
-  }
-
-  public virtual long GetMagicNumber() {
-    return this.magicNumber;
-  }
-
-  public virtual void SetMagicNumber(long magicNumberValue) {
-    this.magicNumber = magicNumberValue;
-  }
-
-  public virtual global::System.DateTimeOffset? GetModified() {
-    return this.modified;
-  }
-
-  public virtual void SetModified(global::System.DateTimeOffset? modifiedValue) {
-    this.modified = modifiedValue;
-  }
-
-  public virtual int GetUnitsPerEm() {
-    return this.unitsPerEm;
-  }
-
-  public virtual void SetUnitsPerEm(int unitsPerEmValue) {
-    this.unitsPerEm = unitsPerEmValue;
-  }
-
-  public virtual float GetVersion() {
-    return this.version;
-  }
-
-  public virtual void SetVersion(float versionValue) {
-    this.version = versionValue;
-  }
-
-  public virtual short GetXMax() {
-    return this.xMax;
-  }
-
-  public virtual void SetXMax(short maxValue) {
-    this.xMax = maxValue;
-  }
-
-  public virtual short GetXMin() {
-    return this.xMin;
-  }
-
-  public virtual void SetXMin(short minValue) {
-    this.xMin = minValue;
-  }
-
-  public virtual short GetYMax() {
-    return this.yMax;
-  }
-
-  public virtual void SetYMax(short maxValue) {
-    this.yMax = maxValue;
-  }
-
-  public virtual short GetYMin() {
-    return this.yMin;
-  }
-
-  public virtual void SetYMin(short minValue) {
-    this.yMin = minValue;
+  public virtual short YMin {
+    get => this.yMin;
+    set => this.yMin = value;
   }
 
   static HeaderTable() {

@@ -19,10 +19,7 @@ public class FDFPageInfo : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
     this.pageInfo = p;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.pageInfo;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.pageInfo;
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

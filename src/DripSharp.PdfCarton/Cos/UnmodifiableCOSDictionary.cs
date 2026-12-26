@@ -15,8 +15,10 @@ internal sealed class UnmodifiableCOSDictionary : global::DripSharp.PdfCarton.Co
       global::DripSharp.PdfCarton.Cos.COSBase>(dict.Items));
   }
 
-  public override void SetNeedToBeUpdated(bool flag) {
-    throw new global::System.NotSupportedException();
+  public override bool IsNeedToBeUpdated {
+    set {
+      throw new global::System.NotSupportedException();
+    }
   }
 
   static UnmodifiableCOSDictionary() {

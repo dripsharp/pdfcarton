@@ -35,12 +35,12 @@ public class InstructionSequence {
   public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.PageBudget.Check();
-    global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+    global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
     foreach (object o in this.instructions) {
       if ((o is string)) {
         string name = (string)(o!);
         global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator cmd
-          = context.GetOperators().GetOperator(name);
+          = context.Operators.GetOperator(name);
         if ((cmd != default!)) {
           cmd.Execute(context);
         } else {

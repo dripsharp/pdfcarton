@@ -30,11 +30,12 @@ public abstract class PDFileSpecification
     return retval!;
   }
 
-  public abstract string GetFile();
+  public abstract string File {
+    get;
+    set;
+  }
 
-  public abstract void SetFile(string file);
-
-  public abstract global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject();
+  public abstract global::DripSharp.PdfCarton.Cos.COSBase COSObject { get; }
 
   public PDFileSpecification() {}
 }

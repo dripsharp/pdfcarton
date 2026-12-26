@@ -9,12 +9,9 @@
 namespace DripSharp.PdfCarton.PdModel.Graphics.Blend;
 
 public class BlendMode {
-  public interface BlendChannelFunction {
-    public float BlendChannel(float src, float dest);
-  }
 
   public sealed class __BlendChannelFunctionFunctionalAdapter
-  : global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction {
+  : global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction {
     private readonly global::System.Func<float, float, float> implementation;
 
     public __BlendChannelFunctionFunctionalAdapter(global::System.Func<float, float,
@@ -27,12 +24,8 @@ public class BlendMode {
     }
   }
 
-  public interface BlendFunction {
-    public void Blend(float[] src, float[] dest, float[] result);
-  }
-
   public sealed class __BlendFunctionFunctionalAdapter
-  : global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction {
+  : global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction {
     private readonly global::System.Action<float[], float[], float[]> implementation;
 
     public __BlendFunctionFunctionalAdapter(global::System.Action<float[], float[],
@@ -45,37 +38,37 @@ public class BlendMode {
     }
   }
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fNormal;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fNormal;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fMultiply;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fMultiply;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fScreen;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fScreen;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fOverlay;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fOverlay;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fDarken;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fDarken;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fLighten;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fLighten;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fColorDodge;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fColorDodge;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fColorBurn;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fColorBurn;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fHardLight;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fHardLight;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fSoftLight;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fSoftLight;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fDifference;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fDifference;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction fExclusion;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fExclusion;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction fHue;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction fHue;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction fSaturation;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction fSaturation;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction fColor;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction fColor;
 
-  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction fLuminosity;
+  private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction fLuminosity;
 
   public static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode Normal;
 
@@ -171,38 +164,30 @@ public class BlendMode {
 
   private readonly global::DripSharp.PdfCarton.Cos.COSName name = null!;
 
-  private readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction blendChannel
+  private readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction blendChannel
     = null!;
 
-  private readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction blend
+  private readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction blend
     = null!;
 
   private readonly bool isSeparable = default;
 
   private BlendMode(global::DripSharp.PdfCarton.Cos.COSName name,
-    global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction blendChannel,
-    global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction blend) {
+    global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction blendChannel,
+    global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction blend) {
     this.name = name;
     this.blendChannel = blendChannel;
     this.blend = blend;
     this.isSeparable = (blendChannel != default!);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSName GetCOSName() {
-    return this.name;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSName COSName => this.name;
 
-  public virtual bool IsSeparableBlendMode() {
-    return this.isSeparable;
-  }
+  public virtual bool IsSeparableBlendMode => this.isSeparable;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction GetBlendChannelFunction() {
-    return this.blendChannel;
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction BlendChannelFunction => this.blendChannel;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction GetBlendFunction() {
-    return this.blend;
-  }
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction BlendFunction => this.blend;
 
   public static global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode GetInstance(global::DripSharp.PdfCarton.Cos.COSBase cosBlendMode) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode result = default!;
@@ -337,7 +322,7 @@ public class BlendMode {
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("BlendMode{name=",
-      this.name.GetName()), ", isSeparable="), this.isSeparable), '}');
+      this.name.Value), ", isSeparable="), this.isSeparable), '}');
   }
 
   static BlendMode() {
@@ -420,68 +405,75 @@ public class BlendMode {
     Normal
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Normal,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fNormal,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     Compatible = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal;
     Multiply
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Multiply,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fMultiply,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     Screen
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Screen,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fScreen,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     Overlay
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Overlay,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fOverlay,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     Darken
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Darken,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fDarken,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     Lighten
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Lighten,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fLighten,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     ColorDodge
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.ColorDodge,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fColorDodge,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     ColorBurn
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.ColorBurn,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fColorBurn,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     HardLight
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.HardLight,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fHardLight,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     SoftLight
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.SoftLight,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fSoftLight,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     Difference
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Difference,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fDifference,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     Exclusion
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Exclusion,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fExclusion,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendFunction)default!);
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction)default!);
     Hue
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Hue,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction)default!,
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction)default!,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fHue);
     Saturation
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Saturation,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction)default!,
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction)default!,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fSaturation);
     Color
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Color,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction)default!,
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction)default!,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fColor);
     Luminosity
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Luminosity,
-      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.BlendChannelFunction)default!,
+      (global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction)default!,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fLuminosity);
     BLEND_MODES = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.CreateBlendModeMap();
   }
+}
+
+public interface BlendFunction {
+  public void Blend(float[] src, float[] dest, float[] result);
+}
+public interface BlendChannelFunction {
+  public float BlendChannel(float src, float dest);
 }

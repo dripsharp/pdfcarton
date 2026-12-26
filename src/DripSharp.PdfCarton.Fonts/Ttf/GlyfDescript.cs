@@ -31,13 +31,9 @@ public abstract class GlyfDescript : global::DripSharp.PdfCarton.Fonts.Ttf.Glyph
 
   public virtual void Resolve() {}
 
-  public virtual int GetContourCount() {
-    return this.contourCount;
-  }
+  public virtual int ContourCount => this.contourCount;
 
-  public virtual int[] GetInstructions() {
-    return this.instructions;
-  }
+  public virtual int[] Instructions => this.instructions;
 
   internal virtual void ReadInstructions(global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream bais,
     int count) {
@@ -48,11 +44,11 @@ public abstract class GlyfDescript : global::DripSharp.PdfCarton.Fonts.Ttf.Glyph
 
   public abstract byte GetFlags(int i);
 
-  public abstract int GetPointCount();
+  public abstract int PointCount { get; }
 
   public abstract short GetXCoordinate(int i);
 
   public abstract short GetYCoordinate(int i);
 
-  public abstract bool IsComposite();
+  public abstract bool IsComposite { get; }
 }

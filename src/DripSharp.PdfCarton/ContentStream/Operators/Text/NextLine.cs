@@ -19,16 +19,14 @@ public class NextLine : global::DripSharp.PdfCarton.ContentStream.Operators.Oper
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> args
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSBase>(2);
     global::DripSharp.Runtime.JavaCompat.Add(args, global::DripSharp.PdfCarton.Cos.COSFloat.Zero);
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     global::DripSharp.Runtime.JavaCompat.Add(args,
-      new global::DripSharp.PdfCarton.Cos.COSFloat(-(context.GetGraphicsState().GetTextState().GetLeading())));
+      new global::DripSharp.PdfCarton.Cos.COSFloat(-(context.GraphicsState.TextState.Leading)));
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.MoveText,
       args);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NextLine;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NextLine;
 
   static NextLine() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

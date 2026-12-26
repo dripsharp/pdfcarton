@@ -46,7 +46,7 @@ public class TestValidatePermitedMetadata {
       global::DripSharp.Runtime.JavaCompat.Concat("Schema not existing: ", @namespace)));
     global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema schema = factory.CreateXMPSchema(xmpmd,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", "aa"));
-    global::DripSharp.Testing.JavaAssertions.Equal(preferred, schema.GetPreferedPrefix(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(preferred, schema.PreferedPrefix, null);
     bool found = false;
     global::System.Type clz = ((object)(schema)).GetType();
     foreach (global::System.Reflection.FieldInfo dfield in clz.GetFields(global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.Static | global::System.Reflection.BindingFlags.Public | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.DeclaredOnly)) {

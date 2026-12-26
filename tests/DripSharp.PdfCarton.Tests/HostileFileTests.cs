@@ -161,10 +161,10 @@ public sealed class HostileFileTests : IDisposable
         Within(Seconds, () =>
         {
             using var document = Load(Pdf("/MediaBox[0 0 9 9]/PieceInfo 4 0 R", "null", tree));
-            var catalog = document.GetDocumentCatalog();
-            catalog.GetCOSObject().SetItem(COSName.PageLabels,
-                document.GetPage(0).GetCOSObject().GetDictionaryObject(COSName.GetPDFName("PieceInfo")));
-            Assert.Equal(["1"], catalog.GetPageLabels().GetLabelsByPageIndices());
+            var catalog = document.DocumentCatalog;
+            catalog.COSObject.SetItem(COSName.PageLabels,
+                document.GetPage(0).COSObject.GetDictionaryObject(COSName.GetPDFName("PieceInfo")));
+            Assert.Equal(["1"], catalog.PageLabels.GetLabelsByPageIndices());
         });
     }
 
@@ -206,7 +206,7 @@ public sealed class HostileFileTests : IDisposable
             var merger = new PDFMergerUtility();
             merger.AddSource(new RandomAccessReadBuffer(pdf));
             merger.AddSource(new RandomAccessReadBuffer(pdf));
-            merger.SetDestinationStream(merged);
+            merger.DestinationStream = merged;
             merger.MergeDocuments(null!);
             Assert.InRange(merged.Length, 1, 100_000);
 

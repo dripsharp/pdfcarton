@@ -13,7 +13,7 @@ public class PDUserAttributeObject
   public const string OwnerUserProperties = "UserProperties";
 
   public PDUserAttributeObject() {
-    this.SetOwner(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserAttributeObject.OwnerUserProperties);
+    this.Owner = global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserAttributeObject.OwnerUserProperties;
   }
 
   public PDUserAttributeObject(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary)
@@ -23,7 +23,7 @@ public class PDUserAttributeObject
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserProperty> GetOwnerUserProperties() {
     global::DripSharp.PdfCarton.Cos.COSArray p
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.P);
+      = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.P);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserProperty> properties
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserProperty>(p.Size());
     for (int i = 0; (i < p.Size()); i++) {
@@ -39,12 +39,12 @@ public class PDUserAttributeObject
     foreach (global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserProperty userProperty in userProperties) {
       p.Add(userProperty);
     }
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.P, p);
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.P, p);
   }
 
   public virtual void AddUserProperty(global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserProperty userProperty) {
     global::DripSharp.PdfCarton.Cos.COSArray p
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.P);
+      = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.P);
     p.Add(userProperty);
     this.NotifyChanged();
   }
@@ -54,8 +54,8 @@ public class PDUserAttributeObject
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSArray p
-      = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.P);
-    if (p.Remove(userProperty.GetCOSObject())) {
+      = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.P);
+    if (p.Remove(userProperty.COSObject)) {
       this.NotifyChanged();
     }
   }

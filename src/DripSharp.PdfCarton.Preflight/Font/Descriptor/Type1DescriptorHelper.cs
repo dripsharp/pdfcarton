@@ -19,11 +19,11 @@ public class Type1DescriptorHelper
 
   protected internal override bool CheckMandatoryFields(global::DripSharp.PdfCarton.Cos.COSDictionary fDescriptor) {
     bool result = base.CheckMandatoryFields(fDescriptor);
-    if (global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.IsSubSet(base.FontDescriptor.GetFontName())) {
-      string charsetStr = base.FontDescriptor.GetCharSet();
+    if (global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.IsSubSet(base.FontDescriptor.FontName)) {
+      string charsetStr = base.FontDescriptor.CharSet;
       if (((charsetStr == default!) || (charsetStr.Length == 0))) {
         this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCharsetMissingForSubset,
-          global::DripSharp.Runtime.JavaCompat.Concat(base.FontDescriptor.GetFontName(),
+          global::DripSharp.Runtime.JavaCompat.Concat(base.FontDescriptor.FontName,
           ": The Charset entry is missing for the Type1 Subset")));
         result = false;
       }
@@ -32,13 +32,13 @@ public class Type1DescriptorHelper
   }
 
   public override global::DripSharp.PdfCarton.PdModel.Common.PDStream ExtractFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor) {
-    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff1 = fontDescriptor.GetFontFile();
-    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff3 = fontDescriptor.GetFontFile3();
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff1 = fontDescriptor.FontFile;
+    global::DripSharp.PdfCarton.PdModel.Common.PDStream ff3 = fontDescriptor.FontFile3;
     if ((ff1 != default!)) {
-      global::DripSharp.PdfCarton.Cos.COSStream stream = ff1.GetCOSObject();
+      global::DripSharp.PdfCarton.Cos.COSStream stream = ff1.COSObject;
       if ((stream == default!)) {
         this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsFontFilexInvalid,
-          global::DripSharp.Runtime.JavaCompat.Concat(fontDescriptor.GetFontName(),
+          global::DripSharp.Runtime.JavaCompat.Concat(fontDescriptor.FontName,
           ": The FontFile is missing")));
         this.FContainer.NotEmbedded();
         return default!;
@@ -48,7 +48,7 @@ public class Type1DescriptorHelper
       bool hasLength3 = (stream.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Length3) >= 0);
       if (!(((hasLength1 && hasLength2) && hasLength3))) {
         this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsFontFilexInvalid,
-          global::DripSharp.Runtime.JavaCompat.Concat(fontDescriptor.GetFontName(),
+          global::DripSharp.Runtime.JavaCompat.Concat(fontDescriptor.FontName,
           ": The FontFile is invalid")));
         return default!;
       }
@@ -60,9 +60,9 @@ public class Type1DescriptorHelper
 
   protected internal override void ProcessFontFile(global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDescriptor,
     global::DripSharp.PdfCarton.PdModel.Common.PDStream fontFile) {
-    if (base.Font.IsDamaged()) {
+    if (base.Font.IsDamaged) {
       this.FContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsType1Damaged,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The FontFile can't be read")));
     }
   }

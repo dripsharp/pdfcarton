@@ -30,7 +30,5 @@ public class GlyphDetail {
     }
   }
 
-  public virtual int GetCode() {
-    return this.code;
-  }
+  public virtual int Code => this.code;
 }

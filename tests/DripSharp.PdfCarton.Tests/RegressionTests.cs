@@ -83,7 +83,7 @@ public sealed class RegressionTests
         using var stream = new COSStream();
         stream.SetItem(COSName.Filter, filters);
 
-        Assert.Equal([COSName.AsciiHexDecode, COSName.FlateDecode], new PDStream(stream).GetFilters());
+        Assert.Equal([COSName.AsciiHexDecode, COSName.FlateDecode], new PDStream(stream).Filters);
     }
 
     [Theory]
@@ -256,7 +256,7 @@ public sealed class RegressionTests
         await Task.Run(() => document.Save(saved), cancellation).WaitAsync(TimeSpan.FromSeconds(30), cancellation);
 
         using var again = Loader.LoadPDF(saved.ToArray());
-        var node = again.GetDocumentCatalog().GetCOSObject().GetCOSDictionary(COSName.GetPDFName("Tree"));
+        var node = again.DocumentCatalog.COSObject.GetCOSDictionary(COSName.GetPDFName("Tree"));
         for (var level = 1; level <= levels; level++)
         {
             Assert.Equal(level, node.GetInt(COSName.GetPDFName("Level")));

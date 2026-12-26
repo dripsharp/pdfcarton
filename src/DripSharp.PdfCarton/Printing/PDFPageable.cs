@@ -59,28 +59,20 @@ public sealed class PDFPageable : global::DripSharp.PdfCarton.Printing.Book {
     this.showPageBorder = showPageBorder;
     this.dpi = dpi;
     this.center = center;
-    this.numberOfPages = document.GetNumberOfPages();
+    this.numberOfPages = document.NumberOfPages;
   }
 
-  public global::DripSharp.PdfCarton.Drawing.RenderingHints GetRenderingHints() {
-    return this.renderingHints;
+  public global::DripSharp.PdfCarton.Drawing.RenderingHints RenderingHints {
+    get => this.renderingHints;
+    set => this.renderingHints = value;
   }
 
-  public void SetRenderingHints(global::DripSharp.PdfCarton.Drawing.RenderingHints renderingHints) {
-    this.renderingHints = renderingHints;
+  public bool IsSubsamplingAllowed {
+    get => this.subsamplingAllowed;
+    set => this.subsamplingAllowed = value;
   }
 
-  public bool IsSubsamplingAllowed() {
-    return this.subsamplingAllowed;
-  }
-
-  public void SetSubsamplingAllowed(bool subsamplingAllowed) {
-    this.subsamplingAllowed = subsamplingAllowed;
-  }
-
-  public override int GetNumberOfPages() {
-    return this.numberOfPages;
-  }
+  public override int NumberOfPages => this.numberOfPages;
 
   public override global::DripSharp.PdfCarton.Printing.PageFormat GetPageFormat(int pageIndex) {
     global::DripSharp.PdfCarton.PdModel.PDPage page = this.document.GetPage(pageIndex);
@@ -90,33 +82,33 @@ public sealed class PDFPageable : global::DripSharp.PdfCarton.Printing.Book {
       = global::DripSharp.PdfCarton.Printing.PDFPrintable.GetRotatedCropBox(page);
     global::DripSharp.PdfCarton.Printing.Paper paper = new global::DripSharp.PdfCarton.Printing.Paper();
     bool isLandscape;
-    if ((mediaBox.GetWidth() > mediaBox.GetHeight())) {
-      paper.SetSize((double)(mediaBox.GetHeight()), (double)(mediaBox.GetWidth()));
-      paper.SetImageableArea((double)(cropBox.GetLowerLeftY()), (double)(cropBox.GetLowerLeftX()),
-        (double)(cropBox.GetHeight()), (double)(cropBox.GetWidth()));
+    if ((mediaBox.Width > mediaBox.Height)) {
+      paper.SetSize((double)(mediaBox.Height), (double)(mediaBox.Width));
+      paper.SetImageableArea((double)(cropBox.LowerLeftY), (double)(cropBox.LowerLeftX),
+        (double)(cropBox.Height), (double)(cropBox.Width));
       isLandscape = true;
     } else {
-      paper.SetSize((double)(mediaBox.GetWidth()), (double)(mediaBox.GetHeight()));
-      paper.SetImageableArea((double)(cropBox.GetLowerLeftX()), (double)(cropBox.GetLowerLeftY()),
-        (double)(cropBox.GetWidth()), (double)(cropBox.GetHeight()));
+      paper.SetSize((double)(mediaBox.Width), (double)(mediaBox.Height));
+      paper.SetImageableArea((double)(cropBox.LowerLeftX), (double)(cropBox.LowerLeftY),
+        (double)(cropBox.Width), (double)(cropBox.Height));
       isLandscape = false;
     }
     global::DripSharp.PdfCarton.Printing.PageFormat format
       = new global::DripSharp.PdfCarton.Printing.PageFormat();
-    format.SetPaper(paper);
+    format.Paper = paper;
     switch (global::DripSharp.Runtime.JavaCompat.EnumOrdinal(this.orientation)) {
       case 0:
-        format.SetOrientation((isLandscape ? global::DripSharp.PdfCarton.Printing.PageFormat.LANDSCAPE
-          : global::DripSharp.PdfCarton.Printing.PageFormat.PORTRAIT));
+        format.Orientation = (isLandscape ? global::DripSharp.PdfCarton.Printing.PageFormat.LANDSCAPE
+          : global::DripSharp.PdfCarton.Printing.PageFormat.PORTRAIT);
         break;
       case 1:
-        format.SetOrientation(global::DripSharp.PdfCarton.Printing.PageFormat.LANDSCAPE);
+        format.Orientation = global::DripSharp.PdfCarton.Printing.PageFormat.LANDSCAPE;
         break;
       case 3:
-        format.SetOrientation(global::DripSharp.PdfCarton.Printing.PageFormat.REVERSE_LANDSCAPE);
+        format.Orientation = global::DripSharp.PdfCarton.Printing.PageFormat.REVERSE_LANDSCAPE;
         break;
       case 2:
-        format.SetOrientation(global::DripSharp.PdfCarton.Printing.PageFormat.PORTRAIT);
+        format.Orientation = global::DripSharp.PdfCarton.Printing.PageFormat.PORTRAIT;
         break;
       default:
         break;
@@ -133,8 +125,8 @@ public sealed class PDFPageable : global::DripSharp.PdfCarton.Printing.Book {
       = new global::DripSharp.PdfCarton.Printing.PDFPrintable(this.document,
       global::DripSharp.PdfCarton.Printing.Scaling.ActualSize, this.showPageBorder, this.dpi,
       this.center);
-    printable.SetSubsamplingAllowed(this.subsamplingAllowed);
-    printable.SetRenderingHints(this.renderingHints);
+    printable.IsSubsamplingAllowed = this.subsamplingAllowed;
+    printable.RenderingHints = this.renderingHints;
     return printable;
   }
 }

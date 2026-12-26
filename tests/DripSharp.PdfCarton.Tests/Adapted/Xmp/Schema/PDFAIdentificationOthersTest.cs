@@ -14,35 +14,35 @@ public class PDFAIdentificationOthersTest {
     string amdId = "2005";
     string conformance = "B";
     pdfaid.SetPartValueWithInt((int)(versionId));
-    pdfaid.SetAmd(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", amdId));
-    pdfaid.SetConformance(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      conformance));
-    global::DripSharp.Testing.JavaAssertions.Equal(versionId, pdfaid.GetPart(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.GetAmendment(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(conformance, pdfaid.GetConformance(), null);
+    pdfaid.Amd = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox", amdId);
+    pdfaid.Conformance = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+      conformance);
+    global::DripSharp.Testing.JavaAssertions.Equal(versionId, pdfaid.Part, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.Amendment, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(conformance, pdfaid.Conformance, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat("",
-      versionId), pdfaid.GetPartProperty().GetStringValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.GetAmdProperty().GetStringValue(),
+      versionId), pdfaid.PartProperty.StringValue, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.AmdProperty.StringValue,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(conformance,
-      pdfaid.GetConformanceProperty().GetStringValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(pdfaid, metadata.GetPDFAIdentificationSchema(),
+      pdfaid.ConformanceProperty.StringValue, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(pdfaid, metadata.PDFAIdentificationSchema,
       null);
     global::DripSharp.Runtime.JavaByteArrayOutputStream bos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer().Serialize(metadata, bos, true);
     global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp
       = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser().Parse(bos.ToArray());
-    pdfaid = rxmp.GetPDFAIdentificationSchema();
-    global::DripSharp.Testing.JavaAssertions.Equal(versionId, pdfaid.GetPart(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.GetAmendment(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(conformance, pdfaid.GetConformance(), null);
+    pdfaid = rxmp.PDFAIdentificationSchema;
+    global::DripSharp.Testing.JavaAssertions.Equal(versionId, pdfaid.Part, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.Amendment, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(conformance, pdfaid.Conformance, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.Concat("",
-      versionId), pdfaid.GetPartProperty().GetStringValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.GetAmdProperty().GetStringValue(),
+      versionId), pdfaid.PartProperty.StringValue, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(amdId, pdfaid.AmdProperty.StringValue,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(conformance,
-      pdfaid.GetConformanceProperty().GetStringValue(), null);
+      pdfaid.ConformanceProperty.StringValue, null);
   }
 
   internal virtual void TestBadPDFAConformanceId() {
@@ -52,8 +52,8 @@ public class PDFAIdentificationOthersTest {
       = metadata.CreateAndAddPDFAIdentificationSchema();
     string conformance = "kiohiohiohiohio";
     global::DripSharp.Testing.JavaAssertions.Throws<global::DripSharp.PdfCarton.Xmp.Types.BadFieldValueException>(()
-      => pdfaid.SetConformance(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      conformance)), null);
+      => pdfaid.Conformance = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+      conformance), null);
   }
 
   internal virtual void TestBadVersionIdValueType() {

@@ -17,12 +17,10 @@ public class FillNonZeroRule
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> operands) {
-    this.GetGraphicsContext().FillPath(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_NON_ZERO);
+    this.GraphicsContext.FillPath(global::DripSharp.PdfCarton.Drawing.PathIterator.WIND_NON_ZERO);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.FillNonZero;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.FillNonZero;
 
   static FillNonZeroRule() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

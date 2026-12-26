@@ -12,316 +12,301 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "stRef")]
 public class ResourceRefType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URI", "Simple")]
-  public const string DocumentId = "documentID";
+  public const string DocumentIdKey = "documentID";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URI", "Simple")]
-  public const string FilePath = "filePath";
+  public const string FilePathKey = "filePath";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URI", "Simple")]
-  public const string InstanceId = "instanceID";
+  public const string InstanceIdKey = "instanceID";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
-  public const string LastModifyDate = "lastModifyDate";
+  public const string LastModifyDateKey = "lastModifyDate";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URI", "Simple")]
-  public const string ManageTo = "manageTo";
+  public const string ManageToKey = "manageTo";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("URI", "Simple")]
-  public const string ManageUi = "manageUI";
+  public const string ManageUiKey = "manageUI";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("AgentName", "Simple")]
-  public const string Manager = "manager";
+  public const string ManagerKey = "manager";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string ManagerVariant = "managerVariant";
+  public const string ManagerVariantKey = "managerVariant";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string PartMapping = "partMapping";
+  public const string PartMappingKey = "partMapping";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string RenditionParams = "renditionParams";
+  public const string RenditionParamsKey = "renditionParams";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string VersionId = "versionID";
+  public const string VersionIdKey = "versionID";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Choice", "Simple")]
-  public const string MaskMarkers = "maskMarkers";
+  public const string MaskMarkersKey = "maskMarkers";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("RenditionClass", "Simple")]
-  public const string RenditionClass = "renditionClass";
+  public const string RenditionClassKey = "renditionClass";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Part", "Simple")]
-  public const string FromPart = "fromPart";
+  public const string FromPartKey = "fromPart";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Part", "Simple")]
-  public const string ToPart = "toPart";
+  public const string ToPartKey = "toPart";
 
-  public const string AlternatePaths = "alternatePaths";
+  public const string AlternatePathsKey = "alternatePaths";
 
   public ResourceRefType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
-    this.AddNamespace(this.GetNamespace(), this.GetPreferedPrefix());
+    this.AddNamespace(this.Namespace, this.PreferedPrefix);
   }
 
-  public virtual string GetDocumentID() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.DocumentId,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string DocumentID {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.DocumentIdKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.DocumentIdKey, value);
   }
 
-  public virtual void SetDocumentID(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.DocumentId, value);
-  }
-
-  public virtual string GetFilePath() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.FilePath,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string FilePath {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.FilePathKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.FilePathKey, value);
   }
 
-  public virtual void SetFilePath(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.FilePath, value);
-  }
-
-  public virtual string GetInstanceID() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.InstanceId,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string InstanceID {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.InstanceIdKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.InstanceIdKey, value);
   }
 
-  public virtual void SetInstanceID(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.InstanceId, value);
-  }
-
-  public virtual global::System.DateTimeOffset? GetLastModifyDate() {
-    global::DripSharp.PdfCarton.Xmp.Types.DateType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.DateType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.LastModifyDate,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType))!);
-    if ((absProp != default!)) {
-      return absProp.GetValue();
-    } else {
-      return default!;
+  public virtual global::System.DateTimeOffset? LastModifyDate {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.DateType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.DateType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.LastModifyDateKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.DateType))!);
+      if ((absProp != default!)) {
+        return absProp.Value;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.LastModifyDateKey,
+        value);
   }
 
-  public virtual void SetLastModifyDate(global::System.DateTimeOffset? value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.LastModifyDate,
-      value);
-  }
-
-  public virtual string GetManageUI() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManageUi,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string ManageUI {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManageUiKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManageUiKey, value);
   }
 
-  public virtual void SetManageUI(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManageUi, value);
-  }
-
-  public virtual string GetManageTo() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManageTo,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string ManageTo {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManageToKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.URIType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManageToKey, value);
   }
 
-  public virtual void SetManageTo(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManageTo, value);
-  }
-
-  public virtual string GetManager() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.Manager,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.AgentNameType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string Manager {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManagerKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.AgentNameType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManagerKey, value);
   }
 
-  public virtual void SetManager(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.Manager, value);
-  }
-
-  public virtual string GetManagerVariant() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManagerVariant,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string ManagerVariant {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManagerVariantKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManagerVariantKey,
+        value);
   }
 
-  public virtual void SetManagerVariant(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ManagerVariant,
-      value);
-  }
-
-  public virtual string GetPartMapping() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.PartMapping,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string PartMapping {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.PartMappingKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.PartMappingKey, value);
   }
 
-  public virtual void SetPartMapping(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.PartMapping, value);
-  }
-
-  public virtual string GetRenditionParams() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.RenditionParams,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string RenditionParams {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.RenditionParamsKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.RenditionParamsKey,
+        value);
   }
 
-  public virtual void SetRenditionParams(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.RenditionParams,
-      value);
-  }
-
-  public virtual string GetVersionID() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.VersionId,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string VersionID {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.VersionIdKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.VersionIdKey, value);
   }
 
-  public virtual void SetVersionID(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.VersionId, value);
-  }
-
-  public virtual string GetMaskMarkers() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.MaskMarkers,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.ChoiceType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string MaskMarkers {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.MaskMarkersKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.ChoiceType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.MaskMarkersKey, value);
   }
 
-  public virtual void SetMaskMarkers(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.MaskMarkers, value);
-  }
-
-  public virtual string GetRenditionClass() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.RenditionClass,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.RenditionClassType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string RenditionClass {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.RenditionClassKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.RenditionClassType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.RenditionClassKey,
+        value);
   }
 
-  public virtual void SetRenditionClass(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.RenditionClass,
-      value);
-  }
-
-  public virtual string GetFromPart() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.FromPart,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.PartType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string FromPart {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.FromPartKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.PartType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.FromPartKey, value);
   }
 
-  public virtual void SetFromPart(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.FromPart, value);
-  }
-
-  public virtual string GetToPart() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
-      = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ToPart,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.PartType))!);
-    if ((absProp != default!)) {
-      return absProp.GetStringValue();
-    } else {
-      return default!;
+  public virtual string ToPart {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType absProp
+        = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ToPartKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.PartType))!);
+      if ((absProp != default!)) {
+        return absProp.StringValue;
+      } else {
+        return default!;
+      }
     }
-  }
-
-  public virtual void SetToPart(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ToPart, value);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.ToPartKey, value);
   }
 
   public virtual void AddAlternatePath(string value) {
     global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty seq
-      = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.AlternatePaths,
+      = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.AlternatePathsKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty))!);
     if ((seq == default!)) {
-      seq = this.GetMetadata().GetTypeMapping().CreateArrayProperty((string)default!,
-        this.GetPreferedPrefix(),
-        global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.AlternatePaths,
+      seq = this.Metadata.TypeMapping.CreateArrayProperty((string)default!,
+        this.PreferedPrefix,
+        global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.AlternatePathsKey,
         global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Seq);
       this.AddProperty(seq);
     }
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = this.GetMetadata().GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tm = this.Metadata.TypeMapping;
     global::DripSharp.PdfCarton.Xmp.Types.TextType tt
       = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(tm.InstanciateSimpleProperty((string)default!,
       "rdf", "li", value, global::DripSharp.PdfCarton.Xmp.Types.Types.Text)!);
     seq.AddProperty(tt);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetAlternatePathsProperty() {
-    return (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.AlternatePaths,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty AlternatePathsProperty => (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.AlternatePathsKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty))!);
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetAlternatePaths() {
-    global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty seq
-      = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.AlternatePaths,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty))!);
-    if ((seq != default!)) {
-      return seq.GetElementsAsString();
-    } else {
-      return default!;
+  public virtual global::System.Collections.Generic.IList<string> AlternatePaths {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty seq
+        = (global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.ResourceRefType.AlternatePathsKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty))!);
+      if ((seq != default!)) {
+        return seq.ElementsAsString;
+      } else {
+        return default!;
+      }
     }
   }
 

@@ -16,16 +16,12 @@ public sealed class PDJPXColorSpace
     this.awtColorSpace = colorSpace;
   }
 
-  public override string GetName() {
-    return "JPX";
-  }
+  public override string Name => "JPX";
 
-  public override int GetNumberOfComponents() {
-    return this.awtColorSpace.NumberOfComponents;
-  }
+  public override int NumberOfComponents => this.awtColorSpace.NumberOfComponents;
 
   public override float[] GetDefaultDecode(int bitsPerComponent) {
-    int n = this.GetNumberOfComponents();
+    int n = this.NumberOfComponents;
     float[] decode = new float[unchecked((n * 2))];
     for (int i = 0; (i < n); i++) {
       decode[unchecked((i * 2))] = this.awtColorSpace.GetMinValue(i);
@@ -34,8 +30,10 @@ public sealed class PDJPXColorSpace
     return decode;
   }
 
-  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInitialColor() {
-    throw new global::System.NotSupportedException("JPX color spaces don't support drawing");
+  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InitialColor {
+    get {
+      throw new global::System.NotSupportedException("JPX color spaces don't support drawing");
+    }
   }
 
   public override float[] ToRGB(float[] value) {
@@ -50,8 +48,10 @@ public sealed class PDJPXColorSpace
     return this.ToRawImage(raster, this.awtColorSpace);
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    throw new global::System.NotSupportedException("JPX color spaces don't have COS objects");
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject {
+    get {
+      throw new global::System.NotSupportedException("JPX color spaces don't have COS objects");
+    }
   }
 
   static PDJPXColorSpace() {

@@ -48,13 +48,11 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
 
   }
 
-  internal RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaFile file)
+  public RandomAccessReadBufferedFile(global::System.IO.FileInfo file)
   : this(global::DripSharp.Runtime.JavaCompat.FileToPath(file)) {
 
   }
 
-  public RandomAccessReadBufferedFile(global::System.IO.FileInfo file)
-  : this(global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file)) {}
 
   internal RandomAccessReadBufferedFile(global::DripSharp.Runtime.JavaPath path) {
     this.pageCache
@@ -68,9 +66,11 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
     this.Seek((long)(0));
   }
 
-  public virtual long GetPosition() {
-    this.CheckClosed();
-    return this.fileOffset;
+  public virtual long Position {
+    get {
+      this.CheckClosed();
+      return this.fileOffset;
+    }
   }
 
   public virtual void Seek(long position) {
@@ -158,7 +158,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
   }
 
   public virtual void Dispose() {
-    if (!(this.IsClosed())) {
+    if (!(this.IsClosed)) {
       global::DripSharp.Runtime.JavaCompat.ForEach(this.rafCopies.Values,
         global::DripSharp.PdfCarton.IO.IOUtils.CloseQuietly);
       this.rafCopies.Clear();
@@ -168,9 +168,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
     }
   }
 
-  public virtual bool IsClosed() {
-    return this.__field_isClosed;
-  }
+  public virtual bool IsClosed => this.__field_isClosed;
 
   private void CheckClosed() {
     if (this.__field_isClosed) {
@@ -179,9 +177,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
     }
   }
 
-  public virtual bool IsEOF() {
-    return (((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).Peek() == unchecked(-1));
-  }
+  public virtual bool IsEOF => (((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this)).Peek() == unchecked(-1));
 
   public virtual global::DripSharp.PdfCarton.IO.RandomAccessReadView CreateView(long startPosition,
     long streamLength) {
@@ -189,7 +185,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
     long currentThreadID = global::DripSharp.Runtime.JavaThread.CurrentThread().getId();
     global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile randomAccessReadBufferedFile
       = global::DripSharp.Runtime.JavaCompat.MapGet(this.rafCopies, currentThreadID);
-    if (((randomAccessReadBufferedFile == default!) || randomAccessReadBufferedFile.IsClosed())) {
+    if (((randomAccessReadBufferedFile == default!) || randomAccessReadBufferedFile.IsClosed)) {
       randomAccessReadBufferedFile
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(this.path);
       global::DripSharp.Runtime.JavaCompat.MapPut(this.rafCopies, currentThreadID,
@@ -207,7 +203,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
   }
 
   public virtual int Available() {
-    return (int)(global::System.Math.Min(unchecked((this.Length() - this.GetPosition())),
+    return (int)(global::System.Math.Min(unchecked((this.Length() - this.Position)),
       (long)(int.MaxValue)));
   }
 
@@ -228,7 +224,7 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
   }
 
   public virtual void ReadFully(byte[] b, int offset, int length) {
-    if ((unchecked((this.Length() - this.GetPosition())) < length)) {
+    if ((unchecked((this.Length() - this.Position)) < length)) {
       throw new global::System.IO.EndOfStreamException("Premature end of buffer reached");
     }
     int bytesReadTotal = 0;
@@ -243,11 +239,11 @@ public class RandomAccessReadBufferedFile : global::DripSharp.PdfCarton.IO.Rando
   }
 
   public virtual void Rewind(int bytes) {
-    this.Seek(unchecked((this.GetPosition() - bytes)));
+    this.Seek(unchecked((this.Position - bytes)));
   }
 
   public virtual void Skip(int length) {
-    this.Seek(unchecked((this.GetPosition() + length)));
+    this.Seek(unchecked((this.Position + length)));
   }
 
   private sealed class Anonymous_51_53 : global::DripSharp.Runtime.JavaLinkedHashMap<long,

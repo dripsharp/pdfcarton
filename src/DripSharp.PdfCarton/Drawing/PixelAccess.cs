@@ -40,7 +40,7 @@ internal ref struct PixelAccess
         native = null;
         info = bitmap.Info;
         rowBytes = bitmap.RowBytes;
-        bytes = bitmap.GetPixelSpan();
+        bytes = bitmap.PixelSpan;
     }
 
     internal PixelAccess(SKBitmap native)

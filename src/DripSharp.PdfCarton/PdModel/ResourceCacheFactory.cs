@@ -13,16 +13,13 @@ public class ResourceCacheFactory {
 
   static ResourceCacheFactory() {
     resourceCacheCreateFunction = default!; {
-      global::DripSharp.PdfCarton.PdModel.ResourceCacheFactory.SetResourceCacheCreateFunction(new global::DripSharp.PdfCarton.PdModel.DefaultResourceCacheCreateImpl());
+      global::DripSharp.PdfCarton.PdModel.ResourceCacheFactory.ResourceCacheCreateFunction = new global::DripSharp.PdfCarton.PdModel.DefaultResourceCacheCreateImpl();
     }
   }
 
-  public static void SetResourceCacheCreateFunction(global::DripSharp.PdfCarton.PdModel.ResourceCacheCreateFunction function) {
-    global::DripSharp.PdfCarton.PdModel.ResourceCacheFactory.resourceCacheCreateFunction = function;
-  }
-
-  public static global::DripSharp.PdfCarton.PdModel.ResourceCacheCreateFunction GetResourceCacheCreateFunction() {
-    return global::DripSharp.PdfCarton.PdModel.ResourceCacheFactory.resourceCacheCreateFunction;
+  public static global::DripSharp.PdfCarton.PdModel.ResourceCacheCreateFunction ResourceCacheCreateFunction {
+    get => global::DripSharp.PdfCarton.PdModel.ResourceCacheFactory.resourceCacheCreateFunction;
+    set => global::DripSharp.PdfCarton.PdModel.ResourceCacheFactory.resourceCacheCreateFunction = value;
   }
 
   public static global::DripSharp.PdfCarton.PdModel.ResourceCache CreateResourceCache() {

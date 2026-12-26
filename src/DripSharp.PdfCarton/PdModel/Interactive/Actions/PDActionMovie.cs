@@ -9,10 +9,10 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Actions;
 
 public class PDActionMovie : global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction {
-  public const string SubType = "Movie";
+  public const string SubTypeValue = "Movie";
 
   public PDActionMovie() {
-    this.SetSubType(global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionMovie.SubType);
+    this.SubType = global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionMovie.SubTypeValue;
   }
 
   public PDActionMovie(global::DripSharp.PdfCarton.Cos.COSDictionary a) : base(a) {

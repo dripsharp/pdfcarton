@@ -25,13 +25,9 @@ public class WinAnsiEncoding : global::DripSharp.PdfCarton.PdModel.Font.Encoding
     }
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return global::DripSharp.PdfCarton.Cos.COSName.WinAnsiEncoding;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject => global::DripSharp.PdfCarton.Cos.COSName.WinAnsiEncoding;
 
-  public override string GetEncodingName() {
-    return "WinAnsiEncoding";
-  }
+  public override string EncodingName => "WinAnsiEncoding";
 
   static WinAnsiEncoding() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.PdModel.Font.Encodings.Encoding).TypeHandle);

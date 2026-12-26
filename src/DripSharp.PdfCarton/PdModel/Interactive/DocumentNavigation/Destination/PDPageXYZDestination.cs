@@ -22,46 +22,45 @@ public class PDPageXYZDestination
 
   }
 
-  public virtual int GetLeft() {
-    return base.Array.GetInt(2);
-  }
-
-  public virtual void SetLeft(int x) {
-    base.Array.GrowToSize(5);
-    if ((x == unchecked(-1))) {
-      base.Array.Set(2, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
-    } else {
-      base.Array.SetInt(2, x);
+  public virtual int Left {
+    get => base.Array.GetInt(2);
+    set {
+      base.Array.GrowToSize(5);
+      if ((value == unchecked(-1))) {
+        base.Array.Set(2, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
+      } else {
+        base.Array.SetInt(2, value);
+      }
     }
   }
 
-  public virtual int GetTop() {
-    return base.Array.GetInt(3);
-  }
-
-  public virtual void SetTop(int y) {
-    base.Array.GrowToSize(5);
-    if ((y == unchecked(-1))) {
-      base.Array.Set(3, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
-    } else {
-      base.Array.SetInt(3, y);
+  public virtual int Top {
+    get => base.Array.GetInt(3);
+    set {
+      base.Array.GrowToSize(5);
+      if ((value == unchecked(-1))) {
+        base.Array.Set(3, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
+      } else {
+        base.Array.SetInt(3, value);
+      }
     }
   }
 
-  public virtual float GetZoom() {
-    global::DripSharp.PdfCarton.Cos.COSBase obj = base.Array.GetObject(4);
-    if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue();
+  public virtual float Zoom {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase obj = base.Array.GetObject(4);
+      if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
+        return ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue();
+      }
+      return unchecked(-1);
     }
-    return unchecked(-1);
-  }
-
-  public virtual void SetZoom(float zoom) {
-    base.Array.GrowToSize(5);
-    if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(zoom, (float)(unchecked(-1))) == 0)) {
-      base.Array.Set(4, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
-    } else {
-      base.Array.Set(4, new global::DripSharp.PdfCarton.Cos.COSFloat(zoom));
+    set {
+      base.Array.GrowToSize(5);
+      if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(value, (float)(unchecked(-1))) == 0)) {
+        base.Array.Set(4, (global::DripSharp.PdfCarton.Cos.COSBase)default!);
+      } else {
+        base.Array.Set(4, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
+      }
     }
   }
 

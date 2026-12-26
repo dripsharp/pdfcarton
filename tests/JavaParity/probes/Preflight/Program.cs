@@ -55,9 +55,9 @@ internal static class Program
             "format",
             "values",
             Format.PdfA1b.ToString(),
-            Format.PdfA1b.GetFname(),
+            Format.PdfA1b.Fname,
             Format.PdfA1a.ToString(),
-            Format.PdfA1a.GetFname(),
+            Format.PdfA1a.Fname,
             Format.Values().Length,
             ReferenceEquals(Format.PdfA1b, Format.ValueOf("PDF_A1B")));
         Observe(
@@ -77,19 +77,19 @@ internal static class Program
         Observe(
             "configuration",
             "defaults-and-order",
-            configuration.IsErrorOnMissingProcess(),
-            configuration.IsLazyValidation(),
-            configuration.GetMaxErrors(),
-            string.Join(",", configuration.GetProcessNames()),
-            string.Join(",", configuration.GetPageValidationProcessNames()),
-            configuration.GetActionFact() is not null,
-            configuration.GetAnnotFact() is not null,
-            configuration.GetColorSpaceHelperFact() is not null,
-            ReferenceEquals(configuration.GetActionFact(), configuration.GetActionFact()),
-            ReferenceEquals(configuration.GetAnnotFact(), configuration.GetAnnotFact()),
+            configuration.IsErrorOnMissingProcess,
+            configuration.IsLazyValidation,
+            configuration.MaxErrors,
+            string.Join(",", configuration.ProcessNames),
+            string.Join(",", configuration.PageValidationProcessNames),
+            configuration.ActionFact is not null,
+            configuration.AnnotFact is not null,
+            configuration.ColorSpaceHelperFact is not null,
+            ReferenceEquals(configuration.ActionFact, configuration.ActionFact),
+            ReferenceEquals(configuration.AnnotFact, configuration.AnnotFact),
             ReferenceEquals(
-                configuration.GetColorSpaceHelperFact(),
-                configuration.GetColorSpaceHelperFact()));
+                configuration.ColorSpaceHelperFact,
+                configuration.ColorSpaceHelperFact));
 
         var missing = Capture<MissingValidationProcessException>(
             () => configuration.GetInstanceOfProcess("missing-process"));
@@ -97,10 +97,10 @@ internal static class Program
             "exception",
             "missing-process",
             missing is not null,
-            missing?.GetProcessName(),
+            missing?.ProcessName,
             missing?.Message);
 
-        configuration.SetErrorOnMissingProcess(false);
+        configuration.IsErrorOnMissingProcess = false;
         Observe(
             "configuration",
             "missing-process-policy",
@@ -115,8 +115,8 @@ internal static class Program
         Observe(
             "configuration",
             "replace-remove-and-instantiation",
-            string.Join(",", custom.GetProcessNames()),
-            string.Join(",", custom.GetPageValidationProcessNames()),
+            string.Join(",", custom.ProcessNames),
+            string.Join(",", custom.PageValidationProcessNames),
             custom.GetInstanceOfProcess("first") is ReplacementProcess,
             custom.GetInstanceOfProcess("second") is SecondProcess,
             custom.GetInstanceOfProcess("inner") is FirstProcess);
@@ -126,16 +126,16 @@ internal static class Program
         Observe(
             "configuration",
             "remove-and-readd-order",
-            string.Join(",", custom.GetProcessNames()),
-            custom.GetPageValidationProcessNames().Count);
+            string.Join(",", custom.ProcessNames),
+            custom.PageValidationProcessNames.Count);
 
-        custom.SetLazyValidation(true);
-        custom.SetMaxErrors(37);
+        custom.IsLazyValidation = true;
+        custom.MaxErrors = 37;
         Observe(
             "configuration",
             "mutable-options",
-            custom.IsLazyValidation(),
-            custom.GetMaxErrors());
+            custom.IsLazyValidation,
+            custom.MaxErrors);
 
         custom.ReplaceProcess("broken", typeof(NoDefaultConstructorProcess));
         var broken = Capture<ValidationException>(
@@ -151,35 +151,35 @@ internal static class Program
     private static void ObserveResultAndErrors()
     {
         var warning = new ValidationResult.ValidationError("9.9", "warning");
-        warning.SetWarning(true);
-        warning.SetPageNumber(2);
+        warning.IsWarning = true;
+        warning.PageNumber = 2;
         var hard = new ValidationResult.ValidationError(
             PreflightConstants.ErrorSyntaxHeader,
             "bad header",
             new IOException("cause"));
-        hard.SetPageNumber(4);
+        hard.PageNumber = 4;
 
         var result = new ValidationResult(true);
         result.AddError(warning);
-        var validAfterWarning = result.IsValid();
+        var validAfterWarning = result.IsValid;
         result.AddErrors(new List<ValidationResult.ValidationError> { hard });
         result.AddError(null!);
         Observe(
             "result",
             "warning-hard-and-aggregation",
             validAfterWarning,
-            result.IsValid(),
-            result.GetErrorsList().Count,
-            string.Join(",", result.GetErrorsList().Select(error => error.GetErrorCode())),
+            result.IsValid,
+            result.ErrorsList.Count,
+            string.Join(",", result.ErrorsList.Select(error => error.ErrorCode)),
             string.Join(
                 ",",
-                result.GetErrorsList()
-                    .Select(error => error.GetPageNumber()?.ToString(
+                result.ErrorsList
+                    .Select(error => error.PageNumber?.ToString(
                         CultureInfo.InvariantCulture) ?? "null")));
 
         var merge = new ValidationResult(true);
         var mergedWarning = new ValidationResult.ValidationError("8.8", "merged");
-        mergedWarning.SetWarning(true);
+        mergedWarning.IsWarning = true;
         var other = new ValidationResult(true);
         other.AddError(mergedWarning);
         merge.MergeResult(other);
@@ -187,9 +187,9 @@ internal static class Program
         Observe(
             "result",
             "merge",
-            merge.IsValid(),
-            merge.GetErrorsList().Count,
-            ReferenceEquals(mergedWarning, merge.GetErrorsList()[0]));
+            merge.IsValid,
+            merge.ErrorsList.Count,
+            ReferenceEquals(mergedWarning, merge.ErrorsList[0]));
 
         var sourceList = new List<ValidationResult.ValidationError> { warning };
         var listResult = new ValidationResult(sourceList);
@@ -197,41 +197,41 @@ internal static class Program
         Observe(
             "result",
             "list-constructor-alias",
-            listResult.IsValid(),
-            listResult.GetErrorsList().Count,
-            ReferenceEquals(sourceList, listResult.GetErrorsList()));
+            listResult.IsValid,
+            listResult.ErrorsList.Count,
+            ReferenceEquals(sourceList, listResult.ErrorsList));
 
         var longDetail = new string('x', 500);
         var detailed = new ValidationResult.ValidationError(
             PreflightConstants.ErrorSyntaxHeader,
             longDetail,
             new IOException("detail-cause"));
-        detailed.SetPageNumber(3);
+        detailed.PageNumber = 3;
         var equal = new ValidationResult.ValidationError(
             PreflightConstants.ErrorSyntaxHeader,
             longDetail,
             new IOException("other-cause"));
-        equal.SetPageNumber(3);
+        equal.PageNumber = 3;
         Observe(
             "error",
             "details-cause-location-equality",
-            detailed.GetDetails().Length,
-            detailed.GetDetails().StartsWith(
+            detailed.Details.Length,
+            detailed.Details.StartsWith(
                 "Header Syntax error, ",
                 StringComparison.Ordinal),
-            ReferenceEquals(detailed.GetCause(), detailed.GetCause()),
-            detailed.GetCause()?.Message,
-            detailed.GetThrowable() is not null,
-            !string.IsNullOrEmpty(detailed.GetThrowable()?.StackTrace),
+            ReferenceEquals(detailed.Cause, detailed.Cause),
+            detailed.Cause?.Message,
+            detailed.Throwable is not null,
+            !string.IsNullOrEmpty(detailed.Throwable?.StackTrace),
             detailed.Equals(equal),
             detailed.GetHashCode() == equal.GetHashCode(),
-            detailed.GetPageNumber());
-        equal.SetWarning(true);
+            detailed.PageNumber);
+        equal.IsWarning = true;
         Observe(
             "error",
             "warning-affects-equality",
             detailed.Equals(equal),
-            equal.IsWarning());
+            equal.IsWarning);
 
         var validationCause = new IOException("validation-cause");
         var validationException = new ValidationException(
@@ -247,17 +247,17 @@ internal static class Program
             "exception",
             "constructors",
             validationException.Message,
-            validationException.GetPageNumber(),
+            validationException.PageNumber,
             ReferenceEquals(validationCause, validationException.InnerException),
             syntaxException.Message,
-            ReferenceEquals(syntaxResult, syntaxException.GetResult()),
+            ReferenceEquals(syntaxResult, syntaxException.Result),
             ReferenceEquals(validationCause, syntaxException.InnerException));
     }
 
     private static void ObservePath()
     {
         var path = new PreflightPath();
-        var initialEmpty = path.IsEmpty();
+        var initialEmpty = path.IsEmpty;
         var pushedString = path.PushObject("a");
         var pushedNull = path.PushObject(null!);
         path.PushObject(6);
@@ -283,7 +283,7 @@ internal static class Program
             "path",
             "pop-and-clear",
             popped,
-            path.IsEmpty(),
+            path.IsEmpty,
             path.Size());
     }
 
@@ -337,20 +337,20 @@ internal static class Program
             using var document =
                 (PreflightDocument)parser.Parse(Format.PdfA1b, ordered);
             var result = document.Validate();
-            var errors = document.GetValidationErrors();
+            var errors = document.ValidationErrors;
             var unmodifiable = Capture<NotSupportedException>(
                 () => errors.Add(new ValidationResult.ValidationError("7.7")));
             Observe(
                 "process",
                 "ordering-and-error-aggregation",
                 string.Join(",", ProcessTrace),
-                result.IsValid(),
-                result.GetErrorsList().Count,
-                string.Join(",", result.GetErrorsList().Select(error => error.GetErrorCode())),
+                result.IsValid,
+                result.ErrorsList.Count,
+                string.Join(",", result.ErrorsList.Select(error => error.ErrorCode)),
                 string.Join(
                     ",",
-                    result.GetErrorsList()
-                        .Select(error => error.GetPageNumber()?.ToString(
+                    result.ErrorsList
+                        .Select(error => error.PageNumber?.ToString(
                             CultureInfo.InvariantCulture) ?? "null")),
                 unmodifiable is not null);
         }
@@ -368,16 +368,16 @@ internal static class Program
         Observe(
             "document",
             "specification-context-and-result-cache",
-            ReferenceEquals(Format.PdfA1b, emptyDocument.GetSpecification()),
-            ReferenceEquals(emptyDocument, emptyDocument.GetContext().GetDocument()),
+            ReferenceEquals(Format.PdfA1b, emptyDocument.Specification),
+            ReferenceEquals(emptyDocument, emptyDocument.Context.Document),
             ReferenceEquals(first, second),
-            first.GetErrorsList().Count);
+            first.ErrorsList.Count);
     }
 
     private static void ObserveLazyProcess(string path, bool lazy)
     {
         var configuration = new PreflightConfiguration();
-        configuration.SetLazyValidation(lazy);
+        configuration.IsLazyValidation = lazy;
         configuration.ReplaceProcess("lazy", typeof(LazyProcess));
         using var source = new RandomAccessReadBufferedFile(new FileInfo(path));
         var parser = new PreflightParser(source);
@@ -387,10 +387,10 @@ internal static class Program
         Observe(
             "process",
             lazy ? "lazy-validation" : "eager-validation",
-            result.IsValid(),
-            result.GetErrorsList().Count,
-            result.GetErrorsList()[0].IsWarning(),
-            ReferenceEquals(configuration, document.GetContext().GetConfig()));
+            result.IsValid,
+            result.ErrorsList.Count,
+            result.ErrorsList[0].IsWarning,
+            ReferenceEquals(configuration, document.Context.Config));
     }
 
     private static void ObserveContextAndLifetime(
@@ -403,11 +403,11 @@ internal static class Program
             new RandomAccessReadBufferedFile(new FileInfo(validPath));
         var parser = new PreflightParser(validSource);
         var document = (PreflightDocument)parser.Parse();
-        var context = document.GetContext();
+        var context = document.Context;
         var page = new PDPage();
         context.AddToProcessedSet(page);
-        context.SetIccProfileAlreadySearched(true);
-        context.SetCurrentPageNumber(6);
+        context.IsIccProfileAlreadySearched = true;
+        context.CurrentPageNumber = 6;
         var paged = new ValidationResult.ValidationError("7.1", "paged");
         context.AddValidationError(paged);
         var unpaged = new ValidationResult.ValidationError("7.2", "unpaged");
@@ -416,39 +416,39 @@ internal static class Program
         Observe(
             "context",
             "state-caches-and-page-data",
-            context.GetXrefTrailerResolver() is not null,
-            context.GetFileLen(),
+            context.XrefTrailerResolver is not null,
+            context.FileLen,
             new FileInfo(validPath).Length,
-            context.IsIccProfileAlreadySearched(),
-            context.GetCurrentPageNumber(),
+            context.IsIccProfileAlreadySearched,
+            context.CurrentPageNumber,
             context.IsInProcessedSet(page),
             !context.IsInProcessedSet(new PDPage()),
-            paged.GetPageNumber(),
-            unpaged.GetPageNumber() is null,
-            ReferenceEquals(context.GetValidationPath(), context.GetValidationPath()));
+            paged.PageNumber,
+            unpaged.PageNumber is null,
+            ReferenceEquals(context.ValidationPath, context.ValidationPath));
 
-        var wasOpenBefore = !validSource.IsClosed();
+        var wasOpenBefore = !validSource.IsClosed;
         document.Dispose();
-        var closedAfterDocument = validSource.IsClosed();
+        var closedAfterDocument = validSource.IsClosed;
         document.Dispose();
         Observe(
             "lifecycle",
             "document-owns-source",
             wasOpenBefore,
             closedAfterDocument,
-            validSource.IsClosed());
+            validSource.IsClosed);
 
         var contextSource =
             new RandomAccessReadBufferedFile(new FileInfo(validPath));
         var contextParser = new PreflightParser(contextSource);
         var contextDocument = (PreflightDocument)contextParser.Parse();
-        contextDocument.GetContext().Dispose();
-        contextDocument.GetContext().Dispose();
+        contextDocument.Context.Dispose();
+        contextDocument.Context.Dispose();
         Observe(
             "lifecycle",
             "context-closes-document",
-            contextSource.IsClosed(),
-            contextDocument.GetDocument().IsClosed());
+            contextSource.IsClosed,
+            contextDocument.Document.IsClosed);
 
         var invalidSource = new RandomAccessReadBufferedFile(
             new FileInfo(Path.Combine(generatedFixtures, "unsupported.bin")));
@@ -458,9 +458,9 @@ internal static class Program
             "lifecycle",
             "failed-parse-source-ownership",
             syntax is not null,
-            syntax?.GetResult().IsValid(),
-            syntax?.GetResult().GetErrorsList().Count,
-            invalidSource.IsClosed());
+            syntax?.Result.IsValid,
+            syntax?.Result.ErrorsList.Count,
+            invalidSource.IsClosed);
         invalidSource.Dispose();
     }
 
@@ -695,7 +695,7 @@ internal static class Program
             }
             catch (SyntaxValidationException syntax)
             {
-                result = syntax.GetResult();
+                result = syntax.Result;
             }
         }
         ObserveValidationResult(family, id, result, includeDetails);
@@ -707,27 +707,27 @@ internal static class Program
         ValidationResult result,
         bool includeDetails)
     {
-        var errors = result.GetErrorsList();
+        var errors = result.ErrorsList;
         Observe(
             family,
             id,
-            result.IsValid(),
+            result.IsValid,
             errors.Count,
-            string.Join(",", errors.Select(error => error.GetErrorCode())),
+            string.Join(",", errors.Select(error => error.ErrorCode)),
             string.Join(
                 ",",
-                errors.Select(error => error.IsWarning().ToString().ToLowerInvariant())),
+                errors.Select(error => error.IsWarning.ToString().ToLowerInvariant())),
             string.Join(
                 ",",
-                errors.Select(error => error.GetPageNumber()?.ToString(
+                errors.Select(error => error.PageNumber?.ToString(
                     CultureInfo.InvariantCulture) ?? "null")),
             includeDetails
-                ? string.Join(";", errors.Select(error => error.GetDetails()))
+                ? string.Join(";", errors.Select(error => error.Details))
                 : string.Join(
                     ",",
                     errors.Select(
                         error =>
-                            $"{error.GetDetails().Contains("offset", StringComparison.OrdinalIgnoreCase).ToString().ToLowerInvariant()}:{(error.GetCause() is not null).ToString().ToLowerInvariant()}")));
+                            $"{error.Details.Contains("offset", StringComparison.OrdinalIgnoreCase).ToString().ToLowerInvariant()}:{(error.Cause is not null).ToString().ToLowerInvariant()}")));
     }
 
     private static TException? Capture<TException>(Action action)
@@ -773,9 +773,9 @@ internal static class Program
         public void Validate(PreflightContext context)
         {
             ProcessTrace.Add("first");
-            context.SetCurrentPageNumber(4);
+            context.CurrentPageNumber = 4;
             var warning = new ValidationResult.ValidationError("9.1", "first");
-            warning.SetWarning(true);
+            warning.IsWarning = true;
             context.AddValidationError(warning);
         }
     }
@@ -803,7 +803,7 @@ internal static class Program
         public void Validate(PreflightContext context)
         {
             var error = new ValidationResult.ValidationError("9.3", "lazy");
-            error.SetWarning(context.GetConfig().IsLazyValidation());
+            error.IsWarning = context.Config.IsLazyValidation;
             context.AddValidationError(error);
         }
     }

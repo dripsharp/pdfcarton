@@ -77,7 +77,7 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
 
   public virtual void Parse(global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver resolver) {
     byte[] currLine = new byte[unchecked((unchecked((this.w[0] + this.w[1])) + this.w[2]))];
-    while ((!(this.IsEOF()) && this.objectNumbers.HasNext())) {
+    while ((!(this.IsEOF) && this.objectNumbers.HasNext)) {
       this.ReadNextValue(currLine);
       long objID
         = global::DripSharp.Runtime.JavaCompat.UnboxObject<long>(this.objectNumbers.Next());
@@ -136,13 +136,13 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
       int counter = 0;
       global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Cos.COSBase> indexIter
         = indexArray.Iterator();
-      while (indexIter.HasNext()) {
+      while (indexIter.HasNext) {
         global::DripSharp.PdfCarton.Cos.COSBase @base = indexIter.Next()!;
         if (!((@base is global::DripSharp.PdfCarton.Cos.COSInteger))) {
           throw new global::System.IO.IOException("Xref stream must have integer in /Index array");
         }
         long startValue = ((global::DripSharp.PdfCarton.Cos.COSInteger)(@base!)).LongValue();
-        if (!indexIter.HasNext()) {
+        if (!indexIter.HasNext) {
           break;
         }
         @base = indexIter.Next()!;
@@ -158,13 +158,15 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
       this.currentEnd = this.end[0];
     }
 
-    public virtual bool HasNext() {
-      if ((this.start.Length == 1)) {
-        return (this.currentNumber < this.currentEnd);
+    public virtual bool HasNext {
+    get {
+        if ((this.start.Length == 1)) {
+          return (this.currentNumber < this.currentEnd);
+        }
+        return ((this.currentRange < unchecked((this.start.Length - 1)))
+          || (this.currentNumber < this.currentEnd));
       }
-      return ((this.currentRange < unchecked((this.start.Length - 1)))
-        || (this.currentNumber < this.currentEnd));
-    }
+  }
 
     public virtual long Next() {
       if ((this.currentNumber < this.currentEnd)) {

@@ -92,37 +92,17 @@ public sealed class CCITTFactory {
       encodedByteStream, global::DripSharp.PdfCarton.Cos.COSName.CcittfaxDecode, width, height, 1,
       initColorSpace);
     dict.SetInt(global::DripSharp.PdfCarton.Cos.COSName.K, unchecked(-1));
-    image.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms, dict);
+    image.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms, dict);
     return image;
   }
 
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CreateFromFile(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     global::System.IO.FileInfo file) {
-    return __JavaFile_CreateFromFile(document,
-      global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file));
+    return global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(document, file, 0);
   }
 
-  internal static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject __JavaFile_CreateFromFile(global::DripSharp.PdfCarton.PdModel.PDDocument document,
-    global::DripSharp.Runtime.JavaFile file) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-      "CreateFromFile",
-      new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-        typeof(global::System.IO.FileInfo), typeof(int) },
-      new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)document,
-        (global::DripSharp.Runtime.JavaFile)file, (int)0 });
-  }
-
-  [global::DripSharp.Runtime.JavaFileBoundary]
   public static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CreateFromFile(global::DripSharp.PdfCarton.PdModel.PDDocument document,
-    global::System.IO.FileInfo file, int number) {
-    return __JavaFile_CreateFromFile(document,
-      global::DripSharp.Runtime.JavaFileBridge.Import<global::DripSharp.Runtime.JavaFile>(file),
-      number);
-  }
-
-  internal static global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject __JavaFile_CreateFromFile(global::DripSharp.PdfCarton.PdModel.PDDocument document,
-    global::DripSharp.Runtime.JavaFile file, int number) { {
+    global::System.IO.FileInfo file, int number) { {
       global::DripSharp.PdfCarton.IO.RandomAccessRead raf
         = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file);
       global::System.Exception __dripsharpPrimary_193_31_0 = null!;
@@ -157,7 +137,7 @@ public sealed class CCITTFactory {
       decodeParms.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Columns),
       decodeParms.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Rows), 1,
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance);
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict = pdImage.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary dict = pdImage.COSObject;
     dict.SetItem(global::DripSharp.PdfCarton.Cos.COSName.DecodeParms, decodeParms);
     return pdImage;
   }

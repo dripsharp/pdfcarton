@@ -24,22 +24,22 @@ public class PDHighlightAppearanceHandler
 
   public override void GenerateNormalAppearance() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationHighlight annotation
-      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationHighlight)(this.GetAnnotation()!);
-    float[] pathsArray = annotation.GetQuadPoints();
+      = (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationHighlight)(this.Annotation!);
+    float[] pathsArray = annotation.QuadPoints;
     if ((pathsArray == default!)) {
       return;
     }
-    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.GetColor();
-    if (((color == default!) || (color.GetComponents().Length == 0))) {
+    global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color = annotation.Color;
+    if (((color == default!) || (color.Components.Length == 0))) {
       return;
     }
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.GetRectangle();
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect = annotation.Rectangle;
     if ((rect == default!)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder ab
       = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder.GetAnnotationBorder(annotation,
-      annotation.GetBorderStyle());
+      annotation.BorderStyle);
     float minX = float.MaxValue;
     float minY = float.MaxValue;
     float maxX = float.Epsilon;
@@ -63,15 +63,15 @@ public class PDHighlightAppearanceHandler
         + 1))] - pathsArray[unchecked((i__95_18 + 5))])) / 4));
       maxDelta = global::System.Math.Max(delta__100_19, maxDelta);
     }
-    rect.SetLowerLeftX(global::System.Math.Min(((minX - ((float)(ab.width) / 2)) - maxDelta),
-      rect.GetLowerLeftX()));
-    rect.SetLowerLeftY(global::System.Math.Min(((minY - ((float)(ab.width) / 2)) - maxDelta),
-      rect.GetLowerLeftY()));
-    rect.SetUpperRightX(global::System.Math.Max(((maxX + ab.width) + maxDelta),
-      rect.GetUpperRightX()));
-    rect.SetUpperRightY(global::System.Math.Max(((maxY + ab.width) + maxDelta),
-      rect.GetUpperRightY()));
-    annotation.SetRectangle(rect);
+    rect.LowerLeftX = global::System.Math.Min(((minX - ((float)(ab.width) / 2)) - maxDelta),
+      rect.LowerLeftX);
+    rect.LowerLeftY = global::System.Math.Min(((minY - ((float)(ab.width) / 2)) - maxDelta),
+      rect.LowerLeftY);
+    rect.UpperRightX = global::System.Math.Max(((maxX + ab.width) + maxDelta),
+      rect.UpperRightX);
+    rect.UpperRightY = global::System.Math.Max(((maxY + ab.width) + maxDelta),
+      rect.UpperRightY);
+    annotation.Rectangle = rect;
     try { {
         global::DripSharp.PdfCarton.PdModel.PDAppearanceContentStream cs
           = this.GetNormalAppearanceAsContentStream();
@@ -81,18 +81,18 @@ public class PDHighlightAppearanceHandler
             = new global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState();
           global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState r1
             = new global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState();
-          r0.SetAlphaSourceFlag(false);
-          r0.SetStrokingAlphaConstant((float?)(annotation.GetConstantOpacity()));
-          r0.SetNonStrokingAlphaConstant((float?)(annotation.GetConstantOpacity()));
-          r1.SetAlphaSourceFlag(false);
-          r1.SetBlendMode(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply);
+          r0.AlphaSourceFlag = false;
+          r0.StrokingAlphaConstant = (float?)(annotation.ConstantOpacity);
+          r0.NonStrokingAlphaConstant = (float?)(annotation.ConstantOpacity);
+          r1.AlphaSourceFlag = false;
+          r1.BlendMode = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply;
           cs.SetGraphicsStateParameters(r0);
           cs.SetGraphicsStateParameters(r1);
           global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject frm1
             = new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(this.CreateCOSStream());
           global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject frm2
             = new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(this.CreateCOSStream());
-          frm1.SetResources(new global::DripSharp.PdfCarton.PdModel.PDResources()); {
+          frm1.Resources = new global::DripSharp.PdfCarton.PdModel.PDResources(); {
             global::DripSharp.PdfCarton.PdModel.PDFormContentStream mwfofrmCS
               = new global::DripSharp.PdfCarton.PdModel.PDFormContentStream(frm1);
             global::System.Exception __dripsharpPrimary_125_38_0 = null!;
@@ -106,10 +106,10 @@ public class PDHighlightAppearanceHandler
                 __dripsharpPrimary_125_38_0);
             }
           }
-          frm1.SetBBox(annotation.GetRectangle());
-          frm1.SetGroup(new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDTransparencyGroupAttributes());
+          frm1.BBox = annotation.Rectangle;
+          frm1.Group = new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDTransparencyGroupAttributes();
           cs.DrawForm(frm1);
-          frm2.SetBBox(annotation.GetRectangle()); {
+          frm2.BBox = annotation.Rectangle; {
             global::DripSharp.PdfCarton.PdModel.PDFormContentStream frm2CS
               = new global::DripSharp.PdfCarton.PdModel.PDFormContentStream(frm2);
             global::System.Exception __dripsharpPrimary_133_38_0 = null!;

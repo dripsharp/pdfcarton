@@ -31,17 +31,17 @@ public sealed class DrawObject
     global::DripSharp.PdfCarton.Cos.COSName objectName
       = (global::DripSharp.PdfCarton.Cos.COSName)(base0!);
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
-      = this.GetGraphicsContext();
+      = this.GraphicsContext;
     global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject xobject
-      = context.GetResources().GetXObject(objectName);
+      = context.Resources.GetXObject(objectName);
     if ((xobject == default!)) {
       throw new global::DripSharp.PdfCarton.PdModel.MissingResourceException(global::DripSharp.Runtime.JavaCompat.Concat("Missing XObject: ",
-        objectName.GetName()));
+        objectName.Value));
     } else {
       if ((xobject is global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)) {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image
           = (global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject)(xobject!);
-        if ((!(image.IsStencil()) && !(context.IsShouldProcessColorOperators()))) {
+        if ((!(image.IsStencil) && !(context.IsShouldProcessColorOperators))) {
           return;
         }
         context.DrawImage(image);
@@ -49,7 +49,7 @@ public sealed class DrawObject
         if ((xobject is global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject)) {
           try {
             context.IncreaseLevel();
-            if ((context.GetLevel() > 50)) {
+            if ((context.Level > 50)) {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.DrawObject.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf("recursion is too deep, skipping form XObject"));
               return;
@@ -67,9 +67,7 @@ public sealed class DrawObject
     }
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.DrawObject;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.DrawObject;
 
   static DrawObject() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.GraphicsOperatorProcessor).TypeHandle);

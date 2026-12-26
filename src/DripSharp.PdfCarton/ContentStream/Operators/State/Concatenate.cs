@@ -45,12 +45,10 @@ public class Concatenate : global::DripSharp.PdfCarton.ContentStream.Operators.O
     global::DripSharp.PdfCarton.Util.Matrix matrix
       = new global::DripSharp.PdfCarton.Util.Matrix(a.FloatValue(), b.FloatValue(), c.FloatValue(),
       d.FloatValue(), e.FloatValue(), f.FloatValue());
-    this.GetContext().GetGraphicsState().GetCurrentTransformationMatrix().Concatenate(matrix);
+    this.Context.GraphicsState.CurrentTransformationMatrix.Concatenate(matrix);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Concat;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.Concat;
 
   static Concatenate() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

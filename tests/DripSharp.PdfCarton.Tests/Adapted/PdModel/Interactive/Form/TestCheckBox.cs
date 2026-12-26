@@ -14,29 +14,29 @@ public class TestCheckBox {
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(doc);
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox checkBox
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox(form);
-        global::DripSharp.Testing.JavaAssertions.NotNull(checkBox.GetExportValues(), null);
-        global::DripSharp.Testing.JavaAssertions.NotNull(checkBox.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.NotNull(checkBox.ExportValues, null);
+        global::DripSharp.Testing.JavaAssertions.NotNull(checkBox.Value, null);
         global::System.Collections.Generic.IList<string> options
           = new global::System.Collections.Generic.List<string>();
         global::DripSharp.Runtime.JavaCompat.Add(options, "Value01");
         global::DripSharp.Runtime.JavaCompat.Add(options, "Value02");
-        checkBox.SetExportValues(options);
+        checkBox.ExportValues = options;
         global::DripSharp.PdfCarton.Cos.COSArray optItem
-          = (global::DripSharp.PdfCarton.Cos.COSArray)(checkBox.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt)!);
-        global::DripSharp.Testing.JavaAssertions.NotNull(checkBox.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
+          = (global::DripSharp.PdfCarton.Cos.COSArray)(checkBox.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt)!);
+        global::DripSharp.Testing.JavaAssertions.NotNull(checkBox.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(2, optItem.Size(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ListGet(options,
           0), optItem.GetString(0), null);
         global::System.Collections.Generic.IList<string> retrievedOptions
-          = checkBox.GetExportValues();
+          = checkBox.ExportValues;
         global::DripSharp.Testing.JavaAssertions.Equal(2,
           global::DripSharp.Runtime.JavaCompat.CollectionCount(retrievedOptions), null);
         global::DripSharp.Testing.JavaAssertions.Equal(retrievedOptions, options, null);
-        checkBox.SetExportValues((global::System.Collections.Generic.IList<string>)default!);
-        global::DripSharp.Testing.JavaAssertions.Null(checkBox.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
+        checkBox.ExportValues = (global::System.Collections.Generic.IList<string>)default!;
+        global::DripSharp.Testing.JavaAssertions.Null(checkBox.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
           null);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(checkBox.GetExportValues()),
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(checkBox.ExportValues),
           null);
       } catch (global::System.Exception __dripsharpCaught_58_25_0) {
         __dripsharpPrimary_58_25_0 = __dripsharpCaught_58_25_0;
@@ -58,38 +58,38 @@ public class TestCheckBox {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(doc);
         acroForm.SetNeedAppearances((bool?)(true));
-        doc.GetDocumentCatalog().SetAcroForm(acroForm);
+        doc.DocumentCatalog.AcroForm = acroForm;
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> fields
           = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox checkBox
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox(acroForm);
-        checkBox.SetPartialName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "checkbox"));
+        checkBox.PartialName = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          "checkbox");
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget widget
-          = global::DripSharp.Runtime.JavaCompat.ListGet(checkBox.GetWidgets(), 0);
-        widget.SetRectangle(new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(50),
-          (float)(600), (float)(100), (float)(100)));
+          = global::DripSharp.Runtime.JavaCompat.ListGet(checkBox.Widgets, 0);
+        widget.Rectangle = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle((float)(50),
+          (float)(600), (float)(100), (float)(100));
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary();
-        bs.SetStyle(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary.StyleSolid));
-        bs.SetWidth((float)(1));
+        bs.Style = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary.StyleSolid);
+        bs.Width = (float)(1);
         global::DripSharp.PdfCarton.Cos.COSDictionary acd
           = new global::DripSharp.PdfCarton.Cos.COSDictionary();
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary ac
           = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceCharacteristicsDictionary(acd);
-        ac.SetBackground(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[] { 1,
-            1, 0 }, global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance));
-        ac.SetBorderColour(new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[] { 1,
-            0, 0 }, global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance));
-        ac.SetNormalCaption(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "4"));
-        widget.SetAppearanceCharacteristics(ac);
-        widget.SetBorderStyle(bs);
+        ac.Background = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[] { 1,
+            1, 0 }, global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance);
+        ac.BorderColour = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(new float[] { 1,
+            0, 0 }, global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance);
+        ac.NormalCaption = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "4");
+        widget.AppearanceCharacteristics = ac;
+        widget.BorderStyle = bs;
         checkBox.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Off"));
         global::DripSharp.Runtime.JavaCompat.Add(fields, checkBox);
-        global::DripSharp.Runtime.JavaCompat.Add(page.GetAnnotations(), widget);
-        acroForm.SetFields(fields);
-        global::DripSharp.Testing.JavaAssertions.Equal("Off", checkBox.GetValue(), null);
+        global::DripSharp.Runtime.JavaCompat.Add(page.Annotations, widget);
+        acroForm.Fields = fields;
+        global::DripSharp.Testing.JavaAssertions.Equal("Off", checkBox.Value, null);
       } catch (global::System.Exception __dripsharpCaught_102_25_0) {
         __dripsharpPrimary_102_25_0 = __dripsharpCaught_102_25_0;
         throw;
@@ -107,13 +107,11 @@ public class TestCheckBox {
       return;
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument testPdf
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)pdfFile });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfFile);
       global::System.Exception __dripsharpPrimary_147_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = testPdf.GetDocumentCatalog().GetAcroForm();
+          = testPdf.DocumentCatalog.AcroForm;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox field
           = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(acroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Check_Info_Post_andere"))!);

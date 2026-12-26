@@ -18,13 +18,9 @@ public sealed class Vector {
     this.y = y;
   }
 
-  public float GetX() {
-    return this.x;
-  }
+  public float X => this.x;
 
-  public float GetY() {
-    return this.y;
-  }
+  public float Y => this.y;
 
   public global::DripSharp.PdfCarton.Util.Vector Scale(float sxy) {
     return new global::DripSharp.PdfCarton.Util.Vector((this.x * sxy), (this.y * sxy));

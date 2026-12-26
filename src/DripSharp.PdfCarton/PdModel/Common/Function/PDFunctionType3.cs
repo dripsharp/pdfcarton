@@ -28,18 +28,16 @@ public class PDFunctionType3 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     this.boundsValues = default!;
   }
 
-  public override int GetFunctionType() {
-    return 3;
-  }
+  public override int FunctionType => 3;
 
   public override float[] Eval(float[] input) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction function = default!;
     float x = input[0];
     global::DripSharp.PdfCarton.PdModel.Common.PDRange domain = this.GetDomainForInput(0);
-    x = this.ClipToRange(x, domain.GetMin(), domain.GetMax());
+    x = this.ClipToRange(x, domain.Min, domain.Max);
     if ((this.functionsArray == default!)) {
-      global::DripSharp.PdfCarton.Cos.COSArray ar = this.GetFunctions();
+      global::DripSharp.PdfCarton.Cos.COSArray ar = this.Functions;
       this.functionsArray
         = new global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction[ar.Size()];
       for (int i__77_22 = 0; (i__77_22 < ar.Size()); ++i__77_22) {
@@ -51,17 +49,17 @@ public class PDFunctionType3 : global::DripSharp.PdfCarton.PdModel.Common.Functi
       function = this.functionsArray[0];
       global::DripSharp.PdfCarton.PdModel.Common.PDRange encRange__87_21
         = this.GetEncodeForParameter(0);
-      x = this.Interpolate(x, domain.GetMin(), domain.GetMax(), encRange__87_21.GetMin(),
-        encRange__87_21.GetMax());
+      x = this.Interpolate(x, domain.Min, domain.Max, encRange__87_21.Min,
+        encRange__87_21.Max);
     } else {
       if ((this.boundsValues == default!)) {
-        this.boundsValues = this.GetBounds().ToFloatArray();
+        this.boundsValues = this.Bounds.ToFloatArray();
       }
       int boundsSize = this.boundsValues.Length;
       float[] partitionValues = new float[unchecked((boundsSize + 2))];
       int partitionValuesSize = partitionValues.Length;
-      partitionValues[0] = domain.GetMin();
-      partitionValues[unchecked((partitionValuesSize - 1))] = domain.GetMax();
+      partitionValues[0] = domain.Min;
+      partitionValues[unchecked((partitionValuesSize - 1))] = domain.Max;
       global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.boundsValues, 0, partitionValues, 1,
         boundsSize);
       for (int i__105_22 = 0; (i__105_22 < unchecked((partitionValuesSize - 1))); i__105_22++) {
@@ -73,7 +71,7 @@ public class PDFunctionType3 : global::DripSharp.PdfCarton.PdModel.Common.Functi
           global::DripSharp.PdfCarton.PdModel.Common.PDRange encRange__111_29
             = this.GetEncodeForParameter(i__105_22);
           x = this.Interpolate(x, partitionValues[i__105_22], partitionValues[unchecked((i__105_22
-            + 1))], encRange__111_29.GetMin(), encRange__111_29.GetMax());
+            + 1))], encRange__111_29.Min, encRange__111_29.Max);
           break;
         }
       }
@@ -86,30 +84,36 @@ public class PDFunctionType3 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     return this.ClipToRange(functionResult);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetFunctions() {
-    if ((this.functions == default!)) {
-      this.functions
-        = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Functions);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray Functions {
+    get {
+      if ((this.functions == default!)) {
+        this.functions
+          = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Functions);
+      }
+      return this.functions;
     }
-    return this.functions;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetBounds() {
-    if ((this.bounds == default!)) {
-      this.bounds = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Bounds);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray Bounds {
+    get {
+      if ((this.bounds == default!)) {
+        this.bounds = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Bounds);
+      }
+      return this.bounds;
     }
-    return this.bounds;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetEncode() {
-    if ((this.encode == default!)) {
-      this.encode = this.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Encode);
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray Encode {
+    get {
+      if ((this.encode == default!)) {
+        this.encode = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Encode);
+      }
+      return this.encode;
     }
-    return this.encode;
   }
 
   private global::DripSharp.PdfCarton.PdModel.Common.PDRange GetEncodeForParameter(int n) {
-    global::DripSharp.PdfCarton.Cos.COSArray encodeValues = this.GetEncode();
+    global::DripSharp.PdfCarton.Cos.COSArray encodeValues = this.Encode;
     return new global::DripSharp.PdfCarton.PdModel.Common.PDRange(encodeValues, n);
   }
 

@@ -13,7 +13,7 @@ public class Type0FontValidator
   protected internal readonly global::DripSharp.PdfCarton.PdModel.Font.PDFont Font = null!;
 
   public Type0FontValidator(global::DripSharp.PdfCarton.Preflight.PreflightContext context,
-    global::DripSharp.PdfCarton.PdModel.Font.PDFont font) : base(context, font.GetCOSObject(),
+    global::DripSharp.PdfCarton.PdModel.Font.PDFont font) : base(context, font.COSObject,
     new global::DripSharp.PdfCarton.Preflight.Font.Container.Type0Container(font)) {
     this.Font = font;
   }
@@ -26,7 +26,7 @@ public class Type0FontValidator
   }
 
   protected internal virtual void CheckMandatoryFields() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary = this.Font.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary = this.Font.COSObject;
     bool areFieldsPResent
       = fontDictionary.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Type);
     areFieldsPResent &= fontDictionary.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Subtype);
@@ -34,33 +34,33 @@ public class Type0FontValidator
     areFieldsPResent &= fontDictionary.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.DescendantFonts);
     areFieldsPResent &= fontDictionary.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Encoding);
     if (!areFieldsPResent) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": Some keys are missing from composite font dictionary")));
     }
   }
 
   protected internal virtual void ProcessDescendantFont() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary = this.Font.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary = this.Font.COSObject;
     global::DripSharp.PdfCarton.Cos.COSArray array
       = fontDictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.DescendantFonts);
     if (((array == default!) || (array.Size() != 1))) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": CIDFont is missing from the DescendantFonts array or the size of array is greater than 1")));
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSDictionary cidFont
       = (global::DripSharp.PdfCarton.Cos.COSDictionary)(array.GetObject(0)!);
     if ((cidFont == default!)) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedInvalid,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedInvalid,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The DescendantFonts array should have one element with is a dictionary.")));
       return;
     }
     var cidFontValidator = this.CreateDescendantValidator(cidFont);
     if ((cidFontValidator != default!)) {
-      this.FontContainer.SetDelegateFontContainer(cidFontValidator.GetFontContainer());
+      this.fontContainer.SetDelegateFontContainer(cidFontValidator.FontContainer);
       cidFontValidator.Validate();
     }
   }
@@ -75,8 +75,8 @@ public class Type0FontValidator
       if (global::DripSharp.PdfCarton.Cos.COSName.CidFontType2.Equals(subtype)) {
         cidFontValidator = this.CreateCIDType2FontValidator(cidFont);
       } else {
-        this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
-          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
+          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
           ": Type and/or Subtype keys are missing")));
       }
     }
@@ -89,8 +89,8 @@ public class Type0FontValidator
         new global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType0(fDict,
         (global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)(this.Font!)));
     } catch (global::System.IO.IOException e) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidDamaged,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidDamaged,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The CIDType0 font is damaged"), e));
       return default!;
     }
@@ -102,8 +102,8 @@ public class Type0FontValidator
         new global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType2(fDict,
         (global::DripSharp.PdfCarton.PdModel.Font.PDType0Font)(this.Font!)));
     } catch (global::System.IO.IOException e) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidDamaged,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidDamaged,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The CIDType2 font is damaged"), e));
       return default!;
     }
@@ -111,7 +111,7 @@ public class Type0FontValidator
 
   protected internal override void CheckEncoding() {
     global::DripSharp.PdfCarton.Cos.COSBase encoding
-      = this.Font.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Encoding);
+      = this.Font.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Encoding);
     this.CheckCMapEncoding(encoding);
   }
 
@@ -120,22 +120,22 @@ public class Type0FontValidator
     if (((encoding is global::DripSharp.PdfCarton.Cos.COSName)
       || (encoding is global::DripSharp.PdfCarton.Cos.COSString))) {
       string str = ((encoding is global::DripSharp.PdfCarton.Cos.COSName)
-        ? ((global::DripSharp.PdfCarton.Cos.COSName)(encoding!)).GetName()
-        : ((global::DripSharp.PdfCarton.Cos.COSString)(encoding!)).GetString());
+        ? ((global::DripSharp.PdfCarton.Cos.COSName)(encoding!)).Value
+        : ((global::DripSharp.PdfCarton.Cos.COSString)(encoding!)).String);
       if (!((global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConstants.FontDictionaryValueCmapIdentityV,
         str)
         || global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.PdfCarton.Preflight.PreflightConstants.FontDictionaryValueCmapIdentityH,
         str)))) {
-        this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedInvalid,
-          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedInvalid,
+          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
           ": The CMap is a string but it isn't an Identity-H/V")));
       }
     } else {
       if ((encoding is global::DripSharp.PdfCarton.Cos.COSStream)) {
         this.ProcessCMapAsStream((global::DripSharp.PdfCarton.Cos.COSStream)(encoding!));
       } else {
-        this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedCmapInvalidOrMissing,
-          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedCmapInvalidOrMissing,
+          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
           ": The CMap type is invalid")));
       }
     }
@@ -149,8 +149,8 @@ public class Type0FontValidator
         try {
           global::DripSharp.PdfCarton.Fonts.Cmap.CMap fontboxCMap
             = new global::DripSharp.PdfCarton.Fonts.Cmap.CMapParser(true).Parse(randomAccessRead);
-          int wmValue = fontboxCMap.GetWMode();
-          string cmnValue = fontboxCMap.GetName();
+          int wmValue = fontboxCMap.WMode;
+          string cmnValue = fontboxCMap.Name;
           int wmode = aCMap.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Wmode,
             global::DripSharp.PdfCarton.Preflight.PreflightConstants.FontDictionaryDefaultCmapWmode);
           global::DripSharp.PdfCarton.Cos.COSName type
@@ -158,19 +158,19 @@ public class Type0FontValidator
           string cmapName = aCMap.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Cmapname);
           if ((((cmapName == default!) || global::DripSharp.Runtime.JavaCompat.Equals("", cmapName))
             || (wmode > 1))) {
-            this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedCmapInvalidOrMissing,
-              global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+            this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedCmapInvalidOrMissing,
+              global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
               ": Some elements in the CMap dictionary are missing or invalid")));
           } else {
             if (!(((wmValue == wmode) && global::DripSharp.Runtime.JavaCompat.Equals(cmapName,
               cmnValue)))) {
-              this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedCmapInvalidOrMissing,
-                global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+              this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedCmapInvalidOrMissing,
+                global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
                 ": CMapName or WMode is inconsistent")));
             } else {
               if (!(global::DripSharp.PdfCarton.Cos.COSName.Cmap.Equals(type))) {
-                this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedCmapInvalidOrMissing,
-                  global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+                this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedCmapInvalidOrMissing,
+                  global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
                   ": The CMap type is invalid")));
               }
             }
@@ -184,8 +184,8 @@ public class Type0FontValidator
         }
       }
     } catch (global::System.IO.IOException e) {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidCmapDamaged,
-        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidCmapDamaged,
+        global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The CMap type is damaged"), e));
     }
     global::DripSharp.PdfCarton.Cos.COSDictionary cmapUsed
@@ -205,18 +205,18 @@ public class Type0FontValidator
         = cidSysInfo.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Supplement);
       if (!((((reg != default!) && (ord != default!))
         && (sup is global::DripSharp.PdfCarton.Cos.COSInteger)))) {
-        this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedSysinfo));
+        this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedSysinfo));
         result = false;
       }
     } else {
-      this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedSysinfo));
+      this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedSysinfo));
       result = false;
     }
     return result;
   }
 
   private void CompareCIDSystemInfo(global::DripSharp.PdfCarton.Cos.COSDictionary cmap) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary = this.Font.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary = this.Font.COSObject;
     global::DripSharp.PdfCarton.Cos.COSArray array
       = fontDictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.DescendantFonts);
     if (((array != default!) && (array.Size() > 0))) {
@@ -232,8 +232,8 @@ public class Type0FontValidator
       string ordCF = cfsi.GetString(global::DripSharp.PdfCarton.Cos.COSName.Ordering);
       if ((!global::DripSharp.Runtime.JavaCompat.Equals(regCF, regCM)
         || !global::DripSharp.Runtime.JavaCompat.Equals(ordCF, ordCM))) {
-        this.FontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedSysinfo,
-          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.GetName(),
+        this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedSysinfo,
+          global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
           ": The CIDSystemInfo is inconsistent")));
       }
     }

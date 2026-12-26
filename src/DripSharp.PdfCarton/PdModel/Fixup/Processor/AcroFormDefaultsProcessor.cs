@@ -17,7 +17,7 @@ public class AcroFormDefaultsProcessor
 
   public override void Process() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-      = base.Document.GetDocumentCatalog().GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
+      = base.Document.DocumentCatalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
     if ((acroForm != default!)) {
       this.VerifyOrCreateDefaults(acroForm);
     }
@@ -25,35 +25,35 @@ public class AcroFormDefaultsProcessor
 
   private void VerifyOrCreateDefaults(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm) {
     string adobeDefaultAppearanceString = "/Helv 0 Tf 0 g ";
-    if ((acroForm.GetDefaultAppearance().Length == 0)) {
-      acroForm.SetDefaultAppearance(adobeDefaultAppearanceString);
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(acroForm.GetCOSObject())).SetNeedToBeUpdated(true);
+    if ((acroForm.DefaultAppearance.Length == 0)) {
+      acroForm.DefaultAppearance = adobeDefaultAppearanceString;
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(acroForm.COSObject)).IsNeedToBeUpdated = true;
     }
     global::DripSharp.PdfCarton.PdModel.PDResources defaultResources
-      = acroForm.GetDefaultResources();
+      = acroForm.DefaultResources;
     if ((defaultResources == default!)) {
       defaultResources = new global::DripSharp.PdfCarton.PdModel.PDResources();
-      acroForm.SetDefaultResources(defaultResources);
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(acroForm.GetCOSObject())).SetNeedToBeUpdated(true);
+      acroForm.DefaultResources = defaultResources;
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(acroForm.COSObject)).IsNeedToBeUpdated = true;
     }
     global::DripSharp.PdfCarton.Cos.COSDictionary fontDict
-      = defaultResources.GetCOSObject().GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Font);
+      = defaultResources.COSObject.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.Font);
     if ((fontDict == default!)) {
       fontDict = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-      defaultResources.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Font,
+      defaultResources.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Font,
         fontDict);
     }
     if (!(fontDict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Helv))) {
       defaultResources.Put(global::DripSharp.PdfCarton.Cos.COSName.Helv,
         new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.Helvetica));
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(defaultResources.GetCOSObject())).SetNeedToBeUpdated(true);
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(fontDict)).SetNeedToBeUpdated(true);
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(defaultResources.COSObject)).IsNeedToBeUpdated = true;
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(fontDict)).IsNeedToBeUpdated = true;
     }
     if (!(fontDict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.ZaDb))) {
       defaultResources.Put(global::DripSharp.PdfCarton.Cos.COSName.ZaDb,
         new global::DripSharp.PdfCarton.PdModel.Font.PDType1Font(global::DripSharp.PdfCarton.PdModel.Font.Standard14Fonts.FontName.ZapfDingbats));
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(defaultResources.GetCOSObject())).SetNeedToBeUpdated(true);
-      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(fontDict)).SetNeedToBeUpdated(true);
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(defaultResources.COSObject)).IsNeedToBeUpdated = true;
+      ((global::DripSharp.PdfCarton.Cos.COSUpdateInfo)(fontDict)).IsNeedToBeUpdated = true;
     }
   }
 

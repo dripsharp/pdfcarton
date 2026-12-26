@@ -19,25 +19,25 @@ public abstract class PDMeshBasedShadingType
 
   internal global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch> CollectPatches(global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix, int controlPoints) {
-    global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.GetCOSObject();
+    global::DripSharp.PdfCarton.Cos.COSDictionary dict = this.COSObject;
     if (!((dict is global::DripSharp.PdfCarton.Cos.COSStream))) {
       return global::System.Array.Empty<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch>();
     }
     global::DripSharp.PdfCarton.PdModel.Common.PDRange rangeX = this.GetDecodeForParameter(0);
     global::DripSharp.PdfCarton.PdModel.Common.PDRange rangeY = this.GetDecodeForParameter(1);
     if (((((rangeX == default!) || (rangeY == default!))
-      || (global::DripSharp.Runtime.JavaCompat.CompareFloat(rangeX.GetMin(), rangeX.GetMax()) == 0))
-      || (global::DripSharp.Runtime.JavaCompat.CompareFloat(rangeY.GetMin(), rangeY.GetMax())
+      || (global::DripSharp.Runtime.JavaCompat.CompareFloat(rangeX.Min, rangeX.Max) == 0))
+      || (global::DripSharp.Runtime.JavaCompat.CompareFloat(rangeY.Min, rangeY.Max)
       == 0))) {
       return global::System.Array.Empty<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch>();
     }
-    int bitsPerFlag = this.GetBitsPerFlag();
+    int bitsPerFlag = this.BitsPerFlag;
     // Without any bits the end of the data is never reached.
-    if (((this.GetBitsPerCoordinate() <= 0) || (this.GetBitsPerComponent() <= 0))) {
+    if (((this.BitsPerCoordinate <= 0) || (this.BitsPerComponent <= 0))) {
       throw new global::System.IO.IOException("nothing to read, check bitsPerCoordinate and bitsPerColorComponent");
     }
     global::DripSharp.PdfCarton.PdModel.Common.PDRange[] colRange
-      = new global::DripSharp.PdfCarton.PdModel.Common.PDRange[this.GetNumberOfColorComponents()];
+      = new global::DripSharp.PdfCarton.PdModel.Common.PDRange[this.NumberOfColorComponents];
     for (int i = 0; (i < colRange.Length); ++i) {
       colRange[i] = this.GetDecodeForParameter(unchecked((2 + i)));
       if ((colRange[i] == default!)) {
@@ -48,10 +48,10 @@ public abstract class PDMeshBasedShadingType
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Patch>();
     long maxSrcCoord
       = unchecked((unchecked((long)(global::DripSharp.Runtime.JavaCompat.NumberLongValue(global::System.Math.Pow((double)(2),
-      (double)(this.GetBitsPerCoordinate()))))) - 1));
+      (double)(this.BitsPerCoordinate))))) - 1));
     long maxSrcColor
       = unchecked((unchecked((long)(global::DripSharp.Runtime.JavaCompat.NumberLongValue(global::System.Math.Pow((double)(2),
-      (double)(this.GetBitsPerComponent()))))) - 1)); {
+      (double)(this.BitsPerComponent))))) - 1)); {
       global::System.IO.Stream imageStream
         = ((global::DripSharp.PdfCarton.Cos.COSStream)(dict!)).CreateInputStream();
       global::System.Exception __dripsharpPrimary_93_26_0 = null!;
@@ -135,7 +135,7 @@ public abstract class PDMeshBasedShadingType
     global::DripSharp.PdfCarton.PdModel.Common.PDRange[] colRange,
     global::DripSharp.PdfCarton.Util.Matrix matrix, global::SkiaSharp.SKMatrix xform,
     int controlPoints) {
-    int numberOfColorComponents = this.GetNumberOfColorComponents();
+    int numberOfColorComponents = this.NumberOfColorComponents;
     float[][] color = global::DripSharp.Runtime.JavaCompat.NewJaggedArray<float>(4,
       numberOfColorComponents);
     global::DripSharp.PdfCarton.Drawing.Point2D[] points
@@ -156,22 +156,22 @@ public abstract class PDMeshBasedShadingType
       }
     }
     try {
-      int bitsPerCoordinate = this.GetBitsPerCoordinate();
+      int bitsPerCoordinate = this.BitsPerCoordinate;
       for (int i__207_22 = pStart; (i__207_22 < controlPoints); i__207_22++) {
         long x = input.ReadBits(bitsPerCoordinate);
         long y = input.ReadBits(bitsPerCoordinate);
-        float px = this.Interpolate((float)(x), maxSrcCoord, rangeX.GetMin(), rangeX.GetMax());
-        float py = this.Interpolate((float)(y), maxSrcCoord, rangeY.GetMin(), rangeY.GetMax());
+        float px = this.Interpolate((float)(x), maxSrcCoord, rangeX.Min, rangeX.Max);
+        float py = this.Interpolate((float)(y), maxSrcCoord, rangeY.Min, rangeY.Max);
         global::DripSharp.PdfCarton.Drawing.Point2D p = matrix.TransformPoint(px, py);
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TransformPoint(xform, p, p);
         points[i__207_22] = p;
       }
-      int bitsPerComponent = this.GetBitsPerComponent();
+      int bitsPerComponent = this.BitsPerComponent;
       for (int i__218_22 = cStart; (i__218_22 < 4); i__218_22++) {
         for (int j = 0; (j < numberOfColorComponents); j++) {
           long c = input.ReadBits(bitsPerComponent);
-          color[i__218_22][j] = this.Interpolate((float)(c), maxSrcColor, colRange[j].GetMin(),
-            colRange[j].GetMax());
+          color[i__218_22][j] = this.Interpolate((float)(c), maxSrcColor, colRange[j].Min,
+            colRange[j].Max);
         }
       }
     } catch (global::System.IO.EndOfStreamException ex) {

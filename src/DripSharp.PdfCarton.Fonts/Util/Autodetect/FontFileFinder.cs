@@ -37,9 +37,8 @@ public class FontFileFinder {
     if ((this.fontDirFinder == default!)) {
       this.fontDirFinder = this.DetermineDirFinder();
     }
-    global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaFile> fontDirs
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::System.Collections.Generic.IList<global::DripSharp.Runtime.JavaFile>>(this.fontDirFinder,
-      "Find", new global::System.Type[] {  }, new object[] {  });
+    global::System.Collections.Generic.IList<global::System.IO.FileInfo> fontDirs
+      = this.fontDirFinder.Find();
     global::System.Collections.Generic.IList<global::System.Uri> results
       = new global::System.Collections.Generic.List<global::System.Uri>();
     global::DripSharp.Runtime.JavaCompat.ForEach(fontDirs, (dir) => this.Walk(dir,

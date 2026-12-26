@@ -22,22 +22,22 @@ public class PDDefaultAppearanceStringTest {
     global::DripSharp.PdfCarton.Cos.COSString sampleString
       = new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("/",
-      this.fontResourceName.GetName()), " 12 Tf 0.019 0.305 0.627 rg")));
+      this.fontResourceName.Value), " 12 Tf 0.019 0.305 0.627 rg")));
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString defaultAppearanceString
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDDefaultAppearanceString(sampleString,
       this.resources);
     global::DripSharp.Testing.JavaAssertions.Equal((double)(12),
-      (double)(defaultAppearanceString.GetFontSize()), null, 0.001D);
+      (double)(defaultAppearanceString.FontSize), null, 0.001D);
     global::DripSharp.Testing.JavaAssertions.Equal(this.helvetica,
-      defaultAppearanceString.GetFont(), null);
+      defaultAppearanceString.Font, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance,
-      defaultAppearanceString.GetFontColor().GetColorSpace(), null);
+      defaultAppearanceString.FontColor.ColorSpace, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.019D,
-      (double)(defaultAppearanceString.GetFontColor().GetComponents()[0]), null, 1.0E-4D);
+      (double)(defaultAppearanceString.FontColor.Components[0]), null, 1.0E-4D);
     global::DripSharp.Testing.JavaAssertions.Equal(0.305D,
-      (double)(defaultAppearanceString.GetFontColor().GetComponents()[1]), null, 1.0E-4D);
+      (double)(defaultAppearanceString.FontColor.Components[1]), null, 1.0E-4D);
     global::DripSharp.Testing.JavaAssertions.Equal(0.627D,
-      (double)(defaultAppearanceString.GetFontColor().GetComponents()[2]), null, 1.0E-4D);
+      (double)(defaultAppearanceString.FontColor.Components[2]), null, 1.0E-4D);
   }
 
   internal virtual void TestFontResourceUnavailable() {

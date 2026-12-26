@@ -43,7 +43,7 @@ public sealed class TTFSubsetter {
     this.uniToGID = new global::DripSharp.Runtime.JavaTreeMap<int, int>();
     this.glyphIds = global::DripSharp.Runtime.JavaCompat.NewSortedSet<int>();
     this.invisibleGlyphIds = new global::System.Collections.Generic.HashSet<int>();
-    this.unicodeCmap = ttf.GetUnicodeCmapLookup();
+    this.unicodeCmap = ttf.UnicodeCmapLookup;
     this.glyphIds.Add(0);
   }
 
@@ -131,24 +131,24 @@ public sealed class TTFSubsetter {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(54);
     global::DripSharp.Runtime.JavaDataOutputStream @out
       = new global::DripSharp.Runtime.JavaDataOutputStream(bos);
-    global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable h = this.ttf.GetHeader();
-    this.WriteFixed(@out, (double)(h.GetVersion()));
-    this.WriteFixed(@out, (double)(h.GetFontRevision()));
+    global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable h = this.ttf.Header;
+    this.WriteFixed(@out, (double)(h.Version));
+    this.WriteFixed(@out, (double)(h.FontRevision));
     this.WriteUint32(@out, (long)(0));
-    this.WriteUint32(@out, h.GetMagicNumber());
-    this.WriteUint16(@out, h.GetFlags());
-    this.WriteUint16(@out, h.GetUnitsPerEm());
-    this.WriteLongDateTime(@out, h.GetCreated());
-    this.WriteLongDateTime(@out, h.GetModified());
-    this.WriteSInt16(@out, h.GetXMin());
-    this.WriteSInt16(@out, h.GetYMin());
-    this.WriteSInt16(@out, h.GetXMax());
-    this.WriteSInt16(@out, h.GetYMax());
-    this.WriteUint16(@out, h.GetMacStyle());
-    this.WriteUint16(@out, h.GetLowestRecPPEM());
-    this.WriteSInt16(@out, h.GetFontDirectionHint());
+    this.WriteUint32(@out, h.MagicNumber);
+    this.WriteUint16(@out, h.Flags);
+    this.WriteUint16(@out, h.UnitsPerEm);
+    this.WriteLongDateTime(@out, h.Created);
+    this.WriteLongDateTime(@out, h.Modified);
+    this.WriteSInt16(@out, h.XMin);
+    this.WriteSInt16(@out, h.YMin);
+    this.WriteSInt16(@out, h.XMax);
+    this.WriteSInt16(@out, h.YMax);
+    this.WriteUint16(@out, h.MacStyle);
+    this.WriteUint16(@out, h.LowestRecPPEM);
+    this.WriteSInt16(@out, h.FontDirectionHint);
     this.WriteSInt16(@out, unchecked((short)(1)));
-    this.WriteSInt16(@out, h.GetGlyphDataFormat());
+    this.WriteSInt16(@out, h.GlyphDataFormat);
     @out.flush();
     return bos.ToArray();
   }
@@ -158,29 +158,29 @@ public sealed class TTFSubsetter {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(36);
     global::DripSharp.Runtime.JavaDataOutputStream @out
       = new global::DripSharp.Runtime.JavaDataOutputStream(bos);
-    global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable h = this.ttf.GetHorizontalHeader();
-    this.WriteFixed(@out, (double)(h.GetVersion()));
-    this.WriteSInt16(@out, h.GetAscender());
-    this.WriteSInt16(@out, h.GetDescender());
-    this.WriteSInt16(@out, h.GetLineGap());
-    this.WriteUint16(@out, h.GetAdvanceWidthMax());
-    this.WriteSInt16(@out, h.GetMinLeftSideBearing());
-    this.WriteSInt16(@out, h.GetMinRightSideBearing());
-    this.WriteSInt16(@out, h.GetXMaxExtent());
-    this.WriteSInt16(@out, h.GetCaretSlopeRise());
-    this.WriteSInt16(@out, h.GetCaretSlopeRun());
-    this.WriteSInt16(@out, h.GetReserved1());
-    this.WriteSInt16(@out, h.GetReserved2());
-    this.WriteSInt16(@out, h.GetReserved3());
-    this.WriteSInt16(@out, h.GetReserved4());
-    this.WriteSInt16(@out, h.GetReserved5());
-    this.WriteSInt16(@out, h.GetMetricDataFormat());
+    global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable h = this.ttf.HorizontalHeader;
+    this.WriteFixed(@out, (double)(h.Version));
+    this.WriteSInt16(@out, h.Ascender);
+    this.WriteSInt16(@out, h.Descender);
+    this.WriteSInt16(@out, h.LineGap);
+    this.WriteUint16(@out, h.AdvanceWidthMax);
+    this.WriteSInt16(@out, h.MinLeftSideBearing);
+    this.WriteSInt16(@out, h.MinRightSideBearing);
+    this.WriteSInt16(@out, h.XMaxExtent);
+    this.WriteSInt16(@out, h.CaretSlopeRise);
+    this.WriteSInt16(@out, h.CaretSlopeRun);
+    this.WriteSInt16(@out, h.Reserved1);
+    this.WriteSInt16(@out, h.Reserved2);
+    this.WriteSInt16(@out, h.Reserved3);
+    this.WriteSInt16(@out, h.Reserved4);
+    this.WriteSInt16(@out, h.Reserved5);
+    this.WriteSInt16(@out, h.MetricDataFormat);
     int hmetrics = global::DripSharp.Runtime.JavaCompat.SortedSubSet(this.glyphIds,
-      0, h.GetNumberOfHMetrics()).Count;
+      0, h.NumberOfHMetrics).Count;
     if (((global::DripSharp.Runtime.JavaCompat.SortedLast(this.glyphIds)
-      >= h.GetNumberOfHMetrics())
+      >= h.NumberOfHMetrics)
       && !global::DripSharp.Runtime.JavaCompat.CollectionContains(this.glyphIds,
-      unchecked((h.GetNumberOfHMetrics() - 1))))) {
+      unchecked((h.NumberOfHMetrics - 1))))) {
       ++hmetrics;
     }
     this.WriteUint16(@out, hmetrics);
@@ -189,13 +189,13 @@ public sealed class TTFSubsetter {
   }
 
   private bool ShouldCopyNameRecord(global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord nr) {
-    return (((((nr.GetPlatformId()
+    return (((((nr.PlatformId
       == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.PlatformWindows)
-      && (nr.GetPlatformEncodingId()
+      && (nr.PlatformEncodingId
       == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.EncodingWindowsUnicodeBmp))
-      && (nr.GetLanguageId()
-      == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.LanguageWindowsEnUs)) && (nr.GetNameId()
-      >= 0)) && (nr.GetNameId() < 7));
+      && (nr.LanguageId
+      == global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord.LanguageWindowsEnUs)) && (nr.NameId
+      >= 0)) && (nr.NameId < 7));
   }
 
   private byte[] BuildNameTable() {
@@ -203,14 +203,14 @@ public sealed class TTFSubsetter {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(512);
     global::DripSharp.Runtime.JavaDataOutputStream @out
       = new global::DripSharp.Runtime.JavaDataOutputStream(bos);
-    global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable name = this.ttf.GetNaming();
+    global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable name = this.ttf.Naming;
     if (((name == default!) || ((this.keepTables != default!)
       && !global::DripSharp.Runtime.JavaCompat.CollectionContains(this.keepTables,
-      global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable.Tag)))) {
+      global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable.TableTag)))) {
       return default!;
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord> nameRecords
-      = name.GetNameRecords();
+      = name.NameRecords;
     int numRecords
       = (int)(global::System.Linq.Enumerable.LongCount(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(nameRecords),
       this.ShouldCopyNameRecord)));
@@ -225,8 +225,8 @@ public sealed class TTFSubsetter {
     int j = 0;
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord nameRecord in nameRecords) {
       if (this.ShouldCopyNameRecord(nameRecord)) {
-        int platform = nameRecord.GetPlatformId();
-        int encoding = nameRecord.GetPlatformEncodingId();
+        int platform = nameRecord.PlatformId;
+        int encoding = nameRecord.PlatformEncodingId;
         global::System.Text.Encoding charset
           = global::DripSharp.Runtime.JavaStandardCharsets.ISO88591;
         if (((platform == global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable.PlatformWindows)
@@ -243,8 +243,8 @@ public sealed class TTFSubsetter {
             }
           }
         }
-        string value = nameRecord.GetString();
-        if (((nameRecord.GetNameId() == 6) && (this.prefix != default!))) {
+        string value = nameRecord.String;
+        if (((nameRecord.NameId == 6) && (this.prefix != default!))) {
           value = global::DripSharp.Runtime.JavaCompat.Concat(this.prefix, value);
         }
         names[j] = global::DripSharp.Runtime.JavaCompat.StringGetBytes(value,
@@ -256,10 +256,10 @@ public sealed class TTFSubsetter {
     j = 0;
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.NameRecord nr in nameRecords) {
       if (this.ShouldCopyNameRecord(nr)) {
-        this.WriteUint16(@out, nr.GetPlatformId());
-        this.WriteUint16(@out, nr.GetPlatformEncodingId());
-        this.WriteUint16(@out, nr.GetLanguageId());
-        this.WriteUint16(@out, nr.GetNameId());
+        this.WriteUint16(@out, nr.PlatformId);
+        this.WriteUint16(@out, nr.PlatformEncodingId);
+        this.WriteUint16(@out, nr.LanguageId);
+        this.WriteUint16(@out, nr.NameId);
         this.WriteUint16(@out, names[j].Length);
         this.WriteUint16(@out, offset);
         offset += names[j].Length;
@@ -278,74 +278,74 @@ public sealed class TTFSubsetter {
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(32);
     global::DripSharp.Runtime.JavaDataOutputStream @out
       = new global::DripSharp.Runtime.JavaDataOutputStream(bos);
-    global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable p = this.ttf.GetMaximumProfile();
-    this.WriteFixed(@out, (double)(p.GetVersion()));
+    global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable p = this.ttf.MaximumProfile;
+    this.WriteFixed(@out, (double)(p.Version));
     this.WriteUint16(@out, this.glyphIds.Count);
-    if ((p.GetVersion() >= 1.0F)) {
-      this.WriteUint16(@out, p.GetMaxPoints());
-      this.WriteUint16(@out, p.GetMaxContours());
-      this.WriteUint16(@out, p.GetMaxCompositePoints());
-      this.WriteUint16(@out, p.GetMaxCompositeContours());
-      this.WriteUint16(@out, p.GetMaxZones());
-      this.WriteUint16(@out, p.GetMaxTwilightPoints());
-      this.WriteUint16(@out, p.GetMaxStorage());
-      this.WriteUint16(@out, p.GetMaxFunctionDefs());
-      this.WriteUint16(@out, p.GetMaxInstructionDefs());
-      this.WriteUint16(@out, p.GetMaxStackElements());
-      this.WriteUint16(@out, p.GetMaxSizeOfInstructions());
-      this.WriteUint16(@out, p.GetMaxComponentElements());
-      this.WriteUint16(@out, p.GetMaxComponentDepth());
+    if ((p.Version >= 1.0F)) {
+      this.WriteUint16(@out, p.MaxPoints);
+      this.WriteUint16(@out, p.MaxContours);
+      this.WriteUint16(@out, p.MaxCompositePoints);
+      this.WriteUint16(@out, p.MaxCompositeContours);
+      this.WriteUint16(@out, p.MaxZones);
+      this.WriteUint16(@out, p.MaxTwilightPoints);
+      this.WriteUint16(@out, p.MaxStorage);
+      this.WriteUint16(@out, p.MaxFunctionDefs);
+      this.WriteUint16(@out, p.MaxInstructionDefs);
+      this.WriteUint16(@out, p.MaxStackElements);
+      this.WriteUint16(@out, p.MaxSizeOfInstructions);
+      this.WriteUint16(@out, p.MaxComponentElements);
+      this.WriteUint16(@out, p.MaxComponentDepth);
     }
     @out.flush();
     return bos.ToArray();
   }
 
   private byte[] BuildOS2Table() {
-    global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = this.ttf.GetOS2Windows();
+    global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable os2 = this.ttf.OS2Windows;
     if ((((os2 == default!)
       || global::DripSharp.Runtime.JavaCompat.MapIsEmpty(this.uniToGID))
       || ((this.keepTables != default!)
       && !global::DripSharp.Runtime.JavaCompat.CollectionContains(this.keepTables,
-      global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.Tag)))) {
+      global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.TableTag)))) {
       return default!;
     }
     global::DripSharp.Runtime.JavaByteArrayOutputStream bos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(78);
     global::DripSharp.Runtime.JavaDataOutputStream @out
       = new global::DripSharp.Runtime.JavaDataOutputStream(bos);
-    this.WriteUint16(@out, os2.GetVersion());
-    this.WriteSInt16(@out, os2.GetAverageCharWidth());
-    this.WriteUint16(@out, os2.GetWeightClass());
-    this.WriteUint16(@out, os2.GetWidthClass());
-    this.WriteSInt16(@out, os2.GetFsType());
-    this.WriteSInt16(@out, os2.GetSubscriptXSize());
-    this.WriteSInt16(@out, os2.GetSubscriptYSize());
-    this.WriteSInt16(@out, os2.GetSubscriptXOffset());
-    this.WriteSInt16(@out, os2.GetSubscriptYOffset());
-    this.WriteSInt16(@out, os2.GetSuperscriptXSize());
-    this.WriteSInt16(@out, os2.GetSuperscriptYSize());
-    this.WriteSInt16(@out, os2.GetSuperscriptXOffset());
-    this.WriteSInt16(@out, os2.GetSuperscriptYOffset());
-    this.WriteSInt16(@out, os2.GetStrikeoutSize());
-    this.WriteSInt16(@out, os2.GetStrikeoutPosition());
-    this.WriteSInt16(@out, unchecked((short)(unchecked((short)(os2.GetFamilyClass())))));
-    @out.Write(os2.GetPanose());
+    this.WriteUint16(@out, os2.Version);
+    this.WriteSInt16(@out, os2.AverageCharWidth);
+    this.WriteUint16(@out, os2.WeightClass);
+    this.WriteUint16(@out, os2.WidthClass);
+    this.WriteSInt16(@out, os2.FsType);
+    this.WriteSInt16(@out, os2.SubscriptXSize);
+    this.WriteSInt16(@out, os2.SubscriptYSize);
+    this.WriteSInt16(@out, os2.SubscriptXOffset);
+    this.WriteSInt16(@out, os2.SubscriptYOffset);
+    this.WriteSInt16(@out, os2.SuperscriptXSize);
+    this.WriteSInt16(@out, os2.SuperscriptYSize);
+    this.WriteSInt16(@out, os2.SuperscriptXOffset);
+    this.WriteSInt16(@out, os2.SuperscriptYOffset);
+    this.WriteSInt16(@out, os2.StrikeoutSize);
+    this.WriteSInt16(@out, os2.StrikeoutPosition);
+    this.WriteSInt16(@out, unchecked((short)(unchecked((short)(os2.FamilyClass)))));
+    @out.Write(os2.Panose);
     this.WriteUint32(@out, (long)(0));
     this.WriteUint32(@out, (long)(0));
     this.WriteUint32(@out, (long)(0));
     this.WriteUint32(@out, (long)(0));
-    @out.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(os2.GetAchVendId(),
+    @out.Write(global::DripSharp.Runtime.JavaCompat.StringGetBytes(os2.AchVendId,
       global::DripSharp.Runtime.JavaStandardCharsets.USASCII));
-    this.WriteUint16(@out, os2.GetFsSelection());
+    this.WriteUint16(@out, os2.FsSelection);
     this.WriteUint16(@out,
       (int)(global::DripSharp.Runtime.JavaCompat.SortedFirstKey(this.uniToGID)));
     this.WriteUint16(@out,
       (int)(global::DripSharp.Runtime.JavaCompat.SortedLastKey(this.uniToGID)));
-    this.WriteUint16(@out, os2.GetTypoAscender());
-    this.WriteUint16(@out, os2.GetTypoDescender());
-    this.WriteUint16(@out, os2.GetTypoLineGap());
-    this.WriteUint16(@out, os2.GetWinAscent());
-    this.WriteUint16(@out, os2.GetWinDescent());
+    this.WriteUint16(@out, os2.TypoAscender);
+    this.WriteUint16(@out, os2.TypoDescender);
+    this.WriteUint16(@out, os2.TypoLineGap);
+    this.WriteUint16(@out, os2.WinAscent);
+    this.WriteUint16(@out, os2.WinDescent);
     @out.flush();
     return bos.ToArray();
   }
@@ -369,20 +369,20 @@ public sealed class TTFSubsetter {
     }
     this.hasAddedCompoundReferences = true;
     bool hasNested;
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable g = this.ttf.GetGlyph();
-    long[] offsets = this.ttf.GetIndexToLocation().GetOffsets();
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable g = this.ttf.Glyph;
+    long[] offsets = this.ttf.IndexToLocation.Offsets;
     do {
       global::System.Collections.Generic.ISet<int> glyphIdsToAdd = default!; {
         global::System.IO.Stream @is = this.ttf.GetOriginalData();
         global::System.Exception __dripsharpPrimary_508_30_0 = null!;
         try {
           long isResult = global::DripSharp.Runtime.JavaCompat.InputStreamSkip(@is,
-            g.GetOffset());
+            g.Offset);
           if ((global::DripSharp.Runtime.JavaCompat.CompareLong(isResult,
-            g.GetOffset()) != 0)) {
+            g.Offset) != 0)) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.TTFSubsetter.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Tried skipping ",
-              g.GetOffset()), " bytes but skipped only "), isResult), " bytes")));
+              g.Offset), " bytes but skipped only "), isResult), " bytes")));
           }
           long lastOff = 0L;
           foreach (int gid in this.glyphIds) {
@@ -462,18 +462,18 @@ public sealed class TTFSubsetter {
   private byte[] BuildGlyfTable(long[] newOffsets) {
     global::DripSharp.Runtime.JavaByteArrayOutputStream bos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream(512);
-    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable g = this.ttf.GetGlyph();
-    long[] offsets = this.ttf.GetIndexToLocation().GetOffsets(); {
+    global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable g = this.ttf.Glyph;
+    long[] offsets = this.ttf.IndexToLocation.Offsets; {
       global::System.IO.Stream @is = this.ttf.GetOriginalData();
       global::System.Exception __dripsharpPrimary_602_26_0 = null!;
       try {
         long isResult = global::DripSharp.Runtime.JavaCompat.InputStreamSkip(@is,
-          g.GetOffset());
+          g.Offset);
         if ((global::DripSharp.Runtime.JavaCompat.CompareLong(isResult,
-          g.GetOffset()) != 0)) {
+          g.Offset) != 0)) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.TTFSubsetter.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Tried skipping ",
-            g.GetOffset()), " bytes but skipped only "), isResult), " bytes")));
+            g.Offset), " bytes but skipped only "), isResult), " bytes")));
         }
         long lastOff = 0;
         long newOffset = 0;
@@ -585,11 +585,11 @@ public sealed class TTFSubsetter {
   }
 
   private byte[] BuildCmapTable() {
-    if ((((this.ttf.GetCmap() == default!)
+    if ((((this.ttf.Cmap == default!)
       || global::DripSharp.Runtime.JavaCompat.MapIsEmpty(this.uniToGID))
       || ((this.keepTables != default!)
       && !global::DripSharp.Runtime.JavaCompat.CollectionContains(this.keepTables,
-      global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable.Tag)))) {
+      global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable.TableTag)))) {
       return default!;
     }
     global::DripSharp.Runtime.JavaByteArrayOutputStream bos
@@ -613,7 +613,7 @@ public sealed class TTFSubsetter {
     int[] endCode = new int[startCode.Length];
     int[] idDelta = new int[startCode.Length];
     int segCount = 0;
-    while (it.HasNext()) {
+    while (it.HasNext) {
       global::DripSharp.Runtime.JavaMapEntry<int, int> curChar2Gid = it.Next()!;
       int curGid = this.GetNewGlyphId((int?)(curChar2Gid.Value));
       if ((curChar2Gid.Key > 65535)) {
@@ -683,11 +683,11 @@ public sealed class TTFSubsetter {
   }
 
   private byte[] BuildPostTable() {
-    global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable post = this.ttf.GetPostScript();
-    if ((((post == default!) || (post.GetGlyphNames() == default!)) || ((this.keepTables
+    global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable post = this.ttf.PostScript;
+    if ((((post == default!) || (post.GlyphNames == default!)) || ((this.keepTables
       != default!)
       && !global::DripSharp.Runtime.JavaCompat.CollectionContains(this.keepTables,
-      global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.Tag)))) {
+      global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.TableTag)))) {
       return default!;
     }
     global::DripSharp.Runtime.JavaByteArrayOutputStream bos
@@ -695,14 +695,14 @@ public sealed class TTFSubsetter {
     global::DripSharp.Runtime.JavaDataOutputStream @out
       = new global::DripSharp.Runtime.JavaDataOutputStream(bos);
     this.WriteFixed(@out, 2.0D);
-    this.WriteFixed(@out, (double)(post.GetItalicAngle()));
-    this.WriteSInt16(@out, post.GetUnderlinePosition());
-    this.WriteSInt16(@out, post.GetUnderlineThickness());
-    this.WriteUint32(@out, post.GetIsFixedPitch());
-    this.WriteUint32(@out, post.GetMinMemType42());
-    this.WriteUint32(@out, post.GetMaxMemType42());
-    this.WriteUint32(@out, post.GetMinMemType1());
-    this.WriteUint32(@out, post.GetMaxMemType1());
+    this.WriteFixed(@out, (double)(post.ItalicAngle));
+    this.WriteSInt16(@out, post.UnderlinePosition);
+    this.WriteSInt16(@out, post.UnderlineThickness);
+    this.WriteUint32(@out, post.IsFixedPitch);
+    this.WriteUint32(@out, post.MinMemType42);
+    this.WriteUint32(@out, post.MaxMemType42);
+    this.WriteUint32(@out, post.MinMemType1);
+    this.WriteUint32(@out, post.MaxMemType1);
     this.WriteUint16(@out, this.glyphIds.Count);
     global::System.Collections.Generic.IDictionary<string, int> names
       = new global::DripSharp.Runtime.JavaLinkedHashMap<string, int>();
@@ -733,23 +733,23 @@ public sealed class TTFSubsetter {
   private byte[] BuildHmtxTable() {
     global::DripSharp.Runtime.JavaByteArrayOutputStream bos
       = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
-    global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable h = this.ttf.GetHorizontalHeader();
+    global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable h = this.ttf.HorizontalHeader;
     global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable hm
-      = this.ttf.GetHorizontalMetrics();
+      = this.ttf.HorizontalMetrics;
     global::System.IO.Stream @is = this.ttf.GetOriginalData();
-    int lastgid = unchecked((h.GetNumberOfHMetrics() - 1));
+    int lastgid = unchecked((h.NumberOfHMetrics - 1));
     bool needLastGidWidth
       = ((global::DripSharp.Runtime.JavaCompat.SortedLast(this.glyphIds) > lastgid)
       && !global::DripSharp.Runtime.JavaCompat.CollectionContains(this.glyphIds,
       lastgid));
     try {
       long isResult = global::DripSharp.Runtime.JavaCompat.InputStreamSkip(@is,
-        hm.GetOffset());
+        hm.Offset);
       if ((global::DripSharp.Runtime.JavaCompat.CompareLong(isResult,
-        hm.GetOffset()) != 0)) {
+        hm.Offset) != 0)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.TTFSubsetter.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Tried skipping ",
-          hm.GetOffset()), " bytes but only "), isResult), " bytes skipped")));
+          hm.Offset), " bytes but only "), isResult), " bytes skipped")));
       }
       long lastOffset = 0;
       foreach (int gid in this.glyphIds) {
@@ -769,8 +769,8 @@ public sealed class TTFSubsetter {
             offset = unchecked((lastgid * 4L));
             lastOffset = this.CopyBytes(@is, bos, offset, lastOffset, 2);
           }
-          offset = unchecked((unchecked((h.GetNumberOfHMetrics() * 4L)) + unchecked((unchecked((gid
-            - h.GetNumberOfHMetrics())) * 2L))));
+          offset = unchecked((unchecked((h.NumberOfHMetrics * 4L)) + unchecked((unchecked((gid
+            - h.NumberOfHMetrics)) * 2L))));
           lastOffset = this.CopyBytes(@is, bos, offset, lastOffset, 2);
         }
       }
@@ -822,34 +822,34 @@ public sealed class TTFSubsetter {
           = new global::DripSharp.Runtime.JavaTreeMap<string, byte[]>();
         if ((os2 != default!)) {
           global::DripSharp.Runtime.JavaCompat.MapPut(tables,
-            global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.Tag, os2);
+            global::DripSharp.PdfCarton.Fonts.Ttf.OS2WindowsMetricsTable.TableTag, os2);
         }
         if ((cmap != default!)) {
           global::DripSharp.Runtime.JavaCompat.MapPut(tables,
-            global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable.Tag, cmap);
+            global::DripSharp.PdfCarton.Fonts.Ttf.CmapTable.TableTag, cmap);
         }
         global::DripSharp.Runtime.JavaCompat.MapPut(tables,
-          global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable.Tag, glyf);
+          global::DripSharp.PdfCarton.Fonts.Ttf.GlyphTable.TableTag, glyf);
         global::DripSharp.Runtime.JavaCompat.MapPut(tables,
-          global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable.Tag, head);
+          global::DripSharp.PdfCarton.Fonts.Ttf.HeaderTable.TableTag, head);
         global::DripSharp.Runtime.JavaCompat.MapPut(tables,
-          global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable.Tag, hhea);
+          global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalHeaderTable.TableTag, hhea);
         global::DripSharp.Runtime.JavaCompat.MapPut(tables,
-          global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable.Tag, hmtx);
+          global::DripSharp.PdfCarton.Fonts.Ttf.HorizontalMetricsTable.TableTag, hmtx);
         global::DripSharp.Runtime.JavaCompat.MapPut(tables,
-          global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable.Tag, loca);
+          global::DripSharp.PdfCarton.Fonts.Ttf.IndexToLocationTable.TableTag, loca);
         global::DripSharp.Runtime.JavaCompat.MapPut(tables,
-          global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable.Tag, maxp);
+          global::DripSharp.PdfCarton.Fonts.Ttf.MaximumProfileTable.TableTag, maxp);
         if ((name != default!)) {
           global::DripSharp.Runtime.JavaCompat.MapPut(tables,
-            global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable.Tag, name);
+            global::DripSharp.PdfCarton.Fonts.Ttf.NamingTable.TableTag, name);
         }
         if ((post != default!)) {
           global::DripSharp.Runtime.JavaCompat.MapPut(tables,
-            global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.Tag, post);
+            global::DripSharp.PdfCarton.Fonts.Ttf.PostScriptTable.TableTag, post);
         }
         foreach (global::DripSharp.Runtime.JavaMapEntry<string,
-          global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable> entry__1065_46 in global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.ttf.GetTableMap())) {
+          global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable> entry__1065_46 in global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.ttf.TableMap)) {
           string tag = entry__1065_46.Key;
           global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable table = entry__1065_46.Value;
           if ((!global::DripSharp.Runtime.JavaCompat.MapContainsKey(tables, tag)

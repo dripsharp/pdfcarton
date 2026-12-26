@@ -26,7 +26,7 @@ public sealed class PDTextField
 
   public PDTextField(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm)
   : base(acroForm) {
-    this.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ft,
+    this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Ft,
       global::DripSharp.PdfCarton.Cos.COSName.Tx);
   }
 
@@ -37,113 +37,82 @@ public sealed class PDTextField
 
   }
 
-  public bool IsMultiline() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_MULTILINE);
+  public bool IsMultiline {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_MULTILINE);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_MULTILINE, value);
   }
 
-  public void SetMultiline(bool multiline) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_MULTILINE, multiline);
+  public bool IsPassword {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_PASSWORD);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_PASSWORD, value);
   }
 
-  public bool IsPassword() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_PASSWORD);
+  public bool IsFileSelect {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_FILE_SELECT);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_FILE_SELECT,
+        value);
   }
 
-  public void SetPassword(bool password) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_PASSWORD, password);
+  public bool DoNotSpellCheck {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_DO_NOT_SPELL_CHECK);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_DO_NOT_SPELL_CHECK,
+        value);
   }
 
-  public bool IsFileSelect() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_FILE_SELECT);
+  public bool DoNotScroll {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_DO_NOT_SCROLL);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_DO_NOT_SCROLL,
+        value);
   }
 
-  public void SetFileSelect(bool fileSelect) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_FILE_SELECT,
-      fileSelect);
+  public bool IsComb {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_COMB);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_COMB, value);
   }
 
-  public bool DoNotSpellCheck() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_DO_NOT_SPELL_CHECK);
+  public bool IsRichText {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_RICH_TEXT);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_RICH_TEXT, value);
   }
 
-  public void SetDoNotSpellCheck(bool doNotSpellCheck) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_DO_NOT_SPELL_CHECK,
-      doNotSpellCheck);
-  }
-
-  public bool DoNotScroll() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_DO_NOT_SCROLL);
-  }
-
-  public void SetDoNotScroll(bool doNotScroll) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_DO_NOT_SCROLL,
-      doNotScroll);
-  }
-
-  public bool IsComb() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_COMB);
-  }
-
-  public void SetComb(bool comb) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_COMB, comb);
-  }
-
-  public bool IsRichText() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_RICH_TEXT);
-  }
-
-  public void SetRichText(bool richText) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDTextField.FLAG_RICH_TEXT, richText);
-  }
-
-  public int GetMaxLen() {
-    return this.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.MaxLen);
-  }
-
-  public void SetMaxLen(int maxLen) {
-    this.GetCOSObject().SetInt(global::DripSharp.PdfCarton.Cos.COSName.MaxLen, maxLen);
+  public int MaxLen {
+    get => this.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.MaxLen);
+    set => this.COSObject.SetInt(global::DripSharp.PdfCarton.Cos.COSName.MaxLen, value);
   }
 
   public override void SetValue(string value) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.V, value);
+    this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.V, value);
     this.ApplyChange();
   }
 
-  public void SetDefaultValue(string value) {
-    this.GetCOSObject().SetString(global::DripSharp.PdfCarton.Cos.COSName.Dv, value);
+  public string Value => this.GetStringOrStream(this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.V));
+
+  public string DefaultValue {
+    get => this.GetStringOrStream(this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Dv));
+    set => this.COSObject.SetString(global::DripSharp.PdfCarton.Cos.COSName.Dv, value);
   }
 
-  public string GetValue() {
-    return this.GetStringOrStream(this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.V));
-  }
-
-  public string GetDefaultValue() {
-    return this.GetStringOrStream(this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Dv));
-  }
-
-  public override string GetValueAsString() {
-    return this.GetValue();
-  }
+  public override string ValueAsString => this.Value;
 
   internal override void ConstructAppearances() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper apHelper;
     apHelper
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper(this);
-    apHelper.SetAppearanceValue(this.GetValue());
+    apHelper.SetAppearanceValue(this.Value);
   }
 
   static PDTextField() {

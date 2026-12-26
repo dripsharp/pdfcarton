@@ -83,28 +83,26 @@ public class ShadedTriangle {
       (int)global::DripSharp.Runtime.JavaCompat.MathRound(p0.Y), (int)global::DripSharp.Runtime.JavaCompat.MathRound(p1.X), (int)global::DripSharp.Runtime.JavaCompat.MathRound(p1.Y), this.Color[from], this.Color[to]);
   }
 
-  public virtual int GetDeg() {
-    return this.degree;
+  public virtual int Deg => this.degree;
+
+  public virtual int[] Boundary {
+    get {
+      int[] boundary = new int[4];
+      int x0 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.x0);
+      int x1 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.x1);
+      int x2 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.x2);
+      int y0 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.y0);
+      int y1 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.y1);
+      int y2 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.y2);
+      boundary[0] = global::System.Math.Min(global::System.Math.Min(x0, x1), x2);
+      boundary[1] = global::System.Math.Max(global::System.Math.Max(x0, x1), x2);
+      boundary[2] = global::System.Math.Min(global::System.Math.Min(y0, y1), y2);
+      boundary[3] = global::System.Math.Max(global::System.Math.Max(y0, y1), y2);
+      return boundary;
+    }
   }
 
-  public virtual int[] GetBoundary() {
-    int[] boundary = new int[4];
-    int x0 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.x0);
-    int x1 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.x1);
-    int x2 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.x2);
-    int y0 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.y0);
-    int y1 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.y1);
-    int y2 = (int)global::DripSharp.Runtime.JavaCompat.MathRound(this.y2);
-    boundary[0] = global::System.Math.Min(global::System.Math.Min(x0, x1), x2);
-    boundary[1] = global::System.Math.Max(global::System.Math.Max(x0, x1), x2);
-    boundary[2] = global::System.Math.Min(global::System.Math.Min(y0, y1), y2);
-    boundary[3] = global::System.Math.Max(global::System.Math.Max(y0, y1), y2);
-    return boundary;
-  }
-
-  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Line GetLine() {
-    return this.line;
-  }
+  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Shading.Line Line => this.line;
 
   public virtual bool Contains(global::DripSharp.PdfCarton.Drawing.Point2D p) {
     return this.Contains(p.X, p.Y);

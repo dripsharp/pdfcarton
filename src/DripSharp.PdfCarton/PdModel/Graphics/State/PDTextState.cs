@@ -28,76 +28,49 @@ public class PDTextState {
 
   private bool knockout = true;
 
-  public virtual float GetCharacterSpacing() {
-    return this.characterSpacing;
+  public virtual float CharacterSpacing {
+    get => this.characterSpacing;
+    set => this.characterSpacing = value;
   }
 
-  public virtual void SetCharacterSpacing(float value) {
-    this.characterSpacing = value;
+  public virtual float WordSpacing {
+    get => this.wordSpacing;
+    set => this.wordSpacing = value;
   }
 
-  public virtual float GetWordSpacing() {
-    return this.wordSpacing;
+  public virtual float HorizontalScaling {
+    get => this.horizontalScaling;
+    set => this.horizontalScaling = value;
   }
 
-  public virtual void SetWordSpacing(float value) {
-    this.wordSpacing = value;
+  public virtual float Leading {
+    get => this.leading;
+    set => this.leading = value;
   }
 
-  public virtual float GetHorizontalScaling() {
-    return this.horizontalScaling;
+  public virtual global::DripSharp.PdfCarton.PdModel.Font.PDFont Font {
+    get => this.font;
+    set => this.font = value;
   }
 
-  public virtual void SetHorizontalScaling(float value) {
-    this.horizontalScaling = value;
+  public virtual float FontSize {
+    get => this.fontSize;
+    set => this.fontSize = value;
   }
 
-  public virtual float GetLeading() {
-    return this.leading;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode RenderingMode {
+    get => this.renderingMode;
+    set => this.renderingMode = value;
   }
 
-  public virtual void SetLeading(float value) {
-    this.leading = value;
+  public virtual float Rise {
+    get => this.rise;
+    set => this.rise = value;
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Font.PDFont GetFont() {
-    return this.font;
-  }
-
-  public virtual void SetFont(global::DripSharp.PdfCarton.PdModel.Font.PDFont value) {
-    this.font = value;
-  }
-
-  public virtual float GetFontSize() {
-    return this.fontSize;
-  }
-
-  public virtual void SetFontSize(float value) {
-    this.fontSize = value;
-  }
-
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode GetRenderingMode() {
-    return this.renderingMode;
-  }
-
-  public virtual void SetRenderingMode(global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode renderingMode) {
-    this.renderingMode = renderingMode;
-  }
-
-  public virtual float GetRise() {
-    return this.rise;
-  }
-
-  public virtual void SetRise(float value) {
-    this.rise = value;
-  }
-
-  public virtual bool GetKnockoutFlag() {
-    return this.knockout;
-  }
-
-  public virtual void SetKnockoutFlag(bool value) {
-    this.knockout = value;
+  public virtual bool KnockoutFlag {
+    get => this.knockout;
+    set => this.knockout = value;
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDTextState Clone() {

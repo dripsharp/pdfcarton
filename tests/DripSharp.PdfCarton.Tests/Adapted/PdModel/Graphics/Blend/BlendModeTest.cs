@@ -72,235 +72,235 @@ public class BlendModeTest {
   }
 
   internal virtual void TestBlendModeNormal() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Normal,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(3.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.GetBlendChannelFunction().BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.BlendChannelFunction.BlendChannel(3.0F,
       5.0F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Normal,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Compatible.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Compatible.COSName, null);
   }
 
   internal virtual void TestBlendModeMultiply() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Multiply,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(15.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.GetBlendChannelFunction().BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.BlendChannelFunction.BlendChannel(3.0F,
       5.0F), null);
   }
 
   internal virtual void TestBlendModeScreen() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Screen,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(-7.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.GetBlendChannelFunction().BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.BlendChannelFunction.BlendChannel(3.0F,
       5.0F), null);
   }
 
   internal virtual void TestBlendModeOverlay() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Overlay,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.GetBlendChannelFunction().BlendChannel(1.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.BlendChannelFunction.BlendChannel(1.0F,
       0.0F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.3F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.GetBlendChannelFunction().BlendChannel(0.5F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.BlendChannelFunction.BlendChannel(0.5F,
       0.3F), null);
   }
 
   internal virtual void TestBlendModeDarken() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Darken,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(3.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.GetBlendChannelFunction().BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.BlendChannelFunction.BlendChannel(3.0F,
       5.0F), null);
   }
 
   internal virtual void TestBlendModeLighten() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Lighten,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(5.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.GetBlendChannelFunction().BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.BlendChannelFunction.BlendChannel(3.0F,
       5.0F), null);
   }
 
   internal virtual void TestBlendModeColorDodge() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.ColorDodge,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.GetBlendChannelFunction().BlendChannel(1.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.BlendChannelFunction.BlendChannel(1.0F,
       0.0F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(1.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.GetBlendChannelFunction().BlendChannel(0.3F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.BlendChannelFunction.BlendChannel(0.3F,
       0.7F), null);
   }
 
   internal virtual void TestBlendModeColorBurn() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.ColorBurn,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(1.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.GetBlendChannelFunction().BlendChannel(0.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.BlendChannelFunction.BlendChannel(0.0F,
       1.0F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.GetBlendChannelFunction().BlendChannel(0.7F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.BlendChannelFunction.BlendChannel(0.7F,
       0.3F), null);
   }
 
   internal virtual void TestBlendModeHardLight() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.HardLight,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.GetBlendChannelFunction().BlendChannel(0.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendChannelFunction.BlendChannel(0.0F,
       0.5F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.2F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.GetBlendChannelFunction().BlendChannel(0.2F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendChannelFunction.BlendChannel(0.2F,
       0.5F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.52F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.GetBlendChannelFunction().BlendChannel(0.6F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendChannelFunction.BlendChannel(0.6F,
       0.4F), null);
   }
 
   internal virtual void TestBlendModeSoftLight() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.SoftLight,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.25F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.GetBlendChannelFunction().BlendChannel(0.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendChannelFunction.BlendChannel(0.0F,
       0.5F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.35F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.GetBlendChannelFunction().BlendChannel(0.2F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendChannelFunction.BlendChannel(0.2F,
       0.5F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.2F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.GetBlendChannelFunction().BlendChannel(0.5F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendChannelFunction.BlendChannel(0.5F,
       0.2F), null);
   }
 
   internal virtual void TestBlendModeDifference() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Difference,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(2.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.GetBlendChannelFunction().BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.BlendChannelFunction.BlendChannel(3.0F,
       5.0F), null);
   }
 
   internal virtual void TestBlendModeExclusion() {
-    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Exclusion,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Exclusion.COSName, null);
   }
 
   internal virtual void TestBlendModeHue() {
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Hue,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Hue.COSName, null);
   }
 
   internal virtual void TestBlendModeSaturation() {
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Saturation,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Saturation.COSName, null);
   }
 
   internal virtual void TestBlendModeLuminosity() {
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Luminosity,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Luminosity.COSName, null);
   }
 
   internal virtual void TestBlendModeColor() {
-    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Color.IsSeparableBlendMode(),
+    global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Color.IsSeparableBlendMode,
       null);
-    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Color.GetBlendFunction(),
+    global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Color.BlendFunction,
       null);
-    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Color.GetBlendChannelFunction(),
+    global::DripSharp.Testing.JavaAssertions.Null(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Color.BlendChannelFunction,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Color,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Color.GetCOSName(), null);
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Color.COSName, null);
   }
 
   [Xunit.Fact]

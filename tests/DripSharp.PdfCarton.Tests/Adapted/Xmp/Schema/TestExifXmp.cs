@@ -13,15 +13,15 @@ public class TestExifXmp {
       try {
         global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser builder
           = new global::DripSharp.PdfCarton.Xmp.Xml.DomXmpParser();
-        builder.SetStrictParsing(false);
+        builder.IsStrictParsing = false;
         global::DripSharp.PdfCarton.Xmp.XMPMetadata rxmp = builder.Parse(@is);
         global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema schema
           = (global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema)(rxmp.GetSchema(typeof(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema))!);
         global::DripSharp.PdfCarton.Xmp.Types.TextType ss
           = (global::DripSharp.PdfCarton.Xmp.Types.TextType)(schema.GetProperty(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-          global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.SpectralSensitivity))!);
+          global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.SpectralSensitivityKey))!);
         global::DripSharp.Testing.JavaAssertions.NotNull(ss, null);
-        global::DripSharp.Testing.JavaAssertions.Equal("spectral sens value", ss.GetValue(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal("spectral sens value", ss.Value, null);
       } catch (global::System.Exception __dripsharpCaught_45_26_0) {
         __dripsharpPrimary_45_26_0 = __dripsharpCaught_45_26_0;
         throw;
@@ -34,18 +34,18 @@ public class TestExifXmp {
   internal virtual void TestGenerate() {
     global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata
       = global::DripSharp.PdfCarton.Xmp.XMPMetadata.CreateXMPMetadata();
-    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tmapping = metadata.GetTypeMapping();
+    global::DripSharp.PdfCarton.Xmp.Types.TypeMapping tmapping = metadata.TypeMapping;
     global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema exif
       = new global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema(metadata);
     metadata.AddSchema(exif);
     global::DripSharp.PdfCarton.Xmp.Types.OECFType oecf
       = new global::DripSharp.PdfCarton.Xmp.Types.OECFType(metadata);
     oecf.AddProperty(tmapping.CreateInteger(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      oecf.GetNamespace()), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      oecf.GetPrefix()), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Types.OECFType.Columns), 14));
-    oecf.SetPropertyName(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.Oecf));
+      oecf.Namespace), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+      oecf.Prefix), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+      global::DripSharp.PdfCarton.Xmp.Types.OECFType.ColumnsKey), 14));
+    oecf.PropertyName = global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+      global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.OecfKey);
     exif.AddProperty(oecf);
     global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer serializer
       = new global::DripSharp.PdfCarton.Xmp.Xml.XmpSerializer();

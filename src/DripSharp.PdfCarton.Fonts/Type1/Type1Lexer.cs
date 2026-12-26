@@ -77,8 +77,8 @@ internal class Type1Lexer {
     return this.aheadToken;
   }
 
-  public virtual bool PeekKind(global::DripSharp.PdfCarton.Fonts.Type1.Token.Kind kind) {
-    return ((this.aheadToken != default!) && (this.aheadToken.GetKind() == kind));
+  public virtual bool PeekKind(global::DripSharp.PdfCarton.Fonts.Type1.TokenKind kind) {
+    return ((this.aheadToken != default!) && (this.aheadToken.Kind == kind));
   }
 
   private char GetChar() {
@@ -174,7 +174,7 @@ internal class Type1Lexer {
                                     "RD")
                                     || global::DripSharp.Runtime.JavaCompat.Equals(name,
                                     "-|"))) {
-                                    if (((prevToken != default!) && (prevToken.GetKind()
+                                    if (((prevToken != default!) && (prevToken.Kind
                                       == global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER))) {
                                       return this.ReadCharString(prevToken.IntValue());
                                     } else {

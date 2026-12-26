@@ -29,40 +29,34 @@ public class PDRange : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable 
     this.startingIndex = index;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.rangeArray;
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.rangeArray;
+
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray COSArray => this.rangeArray;
+
+  public virtual float Min {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSNumber min
+        = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.rangeArray.GetObject(unchecked((this.startingIndex
+        * 2)))!);
+      return min.FloatValue();
+    }
+    set => this.rangeArray.Set(unchecked((this.startingIndex * 2)),
+        new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetCOSArray() {
-    return this.rangeArray;
-  }
-
-  public virtual float GetMin() {
-    global::DripSharp.PdfCarton.Cos.COSNumber min
-      = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.rangeArray.GetObject(unchecked((this.startingIndex
-      * 2)))!);
-    return min.FloatValue();
-  }
-
-  public virtual void SetMin(float min) {
-    this.rangeArray.Set(unchecked((this.startingIndex * 2)),
-      new global::DripSharp.PdfCarton.Cos.COSFloat(min));
-  }
-
-  public virtual float GetMax() {
-    global::DripSharp.PdfCarton.Cos.COSNumber max
-      = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.rangeArray.GetObject(unchecked((unchecked((this.startingIndex
-      * 2)) + 1)))!);
-    return max.FloatValue();
-  }
-
-  public virtual void SetMax(float max) {
-    this.rangeArray.Set(unchecked((unchecked((this.startingIndex * 2)) + 1)),
-      new global::DripSharp.PdfCarton.Cos.COSFloat(max));
+  public virtual float Max {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSNumber max
+        = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.rangeArray.GetObject(unchecked((unchecked((this.startingIndex
+        * 2)) + 1)))!);
+      return max.FloatValue();
+    }
+    set => this.rangeArray.Set(unchecked((unchecked((this.startingIndex * 2)) + 1)),
+        new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("PDRange{",
-      this.GetMin()), ", "), this.GetMax()), '}');
+      this.Min), ", "), this.Max), '}');
   }
 }

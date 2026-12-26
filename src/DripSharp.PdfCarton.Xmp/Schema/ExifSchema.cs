@@ -12,241 +12,241 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
   "exif")]
 public class ExifSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("LangAlt", "Simple")]
-  public const string UserComment = "UserComment";
+  public const string UserCommentKey = "UserComment";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string ExifVersion = "ExifVersion";
+  public const string ExifVersionKey = "ExifVersion";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string FlashPixVersion = "FlashpixVersion";
+  public const string FlashPixVersionKey = "FlashpixVersion";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string ColorSpace = "ColorSpace";
+  public const string ColorSpaceKey = "ColorSpace";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Seq")]
-  public const string ComponentsConfiguration = "ComponentsConfiguration";
+  public const string ComponentsConfigurationKey = "ComponentsConfiguration";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string CompressedBpp = "CompressedBitsPerPixel";
+  public const string CompressedBppKey = "CompressedBitsPerPixel";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string PixelXDimension = "PixelXDimension";
+  public const string PixelXDimensionKey = "PixelXDimension";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string PixelYDimension = "PixelYDimension";
+  public const string PixelYDimensionKey = "PixelYDimension";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string RelatedSoundFile = "RelatedSoundFile";
+  public const string RelatedSoundFileKey = "RelatedSoundFile";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
-  public const string DateTimeOriginal = "DateTimeOriginal";
+  public const string DateTimeOriginalKey = "DateTimeOriginal";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
-  public const string DateTimeDigitized = "DateTimeDigitized";
+  public const string DateTimeDigitizedKey = "DateTimeDigitized";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string ExposureTime = "ExposureTime";
+  public const string ExposureTimeKey = "ExposureTime";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string FNumber = "FNumber";
+  public const string FNumberKey = "FNumber";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string ExposureProgram = "ExposureProgram";
+  public const string ExposureProgramKey = "ExposureProgram";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string SpectralSensitivity = "SpectralSensitivity";
+  public const string SpectralSensitivityKey = "SpectralSensitivity";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Seq")]
-  public const string IsoSpeedRatings = "ISOSpeedRatings";
+  public const string IsoSpeedRatingsKey = "ISOSpeedRatings";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string ShutterSpeedValue = "ShutterSpeedValue";
+  public const string ShutterSpeedValueKey = "ShutterSpeedValue";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string ApertureValue = "ApertureValue";
+  public const string ApertureValueKey = "ApertureValue";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string BrightnessValue = "BrightnessValue";
+  public const string BrightnessValueKey = "BrightnessValue";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string ExposureBiasValue = "ExposureBiasValue";
+  public const string ExposureBiasValueKey = "ExposureBiasValue";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string MaxApertureValue = "MaxApertureValue";
+  public const string MaxApertureValueKey = "MaxApertureValue";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string SubjectDistance = "SubjectDistance";
+  public const string SubjectDistanceKey = "SubjectDistance";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string MeteringMode = "MeteringMode";
+  public const string MeteringModeKey = "MeteringMode";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string LightSource = "LightSource";
+  public const string LightSourceKey = "LightSource";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string FlashEnergy = "FlashEnergy";
+  public const string FlashEnergyKey = "FlashEnergy";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string FocalLength = "FocalLength";
+  public const string FocalLengthKey = "FocalLength";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string FocalPlaneXresolution = "FocalPlaneXResolution";
+  public const string FocalPlaneXresolutionKey = "FocalPlaneXResolution";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string FocalPlaneYresolution = "FocalPlaneYResolution";
+  public const string FocalPlaneYresolutionKey = "FocalPlaneYResolution";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Seq")]
-  public const string SubjectArea = "SubjectArea";
+  public const string SubjectAreaKey = "SubjectArea";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string FocalPlaneResolutionUnit = "FocalPlaneResolutionUnit";
+  public const string FocalPlaneResolutionUnitKey = "FocalPlaneResolutionUnit";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Seq")]
-  public const string SubjectLocation = "SubjectLocation";
+  public const string SubjectLocationKey = "SubjectLocation";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string ExposureIndex = "ExposureIndex";
+  public const string ExposureIndexKey = "ExposureIndex";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string SensingMethod = "SensingMethod";
+  public const string SensingMethodKey = "SensingMethod";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string FileSource = "FileSource";
+  public const string FileSourceKey = "FileSource";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string SceneType = "SceneType";
+  public const string SceneTypeKey = "SceneType";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string CustomRendered = "CustomRendered";
+  public const string CustomRenderedKey = "CustomRendered";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string WhiteBalance = "WhiteBalance";
+  public const string WhiteBalanceKey = "WhiteBalance";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string ExposureMode = "ExposureMode";
+  public const string ExposureModeKey = "ExposureMode";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string DigitalZoomRatio = "DigitalZoomRatio";
+  public const string DigitalZoomRatioKey = "DigitalZoomRatio";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string FocalLengthIn35mmFilm = "FocalLengthIn35mmFilm";
+  public const string FocalLengthIn35mmFilmKey = "FocalLengthIn35mmFilm";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string SceneCaptureType = "SceneCaptureType";
+  public const string SceneCaptureTypeKey = "SceneCaptureType";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string GainControl = "GainControl";
+  public const string GainControlKey = "GainControl";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Contrast = "Contrast";
+  public const string ContrastKey = "Contrast";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Saturation = "Saturation";
+  public const string SaturationKey = "Saturation";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string Sharpness = "Sharpness";
+  public const string SharpnessKey = "Sharpness";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string SubjectDistanceRange = "SubjectDistanceRange";
+  public const string SubjectDistanceRangeKey = "SubjectDistanceRange";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string ImageUniqueId = "ImageUniqueID";
+  public const string ImageUniqueIdKey = "ImageUniqueID";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsversionId = "GPSVersionID";
+  public const string GpsversionIdKey = "GPSVersionID";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsSatellites = "GPSSatellites";
+  public const string GpsSatellitesKey = "GPSSatellites";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsStatus = "GPSStatus";
+  public const string GpsStatusKey = "GPSStatus";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsMeasureMode = "GPSMeasureMode";
+  public const string GpsMeasureModeKey = "GPSMeasureMode";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsMapDatum = "GPSMapDatum";
+  public const string GpsMapDatumKey = "GPSMapDatum";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsSpeedRef = "GPSSpeedRef";
+  public const string GpsSpeedRefKey = "GPSSpeedRef";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsTrackRef = "GPSTrackRef";
+  public const string GpsTrackRefKey = "GPSTrackRef";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsImgDirectionRef = "GPSImgDirectionRef";
+  public const string GpsImgDirectionRefKey = "GPSImgDirectionRef";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsDestBearingRef = "GPSDestBearingRef";
+  public const string GpsDestBearingRefKey = "GPSDestBearingRef";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsDestDistanceRef = "GPSDestDistanceRef";
+  public const string GpsDestDistanceRefKey = "GPSDestDistanceRef";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsProcessingMethod = "GPSProcessingMethod";
+  public const string GpsProcessingMethodKey = "GPSProcessingMethod";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string GpsAreaInformation = "GPSAreaInformation";
+  public const string GpsAreaInformationKey = "GPSAreaInformation";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string GpsAltitude = "GPSAltitude";
+  public const string GpsAltitudeKey = "GPSAltitude";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string GpsDop = "GPSDOP";
+  public const string GpsDopKey = "GPSDOP";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string GpsSpeed = "GPSSpeed";
+  public const string GpsSpeedKey = "GPSSpeed";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string GpsTrack = "GPSTrack";
+  public const string GpsTrackKey = "GPSTrack";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string GpsImgDirection = "GPSImgDirection";
+  public const string GpsImgDirectionKey = "GPSImgDirection";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string GpsDestBearing = "GPSDestBearing";
+  public const string GpsDestBearingKey = "GPSDestBearing";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Rational", "Simple")]
-  public const string GpsDestDistance = "GPSDestDistance";
+  public const string GpsDestDistanceKey = "GPSDestDistance";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string GpsAltitudeRef = "GPSAltitudeRef";
+  public const string GpsAltitudeRefKey = "GPSAltitudeRef";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Integer", "Simple")]
-  public const string GpsDifferential = "GPSDifferential";
+  public const string GpsDifferentialKey = "GPSDifferential";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
-  public const string GpsTimeStamp = "GPSTimeStamp";
+  public const string GpsTimeStampKey = "GPSTimeStamp";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("OECF", "Simple")]
-  public const string Oecf = "OECF";
+  public const string OecfKey = "OECF";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("OECF", "Simple")]
-  public const string SpatialFrequencyResponse = "SpatialFrequencyResponse";
+  public const string SpatialFrequencyResponseKey = "SpatialFrequencyResponse";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("GPSCoordinate", "Simple")]
-  public const string GpsLatitude = "GPSLatitude";
+  public const string GpsLatitudeKey = "GPSLatitude";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("GPSCoordinate", "Simple")]
-  public const string GpsLongitude = "GPSLongitude";
+  public const string GpsLongitudeKey = "GPSLongitude";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("GPSCoordinate", "Simple")]
-  public const string GpsDestLatitude = "GPSDestLatitude";
+  public const string GpsDestLatitudeKey = "GPSDestLatitude";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("GPSCoordinate", "Simple")]
-  public const string GpsDestLongitude = "GPSDestLongitude";
+  public const string GpsDestLongitudeKey = "GPSDestLongitude";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("CFAPattern", "Simple")]
-  public const string CfaPattern = "CFAPattern";
+  public const string CfaPatternKey = "CFAPattern";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Flash", "Simple")]
-  public const string Flash = "Flash";
+  public const string FlashKey = "Flash";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("CFAPattern", "Simple")]
-  public const string CfaPatternType = "CFAPatternType";
+  public const string CfaPatternTypeKey = "CFAPatternType";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("DeviceSettings", "Simple")]
-  public const string DeviceSettingDescription = "DeviceSettingDescription";
+  public const string DeviceSettingDescriptionKey = "DeviceSettingDescription";
 
   public ExifSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 
@@ -257,23 +257,17 @@ public class ExifSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
 
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetUserCommentProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.UserComment,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty UserCommentProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.UserCommentKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetUserCommentLanguages() {
-    return this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.UserComment);
-  }
+  public virtual global::System.Collections.Generic.IList<string> UserCommentLanguages => this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.UserCommentKey);
 
   public virtual string GetUserComment(string lang) {
-    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.UserComment,
+    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.ExifSchema.UserCommentKey,
       lang);
   }
 
-  public virtual string GetUserComment() {
-    return this.GetUserComment((string)default!);
-  }
+  public virtual string UserComment => this.GetUserComment((string)default!);
 
   static ExifSchema() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema).TypeHandle);

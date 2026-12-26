@@ -9,11 +9,12 @@
 namespace DripSharp.PdfCarton.Fonts.Cff;
 
 public interface DataInput {
-  public bool HasRemaining();
+  public bool HasRemaining { get; }
 
-  public int GetPosition();
-
-  public void SetPosition(int position);
+  public int Position {
+    get;
+    set;
+  }
 
   public byte ReadByte();
 

@@ -22,13 +22,11 @@ public class LookupTypeSingleSubstFormat2
     return ((coverageIndex < 0) ? gid : this.substituteGlyphIDs[coverageIndex]);
   }
 
-  public virtual int[] GetSubstituteGlyphIDs() {
-    return this.substituteGlyphIDs;
-  }
+  public virtual int[] SubstituteGlyphIDs => this.substituteGlyphIDs;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("LookupTypeSingleSubstFormat2[substFormat=%d,substituteGlyphIDs=%s]",
-      this.GetSubstFormat(),
+      this.SubstFormat,
       global::DripSharp.Runtime.JavaCompat.ArrayToString(this.substituteGlyphIDs));
   }
 

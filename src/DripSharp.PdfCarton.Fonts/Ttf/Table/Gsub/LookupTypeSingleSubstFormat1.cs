@@ -22,13 +22,11 @@ public class LookupTypeSingleSubstFormat1
     return ((coverageIndex < 0) ? gid : unchecked((gid + this.deltaGlyphID)));
   }
 
-  public virtual short GetDeltaGlyphID() {
-    return this.deltaGlyphID;
-  }
+  public virtual short DeltaGlyphID => this.deltaGlyphID;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.JavaStringFormat("LookupTypeSingleSubstFormat1[substFormat=%d,deltaGlyphID=%d]",
-      this.GetSubstFormat(), this.deltaGlyphID);
+      this.SubstFormat, this.deltaGlyphID);
   }
 
   static LookupTypeSingleSubstFormat1() {

@@ -29,23 +29,16 @@ public sealed class DecodeResult {
     return new global::DripSharp.PdfCarton.Filters.DecodeResult(new global::DripSharp.PdfCarton.Cos.COSDictionary());
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSDictionary GetParameters() {
-    return this.parameters;
-  }
+  public global::DripSharp.PdfCarton.Cos.COSDictionary Parameters => this.parameters;
 
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace GetJPXColorSpace() {
-    return this.colorSpace;
-  }
+  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace JPXColorSpace => this.colorSpace;
 
   internal void SetColorSpace(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDJPXColorSpace colorSpace) {
     this.colorSpace = colorSpace;
   }
 
-  internal void SetJPXSMask(global::DripSharp.PdfCarton.Drawing.Bitmap smask) {
-    this.smask = smask;
-  }
-
-  public global::DripSharp.PdfCarton.Drawing.Bitmap GetJPXSMask() {
-    return this.smask;
+  public global::DripSharp.PdfCarton.Drawing.Bitmap JPXSMask {
+    get => this.smask;
+    internal set => this.smask = value;
   }
 }

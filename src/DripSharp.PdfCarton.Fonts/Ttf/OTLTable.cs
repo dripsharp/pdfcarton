@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class OTLTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "JSTF";
+  public const string TableTag = "JSTF";
 
   internal OTLTable() : base() {
 

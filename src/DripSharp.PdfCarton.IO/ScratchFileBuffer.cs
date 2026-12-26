@@ -32,7 +32,7 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   internal ScratchFileBuffer(global::DripSharp.PdfCarton.IO.ScratchFile pageHandler) {
     pageHandler.CheckClosed();
     this.pageHandler = pageHandler;
-    this.pageSize = this.pageHandler.GetPageSize();
+    this.pageSize = this.pageHandler.PageSize;
     this.AddPage();
   }
 
@@ -142,9 +142,11 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
     this.currentPageContentChanged = false;
   }
 
-  public virtual long GetPosition() {
-    this.CheckClosed();
-    return unchecked((this.currentPageOffset + this.positionInPage));
+  public virtual long Position {
+    get {
+      this.CheckClosed();
+      return unchecked((this.currentPageOffset + this.positionInPage));
+    }
   }
 
   public virtual void Seek(long seekToPosition) {
@@ -179,13 +181,13 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
     }
   }
 
-  public virtual bool IsClosed() {
-    return (this.pageHandler == default!);
-  }
+  public virtual bool IsClosed => (this.pageHandler == default!);
 
-  public virtual bool IsEOF() {
-    this.CheckClosed();
-    return (unchecked((this.currentPageOffset + this.positionInPage)) >= this.size);
+  public virtual bool IsEOF {
+    get {
+      this.CheckClosed();
+      return (unchecked((this.currentPageOffset + this.positionInPage)) >= this.size);
+    }
   }
 
   public virtual int Read() {
@@ -251,7 +253,7 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   }
 
   public virtual int Available() {
-    return (int)(global::System.Math.Min(unchecked((this.Length() - this.GetPosition())),
+    return (int)(global::System.Math.Min(unchecked((this.Length() - this.Position)),
       (long)(int.MaxValue)));
   }
 
@@ -272,7 +274,7 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   }
 
   public virtual void ReadFully(byte[] b, int offset, int length) {
-    if ((unchecked((this.Length() - this.GetPosition())) < length)) {
+    if ((unchecked((this.Length() - this.Position)) < length)) {
       throw new global::System.IO.EndOfStreamException("Premature end of buffer reached");
     }
     int bytesReadTotal = 0;
@@ -287,10 +289,10 @@ internal class ScratchFileBuffer : global::DripSharp.PdfCarton.IO.RandomAccess {
   }
 
   public virtual void Rewind(int bytes) {
-    this.Seek(unchecked((this.GetPosition() - bytes)));
+    this.Seek(unchecked((this.Position - bytes)));
   }
 
   public virtual void Skip(int length) {
-    this.Seek(unchecked((this.GetPosition() + length)));
+    this.Seek(unchecked((this.Position + length)));
   }
 }

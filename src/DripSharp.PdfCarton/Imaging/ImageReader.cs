@@ -101,7 +101,7 @@ internal sealed class ImageReader : IDisposable
         _ = ignoreMetadata;
     }
 
-    public ImageReadParam GetDefaultReadParam() => new();
+    public ImageReadParam DefaultReadParam => new();
 
     public int GetWidth(int imageIndex) => GetSize(imageIndex).Width;
 
@@ -366,8 +366,8 @@ internal sealed class ImageReader : IDisposable
         var destination = new Bitmap(info.WithSize(outputWidth, outputHeight));
         var imageType = DrawingHelpers.GetImageType(source);
         var pixelBytes = info.BytesPerPixel;
-        var input = source.GetPixelSpan();
-        var output = destination.GetPixelSpan();
+        var input = source.PixelSpan;
+        var output = destination.PixelSpan;
         for (var y = 0; y < outputHeight; y++)
         {
             var inputRow = input.Slice(
@@ -408,8 +408,8 @@ internal sealed class ImageReader : IDisposable
             outputWidth,
             outputHeight,
             bands);
-        var input = source.GetByteData();
-        var output = destination.GetByteData();
+        var input = source.ByteData;
+        var output = destination.ByteData;
         var periodX = parameters.SubsamplingX;
         for (var y = 0; y < outputHeight; y++)
         {

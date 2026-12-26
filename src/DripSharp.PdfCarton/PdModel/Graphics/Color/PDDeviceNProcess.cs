@@ -21,17 +21,17 @@ public class PDDeviceNProcess {
     this.dictionary = attributes;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSDictionary() {
-    return this.dictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSDictionary => this.dictionary;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetColorSpace() {
-    global::DripSharp.PdfCarton.Cos.COSBase cosColorSpace
-      = this.dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
-    if ((cosColorSpace == default!)) {
-      return default!;
+  public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace ColorSpace {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase cosColorSpace
+        = this.dictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Colorspace);
+      if ((cosColorSpace == default!)) {
+        return default!;
+      }
+      return global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(cosColorSpace);
     }
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(cosColorSpace);
   }
 
   public virtual global::System.Collections.Generic.IList<string> GetComponents() {
@@ -44,7 +44,7 @@ public class PDDeviceNProcess {
       = new global::System.Collections.Generic.List<string>(cosComponents.Size());
     foreach (global::DripSharp.PdfCarton.Cos.COSBase name in cosComponents) {
       global::DripSharp.Runtime.JavaCompat.Add(components,
-        ((global::DripSharp.PdfCarton.Cos.COSName)(name!)).GetName());
+        ((global::DripSharp.PdfCarton.Cos.COSName)(name!)).Value);
     }
     return components;
   }
@@ -52,7 +52,7 @@ public class PDDeviceNProcess {
   public override string ToString() {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder("Process{");
     try {
-      sb.Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.GetColorSpace()));
+      sb.Append(global::DripSharp.Runtime.JavaCompat.StringValueOf(this.ColorSpace));
       foreach (string component in this.GetComponents()) {
         sb.Append(" \"");
         sb.Append(component);

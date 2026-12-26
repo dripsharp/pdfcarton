@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Preflight.Metadata;
 public class XpacketParsingException : global::System.Exception {
   internal const long serialVersionUID = 1L;
 
-  protected internal global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError Error
+  protected internal global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error
     = null!;
 
   public XpacketParsingException(string message, global::System.Exception cause) : base(message,
@@ -25,10 +25,8 @@ public class XpacketParsingException : global::System.Exception {
 
   public XpacketParsingException(string message,
     global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError error) : base(message) {
-    this.Error = error;
+    this.error = error;
   }
 
-  public virtual global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError GetError() {
-    return this.Error;
-  }
+  public virtual global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError Error => this.error;
 }

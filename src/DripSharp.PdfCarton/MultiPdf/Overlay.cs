@@ -210,9 +210,7 @@ public class Overlay : global::System.IDisposable {
   }
 
   private global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(string pdfName) {
-    return global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(pdfName) });
+    return global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(pdfName));
   }
 
   internal sealed class LayoutPage {
@@ -241,23 +239,23 @@ public class Overlay : global::System.IDisposable {
 
   private global::DripSharp.PdfCarton.MultiPdf.Overlay.LayoutPage CreateLayoutPage(global::DripSharp.PdfCarton.PdModel.PDPage page) {
     global::DripSharp.PdfCarton.Cos.COSBase contents
-      = page.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
-    global::DripSharp.PdfCarton.PdModel.PDResources resources = page.GetResources();
+      = page.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
+    global::DripSharp.PdfCarton.PdModel.PDResources resources = page.Resources;
     if ((resources == default!)) {
       resources = new global::DripSharp.PdfCarton.PdModel.PDResources();
     }
-    return new global::DripSharp.PdfCarton.MultiPdf.Overlay.LayoutPage(page.GetMediaBox(),
-      this.CreateCombinedContentStream(contents), resources.GetCOSObject(), page.GetRotation());
+    return new global::DripSharp.PdfCarton.MultiPdf.Overlay.LayoutPage(page.MediaBox,
+      this.CreateCombinedContentStream(contents), resources.COSObject, page.Rotation);
   }
 
   private global::System.Collections.Generic.IDictionary<int,
     global::DripSharp.PdfCarton.MultiPdf.Overlay.LayoutPage> CreatePageOverlayLayoutPageMap(global::DripSharp.PdfCarton.PdModel.PDDocument doc) {
     int i = 0;
-    global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree = doc.GetPages();
+    global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree = doc.Pages;
     global::System.Collections.Generic.IDictionary<int,
       global::DripSharp.PdfCarton.MultiPdf.Overlay.LayoutPage> layoutPages
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
-      global::DripSharp.PdfCarton.MultiPdf.Overlay.LayoutPage>(pageTree.GetCount());
+      global::DripSharp.PdfCarton.MultiPdf.Overlay.LayoutPage>(pageTree.Count);
     foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in pageTree) {
       global::DripSharp.Runtime.JavaCompat.MapPut(layoutPages, i, this.CreateLayoutPage(page));
       i++;
@@ -269,7 +267,7 @@ public class Overlay : global::System.IDisposable {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSStream> contentStreams
       = this.CreateContentStreamList(contents);
     global::DripSharp.PdfCarton.Cos.COSStream concatStream
-      = this.inputPDFDocument.GetDocument().CreateCOSStream(); {
+      = this.inputPDFDocument.Document.CreateCOSStream(); {
       global::System.IO.Stream @out
         = concatStream.CreateOutputStream(global::DripSharp.PdfCarton.Cos.COSName.FlateDecode);
       global::System.Exception __dripsharpPrimary_354_27_0 = null!;
@@ -330,8 +328,8 @@ public class Overlay : global::System.IDisposable {
     int pageCounter = 0;
     global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility cloner
       = new global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility(document);
-    global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree = document.GetPages();
-    int numberOfPages = pageTree.GetCount();
+    global::DripSharp.PdfCarton.PdModel.PDPageTree pageTree = document.Pages;
+    int numberOfPages = pageTree.Count;
     foreach (global::DripSharp.PdfCarton.PdModel.PDPage page in pageTree) {
       pageCounter++;
       global::DripSharp.PdfCarton.MultiPdf.Overlay.LayoutPage layoutPage
@@ -339,7 +337,7 @@ public class Overlay : global::System.IDisposable {
       if ((layoutPage == default!)) {
         continue;
       }
-      global::DripSharp.PdfCarton.Cos.COSDictionary pageDictionary = page.GetCOSObject();
+      global::DripSharp.PdfCarton.Cos.COSDictionary pageDictionary = page.COSObject;
       global::DripSharp.PdfCarton.Cos.COSBase originalContent
         = pageDictionary.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
       global::DripSharp.PdfCarton.Cos.COSArray newContentArray
@@ -385,10 +383,10 @@ public class Overlay : global::System.IDisposable {
     global::DripSharp.PdfCarton.MultiPdf.Overlay.LayoutPage layoutPage,
     global::DripSharp.PdfCarton.Cos.COSArray array,
     global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility cloner) {
-    global::DripSharp.PdfCarton.PdModel.PDResources resources = page.GetResources();
+    global::DripSharp.PdfCarton.PdModel.PDResources resources = page.Resources;
     if ((resources == default!)) {
       resources = new global::DripSharp.PdfCarton.PdModel.PDResources();
-      page.SetResources(resources);
+      page.Resources = resources;
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject overlayFormXObject
       = this.CreateOverlayFormXObject(layoutPage, cloner);
@@ -425,7 +423,7 @@ public class Overlay : global::System.IDisposable {
                 if (this.adjustRotation) {
                   global::DripSharp.PdfCarton.PdModel.PDPage page
                     = this.inputPDFDocument.GetPage(unchecked((pageNumber - 1)));
-                  int rotation = page.GetRotation();
+                  int rotation = page.Rotation;
                   if ((rotation != 0)) {
                     return this.CreateAdjustedLayoutPage(rotation);
                   }
@@ -467,25 +465,25 @@ public class Overlay : global::System.IDisposable {
     global::DripSharp.PdfCarton.MultiPdf.PDFCloneUtility cloner) {
     global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject xobjForm
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject(layoutPage.overlayCOSStream);
-    xobjForm.SetResources(new global::DripSharp.PdfCarton.PdModel.PDResources(cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSDictionary>(layoutPage.overlayResources)));
-    xobjForm.SetFormType(1);
-    xobjForm.SetBBox(layoutPage.overlayMediaBox.CreateRetranslatedRectangle());
+    xobjForm.Resources = new global::DripSharp.PdfCarton.PdModel.PDResources(cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSDictionary>(layoutPage.overlayResources));
+    xobjForm.FormType = 1;
+    xobjForm.BBox = layoutPage.overlayMediaBox.CreateRetranslatedRectangle();
     global::SkiaSharp.SKMatrix at = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Identity();
     switch (layoutPage.overlayRotation) {
       case var __case_549_18_0 when __case_549_18_0 == 90:
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TranslateInPlace(ref at, (double)(0),
-          (double)(layoutPage.overlayMediaBox.GetWidth()));
+          (double)(layoutPage.overlayMediaBox.Width));
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.QuadrantRotateInPlace(ref at, 3);
         break;
       case var __case_553_18_0 when __case_553_18_0 == 180:
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TranslateInPlace(ref at,
-          (double)(layoutPage.overlayMediaBox.GetWidth()),
-          (double)(layoutPage.overlayMediaBox.GetHeight()));
+          (double)(layoutPage.overlayMediaBox.Width),
+          (double)(layoutPage.overlayMediaBox.Height));
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.QuadrantRotateInPlace(ref at, 2);
         break;
       case var __case_557_18_0 when __case_557_18_0 == 270:
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TranslateInPlace(ref at,
-          (double)(layoutPage.overlayMediaBox.GetHeight()), (double)(0));
+          (double)(layoutPage.overlayMediaBox.Height), (double)(0));
         global::DripSharp.PdfCarton.Drawing.DrawingHelpers.QuadrantRotateInPlace(ref at, 1);
         break;
       default:
@@ -501,12 +499,12 @@ public class Overlay : global::System.IDisposable {
     global::System.Text.StringBuilder overlayStream = new global::System.Text.StringBuilder();
     overlayStream.Append("q\nq\n");
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle overlayMediaBox
-      = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(layoutPage.overlayMediaBox.GetCOSArray());
+      = new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(layoutPage.overlayMediaBox.COSArray);
     if (((layoutPage.overlayRotation == 90) || (layoutPage.overlayRotation == 270))) {
-      overlayMediaBox.SetLowerLeftX(layoutPage.overlayMediaBox.GetLowerLeftY());
-      overlayMediaBox.SetLowerLeftY(layoutPage.overlayMediaBox.GetLowerLeftX());
-      overlayMediaBox.SetUpperRightX(layoutPage.overlayMediaBox.GetUpperRightY());
-      overlayMediaBox.SetUpperRightY(layoutPage.overlayMediaBox.GetUpperRightX());
+      overlayMediaBox.LowerLeftX = layoutPage.overlayMediaBox.LowerLeftY;
+      overlayMediaBox.LowerLeftY = layoutPage.overlayMediaBox.LowerLeftX;
+      overlayMediaBox.UpperRightX = layoutPage.overlayMediaBox.UpperRightY;
+      overlayMediaBox.UpperRightY = layoutPage.overlayMediaBox.UpperRightX;
     }
     global::SkiaSharp.SKMatrix at = this.CalculateAffineTransform(page, overlayMediaBox);
     double[] flatmatrix = new double[6];
@@ -517,7 +515,7 @@ public class Overlay : global::System.IDisposable {
     }
     overlayStream.Append(" cm\n");
     overlayStream.Append(" /");
-    overlayStream.Append(xObjectId.GetName());
+    overlayStream.Append(xObjectId.Value);
     overlayStream.Append(" Do Q\nQ\n");
     return this.CreateStream(overlayStream.ToString());
   }
@@ -525,9 +523,9 @@ public class Overlay : global::System.IDisposable {
   protected internal virtual global::SkiaSharp.SKMatrix CalculateAffineTransform(global::DripSharp.PdfCarton.PdModel.PDPage page,
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle overlayMediaBox) {
     global::SkiaSharp.SKMatrix at = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.Identity();
-    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle pageMediaBox = page.GetMediaBox();
-    float hShift = ((float)((pageMediaBox.GetWidth() - overlayMediaBox.GetWidth())) / (float)2.0F);
-    float vShift = ((float)((pageMediaBox.GetHeight() - overlayMediaBox.GetHeight()))
+    global::DripSharp.PdfCarton.PdModel.Common.PDRectangle pageMediaBox = page.MediaBox;
+    float hShift = ((float)((pageMediaBox.Width - overlayMediaBox.Width)) / (float)2.0F);
+    float vShift = ((float)((pageMediaBox.Height - overlayMediaBox.Height))
       / (float)2.0F);
     if (global::DripSharp.PdfCarton.MultiPdf.Overlay.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.MultiPdf.Overlay.LOG,
@@ -557,7 +555,7 @@ public class Overlay : global::System.IDisposable {
 
   private global::DripSharp.PdfCarton.Cos.COSStream CreateStream(string content) {
     global::DripSharp.PdfCarton.Cos.COSStream stream
-      = this.inputPDFDocument.GetDocument().CreateCOSStream(); {
+      = this.inputPDFDocument.Document.CreateCOSStream(); {
       global::System.IO.Stream @out = stream.CreateOutputStream(((content.Length > 20)
         ? (global::DripSharp.PdfCarton.Cos.COSBase)(global::DripSharp.PdfCarton.Cos.COSName.FlateDecode)
         : (global::DripSharp.PdfCarton.Cos.COSBase)(default!)));
@@ -580,28 +578,22 @@ public class Overlay : global::System.IDisposable {
     this.position = overlayPosition;
   }
 
-  public virtual void SetInputFile(string inputFile) {
-    this.inputFileName = inputFile;
-  }
-
   public virtual void SetInputPDF(global::DripSharp.PdfCarton.PdModel.PDDocument inputPDF) {
     this.inputPDFDocument = inputPDF;
   }
 
-  public virtual string GetInputFile() {
-    return this.inputFileName;
-  }
-
-  public virtual void SetDefaultOverlayFile(string defaultOverlayFile) {
-    this.defaultOverlayFilename = defaultOverlayFile;
+  public virtual string InputFile {
+    get => this.inputFileName;
+    set => this.inputFileName = value;
   }
 
   public virtual void SetDefaultOverlayPDF(global::DripSharp.PdfCarton.PdModel.PDDocument defaultOverlayPDF) {
     this.defaultOverlayDocument = defaultOverlayPDF;
   }
 
-  public virtual string GetDefaultOverlayFile() {
-    return this.defaultOverlayFilename;
+  public virtual string DefaultOverlayFile {
+    get => this.defaultOverlayFilename;
+    set => this.defaultOverlayFilename = value;
   }
 
   public virtual void SetFirstPageOverlayFile(string firstPageOverlayFile) {

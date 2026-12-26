@@ -145,10 +145,10 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       if ((startXRefOffset > unchecked(-1))) {
         trailer = this.ParseXref(startXRefOffset);
       } else {
-        rebuildTrailer = this.IsLenient();
+        rebuildTrailer = this.IsLenient;
       }
     } catch (global::System.IO.IOException) {
-      if (this.IsLenient()) {
+      if (this.IsLenient) {
         rebuildTrailer = true;
       } else {
         throw;
@@ -156,21 +156,21 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     }
     if (((trailer! != default!) && (trailer!.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Root)
       == default!))) {
-      rebuildTrailer = this.IsLenient();
+      rebuildTrailer = this.IsLenient;
     }
     if (rebuildTrailer) {
-      trailer = this.GetBruteForceParser().RebuildTrailer(this.XrefTrailerResolver,
+      trailer = this.BruteForceParser.RebuildTrailer(this.XrefTrailerResolver,
         (global::DripSharp.PdfCarton.PdModel.Encryption.ISecurityHandler)default!);
       this.trailerWasRebuild = true;
-      this.encryption = this.GetBruteForceParser().GetEncryption();
+      this.encryption = this.BruteForceParser.Encryption;
       if ((this.encryption != default!)) {
-        this.SecurityHandler = this.encryption.GetSecurityHandler();
-        this.accessPermission = this.SecurityHandler.GetCurrentAccessPermission();
+        this.SecurityHandler = this.encryption.SecurityHandler;
+        this.accessPermission = this.SecurityHandler.CurrentAccessPermission;
       }
     } else {
       this.PrepareDecryption();
       if (((this.bruteForceParser != default!) && this.bruteForceParser.BfSearchTriggered())) {
-        this.GetBruteForceParser().BfSearchForObjStreams(this.XrefTrailerResolver,
+        this.BruteForceParser.BfSearchForObjStreams(this.XrefTrailerResolver,
           this.SecurityHandler);
       }
     }
@@ -192,7 +192,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     if ((fixedOffset > unchecked(-1))) {
       startXrefOffset = fixedOffset;
     }
-    base.Document.SetStartXref(startXrefOffset);
+    base.Document.StartXref = startXrefOffset;
     long prev = startXrefOffset;
     global::System.Collections.Generic.ISet<long> prevSet
       = new global::System.Collections.Generic.HashSet<long>();
@@ -201,14 +201,14 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       prevSet.Add(prev);
       base.Source.Seek(prev);
       this.SkipSpaces();
-      prevSet.Add(base.Source.GetPosition());
+      prevSet.Add(base.Source.Position);
       if ((((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek()
         == global::DripSharp.PdfCarton.PdfParser.COSParser.X)) {
         if ((!(this.ParseXrefTable(prev)) || !(this.ParseTrailer()))) {
           throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Expected trailer object at offset ",
-            base.Source.GetPosition()));
+            base.Source.Position));
         }
-        trailer = this.XrefTrailerResolver.GetCurrentTrailer();
+        trailer = this.XrefTrailerResolver.CurrentTrailer;
         if (trailer!.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.XrefStm)) {
           int streamOffset = trailer!.GetInt(global::DripSharp.PdfCarton.Cos.COSName.XrefStm);
           fixedOffset = this.CheckXRefOffset((long)(streamOffset));
@@ -249,7 +249,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
         prev = trailer!.GetLong(global::DripSharp.PdfCarton.Cos.COSName.Prev);
       } else {
         prev = this.ParseXrefObjStream(prev, true);
-        trailer = this.XrefTrailerResolver.GetCurrentTrailer();
+        trailer = this.XrefTrailerResolver.CurrentTrailer;
       }
       if ((prev > 0)) {
         fixedOffset = this.CheckXRefOffset(prev);
@@ -264,18 +264,18 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       }
     }
     this.XrefTrailerResolver.SetStartxref(startXrefOffset);
-    trailer = this.XrefTrailerResolver.GetTrailer();
-    base.Document.SetTrailer(trailer!);
-    base.Document.SetIsXRefStream((global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.XRefType.Stream
-      == this.XrefTrailerResolver.GetXrefType()));
+    trailer = this.XrefTrailerResolver.Trailer;
+    base.Document.Trailer = trailer!;
+    base.Document.IsXRefStream = (global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.XRefType.Stream
+      == this.XrefTrailerResolver.XrefType);
     if (this.__field_isLenient) {
       this.CheckXrefOffsets();
     }
-    base.Document.AddXRefTable(this.XrefTrailerResolver.GetXrefTable());
+    base.Document.AddXRefTable(this.XrefTrailerResolver.XrefTable);
     global::DripSharp.Runtime.JavaOptional<long> maxValue
-      = global::DripSharp.Runtime.JavaCompat.ReduceOptional(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Stream(global::DripSharp.Runtime.JavaCompat.MapKeySet(base.Document.GetXrefTable())),
-      (value0) => value0.GetNumber()), global::System.Math.Max);
-    base.Document.SetHighestXRefObjectNumber((maxValue.IsPresent() ? maxValue.Get() : 0));
+      = global::DripSharp.Runtime.JavaCompat.ReduceOptional(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Stream(global::DripSharp.Runtime.JavaCompat.MapKeySet(base.Document.XrefTable)),
+      (value0) => value0.Number), global::System.Math.Max);
+    base.Document.HighestXRefObjectNumber = (maxValue.IsPresent() ? maxValue.Get() : 0);
     return trailer!;
   }
 
@@ -290,7 +290,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
         if (isStandalone) {
           this.XrefTrailerResolver.NextXrefObj(objByteOffset,
             global::DripSharp.PdfCarton.PdfParser.XrefTrailerResolver.XRefType.Stream);
-          this.XrefTrailerResolver.SetTrailer(xrefStream);
+          this.XrefTrailerResolver.Trailer = xrefStream;
         }
         global::DripSharp.PdfCarton.PdfParser.PDFXrefStreamParser parser
           = new global::DripSharp.PdfCarton.PdfParser.PDFXrefStreamParser(xrefStream,
@@ -371,24 +371,23 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     return unchecked(-1);
   }
 
-  public virtual bool IsLenient() {
-    return this.__field_isLenient;
-  }
-
-  protected internal virtual void SetLenient(bool lenient) {
-    if (this.InitialParseDone) {
-      throw new global::System.ArgumentException("Cannot change leniency after parsing");
+  public virtual bool IsLenient {
+    get => this.__field_isLenient;
+    protected internal set {
+      if (this.InitialParseDone) {
+        throw new global::System.ArgumentException("Cannot change leniency after parsing");
+      }
+      this.__field_isLenient = value;
     }
-    this.__field_isLenient = lenient;
   }
 
   public virtual global::DripSharp.PdfCarton.Cos.COSBase DereferenceCOSObject(global::DripSharp.PdfCarton.Cos.COSObject obj) {
-    long currentPos = base.Source.GetPosition();
-    global::DripSharp.PdfCarton.Cos.COSObjectKey key = obj.GetKey();
+    long currentPos = base.Source.Position;
+    global::DripSharp.PdfCarton.Cos.COSObjectKey key = obj.Key;
     global::DripSharp.PdfCarton.Cos.COSBase parsedObj = this.ParseObjectDynamically(key, false);
     if ((parsedObj != default!)) {
-      parsedObj.SetDirect(false);
-      parsedObj.SetKey(key);
+      parsedObj.IsDirect = false;
+      parsedObj.Key = key;
     }
     if ((currentPos > 0)) {
       base.Source.Seek(currentPos);
@@ -404,7 +403,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
   protected internal virtual global::DripSharp.PdfCarton.Cos.COSBase ParseObjectDynamically(global::DripSharp.PdfCarton.Cos.COSObjectKey objKey,
     bool requireExistingNotCompressedObj) {
     global::DripSharp.PdfCarton.Cos.COSObject pdfObject = base.Document.GetObjectFromPool(objKey);
-    if (!(pdfObject.IsObjectNull())) {
+    if (!(pdfObject.IsObjectNull)) {
       return pdfObject.GetObject();
     }
     long? offsetOrObjstmObNr = this.GetObjectOffset(objKey, requireExistingNotCompressedObj);
@@ -428,23 +427,23 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
   private long? GetObjectOffset(global::DripSharp.PdfCarton.Cos.COSObjectKey objKey,
     bool requireExistingNotCompressedObj) {
     long? offsetOrObjstmObNr
-      = global::DripSharp.Runtime.JavaCompat.MapGetNullable(base.Document.GetXrefTable(), objKey);
+      = global::DripSharp.Runtime.JavaCompat.MapGetNullable(base.Document.XrefTable, objKey);
     if (((offsetOrObjstmObNr == default!) && this.__field_isLenient)) {
       offsetOrObjstmObNr
-        = global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.GetBruteForceParser().GetBFCOSObjectOffsets(),
+        = global::DripSharp.Runtime.JavaCompat.MapGetNullable(this.BruteForceParser.BFCOSObjectOffsets,
         objKey);
       if ((offsetOrObjstmObNr != default!)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdfParser.COSParser.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Set missing offset ",
           offsetOrObjstmObNr), " for object "), objKey)));
-        global::DripSharp.Runtime.JavaCompat.MapPut(base.Document.GetXrefTable(), objKey,
+        global::DripSharp.Runtime.JavaCompat.MapPut(base.Document.XrefTable, objKey,
           global::DripSharp.Runtime.JavaCompat.Unbox(offsetOrObjstmObNr));
       }
     }
     if ((requireExistingNotCompressedObj && ((offsetOrObjstmObNr == default!)
       || (global::DripSharp.Runtime.JavaCompat.Unbox(offsetOrObjstmObNr) <= 0)))) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Object must be defined and must not be compressed object: ",
-        objKey.GetNumber()), ":"), objKey.GetGeneration()));
+        objKey.Number), ":"), objKey.Generation));
     }
     return offsetOrObjstmObNr;
   }
@@ -455,16 +454,16 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     long readObjNr = this.ReadObjectNumber();
     int readObjGen = this.ReadGenerationNumber();
     this.ReadExpectedString(global::DripSharp.PdfCarton.PdfParser.COSParser.ObjMarker, true);
-    if (((readObjNr != objKey.GetNumber()) || (readObjGen != objKey.GetGeneration()))) {
+    if (((readObjNr != objKey.Number) || (readObjGen != objKey.Generation))) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("XREF for ",
-        objKey.GetNumber()), ":"), objKey.GetGeneration()), " points to wrong object: "),
+        objKey.Number), ":"), objKey.Generation), " points to wrong object: "),
         readObjNr), ":"), readObjGen), " at offset "), objOffset));
     }
     this.SkipSpaces();
     global::DripSharp.PdfCarton.Cos.COSBase parsedObject = this.ParseDirObject();
     if ((parsedObject != default!)) {
-      parsedObject.SetDirect(false);
-      parsedObject.SetKey(objKey);
+      parsedObject.IsDirect = false;
+      parsedObject.Key = objKey;
     }
     string endObjectKey = this.ReadString();
     if (global::DripSharp.Runtime.JavaCompat.Equals(endObjectKey,
@@ -475,8 +474,8 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
         global::DripSharp.PdfCarton.Cos.COSStream stream
           = this.ParseCOSStream((global::DripSharp.PdfCarton.Cos.COSDictionary)(parsedObject!));
         if ((this.SecurityHandler != default!)) {
-          this.SecurityHandler.DecryptStream(stream, objKey.GetNumber(),
-            (long)(objKey.GetGeneration()));
+          this.SecurityHandler.DecryptStream(stream, objKey.Number,
+            (long)(objKey.Generation));
         }
         parsedObject = stream;
       } else {
@@ -496,8 +495,8 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       }
     } else {
       if ((this.SecurityHandler != default!)) {
-        this.SecurityHandler.Decrypt(parsedObject, objKey.GetNumber(),
-          (long)(objKey.GetGeneration()));
+        this.SecurityHandler.Decrypt(parsedObject, objKey.Number,
+          (long)(objKey.Generation));
       }
     }
     if (!global::DripSharp.Runtime.JavaCompat.StringStartsWith(endObjectKey,
@@ -574,7 +573,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       if ((global::DripSharp.PdfCarton.Cos.COSNull.Null == length)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.COSParser.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Length object (",
-          lengthObj.GetKey()), ") not found")));
+          lengthObj.Key), ") not found")));
         return default!;
       }
       if ((length is global::DripSharp.PdfCarton.Cos.COSNumber)) {
@@ -596,16 +595,16 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       if (this.__field_isLenient) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.COSParser.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("The stream doesn't provide any stream length, using fallback readUntilEnd, at offset ",
-          base.Source.GetPosition())));
+          base.Source.Position)));
       } else {
         throw new global::System.IO.IOException("Missing length for stream.");
       }
     }
-    long streamStartPosition = base.Source.GetPosition();
+    long streamStartPosition = base.Source.Position;
     long streamLength;
     if (((streamLengthObj != default!) && this.ValidateStreamLength(streamLengthObj.LongValue()))) {
       streamLength = streamLengthObj.LongValue();
-      base.Source.Seek(unchecked((base.Source.GetPosition() + streamLengthObj.IntValue())));
+      base.Source.Seek(unchecked((base.Source.Position + streamLengthObj.IntValue())));
     } else {
       streamLength
         = this.ReadUntilEndStream(new global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream());
@@ -618,7 +617,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       && this.__field_isLenient)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.COSParser.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("stream ends with 'endobj' instead of 'endstream' at offset ",
-        base.Source.GetPosition())));
+        base.Source.Position)));
       ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Rewind(global::DripSharp.PdfCarton.PdfParser.COSParser.ENDOBJ.Length);
     } else {
       if ((((endStream.Length > 9) && this.__field_isLenient)
@@ -626,14 +625,14 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
         global::DripSharp.PdfCarton.PdfParser.BaseParser.EndstreamString))) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.COSParser.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("stream ends with '",
-          endStream), "' instead of 'endstream' at offset "), base.Source.GetPosition())));
+          endStream), "' instead of 'endstream' at offset "), base.Source.Position)));
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Rewind(global::DripSharp.Runtime.JavaCompat.StringGetBytes(endStream.Substring(9),
           global::DripSharp.Runtime.JavaStandardCharsets.ISO88591).Length);
       } else {
         if (!global::DripSharp.Runtime.JavaCompat.Equals(endStream,
           global::DripSharp.PdfCarton.PdfParser.BaseParser.EndstreamString)) {
           throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Error reading stream, expected='endstream' actual='",
-            endStream), "' at offset "), base.Source.GetPosition()));
+            endStream), "' at offset "), base.Source.Position));
         }
       }
     }
@@ -649,7 +648,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
   private long endSearchPosition;
 
   private long ReadUntilEndStream(global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream @out) {
-    long start = base.Source.GetPosition();
+    long start = base.Source.Position;
     if ((((this.endSearchStart >= 0) && (start >= this.endSearchStart))
       && ((start + (4 * STRMBUFLEN)) < this.endSearchContentEnd))) {
       // Whether the end of the contents is a line end to leave out depends on the
@@ -666,7 +665,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     long contentLength = this.SearchEndStream(@out);
     this.endSearchStart = start;
     this.endSearchContentEnd = (start + contentLength);
-    this.endSearchPosition = base.Source.GetPosition();
+    this.endSearchPosition = base.Source.Position;
     return @out.CalculateLength();
   }
 
@@ -739,7 +738,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
   }
 
   private bool ValidateStreamLength(long streamLength) {
-    long originOffset = base.Source.GetPosition();
+    long originOffset = base.Source.Position;
     if ((streamLength == 0)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdfParser.COSParser.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Suspicious stream length 0, stream position: ",
@@ -832,7 +831,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
         objectOffset), " when searching for a xref table/stream")));
       return 0;
     }
-    long newOffset = this.GetBruteForceParser().BfSearchForXRef(objectOffset);
+    long newOffset = this.BruteForceParser.BfSearchForXRef(objectOffset);
     if ((newOffset > unchecked(-1))) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdfParser.COSParser.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Fixed reference for xref table/stream ",
@@ -899,10 +898,10 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
 
   private void CheckXrefOffsets() {
     global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-      long> xrefOffset = this.XrefTrailerResolver.GetXrefTable();
+      long> xrefOffset = this.XrefTrailerResolver.XrefTable;
     if (!(this.ValidateXrefOffsets(xrefOffset))) {
       global::System.Collections.Generic.IDictionary<global::DripSharp.PdfCarton.Cos.COSObjectKey,
-        long> bfCOSObjectKeyOffsets = this.GetBruteForceParser().GetBFCOSObjectOffsets();
+        long> bfCOSObjectKeyOffsets = this.BruteForceParser.BFCOSObjectOffsets;
       if (!global::DripSharp.Runtime.JavaCompat.MapIsEmpty(bfCOSObjectKeyOffsets)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdfParser.COSParser.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf("Replaced read xref table with the results of a brute force search"));
@@ -924,13 +923,13 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     try {
       base.Source.Seek(offset);
       this.SkipWhiteSpaces();
-      if ((base.Source.GetPosition() == offset)) {
+      if ((base.Source.Position == offset)) {
         base.Source.Seek(unchecked((offset - 1)));
-        if ((base.Source.GetPosition() < offset)) {
+        if ((base.Source.Position < offset)) {
           if (!(this.IsDigit())) {
             base.Source.Read();
           } else {
-            long current = base.Source.GetPosition();
+            long current = base.Source.Position;
             base.Source.Seek(--current);
             while (this.IsDigit()) {
               base.Source.Seek(--current);
@@ -955,24 +954,24 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
         }
       }
       long foundObjectNumber = this.ReadObjectNumber();
-      if ((objectKey.GetNumber() != foundObjectNumber)) {
+      if ((objectKey.Number != foundObjectNumber)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.COSParser.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("found wrong object number. expected [",
-          objectKey.GetNumber()), "] found ["), foundObjectNumber), "]")));
+          objectKey.Number), "] found ["), foundObjectNumber), "]")));
         if (!(this.__field_isLenient)) {
           return default!;
         } else {
           objectKey = new global::DripSharp.PdfCarton.Cos.COSObjectKey(foundObjectNumber,
-            objectKey.GetGeneration());
+            objectKey.Generation);
         }
       }
       int genNumber = this.ReadGenerationNumber();
       this.ReadExpectedString(global::DripSharp.PdfCarton.PdfParser.COSParser.ObjMarker, true);
-      if ((genNumber == objectKey.GetGeneration())) {
+      if ((genNumber == objectKey.Generation)) {
         return objectKey;
       } else {
-        if ((this.__field_isLenient && (genNumber > objectKey.GetGeneration()))) {
-          return new global::DripSharp.PdfCarton.Cos.COSObjectKey(objectKey.GetNumber(), genNumber);
+        if ((this.__field_isLenient && (genNumber > objectKey.Generation))) {
+          return new global::DripSharp.PdfCarton.Cos.COSObjectKey(objectKey.Number, genNumber);
         }
       }
     } catch (global::System.IO.IOException exception) {
@@ -984,12 +983,14 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     return default!;
   }
 
-  private global::DripSharp.PdfCarton.PdfParser.BruteForceParser GetBruteForceParser() {
-    if ((this.bruteForceParser == default!)) {
-      this.bruteForceParser
-        = new global::DripSharp.PdfCarton.PdfParser.BruteForceParser(base.Source, base.Document);
+  private global::DripSharp.PdfCarton.PdfParser.BruteForceParser BruteForceParser {
+    get {
+      if ((this.bruteForceParser == default!)) {
+        this.bruteForceParser
+          = new global::DripSharp.PdfCarton.PdfParser.BruteForceParser(base.Source, base.Document);
+      }
+      return this.bruteForceParser;
     }
-    return this.bruteForceParser;
   }
 
   protected internal virtual void CheckPages(global::DripSharp.PdfCarton.Cos.COSDictionary root) {
@@ -1066,7 +1067,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
 
   private bool IsString(byte[] @string) {
     bool bytesMatching = true;
-    long originOffset = base.Source.GetPosition();
+    long originOffset = base.Source.Position;
     foreach (byte c in @string) {
       if ((base.Source.Read() != (int)((sbyte)c))) {
         bytesMatching = false;
@@ -1079,7 +1080,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
 
   protected internal virtual bool IsString(char[] @string) {
     bool bytesMatching = true;
-    long originOffset = base.Source.GetPosition();
+    long originOffset = base.Source.Position;
     foreach (char c in @string) {
       if ((base.Source.Read() != (int)c)) {
         bytesMatching = false;
@@ -1091,12 +1092,12 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
   }
 
   private bool ParseTrailer() {
-    long trailerOffset = base.Source.GetPosition();
+    long trailerOffset = base.Source.Position;
     if (this.__field_isLenient) {
       int nextCharacter = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek();
       while (((nextCharacter != (int)'t')
         && global::DripSharp.PdfCarton.PdfParser.BaseParser.IsDigit(nextCharacter))) {
-        if ((base.Source.GetPosition() == trailerOffset)) {
+        if ((base.Source.Position == trailerOffset)) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.COSParser.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expected trailer object at offset ",
             trailerOffset), ", keep trying")));
@@ -1108,7 +1109,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     if ((((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek() != (int)'t')) {
       return false;
     }
-    long currentOffset = base.Source.GetPosition();
+    long currentOffset = base.Source.Position;
     string nextLine = this.ReadLine();
     if (!global::DripSharp.Runtime.JavaCompat.Equals(global::DripSharp.Runtime.JavaCompat.StringTrim(nextLine),
       "trailer")) {
@@ -1121,7 +1122,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     }
     this.SkipSpaces();
     global::DripSharp.PdfCarton.Cos.COSDictionary parsedTrailer = this.ParseCOSDictionary(true);
-    this.XrefTrailerResolver.SetTrailer(parsedTrailer);
+    this.XrefTrailerResolver.Trailer = parsedTrailer;
     this.SkipSpaces();
     return true;
   }
@@ -1192,7 +1193,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
           header));
       }
     }
-    base.Document.SetVersion(headerVersion);
+    base.Document.Version = headerVersion;
     base.Source.Seek((long)(0));
     return true;
   }
@@ -1246,7 +1247,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       }
       this.SkipSpaces();
       for (int i = 0; (i < count); i++) {
-        if ((base.Source.IsEOF()
+        if ((base.Source.IsEOF
           || this.IsEndOfName(((global::DripSharp.PdfCarton.IO.RandomAccessRead)(base.Source)).Peek()))) {
           break;
         }
@@ -1291,18 +1292,22 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     return true;
   }
 
-  protected internal virtual global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption GetEncryption() {
-    if ((base.Document == default!)) {
-      throw new global::System.IO.IOException("You must parse the document first before calling getEncryption()");
+  protected internal virtual global::DripSharp.PdfCarton.PdModel.Encryption.PDEncryption Encryption {
+    get {
+      if ((base.Document == default!)) {
+        throw new global::System.IO.IOException("You must parse the document first before calling getEncryption()");
+      }
+      return this.encryption;
     }
-    return this.encryption;
   }
 
-  protected internal virtual global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission GetAccessPermission() {
-    if ((base.Document == default!)) {
-      throw new global::System.IO.IOException("You must parse the document first before calling getAccessPermission()");
+  protected internal virtual global::DripSharp.PdfCarton.PdModel.Encryption.AccessPermission AccessPermission {
+    get {
+      if ((base.Document == default!)) {
+        throw new global::System.IO.IOException("You must parse the document first before calling getAccessPermission()");
+      }
+      return this.accessPermission;
     }
-    return this.accessPermission;
   }
 
   protected internal virtual void PrepareDecryption() {
@@ -1310,7 +1315,7 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSDictionary encryptionDictionary
-      = base.Document.GetEncryptionDictionary();
+      = base.Document.EncryptionDictionary;
     if ((encryptionDictionary == default!)) {
       return;
     }
@@ -1330,10 +1335,10 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
         decryptionMaterial
           = new global::DripSharp.PdfCarton.PdModel.Encryption.StandardDecryptionMaterial(this.password);
       }
-      this.SecurityHandler = this.encryption.GetSecurityHandler();
-      this.SecurityHandler.PrepareForDecryption(this.encryption, base.Document.GetDocumentID(),
+      this.SecurityHandler = this.encryption.SecurityHandler;
+      this.SecurityHandler.PrepareForDecryption(this.encryption, base.Document.DocumentID,
         decryptionMaterial);
-      this.accessPermission = this.SecurityHandler.GetCurrentAccessPermission();
+      this.accessPermission = this.SecurityHandler.CurrentAccessPermission;
     } catch (global::System.IO.IOException) {
       throw;
     } catch (global::System.Security.Cryptography.CryptographicException e) {

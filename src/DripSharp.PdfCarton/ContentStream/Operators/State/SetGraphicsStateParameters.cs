@@ -30,21 +30,19 @@ public class SetGraphicsStateParameters
     }
     global::DripSharp.PdfCarton.Cos.COSName graphicsName
       = (global::DripSharp.PdfCarton.Cos.COSName)(base0!);
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState gs
-      = context.GetResources().GetExtGState(graphicsName);
+      = context.Resources.GetExtGState(graphicsName);
     if ((gs == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.ContentStream.Operators.State.SetGraphicsStateParameters.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("name for 'gs' operator not found in resources: /",
-        graphicsName.GetName())));
+        graphicsName.Value)));
       return;
     }
-    gs.CopyIntoGraphicsState(context.GetGraphicsState());
+    gs.CopyIntoGraphicsState(context.GraphicsState);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetGraphicsStateParams;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetGraphicsStateParams;
 
   static SetGraphicsStateParameters() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

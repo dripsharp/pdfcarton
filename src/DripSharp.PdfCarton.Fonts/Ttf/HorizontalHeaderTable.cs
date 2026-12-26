@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf;
 
 public class HorizontalHeaderTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTable {
-  public const string Tag = "hhea";
+  public const string TableTag = "hhea";
 
   private float version = default;
 
@@ -68,143 +68,92 @@ public class HorizontalHeaderTable : global::DripSharp.PdfCarton.Fonts.Ttf.TTFTa
     this.reserved5 = data.ReadSignedShort();
     this.metricDataFormat = data.ReadSignedShort();
     this.numberOfHMetrics = data.ReadUnsignedShort();
-    base.Initialized = true;
+    base.initialized = true;
   }
 
-  public virtual int GetAdvanceWidthMax() {
-    return this.advanceWidthMax;
+  public virtual int AdvanceWidthMax {
+    get => this.advanceWidthMax;
+    set => this.advanceWidthMax = value;
   }
 
-  public virtual void SetAdvanceWidthMax(int advanceWidthMaxValue) {
-    this.advanceWidthMax = advanceWidthMaxValue;
+  public virtual short Ascender {
+    get => this.ascender;
+    set => this.ascender = value;
   }
 
-  public virtual short GetAscender() {
-    return this.ascender;
+  public virtual short CaretSlopeRise {
+    get => this.caretSlopeRise;
+    set => this.caretSlopeRise = value;
   }
 
-  public virtual void SetAscender(short ascenderValue) {
-    this.ascender = ascenderValue;
+  public virtual short CaretSlopeRun {
+    get => this.caretSlopeRun;
+    set => this.caretSlopeRun = value;
   }
 
-  public virtual short GetCaretSlopeRise() {
-    return this.caretSlopeRise;
+  public virtual short Descender {
+    get => this.descender;
+    set => this.descender = value;
   }
 
-  public virtual void SetCaretSlopeRise(short caretSlopeRiseValue) {
-    this.caretSlopeRise = caretSlopeRiseValue;
+  public virtual short LineGap {
+    get => this.lineGap;
+    set => this.lineGap = value;
   }
 
-  public virtual short GetCaretSlopeRun() {
-    return this.caretSlopeRun;
+  public virtual short MetricDataFormat {
+    get => this.metricDataFormat;
+    set => this.metricDataFormat = value;
   }
 
-  public virtual void SetCaretSlopeRun(short caretSlopeRunValue) {
-    this.caretSlopeRun = caretSlopeRunValue;
+  public virtual short MinLeftSideBearing {
+    get => this.minLeftSideBearing;
+    set => this.minLeftSideBearing = value;
   }
 
-  public virtual short GetDescender() {
-    return this.descender;
+  public virtual short MinRightSideBearing {
+    get => this.minRightSideBearing;
+    set => this.minRightSideBearing = value;
   }
 
-  public virtual void SetDescender(short descenderValue) {
-    this.descender = descenderValue;
+  public virtual int NumberOfHMetrics {
+    get => this.numberOfHMetrics;
+    set => this.numberOfHMetrics = value;
   }
 
-  public virtual short GetLineGap() {
-    return this.lineGap;
+  public virtual short Reserved1 {
+    get => this.reserved1;
+    set => this.reserved1 = value;
   }
 
-  public virtual void SetLineGap(short lineGapValue) {
-    this.lineGap = lineGapValue;
+  public virtual short Reserved2 {
+    get => this.reserved2;
+    set => this.reserved2 = value;
   }
 
-  public virtual short GetMetricDataFormat() {
-    return this.metricDataFormat;
+  public virtual short Reserved3 {
+    get => this.reserved3;
+    set => this.reserved3 = value;
   }
 
-  public virtual void SetMetricDataFormat(short metricDataFormatValue) {
-    this.metricDataFormat = metricDataFormatValue;
+  public virtual short Reserved4 {
+    get => this.reserved4;
+    set => this.reserved4 = value;
   }
 
-  public virtual short GetMinLeftSideBearing() {
-    return this.minLeftSideBearing;
+  public virtual short Reserved5 {
+    get => this.reserved5;
+    set => this.reserved5 = value;
   }
 
-  public virtual void SetMinLeftSideBearing(short minLeftSideBearingValue) {
-    this.minLeftSideBearing = minLeftSideBearingValue;
+  public virtual float Version {
+    get => this.version;
+    set => this.version = value;
   }
 
-  public virtual short GetMinRightSideBearing() {
-    return this.minRightSideBearing;
-  }
-
-  public virtual void SetMinRightSideBearing(short minRightSideBearingValue) {
-    this.minRightSideBearing = minRightSideBearingValue;
-  }
-
-  public virtual int GetNumberOfHMetrics() {
-    return this.numberOfHMetrics;
-  }
-
-  public virtual void SetNumberOfHMetrics(int numberOfHMetricsValue) {
-    this.numberOfHMetrics = numberOfHMetricsValue;
-  }
-
-  public virtual short GetReserved1() {
-    return this.reserved1;
-  }
-
-  public virtual void SetReserved1(short reserved1Value) {
-    this.reserved1 = reserved1Value;
-  }
-
-  public virtual short GetReserved2() {
-    return this.reserved2;
-  }
-
-  public virtual void SetReserved2(short reserved2Value) {
-    this.reserved2 = reserved2Value;
-  }
-
-  public virtual short GetReserved3() {
-    return this.reserved3;
-  }
-
-  public virtual void SetReserved3(short reserved3Value) {
-    this.reserved3 = reserved3Value;
-  }
-
-  public virtual short GetReserved4() {
-    return this.reserved4;
-  }
-
-  public virtual void SetReserved4(short reserved4Value) {
-    this.reserved4 = reserved4Value;
-  }
-
-  public virtual short GetReserved5() {
-    return this.reserved5;
-  }
-
-  public virtual void SetReserved5(short reserved5Value) {
-    this.reserved5 = reserved5Value;
-  }
-
-  public virtual float GetVersion() {
-    return this.version;
-  }
-
-  public virtual void SetVersion(float versionValue) {
-    this.version = versionValue;
-  }
-
-  public virtual short GetXMaxExtent() {
-    return this.xMaxExtent;
-  }
-
-  public virtual void SetXMaxExtent(short maxExtentValue) {
-    this.xMaxExtent = maxExtentValue;
+  public virtual short XMaxExtent {
+    get => this.xMaxExtent;
+    set => this.xMaxExtent = value;
   }
 
   static HorizontalHeaderTable() {

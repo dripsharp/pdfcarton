@@ -21,31 +21,27 @@ public class PDFontSetting : global::DripSharp.PdfCarton.PdModel.Common.COSObjec
     this.fontSetting = fs;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.fontSetting;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.fontSetting;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Font.PDFont GetFont() {
-    global::DripSharp.PdfCarton.PdModel.Font.PDFont retval = default!;
-    global::DripSharp.PdfCarton.Cos.COSBase font = this.fontSetting.GetObject(0);
-    if ((font is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
-      retval
-        = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.CreateFont((global::DripSharp.PdfCarton.Cos.COSDictionary)(font!));
+  public virtual global::DripSharp.PdfCarton.PdModel.Font.PDFont Font {
+    get {
+      global::DripSharp.PdfCarton.PdModel.Font.PDFont retval = default!;
+      global::DripSharp.PdfCarton.Cos.COSBase font = this.fontSetting.GetObject(0);
+      if ((font is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
+        retval
+          = global::DripSharp.PdfCarton.PdModel.Font.PDFontFactory.CreateFont((global::DripSharp.PdfCarton.Cos.COSDictionary)(font!));
+      }
+      return retval!;
     }
-    return retval!;
+    set => this.fontSetting.Set(0, value);
   }
 
-  public virtual void SetFont(global::DripSharp.PdfCarton.PdModel.Font.PDFont font) {
-    this.fontSetting.Set(0, font);
-  }
-
-  public virtual float GetFontSize() {
-    global::DripSharp.PdfCarton.Cos.COSNumber size
-      = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.fontSetting.Get(1)!);
-    return size.FloatValue();
-  }
-
-  public virtual void SetFontSize(float size) {
-    this.fontSetting.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(size));
+  public virtual float FontSize {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSNumber size
+        = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.fontSetting.Get(1)!);
+      return size.FloatValue();
+    }
+    set => this.fontSetting.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 }

@@ -13,7 +13,7 @@ public sealed class PDComboBox : global::DripSharp.PdfCarton.PdModel.Interactive
 
   public PDComboBox(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm)
   : base(acroForm) {
-    this.SetCombo(true);
+    this.IsCombo = true;
   }
 
   internal PDComboBox(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm,
@@ -23,26 +23,23 @@ public sealed class PDComboBox : global::DripSharp.PdfCarton.PdModel.Interactive
 
   }
 
-  public bool IsEdit() {
-    return this.GetCOSObject().GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDComboBox.FLAG_EDIT);
-  }
-
-  public void SetEdit(bool edit) {
-    this.GetCOSObject().SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDComboBox.FLAG_EDIT, edit);
+  public bool IsEdit {
+    get => this.COSObject.GetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDComboBox.FLAG_EDIT);
+    set => this.COSObject.SetFlag(global::DripSharp.PdfCarton.Cos.COSName.Ff,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDComboBox.FLAG_EDIT, value);
   }
 
   internal override void ConstructAppearances() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper apHelper;
     apHelper
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.AppearanceGeneratorHelper(this);
-    global::System.Collections.Generic.IList<string> values = this.GetValue();
+    global::System.Collections.Generic.IList<string> values = this.Value;
     if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(values)) {
-      if (this.HasSeparateExportAndDisplayValues()) {
+      if (this.HasSeparateExportAndDisplayValues) {
         global::System.Collections.Generic.IList<string> displayValues
-          = this.GetOptionsDisplayValues();
-        int index = global::DripSharp.Runtime.JavaCompat.ListIndexOf(this.GetOptions(),
+          = this.OptionsDisplayValues;
+        int index = global::DripSharp.Runtime.JavaCompat.ListIndexOf(this.Options,
           global::DripSharp.Runtime.JavaCompat.ListGet(values, 0));
         if (((index != unchecked(-1))
           && (index < global::DripSharp.Runtime.JavaCompat.CollectionCount(displayValues)))) {

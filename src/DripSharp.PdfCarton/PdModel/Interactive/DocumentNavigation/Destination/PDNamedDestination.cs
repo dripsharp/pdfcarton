@@ -26,27 +26,26 @@ public class PDNamedDestination
     this.namedDestination = new global::DripSharp.PdfCarton.Cos.COSString(dest);
   }
 
-  public override global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.namedDestination;
-  }
+  public override global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.namedDestination;
 
-  public virtual string GetNamedDestination() {
-    string retval = default!;
-    if ((this.namedDestination is global::DripSharp.PdfCarton.Cos.COSString)) {
-      retval = ((global::DripSharp.PdfCarton.Cos.COSString)(this.namedDestination!)).GetString();
-    } else {
-      if ((this.namedDestination is global::DripSharp.PdfCarton.Cos.COSName)) {
-        retval = ((global::DripSharp.PdfCarton.Cos.COSName)(this.namedDestination!)).GetName();
+  public virtual string NamedDestination {
+    get {
+      string retval = default!;
+      if ((this.namedDestination is global::DripSharp.PdfCarton.Cos.COSString)) {
+        retval = ((global::DripSharp.PdfCarton.Cos.COSString)(this.namedDestination!)).String;
+      } else {
+        if ((this.namedDestination is global::DripSharp.PdfCarton.Cos.COSName)) {
+          retval = ((global::DripSharp.PdfCarton.Cos.COSName)(this.namedDestination!)).Value;
+        }
       }
+      return retval!;
     }
-    return retval!;
-  }
-
-  public virtual void SetNamedDestination(string dest) {
-    if ((dest == default!)) {
-      this.namedDestination = default!;
-    } else {
-      this.namedDestination = new global::DripSharp.PdfCarton.Cos.COSString(dest);
+    set {
+      if ((value == default!)) {
+        this.namedDestination = default!;
+      } else {
+        this.namedDestination = new global::DripSharp.PdfCarton.Cos.COSString(value);
+      }
     }
   }
 

@@ -50,9 +50,9 @@ public sealed class TextPosition {
     internal static Run For(Run run, int pageRotation, float pageWidth, float pageHeight,
       global::DripSharp.PdfCarton.Util.Matrix textMatrix, float maxHeight, float spaceWidth,
       global::DripSharp.PdfCarton.PdModel.Font.PDFont font, float fontSize, int fontSizeInPt) {
-      if (((run != null) && Same(run.ScaleX, textMatrix.GetScaleX())
-        && Same(run.ShearY, textMatrix.GetShearY()) && Same(run.ShearX, textMatrix.GetShearX())
-        && Same(run.ScaleY, textMatrix.GetScaleY()) && (run.Rotation == pageRotation)
+      if (((run != null) && Same(run.ScaleX, textMatrix.ScaleX)
+        && Same(run.ShearY, textMatrix.ShearY) && Same(run.ShearX, textMatrix.ShearX)
+        && Same(run.ScaleY, textMatrix.ScaleY) && (run.Rotation == pageRotation)
         && Same(run.PageWidth, pageWidth) && Same(run.PageHeight, pageHeight)
         && Same(run.MaxHeight, maxHeight) && Same(run.WidthOfSpace, spaceWidth)
         && ReferenceEquals(run.Font, font) && Same(run.FontSize, fontSize)
@@ -60,10 +60,10 @@ public sealed class TextPosition {
         return run;
       }
       return new Run {
-        ScaleX = textMatrix.GetScaleX(),
-        ShearY = textMatrix.GetShearY(),
-        ShearX = textMatrix.GetShearX(),
-        ScaleY = textMatrix.GetScaleY(),
+        ScaleX = textMatrix.ScaleX,
+        ShearY = textMatrix.ShearY,
+        ShearX = textMatrix.ShearX,
+        ScaleY = textMatrix.ScaleY,
         Rotation = pageRotation,
         PageWidth = pageWidth,
         PageHeight = pageHeight,
@@ -72,8 +72,8 @@ public sealed class TextPosition {
         Font = font,
         FontSize = fontSize,
         FontSizeInPt = fontSizeInPt,
-        Direction = FindDirection(textMatrix.GetScaleX(), textMatrix.GetShearY(),
-          textMatrix.GetShearX(), textMatrix.GetScaleY())
+        Direction = FindDirection(textMatrix.ScaleX, textMatrix.ShearY,
+          textMatrix.ShearX, textMatrix.ScaleY)
       };
     }
 
@@ -120,17 +120,17 @@ public sealed class TextPosition {
 
   private float MaxHeight => this.run.MaxHeight;
 
-  private int Rotation => this.run.Rotation;
+  public int Rotation => this.run.Rotation;
 
-  private float PageHeight => this.run.PageHeight;
+  public float PageHeight => this.run.PageHeight;
 
-  private float PageWidth => this.run.PageWidth;
+  public float PageWidth => this.run.PageWidth;
 
-  private float WidthOfSpace => this.run.WidthOfSpace;
+  public float WidthOfSpace => this.run.WidthOfSpace;
 
-  private global::DripSharp.PdfCarton.PdModel.Font.PDFont Font => this.run.Font;
+  public global::DripSharp.PdfCarton.PdModel.Font.PDFont Font => this.run.Font;
 
-  private float FontSize => this.run.FontSize;
+  public float FontSize => this.run.FontSize;
 
   private int FontSizePt => this.run.FontSizeInPt;
 
@@ -147,8 +147,8 @@ public sealed class TextPosition {
   internal TextPosition(Run run, global::DripSharp.PdfCarton.Util.Matrix textMatrix, float endX, float endY,
     float individualWidth, string unicode, int charCode) {
     this.run = run;
-    this.translateX = textMatrix.GetTranslateX();
-    this.translateY = textMatrix.GetTranslateY();
+    this.translateX = textMatrix.TranslateX;
+    this.translateY = textMatrix.TranslateY;
     if (!textMatrix.IsAffine) {
       this.extras = new Extras { Matrix = textMatrix.Clone() };
     }
@@ -202,16 +202,13 @@ public sealed class TextPosition {
     return map;
   }
 
-  public string GetUnicode() {
-    return this.unicode;
-  }
-
-  internal void SetUnicode(string unicode) {
-    this.unicode = unicode;
+  public string Unicode {
+    get => this.unicode;
+    internal set => this.unicode = value;
   }
 
   public string GetVisuallyOrderedUnicode() {
-    string text = this.GetUnicode();
+    string text = this.Unicode;
     int length = text.Length;
     if ((length == 1)) {
       return text;
@@ -231,29 +228,35 @@ public sealed class TextPosition {
     return text;
   }
 
-  public int[] GetCharacterCodes() {
-    Extras extras = (this.extras ??= new Extras());
-    if (!extras.HasCharCodes) {
-      extras.CharCodes = new int[] { this.charCode };
-      extras.HasCharCodes = true;
+  public int[] CharacterCodes {
+    get {
+      Extras extras = (this.extras ??= new Extras());
+      if (!extras.HasCharCodes) {
+        extras.CharCodes = new int[] { this.charCode };
+        extras.HasCharCodes = true;
+      }
+      return extras.CharCodes;
     }
-    return extras.CharCodes;
   }
 
-  public global::DripSharp.PdfCarton.Util.Matrix GetTextMatrix() {
-    Extras extras = (this.extras ??= new Extras());
-    return extras.Matrix ??= new global::DripSharp.PdfCarton.Util.Matrix(this.run.ScaleX, this.run.ShearY,
-      this.run.ShearX, this.run.ScaleY, this.translateX, this.translateY);
+  public global::DripSharp.PdfCarton.Util.Matrix TextMatrix {
+    get {
+      Extras extras = (this.extras ??= new Extras());
+      return extras.Matrix ??= new global::DripSharp.PdfCarton.Util.Matrix(this.run.ScaleX, this.run.ShearY,
+        this.run.ShearX, this.run.ScaleY, this.translateX, this.translateY);
+    }
   }
 
-  private float TranslateX => this.extras?.Matrix?.GetTranslateX() ?? this.translateX;
+  private float TranslateX => this.extras?.Matrix?.TranslateX ?? this.translateX;
 
-  private float TranslateY => this.extras?.Matrix?.GetTranslateY() ?? this.translateY;
+  private float TranslateY => this.extras?.Matrix?.TranslateY ?? this.translateY;
 
-  public float GetDir() {
-    global::DripSharp.PdfCarton.Util.Matrix matrix = this.extras?.Matrix;
-    return ((matrix == null) ? this.run.Direction
-      : FindDirection(matrix.GetScaleX(), matrix.GetShearY(), matrix.GetShearX(), matrix.GetScaleY()));
+  public float Dir {
+    get {
+      global::DripSharp.PdfCarton.Util.Matrix matrix = this.extras?.Matrix;
+      return ((matrix == null) ? this.run.Direction
+        : FindDirection(matrix.ScaleX, matrix.ShearY, matrix.ShearX, matrix.ScaleY));
+    }
   }
 
   private static float FindDirection(float d, float b, float c, float a) {
@@ -294,13 +297,9 @@ public sealed class TextPosition {
     return 0;
   }
 
-  public float GetX() {
-    return this.x;
-  }
+  public float X => this.x;
 
-  public float GetXDirAdj() {
-    return this.GetXRot(this.GetDir());
-  }
+  public float XDirAdj => this.GetXRot(this.Dir);
 
   private float GetYLowerLeftRot(float rotation) {
     if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(rotation, (float)(0)) == 0)) {
@@ -321,17 +320,17 @@ public sealed class TextPosition {
     return 0;
   }
 
-  public float GetY() {
-    return this.y;
-  }
+  public float Y => this.y;
 
-  public float GetYDirAdj() {
-    float dir = this.GetDir();
-    if (((global::DripSharp.Runtime.JavaCompat.CompareFloat(dir, (float)(0)) == 0)
-      || (global::DripSharp.Runtime.JavaCompat.CompareFloat(dir, (float)(180)) == 0))) {
-      return (this.PageHeight - this.GetYLowerLeftRot(dir));
-    } else {
-      return (this.PageWidth - this.GetYLowerLeftRot(dir));
+  public float YDirAdj {
+    get {
+      float dir = this.Dir;
+      if (((global::DripSharp.Runtime.JavaCompat.CompareFloat(dir, (float)(0)) == 0)
+        || (global::DripSharp.Runtime.JavaCompat.CompareFloat(dir, (float)(180)) == 0))) {
+        return (this.PageHeight - this.GetYLowerLeftRot(dir));
+      } else {
+        return (this.PageWidth - this.GetYLowerLeftRot(dir));
+      }
     }
   }
 
@@ -344,67 +343,39 @@ public sealed class TextPosition {
     }
   }
 
-  public float GetWidth() {
-    return this.GetWidthRot((float)(this.Rotation));
-  }
+  public float Width => this.GetWidthRot((float)(this.Rotation));
 
-  public float GetWidthDirAdj() {
-    return this.GetWidthRot(this.GetDir());
-  }
+  public float WidthDirAdj => this.GetWidthRot(this.Dir);
 
-  public float GetHeight() {
-    return this.MaxHeight;
-  }
+  public float Height => this.MaxHeight;
 
-  public float GetHeightDir() {
-    return this.MaxHeight;
-  }
+  public float HeightDir => this.MaxHeight;
 
-  public float GetFontSize() {
-    return this.FontSize;
-  }
+  public float FontSizeInPt => this.FontSizePt;
 
-  public float GetFontSizeInPt() {
-    return this.FontSizePt;
-  }
-
-  public global::DripSharp.PdfCarton.PdModel.Font.PDFont GetFont() {
-    return this.Font;
-  }
-
-  public float GetWidthOfSpace() {
-    return this.WidthOfSpace;
-  }
-
-  public float GetXScale() {
-    return (this.extras?.Matrix?.GetScalingFactorX()
+  public float XScale => (this.extras?.Matrix?.ScalingFactorX
       ?? global::DripSharp.PdfCarton.Util.Matrix.ScalingFactor(this.run.ScaleX, this.run.ShearY));
-  }
 
-  public float GetYScale() {
-    return (this.extras?.Matrix?.GetScalingFactorY()
+  public float YScale => (this.extras?.Matrix?.ScalingFactorY
       ?? global::DripSharp.PdfCarton.Util.Matrix.ScalingFactor(this.run.ScaleY, this.run.ShearX));
-  }
 
-  public float[] GetIndividualWidths() {
-    return (this.extras ??= new Extras()).Widths ??= new float[] { this.individualWidth };
-  }
+  public float[] IndividualWidths => (this.extras ??= new Extras()).Widths ??= new float[] { this.individualWidth };
 
   internal int IndividualWidthCount => this.extras?.Widths?.Length ?? 1;
 
   public bool Contains(global::DripSharp.PdfCarton.Text.TextPosition tp2) {
-    double thisXstart = this.GetXDirAdj();
-    double thisWidth = this.GetWidthDirAdj();
+    double thisXstart = this.XDirAdj;
+    double thisWidth = this.WidthDirAdj;
     double thisXend = (thisXstart + thisWidth);
-    double tp2Xstart = tp2.GetXDirAdj();
-    double tp2Xend = (tp2Xstart + tp2.GetWidthDirAdj());
+    double tp2Xstart = tp2.XDirAdj;
+    double tp2Xend = (tp2Xstart + tp2.WidthDirAdj);
     if (((tp2Xend <= thisXstart) || (tp2Xstart >= thisXend))) {
       return false;
     }
-    double thisYstart = this.GetYDirAdj();
-    double tp2Ystart = tp2.GetYDirAdj();
-    if ((((tp2Ystart + tp2.GetHeightDir()) < thisYstart) || (tp2Ystart > (thisYstart
-      + this.GetHeightDir())))) {
+    double thisYstart = this.YDirAdj;
+    double tp2Ystart = tp2.YDirAdj;
+    if ((((tp2Ystart + tp2.HeightDir) < thisYstart) || (tp2Ystart > (thisYstart
+      + this.HeightDir)))) {
       return false;
     } else {
       if (((tp2Xstart > thisXstart) && (tp2Xend > thisXend))) {
@@ -423,20 +394,20 @@ public sealed class TextPosition {
   }
 
   public bool CompletelyContains(global::DripSharp.PdfCarton.Text.TextPosition tp2) {
-    float thisLeft = this.GetXDirAdj();
-    float thisWidth = this.GetWidthDirAdj();
+    float thisLeft = this.XDirAdj;
+    float thisWidth = this.WidthDirAdj;
     float thisRight = (thisLeft + thisWidth);
-    float tp2Left = tp2.GetXDirAdj();
-    float tp2Width = tp2.GetWidthDirAdj();
+    float tp2Left = tp2.XDirAdj;
+    float tp2Width = tp2.WidthDirAdj;
     float tp2Right = (tp2Left + tp2Width);
     if (((thisLeft > tp2Left) || (tp2Right > thisRight))) {
       return false;
     }
-    float thisTop = this.GetYDirAdj();
-    float thisHeight = this.GetHeightDir();
+    float thisTop = this.YDirAdj;
+    float thisHeight = this.HeightDir;
     float thisBottom = (thisTop + thisHeight);
-    float tp2Top = tp2.GetYDirAdj();
-    float tp2Height = tp2.GetHeightDir();
+    float tp2Top = tp2.YDirAdj;
+    float tp2Height = tp2.HeightDir;
     float tp2Bottom = (tp2Top + tp2Height);
     if (((thisTop > tp2Top) || (tp2Bottom > thisBottom))) {
       return false;
@@ -445,31 +416,31 @@ public sealed class TextPosition {
   }
 
   public void MergeDiacritic(global::DripSharp.PdfCarton.Text.TextPosition diacritic) {
-    if ((diacritic.GetUnicode().Length > 1)) {
+    if ((diacritic.Unicode.Length > 1)) {
       return;
     }
-    float diacXStart = diacritic.GetXDirAdj();
-    float diacXEnd = (diacXStart + diacritic.GetIndividualWidths()[0]);
-    float currCharXStart = this.GetXDirAdj();
+    float diacXStart = diacritic.XDirAdj;
+    float diacXEnd = (diacXStart + diacritic.IndividualWidths[0]);
+    float currCharXStart = this.XDirAdj;
     int strLen = this.unicode.Length;
     bool wasAdded = false;
     for (int i = 0; ((i < strLen) && !wasAdded); i++) {
-      if ((i >= this.GetIndividualWidths().Length)) {
+      if ((i >= this.IndividualWidths.Length)) {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(global::DripSharp.PdfCarton.Text.TextPosition.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("diacritic ",
-          diacritic.GetUnicode()), " on ligature "), this.unicode),
+          diacritic.Unicode), " on ligature "), this.unicode),
           " is not supported yet and is ignored (PDFBOX-2831)")));
         break;
       }
-      float currCharXEnd = (currCharXStart + this.GetIndividualWidths()[i]);
+      float currCharXEnd = (currCharXStart + this.IndividualWidths[i]);
       if (((diacXStart < currCharXStart) && (diacXEnd <= currCharXEnd))) {
         if ((i == 0)) {
           this.InsertDiacritic(i, diacritic);
         } else {
           float distanceOverlapping1 = (diacXEnd - currCharXStart);
-          float percentage1 = ((float)distanceOverlapping1 / (float)(this.GetIndividualWidths()[i]));
+          float percentage1 = ((float)distanceOverlapping1 / (float)(this.IndividualWidths[i]));
           float distanceOverlapping2 = (currCharXStart - diacXStart);
-          float percentage2 = ((float)distanceOverlapping2 / (float)(this.GetIndividualWidths()[unchecked((i
+          float percentage2 = ((float)distanceOverlapping2 / (float)(this.IndividualWidths[unchecked((i
             - 1))]));
           if ((percentage1 >= percentage2)) {
             this.InsertDiacritic(i, diacritic);
@@ -494,26 +465,26 @@ public sealed class TextPosition {
           }
         }
       }
-      currCharXStart += this.GetIndividualWidths()[i];
+      currCharXStart += this.IndividualWidths[i];
     }
   }
 
   private void InsertDiacritic(int i, global::DripSharp.PdfCarton.Text.TextPosition diacritic) {
     global::System.Text.StringBuilder sb = new global::System.Text.StringBuilder();
     sb.Append(this.unicode, 0, (i - 0));
-    float[] widths2 = new float[unchecked((this.GetIndividualWidths().Length + 1))];
-    global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.GetIndividualWidths(), 0, widths2, 0, i);
-    widths2[i] = this.GetIndividualWidths()[i];
+    float[] widths2 = new float[unchecked((this.IndividualWidths.Length + 1))];
+    global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.IndividualWidths, 0, widths2, 0, i);
+    widths2[i] = this.IndividualWidths[i];
     widths2[unchecked((i + 1))] = 0;
-    global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.GetIndividualWidths(), unchecked((i + 1)), widths2,
-      unchecked((i + 2)), unchecked((unchecked((this.GetIndividualWidths().Length - i)) - 1)));
+    global::DripSharp.Runtime.JavaCompat.ArrayCopy(this.IndividualWidths, unchecked((i + 1)), widths2,
+      unchecked((i + 2)), unchecked((unchecked((this.IndividualWidths.Length - i)) - 1)));
     sb.Append(this.unicode[i]);
     if (((i < unchecked((this.unicode.Length - 1))) && char.IsSurrogatePair(this.unicode[i],
       this.unicode[unchecked((i + 1))]))) {
       sb.Append(this.unicode[unchecked((i + 1))]);
       i++;
     }
-    sb.Append(this.CombineDiacritic(diacritic.GetUnicode()));
+    sb.Append(this.CombineDiacritic(diacritic.Unicode));
     sb.Append(this.unicode.Substring(unchecked((i + 1))));
     this.unicode = sb.ToString();
     this.extras.Widths = widths2;
@@ -530,41 +501,27 @@ public sealed class TextPosition {
     }
   }
 
-  public bool IsDiacritic() {
-    string text = this.GetUnicode();
-    if ((text.Length != 1)) {
-      return false;
+  public bool IsDiacritic {
+    get {
+      string text = this.Unicode;
+      if ((text.Length != 1)) {
+        return false;
+      }
+      if (global::DripSharp.Runtime.JavaCompat.Equals("\u30FC", text)) {
+        return false;
+      }
+      int type = global::DripSharp.Runtime.JavaCompat.CharacterType(text[0]);
+      return (((type == (int)(6)) || (type == (int)(27))) || (type == (int)(4)));
     }
-    if (global::DripSharp.Runtime.JavaCompat.Equals("\u30FC", text)) {
-      return false;
-    }
-    int type = global::DripSharp.Runtime.JavaCompat.CharacterType(text[0]);
-    return (((type == (int)(6)) || (type == (int)(27))) || (type == (int)(4)));
   }
 
   public override string ToString() {
-    return this.GetUnicode();
+    return this.Unicode;
   }
 
-  public float GetEndX() {
-    return this.endX;
-  }
+  public float EndX => this.endX;
 
-  public float GetEndY() {
-    return this.endY;
-  }
-
-  public int GetRotation() {
-    return this.Rotation;
-  }
-
-  public float GetPageHeight() {
-    return this.PageHeight;
-  }
-
-  public float GetPageWidth() {
-    return this.PageWidth;
-  }
+  public float EndY => this.endY;
 
   public override bool Equals(object o) {
     if ((this == o)) {
@@ -610,17 +567,17 @@ public sealed class TextPosition {
     if ((this.FontSizePt != that.FontSizePt)) {
       return false;
     }
-    if (!this.GetTextMatrix().Equals(that.GetTextMatrix())) {
+    if (!this.TextMatrix.Equals(that.TextMatrix)) {
       return false;
     }
-    if (!global::DripSharp.Runtime.JavaCompat.ArrayEquals(this.GetCharacterCodes(), that.GetCharacterCodes())) {
+    if (!global::DripSharp.Runtime.JavaCompat.ArrayEquals(this.CharacterCodes, that.CharacterCodes)) {
       return false;
     }
     return global::DripSharp.Runtime.JavaCompat.Equals(this.Font, that.Font);
   }
 
   public override int GetHashCode() {
-    int result = this.GetTextMatrix().GetHashCode();
+    int result = this.TextMatrix.GetHashCode();
     result = unchecked((unchecked((31 * result))
       + global::DripSharp.Runtime.JavaCompat.FloatToIntBits(this.endX)));
     result = unchecked((unchecked((31 * result))
@@ -639,7 +596,7 @@ public sealed class TextPosition {
     result = unchecked((unchecked((31 * result))
       + global::DripSharp.Runtime.JavaCompat.FloatToIntBits(this.WidthOfSpace)));
     result = unchecked((unchecked((31 * result))
-      + global::DripSharp.Runtime.JavaCompat.ArrayHash(this.GetCharacterCodes())));
+      + global::DripSharp.Runtime.JavaCompat.ArrayHash(this.CharacterCodes)));
     result = unchecked((unchecked((31 * result)) + ((this.Font != default!)
       ? this.Font.GetHashCode() : 0)));
     result = unchecked((unchecked((31 * result))

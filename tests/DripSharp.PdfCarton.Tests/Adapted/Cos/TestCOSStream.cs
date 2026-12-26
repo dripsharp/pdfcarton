@@ -124,7 +124,7 @@ public class TestCOSStream {
         = new global::DripSharp.PdfCarton.Cos.COSStream();
       global::System.Exception __dripsharpPrimary_167_24_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.False(stream.HasData(), null);
+        global::DripSharp.Testing.JavaAssertions.False(stream.HasData, null);
         global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
           => { stream.CreateInputStream(); },
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -143,7 +143,7 @@ public class TestCOSStream {
             global::DripSharp.Runtime.JavaCompat.CloseResource(output, __dripsharpPrimary_175_31_0);
           }
         }
-        global::DripSharp.Testing.JavaAssertions.True(stream.HasData(), null);
+        global::DripSharp.Testing.JavaAssertions.True(stream.HasData, null);
       } catch (global::System.Exception __dripsharpCaught_167_24_0) {
         __dripsharpPrimary_167_24_0 = __dripsharpCaught_167_24_0;
         throw;

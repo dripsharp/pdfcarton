@@ -60,7 +60,7 @@ public sealed class PDICCBased
     global::DripSharp.PdfCarton.Cos.COSBase @base = iccArray.Get(1);
     if (((@base is global::DripSharp.PdfCarton.Cos.COSObject) && (resources != default!))) {
       global::DripSharp.PdfCarton.PdModel.ResourceCache resourceCache
-        = resources.GetResourceCache();
+        = resources.ResourceCache;
       if ((resourceCache != default!)) {
         global::DripSharp.PdfCarton.Cos.COSObject indirect
           = (global::DripSharp.PdfCarton.Cos.COSObject)(@base!);
@@ -88,13 +88,9 @@ public sealed class PDICCBased
     }
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.Cos.COSName.Iccbased.GetName();
-  }
+  public override string Name => global::DripSharp.PdfCarton.Cos.COSName.Iccbased.Value;
 
-  public global::DripSharp.PdfCarton.PdModel.Common.PDStream GetPDStream() {
-    return this.stream;
-  }
+  public global::DripSharp.PdfCarton.PdModel.Common.PDStream PDStream => this.stream;
 
   private void LoadICCProfile() {
     if (this.useOnlyAlternateColorSpace) {
@@ -125,11 +121,11 @@ public sealed class PDICCBased
               this.awtColorSpace = new global::DripSharp.PdfCarton.Drawing.IccColorSpace(profile);
               this.iccProfile = profile;
             }
-            int numOfComponents = this.GetNumberOfComponents();
+            int numOfComponents = this.NumberOfComponents;
             float[] initial = new float[numOfComponents];
             for (int c = 0; (c < initial.Length); c++) {
               initial[c] = global::System.Math.Max((float)(0),
-                this.GetRangeForComponent(c).GetMin());
+                this.GetRangeForComponent(c).Min);
             }
             this.initialColor
               = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(initial, this);
@@ -152,7 +148,7 @@ public sealed class PDICCBased
 
   private void FallbackToAlternateColorSpace(global::System.Exception e) {
     this.awtColorSpace = default!;
-    this.alternateColorSpace = this.GetAlternateColorSpace();
+    this.alternateColorSpace = this.AlternateColorSpace;
     if (global::DripSharp.Runtime.JavaCompat.Equals(this.alternateColorSpace,
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceRGB.Instance)) {
       this.isRGB = true;
@@ -160,9 +156,9 @@ public sealed class PDICCBased
     if ((e != default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Can't read embedded ICC profile (",
-        e.Message), "), using alternate color space: "), this.alternateColorSpace.GetName())));
+        e.Message), "), using alternate color space: "), this.alternateColorSpace.Name)));
     }
-    this.initialColor = this.alternateColorSpace.GetInitialColor();
+    this.initialColor = this.alternateColorSpace.InitialColor;
   }
 
   private bool Is_sRGB(global::DripSharp.PdfCarton.Drawing.IccProfile profile) {
@@ -177,7 +173,7 @@ public sealed class PDICCBased
   }
 
   private static global::DripSharp.PdfCarton.Drawing.IccProfile EnsureDisplayProfile(global::DripSharp.PdfCarton.Drawing.IccProfile profile) {
-    if ((profile.GetProfileClass() != global::DripSharp.PdfCarton.Drawing.IccProfile.CLASS_DISPLAY)) {
+    if ((profile.ProfileClass != global::DripSharp.PdfCarton.Drawing.IccProfile.CLASS_DISPLAY)) {
       byte[] profileData = profile.GetData();
       if (((int)(profileData[global::DripSharp.PdfCarton.Drawing.IccProfile.icHdrRenderingIntent])
         == global::DripSharp.PdfCarton.Drawing.IccProfile.icPerceptual)) {
@@ -237,27 +233,29 @@ public sealed class PDICCBased
     return this.ToRawImage(raster, this.awtColorSpace);
   }
 
-  public override int GetNumberOfComponents() {
-    if ((this.numberOfComponents < 0)) {
-      this.numberOfComponents
-        = this.stream.GetCOSObject().GetInt(global::DripSharp.PdfCarton.Cos.COSName.N);
-      if ((this.iccProfile != default!)) {
-        int numIccComponents = this.iccProfile.NumberOfComponents;
-        if ((numIccComponents != this.numberOfComponents)) {
-          global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.LOG,
-            global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Using ",
-            numIccComponents), " components from ICC profile info instead of "),
-            this.numberOfComponents), " components from /N entry")));
-          this.numberOfComponents = numIccComponents;
+  public override int NumberOfComponents {
+    get {
+      if ((this.numberOfComponents < 0)) {
+        this.numberOfComponents
+          = this.stream.COSObject.GetInt(global::DripSharp.PdfCarton.Cos.COSName.N);
+        if ((this.iccProfile != default!)) {
+          int numIccComponents = this.iccProfile.NumberOfComponents;
+          if ((numIccComponents != this.numberOfComponents)) {
+            global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased.LOG,
+              global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Using ",
+              numIccComponents), " components from ICC profile info instead of "),
+              this.numberOfComponents), " components from /N entry")));
+            this.numberOfComponents = numIccComponents;
+          }
         }
       }
+      return this.numberOfComponents;
     }
-    return this.numberOfComponents;
   }
 
   public override float[] GetDefaultDecode(int bitsPerComponent) {
     if ((this.awtColorSpace != default!)) {
-      int n = this.GetNumberOfComponents();
+      int n = this.NumberOfComponents;
       float[] decode = new float[unchecked((n * 2))];
       for (int i = 0; (i < n); i++) {
         decode[unchecked((i * 2))] = this.awtColorSpace.GetMinValue(i);
@@ -269,77 +267,80 @@ public sealed class PDICCBased
     }
   }
 
-  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInitialColor() {
-    return this.initialColor;
-  }
+  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InitialColor => this.initialColor;
 
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetAlternateColorSpace() {
-    global::DripSharp.PdfCarton.Cos.COSBase alternate
-      = this.stream.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Alternate);
-    global::DripSharp.PdfCarton.Cos.COSArray alternateArray;
-    if ((alternate == default!)) {
-      alternateArray = new global::DripSharp.PdfCarton.Cos.COSArray();
-      int numComponents = this.GetNumberOfComponents();
-      global::DripSharp.PdfCarton.Cos.COSName csName;
-      switch (numComponents) {
-        case var __case_399_22_0 when __case_399_22_0 == 1:
-          csName = global::DripSharp.PdfCarton.Cos.COSName.Devicegray;
-          break;
-        case var __case_402_22_0 when __case_402_22_0 == 3:
-          csName = global::DripSharp.PdfCarton.Cos.COSName.Devicergb;
-          break;
-        case var __case_405_22_0 when __case_405_22_0 == 4:
-          csName = global::DripSharp.PdfCarton.Cos.COSName.Devicecmyk;
-          break;
-        default:
-          throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unknown color space number of components:",
-            numComponents));
-      }
-      alternateArray.Add(csName);
-    } else {
-      if ((alternate is global::DripSharp.PdfCarton.Cos.COSArray)) {
-        alternateArray = (global::DripSharp.PdfCarton.Cos.COSArray)(alternate!);
+  public global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace AlternateColorSpace {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSBase alternate
+        = this.stream.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Alternate);
+      global::DripSharp.PdfCarton.Cos.COSArray alternateArray;
+      if ((alternate == default!)) {
+        alternateArray = new global::DripSharp.PdfCarton.Cos.COSArray();
+        int numComponents = this.NumberOfComponents;
+        global::DripSharp.PdfCarton.Cos.COSName csName;
+        switch (numComponents) {
+          case var __case_399_22_0 when __case_399_22_0 == 1:
+            csName = global::DripSharp.PdfCarton.Cos.COSName.Devicegray;
+            break;
+          case var __case_402_22_0 when __case_402_22_0 == 3:
+            csName = global::DripSharp.PdfCarton.Cos.COSName.Devicergb;
+            break;
+          case var __case_405_22_0 when __case_405_22_0 == 4:
+            csName = global::DripSharp.PdfCarton.Cos.COSName.Devicecmyk;
+            break;
+          default:
+            throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unknown color space number of components:",
+              numComponents));
+        }
+        alternateArray.Add(csName);
       } else {
-        if ((alternate is global::DripSharp.PdfCarton.Cos.COSName)) {
-          alternateArray = new global::DripSharp.PdfCarton.Cos.COSArray();
-          alternateArray.Add(alternate);
+        if ((alternate is global::DripSharp.PdfCarton.Cos.COSArray)) {
+          alternateArray = (global::DripSharp.PdfCarton.Cos.COSArray)(alternate!);
         } else {
-          throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: expected COSArray or COSName and not ",
-            global::DripSharp.Runtime.JavaCompat.ClassName(((object)(alternate)).GetType(),
-            "DripSharp.PdfCarton", "org.apache.pdfbox")));
+          if ((alternate is global::DripSharp.PdfCarton.Cos.COSName)) {
+            alternateArray = new global::DripSharp.PdfCarton.Cos.COSArray();
+            alternateArray.Add(alternate);
+          } else {
+            throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Error: expected COSArray or COSName and not ",
+              global::DripSharp.Runtime.JavaCompat.ClassName(((object)(alternate)).GetType(),
+              "DripSharp.PdfCarton", "org.apache.pdfbox")));
+          }
         }
       }
+      return global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(alternateArray);
     }
-    return global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace.Create(alternateArray);
   }
 
   public global::DripSharp.PdfCarton.PdModel.Common.PDRange GetRangeForComponent(int n) {
     global::DripSharp.PdfCarton.Cos.COSArray rangeArray
-      = this.stream.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Range);
-    if (((rangeArray == default!) || (rangeArray.Size() < unchecked((this.GetNumberOfComponents()
+      = this.stream.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Range);
+    if (((rangeArray == default!) || (rangeArray.Size() < unchecked((this.NumberOfComponents
       * 2))))) {
       return new global::DripSharp.PdfCarton.PdModel.Common.PDRange();
     }
     return new global::DripSharp.PdfCarton.PdModel.Common.PDRange(rangeArray, n);
   }
 
-  public global::DripSharp.PdfCarton.Cos.COSStream GetMetadata() {
-    return this.stream.GetCOSObject().GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.Metadata);
+  public global::DripSharp.PdfCarton.Cos.COSStream Metadata {
+    get => this.stream.COSObject.GetCOSStream(global::DripSharp.PdfCarton.Cos.COSName.Metadata);
+    set => this.stream.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Metadata, value);
   }
 
-  public int GetColorSpaceType() {
-    if ((this.iccProfile != default!)) {
-      return this.iccProfile.GetColorSpaceType();
-    }
-    switch (this.alternateColorSpace.GetNumberOfComponents()) {
-      case var __case_478_18_0 when __case_478_18_0 == 1:
-        return global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_GRAY;
-      case var __case_480_18_0 when __case_480_18_0 == 3:
-        return global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_RGB;
-      case var __case_482_18_0 when __case_482_18_0 == 4:
-        return global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_CMYK;
-      default:
-        return unchecked(-1);
+  public int ColorSpaceType {
+    get {
+      if ((this.iccProfile != default!)) {
+        return this.iccProfile.ColorSpaceType;
+      }
+      switch (this.alternateColorSpace.NumberOfComponents) {
+        case var __case_478_18_0 when __case_478_18_0 == 1:
+          return global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_GRAY;
+        case var __case_480_18_0 when __case_480_18_0 == 3:
+          return global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_RGB;
+        case var __case_482_18_0 when __case_482_18_0 == 4:
+          return global::DripSharp.PdfCarton.Drawing.ColorSpace.TYPE_CMYK;
+        default:
+          return unchecked(-1);
+      }
     }
   }
 
@@ -348,39 +349,33 @@ public sealed class PDICCBased
     if ((list != default!)) {
       altArray = new global::DripSharp.PdfCarton.Cos.COSArray(list);
     }
-    this.stream.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Alternate,
+    this.stream.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Alternate,
       altArray!);
   }
 
   public void SetRangeForComponent(global::DripSharp.PdfCarton.PdModel.Common.PDRange range,
     int n) {
     global::DripSharp.PdfCarton.Cos.COSArray rangeArray
-      = this.stream.GetCOSObject().GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Range);
+      = this.stream.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Range);
     if ((rangeArray == default!)) {
       rangeArray = new global::DripSharp.PdfCarton.Cos.COSArray();
-      this.stream.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Range, rangeArray);
+      this.stream.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Range, rangeArray);
     }
     while ((rangeArray.Size() < unchecked((unchecked((n + 1)) * 2)))) {
       rangeArray.Add(global::DripSharp.PdfCarton.Cos.COSFloat.Zero);
       rangeArray.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
     }
     rangeArray.Set(unchecked((n * 2)),
-      new global::DripSharp.PdfCarton.Cos.COSFloat(range.GetMin()));
+      new global::DripSharp.PdfCarton.Cos.COSFloat(range.Min));
     rangeArray.Set(unchecked((unchecked((n * 2)) + 1)),
-      new global::DripSharp.PdfCarton.Cos.COSFloat(range.GetMax()));
+      new global::DripSharp.PdfCarton.Cos.COSFloat(range.Max));
   }
 
-  public void SetMetadata(global::DripSharp.PdfCarton.Cos.COSStream metadata) {
-    this.stream.GetCOSObject().SetItem(global::DripSharp.PdfCarton.Cos.COSName.Metadata, metadata);
-  }
-
-  public bool IsSRGB() {
-    return this.isRGB;
-  }
+  public bool IsSRGB => this.isRGB;
 
   public override string ToString() {
-    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.GetName(),
-      "{numberOfComponents: "), this.GetNumberOfComponents()), "}");
+    return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(this.Name,
+      "{numberOfComponents: "), this.NumberOfComponents), "}");
   }
 
   static PDICCBased() {

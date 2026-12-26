@@ -13,7 +13,7 @@ public class COSWriterCompressionPoolTest {
         try {
           global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline outline
             = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline();
-          document.GetDocumentCatalog().SetDocumentOutline(outline);
+          document.DocumentCatalog.DocumentOutline = outline;
           for (int j = 0; (j < i); j++) {
             outline.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
           }

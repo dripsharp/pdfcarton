@@ -37,27 +37,27 @@ public class GlyphSubstitutionDataExtractor {
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupListTable lookupListTable,
     global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphSubstitutionDataExtractor.ScriptTableDetails scriptTableDetails) {
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.ScriptTable scriptTable
-      = scriptTableDetails.GetScriptTable();
+      = scriptTableDetails.ScriptTable;
     global::System.Collections.Generic.IDictionary<string,
       global::System.Collections.Generic.IDictionary<global::System.Collections.Generic.IList<int>,
       int>> gsubData = new global::DripSharp.Runtime.JavaLinkedHashMap<string,
       global::System.Collections.Generic.IDictionary<global::System.Collections.Generic.IList<int>,
       int>>();
-    if ((scriptTable.GetDefaultLangSysTable() != default!)) {
-      this.PopulateGsubData(gsubData, scriptTable.GetDefaultLangSysTable(), featureListTable,
+    if ((scriptTable.DefaultLangSysTable != default!)) {
+      this.PopulateGsubData(gsubData, scriptTable.DefaultLangSysTable, featureListTable,
         lookupListTable);
     }
-    foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LangSysTable langSysTable in scriptTable.GetLangSysTables().Values) {
+    foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LangSysTable langSysTable in scriptTable.LangSysTables.Values) {
       this.PopulateGsubData(gsubData, langSysTable, featureListTable, lookupListTable);
     }
-    return new global::DripSharp.PdfCarton.Fonts.Ttf.Model.MapBackedGsubData(scriptTableDetails.GetLanguage(),
-      scriptTableDetails.GetFeatureName(), gsubData);
+    return new global::DripSharp.PdfCarton.Fonts.Ttf.Model.MapBackedGsubData(scriptTableDetails.Language,
+      scriptTableDetails.FeatureName, gsubData);
   }
 
   private global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphSubstitutionDataExtractor.ScriptTableDetails GetSupportedLanguage(global::System.Collections.Generic.IDictionary<string,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.ScriptTable> scriptList) {
     foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language lang in global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language.Values()) {
-      foreach (string scriptName in lang.GetScriptNames()) {
+      foreach (string scriptName in lang.ScriptNames) {
         global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.ScriptTable value
           = global::DripSharp.Runtime.JavaCompat.MapGet(scriptList, scriptName);
         if ((value != default!)) {
@@ -80,8 +80,8 @@ public class GlyphSubstitutionDataExtractor {
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.FeatureListTable featureListTable,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupListTable lookupListTable) {
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.FeatureRecord[] featureRecords
-      = featureListTable.GetFeatureRecords();
-    foreach (int featureIndex in langSysTable.GetFeatureIndices()) {
+      = featureListTable.FeatureRecords;
+    foreach (int featureIndex in langSysTable.FeatureIndices) {
       if ((featureIndex < featureRecords.Length)) {
         this.PopulateGsubData(gsubData, featureRecords[featureIndex], lookupListTable);
       }
@@ -93,12 +93,12 @@ public class GlyphSubstitutionDataExtractor {
     int>> gsubData, global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.FeatureRecord featureRecord,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupListTable lookupListTable) {
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupTable[] lookups
-      = lookupListTable.GetLookups();
+      = lookupListTable.Lookups;
     global::System.Collections.Generic.IDictionary<global::System.Collections.Generic.IList<int>,
       int> glyphSubstitutionMap
       = new global::DripSharp.Runtime.JavaLinkedHashMap<global::System.Collections.Generic.IList<int>,
       int>();
-    foreach (int lookupIndex in featureRecord.GetFeatureTable().GetLookupListIndices()) {
+    foreach (int lookupIndex in featureRecord.FeatureTable.LookupListIndices) {
       if ((lookupIndex < lookups.Length)) {
         this.ExtractData(glyphSubstitutionMap, lookups[lookupIndex]);
       }
@@ -106,10 +106,10 @@ public class GlyphSubstitutionDataExtractor {
     if (global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphSubstitutionDataExtractor.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphSubstitutionDataExtractor.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("*********** extracting GSUB data for the feature: ",
-        featureRecord.GetFeatureTag()), ", glyphSubstitutionMap: "), glyphSubstitutionMap)));
+        featureRecord.FeatureTag), ", glyphSubstitutionMap: "), glyphSubstitutionMap)));
     }
     global::DripSharp.Runtime.JavaCompat.MapPut(gsubData,
-      featureRecord.GetFeatureTag(),
+      featureRecord.FeatureTag,
       global::DripSharp.Runtime.JavaCompat.UnmodifiableMap(global::DripSharp.Runtime.JavaCompat.CastDictionary<global::System.Collections.Generic.IList<int>,
       int>(glyphSubstitutionMap)));
   }
@@ -117,7 +117,7 @@ public class GlyphSubstitutionDataExtractor {
   private void ExtractData(global::System.Collections.Generic.IDictionary<global::System.Collections.Generic.IList<int>,
     int> glyphSubstitutionMap,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupTable lookupTable) {
-    foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupSubTable lookupSubTable in lookupTable.GetSubTables()) {
+    foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.LookupSubTable lookupSubTable in lookupTable.SubTables) {
       if ((lookupSubTable is global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LookupTypeLigatureSubstitutionSubstFormat1)) {
         this.ExtractDataFromLigatureSubstitutionSubstFormat1Table(glyphSubstitutionMap,
           (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LookupTypeLigatureSubstitutionSubstFormat1)(lookupSubTable!));
@@ -155,11 +155,11 @@ public class GlyphSubstitutionDataExtractor {
     int> glyphSubstitutionMap,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LookupTypeSingleSubstFormat1 singleSubstTableFormat1) {
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.CoverageTable coverageTable
-      = singleSubstTableFormat1.GetCoverageTable();
-    for (int i = 0; (i < coverageTable.GetSize()); i++) {
+      = singleSubstTableFormat1.CoverageTable;
+    for (int i = 0; (i < coverageTable.Size); i++) {
       int coverageGlyphId = coverageTable.GetGlyphId(i);
       int substituteGlyphId = unchecked((coverageGlyphId
-        + singleSubstTableFormat1.GetDeltaGlyphID()));
+        + singleSubstTableFormat1.DeltaGlyphID));
       this.PutNewSubstitutionEntry(glyphSubstitutionMap, substituteGlyphId,
         global::DripSharp.Runtime.JavaCompat.ListOf<int>(coverageGlyphId));
     }
@@ -169,18 +169,18 @@ public class GlyphSubstitutionDataExtractor {
     int> glyphSubstitutionMap,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LookupTypeSingleSubstFormat2 singleSubstTableFormat2) {
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.CoverageTable coverageTable
-      = singleSubstTableFormat2.GetCoverageTable();
-    if ((coverageTable.GetSize() != singleSubstTableFormat2.GetSubstituteGlyphIDs().Length)) {
+      = singleSubstTableFormat2.CoverageTable;
+    if ((coverageTable.Size != singleSubstTableFormat2.SubstituteGlyphIDs.Length)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphSubstitutionDataExtractor.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The coverage table size (",
-        coverageTable.GetSize()),
+        coverageTable.Size),
         ") should be the same as the count of the substituteGlyphIDs tables ("),
-        singleSubstTableFormat2.GetSubstituteGlyphIDs().Length), ")")));
+        singleSubstTableFormat2.SubstituteGlyphIDs.Length), ")")));
       return;
     }
-    for (int i = 0; (i < coverageTable.GetSize()); i++) {
+    for (int i = 0; (i < coverageTable.Size); i++) {
       int coverageGlyphId = coverageTable.GetGlyphId(i);
-      int substituteGlyphId = singleSubstTableFormat2.GetSubstituteGlyphIDs()[i];
+      int substituteGlyphId = singleSubstTableFormat2.SubstituteGlyphIDs[i];
       this.PutNewSubstitutionEntry(glyphSubstitutionMap, substituteGlyphId,
         global::DripSharp.Runtime.JavaCompat.ListOf<int>(coverageGlyphId));
     }
@@ -190,12 +190,12 @@ public class GlyphSubstitutionDataExtractor {
     int> glyphSubstitutionMap,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LookupTypeMultipleSubstitutionFormat1 multipleSubstFormat1Subtable) {
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.CoverageTable coverageTable
-      = multipleSubstFormat1Subtable.GetCoverageTable();
-    if ((coverageTable.GetSize() != multipleSubstFormat1Subtable.GetSequenceTables().Length)) {
+      = multipleSubstFormat1Subtable.CoverageTable;
+    if ((coverageTable.Size != multipleSubstFormat1Subtable.SequenceTables.Length)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphSubstitutionDataExtractor.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The coverage table size (",
-        coverageTable.GetSize()), ") should be the same as the count of the sequence tables ("),
-        multipleSubstFormat1Subtable.GetSequenceTables().Length), ")")));
+        coverageTable.Size), ") should be the same as the count of the sequence tables ("),
+        multipleSubstFormat1Subtable.SequenceTables.Length), ")")));
       return;
     }
   }
@@ -203,8 +203,8 @@ public class GlyphSubstitutionDataExtractor {
   private void ExtractDataFromLigatureSubstitutionSubstFormat1Table(global::System.Collections.Generic.IDictionary<global::System.Collections.Generic.IList<int>,
     int> glyphSubstitutionMap,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LookupTypeLigatureSubstitutionSubstFormat1 ligatureSubstitutionTable) {
-    foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureSetTable ligatureSetTable in ligatureSubstitutionTable.GetLigatureSetTables()) {
-      foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureTable ligatureTable in ligatureSetTable.GetLigatureTables()) {
+    foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureSetTable ligatureSetTable in ligatureSubstitutionTable.LigatureSetTables) {
+      foreach (global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureTable ligatureTable in ligatureSetTable.LigatureTables) {
         this.ExtractDataFromLigatureTable(glyphSubstitutionMap, ligatureTable);
       }
     }
@@ -214,20 +214,20 @@ public class GlyphSubstitutionDataExtractor {
     int> glyphSubstitutionMap,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LookupTypeAlternateSubstitutionFormat1 alternateSubstitutionFormat1) {
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.CoverageTable coverageTable
-      = alternateSubstitutionFormat1.GetCoverageTable();
-    if ((coverageTable.GetSize() != alternateSubstitutionFormat1.GetAlternateSetTables().Length)) {
+      = alternateSubstitutionFormat1.CoverageTable;
+    if ((coverageTable.Size != alternateSubstitutionFormat1.AlternateSetTables.Length)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Fonts.Ttf.Gsub.GlyphSubstitutionDataExtractor.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The coverage table size (",
-        coverageTable.GetSize()),
+        coverageTable.Size),
         ") should be the same as the count of the atlternate set tables ("),
-        alternateSubstitutionFormat1.GetAlternateSetTables().Length), ")")));
+        alternateSubstitutionFormat1.AlternateSetTables.Length), ")")));
       return;
     }
-    for (int i = 0; (i < coverageTable.GetSize()); i++) {
+    for (int i = 0; (i < coverageTable.Size); i++) {
       int coverageGlyphId = coverageTable.GetGlyphId(i);
       global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.AlternateSetTable sequenceTable
-        = alternateSubstitutionFormat1.GetAlternateSetTables()[i];
-      foreach (int alternateGlyphId in sequenceTable.GetAlternateGlyphIDs()) {
+        = alternateSubstitutionFormat1.AlternateSetTables[i];
+      foreach (int alternateGlyphId in sequenceTable.AlternateGlyphIDs) {
         if ((alternateGlyphId != coverageGlyphId)) {
           this.PutNewSubstitutionEntry(glyphSubstitutionMap, alternateGlyphId,
             global::DripSharp.Runtime.JavaCompat.ListOf<int>(coverageGlyphId));
@@ -240,7 +240,7 @@ public class GlyphSubstitutionDataExtractor {
   private void ExtractDataFromLigatureTable(global::System.Collections.Generic.IDictionary<global::System.Collections.Generic.IList<int>,
     int> glyphSubstitutionMap,
     global::DripSharp.PdfCarton.Fonts.Ttf.Table.Gsub.LigatureTable ligatureTable) {
-    int[] componentGlyphIDs = ligatureTable.GetComponentGlyphIDs();
+    int[] componentGlyphIDs = ligatureTable.ComponentGlyphIDs;
     global::System.Collections.Generic.IList<int> glyphsToBeSubstituted
       = new global::System.Collections.Generic.List<int>(componentGlyphIDs.Length);
     foreach (int componentGlyphID in componentGlyphIDs) {
@@ -252,7 +252,7 @@ public class GlyphSubstitutionDataExtractor {
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("glyphsToBeSubstituted: ",
         glyphsToBeSubstituted)));
     }
-    this.PutNewSubstitutionEntry(glyphSubstitutionMap, ligatureTable.GetLigatureGlyph(),
+    this.PutNewSubstitutionEntry(glyphSubstitutionMap, ligatureTable.LigatureGlyph,
       glyphsToBeSubstituted);
   }
 
@@ -288,17 +288,11 @@ public class GlyphSubstitutionDataExtractor {
       this.scriptTable = scriptTable;
     }
 
-    public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language GetLanguage() {
-      return this.language;
-    }
+    public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Model.Language Language => this.language;
 
-    public virtual string GetFeatureName() {
-      return this.featureName;
-    }
+    public virtual string FeatureName => this.featureName;
 
-    public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.ScriptTable GetScriptTable() {
-      return this.scriptTable;
-    }
+    public virtual global::DripSharp.PdfCarton.Fonts.Ttf.Table.Common.ScriptTable ScriptTable => this.scriptTable;
   }
 
   static GlyphSubstitutionDataExtractor() {

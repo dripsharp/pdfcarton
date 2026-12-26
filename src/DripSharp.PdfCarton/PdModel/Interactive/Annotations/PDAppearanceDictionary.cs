@@ -21,58 +21,52 @@ public class PDAppearanceDictionary : global::DripSharp.PdfCarton.PdModel.Common
     this.dictionary = dictionary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.dictionary;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.dictionary;
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry GetNormalAppearance() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary entry
-      = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.N);
-    return ((entry != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry(entry)
-      : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry)(default!));
-  }
-
-  public virtual void SetNormalAppearance(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry entry) {
-    this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N, entry);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry NormalAppearance {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary entry
+        = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.N);
+      return ((entry != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry(entry)
+        : (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry)(default!));
+    }
+    set => this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N, value);
   }
 
   public virtual void SetNormalAppearance(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream ap) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.N, ap);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry GetRolloverAppearance() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary entry
-      = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.R);
-    return ((entry != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry(entry)
-      : this.GetNormalAppearance());
-  }
-
-  public virtual void SetRolloverAppearance(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry entry) {
-    this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.R, entry);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry RolloverAppearance {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary entry
+        = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.R);
+      return ((entry != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry(entry)
+        : this.NormalAppearance);
+    }
+    set => this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.R, value);
   }
 
   public virtual void SetRolloverAppearance(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream ap) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.R, ap);
   }
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry GetDownAppearance() {
-    global::DripSharp.PdfCarton.Cos.COSDictionary entry
-      = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.D);
-    return ((entry != default!)
-      ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry(entry)
-      : this.GetNormalAppearance());
-  }
-
-  public virtual void SetDownAppearance(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry entry) {
-    this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, entry);
+  public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry DownAppearance {
+    get {
+      global::DripSharp.PdfCarton.Cos.COSDictionary entry
+        = this.dictionary.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.D);
+      return ((entry != default!)
+        ? new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceEntry(entry)
+        : this.NormalAppearance);
+    }
+    set => this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, value);
   }
 
   public virtual void SetDownAppearance(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream ap) {
     this.dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.D, ap);
   }
 
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

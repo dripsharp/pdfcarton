@@ -24,8 +24,8 @@ public class ShowText : global::DripSharp.PdfCarton.ContentStream.Operators.Oper
     if (!((@base is global::DripSharp.PdfCarton.Cos.COSString))) {
       return;
     }
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
-    if ((context.GetTextMatrix() == default!)) {
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
+    if ((context.TextMatrix == default!)) {
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSString @string
@@ -33,9 +33,7 @@ public class ShowText : global::DripSharp.PdfCarton.ContentStream.Operators.Oper
     context.ShowTextString(@string.SharedBytes);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowText;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.ShowText;
 
   static ShowText() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorProcessor).TypeHandle);

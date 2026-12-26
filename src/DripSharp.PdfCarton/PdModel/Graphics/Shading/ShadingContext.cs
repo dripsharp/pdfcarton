@@ -23,35 +23,27 @@ internal abstract class ShadingContext : global::DripSharp.PdfCarton.Drawing.IPa
     global::DripSharp.PdfCarton.Drawing.ColorModel cm, global::SkiaSharp.SKMatrix xform,
     global::DripSharp.PdfCarton.Util.Matrix matrix) {
     this.shading = shading;
-    this.shadingColorSpace = shading.GetColorSpace();
+    this.shadingColorSpace = shading.ColorSpace;
     global::DripSharp.PdfCarton.Drawing.ColorSpace outputCS
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetColorSpace(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB);
     this.outputColorModel
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ComponentColorModel(outputCS, true, false,
       global::DripSharp.PdfCarton.Drawing.Transparency.TRANSLUCENT,
       global::DripSharp.PdfCarton.Drawing.DrawingHelpers.DATA_BUFFER_TYPE_BYTE);
-    global::DripSharp.PdfCarton.Cos.COSArray bg = shading.GetBackground();
+    global::DripSharp.PdfCarton.Cos.COSArray bg = shading.Background;
     if ((bg != default!)) {
       this.background = bg.ToFloatArray();
       this.rgbBackground = this.ConvertToRGB(this.background);
     }
   }
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace GetShadingColorSpace() {
-    return this.shadingColorSpace;
-  }
+  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace ShadingColorSpace => this.shadingColorSpace;
 
-  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading GetShading() {
-    return this.shading;
-  }
+  internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading Shading => this.shading;
 
-  internal virtual float[] GetBackground() {
-    return this.background;
-  }
+  internal virtual float[] Background => this.background;
 
-  internal virtual int GetRgbBackground() {
-    return this.rgbBackground;
-  }
+  internal virtual int RgbBackground => this.rgbBackground;
 
   internal int ConvertToRGB(float[] values) {
     int normRGBValues;
@@ -65,9 +57,7 @@ internal abstract class ShadingContext : global::DripSharp.PdfCarton.Drawing.IPa
     return normRGBValues;
   }
 
-  public virtual global::DripSharp.PdfCarton.Drawing.ColorModel GetColorModel() {
-    return this.outputColorModel;
-  }
+  public virtual global::DripSharp.PdfCarton.Drawing.ColorModel ColorModel => this.outputColorModel;
 
   public virtual void Dispose() {
     this.outputColorModel = default!;

@@ -20,44 +20,44 @@ public class PDOutlineNodeTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline outline
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDDocumentOutline();
     outline.AddLast(this.root);
-    global::DripSharp.Testing.JavaAssertions.Null(outline.GetParent(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(outline, this.root.GetParent(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(this.root, child.GetParent(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(outline.Parent, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(outline, this.root.Parent, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.root, child.Parent, null);
   }
 
   internal virtual void NullLastChild() {
-    global::DripSharp.Testing.JavaAssertions.Null(this.root.GetLastChild(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.root.LastChild, null);
   }
 
   internal virtual void NullFirstChild() {
-    global::DripSharp.Testing.JavaAssertions.Null(this.root.GetFirstChild(), null);
+    global::DripSharp.Testing.JavaAssertions.Null(this.root.FirstChild, null);
   }
 
   internal virtual void OpenAlreadyOpenedRootNode() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem child
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
-    global::DripSharp.Testing.JavaAssertions.Equal(0, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, this.root.OpenCount, null);
     this.root.AddLast(child);
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.True(this.root.IsNodeOpen(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.True(this.root.IsNodeOpen, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.OpenCount, null);
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.True(this.root.IsNodeOpen(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.True(this.root.IsNodeOpen, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.OpenCount, null);
   }
 
   internal virtual void CloseAlreadyClosedRootNode() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem child
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
-    global::DripSharp.Testing.JavaAssertions.Equal(0, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, this.root.OpenCount, null);
     this.root.AddLast(child);
     this.root.OpenNode();
     this.root.CloseNode();
-    global::DripSharp.Testing.JavaAssertions.False(this.root.IsNodeOpen(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.False(this.root.IsNodeOpen, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.OpenCount, null);
     this.root.CloseNode();
-    global::DripSharp.Testing.JavaAssertions.False(this.root.IsNodeOpen(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.False(this.root.IsNodeOpen, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.OpenCount, null);
   }
 
   internal virtual void OpenLeaf() {
@@ -65,15 +65,15 @@ public class PDOutlineNodeTest {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     this.root.AddLast(child);
     child.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.False(child.IsNodeOpen(), null);
+    global::DripSharp.Testing.JavaAssertions.False(child.IsNodeOpen, null);
   }
 
   internal virtual void NodeClosedByDefault() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem child
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     this.root.AddLast(child);
-    global::DripSharp.Testing.JavaAssertions.False(this.root.IsNodeOpen(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.False(this.root.IsNodeOpen, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.OpenCount, null);
   }
 
   internal virtual void CloseNodeWithOpendParent() {
@@ -84,11 +84,11 @@ public class PDOutlineNodeTest {
     child.OpenNode();
     this.root.AddLast(child);
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(3, this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, child.OpenCount, null);
     child.CloseNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.OpenCount, null);
   }
 
   internal virtual void CloseNodeWithClosedParent() {
@@ -98,11 +98,11 @@ public class PDOutlineNodeTest {
     child.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     child.OpenNode();
     this.root.AddLast(child);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-3), this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-3), this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, child.OpenCount, null);
     child.CloseNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.OpenCount, null);
   }
 
   internal virtual void OpenNodeWithOpendParent() {
@@ -112,11 +112,11 @@ public class PDOutlineNodeTest {
     child.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     this.root.AddLast(child);
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.OpenCount, null);
     child.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(3, this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, child.OpenCount, null);
   }
 
   internal virtual void OpenNodeWithClosedParent() {
@@ -125,27 +125,27 @@ public class PDOutlineNodeTest {
     child.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     child.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     this.root.AddLast(child);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.OpenCount, null);
     child.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-3), this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-3), this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, child.OpenCount, null);
   }
 
   internal virtual void AddLastSingleChild() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem child
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     this.root.AddLast(child);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetFirstChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetLastChild(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.FirstChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.LastChild, null);
   }
 
   internal virtual void AddFirstSingleChild() {
     global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem child
       = new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem();
     this.root.AddFirst(child);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetFirstChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetLastChild(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.FirstChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.LastChild, null);
   }
 
   internal virtual void AddLastOpenChildToOpenParent() {
@@ -156,12 +156,12 @@ public class PDOutlineNodeTest {
     child.OpenNode();
     this.root.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, child.OpenCount, null);
     this.root.AddLast(child);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.GetFirstChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetLastChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(4, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.FirstChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.LastChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(4, this.root.OpenCount, null);
   }
 
   internal virtual void AddFirstOpenChildToOpenParent() {
@@ -172,12 +172,12 @@ public class PDOutlineNodeTest {
     child.OpenNode();
     this.root.AddFirst(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, child.OpenCount, null);
     this.root.AddFirst(child);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.GetLastChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetFirstChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(4, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.LastChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.FirstChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(4, this.root.OpenCount, null);
   }
 
   internal virtual void AddLastOpenChildToClosedParent() {
@@ -187,12 +187,12 @@ public class PDOutlineNodeTest {
     child.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     child.OpenNode();
     this.root.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, child.OpenCount, null);
     this.root.AddLast(child);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.GetFirstChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetLastChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-4), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.FirstChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.LastChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-4), this.root.OpenCount, null);
   }
 
   internal virtual void AddFirstOpenChildToClosedParent() {
@@ -202,12 +202,12 @@ public class PDOutlineNodeTest {
     child.AddFirst(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     child.OpenNode();
     this.root.AddFirst(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, child.OpenCount, null);
     this.root.AddFirst(child);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.GetLastChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetFirstChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-4), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.LastChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.FirstChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-4), this.root.OpenCount, null);
   }
 
   internal virtual void AddLastClosedChildToOpenParent() {
@@ -217,12 +217,12 @@ public class PDOutlineNodeTest {
     child.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     this.root.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.OpenCount, null);
     this.root.AddLast(child);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.GetFirstChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetLastChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.FirstChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.LastChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.OpenCount, null);
   }
 
   internal virtual void AddFirstClosedChildToOpenParent() {
@@ -232,12 +232,12 @@ public class PDOutlineNodeTest {
     child.AddFirst(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     this.root.AddFirst(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     this.root.OpenNode();
-    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(1, this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.OpenCount, null);
     this.root.AddFirst(child);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.GetLastChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetFirstChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.LastChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.FirstChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, this.root.OpenCount, null);
   }
 
   internal virtual void AddLastClosedChildToClosedParent() {
@@ -246,12 +246,12 @@ public class PDOutlineNodeTest {
     child.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     child.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     this.root.AddLast(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.OpenCount, null);
     this.root.AddLast(child);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.GetFirstChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetLastChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.FirstChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.LastChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.OpenCount, null);
   }
 
   internal virtual void AddFirstClosedChildToClosedParent() {
@@ -260,12 +260,12 @@ public class PDOutlineNodeTest {
     child.AddFirst(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     child.AddFirst(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
     this.root.AddFirst(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.GetOpenCount(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), this.root.OpenCount, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), child.OpenCount, null);
     this.root.AddFirst(child);
-    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.GetLastChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.GetFirstChild(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.GetOpenCount(), null);
+    global::DripSharp.Testing.JavaAssertions.NotEqual(child, this.root.LastChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(child, this.root.FirstChild, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-2), this.root.OpenCount, null);
   }
 
   internal virtual void CannotAddLastAList() {
@@ -288,8 +288,8 @@ public class PDOutlineNodeTest {
 
   internal virtual void EqualsNode() {
     this.root.AddFirst(new global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Outline.PDOutlineItem());
-    global::DripSharp.Testing.JavaAssertions.Equal(this.root.GetFirstChild(),
-      this.root.GetLastChild(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(this.root.FirstChild,
+      this.root.LastChild, null);
   }
 
   internal virtual void Iterator() {

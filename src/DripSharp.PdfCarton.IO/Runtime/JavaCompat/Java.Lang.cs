@@ -546,20 +546,6 @@ internal static partial class JavaCompat
 
     internal static T RequireNonNull<T>(T? value, string? message = null) =>
         value is null ? throw new NullReferenceException(message) : value;
-    internal static MethodInfo GetMethod(Type type, string name, params Type[] parameterTypes)
-    {
-        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Static |
-            BindingFlags.Public | BindingFlags.NonPublic;
-        MethodInfo? method = type.GetMethod(
-            name, flags, binder: null, types: parameterTypes, modifiers: null);
-        if (method is null && name.Length > 0)
-        {
-            string publicName = char.ToUpperInvariant(name[0]) + name.Substring(1);
-            method = type.GetMethod(
-                publicName, flags, binder: null, types: parameterTypes, modifiers: null);
-        }
-        return method ?? throw new MissingMethodException(type.FullName, name);
-    }
     internal static string? Getenv(string name) => Environment.GetEnvironmentVariable(name);
     internal static string ExceptionMessage(Exception? exception)
     {

@@ -30,11 +30,11 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
             iis.Seek((long)(0));
           }
           reader.SetInput(iis);
-          global::DripSharp.PdfCarton.Imaging.ImageReadParam irp = reader.GetDefaultReadParam();
-          irp.SetSourceSubsampling(options.GetSubsamplingX(), options.GetSubsamplingY(),
-            options.GetSubsamplingOffsetX(), options.GetSubsamplingOffsetY());
-          irp.SetSourceRegion(options.GetSourceRegion());
-          options.SetFilterSubsampled(true);
+          global::DripSharp.PdfCarton.Imaging.ImageReadParam irp = reader.DefaultReadParam;
+          irp.SetSourceSubsampling(options.SubsamplingX, options.SubsamplingY,
+            options.SubsamplingOffsetX, options.SubsamplingOffsetY);
+          irp.SetSourceRegion(options.SourceRegion);
+          options.IsFilterSubsampled = true;
           global::DripSharp.PdfCarton.Drawing.Raster raster = this.ReadImageRaster(reader, irp);
           if ((raster.NumberOfBands == 4)) {
             int colorTransform;
@@ -66,8 +66,8 @@ internal sealed class DCTFilter : global::DripSharp.PdfCarton.Filters.Filter {
             }
           }
           global::DripSharp.PdfCarton.Drawing.DataBufferByte dataBuffer
-            = (global::DripSharp.PdfCarton.Drawing.DataBufferByte)(raster.GetDataBuffer()!);
-          global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded, dataBuffer.GetData());
+            = (global::DripSharp.PdfCarton.Drawing.DataBufferByte)(raster.DataBuffer!);
+          global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(decoded, dataBuffer.Data);
         } catch (global::System.Exception __dripsharpCaught_63_31_0) {
           __dripsharpPrimary_63_31_0 = __dripsharpCaught_63_31_0;
           throw;

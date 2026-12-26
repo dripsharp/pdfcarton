@@ -17,19 +17,17 @@ public class SetNonStrokingDeviceGrayColor
 
   public override void Process(global::DripSharp.PdfCarton.ContentStream.Operators.Operator @operator,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> arguments) {
-    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.GetContext();
-    if (!(context.IsShouldProcessColorOperators())) {
+    global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
+    if (!(context.IsShouldProcessColorOperators)) {
       return;
     }
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace cs
-      = context.GetResources().GetColorSpace(global::DripSharp.PdfCarton.Cos.COSName.Devicegray);
-    context.GetGraphicsState().SetNonStrokingColorSpace(cs);
+      = context.Resources.GetColorSpace(global::DripSharp.PdfCarton.Cos.COSName.Devicegray);
+    context.GraphicsState.NonStrokingColorSpace = cs;
     base.Process(@operator, arguments);
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingGray;
-  }
+  public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.NonStrokingGray;
 
   static SetNonStrokingDeviceGrayColor() {
     global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.ContentStream.Operators.Color.SetNonStrokingColor).TypeHandle);

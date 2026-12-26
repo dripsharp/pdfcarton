@@ -12,49 +12,49 @@ namespace DripSharp.PdfCarton.Xmp.Schema;
   "dc")]
 public class DublinCoreSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Bag")]
-  public const string Contributor = "contributor";
+  public const string ContributorKey = "contributor";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Coverage = "coverage";
+  public const string CoverageKey = "coverage";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Seq")]
-  public const string Creator = "creator";
+  public const string CreatorKey = "creator";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Seq")]
-  public const string Date = "date";
+  public const string DateKey = "date";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("LangAlt", "Simple")]
-  public const string Description = "description";
+  public const string DescriptionKey = "description";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("MIMEType", "Simple")]
-  public const string Format = "format";
+  public const string FormatKey = "format";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Identifier = "identifier";
+  public const string IdentifierKey = "identifier";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Bag")]
-  public const string Language = "language";
+  public const string LanguageKey = "language";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Bag")]
-  public const string Publisher = "publisher";
+  public const string PublisherKey = "publisher";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Bag")]
-  public const string Relation = "relation";
+  public const string RelationKey = "relation";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("LangAlt", "Simple")]
-  public const string Rights = "rights";
+  public const string RightsKey = "rights";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Source = "source";
+  public const string SourceKey = "source";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Bag")]
-  public const string Subject = "subject";
+  public const string SubjectKey = "subject";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("LangAlt", "Simple")]
-  public const string Title = "title";
+  public const string TitleKey = "title";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Bag")]
-  public const string Type = "type";
+  public const string TypeKey = "type";
 
   public DublinCoreSchema(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 
@@ -66,109 +66,73 @@ public class DublinCoreSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema
   }
 
   public virtual void AddContributor(string properName) {
-    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Contributor,
+    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.ContributorKey,
       properName);
   }
 
   public virtual void RemoveContributor(string properName) {
-    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Contributor,
+    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.ContributorKey,
       properName);
   }
 
-  public virtual void SetCoverage(string text) {
-    this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Coverage,
-      text));
-  }
-
-  public virtual void SetCoverageProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType text) {
-    this.AddProperty(text);
-  }
-
   public virtual void AddCreator(string properName) {
-    this.AddUnqualifiedSequenceValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator,
+    this.AddUnqualifiedSequenceValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CreatorKey,
       properName);
   }
 
   public virtual void RemoveCreator(string name) {
-    this.RemoveUnqualifiedSequenceValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator,
+    this.RemoveUnqualifiedSequenceValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CreatorKey,
       name);
   }
 
   public virtual void AddDate(global::System.DateTimeOffset? date) {
-    this.AddUnqualifiedSequenceDateValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Date,
+    this.AddUnqualifiedSequenceDateValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.DateKey,
       date);
   }
 
   public virtual void RemoveDate(global::System.DateTimeOffset? date) {
-    this.RemoveUnqualifiedSequenceDateValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Date,
+    this.RemoveUnqualifiedSequenceDateValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.DateKey,
       date);
   }
 
   public virtual void AddDescription(string lang, string value) {
-    this.SetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Description,
+    this.SetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.DescriptionKey,
       lang, value);
   }
 
-  public virtual void SetDescription(string value) {
-    this.AddDescription((string)default!, value);
-  }
-
-  public virtual void SetFormat(string mimeType) {
-    this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Format,
-      mimeType));
-  }
-
-  public virtual void SetIdentifier(string text) {
-    this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Identifier,
-      text));
-  }
-
-  public virtual void SetIdentifierProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType text) {
-    this.AddProperty(text);
-  }
-
   public virtual void AddLanguage(string locale) {
-    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Language,
+    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.LanguageKey,
       locale);
   }
 
   public virtual void RemoveLanguage(string locale) {
-    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Language,
+    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.LanguageKey,
       locale);
   }
 
   public virtual void AddPublisher(string properName) {
-    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Publisher,
+    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.PublisherKey,
       properName);
   }
 
   public virtual void RemovePublisher(string name) {
-    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Publisher,
+    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.PublisherKey,
       name);
   }
 
   public virtual void AddRelation(string text) {
-    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Relation,
+    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.RelationKey,
       text);
   }
 
   public virtual void RemoveRelation(string text) {
-    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Relation,
+    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.RelationKey,
       text);
   }
 
   public virtual void AddRights(string lang, string value) {
-    this.SetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Rights,
+    this.SetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.RightsKey,
       lang, value);
-  }
-
-  public virtual void SetSource(string text) {
-    this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Source,
-      text));
-  }
-
-  public virtual void SetSourceProperty(global::DripSharp.PdfCarton.Xmp.Types.TextType text) {
-    this.AddProperty(text);
   }
 
   public virtual void SetFormatProperty(global::DripSharp.PdfCarton.Xmp.Types.MIMEType text) {
@@ -176,22 +140,18 @@ public class DublinCoreSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema
   }
 
   public virtual void AddSubject(string text) {
-    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Subject,
+    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.SubjectKey,
       text);
   }
 
   public virtual void RemoveSubject(string text) {
-    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Subject,
+    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.SubjectKey,
       text);
   }
 
   public virtual void SetTitle(string lang, string value) {
-    this.SetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Title,
+    this.SetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TitleKey,
       lang, value);
-  }
-
-  public virtual void SetTitle(string value) {
-    this.SetTitle((string)default!, value);
   }
 
   public virtual void AddTitle(string lang, string value) {
@@ -199,185 +159,158 @@ public class DublinCoreSchema : global::DripSharp.PdfCarton.Xmp.Schema.XMPSchema
   }
 
   public virtual void AddType(string type) {
-    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Type, type);
+    this.AddQualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TypeKey, type);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetContributorsProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Contributor,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty ContributorsProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.ContributorKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
+
+  public virtual global::System.Collections.Generic.IList<string> Contributors => this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.ContributorKey);
+
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType CoverageProperty {
+    get => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CoverageKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+    set => this.AddProperty(value);
   }
 
-  public virtual global::System.Collections.Generic.IList<string> GetContributors() {
-    return this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Contributor);
+  public virtual string Coverage {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+        = this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CoverageKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
+    set => this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CoverageKey,
+        value));
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetCoverageProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Coverage,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
-  }
-
-  public virtual string GetCoverage() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Coverage,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
-  }
-
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetCreatorsProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty CreatorsProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CreatorKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetCreators() {
-    return this.GetUnqualifiedSequenceValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Creator);
-  }
+  public virtual global::System.Collections.Generic.IList<string> Creators => this.GetUnqualifiedSequenceValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.CreatorKey);
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetDatesProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Date,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty DatesProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.DateKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<global::System.DateTimeOffset?> GetDates() {
-    return this.GetUnqualifiedSequenceDateValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Date);
-  }
+  public virtual global::System.Collections.Generic.IList<global::System.DateTimeOffset?> Dates => this.GetUnqualifiedSequenceDateValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.DateKey);
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetDescriptionProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Description,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty DescriptionProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.DescriptionKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetDescriptionLanguages() {
-    return this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Description);
-  }
+  public virtual global::System.Collections.Generic.IList<string> DescriptionLanguages => this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.DescriptionKey);
 
   public virtual string GetDescription(string lang) {
-    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Description,
+    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.DescriptionKey,
       lang);
   }
 
-  public virtual string GetDescription() {
-    return this.GetDescription((string)default!);
+  public virtual string Description {
+    get => this.GetDescription((string)default!);
+    set => this.AddDescription((string)default!, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetFormatProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Format,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType FormatProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.FormatKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+
+  public virtual string Format {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+        = this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.FormatKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
+    set => this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.FormatKey,
+        value));
   }
 
-  public virtual string GetFormat() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Format,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType IdentifierProperty {
+    get => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.IdentifierKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+    set => this.AddProperty(value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetIdentifierProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Identifier,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+  public virtual string Identifier {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+        = this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.IdentifierKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
+    set => this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.IdentifierKey,
+        value));
   }
 
-  public virtual string GetIdentifier() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Identifier,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
-  }
-
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetLanguagesProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Language,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty LanguagesProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.LanguageKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetLanguages() {
-    return this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Language);
-  }
+  public virtual global::System.Collections.Generic.IList<string> Languages => this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.LanguageKey);
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetPublishersProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Publisher,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty PublishersProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.PublisherKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetPublishers() {
-    return this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Publisher);
-  }
+  public virtual global::System.Collections.Generic.IList<string> Publishers => this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.PublisherKey);
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetRelationsProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Relation,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty RelationsProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.RelationKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetRelations() {
-    return this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Relation);
-  }
+  public virtual global::System.Collections.Generic.IList<string> Relations => this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.RelationKey);
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetRightsProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Rights,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty RightsProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.RightsKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetRightsLanguages() {
-    return this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Rights);
-  }
+  public virtual global::System.Collections.Generic.IList<string> RightsLanguages => this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.RightsKey);
 
   public virtual string GetRights(string lang) {
-    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Rights,
+    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.RightsKey,
       lang);
   }
 
-  public virtual string GetRights() {
-    return this.GetRights((string)default!);
+  public virtual string Rights => this.GetRights((string)default!);
+
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType SourceProperty {
+    get => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.SourceKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+    set => this.AddProperty(value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.TextType GetSourceProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Source,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+  public virtual string Source {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.TextType tt
+        = this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.SourceKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
+      return ((tt == default!) ? (string)(default!) : tt.StringValue);
+    }
+    set => this.AddProperty(this.CreateTextType(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.SourceKey,
+        value));
   }
 
-  public virtual string GetSource() {
-    global::DripSharp.PdfCarton.Xmp.Types.TextType tt
-      = this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.TextType>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Source,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.TextType));
-    return ((tt == default!) ? (string)(default!) : tt.GetStringValue());
-  }
-
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetSubjectsProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Subject,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty SubjectsProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.SubjectKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetSubjects() {
-    return this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Subject);
-  }
+  public virtual global::System.Collections.Generic.IList<string> Subjects => this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.SubjectKey);
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetTitleProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Title,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty TitleProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TitleKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetTitleLanguages() {
-    return this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Title);
-  }
+  public virtual global::System.Collections.Generic.IList<string> TitleLanguages => this.GetUnqualifiedLanguagePropertyLanguagesValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TitleKey);
 
   public virtual string GetTitle(string lang) {
-    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Title,
+    return this.GetUnqualifiedLanguagePropertyValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TitleKey,
       lang);
   }
 
-  public virtual string GetTitle() {
-    return this.GetTitle((string)default!);
+  public virtual string Title {
+    get => this.GetTitle((string)default!);
+    set => this.SetTitle((string)default!, value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty GetTypesProperty() {
-    return this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Type,
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty TypesProperty => this.GetPropertyAs<global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty>(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TypeKey,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty));
-  }
 
-  public virtual global::System.Collections.Generic.IList<string> GetTypes() {
-    return this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Type);
-  }
+  public virtual global::System.Collections.Generic.IList<string> Types => this.GetUnqualifiedBagValueList(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TypeKey);
 
   public virtual void RemoveType(string type) {
-    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.Type,
+    this.RemoveUnqualifiedBagValue(global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema.TypeKey,
       type);
   }
 

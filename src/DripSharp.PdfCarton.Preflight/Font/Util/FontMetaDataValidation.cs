@@ -21,13 +21,13 @@ public class FontMetaDataValidation {
   public virtual bool AnalyseFontName(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata,
     global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDesc,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
-    string fontName = fontDesc.GetFontName();
+    string fontName = fontDesc.FontName;
     string noSubSetName = fontName;
     if (global::DripSharp.PdfCarton.Preflight.Font.Descriptor.FontDescriptorHelper<global::DripSharp.PdfCarton.Preflight.Font.Container.IFontContainer>.IsSubSet(fontName)) {
       noSubSetName = global::DripSharp.Runtime.JavaCompat.StringSplit(fontName, "\\+", 0)[1];
     }
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc = metadata.GetDublinCoreSchema();
-    if (((dc != default!) && (dc.GetTitleProperty() != default!))) {
+    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc = metadata.DublinCoreSchema;
+    if (((dc != default!) && (dc.TitleProperty != default!))) {
       string defaultTitle;
       try {
         defaultTitle = dc.GetTitle("x-default");
@@ -50,13 +50,13 @@ public class FontMetaDataValidation {
         return true;
       } else {
         global::DripSharp.Runtime.JavaIterator<global::DripSharp.PdfCarton.Xmp.Types.AbstractField> it
-          = global::DripSharp.Runtime.JavaCompat.Iterator(dc.GetTitleProperty().GetContainer().GetAllProperties());
+          = global::DripSharp.Runtime.JavaCompat.Iterator(dc.TitleProperty.Container.AllProperties);
         bool empty = true;
-        while (it.HasNext()) {
+        while (it.HasNext) {
           empty = false;
           global::DripSharp.PdfCarton.Xmp.Types.AbstractField tmp = it.Next()!;
           if ((tmp is global::DripSharp.PdfCarton.Xmp.Types.TextType)) {
-            string val = ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).GetStringValue();
+            string val = ((global::DripSharp.PdfCarton.Xmp.Types.TextType)(tmp!)).StringValue;
             if ((global::DripSharp.Runtime.JavaCompat.Equals(val, fontName)
               || global::DripSharp.Runtime.JavaCompat.Equals(val, noSubSetName))) {
               return true;
@@ -83,11 +83,11 @@ public class FontMetaDataValidation {
   public virtual bool AnalyseRights(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata,
     global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor fontDesc,
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> ve) {
-    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc = metadata.GetDublinCoreSchema();
+    global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema dc = metadata.DublinCoreSchema;
     if ((dc != default!)) {
-      global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty copyrights = dc.GetRightsProperty();
-      if ((((copyrights == default!) || (copyrights.GetContainer() == default!))
-        || global::DripSharp.Runtime.JavaCompat.ListIsEmpty(copyrights.GetContainer().GetAllProperties()))) {
+      global::DripSharp.PdfCarton.Xmp.Types.ArrayProperty copyrights = dc.RightsProperty;
+      if ((((copyrights == default!) || (copyrights.Container == default!))
+        || global::DripSharp.Runtime.JavaCompat.ListIsEmpty(copyrights.Container.AllProperties))) {
         global::DripSharp.Runtime.JavaCompat.Add(ve,
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataPropertyMissing,
           "CopyRights is missing from the XMP information (dc:rights) of the Font File Stream."));
@@ -95,10 +95,10 @@ public class FontMetaDataValidation {
       }
     }
     global::DripSharp.PdfCarton.Xmp.Schema.XMPRightsManagementSchema rights
-      = metadata.GetXMPRightsManagementSchema();
+      = metadata.XMPRightsManagementSchema;
     if ((rights != default!)) {
-      global::DripSharp.PdfCarton.Xmp.Types.BooleanType marked = rights.GetMarkedProperty();
-      if (((marked != default!) && !((bool)(marked.GetValue())))) {
+      global::DripSharp.PdfCarton.Xmp.Types.BooleanType marked = rights.MarkedProperty;
+      if (((marked != default!) && !((bool)(marked.Value)))) {
         global::DripSharp.Runtime.JavaCompat.Add(ve,
           new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorMetadataPropertyMissing,
           "the XMP information (xmpRights:Marked) is invalid for the Font File Stream."));

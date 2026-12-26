@@ -18,13 +18,9 @@ public class SequenceTable {
     this.substituteGlyphIDs = substituteGlyphIDs;
   }
 
-  public virtual int GetGlyphCount() {
-    return this.glyphCount;
-  }
+  public virtual int GlyphCount => this.glyphCount;
 
-  public virtual int[] GetSubstituteGlyphIDs() {
-    return this.substituteGlyphIDs;
-  }
+  public virtual int[] SubstituteGlyphIDs => this.substituteGlyphIDs;
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("SequenceTable{",

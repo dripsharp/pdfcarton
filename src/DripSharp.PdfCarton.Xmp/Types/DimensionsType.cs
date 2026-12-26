@@ -12,43 +12,45 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "stDim")]
 public class DimensionsType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Real", "Simple")]
-  public const string H = "h";
+  public const string HKey = "h";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Real", "Simple")]
-  public const string W = "w";
+  public const string WKey = "w";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Unit = "unit";
+  public const string UnitKey = "unit";
 
   public DimensionsType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
 
   }
 
-  public virtual float? GetH() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField prop
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.DimensionsType.H);
-    if ((prop is global::DripSharp.PdfCarton.Xmp.Types.RealType)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.RealType)(prop!)).GetValue();
+  public virtual float? H {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField prop
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.DimensionsType.HKey);
+      if ((prop is global::DripSharp.PdfCarton.Xmp.Types.RealType)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.RealType)(prop!)).Value;
+      }
+      return default!;
     }
-    return default!;
   }
 
-  public virtual float? GetW() {
-    global::DripSharp.PdfCarton.Xmp.Types.AbstractField prop
-      = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.DimensionsType.W);
-    if ((prop is global::DripSharp.PdfCarton.Xmp.Types.RealType)) {
-      return ((global::DripSharp.PdfCarton.Xmp.Types.RealType)(prop!)).GetValue();
+  public virtual float? W {
+    get {
+      global::DripSharp.PdfCarton.Xmp.Types.AbstractField prop
+        = this.GetProperty(global::DripSharp.PdfCarton.Xmp.Types.DimensionsType.WKey);
+      if ((prop is global::DripSharp.PdfCarton.Xmp.Types.RealType)) {
+        return ((global::DripSharp.PdfCarton.Xmp.Types.RealType)(prop!)).Value;
+      }
+      return default!;
     }
-    return default!;
   }
 
-  public virtual string GetUnit() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.DimensionsType.Unit);
-  }
+  public virtual string Unit => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.DimensionsType.UnitKey);
 
   public override string ToString() {
     return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("DimensionsType{",
-      this.GetW()), " x "), this.GetH()), " "), this.GetUnit()), '}');
+      this.W), " x "), this.H), " "), this.Unit), '}');
   }
 
   static DimensionsType() {

@@ -12,63 +12,48 @@ namespace DripSharp.PdfCarton.Xmp.Types;
   "stVer")]
 public class VersionType : global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType {
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Comments = "comments";
+  public const string CommentsKey = "comments";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("ResourceEvent", "Simple")]
-  public const string Event = "event";
+  public const string EventKey = "event";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("ProperName", "Simple")]
-  public const string Modifier = "modifier";
+  public const string ModifierKey = "modifier";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Date", "Simple")]
-  public const string ModifyDate = "modifyDate";
+  public const string ModifyDateKey = "modifyDate";
 
   [global::DripSharp.PdfCarton.Xmp.Types.PropertyTypeAttribute("Text", "Simple")]
-  public const string Version = "version";
+  public const string VersionKey = "version";
 
   public VersionType(global::DripSharp.PdfCarton.Xmp.XMPMetadata metadata) : base(metadata) {
-    this.AddNamespace(this.GetNamespace(), this.GetPreferedPrefix());
+    this.AddNamespace(this.Namespace, this.PreferedPrefix);
   }
 
-  public virtual string GetComments() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.VersionType.Comments);
+  public virtual string Comments {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.VersionType.CommentsKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.VersionType.CommentsKey, value);
   }
 
-  public virtual void SetComments(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.VersionType.Comments, value);
+  public virtual global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType Event {
+    get => (global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.VersionType.EventKey,
+        typeof(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType))!);
+    set => this.AddProperty(value);
   }
 
-  public virtual global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType GetEvent() {
-    return (global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType)(this.GetFirstEquivalentProperty(global::DripSharp.PdfCarton.Xmp.Types.VersionType.Event,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType))!);
+  public virtual global::System.DateTimeOffset? ModifyDate {
+    get => this.GetDatePropertyAsCalendar(global::DripSharp.PdfCarton.Xmp.Types.VersionType.ModifyDateKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.VersionType.ModifyDateKey, value);
   }
 
-  public virtual void SetEvent(global::DripSharp.PdfCarton.Xmp.Types.ResourceEventType value) {
-    this.AddProperty(value);
+  public virtual string Version {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.VersionType.VersionKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.VersionType.VersionKey, value);
   }
 
-  public virtual global::System.DateTimeOffset? GetModifyDate() {
-    return this.GetDatePropertyAsCalendar(global::DripSharp.PdfCarton.Xmp.Types.VersionType.ModifyDate);
-  }
-
-  public virtual void SetModifyDate(global::System.DateTimeOffset? value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.VersionType.ModifyDate, value);
-  }
-
-  public virtual string GetVersion() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.VersionType.Version);
-  }
-
-  public virtual void SetVersion(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.VersionType.Version, value);
-  }
-
-  public virtual string GetModifier() {
-    return this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.VersionType.Modifier);
-  }
-
-  public virtual void SetModifier(string value) {
-    this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.VersionType.Modifier, value);
+  public virtual string Modifier {
+    get => this.GetPropertyValueAsString(global::DripSharp.PdfCarton.Xmp.Types.VersionType.ModifierKey);
+    set => this.AddSimpleProperty(global::DripSharp.PdfCarton.Xmp.Types.VersionType.ModifierKey, value);
   }
 
   static VersionType() {

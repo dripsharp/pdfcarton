@@ -28,23 +28,13 @@ public class TrackKern {
     this.maxKern = maxKern;
   }
 
-  public virtual int GetDegree() {
-    return this.degree;
-  }
+  public virtual int Degree => this.degree;
 
-  public virtual float GetMaxKern() {
-    return this.maxKern;
-  }
+  public virtual float MaxKern => this.maxKern;
 
-  public virtual float GetMaxPointSize() {
-    return this.maxPointSize;
-  }
+  public virtual float MaxPointSize => this.maxPointSize;
 
-  public virtual float GetMinKern() {
-    return this.minKern;
-  }
+  public virtual float MinKern => this.minKern;
 
-  public virtual float GetMinPointSize() {
-    return this.minPointSize;
-  }
+  public virtual float MinPointSize => this.minPointSize;
 }

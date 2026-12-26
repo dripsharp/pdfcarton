@@ -17,45 +17,31 @@ public class TTFTable {
 
   private long length = default;
 
-  protected internal bool Initialized = default;
+  protected internal bool initialized = default;
 
   internal TTFTable() {}
 
-  public virtual long GetCheckSum() {
-    return this.checkSum;
+  public virtual long CheckSum {
+    get => this.checkSum;
+    internal set => this.checkSum = value;
   }
 
-  internal virtual void SetCheckSum(long checkSumValue) {
-    this.checkSum = checkSumValue;
+  public virtual long Length {
+    get => this.length;
+    internal set => this.length = value;
   }
 
-  public virtual long GetLength() {
-    return this.length;
+  public virtual long Offset {
+    get => this.offset;
+    internal set => this.offset = value;
   }
 
-  internal virtual void SetLength(long lengthValue) {
-    this.length = lengthValue;
+  public virtual string Tag {
+    get => this.tag;
+    internal set => this.tag = value;
   }
 
-  public virtual long GetOffset() {
-    return this.offset;
-  }
-
-  internal virtual void SetOffset(long offsetValue) {
-    this.offset = offsetValue;
-  }
-
-  public virtual string GetTag() {
-    return this.tag;
-  }
-
-  internal virtual void SetTag(string tagValue) {
-    this.tag = tagValue;
-  }
-
-  public virtual bool GetInitialized() {
-    return this.Initialized;
-  }
+  public virtual bool Initialized => this.initialized;
 
   internal virtual void Read(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf,
     global::DripSharp.PdfCarton.Fonts.Ttf.TTFDataStream data) {}

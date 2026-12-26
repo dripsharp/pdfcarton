@@ -20,28 +20,28 @@ public abstract class PDStandardAttributeObject
   }
 
   public virtual bool IsSpecified(string name) {
-    return (this.GetCOSObject().GetDictionaryObject(name) != default!);
+    return (this.COSObject.GetDictionaryObject(name) != default!);
   }
 
   protected internal virtual string GetString(string name) {
-    return this.GetCOSObject().GetString(name);
+    return this.COSObject.GetString(name);
   }
 
   protected internal virtual void SetString(string name, string value) {
-    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.GetCOSObject().GetDictionaryObject(name);
-    this.GetCOSObject().SetString(name, value);
-    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.COSObject.GetDictionaryObject(name);
+    this.COSObject.SetString(name, value);
+    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.COSObject.GetDictionaryObject(name);
     this.PotentiallyNotifyChanged(oldBase, newBase);
   }
 
   protected internal virtual string[] GetArrayOfString(string name) {
-    global::DripSharp.PdfCarton.Cos.COSBase v = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase v = this.COSObject.GetDictionaryObject(name);
     if ((v is global::DripSharp.PdfCarton.Cos.COSArray)) {
       global::DripSharp.PdfCarton.Cos.COSArray array
         = (global::DripSharp.PdfCarton.Cos.COSArray)(v!);
       string[] strings = new string[array.Size()];
       for (int i = 0; (i < array.Size()); i++) {
-        strings[i] = ((global::DripSharp.PdfCarton.Cos.COSName)(array.GetObject(i)!)).GetName();
+        strings[i] = ((global::DripSharp.PdfCarton.Cos.COSName)(array.GetObject(i)!)).Value;
       }
       return strings;
     }
@@ -49,26 +49,26 @@ public abstract class PDStandardAttributeObject
   }
 
   protected internal virtual void SetArrayOfString(string name, string[] values) {
-    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.COSObject.GetDictionaryObject(name);
     global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
     foreach (string value in values) {
       array.Add(new global::DripSharp.PdfCarton.Cos.COSString(value));
     }
-    this.GetCOSObject().SetItem(name, array);
-    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.GetCOSObject().GetDictionaryObject(name);
+    this.COSObject.SetItem(name, array);
+    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.COSObject.GetDictionaryObject(name);
     this.PotentiallyNotifyChanged(oldBase, newBase);
   }
 
   protected internal virtual string GetName(string name) {
-    return this.GetCOSObject().GetNameAsString(name);
+    return this.COSObject.GetNameAsString(name);
   }
 
   protected internal virtual string GetName(string name, string defaultValue) {
-    return this.GetCOSObject().GetNameAsString(name, defaultValue);
+    return this.COSObject.GetNameAsString(name, defaultValue);
   }
 
   protected internal virtual object GetNameOrArrayOfName(string name, string defaultValue) {
-    global::DripSharp.PdfCarton.Cos.COSBase v = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase v = this.COSObject.GetDictionaryObject(name);
     if ((v is global::DripSharp.PdfCarton.Cos.COSArray)) {
       global::DripSharp.PdfCarton.Cos.COSArray array
         = (global::DripSharp.PdfCarton.Cos.COSArray)(v!);
@@ -76,67 +76,67 @@ public abstract class PDStandardAttributeObject
       for (int i = 0; (i < array.Size()); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase item = array.GetObject(i);
         if ((item is global::DripSharp.PdfCarton.Cos.COSName)) {
-          names[i] = ((global::DripSharp.PdfCarton.Cos.COSName)(item!)).GetName();
+          names[i] = ((global::DripSharp.PdfCarton.Cos.COSName)(item!)).Value;
         }
       }
       return names;
     }
     if ((v is global::DripSharp.PdfCarton.Cos.COSName)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSName)(v!)).GetName();
+      return ((global::DripSharp.PdfCarton.Cos.COSName)(v!)).Value;
     }
     return defaultValue;
   }
 
   protected internal virtual void SetName(string name, string value) {
-    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.GetCOSObject().GetDictionaryObject(name);
-    this.GetCOSObject().SetName(name, value);
-    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.COSObject.GetDictionaryObject(name);
+    this.COSObject.SetName(name, value);
+    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.COSObject.GetDictionaryObject(name);
     this.PotentiallyNotifyChanged(oldBase, newBase);
   }
 
   protected internal virtual void SetArrayOfName(string name, string[] values) {
-    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.COSObject.GetDictionaryObject(name);
     global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
     foreach (string value in values) {
       array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(value));
     }
-    this.GetCOSObject().SetItem(name, array);
-    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.GetCOSObject().GetDictionaryObject(name);
+    this.COSObject.SetItem(name, array);
+    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.COSObject.GetDictionaryObject(name);
     this.PotentiallyNotifyChanged(oldBase, newBase);
   }
 
   protected internal virtual object GetNumberOrName(string name, string defaultValue) {
-    global::DripSharp.PdfCarton.Cos.COSBase value = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase value = this.COSObject.GetDictionaryObject(name);
     if ((value is global::DripSharp.PdfCarton.Cos.COSNumber)) {
       return ((global::DripSharp.PdfCarton.Cos.COSNumber)(value!)).FloatValue();
     }
     if ((value is global::DripSharp.PdfCarton.Cos.COSName)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSName)(value!)).GetName();
+      return ((global::DripSharp.PdfCarton.Cos.COSName)(value!)).Value;
     }
     return defaultValue;
   }
 
   protected internal virtual int GetInteger(string name, int defaultValue) {
-    return this.GetCOSObject().GetInt(name, defaultValue);
+    return this.COSObject.GetInt(name, defaultValue);
   }
 
   protected internal virtual void SetInteger(string name, int value) {
-    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.GetCOSObject().GetDictionaryObject(name);
-    this.GetCOSObject().SetInt(name, value);
-    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.COSObject.GetDictionaryObject(name);
+    this.COSObject.SetInt(name, value);
+    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.COSObject.GetDictionaryObject(name);
     this.PotentiallyNotifyChanged(oldBase, newBase);
   }
 
   protected internal virtual float GetNumber(string name, float defaultValue) {
-    return this.GetCOSObject().GetFloat(name, defaultValue);
+    return this.COSObject.GetFloat(name, defaultValue);
   }
 
   protected internal virtual float GetNumber(string name) {
-    return this.GetCOSObject().GetFloat(name);
+    return this.COSObject.GetFloat(name);
   }
 
   protected internal virtual object GetNumberOrArrayOfNumber(string name, float defaultValue) {
-    global::DripSharp.PdfCarton.Cos.COSBase v = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase v = this.COSObject.GetDictionaryObject(name);
     if ((v is global::DripSharp.PdfCarton.Cos.COSArray)) {
       global::DripSharp.PdfCarton.Cos.COSArray array
         = (global::DripSharp.PdfCarton.Cos.COSArray)(v!);
@@ -161,16 +161,16 @@ public abstract class PDStandardAttributeObject
   }
 
   protected internal virtual void SetNumber(string name, float value) {
-    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.GetCOSObject().GetDictionaryObject(name);
-    this.GetCOSObject().SetFloat(name, value);
-    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.COSObject.GetDictionaryObject(name);
+    this.COSObject.SetFloat(name, value);
+    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.COSObject.GetDictionaryObject(name);
     this.PotentiallyNotifyChanged(oldBase, newBase);
   }
 
   protected internal virtual void SetNumber(string name, int value) {
-    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.GetCOSObject().GetDictionaryObject(name);
-    this.GetCOSObject().SetInt(name, value);
-    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.COSObject.GetDictionaryObject(name);
+    this.COSObject.SetInt(name, value);
+    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.COSObject.GetDictionaryObject(name);
     this.PotentiallyNotifyChanged(oldBase, newBase);
   }
 
@@ -179,15 +179,15 @@ public abstract class PDStandardAttributeObject
     foreach (float value in values) {
       array.Add(new global::DripSharp.PdfCarton.Cos.COSFloat(value));
     }
-    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.GetCOSObject().GetDictionaryObject(name);
-    this.GetCOSObject().SetItem(name, array);
-    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.GetCOSObject().GetDictionaryObject(name);
+    global::DripSharp.PdfCarton.Cos.COSBase oldBase = this.COSObject.GetDictionaryObject(name);
+    this.COSObject.SetItem(name, array);
+    global::DripSharp.PdfCarton.Cos.COSBase newBase = this.COSObject.GetDictionaryObject(name);
     this.PotentiallyNotifyChanged(oldBase, newBase);
   }
 
   protected internal virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma GetColor(string name) {
     global::DripSharp.PdfCarton.Cos.COSArray c
-      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.GetCOSObject().GetDictionaryObject(name)!);
+      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.COSObject.GetDictionaryObject(name)!);
     if ((c != default!)) {
       return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma(c);
     }
@@ -196,7 +196,7 @@ public abstract class PDStandardAttributeObject
 
   protected internal virtual object GetColorOrFourColors(string name) {
     global::DripSharp.PdfCarton.Cos.COSArray array
-      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.GetCOSObject().GetDictionaryObject(name)!);
+      = (global::DripSharp.PdfCarton.Cos.COSArray)(this.COSObject.GetDictionaryObject(name)!);
     if ((array == default!)) {
       return default!;
     }
@@ -213,20 +213,20 @@ public abstract class PDStandardAttributeObject
   protected internal virtual void SetColor(string name,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma value) {
     global::DripSharp.PdfCarton.Cos.COSBase oldValue
-      = this.GetCOSObject().GetDictionaryObject(name);
-    this.GetCOSObject().SetItem(name, value);
+      = this.COSObject.GetDictionaryObject(name);
+    this.COSObject.SetItem(name, value);
     global::DripSharp.PdfCarton.Cos.COSBase newValue = ((value == default!)
-      ? (global::DripSharp.PdfCarton.Cos.COSBase)(default!) : value.GetCOSObject());
+      ? (global::DripSharp.PdfCarton.Cos.COSBase)(default!) : value.COSObject);
     this.PotentiallyNotifyChanged(oldValue, newValue);
   }
 
   protected internal virtual void SetFourColors(string name,
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDFourColours value) {
     global::DripSharp.PdfCarton.Cos.COSBase oldValue
-      = this.GetCOSObject().GetDictionaryObject(name);
-    this.GetCOSObject().SetItem(name, value);
+      = this.COSObject.GetDictionaryObject(name);
+    this.COSObject.SetItem(name, value);
     global::DripSharp.PdfCarton.Cos.COSBase newValue = ((value == default!)
-      ? (global::DripSharp.PdfCarton.Cos.COSBase)(default!) : value.GetCOSObject());
+      ? (global::DripSharp.PdfCarton.Cos.COSBase)(default!) : value.COSObject);
     this.PotentiallyNotifyChanged(oldValue, newValue);
   }
 

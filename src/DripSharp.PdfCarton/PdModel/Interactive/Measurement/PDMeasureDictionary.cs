@@ -9,37 +9,29 @@
 namespace DripSharp.PdfCarton.PdModel.Interactive.Measurement;
 
 public class PDMeasureDictionary : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
-  public const string Type = "Measure";
+  public const string TypeValue = "Measure";
 
   private readonly global::DripSharp.PdfCarton.Cos.COSDictionary measureDictionary = null!;
 
   protected internal PDMeasureDictionary() {
     this.measureDictionary = new global::DripSharp.PdfCarton.Cos.COSDictionary();
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary.Type);
+    this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Type,
+      global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary.TypeValue);
   }
 
   public PDMeasureDictionary(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
     this.measureDictionary = dictionary;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary GetCOSObject() {
-    return this.measureDictionary;
+  public virtual global::DripSharp.PdfCarton.Cos.COSDictionary COSObject => this.measureDictionary;
+
+  public virtual string Type => global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary.TypeValue;
+
+  public virtual string Subtype {
+    get => this.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDRectlinearMeasureDictionary.SubtypeValue);
+    protected internal set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, value);
   }
 
-  public new virtual string GetType() {
-    return global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDMeasureDictionary.Type;
-  }
-
-  public virtual string GetSubtype() {
-    return this.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Subtype,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDRectlinearMeasureDictionary.Subtype);
-  }
-
-  protected internal virtual void SetSubtype(string subtype) {
-    this.GetCOSObject().SetName(global::DripSharp.PdfCarton.Cos.COSName.Subtype, subtype);
-  }
-
-  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.GetCOSObject()
-    => (global::DripSharp.PdfCarton.Cos.COSBase)(this.GetCOSObject());
+  global::DripSharp.PdfCarton.Cos.COSBase global::DripSharp.PdfCarton.PdModel.Common.COSObjectable.COSObject => (global::DripSharp.PdfCarton.Cos.COSBase)(this.COSObject);
 }

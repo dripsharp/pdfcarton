@@ -11,12 +11,12 @@ namespace DripSharp.PdfCarton.PdModel;
 public sealed class PDAppearanceContentStream
 : global::DripSharp.PdfCarton.PdModel.PDAbstractContentStream, global::System.IDisposable {
   public PDAppearanceContentStream(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearance)
-  : this(appearance, appearance.GetStream().CreateOutputStream()) {
+  : this(appearance, appearance.Stream.CreateOutputStream()) {
 
   }
 
   public PDAppearanceContentStream(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearance,
-    bool compress) : this(appearance, appearance.GetStream().CreateOutputStream((compress
+    bool compress) : this(appearance, appearance.Stream.CreateOutputStream((compress
     ? global::DripSharp.PdfCarton.Cos.COSName.FlateDecode
     : (global::DripSharp.PdfCarton.Cos.COSName)(default!)))) {
 
@@ -25,13 +25,13 @@ public sealed class PDAppearanceContentStream
   public PDAppearanceContentStream(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAppearanceStream appearance,
     global::System.IO.Stream outputStream)
   : base((global::DripSharp.PdfCarton.PdModel.PDDocument)default!, outputStream,
-    appearance.GetResources()) {
+    appearance.Resources) {
 
   }
 
   public bool SetStrokingColorOnDemand(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
     if ((color != default!)) {
-      float[] components = color.GetComponents();
+      float[] components = color.Components;
       if ((components.Length > 0)) {
         this.SetStrokingColor(components);
         return true;
@@ -62,7 +62,7 @@ public sealed class PDAppearanceContentStream
 
   public bool SetNonStrokingColorOnDemand(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor color) {
     if ((color != default!)) {
-      float[] components = color.GetComponents();
+      float[] components = color.Components;
       if ((components.Length > 0)) {
         this.SetNonStrokingColor(components);
         return true;
@@ -95,10 +95,10 @@ public sealed class PDAppearanceContentStream
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary bs,
     global::DripSharp.PdfCarton.Cos.COSArray border) {
     if ((((bs != default!)
-      && bs.GetCOSObject().ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.D))
-      && global::DripSharp.Runtime.JavaCompat.Equals(bs.GetStyle(),
+      && bs.COSObject.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.D))
+      && global::DripSharp.Runtime.JavaCompat.Equals(bs.Style,
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary.StyleDashed))) {
-      this.SetLineDashPattern(bs.GetDashStyle().GetDashArray(), (float)(0));
+      this.SetLineDashPattern(bs.DashStyle.DashArray, (float)(0));
     } else {
       if (((bs == default!) && (border.Size() > 3))) {
         if ((border.GetObject(3) is global::DripSharp.PdfCarton.Cos.COSArray)) {

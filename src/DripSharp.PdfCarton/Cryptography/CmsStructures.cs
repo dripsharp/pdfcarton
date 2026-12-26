@@ -34,7 +34,7 @@ internal sealed class X509CertificateHolder
         certificate = new X509Certificate2(
             MemoryMarshal.AsBytes(encoded.AsSpan()).ToArray());
     }
-    public string GetIssuer() => certificate.Issuer;
+    public string Issuer => certificate.Issuer;
     internal X509Certificate2 Certificate => certificate;
 }
 
@@ -57,9 +57,8 @@ internal sealed class AlgorithmIdentifier : Asn1Primitive
         Parameters = parameters;
     }
 
-    internal Asn1ObjectIdentifier Algorithm { get; }
-    internal Asn1Primitive? Parameters { get; }
-    public Asn1ObjectIdentifier GetAlgorithm() => Algorithm;
+    public Asn1ObjectIdentifier Algorithm { get; }
+    public Asn1Primitive? Parameters { get; }
 
     internal void Write(AsnWriter writer)
     {
@@ -84,8 +83,7 @@ internal sealed class SubjectPublicKeyInfo
         Algorithm = algorithm;
     }
 
-    internal AlgorithmIdentifier Algorithm { get; }
-    public AlgorithmIdentifier GetAlgorithm() => Algorithm;
+    public AlgorithmIdentifier Algorithm { get; }
 }
 
 internal sealed class TbsCertificate
@@ -101,9 +99,9 @@ internal sealed class TbsCertificate
             new SubjectPublicKeyInfo(subjectPublicKeyAlgorithm);
     }
 
-    private string Issuer { get; }
-    private BigInteger SerialNumber { get; }
-    private SubjectPublicKeyInfo SubjectPublicKeyInfo { get; }
+    public string Issuer { get; }
+    public BigInteger SerialNumber { get; }
+    public SubjectPublicKeyInfo SubjectPublicKeyInfo { get; }
 
     public static TbsCertificate GetInstance(object value)
     {
@@ -129,12 +127,6 @@ internal sealed class TbsCertificate
         return new TbsCertificate(issuer, serialNumber, algorithm);
     }
 
-    public SubjectPublicKeyInfo GetSubjectPublicKeyInfo() =>
-        SubjectPublicKeyInfo;
-
-    public string GetIssuer() => Issuer;
-    public BigInteger GetSerialNumber() => SerialNumber;
-
     private static AlgorithmIdentifier ReadAlgorithmIdentifier(
         AsnReader subjectPublicKeyInfo)
     {
@@ -156,8 +148,8 @@ internal sealed class IssuerAndSerialNumber : Asn1Primitive
         SerialNumber = serialNumber;
     }
 
-    internal string Issuer { get; }
-    internal BigInteger SerialNumber { get; }
+    public string Issuer { get; }
+    public BigInteger SerialNumber { get; }
 
     internal void Write(AsnWriter writer)
     {
@@ -176,7 +168,7 @@ internal sealed class RecipientIdentifier : Asn1Primitive
             throw new ArgumentNullException(nameof(issuerAndSerial));
     }
 
-    internal IssuerAndSerialNumber IssuerAndSerial { get; }
+    public IssuerAndSerialNumber IssuerAndSerial { get; }
 }
 
 internal sealed class KeyTransRecipientInfo : Asn1Primitive
@@ -194,9 +186,9 @@ internal sealed class KeyTransRecipientInfo : Asn1Primitive
             throw new ArgumentNullException(nameof(encryptedKey));
     }
 
-    internal RecipientIdentifier RecipientIdentifier { get; }
-    internal AlgorithmIdentifier KeyEncryptionAlgorithm { get; }
-    internal DerOctetString EncryptedKey { get; }
+    public RecipientIdentifier RecipientIdentifier { get; }
+    public AlgorithmIdentifier KeyEncryptionAlgorithm { get; }
+    public DerOctetString EncryptedKey { get; }
 
     internal void Write(AsnWriter writer)
     {
@@ -216,7 +208,7 @@ internal sealed class RecipientInfo : Asn1Primitive
         Info = info ?? throw new ArgumentNullException(nameof(info));
     }
 
-    internal KeyTransRecipientInfo Info { get; }
+    public KeyTransRecipientInfo Info { get; }
 }
 
 internal sealed class EncryptedContentInfo : Asn1Primitive
@@ -234,9 +226,9 @@ internal sealed class EncryptedContentInfo : Asn1Primitive
             throw new ArgumentNullException(nameof(encryptedContent));
     }
 
-    internal Asn1ObjectIdentifier ContentType { get; }
-    internal AlgorithmIdentifier ContentEncryptionAlgorithm { get; }
-    internal DerOctetString EncryptedContent { get; }
+    public Asn1ObjectIdentifier ContentType { get; }
+    public AlgorithmIdentifier ContentEncryptionAlgorithm { get; }
+    public DerOctetString EncryptedContent { get; }
 
     internal void Write(AsnWriter writer)
     {
@@ -264,8 +256,8 @@ internal sealed class EnvelopedData : Asn1Primitive
             throw new ArgumentNullException(nameof(encryptedContentInfo));
     }
 
-    internal Asn1Set RecipientInfos { get; }
-    internal EncryptedContentInfo EncryptedContentInfo { get; }
+    public Asn1Set RecipientInfos { get; }
+    public EncryptedContentInfo EncryptedContentInfo { get; }
 
     internal void Write(AsnWriter writer)
     {
@@ -297,8 +289,8 @@ internal sealed class CmsContentInfo : Asn1Primitive
             throw new ArgumentNullException(nameof(content));
     }
 
-    private Asn1ObjectIdentifier ContentType { get; }
-    private Asn1Primitive Content { get; }
+    public Asn1ObjectIdentifier ContentType { get; }
+    public Asn1Primitive Content { get; }
 
     public Asn1Primitive ToAsn1Primitive()
     {

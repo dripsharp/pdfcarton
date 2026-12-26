@@ -12,7 +12,7 @@ public sealed class PDFormContentStream
 : global::DripSharp.PdfCarton.PdModel.PDAbstractContentStream {
   public PDFormContentStream(global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject form)
   : base((global::DripSharp.PdfCarton.PdModel.PDDocument)default!,
-    form.GetContentStream().CreateOutputStream(), form.GetResources()) {
+    form.ContentStream.CreateOutputStream(), form.Resources) {
 
   }
 

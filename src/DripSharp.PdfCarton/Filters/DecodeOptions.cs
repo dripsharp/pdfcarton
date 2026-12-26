@@ -39,80 +39,75 @@ public class DecodeOptions {
     this.subsamplingY = subsampling;
   }
 
-  public virtual global::SkiaSharp.SKRectI GetSourceRegion() {
-    return this.sourceRegion;
+  public virtual global::SkiaSharp.SKRectI SourceRegion {
+    get => this.sourceRegion;
+    set => this.sourceRegion = value;
   }
 
-  public virtual void SetSourceRegion(global::SkiaSharp.SKRectI sourceRegion) {
-    this.sourceRegion = sourceRegion;
+  public virtual int SubsamplingX {
+    get => this.subsamplingX;
+    set => this.subsamplingX = value;
   }
 
-  public virtual int GetSubsamplingX() {
-    return this.subsamplingX;
+  public virtual int SubsamplingY {
+    get => this.subsamplingY;
+    set => this.subsamplingY = value;
   }
 
-  public virtual void SetSubsamplingX(int ssX) {
-    this.subsamplingX = ssX;
+  public virtual int SubsamplingOffsetX {
+    get => this.subsamplingOffsetX;
+    set => this.subsamplingOffsetX = value;
   }
 
-  public virtual int GetSubsamplingY() {
-    return this.subsamplingY;
+  public virtual int SubsamplingOffsetY {
+    get => this.subsamplingOffsetY;
+    set => this.subsamplingOffsetY = value;
   }
 
-  public virtual void SetSubsamplingY(int ssY) {
-    this.subsamplingY = ssY;
-  }
-
-  public virtual int GetSubsamplingOffsetX() {
-    return this.subsamplingOffsetX;
-  }
-
-  public virtual void SetSubsamplingOffsetX(int ssOffsetX) {
-    this.subsamplingOffsetX = ssOffsetX;
-  }
-
-  public virtual int GetSubsamplingOffsetY() {
-    return this.subsamplingOffsetY;
-  }
-
-  public virtual void SetSubsamplingOffsetY(int ssOffsetY) {
-    this.subsamplingOffsetY = ssOffsetY;
-  }
-
-  public virtual bool IsFilterSubsampled() {
-    return this.filterSubsampled;
-  }
-
-  internal virtual void SetFilterSubsampled(bool filterSubsampled) {
-    this.filterSubsampled = filterSubsampled;
+  public virtual bool IsFilterSubsampled {
+    get => this.filterSubsampled;
+    internal set => this.filterSubsampled = value;
   }
 
   internal class FinalDecodeOptions : global::DripSharp.PdfCarton.Filters.DecodeOptions {
     internal FinalDecodeOptions(bool filterSubsampled) {
-      base.SetFilterSubsampled(filterSubsampled);
+      base.IsFilterSubsampled = filterSubsampled;
     }
 
-    public override void SetSourceRegion(global::SkiaSharp.SKRectI sourceRegion) {
-      throw new global::System.NotSupportedException("This instance may not be modified.");
-    }
+    public override global::SkiaSharp.SKRectI SourceRegion {
+    set {
+        throw new global::System.NotSupportedException("This instance may not be modified.");
+      }
+  }
 
-    public override void SetSubsamplingX(int ssX) {
-      throw new global::System.NotSupportedException("This instance may not be modified.");
-    }
+    public override int SubsamplingX {
+    set {
+        throw new global::System.NotSupportedException("This instance may not be modified.");
+      }
+  }
 
-    public override void SetSubsamplingY(int ssY) {
-      throw new global::System.NotSupportedException("This instance may not be modified.");
-    }
+    public override int SubsamplingY {
+    set {
+        throw new global::System.NotSupportedException("This instance may not be modified.");
+      }
+  }
 
-    public override void SetSubsamplingOffsetX(int ssOffsetX) {
-      throw new global::System.NotSupportedException("This instance may not be modified.");
-    }
+    public override int SubsamplingOffsetX {
+    set {
+        throw new global::System.NotSupportedException("This instance may not be modified.");
+      }
+  }
 
-    public override void SetSubsamplingOffsetY(int ssOffsetY) {
-      throw new global::System.NotSupportedException("This instance may not be modified.");
-    }
+    public override int SubsamplingOffsetY {
+    set {
+        throw new global::System.NotSupportedException("This instance may not be modified.");
+      }
+  }
 
-    internal override void SetFilterSubsampled(bool filterSubsampled) {}
+    public override bool IsFilterSubsampled {
+    get => base.IsFilterSubsampled;
+    internal set {}
+  }
 
     static FinalDecodeOptions() {
       global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::DripSharp.PdfCarton.Filters.DecodeOptions).TypeHandle);

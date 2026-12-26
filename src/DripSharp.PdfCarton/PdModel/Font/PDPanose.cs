@@ -17,12 +17,12 @@ public class PDPanose {
     this.bytes = bytes;
   }
 
-  public virtual int GetFamilyClass() {
-    return ((((sbyte)this.bytes[0]) << unchecked((int)(8))) | (this.bytes[1] & 255));
-  }
+  public virtual int FamilyClass => ((((sbyte)this.bytes[0]) << unchecked((int)(8))) | (this.bytes[1] & 255));
 
-  public virtual global::DripSharp.PdfCarton.PdModel.Font.PDPanoseClassification GetPanose() {
-    byte[] panose = global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.bytes, 2, 12);
-    return new global::DripSharp.PdfCarton.PdModel.Font.PDPanoseClassification(panose);
+  public virtual global::DripSharp.PdfCarton.PdModel.Font.PDPanoseClassification Panose {
+    get {
+      byte[] panose = global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.bytes, 2, 12);
+      return new global::DripSharp.PdfCarton.PdModel.Font.PDPanoseClassification(panose);
+    }
   }
 }

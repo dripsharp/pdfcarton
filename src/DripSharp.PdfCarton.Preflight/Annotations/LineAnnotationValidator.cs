@@ -28,7 +28,7 @@ public class LineAnnotationValidator
   }
 
   protected internal virtual bool CheckIColors() {
-    if (((this.PdLine.GetInteriorColor() != default!) && !(this.SearchRGBProfile()))) {
+    if (((this.PdLine.InteriorColor != default!) && !(this.SearchRGBProfile()))) {
       base.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotForbiddenColor,
         "Annotation uses a Color profile which isn't the same than the profile contained by the OutputIntent"));
       return false;

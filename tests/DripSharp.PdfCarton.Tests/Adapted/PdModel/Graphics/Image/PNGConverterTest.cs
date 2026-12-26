@@ -133,11 +133,11 @@ public class PNGConverterTest {
             imageBytes);
           global::DripSharp.Testing.JavaAssertions.NotNull(pdImageXObject, null);
           global::DripSharp.PdfCarton.Drawing.IccProfile imageProfile = default!;
-          if ((pdImageXObject.GetColorSpace() is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)) {
+          if ((pdImageXObject.ColorSpace is global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)) {
             global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased iccColorSpace
-              = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(pdImageXObject.GetColorSpace()!);
+              = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(pdImageXObject.ColorSpace!);
             imageProfile
-              = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(iccColorSpace.GetPDStream().ToByteArray());
+              = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(iccColorSpace.PDStream.ToByteArray());
           }
           global::DripSharp.PdfCarton.PdModel.PDPage page
             = new global::DripSharp.PdfCarton.PdModel.PDPage();
@@ -147,11 +147,11 @@ public class PNGConverterTest {
             global::System.Exception __dripsharpPrimary_197_38_0 = null!;
             try {
               contentStream.SetNonStrokingColor((global::DripSharp.PdfCarton.Drawing.RgbColor)global::SkiaSharp.SKColors.Pink);
-              contentStream.AddRect((float)(0), (float)(0), page.GetCropBox().GetWidth(),
-                page.GetCropBox().GetHeight());
+              contentStream.AddRect((float)(0), (float)(0), page.CropBox.Width,
+                page.CropBox.Height);
               contentStream.Fill();
               contentStream.DrawImage(pdImageXObject, (float)(0), (float)(0),
-                (float)(pdImageXObject.GetWidth()), (float)(pdImageXObject.GetHeight()));
+                (float)(pdImageXObject.Width), (float)(pdImageXObject.Height));
             } catch (global::System.Exception __dripsharpCaught_197_38_0) {
               __dripsharpPrimary_197_38_0 = __dripsharpCaught_197_38_0;
               throw;
@@ -160,14 +160,12 @@ public class PNGConverterTest {
                 __dripsharpPrimary_197_38_0);
             }
           }
-          global::DripSharp.Runtime.JavaFileBridge.Call(doc, "Save",
-            new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-            new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverterTest.PARENTDIR,
+          doc.Save(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverterTest.PARENTDIR,
               global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              global::DripSharp.Runtime.JavaCompat.Concat(name, ".pdf"))) });
+              global::DripSharp.Runtime.JavaCompat.Concat(name, ".pdf"))));
           global::DripSharp.PdfCarton.Drawing.Bitmap image
-            = pdImageXObject.GetImage();
-          global::DripSharp.Testing.JavaAssertions.NotNull(pdImageXObject.GetRawRaster(), null);
+            = pdImageXObject.Image;
+          global::DripSharp.Testing.JavaAssertions.NotNull(pdImageXObject.RawRaster, null);
           global::DripSharp.PdfCarton.Drawing.Bitmap expectedImage
             = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(imageBytes));
           if (((imageProfile! != default!)
@@ -179,12 +177,12 @@ public class PNGConverterTest {
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(expectedImage,
             image);
           global::DripSharp.PdfCarton.Drawing.Bitmap rawImage
-            = pdImageXObject.GetRawImage();
+            = pdImageXObject.RawImage;
           if ((rawImage != default!)) {
             global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageWidth(rawImage),
-              pdImageXObject.GetWidth(), null);
+              pdImageXObject.Width, null);
             global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(rawImage),
-              pdImageXObject.GetHeight(), null);
+              pdImageXObject.Height, null);
             global::DripSharp.PdfCarton.PdModel.Graphics.Image.LosslessFactoryTest.CheckIdentRaw(expectedImage,
               pdImageXObject);
           }
@@ -221,7 +219,7 @@ public class PNGConverterTest {
     bool alphaPremultiplied = false;
     global::DripSharp.PdfCarton.Drawing.Raster raster
       = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetRaster(sourceImage);
-    int dataType = raster.GetDataBuffer().DataType;
+    int dataType = raster.DataBuffer.DataType;
     int[] componentSize = global::DripSharp.PdfCarton.Tests.Support.ComponentSizes(oldColorModel);
     global::DripSharp.PdfCarton.Drawing.ColorModel colorModel
       = new global::DripSharp.PdfCarton.Drawing.ColorModel(new global::DripSharp.PdfCarton.Drawing.IccColorSpace(realProfile),
@@ -322,13 +320,13 @@ public class PNGConverterTest {
     chunk.length = 19;
     global::DripSharp.Testing.JavaAssertions.Equal(35, chunk.bytes.Length, null);
     global::DripSharp.Testing.JavaAssertions.Equal("IHDRsomedummyvalues",
-      global::DripSharp.Runtime.JavaCompat.NewString(chunk.GetData(),
+      global::DripSharp.Runtime.JavaCompat.NewString(chunk.Data,
       global::System.Text.Encoding.UTF8), null);
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(chunk),
       null);
     chunk.start = 4;
     global::DripSharp.Testing.JavaAssertions.Equal("somedummyvaluesDumm",
-      global::DripSharp.Runtime.JavaCompat.NewString(chunk.GetData(),
+      global::DripSharp.Runtime.JavaCompat.NewString(chunk.Data,
       global::System.Text.Encoding.UTF8), null);
     global::DripSharp.Testing.JavaAssertions.False(global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.CheckChunkSane(chunk),
       null);
@@ -385,17 +383,17 @@ public class PNGConverterTest {
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PNGConverter.ConvertPNGImage(doc,
             imageBytes);
           global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Perceptual,
-            pdImageXObject.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.Intent),
+            pdImageXObject.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Intent),
             null);
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed indexedColorspace
-            = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed)(pdImageXObject.GetColorSpace()!);
+            = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDIndexed)(pdImageXObject.ColorSpace!);
           global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased iccColorspace
-            = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(indexedColorspace.GetBaseColorSpace()!);
+            = (global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDICCBased)(indexedColorspace.BaseColorSpace!);
           global::DripSharp.PdfCarton.Drawing.IccProfile rgbProfile
             = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetIccProfile(global::DripSharp.PdfCarton.Drawing.ColorSpace.CS_sRGB);
           byte[] sRGB_bytes = rgbProfile.GetData();
           global::DripSharp.Testing.JavaAssertions.Equal(sRGB_bytes,
-            iccColorspace.GetPDStream().ToByteArray(), null);
+            iccColorspace.PDStream.ToByteArray(), null);
         } catch (global::System.Exception __dripsharpCaught_374_26_0) {
           __dripsharpPrimary_374_26_0 = __dripsharpCaught_374_26_0;
           throw;

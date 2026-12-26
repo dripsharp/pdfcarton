@@ -114,8 +114,8 @@ public class DefaultResourceCache : global::DripSharp.PdfCarton.PdModel.Resource
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Font.PDFont RemoveFont(global::DripSharp.PdfCarton.Cos.COSObject indirect) {
-    long? objectKey = ((this.stableCacheEnabled && (indirect.GetKey() != default!))
-      ? (long?)(indirect.GetKey().GetInternalHash()) : (long?)(default!));
+    long? objectKey = ((this.stableCacheEnabled && (indirect.Key != default!))
+      ? (long?)(indirect.Key.InternalHash) : (long?)(default!));
     if ((objectKey != default!)) {
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.stableFonts, objectKey)) {
         return default!;
@@ -153,8 +153,8 @@ public class DefaultResourceCache : global::DripSharp.PdfCarton.PdModel.Resource
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace RemoveColorSpace(global::DripSharp.PdfCarton.Cos.COSObject indirect) {
-    long? objectKey = ((this.stableCacheEnabled && (indirect.GetKey() != default!))
-      ? (long?)(indirect.GetKey().GetInternalHash()) : (long?)(default!));
+    long? objectKey = ((this.stableCacheEnabled && (indirect.Key != default!))
+      ? (long?)(indirect.Key.InternalHash) : (long?)(default!));
     if ((objectKey != default!)) {
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.stableColorSpaces,
         objectKey)) {
@@ -193,8 +193,8 @@ public class DefaultResourceCache : global::DripSharp.PdfCarton.PdModel.Resource
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.State.PDExtendedGraphicsState RemoveExtState(global::DripSharp.PdfCarton.Cos.COSObject indirect) {
-    long? objectKey = ((this.stableCacheEnabled && (indirect.GetKey() != default!))
-      ? (long?)(indirect.GetKey().GetInternalHash()) : (long?)(default!));
+    long? objectKey = ((this.stableCacheEnabled && (indirect.Key != default!))
+      ? (long?)(indirect.Key.InternalHash) : (long?)(default!));
     if ((objectKey != default!)) {
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.stableExtGStates,
         objectKey)) {
@@ -233,8 +233,8 @@ public class DefaultResourceCache : global::DripSharp.PdfCarton.PdModel.Resource
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Shading.PDShading RemoveShading(global::DripSharp.PdfCarton.Cos.COSObject indirect) {
-    long? objectKey = ((this.stableCacheEnabled && (indirect.GetKey() != default!))
-      ? (long?)(indirect.GetKey().GetInternalHash()) : (long?)(default!));
+    long? objectKey = ((this.stableCacheEnabled && (indirect.Key != default!))
+      ? (long?)(indirect.Key.InternalHash) : (long?)(default!));
     if ((objectKey != default!)) {
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.stableShadings, objectKey)) {
         return default!;
@@ -272,8 +272,8 @@ public class DefaultResourceCache : global::DripSharp.PdfCarton.PdModel.Resource
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.Pattern.PDAbstractPattern RemovePattern(global::DripSharp.PdfCarton.Cos.COSObject indirect) {
-    long? objectKey = ((this.stableCacheEnabled && (indirect.GetKey() != default!))
-      ? (long?)(indirect.GetKey().GetInternalHash()) : (long?)(default!));
+    long? objectKey = ((this.stableCacheEnabled && (indirect.Key != default!))
+      ? (long?)(indirect.Key.InternalHash) : (long?)(default!));
     if ((objectKey != default!)) {
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.stablePatterns, objectKey)) {
         return default!;
@@ -311,8 +311,8 @@ public class DefaultResourceCache : global::DripSharp.PdfCarton.PdModel.Resource
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList RemoveProperties(global::DripSharp.PdfCarton.Cos.COSObject indirect) {
-    long? objectKey = ((this.stableCacheEnabled && (indirect.GetKey() != default!))
-      ? (long?)(indirect.GetKey().GetInternalHash()) : (long?)(default!));
+    long? objectKey = ((this.stableCacheEnabled && (indirect.Key != default!))
+      ? (long?)(indirect.Key.InternalHash) : (long?)(default!));
     if ((objectKey != default!)) {
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.stableProperties,
         objectKey)) {
@@ -351,8 +351,8 @@ public class DefaultResourceCache : global::DripSharp.PdfCarton.PdModel.Resource
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Graphics.PDXObject RemoveXObject(global::DripSharp.PdfCarton.Cos.COSObject indirect) {
-    long? objectKey = ((this.stableCacheEnabled && (indirect.GetKey() != default!))
-      ? (long?)(indirect.GetKey().GetInternalHash()) : (long?)(default!));
+    long? objectKey = ((this.stableCacheEnabled && (indirect.Key != default!))
+      ? (long?)(indirect.Key.InternalHash) : (long?)(default!));
     if ((objectKey != default!)) {
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(this.stableXObject, objectKey)) {
         return default!;

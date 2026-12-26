@@ -13,7 +13,7 @@ internal class StackOperators {
 
   internal class Copy : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       int n
         = global::DripSharp.Runtime.JavaCompat.NumberIntValue(((global::System.IConvertible)(stack.Pop()!)));
       if ((n > 0)) {
@@ -28,14 +28,14 @@ internal class StackOperators {
 
   internal class Dup : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       stack.Push(stack.Peek());
     }
   }
 
   internal class Exch : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       object any2 = stack.Pop();
       object any1 = stack.Pop();
       stack.Push(any2);
@@ -45,7 +45,7 @@ internal class StackOperators {
 
   internal class Index : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       int n
         = global::DripSharp.Runtime.JavaCompat.NumberIntValue(((global::System.IConvertible)(stack.Pop()!)));
       if ((n < 0)) {
@@ -59,14 +59,14 @@ internal class StackOperators {
 
   internal class Pop : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       stack.Pop();
     }
   }
 
   internal class Roll : global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.Operator {
     public virtual void Execute(global::DripSharp.PdfCarton.PdModel.Common.Function.Type4.ExecutionContext context) {
-      global::DripSharp.Runtime.JavaStack<object> stack = context.GetStack();
+      global::DripSharp.Runtime.JavaStack<object> stack = context.Stack;
       int j
         = global::DripSharp.Runtime.JavaCompat.NumberIntValue(((global::System.IConvertible)(stack.Pop()!)));
       int n

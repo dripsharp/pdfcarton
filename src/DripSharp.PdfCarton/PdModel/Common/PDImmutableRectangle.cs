@@ -13,20 +13,28 @@ public sealed class PDImmutableRectangle : global::DripSharp.PdfCarton.PdModel.C
 
   }
 
-  public override void SetUpperRightY(float value) {
-    throw new global::System.NotSupportedException("Immutable class");
+  public override float UpperRightY {
+    set {
+      throw new global::System.NotSupportedException("Immutable class");
+    }
   }
 
-  public override void SetUpperRightX(float value) {
-    throw new global::System.NotSupportedException("Immutable class");
+  public override float UpperRightX {
+    set {
+      throw new global::System.NotSupportedException("Immutable class");
+    }
   }
 
-  public override void SetLowerLeftY(float value) {
-    throw new global::System.NotSupportedException("Immutable class");
+  public override float LowerLeftY {
+    set {
+      throw new global::System.NotSupportedException("Immutable class");
+    }
   }
 
-  public override void SetLowerLeftX(float value) {
-    throw new global::System.NotSupportedException("Immutable class");
+  public override float LowerLeftX {
+    set {
+      throw new global::System.NotSupportedException("Immutable class");
+    }
   }
 
   static PDImmutableRectangle() {

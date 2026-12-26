@@ -26,30 +26,24 @@ public sealed class PDCalGray
     this.map1 = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<float, float[]>();
   }
 
-  public override string GetName() {
-    return global::DripSharp.PdfCarton.Cos.COSName.Calgray.GetName();
-  }
+  public override string Name => global::DripSharp.PdfCarton.Cos.COSName.Calgray.Value;
 
-  public override int GetNumberOfComponents() {
-    return 1;
-  }
+  public override int NumberOfComponents => 1;
 
   public override float[] GetDefaultDecode(int bitsPerComponent) {
     return new float[] { 0, 1 };
   }
 
-  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor GetInitialColor() {
-    return this.initialColor;
-  }
+  public override global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor InitialColor => this.initialColor;
 
   public override float[] ToRGB(float[] value) {
-    if (this.IsWhitePoint()) {
+    if (this.IsWhitePoint) {
       float a = value[0];
       float[] result = global::DripSharp.Runtime.JavaCompat.MapGet(this.map1, a);
       if ((result != default!)) {
         return global::DripSharp.Runtime.JavaCompat.Clone(result);
       }
-      float gamma = this.GetGamma();
+      float gamma = this.Gamma;
       float powAG = (float)(global::System.Math.Pow((double)(a), (double)(gamma)));
       result = this.ConvXYZtoRGB(powAG, powAG, powAG);
       global::DripSharp.Runtime.JavaCompat.MapPut(this.map1, a,
@@ -60,13 +54,10 @@ public sealed class PDCalGray
     }
   }
 
-  public float GetGamma() {
-    return base.Dictionary.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.Gamma, 1.0F);
-  }
-
-  public void SetGamma(float value) {
-    base.Dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Gamma,
-      new global::DripSharp.PdfCarton.Cos.COSFloat(value));
+  public float Gamma {
+    get => base.Dictionary.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.Gamma, 1.0F);
+    set => base.Dictionary.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Gamma,
+        new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
   static PDCalGray() {

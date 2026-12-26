@@ -21,27 +21,17 @@ public class FDFOptionElement : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     this.option = o;
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSBase GetCOSObject() {
-    return this.option;
+  public virtual global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.option;
+
+  public virtual global::DripSharp.PdfCarton.Cos.COSArray COSArray => this.option;
+
+  public virtual string Option {
+    get => ((global::DripSharp.PdfCarton.Cos.COSString)(this.option.GetObject(0)!)).String;
+    set => this.option.Set(0, new global::DripSharp.PdfCarton.Cos.COSString(value));
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSArray GetCOSArray() {
-    return this.option;
-  }
-
-  public virtual string GetOption() {
-    return ((global::DripSharp.PdfCarton.Cos.COSString)(this.option.GetObject(0)!)).GetString();
-  }
-
-  public virtual void SetOption(string opt) {
-    this.option.Set(0, new global::DripSharp.PdfCarton.Cos.COSString(opt));
-  }
-
-  public virtual string GetDefaultAppearanceString() {
-    return ((global::DripSharp.PdfCarton.Cos.COSString)(this.option.GetObject(1)!)).GetString();
-  }
-
-  public virtual void SetDefaultAppearanceString(string da) {
-    this.option.Set(1, new global::DripSharp.PdfCarton.Cos.COSString(da));
+  public virtual string DefaultAppearanceString {
+    get => ((global::DripSharp.PdfCarton.Cos.COSString)(this.option.GetObject(1)!)).String;
+    set => this.option.Set(1, new global::DripSharp.PdfCarton.Cos.COSString(value));
   }
 }

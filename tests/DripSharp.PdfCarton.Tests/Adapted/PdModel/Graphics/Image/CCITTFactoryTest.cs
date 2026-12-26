@@ -19,17 +19,12 @@ public class CCITTFactoryTest {
       global::System.Exception __dripsharpPrimary_81_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage3
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-          "CreateFromFile",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)document__81_25,
-            (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            tiffG3Path)) });
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(document__81_25, global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+            tiffG3Path)));
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage3, 1, 344,
           287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "tiff"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
         global::DripSharp.PdfCarton.Drawing.Bitmap bim3
           = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           tiffG3Path)));
@@ -44,7 +39,7 @@ public class CCITTFactoryTest {
           global::System.Exception __dripsharpPrimary_89_38_0 = null!;
           try {
             contentStream__89_38.DrawImage(ximage3, (float)(0), (float)(0),
-              (float)(ximage3.GetWidth()), (float)(ximage3.GetHeight()));
+              (float)(ximage3.Width), (float)(ximage3.Height));
           } catch (global::System.Exception __dripsharpCaught_89_38_0) {
             __dripsharpPrimary_89_38_0 = __dripsharpCaught_89_38_0;
             throw;
@@ -54,17 +49,12 @@ public class CCITTFactoryTest {
           }
         }
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage4
-          = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-          "CreateFromFile",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)document__81_25,
-            (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            tiffG4Path)) });
+          = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(document__81_25, global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+            tiffG4Path)));
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage4, 1, 344,
           287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "tiff"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
         global::DripSharp.PdfCarton.Drawing.Bitmap bim4
           = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           tiffG3Path)));
@@ -99,13 +89,11 @@ public class CCITTFactoryTest {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__108_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "singletiff.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "singletiff.pdf")));
       global::System.Exception __dripsharpPrimary_108_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(2, document__108_25.GetNumberOfPages(),
+        global::DripSharp.Testing.JavaAssertions.Equal(2, document__108_25.NumberOfPages,
           null);
       } catch (global::System.Exception __dripsharpCaught_108_25_0) {
         __dripsharpPrimary_108_25_0 = __dripsharpCaught_108_25_0;
@@ -137,13 +125,8 @@ public class CCITTFactoryTest {
             int pdfPageNum = 0;
             while (true) {
               global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage
-                = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-                "CreateFromFile",
-                new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-                  typeof(global::System.IO.FileInfo), typeof(int) },
-                new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)document__129_29,
-                  (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                  tiffPath)), (int)pdfPageNum });
+                = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(document__129_29, global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+                  tiffPath)), pdfPageNum);
               if ((ximage == default!)) {
                 break;
               }
@@ -154,13 +137,13 @@ public class CCITTFactoryTest {
                 global::DripSharp.PdfCarton.Drawing.DrawingHelpers.GetImageHeight(bim),
                 global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "tiff"),
                 global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-                global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
+                global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
               global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(bim,
                 ximage.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
               global::DripSharp.PdfCarton.PdModel.PDPage page
                 = new global::DripSharp.PdfCarton.PdModel.PDPage(global::DripSharp.PdfCarton.PdModel.Common.PDRectangle.A4);
-              float fX = (ximage.GetWidth() / (float)(page.GetMediaBox().GetWidth()));
-              float fY = (ximage.GetHeight() / (float)(page.GetMediaBox().GetHeight()));
+              float fX = (ximage.Width / (float)(page.MediaBox.Width));
+              float fY = (ximage.Height / (float)(page.MediaBox.Height));
               float factor = global::System.Math.Max(fX, fY);
               document__129_29.AddPage(page); {
                 global::DripSharp.PdfCarton.PdModel.PDPageContentStream contentStream
@@ -169,8 +152,8 @@ public class CCITTFactoryTest {
                   false);
                 global::System.Exception __dripsharpPrimary_147_46_0 = null!;
                 try {
-                  contentStream.DrawImage(ximage, (float)(0), (float)(0), (ximage.GetWidth()
-                    / (float)factor), (ximage.GetHeight() / (float)factor));
+                  contentStream.DrawImage(ximage, (float)(0), (float)(0), (ximage.Width
+                    / (float)factor), (ximage.Height / (float)factor));
                 } catch (global::System.Exception __dripsharpCaught_147_46_0) {
                   __dripsharpPrimary_147_46_0 = __dripsharpCaught_147_46_0;
                   throw;
@@ -194,16 +177,12 @@ public class CCITTFactoryTest {
           }
         } {
           global::DripSharp.PdfCarton.PdModel.PDDocument document__158_29
-            = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-            "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo),
-              typeof(string) },
-            new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
-              global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "multitiff.pdf")),
-              (string)((string)default!) });
+            = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
+              global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "multitiff.pdf")), (string)default!);
           global::System.Exception __dripsharpPrimary_158_29_0 = null!;
           try {
             global::DripSharp.Testing.JavaAssertions.Equal(countTiffImages,
-              document__158_29.GetNumberOfPages(), null);
+              document__158_29.NumberOfPages, null);
           } catch (global::System.Exception __dripsharpCaught_158_29_0) {
             __dripsharpPrimary_158_29_0 = __dripsharpCaught_158_29_0;
             throw;
@@ -237,7 +216,7 @@ public class CCITTFactoryTest {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage3, 1, 344,
           287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "tiff"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(bim,
           ximage3.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
         global::DripSharp.PdfCarton.PdModel.PDPage page
@@ -248,8 +227,8 @@ public class CCITTFactoryTest {
             global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append, false);
           global::System.Exception __dripsharpPrimary_180_38_0 = null!;
           try {
-            contentStream.DrawImage(ximage3, (float)(0), (float)(0), (float)(ximage3.GetWidth()),
-              (float)(ximage3.GetHeight()));
+            contentStream.DrawImage(ximage3, (float)(0), (float)(0), (float)(ximage3.Width),
+              (float)(ximage3.Height));
           } catch (global::System.Exception __dripsharpCaught_180_38_0) {
             __dripsharpPrimary_180_38_0 = __dripsharpCaught_180_38_0;
             throw;
@@ -270,13 +249,11 @@ public class CCITTFactoryTest {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__188_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "singletifffrombi.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "singletifffrombi.pdf")));
       global::System.Exception __dripsharpPrimary_188_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, document__188_25.GetNumberOfPages(),
+        global::DripSharp.Testing.JavaAssertions.Equal(1, document__188_25.NumberOfPages,
           null);
       } catch (global::System.Exception __dripsharpCaught_188_25_0) {
         __dripsharpPrimary_188_25_0 = __dripsharpCaught_188_25_0;
@@ -313,7 +290,7 @@ public class CCITTFactoryTest {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage3, 1, 343,
           287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "tiff"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(bim,
           ximage3.GetOpaqueImage((global::SkiaSharp.SKRectI)default!, 1));
         global::DripSharp.PdfCarton.PdModel.PDPage page
@@ -324,8 +301,8 @@ public class CCITTFactoryTest {
             global::DripSharp.PdfCarton.PdModel.PDPageContentStream.AppendMode.Append, false);
           global::System.Exception __dripsharpPrimary_217_38_0 = null!;
           try {
-            contentStream.DrawImage(ximage3, (float)(0), (float)(0), (float)(ximage3.GetWidth()),
-              (float)(ximage3.GetHeight()));
+            contentStream.DrawImage(ximage3, (float)(0), (float)(0), (float)(ximage3.Width),
+              (float)(ximage3.Height));
           } catch (global::System.Exception __dripsharpCaught_217_38_0) {
             __dripsharpPrimary_217_38_0 = __dripsharpCaught_217_38_0;
             throw;
@@ -346,14 +323,12 @@ public class CCITTFactoryTest {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__225_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          "singletifffromchessbi.pdf")) });
+          "singletifffromchessbi.pdf")));
       global::System.Exception __dripsharpPrimary_225_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, document__225_25.GetNumberOfPages(),
+        global::DripSharp.Testing.JavaAssertions.Equal(1, document__225_25.NumberOfPages,
           null);
       } catch (global::System.Exception __dripsharpCaught_225_25_0) {
         __dripsharpPrimary_225_25_0 = __dripsharpCaught_225_25_0;
@@ -377,12 +352,7 @@ public class CCITTFactoryTest {
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_242_25_0 = null!;
       try {
-        global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-          "CreateFromFile",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)document,
-            (global::DripSharp.Runtime.JavaFile)copiedTiffFile });
+        global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(document, copiedTiffFile);
         global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.FileDelete(copiedTiffFile),
           null);
       } catch (global::System.Exception __dripsharpCaught_242_25_0) {
@@ -406,12 +376,7 @@ public class CCITTFactoryTest {
         = new global::DripSharp.PdfCarton.PdModel.PDDocument();
       global::System.Exception __dripsharpPrimary_260_25_0 = null!;
       try {
-        global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-          "CreateFromFile",
-          new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-            typeof(global::System.IO.FileInfo), typeof(int) },
-          new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)document,
-            (global::DripSharp.Runtime.JavaFile)copiedTiffFile, (int)0 });
+        global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(document, copiedTiffFile, 0);
         global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.FileDelete(copiedTiffFile),
           null);
       } catch (global::System.Exception __dripsharpCaught_260_25_0) {
@@ -434,17 +399,12 @@ public class CCITTFactoryTest {
           "-bigendian.tif")) {
           string tiffPath = global::DripSharp.Runtime.JavaCompat.Concat(basePath, ext);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject ximage3
-            = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject>(typeof(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory),
-            "CreateFromFile",
-            new global::System.Type[] { typeof(global::DripSharp.PdfCarton.PdModel.PDDocument),
-              typeof(global::System.IO.FileInfo) },
-            new object[] { (global::DripSharp.PdfCarton.PdModel.PDDocument)document,
-              (global::DripSharp.Runtime.JavaFile)global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-              tiffPath)) });
+            = global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactory.CreateFromFile(document, global::DripSharp.PdfCarton.Tests.Support.TestFile(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+              tiffPath)));
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximage3, 1,
             344, 287, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "tiff"),
             global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-            global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
+            global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
         }
       } catch (global::System.Exception __dripsharpCaught_274_25_0) {
         __dripsharpPrimary_274_25_0 = __dripsharpCaught_274_25_0;
@@ -480,7 +440,7 @@ public class CCITTFactoryTest {
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.Validate(ximg, 1, 4575,
           2232, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "tiff"),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.GetName()));
+          global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance.Name));
         global::DripSharp.PdfCarton.Drawing.Bitmap bim
           = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.ReadImage(global::DripSharp.Runtime.JavaCompat.NewMemoryStream(ba));
         global::DripSharp.PdfCarton.PdModel.Graphics.Image.ValidateXImage.CheckIdent(bim,
@@ -494,8 +454,8 @@ public class CCITTFactoryTest {
           global::System.Exception __dripsharpPrimary_309_38_0 = null!;
           try {
             contentStream.DrawImage(ximg, (float)(0), (float)(0),
-              (float)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(ximg.GetWidth(), 8)),
-              (float)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(ximg.GetHeight(), 8)));
+              (float)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(ximg.Width, 8)),
+              (float)(global::DripSharp.Runtime.JavaCompat.IntegralDivide(ximg.Height, 8)));
           } catch (global::System.Exception __dripsharpCaught_309_38_0) {
             __dripsharpPrimary_309_38_0 = __dripsharpCaught_309_38_0;
             throw;
@@ -516,13 +476,11 @@ public class CCITTFactoryTest {
       }
     } {
       global::DripSharp.PdfCarton.PdModel.PDDocument document__316_25
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
-          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wing.pdf")) });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Graphics.Image.CCITTFactoryTest.TESTRESULTSDIR,
+          global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Wing.pdf")));
       global::System.Exception __dripsharpPrimary_316_25_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(1, document__316_25.GetNumberOfPages(),
+        global::DripSharp.Testing.JavaAssertions.Equal(1, document__316_25.NumberOfPages,
           null);
       } catch (global::System.Exception __dripsharpCaught_316_25_0) {
         __dripsharpPrimary_316_25_0 = __dripsharpCaught_316_25_0;

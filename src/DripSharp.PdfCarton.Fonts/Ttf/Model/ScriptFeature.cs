@@ -9,9 +9,9 @@
 namespace DripSharp.PdfCarton.Fonts.Ttf.Model;
 
 public interface ScriptFeature {
-  public string GetName();
+  public string Name { get; }
 
-  public global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> GetAllGlyphIdsForSubstitution();
+  public global::System.Collections.Generic.ISet<global::System.Collections.Generic.IList<int>> AllGlyphIdsForSubstitution { get; }
 
   public bool CanReplaceGlyphs(global::System.Collections.Generic.IList<int> glyphIds);
 

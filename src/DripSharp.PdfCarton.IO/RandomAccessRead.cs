@@ -15,19 +15,19 @@ public interface RandomAccessRead : global::System.IDisposable {
 
   public int Read(byte[] b, int offset, int length);
 
-  public long GetPosition();
+  public long Position { get; }
 
   public void Seek(long position);
 
   public long Length();
 
-  public bool IsClosed();
+  public bool IsClosed { get; }
 
   public int Peek();
 
   public void Rewind(int bytes);
 
-  public bool IsEOF();
+  public bool IsEOF { get; }
 
   public int Available();
 

@@ -51,7 +51,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
       object nextValue = entry.Value;
       if ((global::DripSharp.Runtime.JavaCompat.Equals(nextValue, value)
         || (((nextValue is global::DripSharp.PdfCarton.Cos.COSObject)
-        && !(((global::DripSharp.PdfCarton.Cos.COSObject)(nextValue!)).IsObjectNull()))
+        && !(((global::DripSharp.PdfCarton.Cos.COSObject)(nextValue!)).IsObjectNull))
         && global::DripSharp.Runtime.JavaCompat.Equals(((global::DripSharp.PdfCarton.Cos.COSObject)(nextValue!)).GetObject(),
         value)))) {
         return entry.Key;
@@ -66,7 +66,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   public virtual void Clear() {
     this.Items.Clear();
-    this.GetUpdateState().Update();
+    this.UpdateState.Update();
   }
 
   public virtual global::DripSharp.PdfCarton.Cos.COSBase GetDictionaryObject(string key) {
@@ -100,15 +100,15 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
       this.RemoveItem(key);
     } else {
       if (((((value is global::DripSharp.PdfCarton.Cos.COSDictionary)
-        || (value is global::DripSharp.PdfCarton.Cos.COSArray)) && !(value.IsDirect()))
-        && (value.GetKey() != default!))) {
+        || (value is global::DripSharp.PdfCarton.Cos.COSArray)) && !(value.IsDirect))
+        && (value.Key != default!))) {
         global::DripSharp.PdfCarton.Cos.COSObject cosObject
-          = new global::DripSharp.PdfCarton.Cos.COSObject(value, value.GetKey());
+          = new global::DripSharp.PdfCarton.Cos.COSObject(value, value.Key);
         global::DripSharp.Runtime.JavaCompat.MapPut(this.Items, key, cosObject);
-        this.GetUpdateState().Update(cosObject);
+        this.UpdateState.Update(cosObject);
       } else {
         global::DripSharp.Runtime.JavaCompat.MapPut(this.Items, key, value);
-        this.GetUpdateState().Update(value);
+        this.UpdateState.Update(value);
       }
     }
   }
@@ -117,7 +117,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     global::DripSharp.PdfCarton.PdModel.Common.COSObjectable value) {
     global::DripSharp.PdfCarton.Cos.COSBase @base = default!;
     if ((value != default!)) {
-      @base = value.GetCOSObject();
+      @base = value.COSObject;
     }
     this.SetItem(key, @base!);
   }
@@ -314,10 +314,10 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     string retval = default!;
     global::DripSharp.PdfCarton.Cos.COSBase name = this.GetDictionaryObject(key);
     if ((name is global::DripSharp.PdfCarton.Cos.COSName)) {
-      retval = ((global::DripSharp.PdfCarton.Cos.COSName)(name!)).GetName();
+      retval = ((global::DripSharp.PdfCarton.Cos.COSName)(name!)).Value;
     } else {
       if ((name is global::DripSharp.PdfCarton.Cos.COSString)) {
-        retval = ((global::DripSharp.PdfCarton.Cos.COSString)(name!)).GetString();
+        retval = ((global::DripSharp.PdfCarton.Cos.COSString)(name!)).String;
       }
     }
     return retval!;
@@ -345,7 +345,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     string retval = default!;
     global::DripSharp.PdfCarton.Cos.COSBase value = this.GetDictionaryObject(key);
     if ((value is global::DripSharp.PdfCarton.Cos.COSString)) {
-      retval = ((global::DripSharp.PdfCarton.Cos.COSString)(value!)).GetString();
+      retval = ((global::DripSharp.PdfCarton.Cos.COSString)(value!)).String;
     }
     return retval!;
   }
@@ -522,7 +522,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   public virtual void RemoveItem(global::DripSharp.PdfCarton.Cos.COSName key) {
     global::DripSharp.Runtime.JavaCompat.MapRemove(this.Items, key);
-    this.GetUpdateState().Update();
+    this.UpdateState.Update();
   }
 
   public virtual global::DripSharp.PdfCarton.Cos.COSBase GetItem(global::DripSharp.PdfCarton.Cos.COSName key) {
@@ -559,9 +559,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     global::DripSharp.Runtime.JavaCompat.ForEach(this.Items, action);
   }
 
-  public virtual global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Cos.COSBase> GetValues() {
-    return this.Items.Values;
-  }
+  public virtual global::System.Collections.Generic.ICollection<global::DripSharp.PdfCarton.Cos.COSBase> Values => this.Items.Values;
 
   public override void Accept(global::DripSharp.PdfCarton.Cos.ICOSVisitor visitor) {
     visitor.VisitFromDictionary(this);
@@ -675,16 +673,14 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
       global::DripSharp.PdfCarton.Cos.COSObject obj
         = (global::DripSharp.PdfCarton.Cos.COSObject)(@base!);
       return global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("COSObject{",
-        global::DripSharp.PdfCarton.Cos.COSDictionary.GetDictionaryString((obj.IsObjectNull()
+        global::DripSharp.PdfCarton.Cos.COSDictionary.GetDictionaryString((obj.IsObjectNull
         ? (global::DripSharp.PdfCarton.Cos.COSBase)(global::DripSharp.PdfCarton.Cos.COSNull.Null)
         : obj.GetObject()), objs)), "}");
     }
     return global::DripSharp.Runtime.JavaCompat.StringValueOf(@base);
   }
 
-  public virtual global::DripSharp.PdfCarton.Cos.COSUpdateState GetUpdateState() {
-    return this.updateState;
-  }
+  public virtual global::DripSharp.PdfCarton.Cos.COSUpdateState UpdateState => this.updateState;
 
   public virtual void GetIndirectObjectKeys(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSObjectKey> indirectObjects) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
@@ -696,7 +692,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     if ((indirectObjects == default!)) {
       return;
     }
-    global::DripSharp.PdfCarton.Cos.COSObjectKey key = this.GetKey();
+    global::DripSharp.PdfCarton.Cos.COSObjectKey key = this.Key;
     if ((key != default!)) {
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(indirectObjects, key)) {
         return;
@@ -707,7 +703,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
       global::DripSharp.PdfCarton.Cos.COSBase> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.Items)) {
       global::DripSharp.PdfCarton.Cos.COSBase cosBase = entry.Value;
       global::DripSharp.PdfCarton.Cos.COSObjectKey indirectObjectKey
-        = ((cosBase is global::DripSharp.PdfCarton.Cos.COSObject) ? cosBase.GetKey()
+        = ((cosBase is global::DripSharp.PdfCarton.Cos.COSObject) ? cosBase.Key
         : (global::DripSharp.PdfCarton.Cos.COSObjectKey)(default!));
       if ((indirectObjectKey != default!)) {
         if (global::DripSharp.Runtime.JavaCompat.CollectionContains(indirectObjects,
@@ -743,19 +739,19 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     if ((indirectObjects == default!)) {
       return indirectObjects;
     }
-    global::DripSharp.PdfCarton.Cos.COSObjectKey key = this.GetKey();
+    global::DripSharp.PdfCarton.Cos.COSObjectKey key = this.Key;
     if ((key != default!)) {
       if (global::DripSharp.Runtime.JavaCompat.CollectionContains(indirectObjects, key)) {
         return indirectObjects;
       }
       global::DripSharp.Runtime.JavaCompat.Add(indirectObjects, key);
-      this.SetKey((global::DripSharp.PdfCarton.Cos.COSObjectKey)default!);
+      this.Key = (global::DripSharp.PdfCarton.Cos.COSObjectKey)default!;
     }
     foreach (global::DripSharp.Runtime.JavaMapEntry<global::DripSharp.PdfCarton.Cos.COSName,
       global::DripSharp.PdfCarton.Cos.COSBase> entry in global::DripSharp.Runtime.JavaCompat.MapEntrySet(this.Items)) {
       global::DripSharp.PdfCarton.Cos.COSBase cosBase = entry.Value;
       global::DripSharp.PdfCarton.Cos.COSObjectKey indirectObjectKey
-        = ((cosBase is global::DripSharp.PdfCarton.Cos.COSObject) ? cosBase.GetKey()
+        = ((cosBase is global::DripSharp.PdfCarton.Cos.COSObject) ? cosBase.Key
         : (global::DripSharp.PdfCarton.Cos.COSObjectKey)(default!));
       if ((indirectObjectKey != default!)) {
         if (global::DripSharp.Runtime.JavaCompat.CollectionContains(indirectObjects,
@@ -763,7 +759,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
           continue;
         }
         cosBase = ((global::DripSharp.PdfCarton.Cos.COSObject)(cosBase!)).GetObject();
-        entry.Value.SetKey((global::DripSharp.PdfCarton.Cos.COSObjectKey)default!);
+        entry.Value.Key = (global::DripSharp.PdfCarton.Cos.COSObjectKey)default!;
       }
       if ((cosBase is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
         global::DripSharp.PdfCarton.Cos.COSName entryKey = entry.Key;
@@ -789,15 +785,12 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(COSDictionary));
   }
 
-  public virtual bool IsNeedToBeUpdated() {
-    return this.GetUpdateState().IsUpdated();
-  }
-
-  public virtual void SetNeedToBeUpdated(bool flag) {
-    this.GetUpdateState().Update(flag);
+  public virtual bool IsNeedToBeUpdated {
+    get => this.UpdateState.IsUpdated;
+    set => this.UpdateState.Update(value);
   }
 
   public virtual global::DripSharp.PdfCarton.Cos.COSIncrement ToIncrement() {
-    return this.GetUpdateState().ToIncrement();
+    return this.UpdateState.ToIncrement();
   }
 }

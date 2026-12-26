@@ -16,11 +16,11 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_69_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__72_31
-          = testPdf__69_25.GetDocumentCatalog();
+          = testPdf__69_25.DocumentCatalog;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__73_24
           = catalog__72_31.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
         numFormFieldsByAcrobat
-          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__73_24.GetFields());
+          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__73_24.Fields);
       } catch (global::System.Exception __dripsharpCaught_69_25_0) {
         __dripsharpPrimary_69_25_0 = __dripsharpCaught_69_25_0;
         throw;
@@ -35,18 +35,18 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_77_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__79_31
-          = testPdf__77_25.GetDocumentCatalog();
+          = testPdf__77_25.DocumentCatalog;
         global::DripSharp.PdfCarton.Cos.COSDictionary cosAcroForm
-          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__79_31.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
+          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__79_31.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
         global::DripSharp.PdfCarton.Cos.COSArray cosFields
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
         global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Size(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Initially there shall be 0 fields"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__84_24
-          = catalog__79_31.GetAcroForm();
+          = catalog__79_31.AcroForm;
         global::DripSharp.Testing.JavaAssertions.Equal(numFormFieldsByAcrobat,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__84_24.GetFields()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__84_24.Fields),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("After rebuild there shall be ",
           numFormFieldsByAcrobat), " fields")));
@@ -71,11 +71,11 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_106_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__109_31
-          = testPdf__106_25.GetDocumentCatalog();
+          = testPdf__106_25.DocumentCatalog;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__110_24
           = catalog__109_31.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
         numFormFieldsByAcrobat
-          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__110_24.GetFields());
+          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__110_24.Fields);
       } catch (global::System.Exception __dripsharpCaught_106_25_0) {
         __dripsharpPrimary_106_25_0 = __dripsharpCaught_106_25_0;
         throw;
@@ -90,9 +90,9 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_114_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__117_31
-          = testPdf__114_25.GetDocumentCatalog();
+          = testPdf__114_25.DocumentCatalog;
         global::DripSharp.PdfCarton.Cos.COSDictionary cosAcroForm
-          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__117_31.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
+          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__117_31.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
         global::DripSharp.PdfCarton.Cos.COSArray cosFields
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
         global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Size(),
@@ -101,7 +101,7 @@ public class PDAcroFormFromAnnotsTest {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__122_24
           = catalog__117_31.GetAcroForm(new global::DripSharp.PdfCarton.PdModel.Fixup.AcroFormDefaultFixup(testPdf__114_25));
         global::DripSharp.Testing.JavaAssertions.Equal(numFormFieldsByAcrobat,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__122_24.GetFields()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__122_24.Fields),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("After rebuild there shall be ",
           numFormFieldsByAcrobat), " fields")));
@@ -124,9 +124,9 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_143_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-          = testPdf.GetDocumentCatalog();
+          = testPdf.DocumentCatalog;
         global::DripSharp.PdfCarton.Cos.COSDictionary cosAcroForm
-          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
+          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
         global::DripSharp.PdfCarton.Cos.COSArray cosFields
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
         numCosFormFields = cosFields.Size();
@@ -136,7 +136,7 @@ public class PDAcroFormFromAnnotsTest {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
           = catalog.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
         global::DripSharp.Testing.JavaAssertions.Equal(numCosFormFields,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm.GetFields()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm.Fields),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("After call without correction there shall be ",
           numCosFormFields), " fields")));
@@ -157,18 +157,18 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_171_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-          = testPdf.GetDocumentCatalog();
+          = testPdf.DocumentCatalog;
         global::DripSharp.PdfCarton.Cos.COSDictionary cosAcroForm
-          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
+          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
         global::DripSharp.PdfCarton.Cos.COSArray cosFields
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
         global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Size(),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Initially there shall be 0 fields"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
-          = catalog.GetAcroForm();
+          = catalog.AcroForm;
         global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm.GetFields()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm.Fields),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "After call with default correction there shall be 0 fields"));
       } catch (global::System.Exception __dripsharpCaught_171_25_0) {
@@ -195,14 +195,14 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_204_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__207_31
-          = testPdf__204_25.GetDocumentCatalog();
+          = testPdf__204_25.DocumentCatalog;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__208_24
           = catalog__207_31.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
         numFormFieldsByAcrobat
-          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__208_24.GetFields());
-        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field__210_26 in acroForm__208_24.GetFieldTree()) {
+          = global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__208_24.Fields);
+        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field__210_26 in acroForm__208_24.FieldTree) {
           global::DripSharp.Runtime.JavaCompat.MapPut(fieldsByName,
-            field__210_26.GetFullyQualifiedName(), field__210_26);
+            field__210_26.FullyQualifiedName, field__210_26);
         }
       } catch (global::System.Exception __dripsharpCaught_204_25_0) {
         __dripsharpPrimary_204_25_0 = __dripsharpCaught_204_25_0;
@@ -218,9 +218,9 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_216_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__219_31
-          = testPdf__216_25.GetDocumentCatalog();
+          = testPdf__216_25.DocumentCatalog;
         global::DripSharp.PdfCarton.Cos.COSDictionary cosAcroForm
-          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__219_31.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
+          = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__219_31.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
         global::DripSharp.PdfCarton.Cos.COSArray cosFields
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
         global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Size(),
@@ -230,13 +230,13 @@ public class PDAcroFormFromAnnotsTest {
           = catalog__219_31.GetAcroForm(new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFromAnnotsTest.CreateFieldsFixup(testPdf__216_25,
           this));
         global::DripSharp.Testing.JavaAssertions.Equal(numFormFieldsByAcrobat,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__224_24.GetFields()),
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(acroForm__224_24.Fields),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("After rebuild there shall be ",
           numFormFieldsByAcrobat), " fields")));
-        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field__228_26 in acroForm__224_24.GetFieldTree()) {
+        foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField field__228_26 in acroForm__224_24.FieldTree) {
           global::DripSharp.Testing.JavaAssertions.NotNull(global::DripSharp.Runtime.JavaCompat.MapGet(fieldsByName,
-            field__228_26.GetFullyQualifiedName()), null);
+            field__228_26.FullyQualifiedName), null);
         }
         global::DripSharp.Runtime.JavaCompat.ForEach(global::DripSharp.Runtime.JavaCompat.MapKeySet(fieldsByName),
           (fieldName)
@@ -264,19 +264,19 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_257_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__260_31
-          = testPdf__257_25.GetDocumentCatalog();
+          = testPdf__257_25.DocumentCatalog;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__261_24
           = catalog__260_31.GetAcroForm((global::DripSharp.PdfCarton.PdModel.Fixup.PDDocumentFixup)default!);
         global::DripSharp.PdfCarton.PdModel.PDResources acroFormResources__262_25
-          = acroForm__261_24.GetDefaultResources();
+          = acroForm__261_24.DefaultResources;
         if ((acroFormResources__262_25 != default!)) {
-          global::DripSharp.Runtime.JavaCompat.ForEach(acroFormResources__262_25.GetFontNames(),
+          global::DripSharp.Runtime.JavaCompat.ForEach(acroFormResources__262_25.FontNames,
             (fontName) => {
               try {
                 global::DripSharp.PdfCarton.PdModel.Font.PDFont font
                 = acroFormResources__262_25.GetFont(fontName);
-                string pdfBoxFontName = font.GetFontDescriptor().GetFontName();
-                global::DripSharp.Runtime.JavaCompat.MapPut(fontNames, fontName.GetName(),
+                string pdfBoxFontName = font.FontDescriptor.FontName;
+                global::DripSharp.Runtime.JavaCompat.MapPut(fontNames, fontName.Value,
                 pdfBoxFontName);
               } catch (global::System.IO.IOException) {}
             });
@@ -295,21 +295,21 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_280_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog__283_31
-          = testPdf__280_25.GetDocumentCatalog();
+          = testPdf__280_25.DocumentCatalog;
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__284_24
           = catalog__283_31.GetAcroForm(new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFromAnnotsTest.CreateFieldsFixup(testPdf__280_25,
           this));
         global::DripSharp.PdfCarton.PdModel.PDResources acroFormResources__285_25
-          = acroForm__284_24.GetDefaultResources();
+          = acroForm__284_24.DefaultResources;
         if ((acroFormResources__285_25 != default!)) {
-          global::DripSharp.Runtime.JavaCompat.ForEach(acroFormResources__285_25.GetFontNames(),
+          global::DripSharp.Runtime.JavaCompat.ForEach(acroFormResources__285_25.FontNames,
             (fontName) => {
               try {
                 global::DripSharp.PdfCarton.PdModel.Font.PDFont font
                 = acroFormResources__285_25.GetFont(fontName);
-                string pdfBoxFontName = font.GetFontDescriptor().GetFontName();
+                string pdfBoxFontName = font.FontDescriptor.FontName;
                 global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.MapGet(fontNames,
-                fontName.GetName()), pdfBoxFontName,
+                fontName.Value), pdfBoxFontName,
                 global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
                 "font resource added by Acrobat shall match font resource added by PDFBox"));
               } catch (global::System.IO.IOException) {}
@@ -334,7 +334,7 @@ public class PDAcroFormFromAnnotsTest {
       global::System.Exception __dripsharpPrimary_315_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.PDDocumentCatalog catalog
-          = testPdf.GetDocumentCatalog();
+          = testPdf.DocumentCatalog;
         global::DripSharp.Testing.JavaAssertions.DoesNotThrow(()
           => catalog.GetAcroForm(new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroFormFromAnnotsTest.CreateFieldsFixup(testPdf,
           this)), global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",

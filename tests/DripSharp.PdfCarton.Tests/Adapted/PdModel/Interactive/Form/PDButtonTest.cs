@@ -24,42 +24,40 @@ public class PDButtonTest {
     this.acroForm
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm(this.document);
     this.acrobatDocument
-      = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-      "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-      new object[] { (global::DripSharp.Runtime.JavaFile)global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButtonTest.IN_DIR,
+      = global::DripSharp.PdfCarton.Loader.LoadPDF(global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButtonTest.IN_DIR,
         global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButtonTest.NAME_OF_PDF)) });
-    this.acrobatAcroForm = this.acrobatDocument.GetDocumentCatalog().GetAcroForm();
+        global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButtonTest.NAME_OF_PDF)));
+    this.acrobatAcroForm = this.acrobatDocument.DocumentCatalog.AcroForm;
   }
 
   internal virtual void CreateCheckBox() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton buttonField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox(this.acroForm);
-    global::DripSharp.Testing.JavaAssertions.Equal(buttonField.GetFieldType(),
-      buttonField.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Btn", buttonField.GetFieldType(), null);
-    global::DripSharp.Testing.JavaAssertions.False(buttonField.IsPushButton(), null);
-    global::DripSharp.Testing.JavaAssertions.False(buttonField.IsRadioButton(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(buttonField.FieldType,
+      buttonField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Btn", buttonField.FieldType, null);
+    global::DripSharp.Testing.JavaAssertions.False(buttonField.IsPushButton, null);
+    global::DripSharp.Testing.JavaAssertions.False(buttonField.IsRadioButton, null);
   }
 
   internal virtual void CreatePushButton() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton buttonField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDPushButton(this.acroForm);
-    global::DripSharp.Testing.JavaAssertions.Equal(buttonField.GetFieldType(),
-      buttonField.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Btn", buttonField.GetFieldType(), null);
-    global::DripSharp.Testing.JavaAssertions.True(buttonField.IsPushButton(), null);
-    global::DripSharp.Testing.JavaAssertions.False(buttonField.IsRadioButton(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(buttonField.FieldType,
+      buttonField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Btn", buttonField.FieldType, null);
+    global::DripSharp.Testing.JavaAssertions.True(buttonField.IsPushButton, null);
+    global::DripSharp.Testing.JavaAssertions.False(buttonField.IsRadioButton, null);
   }
 
   internal virtual void CreateRadioButton() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButton buttonField
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton(this.acroForm);
-    global::DripSharp.Testing.JavaAssertions.Equal(buttonField.GetFieldType(),
-      buttonField.GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Btn", buttonField.GetFieldType(), null);
-    global::DripSharp.Testing.JavaAssertions.True(buttonField.IsRadioButton(), null);
-    global::DripSharp.Testing.JavaAssertions.False(buttonField.IsPushButton(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(buttonField.FieldType,
+      buttonField.COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Ft), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Btn", buttonField.FieldType, null);
+    global::DripSharp.Testing.JavaAssertions.True(buttonField.IsRadioButton, null);
+    global::DripSharp.Testing.JavaAssertions.False(buttonField.IsPushButton, null);
   }
 
   internal virtual void TestRadioButtonWithOptions() {
@@ -67,18 +65,16 @@ public class PDButtonTest {
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButtonTest.TARGET_PDF_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-3656.pdf")); {
       global::DripSharp.PdfCarton.PdModel.PDDocument pdfDocument
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
       global::System.Exception __dripsharpPrimary_112_25_0 = null!;
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton radioButton
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(pdfDocument.GetDocumentCatalog().GetAcroForm().GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(pdfDocument.DocumentCatalog.AcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Checking/Savings"))!);
         radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Off"));
-        global::DripSharp.Runtime.JavaCompat.ForEach(radioButton.GetWidgets(), (widget)
+        global::DripSharp.Runtime.JavaCompat.ForEach(radioButton.Widgets, (widget)
           => global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off,
-          widget.GetCOSObject().GetItem(global::DripSharp.PdfCarton.Cos.COSName.As),
+          widget.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.As),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The widget should be set to Off")));
       } catch (global::System.Exception __dripsharpCaught_112_25_0) {
@@ -96,31 +92,29 @@ public class PDButtonTest {
       = global::DripSharp.Runtime.JavaCompat.NewJavaFile(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDButtonTest.TARGET_PDF_DIR,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "PDFBOX-3682.pdf")); {
       global::DripSharp.PdfCarton.PdModel.PDDocument pdfDocument
-        = global::DripSharp.Runtime.JavaFileBridge.Call<global::DripSharp.PdfCarton.PdModel.PDDocument>(typeof(global::DripSharp.PdfCarton.Loader),
-        "LoadPDF", new global::System.Type[] { typeof(global::System.IO.FileInfo) },
-        new object[] { (global::DripSharp.Runtime.JavaFile)file });
+        = global::DripSharp.PdfCarton.Loader.LoadPDF(file);
       global::System.Exception __dripsharpPrimary_135_25_0 = null!;
       try {
-        pdfDocument.GetDocumentCatalog().GetAcroForm().GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+        pdfDocument.DocumentCatalog.AcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "RadioButton")).SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "c"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton radioButton
-          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(pdfDocument.GetDocumentCatalog().GetAcroForm().GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
+          = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDRadioButton)(pdfDocument.DocumentCatalog.AcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "RadioButton"))!);
         radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "c"));
-        global::DripSharp.Testing.JavaAssertions.NotEqual("2", radioButton.GetValueAsString(),
+        global::DripSharp.Testing.JavaAssertions.NotEqual("2", radioButton.ValueAsString,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "This shall no longer be 2"));
         global::DripSharp.Testing.JavaAssertions.NotEqual("2",
-          global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetWidgets(),
-          2).GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.As),
+          global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.Widgets,
+          2).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.As),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "This shall no longer be 2"));
-        global::DripSharp.Testing.JavaAssertions.Equal("c", radioButton.GetValueAsString(),
+        global::DripSharp.Testing.JavaAssertions.Equal("c", radioButton.ValueAsString,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "This shall be c"));
         global::DripSharp.Testing.JavaAssertions.Equal("c",
-          global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetWidgets(),
-          2).GetCOSObject().GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.As),
+          global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.Widgets,
+          2).COSObject.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.As),
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "This shall be c"));
       } catch (global::System.Exception __dripsharpCaught_135_25_0) {
         __dripsharpPrimary_135_25_0 = __dripsharpCaught_135_25_0;
@@ -137,7 +131,7 @@ public class PDButtonTest {
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Checkbox"))!);
     global::DripSharp.Testing.JavaAssertions.NotNull(checkbox, null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Yes", checkbox.GetOnValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Yes", checkbox.OnValue, null);
     global::DripSharp.Testing.JavaAssertions.Equal(1, checkbox.GetOnValues().Count, null);
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(checkbox.GetOnValues(),
       "Yes"), null);
@@ -147,34 +141,34 @@ public class PDButtonTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox checkbox
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Checkbox"))!);
-    global::DripSharp.Testing.JavaAssertions.Equal("Off", checkbox.GetValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(false, checkbox.IsChecked(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Off", checkbox.Value, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(false, checkbox.IsChecked, null);
     checkbox.Check();
-    global::DripSharp.Testing.JavaAssertions.Equal(checkbox.GetValue(), checkbox.GetOnValue(),
+    global::DripSharp.Testing.JavaAssertions.Equal(checkbox.Value, checkbox.OnValue,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(true, checkbox.IsChecked(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(true, checkbox.IsChecked, null);
     checkbox.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Yes"));
-    global::DripSharp.Testing.JavaAssertions.Equal(checkbox.GetValue(), checkbox.GetOnValue(),
+    global::DripSharp.Testing.JavaAssertions.Equal(checkbox.Value, checkbox.OnValue,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(true, checkbox.IsChecked(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(true, checkbox.IsChecked, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Yes,
-      checkbox.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As),
+      checkbox.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As),
       null);
     checkbox.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Off"));
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off.GetName(),
-      checkbox.GetValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(false, checkbox.IsChecked(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off.Value,
+      checkbox.Value, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(false, checkbox.IsChecked, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off,
-      checkbox.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As),
+      checkbox.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As),
       null);
     checkbox
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Checkbox-DefaultValue"))!);
-    global::DripSharp.Testing.JavaAssertions.Equal(checkbox.GetDefaultValue(),
-      checkbox.GetOnValue(), null);
-    checkbox.SetDefaultValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Off"));
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off.GetName(),
-      checkbox.GetDefaultValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(checkbox.DefaultValue,
+      checkbox.OnValue, null);
+    checkbox.DefaultValue = global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Off");
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off.Value,
+      checkbox.DefaultValue, null);
   }
 
   internal virtual void SetValueForAbstractedAcrobatCheckBox() {
@@ -182,23 +176,23 @@ public class PDButtonTest {
       = this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Checkbox"));
     checkbox.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Yes"));
-    global::DripSharp.Testing.JavaAssertions.Equal(checkbox.GetValueAsString(),
-      ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(checkbox!)).GetOnValue(),
+    global::DripSharp.Testing.JavaAssertions.Equal(checkbox.ValueAsString,
+      ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(checkbox!)).OnValue,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(true,
-      ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(checkbox!)).IsChecked(),
+      ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(checkbox!)).IsChecked,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Yes,
-      checkbox.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As),
+      checkbox.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As),
       null);
     checkbox.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Off"));
-    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off.GetName(),
-      checkbox.GetValueAsString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off.Value,
+      checkbox.ValueAsString, null);
     global::DripSharp.Testing.JavaAssertions.Equal(false,
-      ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(checkbox!)).IsChecked(),
+      ((global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(checkbox!)).IsChecked,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off,
-      checkbox.GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As),
+      checkbox.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As),
       null);
   }
 
@@ -206,12 +200,12 @@ public class PDButtonTest {
     global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox checkbox
       = (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDCheckBox)(this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "CheckboxGroup"))!);
-    global::DripSharp.Testing.JavaAssertions.Equal("Off", checkbox.GetValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(false, checkbox.IsChecked(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Off", checkbox.Value, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(false, checkbox.IsChecked, null);
     checkbox.Check();
-    global::DripSharp.Testing.JavaAssertions.Equal(checkbox.GetValue(), checkbox.GetOnValue(),
+    global::DripSharp.Testing.JavaAssertions.Equal(checkbox.Value, checkbox.OnValue,
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(true, checkbox.IsChecked(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(true, checkbox.IsChecked, null);
     global::DripSharp.Testing.JavaAssertions.Equal(3, checkbox.GetOnValues().Count, null);
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(checkbox.GetOnValues(),
       "Option1"), null);
@@ -220,35 +214,35 @@ public class PDButtonTest {
     global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(checkbox.GetOnValues(),
       "Option3"), null);
     checkbox.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Option1"));
-    global::DripSharp.Testing.JavaAssertions.Equal("Option1", checkbox.GetValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Option1", checkbox.GetValueAsString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Option1", checkbox.Value, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Option1", checkbox.ValueAsString, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Option1",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      0).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      0).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Off",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      1).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      1).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Off",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      2).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      2).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Off",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      3).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      3).AppearanceState.Value, null);
     checkbox.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Option3"));
-    global::DripSharp.Testing.JavaAssertions.Equal("Option3", checkbox.GetValue(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal("Option3", checkbox.GetValueAsString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Option3", checkbox.Value, null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Option3", checkbox.ValueAsString, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Off",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      0).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      0).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Off",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      1).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      1).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Option3",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      2).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      2).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Option3",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      3).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      3).AppearanceState.Value, null);
   }
 
   internal virtual void SetValueForAbstractedCheckBoxGroup() {
@@ -256,33 +250,33 @@ public class PDButtonTest {
       = this.acrobatAcroForm.GetField(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "CheckboxGroup"));
     checkbox.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Option1"));
-    global::DripSharp.Testing.JavaAssertions.Equal("Option1", checkbox.GetValueAsString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Option1", checkbox.ValueAsString, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Option1",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      0).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      0).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Off",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      1).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      1).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Off",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      2).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      2).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Off",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      3).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      3).AppearanceState.Value, null);
     checkbox.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Option3"));
-    global::DripSharp.Testing.JavaAssertions.Equal("Option3", checkbox.GetValueAsString(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("Option3", checkbox.ValueAsString, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Off",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      0).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      0).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Off",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      1).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      1).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Option3",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      2).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      2).AppearanceState.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Option3",
-      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.GetWidgets(),
-      3).GetAppearanceState().GetName(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(checkbox.Widgets,
+      3).AppearanceState.Value, null);
   }
 
   internal virtual void SetCheckboxInvalidValue() {
@@ -339,22 +333,22 @@ public class PDButtonTest {
       "RadioButtonGroup"))!);
     radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "RadioButton01"));
-    global::DripSharp.Testing.JavaAssertions.Equal("RadioButton01", radioButton.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("RadioButton01", radioButton.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "RadioButton01")), global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetWidgets(),
-      0).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
+      "RadioButton01")), global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.Widgets,
+      0).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off,
-      global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetWidgets(),
-      1).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.Widgets,
+      1).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
     radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "RadioButton02"));
-    global::DripSharp.Testing.JavaAssertions.Equal("RadioButton02", radioButton.GetValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal("RadioButton02", radioButton.Value, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off,
-      global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetWidgets(),
-      0).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.Widgets,
+      0).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "RadioButton02")), global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetWidgets(),
-      1).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
+      "RadioButton02")), global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.Widgets,
+      1).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
   }
 
   internal virtual void SetValueForAbstractedAcrobatRadioButton() {
@@ -363,24 +357,24 @@ public class PDButtonTest {
       "RadioButtonGroup"));
     radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "RadioButton01"));
-    global::DripSharp.Testing.JavaAssertions.Equal("RadioButton01", radioButton.GetValueAsString(),
+    global::DripSharp.Testing.JavaAssertions.Equal("RadioButton01", radioButton.ValueAsString,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "RadioButton01")), global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetWidgets(),
-      0).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
+      "RadioButton01")), global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.Widgets,
+      0).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off,
-      global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetWidgets(),
-      1).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.Widgets,
+      1).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
     radioButton.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "RadioButton02"));
-    global::DripSharp.Testing.JavaAssertions.Equal("RadioButton02", radioButton.GetValueAsString(),
+    global::DripSharp.Testing.JavaAssertions.Equal("RadioButton02", radioButton.ValueAsString,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Off,
-      global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetWidgets(),
-      0).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.Widgets,
+      0).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
-      "RadioButton02")), global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.GetWidgets(),
-      1).GetCOSObject().GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
+      "RadioButton02")), global::DripSharp.Runtime.JavaCompat.ListGet(radioButton.Widgets,
+      1).COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.As), null);
   }
 
   internal virtual void SetRadioButtonInvalidValue() {

@@ -25,41 +25,32 @@ public class FDFAnnotationText : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnno
       global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotationText.Subtype);
     string icon = element.GetAttribute("icon");
     if (((icon != default!) && !((icon.Length == 0)))) {
-      this.SetIcon(icon);
+      this.Icon = icon;
     }
     string state = element.GetAttribute("state");
     if (((state != default!) && !((state.Length == 0)))) {
       string statemodel = element.GetAttribute("statemodel");
       if (((statemodel != default!) && !((statemodel.Length == 0)))) {
-        this.SetState(state);
-        this.SetStateModel(statemodel);
+        this.State = state;
+        this.StateModel = statemodel;
       }
     }
   }
 
-  public void SetIcon(string icon) {
-    base.Annot.SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, icon);
+  public virtual string Icon {
+    get => base.Annot.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name,
+        global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameNote);
+    set => base.Annot.SetName(global::DripSharp.PdfCarton.Cos.COSName.Name, value);
   }
 
-  public virtual string GetIcon() {
-    return base.Annot.GetNameAsString(global::DripSharp.PdfCarton.Cos.COSName.Name,
-      global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationText.NameNote);
+  public virtual string State {
+    get => base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.State);
+    set => base.Annot.SetString(global::DripSharp.PdfCarton.Cos.COSName.State, value);
   }
 
-  public virtual string GetState() {
-    return base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.State);
-  }
-
-  public void SetState(string state) {
-    base.Annot.SetString(global::DripSharp.PdfCarton.Cos.COSName.State, state);
-  }
-
-  public virtual string GetStateModel() {
-    return base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.StateModel);
-  }
-
-  public void SetStateModel(string stateModel) {
-    base.Annot.SetString(global::DripSharp.PdfCarton.Cos.COSName.StateModel, stateModel);
+  public virtual string StateModel {
+    get => base.Annot.GetString(global::DripSharp.PdfCarton.Cos.COSName.StateModel);
+    set => base.Annot.SetString(global::DripSharp.PdfCarton.Cos.COSName.StateModel, value);
   }
 
   static FDFAnnotationText() {

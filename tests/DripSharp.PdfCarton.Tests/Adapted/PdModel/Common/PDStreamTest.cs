@@ -16,7 +16,7 @@ public class PDStreamTest {
         global::DripSharp.PdfCarton.PdModel.Common.PDStream pdStream
           = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(doc, @is,
           (global::DripSharp.PdfCarton.Cos.COSArray)default!);
-        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(pdStream.GetFilters()),
+        global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.ListIsEmpty(pdStream.Filters),
           null);
         global::System.Collections.Generic.IList<string> stopFilters
           = new global::System.Collections.Generic.List<string>();
@@ -56,7 +56,7 @@ public class PDStreamTest {
           = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(doc, @is,
           new global::DripSharp.PdfCarton.Cos.COSArray());
         global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(pdStream.GetFilters()), null);
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(pdStream.Filters), null);
         global::System.Collections.Generic.IList<string> stopFilters
           = new global::System.Collections.Generic.List<string>();
         global::DripSharp.Runtime.JavaCompat.Add(stopFilters,
@@ -95,7 +95,7 @@ public class PDStreamTest {
           = new global::DripSharp.PdfCarton.PdModel.Common.PDStream(doc, @is,
           new global::DripSharp.PdfCarton.Cos.COSArray());
         global::DripSharp.Testing.JavaAssertions.Equal(0,
-          global::DripSharp.Runtime.JavaCompat.CollectionCount(pdStream.GetFilters()), null);
+          global::DripSharp.Runtime.JavaCompat.CollectionCount(pdStream.Filters), null);
         @is
           = pdStream.CreateInputStream((global::System.Collections.Generic.IList<string>)default!);
         global::DripSharp.Testing.JavaAssertions.Equal(12,
