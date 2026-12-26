@@ -9126,7 +9126,7 @@ public sealed class JavaArrayHashAndLinkedMapConsumerTests {
         }
         var before = GC.GetAllocatedBytesForCurrentThread();
         int count = 0;
-        foreach (var entry in dictionary.EntrySet()) {
+        foreach (var entry in dictionary.Entries) {
             count += entry.Value is COSInteger ? 1 : 0;
         }
         var allocated = GC.GetAllocatedBytesForCurrentThread() - before;

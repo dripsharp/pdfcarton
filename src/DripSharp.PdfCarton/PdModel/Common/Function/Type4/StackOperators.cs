@@ -6,8 +6,6 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
-using System.Collections.Generic;
-using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 
@@ -17,11 +15,9 @@ class StackOperators {
     internal class Copy : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
-            var n = JavaCompat.NumberIntValue((IConvertible)stack.Pop());
+            var n = stack.Pop().ToInt32();
             if (n > 0) {
-                var size = stack.Count;
-                IList<object> copy = new List<object>(stack.SubList(size - n, size));
-                stack.AddAll(copy);
+                stack.Copy(n);
             }
         }
     }
@@ -46,12 +42,11 @@ class StackOperators {
     internal class Index : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
-            var n = JavaCompat.NumberIntValue((IConvertible)stack.Pop());
+            var n = stack.Pop().ToInt32();
             if (n < 0) {
                 throw new ArgumentException($"rangecheck: {n}");
             }
-            var size = stack.Count;
-            stack.Push(stack.Get(size - n - 1));
+            stack.Push(stack.FromTop(n));
         }
     }
 
@@ -65,37 +60,15 @@ class StackOperators {
     internal class Roll : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
-            var j = JavaCompat.NumberIntValue((IConvertible)stack.Pop());
-            var n = JavaCompat.NumberIntValue((IConvertible)stack.Pop());
+            var j = stack.Pop().ToInt32();
+            var n = stack.Pop().ToInt32();
             if (j == 0) {
                 return;
             }
             if (n < 0) {
                 throw new ArgumentException($"rangecheck: {n}");
             }
-            var rolled = new List<object>();
-            var moved = new List<object>();
-            if (j < 0) {
-                var n1 = n + j;
-                for (int i = 0; i < n1; i++) {
-                    JavaCompat.ListAddFirst(moved, stack.Pop());
-                }
-                for (int i = j; i < 0; i++) {
-                    JavaCompat.ListAddFirst(rolled, stack.Pop());
-                }
-                stack.AddAll(moved);
-                stack.AddAll(rolled);
-            } else {
-                var n1 = n - j;
-                for (int i = j; i > 0; i--) {
-                    JavaCompat.ListAddFirst(rolled, stack.Pop());
-                }
-                for (int i = 0; i < n1; i++) {
-                    JavaCompat.ListAddFirst(moved, stack.Pop());
-                }
-                stack.AddAll(rolled);
-                stack.AddAll(moved);
-            }
+            stack.Roll(n, j);
         }
     }
 }

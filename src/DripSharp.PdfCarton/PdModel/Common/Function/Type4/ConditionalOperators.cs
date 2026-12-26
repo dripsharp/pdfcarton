@@ -13,8 +13,8 @@ class ConditionalOperators {
     internal class If : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
-            var proc = (InstructionSequence)stack.Pop();
-            var condition = ((bool?)stack.Pop()).Value;
+            var proc = stack.Pop().Procedure;
+            var condition = stack.Pop().Boolean;
             if (condition) {
                 proc.Execute(context);
             }
@@ -24,9 +24,9 @@ class ConditionalOperators {
     internal class IfElse : IOperator {
         public virtual void Execute(ExecutionContext context) {
             var stack = context.Stack;
-            var proc2 = (InstructionSequence)stack.Pop();
-            var proc1 = (InstructionSequence)stack.Pop();
-            var condition = ((bool?)stack.Pop()).Value;
+            var proc2 = stack.Pop().Procedure;
+            var proc1 = stack.Pop().Procedure;
+            var condition = stack.Pop().Boolean;
             if (condition) {
                 proc1.Execute(context);
             } else {

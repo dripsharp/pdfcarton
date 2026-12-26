@@ -43,6 +43,12 @@ class RandomAccessReadDataStream : TTFDataStream {
         }
     }
 
+    /// <summary>Reads the array itself, not a copy.</summary>
+    internal RandomAccessReadDataStream(byte[] data) {
+        this.data = data;
+        this.length = data.Length;
+    }
+
     internal RandomAccessReadDataStream(Stream inputStream) {
         this.currentPosition = 0;
 

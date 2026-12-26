@@ -12,48 +12,90 @@ using System.Runtime.CompilerServices;
 namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
 
 public class InstructionSequence {
-    readonly IList<object> instructions = new List<object>();
+    // Either the name of an operator, or a value to push.
+    readonly struct Instruction {
+        internal readonly string Name;
+        internal readonly IOperator Command;
+        internal readonly StackValue Value;
+
+        internal Instruction(StackValue value) {
+            this.Name = null;
+            this.Command = null;
+            this.Value = value;
+        }
+
+        internal Instruction(string name, IOperator command) {
+            this.Name = name;
+            this.Command = command;
+            this.Value = default;
+        }
+    }
+
+    sealed class Resolved {
+        internal Operators Operators;
+        internal Instruction[] Instructions;
+    }
+
+    readonly List<Instruction> instructions = new List<Instruction>();
+
+    // The instructions with their operators looked up, which is done once.
+    volatile Resolved resolved;
 
     public virtual void AddName(string name) {
-        this.instructions.Add(name);
+        Add(new Instruction(name, null));
     }
 
     public virtual void AddInteger(int value) {
-        this.instructions.Add(value);
+        Add(new Instruction(value));
     }
 
     public virtual void AddReal(float value) {
-        this.instructions.Add(value);
+        Add(new Instruction(value));
     }
 
     public virtual void AddBoolean(bool value) {
-        this.instructions.Add(value);
+        Add(new Instruction(value));
     }
 
     public virtual void AddProc(InstructionSequence child) {
-        this.instructions.Add(child);
+        Add(new Instruction(child));
+    }
+
+    void Add(Instruction instruction) {
+        this.instructions.Add(instruction);
+        this.resolved = null;
+    }
+
+    Instruction[] Resolve(Operators operators) {
+        var known = this.resolved;
+        if (known == null || known.Operators != operators) {
+            var all = this.instructions.ToArray();
+            for (int i = 0; i < all.Length; i++) {
+                if (all[i].Name is { } name) {
+                    all[i] = new Instruction(name, operators.GetOperator(name));
+                }
+            }
+            known = new Resolved { Operators = operators, Instructions = all };
+            this.resolved = known;
+        }
+        return known.Instructions;
     }
 
     public virtual void Execute(ExecutionContext context) {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         PageBudget.Check();
         var stack = context.Stack;
-        foreach (var o in this.instructions) {
-            if (o is string) {
-                var name = (string)o;
-                var cmd = context.Operators.GetOperator(name);
-                if (cmd != null) {
-                    cmd.Execute(context);
-                } else {
-                    throw new NotSupportedException($"Unknown operator or name: {name}");
-                }
+        foreach (ref readonly var instruction in Resolve(context.Operators).AsSpan()) {
+            if (instruction.Name == null) {
+                stack.Push(instruction.Value);
+            } else if (instruction.Command != null) {
+                instruction.Command.Execute(context);
             } else {
-                stack.Push(o);
+                throw new NotSupportedException($"Unknown operator or name: {instruction.Name}");
             }
         }
-        while (!stack.IsEmpty && stack.Peek() is InstructionSequence) {
-            var nested = (InstructionSequence)stack.Pop();
-            nested.Execute(context);
+        while (stack.Count > 0 && stack.Peek().IsProcedure) {
+            stack.Pop().Procedure.Execute(context);
         }
     }
 }

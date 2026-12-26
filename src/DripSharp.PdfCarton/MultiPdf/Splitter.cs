@@ -194,7 +194,7 @@ public class Splitter {
             return;
         }
         var dstDict = new COSDictionary();
-        foreach (var entry in srcDict.EntrySet()) {
+        foreach (var entry in srcDict.Items) {
             if (this.roleSet.Contains(entry.Key)) {
                 dstDict.SetItem(entry.Key, entry.Value);
             }
@@ -320,7 +320,7 @@ public class Splitter {
             }
             dstDict = new COSDictionary();
             this.outer.structDictMap[srcDict] = dstDict;
-            foreach (var entry in srcDict.EntrySet()) {
+            foreach (var entry in srcDict.Items) {
                 var key = entry.Key;
                 if (!COSName.K.Equals(key) && !COSName.Pg.Equals(key) && !COSName.P.Equals(key)) {
                     dstDict.SetItem(key, entry.Value);

@@ -3351,6 +3351,13 @@ class JavaLinkedHashMap<K, V> : IDictionary<K, V>, IDictionary, IJavaMapValueUpd
         set => Put(RequireKey(key), RequireValue(value));
     }
 
+    /// <summary>Finds the stored key that equals this one.</summary>
+    internal bool TryGetKey(K key, out K stored) {
+        var entry = Find(key);
+        stored = entry is null ? default! : entry.Key;
+        return entry is not null;
+    }
+
     internal V Get(K key) {
         var entry = Find(key);
         if (entry is null) {
@@ -4483,7 +4490,11 @@ static partial class JavaCompat {
         throw new ArgumentException("Unsupported Java HashMap constructor arguments.");
     }
 
-    internal static SortedSet<T> NewSortedSet<T>() => new(Comparer<T>.Create(JavaCompare));
+    internal static SortedSet<T> NewSortedSet<T>() => new(
+        typeof(T) == typeof(int) || typeof(T) == typeof(long)
+            ? Comparer<T>.Default
+            : Comparer<T>.Create(JavaCompare)
+    );
 
     static int JavaCompare<T>(T? left, T? right) {
         if (ReferenceEquals(left, right)) {

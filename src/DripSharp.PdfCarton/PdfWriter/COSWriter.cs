@@ -751,7 +751,7 @@ public class COSWriter : ICOSVisitor {
         DetectPossibleSignature(obj);
         StandardOutput.Write(DictOpen);
         StandardOutput.WriteEOL();
-        foreach (var entry in obj.EntrySet()) {
+        foreach (var entry in obj.Items) {
             var value = entry.Value;
             if (value != null) {
                 entry.Key.Accept(this);

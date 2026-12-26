@@ -122,7 +122,8 @@ public class COSWriterCompressionPool {
                 }
             }
         } else if (@base is COSDictionary dictionary) {
-            foreach (var element in dictionary.Values) {
+            foreach (var entry in dictionary.Items) {
+                var element = entry.Value;
                 if (FilterElement(element) && this.queued.Add(element)) {
                     next.Add(element);
                 }

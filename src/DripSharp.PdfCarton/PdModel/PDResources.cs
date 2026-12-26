@@ -356,7 +356,7 @@ public sealed class PDResources : ICOSObjectable {
             return dict.GetKeyForValue(@object.COSObject);
         }
         if (dict != null && COSName.Font.Equals(kind)) {
-            foreach (var entry in dict.EntrySet()) {
+            foreach (var entry in dict.Items) {
                 if (entry.Value is COSObject
                     && @object.COSObject == ((COSObject)entry.Value).GetObject()
                 ) {
