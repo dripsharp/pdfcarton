@@ -17,6 +17,9 @@ public class PDFunctionType4 : PDFunction {
 
     readonly InstructionSequence instructions = null;
 
+    // Kept between calls, as a shading or tint can call for every pixel.
+    ExecutionContext spareContext;
+
     public PDFunctionType4(COSBase functionStream) : base(functionStream) {
         var bytes = PDStream.ToByteArray();
         var @string = JavaCompat.NewString(bytes, JavaStandardCharsets.ISO88591);
@@ -26,10 +29,12 @@ public class PDFunctionType4 : PDFunction {
     public override int FunctionType => 4;
 
     public override float[] Eval(float[] input) {
-        var context = new ExecutionContext(OPERATORS);
+        var context = System.Threading.Interlocked.Exchange(ref this.spareContext, null)
+            ?? new ExecutionContext(OPERATORS);
+        context.Stack.Clear();
         for (int i = 0; i < input.Length; i++) {
-            var domain = GetDomainForInput(i);
-            var value = ClipToRange(input[i], domain.Min, domain.Max);
+            var (min, max) = PDRange.Limits(DomainValues, i);
+            var value = ClipToRange(input[i], min, max);
             context.Stack.Push(value);
         }
         this.instructions.Execute(context);
@@ -42,10 +47,10 @@ public class PDFunctionType4 : PDFunction {
         }
         var outputValues = new float[numberOfOutputValues];
         for (int i = numberOfOutputValues - 1; i >= 0; i--) {
-            var range = GetRangeForOutput(i);
-            outputValues[i] = context.PopReal();
-            outputValues[i] = ClipToRange(outputValues[i], range.Min, range.Max);
+            var (min, max) = PDRange.Limits(RangeValues, i);
+            outputValues[i] = ClipToRange(context.PopReal(), min, max);
         }
+        this.spareContext = context;
         return outputValues;
     }
 }

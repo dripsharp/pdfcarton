@@ -31,6 +31,13 @@ public class PDRange : COSObjectable {
         this.startingIndex = index;
     }
 
+    /// <summary>The minimum and maximum of one range, for code that reads many.</summary>
+    internal static (float Min, float Max) Limits(COSArray range, int index) =>
+        (
+            ((COSNumber)range.GetObject(index * 2)).FloatValue,
+            ((COSNumber)range.GetObject(index * 2 + 1)).FloatValue
+        );
+
     public virtual COSBase COSObject => this.rangeArray;
 
     public virtual COSArray COSArray => this.rangeArray;

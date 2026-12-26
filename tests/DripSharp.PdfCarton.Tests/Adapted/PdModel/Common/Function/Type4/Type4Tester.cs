@@ -22,7 +22,7 @@ public class Type4Tester {
     }
 
     public virtual Type4Tester Pop(bool expected) {
-        var value = ((bool?)this.context.Stack.Pop()).Value;
+        var value = this.context.Stack.Pop().Boolean;
         JavaAssertions.Equal(expected, value, null);
         return this;
     }
@@ -32,7 +32,8 @@ public class Type4Tester {
     }
 
     public virtual Type4Tester PopReal(float expected, double delta) {
-        var value = ((float?)this.context.Stack.Pop()).Value;
+        JavaAssertions.True(this.context.Stack.Peek().IsReal, "Expected a real");
+        var value = this.context.PopReal();
         JavaAssertions.Equal((double)expected, (double)value, null, delta);
         return this;
     }
@@ -49,12 +50,7 @@ public class Type4Tester {
 
     public virtual Type4Tester Pop(float expected, double delta) {
         var value = this.context.PopNumber();
-        JavaAssertions.Equal(
-            (double)expected,
-            Convert.ToDouble(value, CultureInfo.InvariantCulture),
-            null,
-            delta
-        );
+        JavaAssertions.Equal((double)expected, value.ToDouble(), null, delta);
         return this;
     }
 

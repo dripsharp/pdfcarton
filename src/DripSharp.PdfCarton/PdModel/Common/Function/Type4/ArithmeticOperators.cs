@@ -6,7 +6,6 @@
 // Applicable upstream notices: see NOTICE.txt.
 #nullable disable
 using System;
-using System.Globalization;
 using DripSharp.Runtime;
 
 namespace DripSharp.PdfCarton.PdModel.Common.Function.Type4;
@@ -17,10 +16,10 @@ class ArithmeticOperators {
     internal class Abs : Operator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
-            if (num is int) {
-                context.Stack.Push(Math.Abs(JavaCompat.NumberIntValue(num)));
+            if (num.IsInteger) {
+                context.Stack.Push(Math.Abs(num.ToInt32()));
             } else {
-                context.Stack.Push(Math.Abs(Convert.ToSingle(num, CultureInfo.InvariantCulture)));
+                context.Stack.Push(Math.Abs(num.ToSingle()));
             }
         }
     }
@@ -29,16 +28,15 @@ class ArithmeticOperators {
         public virtual void Execute(ExecutionContext context) {
             var num2 = context.PopNumber();
             var num1 = context.PopNumber();
-            if (num1 is int && num2 is int) {
-                var sum = JavaCompat.NumberLongValue(num1) + JavaCompat.NumberLongValue(num2);
+            if (num1.IsInteger && num2.IsInteger) {
+                var sum = (long)num1.Integer + (long)num2.Integer;
                 if (sum < int.MinValue || sum > int.MaxValue) {
                     context.Stack.Push((float)sum);
                 } else {
                     context.Stack.Push((int)sum);
                 }
             } else {
-                var sum = Convert.ToSingle(num1, CultureInfo.InvariantCulture)
-                    + Convert.ToSingle(num2, CultureInfo.InvariantCulture);
+                var sum = num1.ToSingle() + num2.ToSingle();
                 context.Stack.Push(sum);
             }
         }
@@ -60,12 +58,10 @@ class ArithmeticOperators {
     internal class Ceiling : Operator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
-            if (num is int) {
+            if (num.IsInteger) {
                 context.Stack.Push(num);
             } else {
-                context.Stack.Push(
-                    (float)Math.Ceiling(Convert.ToDouble(num, CultureInfo.InvariantCulture))
-                );
+                context.Stack.Push((float)Math.Ceiling(num.ToDouble()));
             }
         }
     }
@@ -81,14 +77,14 @@ class ArithmeticOperators {
     internal class Cvi : Operator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
-            context.Stack.Push(JavaCompat.NumberIntValue(num));
+            context.Stack.Push(num.ToInt32());
         }
     }
 
     internal class Cvr : Operator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
-            context.Stack.Push(Convert.ToSingle(num, CultureInfo.InvariantCulture));
+            context.Stack.Push(num.ToSingle());
         }
     }
 
@@ -96,10 +92,7 @@ class ArithmeticOperators {
         public virtual void Execute(ExecutionContext context) {
             var num2 = context.PopNumber();
             var num1 = context.PopNumber();
-            context.Stack.Push(
-                Convert.ToSingle(num1, CultureInfo.InvariantCulture)
-                    / Convert.ToSingle(num2, CultureInfo.InvariantCulture)
-            );
+            context.Stack.Push(num1.ToSingle() / num2.ToSingle());
         }
     }
 
@@ -107,10 +100,7 @@ class ArithmeticOperators {
         public virtual void Execute(ExecutionContext context) {
             var exp = context.PopNumber();
             var @base = context.PopNumber();
-            var value = Math.Pow(
-                Convert.ToDouble(@base, CultureInfo.InvariantCulture),
-                Convert.ToDouble(exp, CultureInfo.InvariantCulture)
-            );
+            var value = Math.Pow(@base.ToDouble(), exp.ToDouble());
             context.Stack.Push((float)value);
         }
     }
@@ -118,12 +108,10 @@ class ArithmeticOperators {
     internal class Floor : Operator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
-            if (num is int) {
+            if (num.IsInteger) {
                 context.Stack.Push(num);
             } else {
-                context.Stack.Push(
-                    (float)Math.Floor(Convert.ToDouble(num, CultureInfo.InvariantCulture))
-                );
+                context.Stack.Push((float)Math.Floor(num.ToDouble()));
             }
         }
     }
@@ -139,18 +127,14 @@ class ArithmeticOperators {
     internal class Ln : Operator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
-            context.Stack.Push(
-                (float)Math.Log(Convert.ToDouble(num, CultureInfo.InvariantCulture))
-            );
+            context.Stack.Push((float)Math.Log(num.ToDouble()));
         }
     }
 
     internal class Log : Operator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
-            context.Stack.Push(
-                (float)Math.Log10(Convert.ToDouble(num, CultureInfo.InvariantCulture))
-            );
+            context.Stack.Push((float)Math.Log10(num.ToDouble()));
         }
     }
 
@@ -166,16 +150,15 @@ class ArithmeticOperators {
         public virtual void Execute(ExecutionContext context) {
             var num2 = context.PopNumber();
             var num1 = context.PopNumber();
-            if (num1 is int && num2 is int) {
-                var result = JavaCompat.NumberLongValue(num1) * JavaCompat.NumberLongValue(num2);
+            if (num1.IsInteger && num2.IsInteger) {
+                var result = (long)num1.Integer * (long)num2.Integer;
                 if (result >= int.MinValue && result <= int.MaxValue) {
                     context.Stack.Push((int)result);
                 } else {
                     context.Stack.Push((float)result);
                 }
             } else {
-                var result = Convert.ToDouble(num1, CultureInfo.InvariantCulture)
-                    * Convert.ToDouble(num2, CultureInfo.InvariantCulture);
+                var result = num1.ToDouble() * num2.ToDouble();
                 context.Stack.Push((float)result);
             }
         }
@@ -184,15 +167,15 @@ class ArithmeticOperators {
     internal class Neg : Operator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
-            if (num is int) {
-                var v = JavaCompat.NumberIntValue(num);
+            if (num.IsInteger) {
+                var v = num.ToInt32();
                 if (v == int.MinValue) {
-                    context.Stack.Push(-Convert.ToSingle(num, CultureInfo.InvariantCulture));
+                    context.Stack.Push(-num.ToSingle());
                 } else {
-                    context.Stack.Push(-JavaCompat.NumberIntValue(num));
+                    context.Stack.Push(-num.ToInt32());
                 }
             } else {
-                context.Stack.Push(-Convert.ToSingle(num, CultureInfo.InvariantCulture));
+                context.Stack.Push(-num.ToSingle());
             }
         }
     }
@@ -200,12 +183,10 @@ class ArithmeticOperators {
     internal class Round : Operator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
-            if (num is int) {
-                context.Stack.Push(JavaCompat.NumberIntValue(num));
+            if (num.IsInteger) {
+                context.Stack.Push(num.ToInt32());
             } else {
-                context.Stack.Push(
-                    (float)JavaCompat.MathRound(Convert.ToDouble(num, CultureInfo.InvariantCulture))
-                );
+                context.Stack.Push((float)JavaCompat.MathRound(num.ToDouble()));
             }
         }
     }
@@ -233,16 +214,15 @@ class ArithmeticOperators {
             var stack = context.Stack;
             var num2 = context.PopNumber();
             var num1 = context.PopNumber();
-            if (num1 is int && num2 is int) {
-                var result = JavaCompat.NumberLongValue(num1) - JavaCompat.NumberLongValue(num2);
+            if (num1.IsInteger && num2.IsInteger) {
+                var result = (long)num1.Integer - (long)num2.Integer;
                 if (result < int.MinValue || result > int.MaxValue) {
                     stack.Push((float)result);
                 } else {
                     stack.Push((int)result);
                 }
             } else {
-                var result = Convert.ToSingle(num1, CultureInfo.InvariantCulture)
-                    - Convert.ToSingle(num2, CultureInfo.InvariantCulture);
+                var result = num1.ToSingle() - num2.ToSingle();
                 stack.Push(result);
             }
         }
@@ -251,15 +231,10 @@ class ArithmeticOperators {
     internal class Truncate : Operator {
         public virtual void Execute(ExecutionContext context) {
             var num = context.PopNumber();
-            if (num is int) {
-                context.Stack.Push(JavaCompat.NumberIntValue(num));
+            if (num.IsInteger) {
+                context.Stack.Push(num.ToInt32());
             } else {
-                context.Stack.Push(
-                    (float)
-                        JavaCompat.NumberIntValue(
-                            Convert.ToSingle(num, CultureInfo.InvariantCulture)
-                        )
-                );
+                context.Stack.Push((float)num.ToInt32());
             }
         }
     }
