@@ -27,10 +27,13 @@ from pathlib import Path
 project = Path(sys.argv[1])
 output = Path(sys.argv[2])
 properties = {}
-for group in ET.parse(project).getroot().findall("PropertyGroup"):
-    for child in group:
-        if child.text and child.text.strip():
-            properties[child.tag] = child.text.strip()
+for source in (project.parent.parent / "Directory.Build.props", project):
+    for group in ET.parse(source).getroot().findall("PropertyGroup"):
+        for child in group:
+            if child.text and child.text.strip():
+                properties[child.tag] = child.text.strip().replace(
+                    "$(MSBuildProjectName)", project.stem
+                )
 
 package_id = properties["PackageId"]
 version = properties["Version"]
@@ -172,7 +175,7 @@ done
 grep -Fq -- '--configuration Release --no-build --no-restore --output' "$command_log" ||
   fail "Release packing did not reuse the verified build."
 
-package_version="$(python3 - "$repository_root/src/DripSharp.PdfCarton/DripSharp.PdfCarton.csproj" <<'PYVERSION'
+package_version="$(python3 - "$repository_root/src/Directory.Build.props" <<'PYVERSION'
 import sys
 import xml.etree.ElementTree as ET
 print(ET.parse(sys.argv[1]).findtext(".//Version"))

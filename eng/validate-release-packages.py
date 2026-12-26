@@ -41,12 +41,16 @@ def require(condition, message):
 
 
 def project_properties(path):
-    root = ET.parse(path).getroot()
+    """A project's properties, including those from src/Directory.Build.props."""
+    path = Path(path)
     properties = {}
-    for group in root.findall("PropertyGroup"):
-        for child in group:
-            if child.text and child.text.strip():
-                properties[child.tag] = child.text.strip()
+    for source in (path.parent.parent / "Directory.Build.props", path):
+        for group in ET.parse(source).getroot().findall("PropertyGroup"):
+            for child in group:
+                if child.text and child.text.strip():
+                    properties[child.tag] = child.text.strip().replace(
+                        "$(MSBuildProjectName)", path.stem
+                    )
     return properties
 
 

@@ -626,7 +626,9 @@ internal static class Support
         {
             string relative = string.IsNullOrEmpty(module)
                 ? path
-                : global::System.IO.Path.Combine("modules", module, path);
+                : global::System.IO.Path.Combine("modules", module,
+                    path.StartsWith("target/", global::System.StringComparison.Ordinal)
+                        ? path.Substring("target/".Length) : path);
             return ContainedFixturePath(relative, allowDirectory: true);
         }
         foreach ((string prefix, string root) in MutablePathMappings)

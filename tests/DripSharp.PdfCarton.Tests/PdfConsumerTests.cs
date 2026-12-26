@@ -8787,7 +8787,7 @@ public sealed class ImageCodecAdapterTests
     public void TiledCmykJpxPageRendersIdenticallyEachTime()
     {
         var pdf = Path.Combine(
-            AppContext.BaseDirectory, "Fixtures", "modules", "pdfbox", "target", "pdfs",
+            AppContext.BaseDirectory, "Fixtures", "modules", "pdfbox", "pdfs",
             "PDFBOX-3947-670064.pdf");
         byte[] Render(ImageType type)
         {
