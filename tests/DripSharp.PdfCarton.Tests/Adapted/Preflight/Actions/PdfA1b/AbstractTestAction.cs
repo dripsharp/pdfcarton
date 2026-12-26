@@ -47,7 +47,7 @@ public abstract class AbstractTestAction {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.Actions.AbstractActionManager> actions
       = fact.GetActionManagers(ctx, dict);
     foreach (global::DripSharp.PdfCarton.Preflight.Actions.AbstractActionManager abstractActionManager in actions) {
-      abstractActionManager.Valid();
+      _ = abstractActionManager.IsValid;
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> errors
       = ctx.Document.ValidationErrors;

@@ -318,7 +318,7 @@ internal static class Program
         Add(rows, "external-signing", id + "-signature-discovery",
             "helpers=" + signatures.Count.ToString(CultureInfo.InvariantCulture) +
             ";fields=" + fields.Count.ToString(CultureInfo.InvariantCulture) +
-            ";raw=" + (rawFields?.Size() ?? 0).ToString(CultureInfo.InvariantCulture));
+            ";raw=" + (rawFields?.Count ?? 0).ToString(CultureInfo.InvariantCulture));
         PDSignature current;
         if (signatures.Count > 0)
         {
@@ -335,7 +335,7 @@ internal static class Program
                     ", fields=" +
                     fields.Count.ToString(CultureInfo.InvariantCulture) +
                     ", raw=" +
-                    (rawFields?.Size() ?? 0).ToString(CultureInfo.InvariantCulture) +
+                    (rawFields?.Count ?? 0).ToString(CultureInfo.InvariantCulture) +
                     ", first=" +
                     (rawFields?.GetObject(0)?.GetType().Name ?? "null") +
                     ", value=" +

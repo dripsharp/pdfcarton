@@ -41,7 +41,7 @@ public class StreamValidationProcess
     if ((bFilter is global::DripSharp.PdfCarton.Cos.COSArray)) {
       global::DripSharp.PdfCarton.Cos.COSArray afName
         = (global::DripSharp.PdfCarton.Cos.COSArray)(bFilter!);
-      for (int i = 0; (i < afName.Size()); ++i) {
+      for (int i = 0; (i < afName.Count); ++i) {
         global::DripSharp.PdfCarton.Preflight.Utils.FilterHelper.IsAuthorizedFilter(context,
           afName.GetString(i));
       }

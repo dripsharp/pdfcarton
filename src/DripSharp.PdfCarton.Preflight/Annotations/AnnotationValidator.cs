@@ -42,7 +42,7 @@ public abstract class AnnotationValidator {
     global::DripSharp.PdfCarton.Cos.COSBase ca
       = this.PdAnnot.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ca);
     if ((ca is global::DripSharp.PdfCarton.Cos.COSFloat)) {
-      float caf = ((global::DripSharp.PdfCarton.Cos.COSFloat)(ca!)).FloatValue();
+      float caf = ((global::DripSharp.PdfCarton.Cos.COSFloat)(ca!)).FloatValue;
       if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(caf, 1.0F) != 0)) {
         this.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotInvalidCa,
           global::DripSharp.Runtime.JavaCompat.Concat("CA entry is invalid. Expected 1.0 / Read ",
@@ -108,7 +108,7 @@ public abstract class AnnotationValidator {
                   "The appearance state is required if the appearance contains a subdictionary"));
                 return false;
               }
-              if ((((global::DripSharp.PdfCarton.Cos.COSDictionary)(apn!)).Size() == 0)) {
+              if ((((global::DripSharp.PdfCarton.Cos.COSDictionary)(apn!)).Count == 0)) {
                 this.Ctx.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorAnnotInvalidApContent,
                   "The N Appearance of a Btn widget must not be empty"));
                 return false;

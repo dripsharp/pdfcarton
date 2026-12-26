@@ -84,7 +84,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
   }
 
   public void Flatten() {
-    if (this.XfaIsDynamic()) {
+    if (this.IsXfaDynamic) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Flatten for a dynamix XFA form is not supported"));
       return;
@@ -110,7 +110,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("call acroForm.refreshAppearances() or ",
         "use the flatten() method with refreshAppearances parameter")));
     }
-    if (this.XfaIsDynamic()) {
+    if (this.IsXfaDynamic) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("Flatten for a dynamix XFA form is not supported"));
       return;
@@ -210,7 +210,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
       }
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> pdFields
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
-      for (int i = 0; (i < cosFields.Size()); i++) {
+      for (int i = 0; (i < cosFields.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase element = cosFields.GetObject(i);
         if ((element is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
           global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField formField
@@ -287,9 +287,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
 
   public bool HasXFA => this.dictionary.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Xfa);
 
-  public bool XfaIsDynamic() {
-    return (this.HasXFA && global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.Fields));
-  }
+  public bool IsXfaDynamic => (this.HasXFA && global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.Fields));
 
   public global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDXFAResource XFA {
     get {
@@ -340,7 +338,7 @@ public sealed class PDAcroForm : global::DripSharp.PdfCarton.PdModel.Common.COSO
         : (global::System.Collections.Generic.IEnumerable<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>)(this.FieldTree));
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField> actuals
         = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField>();
-      for (int i = 0; (i < co.Size()); i++) {
+      for (int i = 0; (i < co.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase item = co.GetObject(i);
         foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDField formField in fields) {
           if ((formField.COSObject == item)) {

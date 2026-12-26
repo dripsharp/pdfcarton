@@ -264,12 +264,12 @@ global::DripSharp.PdfCarton.PdModel.Font.PDFontLike {
         global::DripSharp.PdfCarton.Cos.COSArray widths
           = this.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Widths);
         if ((widths != default!)) {
-          for (int i = 0; (i < widths.Size()); i++) {
+          for (int i = 0; (i < widths.Count); i++) {
             global::DripSharp.PdfCarton.Cos.COSBase @base = widths.GetObject(i);
             if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
               global::DripSharp.PdfCarton.Cos.COSNumber fontWidth
                 = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-              float floatValue = fontWidth.FloatValue();
+              float floatValue = fontWidth.FloatValue;
               if ((floatValue > 0)) {
                 totalWidth += floatValue;
                 characterCount += 1;
@@ -401,7 +401,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDFontLike {
 
   public abstract void Subset();
 
-  public abstract bool WillBeSubset();
+  public abstract bool WillBeSubset { get; }
 
   public override bool Equals(object other) {
     return ((other is global::DripSharp.PdfCarton.PdModel.Font.PDFont)

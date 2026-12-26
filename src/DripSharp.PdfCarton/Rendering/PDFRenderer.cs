@@ -12,8 +12,8 @@ public class PDFRenderer {
   protected internal readonly global::DripSharp.PdfCarton.PdModel.PDDocument Document = null!;
 
   private global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AnnotationFilter annotationFilter
-    = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
-    => true);
+    = (annotation)
+    => true;
 
   private bool subsamplingAllowed = false;
 

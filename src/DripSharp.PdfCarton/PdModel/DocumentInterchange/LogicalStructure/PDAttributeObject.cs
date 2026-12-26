@@ -71,7 +71,7 @@ public abstract class PDAttributeObject
     protected internal set => this.COSObject.SetName(global::DripSharp.PdfCarton.Cos.COSName.O, value);
   }
 
-  public virtual bool IsEmpty => ((this.COSObject.Size() == 1) && (this.Owner != default!));
+  public virtual bool IsEmpty => ((this.COSObject.Count == 1) && (this.Owner != default!));
 
   protected internal virtual void PotentiallyNotifyChanged(global::DripSharp.PdfCarton.Cos.COSBase oldBase,
     global::DripSharp.PdfCarton.Cos.COSBase newBase) {

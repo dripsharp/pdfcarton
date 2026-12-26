@@ -24,7 +24,7 @@ public class PDIndexedTest {
     global::DripSharp.PdfCarton.Cos.COSArray indexedCOSArray
       = (global::DripSharp.PdfCarton.Cos.COSArray)(pdIndexed.COSObject!);
     global::DripSharp.Testing.JavaAssertions.Equal(hival,
-      ((global::DripSharp.PdfCarton.Cos.COSNumber)(indexedCOSArray.GetObject(2)!)).IntValue(),
+      ((global::DripSharp.PdfCarton.Cos.COSNumber)(indexedCOSArray.GetObject(2)!)).IntValue,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "unexpected value for hival"));
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Indexed.Value,
       pdIndexed.Name, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",

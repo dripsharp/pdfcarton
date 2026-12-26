@@ -80,7 +80,7 @@ public sealed class PDICCBased
   }
 
   private static void CheckArray(global::DripSharp.PdfCarton.Cos.COSArray iccArray) {
-    if ((iccArray.Size() < 2)) {
+    if ((iccArray.Count < 2)) {
       throw new global::System.IO.IOException("ICCBased colorspace array must have two elements");
     }
     if (!((iccArray.GetObject(1) is global::DripSharp.PdfCarton.Cos.COSStream))) {
@@ -314,7 +314,7 @@ public sealed class PDICCBased
   public global::DripSharp.PdfCarton.PdModel.Common.PDRange GetRangeForComponent(int n) {
     global::DripSharp.PdfCarton.Cos.COSArray rangeArray
       = this.stream.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Range);
-    if (((rangeArray == default!) || (rangeArray.Size() < unchecked((this.NumberOfComponents
+    if (((rangeArray == default!) || (rangeArray.Count < unchecked((this.NumberOfComponents
       * 2))))) {
       return new global::DripSharp.PdfCarton.PdModel.Common.PDRange();
     }
@@ -361,7 +361,7 @@ public sealed class PDICCBased
       rangeArray = new global::DripSharp.PdfCarton.Cos.COSArray();
       this.stream.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Range, rangeArray);
     }
-    while ((rangeArray.Size() < unchecked((unchecked((n + 1)) * 2)))) {
+    while ((rangeArray.Count < unchecked((unchecked((n + 1)) * 2)))) {
       rangeArray.Add(global::DripSharp.PdfCarton.Cos.COSFloat.Zero);
       rangeArray.Add(global::DripSharp.PdfCarton.Cos.COSFloat.One);
     }

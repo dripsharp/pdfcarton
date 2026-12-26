@@ -799,7 +799,7 @@ public class PDFMergerUtilityTest {
           }
         }
         global::DripSharp.Testing.JavaAssertions.True((set.Count == 0
-          || (global::System.Linq.Enumerable.Last(set) <= unchecked((array.Size() - 1)))), null);
+          || (global::System.Linq.Enumerable.Last(set) <= unchecked((array.Count - 1)))), null);
       }
       foreach (global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation ann in page.Annotations) {
         if ((ann.StructParent >= 0)) {
@@ -936,8 +936,8 @@ public class PDFMergerUtilityTest {
           topDict.GetCOSDictionary(global::DripSharp.PdfCarton.Cos.COSName.P), null);
         global::DripSharp.PdfCarton.Cos.COSArray kArray
           = topDict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.K);
-        global::DripSharp.Testing.JavaAssertions.Equal(doc.NumberOfPages, kArray.Size(), null);
-        for (int i = 0; (i < kArray.Size()); ++i) {
+        global::DripSharp.Testing.JavaAssertions.Equal(doc.NumberOfPages, kArray.Count, null);
+        for (int i = 0; (i < kArray.Count); ++i) {
           global::DripSharp.PdfCarton.Cos.COSDictionary dict
             = (global::DripSharp.PdfCarton.Cos.COSDictionary)(kArray.GetObject(i)!);
           global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Part,
@@ -981,7 +981,7 @@ public class PDFMergerUtilityTest {
       if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
         global::DripSharp.PdfCarton.Cos.COSArray array
           = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
-        for (int i = 0; (i < array.Size()); ++i) {
+        for (int i = 0; (i < array.Count); ++i) {
           global::DripSharp.PdfCarton.Cos.COSBase arrayElement = array.GetObject(i);
           if ((arrayElement is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
             global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.CollectionContains(elementCounter.set,
@@ -1061,7 +1061,7 @@ public class PDFMergerUtilityTest {
               global::DripSharp.PdfCarton.Cos.COSArray kidArray
                 = kdict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.K);
               if ((kidArray != default!)) {
-                for (int i = 0; (i < kidArray.Size()); ++i) {
+                for (int i = 0; (i < kidArray.Count); ++i) {
                   global::DripSharp.PdfCarton.Cos.COSBase base2__975_37 = kidArray.GetObject(i);
                   if ((((base2__975_37 is global::DripSharp.PdfCarton.Cos.COSDictionary)
                     && ((global::DripSharp.PdfCarton.Cos.COSDictionary)(base2__975_37!)).ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Pg))
@@ -1213,7 +1213,7 @@ public class PDFMergerUtilityTest {
   }
 
   private void CheckMergeIdentical(string filename1, string filename2, string mergeFilename,
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCache) {
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCache) {
     int src1PageCount;
     global::DripSharp.PdfCarton.Drawing.Bitmap[] src1ImageTab; {
       global::DripSharp.PdfCarton.PdModel.PDDocument srcDoc1

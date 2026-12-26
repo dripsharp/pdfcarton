@@ -139,7 +139,7 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     internal override void RunTest(float num) {
       global::DripSharp.PdfCarton.Cos.COSFloat testFloat
         = new global::DripSharp.PdfCarton.Cos.COSFloat(num);
-      global::DripSharp.Testing.JavaAssertions.Equal(num, testFloat.FloatValue(), null);
+      global::DripSharp.Testing.JavaAssertions.Equal(num, testFloat.FloatValue, null);
     }
 
     private static readonly bool __UpstreamBeforeAll;
@@ -171,7 +171,7 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
       global::DripSharp.PdfCarton.Cos.COSFloat testFloat
         = new global::DripSharp.PdfCarton.Cos.COSFloat(num);
       global::DripSharp.Testing.JavaAssertions.Equal((int)(unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(num)))),
-        testFloat.IntValue(), null);
+        testFloat.IntValue, null);
     }
 
     private static readonly bool __UpstreamBeforeAll;
@@ -202,7 +202,7 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
       global::DripSharp.PdfCarton.Cos.COSFloat testFloat
         = new global::DripSharp.PdfCarton.Cos.COSFloat(num);
       global::DripSharp.Testing.JavaAssertions.Equal((long)(unchecked((long)(global::DripSharp.Runtime.JavaCompat.NumberLongValue(num)))),
-        testFloat.LongValue(), null);
+        testFloat.LongValue, null);
     }
 
     private static readonly bool __UpstreamBeforeAll;
@@ -238,7 +238,7 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
         global::DripSharp.PdfCarton.Cos.COSFloat cosFloat
           = new global::DripSharp.PdfCarton.Cos.COSFloat(num);
         cosFloat.Accept(this.visitor);
-        global::DripSharp.Testing.JavaAssertions.Equal(this.__outer.FloatToString(cosFloat.FloatValue()),
+        global::DripSharp.Testing.JavaAssertions.Equal(this.__outer.FloatToString(cosFloat.FloatValue),
           global::DripSharp.Runtime.JavaCompat.MemoryStreamToString(this.outStream,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ISO-8859-1")), null);
         this.__outer.TestByteArrays(global::DripSharp.Runtime.JavaCompat.StringGetBytes(this.__outer.FloatToString(num),
@@ -290,7 +290,7 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
         global::DripSharp.PdfCarton.Cos.COSFloat cosFloat
           = new global::DripSharp.PdfCarton.Cos.COSFloat(num);
         cosFloat.WritePDF(this.outStream);
-        string expected = this.__outer.FloatToString(cosFloat.FloatValue());
+        string expected = this.__outer.FloatToString(cosFloat.FloatValue);
         global::DripSharp.Testing.JavaAssertions.Equal(expected,
           global::DripSharp.Runtime.JavaCompat.MemoryStreamToString(this.outStream,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "ISO-8859-1")), null);
@@ -337,7 +337,7 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     global::DripSharp.PdfCarton.Cos.COSFloat cosFloat
       = new global::DripSharp.PdfCarton.Cos.COSFloat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "--16.33"));
-    global::DripSharp.Testing.JavaAssertions.Equal(-16.33F, cosFloat.FloatValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(-16.33F, cosFloat.FloatValue, null);
   }
 
   internal virtual void TestVerySmallValues() {
@@ -350,27 +350,27 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     global::DripSharp.PdfCarton.Cos.COSFloat cosFloat
       = new global::DripSharp.PdfCarton.Cos.COSFloat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString));
-    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, cosFloat.FloatValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, cosFloat.FloatValue, null);
     asString
       = global::DripSharp.Runtime.JavaCompat.JavaBigDecimalToPlainString(global::DripSharp.Runtime.JavaCompat.JavaBigDecimalParse(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString)));
     cosFloat
       = new global::DripSharp.PdfCarton.Cos.COSFloat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString));
-    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, cosFloat.FloatValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, cosFloat.FloatValue, null);
     smallValue *= unchecked(-1);
     asString = global::DripSharp.Runtime.JavaCompat.StringValueOf(smallValue);
     cosFloat
       = new global::DripSharp.PdfCarton.Cos.COSFloat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString));
-    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, cosFloat.FloatValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, cosFloat.FloatValue, null);
     asString
       = global::DripSharp.Runtime.JavaCompat.JavaBigDecimalToPlainString(global::DripSharp.Runtime.JavaCompat.JavaBigDecimalParse(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString)));
     cosFloat
       = new global::DripSharp.PdfCarton.Cos.COSFloat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString));
-    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, cosFloat.FloatValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0.0F, cosFloat.FloatValue, null);
   }
 
   internal virtual void TestVeryLargeValues() {
@@ -383,27 +383,27 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     global::DripSharp.PdfCarton.Cos.COSFloat cosFloat
       = new global::DripSharp.PdfCarton.Cos.COSFloat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString));
-    global::DripSharp.Testing.JavaAssertions.Equal(float.MaxValue, cosFloat.FloatValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(float.MaxValue, cosFloat.FloatValue, null);
     asString
       = global::DripSharp.Runtime.JavaCompat.JavaBigDecimalToPlainString(global::DripSharp.Runtime.JavaCompat.JavaBigDecimalParse(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString)));
     cosFloat
       = new global::DripSharp.PdfCarton.Cos.COSFloat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString));
-    global::DripSharp.Testing.JavaAssertions.Equal(float.MaxValue, cosFloat.FloatValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(float.MaxValue, cosFloat.FloatValue, null);
     largeValue *= unchecked(-1);
     asString = global::DripSharp.Runtime.JavaCompat.StringValueOf(largeValue);
     cosFloat
       = new global::DripSharp.PdfCarton.Cos.COSFloat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString));
-    global::DripSharp.Testing.JavaAssertions.Equal(-(float.MaxValue), cosFloat.FloatValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(-(float.MaxValue), cosFloat.FloatValue, null);
     asString
       = global::DripSharp.Runtime.JavaCompat.JavaBigDecimalToPlainString(global::DripSharp.Runtime.JavaCompat.JavaBigDecimalParse(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString)));
     cosFloat
       = new global::DripSharp.PdfCarton.Cos.COSFloat(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       asString));
-    global::DripSharp.Testing.JavaAssertions.Equal(-(float.MaxValue), cosFloat.FloatValue(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(-(float.MaxValue), cosFloat.FloatValue, null);
   }
 
   internal virtual void TestMisplacedNegative() {
@@ -445,9 +445,9 @@ public class TestCOSFloat : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
     float largeValue = 32768.0F;
     float largeNegativeValue = -32768.0F;
     global::DripSharp.Testing.JavaAssertions.Equal(largeValue,
-      new global::DripSharp.PdfCarton.Cos.COSFloat(largeValue).FloatValue(), null);
+      new global::DripSharp.PdfCarton.Cos.COSFloat(largeValue).FloatValue, null);
     global::DripSharp.Testing.JavaAssertions.Equal(largeNegativeValue,
-      new global::DripSharp.PdfCarton.Cos.COSFloat(largeNegativeValue).FloatValue(), null);
+      new global::DripSharp.PdfCarton.Cos.COSFloat(largeNegativeValue).FloatValue, null);
   }
 
   private string FloatToString(float value) {

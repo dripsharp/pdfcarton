@@ -28,7 +28,7 @@ public class SetTextLeading
     }
     global::DripSharp.PdfCarton.Cos.COSNumber leading
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-    this.Context.GraphicsState.TextState.Leading = leading.FloatValue();
+    this.Context.GraphicsState.TextState.Leading = leading.FloatValue;
   }
 
   public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextLeading;

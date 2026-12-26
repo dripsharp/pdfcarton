@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.IO;
 public sealed class IOUtils {
   private static readonly global::Microsoft.Extensions.Logging.ILogger LOG;
 
-  private static readonly global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCache;
+  private static readonly global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCache;
 
   private static readonly global::System.Collections.Generic.ISet<global::DripSharp.Runtime.JavaUnixFileMode> POSIX_DIR_PERMS;
 
@@ -28,8 +28,8 @@ public sealed class IOUtils {
   static IOUtils() {
     LOG = global::DripSharp.Runtime.PdfCartonLogger.For(typeof(IOUtils));
     streamCache
-      = new global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.__StreamCacheCreateFunctionFunctionalAdapter(()
-      => new global::DripSharp.PdfCarton.IO.RandomAccessStreamCacheImpl());
+      = ()
+      => new global::DripSharp.PdfCarton.IO.RandomAccessStreamCacheImpl();
     POSIX_DIR_PERMS = global::DripSharp.Runtime.JavaCompat.fromString("rwx------");
     POSIX_FILE_PERMS = global::DripSharp.Runtime.JavaCompat.fromString("rw-------");
     POSIX_DIR_PERMISSIONS
@@ -122,11 +122,11 @@ public sealed class IOUtils {
     }
   }
 
-  public static global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction CreateMemoryOnlyStreamCache() {
+  public static global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction CreateMemoryOnlyStreamCache() {
     return global::DripSharp.PdfCarton.IO.IOUtils.streamCache;
   }
 
-  public static global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction CreateTempFileOnlyStreamCache() {
+  public static global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction CreateTempFileOnlyStreamCache() {
     return global::DripSharp.PdfCarton.IO.MemoryUsageSetting.SetupTempFileOnly().StreamCache;
   }
 

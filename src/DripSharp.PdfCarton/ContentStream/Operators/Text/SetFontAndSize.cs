@@ -35,7 +35,7 @@ public class SetFontAndSize
     }
     global::DripSharp.PdfCarton.Cos.COSName fontName
       = (global::DripSharp.PdfCarton.Cos.COSName)(base0!);
-    float fontSize = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base1!)).FloatValue();
+    float fontSize = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base1!)).FloatValue;
     global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     global::DripSharp.PdfCarton.PdModel.Graphics.State.PDTextState textState
       = context.GraphicsState.TextState;

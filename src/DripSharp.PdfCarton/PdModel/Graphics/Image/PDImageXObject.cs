@@ -251,7 +251,7 @@ global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImage {
       == global::DripSharp.PdfCarton.Util.FileTypes.FileType.Gif)) || (fileType
       == global::DripSharp.PdfCarton.Util.FileTypes.FileType.Png))) {
       if ((customFactory != default!)) {
-        return customFactory.CreateFromByteArray(document, byteArray);
+        return customFactory(document, byteArray);
       }
       global::System.IO.MemoryStream bais
         = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(byteArray);

@@ -112,7 +112,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     if ((kids == default!)) {
       yield break;
     }
-    int size = kids.Size();
+    int size = kids.Count;
     for (int i = 0; (i < size); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase @base = kids.GetObject(i);
       if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
@@ -386,7 +386,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     global::DripSharp.PdfCarton.Cos.COSArray kids
       = parentDict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
     bool found = false;
-    for (int i = 0; (i < kids.Size()); ++i) {
+    for (int i = 0; (i < kids.Count); ++i) {
       global::DripSharp.PdfCarton.Cos.COSDictionary pageDict
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(kids.GetObject(i)!);
       if ((pageDict == nextPage.COSObject)) {
@@ -411,7 +411,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     global::DripSharp.PdfCarton.Cos.COSArray kids
       = parentDict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
     bool found = false;
-    for (int i = 0; (i < kids.Size()); ++i) {
+    for (int i = 0; (i < kids.Count); ++i) {
       global::DripSharp.PdfCarton.Cos.COSDictionary pageDict
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(kids.GetObject(i)!);
       if ((pageDict == prevPage.COSObject)) {

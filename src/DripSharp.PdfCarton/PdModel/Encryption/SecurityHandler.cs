@@ -447,7 +447,7 @@ public abstract class SecurityHandler<TPOLICY> : ISecurityHandler where TPOLICY
 
   private global::DripSharp.PdfCarton.Cos.COSBase DecryptArray(global::DripSharp.PdfCarton.Cos.COSArray array,
     long objNum, long genNum) {
-    for (int i = 0; (i < array.Size()); i++) {
+    for (int i = 0; (i < array.Count); i++) {
       array.Set(i, this.Decrypt(array.Get(i), objNum, genNum));
     }
     return array;

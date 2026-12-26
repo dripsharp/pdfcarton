@@ -38,7 +38,7 @@ public class PDRange : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable 
       global::DripSharp.PdfCarton.Cos.COSNumber min
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.rangeArray.GetObject(unchecked((this.startingIndex
         * 2)))!);
-      return min.FloatValue();
+      return min.FloatValue;
     }
     set => this.rangeArray.Set(unchecked((this.startingIndex * 2)),
         new global::DripSharp.PdfCarton.Cos.COSFloat(value));
@@ -49,7 +49,7 @@ public class PDRange : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable 
       global::DripSharp.PdfCarton.Cos.COSNumber max
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.rangeArray.GetObject(unchecked((unchecked((this.startingIndex
         * 2)) + 1)))!);
-      return max.FloatValue();
+      return max.FloatValue;
     }
     set => this.rangeArray.Set(unchecked((unchecked((this.startingIndex * 2)) + 1)),
         new global::DripSharp.PdfCarton.Cos.COSFloat(value));

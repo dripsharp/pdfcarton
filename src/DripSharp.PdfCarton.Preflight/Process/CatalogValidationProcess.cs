@@ -91,7 +91,7 @@ public class CatalogValidationProcess
     if ((outputIntents == default!)) {
       return;
     }
-    for (int i = 0; (i < outputIntents.Size()); ++i) {
+    for (int i = 0; (i < outputIntents.Count); ++i) {
       global::DripSharp.PdfCarton.Cos.COSDictionary outputIntentDict
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(outputIntents.GetObject(i)!);
       if ((outputIntentDict == default!)) {

@@ -64,10 +64,10 @@ public sealed class PublicKeySecurityHandler
       if ((array == default!)) {
         throw new global::System.IO.IOException("/Recipients entry is missing in encryption dictionary");
       }
-      byte[][] recipientFieldsBytes = new byte[array.Size()][];
+      byte[][] recipientFieldsBytes = new byte[array.Count][];
       int recipientFieldsLength = 0;
       global::System.Text.StringBuilder extraInfo = new global::System.Text.StringBuilder();
-      for (int i = 0; (i < array.Size()); i++) {
+      for (int i = 0; (i < array.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSString recipientFieldString
           = (global::DripSharp.PdfCarton.Cos.COSString)(array.GetObject(i)!);
         byte[] recipientBytes = recipientFieldString.GetBytes();
@@ -103,7 +103,7 @@ public sealed class PublicKeySecurityHandler
       }
       if ((!foundRecipient || (envelopedData! == default!))) {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The certificate matches none of ",
-          array.Size()), " recipient entries"), extraInfo.ToString()));
+          array.Count), " recipient entries"), extraInfo.ToString()));
       }
       if ((envelopedData!.Length != 24)) {
         throw new global::System.IO.IOException("The enveloped data does not contain 24 bytes");

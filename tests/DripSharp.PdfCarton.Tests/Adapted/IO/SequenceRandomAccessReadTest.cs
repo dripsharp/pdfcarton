@@ -25,7 +25,7 @@ public class SequenceRandomAccessReadTest {
           => sequenceRandomAccessRead.CreateView((long)(0), (long)(10)), null);
         int overallLength = unchecked((input1.Length + input2.Length));
         global::DripSharp.Testing.JavaAssertions.Equal((long)(overallLength),
-          sequenceRandomAccessRead.Length(), null);
+          sequenceRandomAccessRead.Length, null);
         byte[] bytesRead = new byte[overallLength];
         global::DripSharp.Testing.JavaAssertions.Equal(overallLength,
           ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(sequenceRandomAccessRead)).Read(bytesRead),
@@ -249,7 +249,7 @@ public class SequenceRandomAccessReadTest {
         = new global::DripSharp.PdfCarton.IO.SequenceRandomAccessRead(inputList);
       global::System.Exception __dripsharpPrimary_216_39_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal(sequenceRandomAccessRead.Length(),
+        global::DripSharp.Testing.JavaAssertions.Equal(sequenceRandomAccessRead.Length,
           (long)(unchecked((input1.Length + input2.Length))), null);
         byte[] bytesRead = new byte[10];
         sequenceRandomAccessRead.Seek((long)(15));
@@ -326,7 +326,7 @@ public class SequenceRandomAccessReadTest {
           global::DripSharp.Testing.JavaAssertions.Equal(0, rc, null);
           byte[] result = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(rais);
           global::DripSharp.Testing.JavaAssertions.Equal(19241, result.Length, null);
-          global::DripSharp.Testing.JavaAssertions.Equal(srar.Length(), (long)(result.Length),
+          global::DripSharp.Testing.JavaAssertions.Equal(srar.Length, (long)(result.Length),
             null);
         } catch (global::System.Exception __dripsharpCaught_267_38_0) {
           __dripsharpPrimary_267_38_0 = __dripsharpCaught_267_38_0;

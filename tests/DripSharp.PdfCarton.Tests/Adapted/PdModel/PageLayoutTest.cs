@@ -11,7 +11,7 @@ public class PageLayoutTest {
     global::System.Collections.Generic.ISet<string> stringSet
       = new global::System.Collections.Generic.HashSet<string>();
     foreach (global::DripSharp.PdfCarton.PdModel.PageLayout pl in global::DripSharp.PdfCarton.PdModel.PageLayout.Values()) {
-      string s = pl.StringValue();
+      string s = pl.StringValue;
       stringSet.Add(s);
       pageLayoutSet.Add(global::DripSharp.PdfCarton.PdModel.PageLayout.FromString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         s)));

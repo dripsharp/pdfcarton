@@ -80,7 +80,7 @@ public sealed class FieldUtils {
             if ((entry is global::DripSharp.PdfCarton.Cos.COSArray)) {
               global::DripSharp.PdfCarton.Cos.COSArray cosArray
                 = (global::DripSharp.PdfCarton.Cos.COSArray)(entry!);
-              if (((cosArray.Size() >= unchecked((pairIdx + 1)))
+              if (((cosArray.Count >= unchecked((pairIdx + 1)))
                 && (cosArray.Get(pairIdx) is global::DripSharp.PdfCarton.Cos.COSString))) {
                 global::DripSharp.Runtime.JavaCompat.Add(entryList,
                   ((global::DripSharp.PdfCarton.Cos.COSString)(cosArray.Get(pairIdx)!)).String);

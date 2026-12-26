@@ -27,7 +27,7 @@ public class SetLineWidth : global::DripSharp.PdfCarton.ContentStream.Operators.
     global::DripSharp.PdfCarton.Cos.COSNumber width
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
       0)!);
-    this.Context.GraphicsState.LineWidth = width.FloatValue();
+    this.Context.GraphicsState.LineWidth = width.FloatValue;
   }
 
   public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetLineWidth;

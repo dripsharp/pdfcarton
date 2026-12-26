@@ -167,7 +167,7 @@ public class AcroFormOrphanWidgetsProcessor
               field.FullyQualifiedName)));
           }
           global::DripSharp.PdfCarton.PdModel.Font.FontMapper mapper
-            = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance();
+            = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance;
           global::DripSharp.PdfCarton.PdModel.Font.FontMapping<global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont> fontMapping
             = mapper.GetTrueTypeFont(fontName.Value,
             (global::DripSharp.PdfCarton.PdModel.Font.PDFontDescriptor)default!);

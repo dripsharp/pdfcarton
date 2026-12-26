@@ -298,7 +298,7 @@ internal static class Program
                 pfb.Lengths[2],
                 pfb.Segment1.Length,
                 pfb.Segment2.Length,
-                pfb.Size()));
+                pfb.Count));
 
         Type1Font openSansFont;
         using (var input = File.OpenRead(openSans))
@@ -585,7 +585,7 @@ internal static class Program
         var names = new List<string>();
         using var collection = new TrueTypeCollection(
             new MemoryStream(collectionBytes, writable: false));
-        collection.ProcessAllFonts(new FontNameProcessor(names));
+        collection.ProcessAllFonts(font => names.Add(font.Name));
         var selected = collection.GetFontByName("JosefinSans-Italic")
             ?? throw new InvalidOperationException(
                 "TTC name lookup failed after observing: " + string.Join(",", names));
@@ -780,7 +780,7 @@ internal static class Program
             using (var collection = new TrueTypeCollection(
                 new MemoryStream(collectionBytes, writable: false)))
             {
-                collection.ProcessAllFonts(new FontNameProcessor(collectionNames));
+                collection.ProcessAllFonts(font => collectionNames.Add(font.Name));
             }
             string ttfName;
             using (var ttf = new TTFParser().Parse(
@@ -798,7 +798,7 @@ internal static class Program
             int pfbSize;
             using (var input = File.OpenRead(Path.Combine(fonts, "OpenSans-Regular.pfb")))
             {
-                pfbSize = new PfbParser(input).Size();
+                pfbSize = new PfbParser(input).Count;
             }
             Observe(
                 "discovery",
@@ -1003,12 +1003,6 @@ internal static class Program
         data[offset + 1] = unchecked((byte)(value >> 16));
         data[offset + 2] = unchecked((byte)(value >> 8));
         data[offset + 3] = unchecked((byte)value);
-    }
-
-    private sealed class FontNameProcessor(List<string> names) :
-        TrueTypeCollection.TrueTypeFontProcessor
-    {
-        public void Process(TrueTypeFont font) => names.Add(font.Name);
     }
 
     private static void ObserveFailures(string afmDirectory)

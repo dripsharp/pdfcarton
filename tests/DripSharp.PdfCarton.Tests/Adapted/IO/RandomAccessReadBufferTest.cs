@@ -270,7 +270,7 @@ public class RandomAccessReadBufferTest {
           = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(@is);
         global::System.Exception __dripsharpPrimary_211_37_0 = null!;
         try {
-          global::DripSharp.Testing.JavaAssertions.Equal((long)(34060), randomAccessSource.Length(),
+          global::DripSharp.Testing.JavaAssertions.Equal((long)(34060), randomAccessSource.Length,
             null);
         } catch (global::System.Exception __dripsharpCaught_211_37_0) {
           __dripsharpPrimary_211_37_0 = __dripsharpCaught_211_37_0;

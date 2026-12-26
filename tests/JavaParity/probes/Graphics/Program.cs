@@ -195,7 +195,7 @@ internal static class Program
         modes.Add(COSName.Screen);
         var selected = BlendMode.GetInstance(modes);
         var hueResult = new float[3];
-        BlendMode.Hue.BlendFunction.Blend(
+        BlendMode.Hue.BlendFunction(
             new[] { 0.2f, 0.7f, 0.4f },
             new[] { 0.8f, 0.3f, 0.6f },
             hueResult);
@@ -204,7 +204,7 @@ internal static class Program
             "selection-and-functions",
             multiply.COSName.Value,
             multiply.IsSeparableBlendMode,
-            multiply.BlendChannelFunction.BlendChannel(0.25f, 0.8f),
+            multiply.BlendChannelFunction(0.25f, 0.8f),
             selected.COSName.Value,
             BlendMode.GetInstance(COSName.GetPDFName("NoSuchMode"))
                 .COSName.Value,
@@ -241,7 +241,7 @@ internal static class Program
             state.MiterLimit,
             Numbers(state.LineDashPattern.DashArray),
             state.LineDashPattern.Phase,
-            state.RenderingIntent.StringValue(),
+            state.RenderingIntent.StringValue,
             state.IsOverprint,
             state.IsNonStrokingOverprint,
             state.OverprintMode,
@@ -525,7 +525,7 @@ internal static class Program
     private static string Bools(COSArray values)
     {
         var result = new List<string>();
-        for (var index = 0; index < values.Size(); index++)
+        for (var index = 0; index < values.Count; index++)
             result.Add(
                 Value(((COSBoolean)values.GetObject(index)!).Value));
         return string.Join(",", result);
@@ -555,7 +555,7 @@ internal static class Program
                 Number(text.HorizontalScaling),
                 Number(text.Leading),
                 Number(text.FontSize),
-                text.RenderingMode.IntValue(),
+                text.RenderingMode.IntValue,
                 Number(text.Rise),
                 Value(text.KnockoutFlag)),
             "tm=" + Matrix(state.TextMatrix),

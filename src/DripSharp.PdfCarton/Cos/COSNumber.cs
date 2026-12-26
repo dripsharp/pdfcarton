@@ -9,11 +9,11 @@
 namespace DripSharp.PdfCarton.Cos;
 
 public abstract class COSNumber : global::DripSharp.PdfCarton.Cos.COSBase {
-  public abstract float FloatValue();
+  public abstract float FloatValue { get; }
 
-  public abstract int IntValue();
+  public abstract int IntValue { get; }
 
-  public abstract long LongValue();
+  public abstract long LongValue { get; }
 
   public static global::DripSharp.PdfCarton.Cos.COSNumber Get(string number) {
     if ((number.Length == 1)) {

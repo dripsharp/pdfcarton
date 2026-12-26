@@ -36,7 +36,7 @@ public class PDOptionalContentMembershipDictionary
           = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList>();
         global::DripSharp.PdfCarton.Cos.COSArray ar
           = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
-        for (int i = 0; (i < ar.Size()); ++i) {
+        for (int i = 0; (i < ar.Count); ++i) {
           global::DripSharp.PdfCarton.Cos.COSBase elem = ar.GetObject(i);
           if ((elem is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
             global::DripSharp.Runtime.JavaCompat.Add(list,

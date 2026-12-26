@@ -100,7 +100,7 @@ public sealed class PDAppearanceContentStream
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDBorderStyleDictionary.StyleDashed))) {
       this.SetLineDashPattern(bs.DashStyle.DashArray, (float)(0));
     } else {
-      if (((bs == default!) && (border.Size() > 3))) {
+      if (((bs == default!) && (border.Count > 3))) {
         if ((border.GetObject(3) is global::DripSharp.PdfCarton.Cos.COSArray)) {
           this.SetLineDashPattern(((global::DripSharp.PdfCarton.Cos.COSArray)(border.GetObject(3)!)).ToFloatArray(),
             (float)(0));

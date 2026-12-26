@@ -79,7 +79,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
       this.FontStack.Pop();
       global::DripSharp.Runtime.JavaCompat.DequePush(this.FontStack, font);
     }
-    if (font.WillBeSubset()) {
+    if (font.WillBeSubset) {
       if ((this.Document != default!)) {
         this.Document.FontsToSubset.Add(font);
       } else {
@@ -158,7 +158,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
         global::System.Collections.Generic.ISet<int> glyphIds
           = new global::System.Collections.Generic.HashSet<int>();
         encodedText = this.EncodeForGsub(gsubWorker, glyphIds, type0Font, text);
-        if (type0Font.WillBeSubset()) {
+        if (type0Font.WillBeSubset) {
           type0Font.AddGlyphsToSubset(glyphIds);
         }
       }
@@ -166,7 +166,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     if ((encodedText! == default!)) {
       encodedText = font.Encode(text);
     }
-    if (font.WillBeSubset()) {
+    if (font.WillBeSubset) {
       int offset = 0;
       while ((offset < text.Length)) {
         int codePoint = global::DripSharp.Runtime.JavaCompat.CodePointAt(text, offset);
@@ -263,11 +263,11 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     sb.Append('/');
     sb.Append(inlineImage.ColorSpace.Name);
     global::DripSharp.PdfCarton.Cos.COSArray decodeArray = inlineImage.Decode;
-    if (((decodeArray != default!) && (decodeArray.Size() > 0))) {
+    if (((decodeArray != default!) && (decodeArray.Count > 0))) {
       sb.Append("\n /D ");
       sb.Append('[');
       foreach (global::DripSharp.PdfCarton.Cos.COSBase @base in decodeArray) {
-        sb.Append(((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).IntValue());
+        sb.Append(((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).IntValue);
         sb.Append(' ');
       }
       sb.Append(']');
@@ -704,7 +704,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
     global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList propertyList) {
     this.WriteOperand(tag);
     global::DripSharp.PdfCarton.Cos.COSDictionary dict = propertyList.COSObject;
-    if (((dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid) > unchecked(-1)) && (dict.Size()
+    if (((dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid) > unchecked(-1)) && (dict.Count
       == 1))) {
       this.Write(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("<</MCID ",
         dict.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Mcid)), ">> "));
@@ -849,7 +849,7 @@ public abstract class PDAbstractContentStream : global::System.IDisposable {
   }
 
   public virtual void SetRenderingMode(global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode rm) {
-    this.WriteOperand(rm.IntValue());
+    this.WriteOperand(rm.IntValue);
     this.WriteOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextRenderingmode);
   }
 

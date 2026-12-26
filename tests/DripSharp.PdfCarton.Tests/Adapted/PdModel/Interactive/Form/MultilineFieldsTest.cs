@@ -198,7 +198,7 @@ public class MultilineFieldsTest {
         "Helv"))) {
         token = parser.ParseNextToken();
         if (((token != default!) && (token is global::DripSharp.PdfCarton.Cos.COSNumber))) {
-          return ((global::DripSharp.PdfCarton.Cos.COSNumber)(token!)).FloatValue();
+          return ((global::DripSharp.PdfCarton.Cos.COSNumber)(token!)).FloatValue;
         }
       }
       token = parser.ParseNextToken();

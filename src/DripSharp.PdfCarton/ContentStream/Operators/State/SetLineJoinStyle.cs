@@ -27,7 +27,7 @@ public class SetLineJoinStyle
     }
     int lineJoinStyle
       = ((global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
-      0)!)).IntValue();
+      0)!)).IntValue;
     this.Context.GraphicsState.LineJoin = lineJoinStyle;
   }
 

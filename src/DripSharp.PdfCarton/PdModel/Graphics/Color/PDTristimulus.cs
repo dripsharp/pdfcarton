@@ -32,17 +32,17 @@ public sealed class PDTristimulus : global::DripSharp.PdfCarton.PdModel.Common.C
   public global::DripSharp.PdfCarton.Cos.COSBase COSObject => this.values;
 
   public float X {
-    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(0)!)).FloatValue();
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(0)!)).FloatValue;
     set => this.values.Set(0, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
   public float Y {
-    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(1)!)).FloatValue();
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(1)!)).FloatValue;
     set => this.values.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
   public float Z {
-    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(2)!)).FloatValue();
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(2)!)).FloatValue;
     set => this.values.Set(2, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 }

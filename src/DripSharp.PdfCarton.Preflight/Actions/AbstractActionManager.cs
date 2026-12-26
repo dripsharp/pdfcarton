@@ -43,9 +43,11 @@ public abstract class AbstractActionManager {
     return true;
   }
 
-  public virtual bool Valid() {
-    global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-    return this.Valid(false);
+  public virtual bool IsValid {
+    get {
+      global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+      return this.Valid(false);
+    }
   }
 
   public virtual bool Valid(bool additionalActionAuth) {

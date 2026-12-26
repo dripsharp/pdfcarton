@@ -38,8 +38,8 @@ public class FDFTemplate : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
         = this.template.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Fields);
       if ((array != default!)) {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> fields
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(array.Size());
-        for (int i = 0; (i < array.Size()); i++) {
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(array.Count);
+        for (int i = 0; (i < array.Count); i++) {
           global::DripSharp.Runtime.JavaCompat.Add(fields,
             new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField((global::DripSharp.PdfCarton.Cos.COSDictionary)(array.GetObject(i)!)));
         }

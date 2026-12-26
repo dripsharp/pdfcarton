@@ -176,7 +176,7 @@ public class PDEncryption : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     get {
       global::DripSharp.PdfCarton.Cos.COSArray array
         = (global::DripSharp.PdfCarton.Cos.COSArray)(this.dictionary.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Recipients)!);
-      return array.Size();
+      return array.Count;
     }
   }
 

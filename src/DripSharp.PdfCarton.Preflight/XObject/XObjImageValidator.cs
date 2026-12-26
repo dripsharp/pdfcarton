@@ -79,7 +79,7 @@ public class XObjImageValidator
           "ImageMask entry is true, ColorSpace and Mask are forbidden."));
       }
       if (((bitsPerComp is global::DripSharp.PdfCarton.Cos.COSInteger)
-        && (((global::DripSharp.PdfCarton.Cos.COSInteger)(bitsPerComp!)).IntValue() != 1))) {
+        && (((global::DripSharp.PdfCarton.Cos.COSInteger)(bitsPerComp!)).IntValue != 1))) {
         base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicUnexpectedValueForKey,
           "ImageMask entry is true, BitsPerComponent must be absent or 1."));
       }

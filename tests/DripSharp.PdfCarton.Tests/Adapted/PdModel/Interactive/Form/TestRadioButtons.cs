@@ -94,7 +94,7 @@ public class TestRadioButtons {
           = (global::DripSharp.PdfCarton.Cos.COSArray)(radioButton.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt)!);
         global::DripSharp.Testing.JavaAssertions.NotNull(radioButton.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
           null);
-        global::DripSharp.Testing.JavaAssertions.Equal(2, optItem.Size(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(2, optItem.Count, null);
         global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ListGet(options,
           0), optItem.GetString(0), null);
         global::System.Collections.Generic.IList<string> retrievedOptions

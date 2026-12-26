@@ -98,8 +98,8 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
         = this.field.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
       if ((kids != default!)) {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> actuals
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(kids.Size());
-        for (int i = 0; (i < kids.Size()); i++) {
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(kids.Count);
+        for (int i = 0; (i < kids.Count); i++) {
           global::DripSharp.Runtime.JavaCompat.Add(actuals,
             new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField((global::DripSharp.PdfCarton.Cos.COSDictionary)(kids.GetObject(i)!)));
         }
@@ -195,7 +195,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
       global::DripSharp.PdfCarton.Cos.COSNumber ff
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ff)!);
       if ((ff != default!)) {
-        retval = ff.IntValue();
+        retval = ff.IntValue;
       }
       return retval!;
     }
@@ -218,7 +218,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
     global::DripSharp.PdfCarton.Cos.COSNumber ff
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.SetFf)!);
     if ((ff != default!)) {
-      retval = ff.IntValue();
+      retval = ff.IntValue;
     }
     return retval!;
   }
@@ -242,7 +242,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
       global::DripSharp.PdfCarton.Cos.COSNumber ff
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.ClrFf)!);
       if ((ff != default!)) {
-        retval = ff.IntValue();
+        retval = ff.IntValue;
       }
       return retval!;
     }
@@ -266,7 +266,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
       global::DripSharp.PdfCarton.Cos.COSNumber f
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.F)!);
       if ((f != default!)) {
-        retval = f.IntValue();
+        retval = f.IntValue;
       }
       return retval!;
     }
@@ -289,7 +289,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
     global::DripSharp.PdfCarton.Cos.COSNumber ff
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.SetF)!);
     if ((ff != default!)) {
-      retval = ff.IntValue();
+      retval = ff.IntValue;
     }
     return retval!;
   }
@@ -313,7 +313,7 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
       global::DripSharp.PdfCarton.Cos.COSNumber ff
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.field.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.ClrF)!);
       if ((ff != default!)) {
-        retval = ff.IntValue();
+        retval = ff.IntValue;
       }
       return retval!;
     }
@@ -369,8 +369,8 @@ public class FDFField : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
         = this.field.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Opt);
       if ((array != default!)) {
         global::System.Collections.Generic.IList<object> objects
-          = new global::System.Collections.Generic.List<object>(array.Size());
-        for (int i = 0; (i < array.Size()); i++) {
+          = new global::System.Collections.Generic.List<object>(array.Count);
+        for (int i = 0; (i < array.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSBase next = array.GetObject(i);
           if ((next is global::DripSharp.PdfCarton.Cos.COSString)) {
             global::DripSharp.Runtime.JavaCompat.Add(objects,

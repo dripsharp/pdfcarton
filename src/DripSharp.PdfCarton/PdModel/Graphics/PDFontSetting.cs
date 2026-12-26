@@ -40,7 +40,7 @@ public class PDFontSetting : global::DripSharp.PdfCarton.PdModel.Common.COSObjec
     get {
       global::DripSharp.PdfCarton.Cos.COSNumber size
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.fontSetting.Get(1)!);
-      return size.FloatValue();
+      return size.FloatValue;
     }
     set => this.fontSetting.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }

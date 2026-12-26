@@ -73,7 +73,7 @@ public class TestFontEmbedding {
         global::DripSharp.Testing.JavaAssertions.Null(dw2, null);
         global::DripSharp.PdfCarton.Cos.COSArray w2
           = (global::DripSharp.PdfCarton.Cos.COSArray)(descFontDict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.W2)!);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, w2.Size(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(0, w2.Count, null);
       } catch (global::System.Exception __dripsharpCaught_116_25_0) {
         __dripsharpPrimary_116_25_0 = __dripsharpCaught_116_25_0;
         throw;
@@ -140,7 +140,7 @@ public class TestFontEmbedding {
         global::DripSharp.Testing.JavaAssertions.Null(dw2, null);
         global::DripSharp.PdfCarton.Cos.COSArray w2
           = (global::DripSharp.PdfCarton.Cos.COSArray)(descFontDict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.W2)!);
-        global::DripSharp.Testing.JavaAssertions.Equal(2, w2.Size(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal(2, w2.Count, null);
         global::DripSharp.Testing.JavaAssertions.Equal(12607, w2.GetInt(0), null);
         global::DripSharp.PdfCarton.Cos.COSArray metrics
           = (global::DripSharp.PdfCarton.Cos.COSArray)(w2.GetObject(1)!);

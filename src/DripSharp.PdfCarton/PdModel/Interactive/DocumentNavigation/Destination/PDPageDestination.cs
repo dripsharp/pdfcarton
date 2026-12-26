@@ -23,7 +23,7 @@ public abstract class PDPageDestination
   public virtual global::DripSharp.PdfCarton.PdModel.PDPage Page {
     get {
       global::DripSharp.PdfCarton.PdModel.PDPage retval = default!;
-      if ((this.Array.Size() > 0)) {
+      if ((this.Array.Count > 0)) {
         global::DripSharp.PdfCarton.Cos.COSBase page = this.Array.GetObject(0);
         if ((page is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
           retval
@@ -38,10 +38,10 @@ public abstract class PDPageDestination
   public virtual int PageNumber {
     get {
       int retval = unchecked(-1);
-      if ((this.Array.Size() > 0)) {
+      if ((this.Array.Count > 0)) {
         global::DripSharp.PdfCarton.Cos.COSBase page = this.Array.GetObject(0);
         if ((page is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-          retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(page!)).IntValue();
+          retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(page!)).IntValue;
         }
       }
       return retval;
@@ -51,10 +51,10 @@ public abstract class PDPageDestination
 
   public virtual int RetrievePageNumber() {
     int retval = unchecked(-1);
-    if ((this.Array.Size() > 0)) {
+    if ((this.Array.Count > 0)) {
       global::DripSharp.PdfCarton.Cos.COSBase page = this.Array.GetObject(0);
       if ((page is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-        retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(page!)).IntValue();
+        retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(page!)).IntValue;
       } else {
         if ((page is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
           return this.IndexOfPageTree((global::DripSharp.PdfCarton.Cos.COSDictionary)(page!));

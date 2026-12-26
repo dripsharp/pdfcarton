@@ -32,7 +32,7 @@ public class MergeAcroFormsTest {
     merger.AddSource(toBeMerged);
     merger.AddSource(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(toBeMerged)));
-    merger.MergeDocuments((global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction)default!);
+    merger.MergeDocuments((global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction)default!);
     merger.AcroFormMergeMode = global::DripSharp.PdfCarton.MultiPdf.AcroFormMergeMode.PdfboxLegacyMode;
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.MultiPdf.AcroFormMergeMode.PdfboxLegacyMode,
       merger.AcroFormMergeMode, null); {
@@ -136,7 +136,7 @@ public class MergeAcroFormsTest {
       global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(pdfOutput));
     merger.AddSource(f1);
     merger.AddSource(f2);
-    merger.MergeDocuments((global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction)default!);
+    merger.MergeDocuments((global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction)default!);
     {
       global::DripSharp.PdfCarton.PdModel.PDDocument mergedPDF
         = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfOutput);
@@ -183,7 +183,7 @@ public class MergeAcroFormsTest {
       global::DripSharp.Runtime.JavaCompat.FileGetAbsolutePath(pdfOutput));
     merger.AddSource(file1);
     merger.AddSource(file2);
-    merger.MergeDocuments((global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction)default!);
+    merger.MergeDocuments((global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction)default!);
     {
       global::DripSharp.PdfCarton.PdModel.PDDocument mergedPDF
         = global::DripSharp.PdfCarton.Loader.LoadPDF(pdfOutput);

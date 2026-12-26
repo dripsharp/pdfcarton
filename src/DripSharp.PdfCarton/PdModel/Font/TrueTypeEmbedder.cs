@@ -246,9 +246,7 @@ internal abstract class TrueTypeEmbedder : global::DripSharp.PdfCarton.PdModel.F
     this.Ttf.Dispose();
   }
 
-  public virtual bool NeedsSubset() {
-    return this.embedSubset;
-  }
+  public virtual bool NeedsSubset => this.embedSubset;
 
   protected internal abstract void BuildSubset(global::System.IO.Stream ttfSubset, string tag,
     global::System.Collections.Generic.IDictionary<int, int> gidToCid);

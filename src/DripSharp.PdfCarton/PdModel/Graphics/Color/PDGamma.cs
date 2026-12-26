@@ -27,17 +27,17 @@ public sealed class PDGamma : global::DripSharp.PdfCarton.PdModel.Common.COSObje
   public global::DripSharp.PdfCarton.Cos.COSArray COSArray => this.values;
 
   public float R {
-    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(0)!)).FloatValue();
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(0)!)).FloatValue;
     set => this.values.Set(0, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
   public float G {
-    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(1)!)).FloatValue();
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(1)!)).FloatValue;
     set => this.values.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
   public float B {
-    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(2)!)).FloatValue();
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.values.Get(2)!)).FloatValue;
     set => this.values.Set(2, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 }

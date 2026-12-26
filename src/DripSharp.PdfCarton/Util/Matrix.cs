@@ -34,17 +34,17 @@ public sealed class Matrix {
 
   private Matrix(global::DripSharp.PdfCarton.Cos.COSArray array) {
     this.m0
-      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(0)!)).FloatValue();
+      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(0)!)).FloatValue;
     this.m1
-      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(1)!)).FloatValue();
+      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(1)!)).FloatValue;
     this.m3
-      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(2)!)).FloatValue();
+      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(2)!)).FloatValue;
     this.m4
-      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(3)!)).FloatValue();
+      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(3)!)).FloatValue;
     this.m6
-      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(4)!)).FloatValue();
+      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(4)!)).FloatValue;
     this.m7
-      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(5)!)).FloatValue();
+      = ((global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(5)!)).FloatValue;
     this.m8 = 1;
   }
 
@@ -74,7 +74,7 @@ public sealed class Matrix {
     }
     global::DripSharp.PdfCarton.Cos.COSArray array
       = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
-    if ((array.Size() < 6)) {
+    if ((array.Count < 6)) {
       return new global::DripSharp.PdfCarton.Util.Matrix();
     }
     for (int i = 0; (i < 6); ++i) {

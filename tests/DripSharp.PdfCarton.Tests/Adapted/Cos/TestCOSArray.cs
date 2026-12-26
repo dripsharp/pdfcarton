@@ -8,7 +8,7 @@ public class TestCOSArray {
   internal virtual void TestCreate() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
-    global::DripSharp.Testing.JavaAssertions.Equal(0, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.ArgumentException>(()
       => new global::DripSharp.PdfCarton.Cos.COSArray((global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>)default!),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -16,7 +16,7 @@ public class TestCOSArray {
     cosArray
       = new global::DripSharp.PdfCarton.Cos.COSArray(global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.Cos.COSName>(global::DripSharp.PdfCarton.Cos.COSName.A,
       global::DripSharp.PdfCarton.Cos.COSName.B, global::DripSharp.PdfCarton.Cos.COSName.C));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.A,
       cosArray.Get(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.B,
@@ -30,7 +30,7 @@ public class TestCOSArray {
       = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSNames(global::DripSharp.Runtime.JavaCompat.AsList<string>(global::DripSharp.PdfCarton.Cos.COSName.A.Value,
       global::DripSharp.PdfCarton.Cos.COSName.B.Value,
       global::DripSharp.PdfCarton.Cos.COSName.C.Value));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.A,
       cosArray.Get(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.B,
@@ -53,7 +53,7 @@ public class TestCOSArray {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSStrings(global::DripSharp.Runtime.JavaCompat.AsList<string>("A",
       "B", "C"));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal("A", cosArray.GetString(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal("B", cosArray.GetString(1), null);
     global::DripSharp.Testing.JavaAssertions.Equal("C", cosArray.GetString(2), null);
@@ -73,7 +73,7 @@ public class TestCOSArray {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSIntegers(global::DripSharp.Runtime.JavaCompat.AsList<int>(1,
       2, 3));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(1, cosArray.GetInt(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(2, cosArray.GetInt(1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.GetInt(2), null);
@@ -94,7 +94,7 @@ public class TestCOSArray {
       = new global::DripSharp.PdfCarton.Cos.COSArray(global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.Cos.COSInteger?>(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(1)),
       (global::DripSharp.PdfCarton.Cos.COSInteger?)default!,
       global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(3))));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(1, cosArray.GetInt(0), null);
     global::DripSharp.Testing.JavaAssertions.Null(cosArray.Get(1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.GetInt(2), null);
@@ -117,7 +117,7 @@ public class TestCOSArray {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     cosArray.SetFloatArray(floatArrayStart);
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSFloat.One,
       cosArray.Get(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSFloat(0.1F),
@@ -153,7 +153,7 @@ public class TestCOSArray {
       = new global::DripSharp.PdfCarton.Cos.COSArray(global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.Cos.COSFloat?>(global::DripSharp.PdfCarton.Cos.COSFloat.One,
       (global::DripSharp.PdfCarton.Cos.COSFloat?)default!,
       new global::DripSharp.PdfCarton.Cos.COSFloat(0.02F)));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSFloat.One,
       cosArray.Get(0), null);
     global::DripSharp.Testing.JavaAssertions.Null(cosArray.Get(1), null);
@@ -183,7 +183,7 @@ public class TestCOSArray {
     cosArray.SetName(0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "A"));
     cosArray.SetName(1, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "B"));
     cosArray.SetName(2, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "C"));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal("A", cosArray.GetName(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal("B", cosArray.GetName(1), null);
     global::DripSharp.Testing.JavaAssertions.Equal("C", cosArray.GetName(2), null);
@@ -198,7 +198,7 @@ public class TestCOSArray {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
       cosArray.IndexOf(global::DripSharp.PdfCarton.Cos.COSName.D), null);
     cosArray.SetName(1, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "D"));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal("D", cosArray.GetName(1), null);
   }
 
@@ -209,7 +209,7 @@ public class TestCOSArray {
     cosArray.SetInt(0, 0);
     cosArray.SetInt(1, 1);
     cosArray.SetInt(2, 2);
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0, cosArray.GetInt(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(1, cosArray.GetInt(1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(2, cosArray.GetInt(2), null);
@@ -223,7 +223,7 @@ public class TestCOSArray {
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
       cosArray.IndexOf(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(3))), null);
     cosArray.SetInt(1, 3);
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.GetInt(1), null);
   }
 
@@ -234,7 +234,7 @@ public class TestCOSArray {
     cosArray.SetString(0, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Test1"));
     cosArray.SetString(1, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Test2"));
     cosArray.SetString(2, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Test3"));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Test1", cosArray.GetString(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Test2", cosArray.GetString(1), null);
     global::DripSharp.Testing.JavaAssertions.Equal("Test3", cosArray.GetString(2), null);
@@ -253,7 +253,7 @@ public class TestCOSArray {
       cosArray.IndexOf(new global::DripSharp.PdfCarton.Cos.COSString(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Test4"))), null);
     cosArray.SetString(1, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "Test4"));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal("Test4", cosArray.GetString(1), null);
   }
 
@@ -262,18 +262,18 @@ public class TestCOSArray {
       = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSIntegers(global::DripSharp.Runtime.JavaCompat.AsList<int>(1,
       2, 3, 4, 5, 6));
     cosArray.Clear();
-    global::DripSharp.Testing.JavaAssertions.Equal(0, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, cosArray.Count, null);
     cosArray
       = global::DripSharp.PdfCarton.Cos.COSArray.OfCOSIntegers(global::DripSharp.Runtime.JavaCompat.AsList<int>(1,
       2, 3, 4, 5, 6));
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(3)),
       cosArray.Remove(2), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(5, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(5, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(1, cosArray.GetInt(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(4, cosArray.GetInt(2), null);
     global::DripSharp.Testing.JavaAssertions.True(cosArray.RemoveObject(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(5))),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(4, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(4, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(1, cosArray.GetInt(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(4, cosArray.GetInt(2), null);
     global::DripSharp.Testing.JavaAssertions.Equal(6, cosArray.GetInt(3), null);
@@ -282,7 +282,7 @@ public class TestCOSArray {
       2, 3, 4, 5, 6));
     cosArray.RemoveAll(global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.Cos.COSBase>(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(3)),
       global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(4))));
-    global::DripSharp.Testing.JavaAssertions.Equal(4, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(4, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(2, cosArray.GetInt(1), null);
     global::DripSharp.Testing.JavaAssertions.Equal(5, cosArray.GetInt(2), null);
     cosArray
@@ -290,7 +290,7 @@ public class TestCOSArray {
       2, 3, 4, 5, 6));
     cosArray.RetainAll(global::DripSharp.Runtime.JavaCompat.AsList<global::DripSharp.PdfCarton.Cos.COSBase>(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(3)),
       global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(4))));
-    global::DripSharp.Testing.JavaAssertions.Equal(2, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, cosArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(3, cosArray.GetInt(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(4, cosArray.GetInt(1), null);
   }
@@ -298,13 +298,13 @@ public class TestCOSArray {
   internal virtual void TestGrowToSize() {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray
       = new global::DripSharp.PdfCarton.Cos.COSArray();
-    global::DripSharp.Testing.JavaAssertions.Equal(0, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(0, cosArray.Count, null);
     cosArray.GrowToSize(2);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, cosArray.Count, null);
     cosArray.GrowToSize(2, global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(0)));
-    global::DripSharp.Testing.JavaAssertions.Equal(2, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, cosArray.Count, null);
     cosArray.GrowToSize(4, global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(1)));
-    global::DripSharp.Testing.JavaAssertions.Equal(4, cosArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(4, cosArray.Count, null);
     global::System.Collections.Generic.IList<int?> cosNumberIntegerList
       = global::DripSharp.Runtime.JavaCompat.CastList<int?>(cosArray.ToCOSNumberIntegerList());
     global::DripSharp.Testing.JavaAssertions.Equal(4,

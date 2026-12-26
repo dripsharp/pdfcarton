@@ -82,13 +82,13 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
 
   public COSParser(global::DripSharp.PdfCarton.IO.RandomAccessRead source, string password,
     global::System.IO.Stream keyStore, string keyAlias) : this(source, password, keyStore, keyAlias,
-    (global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction)default!) {
+    (global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction)default!) {
 
   }
 
   public COSParser(global::DripSharp.PdfCarton.IO.RandomAccessRead source, string password,
     global::System.IO.Stream keyStore, string keyAlias,
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction)
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction)
   : base(source) {
     this.strmBuf = new byte[global::DripSharp.PdfCarton.PdfParser.COSParser.STRMBUFLEN];
     this.keyStoreInputStream = default!;
@@ -108,12 +108,12 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
 
     this.password = password;
     this.keyAlias = keyAlias;
-    this.FileLen = source.Length();
+    this.FileLen = source.Length;
     this.keyStoreInputStream = keyStore;
     this.Init(streamCacheCreateFunction);
   }
 
-  private void Init(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+  private void Init(global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     string eofLookupRangeStr
       = global::DripSharp.Runtime.JavaCompat.GetProperty(global::DripSharp.PdfCarton.PdfParser.COSParser.SyspropEoflookuprange);
     if ((eofLookupRangeStr != default!)) {
@@ -602,13 +602,13 @@ global::DripSharp.PdfCarton.Cos.ICOSParser {
     }
     long streamStartPosition = base.Source.Position;
     long streamLength;
-    if (((streamLengthObj != default!) && this.ValidateStreamLength(streamLengthObj.LongValue()))) {
-      streamLength = streamLengthObj.LongValue();
-      base.Source.Seek(unchecked((base.Source.Position + streamLengthObj.IntValue())));
+    if (((streamLengthObj != default!) && this.ValidateStreamLength(streamLengthObj.LongValue))) {
+      streamLength = streamLengthObj.LongValue;
+      base.Source.Seek(unchecked((base.Source.Position + streamLengthObj.IntValue)));
     } else {
       streamLength
         = this.ReadUntilEndStream(new global::DripSharp.PdfCarton.PdfParser.EndstreamFilterStream());
-      if (((streamLengthObj == default!) || (streamLengthObj.LongValue() != streamLength))) {
+      if (((streamLengthObj == default!) || (streamLengthObj.LongValue != streamLength))) {
         dic.SetLong(global::DripSharp.PdfCarton.Cos.COSName.Length, streamLength);
       }
     }

@@ -153,7 +153,7 @@ internal sealed class PDCIDFontType2Embedder
       this.BuildVerticalMetrics(cidFont);
     }
     if (((base.Ttf is global::DripSharp.PdfCarton.Fonts.Ttf.OpenTypeFont)
-      && !(this.NeedsSubset()))) {
+      && !(this.NeedsSubset))) {
       this.CheckForCidGidIdentity();
     }
     cidFont.SetItem(global::DripSharp.PdfCarton.Cos.COSName.CidToGidMap,

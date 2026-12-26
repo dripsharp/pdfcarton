@@ -28,7 +28,7 @@ public class SetLineMiterLimit
     global::DripSharp.PdfCarton.Cos.COSNumber miterLimit
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
       0)!);
-    this.Context.GraphicsState.MiterLimit = miterLimit.FloatValue();
+    this.Context.GraphicsState.MiterLimit = miterLimit.FloatValue;
   }
 
   public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetLineMiterlimit;

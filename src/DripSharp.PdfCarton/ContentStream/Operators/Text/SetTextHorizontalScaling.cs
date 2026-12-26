@@ -28,7 +28,7 @@ public class SetTextHorizontalScaling
     }
     global::DripSharp.PdfCarton.Cos.COSNumber scaling
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-    this.Context.GraphicsState.TextState.HorizontalScaling = scaling.FloatValue();
+    this.Context.GraphicsState.TextState.HorizontalScaling = scaling.FloatValue;
   }
 
   public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextHorizontalScaling;

@@ -8,21 +8,4 @@
 #nullable disable
 namespace DripSharp.PdfCarton.PdModel.Interactive.Annotations;
 
-public interface AnnotationFilter {
-  public bool Accept(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation);
-}
-
-public sealed class __AnnotationFilterFunctionalAdapter
-: global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AnnotationFilter {
-  private readonly global::System.Func<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation,
-    bool> implementation;
-
-  public __AnnotationFilterFunctionalAdapter(global::System.Func<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation,
-    bool> implementation) {
-    this.implementation = implementation;
-  }
-
-  public bool Accept(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation) {
-    return this.implementation(annotation);
-  }
-}
+public delegate bool AnnotationFilter(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annotation);

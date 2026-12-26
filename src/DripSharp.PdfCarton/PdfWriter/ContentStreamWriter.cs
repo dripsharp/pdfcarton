@@ -130,7 +130,7 @@ public class ContentStreamWriter {
                   = (global::DripSharp.PdfCarton.Cos.COSArray)(o!);
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,
                   global::DripSharp.PdfCarton.PdfWriter.COSWriter.ArrayOpen);
-                for (int i = 0; (i < array.Size()); i++) {
+                for (int i = 0; (i < array.Count); i++) {
                   this.WriteObject(array.Get(i));
                 }
                 global::DripSharp.Runtime.JavaCompat.OutputStreamWrite(this.output,

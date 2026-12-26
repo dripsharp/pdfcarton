@@ -41,7 +41,7 @@ public class DataInputTest {
     global::DripSharp.Testing.JavaAssertions.Equal(6, (int)((sbyte)(dataInput.ReadByte())), null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-7), (int)((sbyte)(dataInput.ReadByte())),
       null);
-    dataInput.Position = unchecked((dataInput.Length() - 1));
+    dataInput.Position = unchecked((dataInput.Length - 1));
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-9), (int)((sbyte)(dataInput.ReadByte())),
       null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
@@ -60,7 +60,7 @@ public class DataInputTest {
     dataInput.Position = 6;
     global::DripSharp.Testing.JavaAssertions.Equal(6, dataInput.ReadUnsignedByte(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(249, dataInput.ReadUnsignedByte(), null);
-    dataInput.Position = unchecked((dataInput.Length() - 1));
+    dataInput.Position = unchecked((dataInput.Length - 1));
     global::DripSharp.Testing.JavaAssertions.Equal(247, dataInput.ReadUnsignedByte(), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => { dataInput.ReadUnsignedByte(); }, null);
@@ -73,11 +73,11 @@ public class DataInputTest {
       unchecked((byte)(8)), unchecked((byte)0xF7) };
     global::DripSharp.PdfCarton.Fonts.Cff.DataInput dataInput
       = new global::DripSharp.PdfCarton.Fonts.Cff.DataInputByteArray(data);
-    global::DripSharp.Testing.JavaAssertions.Equal(10, dataInput.Length(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(10, dataInput.Length, null);
     global::DripSharp.Testing.JavaAssertions.True(dataInput.HasRemaining, null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => dataInput.Position = unchecked(-1), null);
-    int length = dataInput.Length();
+    int length = dataInput.Length;
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => dataInput.Position = length, null);
   }
@@ -93,7 +93,7 @@ public class DataInputTest {
     global::DripSharp.Testing.JavaAssertions.Equal(251, dataInput.PeekUnsignedByte(5), null);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => dataInput.PeekUnsignedByte(unchecked(-1)), null);
-    int length = dataInput.Length();
+    int length = dataInput.Length;
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => dataInput.PeekUnsignedByte(length), null);
   }

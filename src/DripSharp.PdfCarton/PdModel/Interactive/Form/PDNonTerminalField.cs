@@ -72,7 +72,7 @@ public class PDNonTerminalField : global::DripSharp.PdfCarton.PdModel.Interactiv
       if ((kids == default!)) {
         return children;
       }
-      for (int i = 0; (i < kids.Size()); i++) {
+      for (int i = 0; (i < kids.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase kid = kids.GetObject(i);
         if ((kid is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
           if ((kid.COSObject == this.COSObject)) {

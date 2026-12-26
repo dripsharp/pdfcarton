@@ -43,7 +43,7 @@ public class Type1LexerTest {
     global::DripSharp.Testing.JavaAssertions.Equal("-1E-03",
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal(-0.001F,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).FloatValue(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 5).FloatValue, null);
     global::DripSharp.Testing.JavaAssertions.Equal("0",
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 6).Text, null);
     global::DripSharp.Testing.JavaAssertions.Equal("0",
@@ -137,7 +137,7 @@ public class Type1LexerTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER,
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(3,
-      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).IntValue(), null);
+      global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 0).IntValue, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Fonts.Type1.Token.CHARSTRING,
       global::DripSharp.Runtime.JavaCompat.ListGet(tokens, 1).Kind, null);
     global::DripSharp.Testing.JavaAssertions.Equal(new byte[] { unchecked((byte)('1')),

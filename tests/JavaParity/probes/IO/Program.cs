@@ -52,7 +52,7 @@ internal static class Program
         Observe(
             "buffer",
             "memory-read",
-            Join(memory.Length(), memory.Position, memory.Peek(), memory.Position, memory.Read()));
+            Join(memory.Length, memory.Position, memory.Peek(), memory.Position, memory.Read()));
 
         memory.Skip(2);
         var afterSkip = memory.Read();
@@ -62,7 +62,7 @@ internal static class Program
         Observe(
             "seek-rewind",
             "memory-positioning",
-            Join(afterSkip, afterRewind, memory.Position, memory.Length()));
+            Join(afterSkip, afterRewind, memory.Position, memory.Length));
         Observe("eof", "memory-end", Join(memory.Read(), memory.IsEOF));
 
         memory.Seek(0);
@@ -72,7 +72,7 @@ internal static class Program
         Observe(
             "views",
             "memory-bounds",
-            Join(view.Length(), view.Position, view.IsEOF, Unsigned(selected)));
+            Join(view.Length, view.Position, view.IsEOF, Unsigned(selected)));
         Observe("failure", "nested-view", FailureKind(() => view.CreateView(0, 1)));
         view.Dispose();
         memory.Seek(0);
@@ -96,13 +96,13 @@ internal static class Program
         readWrite.Seek(2);
         var middle = new byte[4];
         var count = readWrite.Read(middle, 0, middle.Length);
-        Observe("buffer", "chunked-write-read", Join(readWrite.Length(), count, Unsigned(middle)));
+        Observe("buffer", "chunked-write-read", Join(readWrite.Length, count, Unsigned(middle)));
         readWrite.Clear();
         readWrite.Write(Bytes(200, 201, 202));
         readWrite.Seek(0);
         var rewritten = new byte[3];
         ((RandomAccessRead)readWrite).ReadFully(rewritten);
-        Observe("buffer", "clear-and-rewrite", Join(readWrite.Length(), Unsigned(rewritten)));
+        Observe("buffer", "clear-and-rewrite", Join(readWrite.Length, Unsigned(rewritten)));
         readWrite.Dispose();
     }
 
@@ -172,7 +172,7 @@ internal static class Program
                 "file-backed",
                 "buffered-page-and-view",
                 Join(
-                    buffered.Length(),
+                    buffered.Length,
                     first,
                     second,
                     Unsigned(boundary),
@@ -198,7 +198,7 @@ internal static class Program
                 "memory-mapped",
                 "mapped-read-view-eof",
                 Join(
-                    mapped.Length(),
+                    mapped.Length,
                     mappedCount,
                     Unsigned(mappedBytes),
                     Unsigned(mappedViewBytes),
@@ -225,8 +225,8 @@ internal static class Program
             "memory-limits",
             "setting",
             Join(
-                setting.UseMainMemory(),
-                setting.UseTempFile(),
+                setting.UsesMainMemory,
+                setting.UsesTempFile,
                 setting.IsMainMemoryRestricted,
                 setting.IsStorageRestricted,
                 setting.MaxMainMemoryBytes,
@@ -274,7 +274,7 @@ internal static class Program
                     actualSum,
                     unchecked((byte)actual[0]),
                     unchecked((byte)actual[^1]),
-                    buffer.Length(),
+                    buffer.Length,
                     buffer.Read()));
             buffer.Dispose();
             buffer.Dispose();

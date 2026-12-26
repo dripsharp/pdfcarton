@@ -312,9 +312,9 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
   protected internal override global::DripSharp.PdfCarton.Cos.COSArray ParseCOSArray() {
     global::DripSharp.PdfCarton.Cos.COSArray result = base.ParseCOSArray();
     if (((result != default!)
-      && (result.Size() > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxArrayElements))) {
+      && (result.Count > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxArrayElements))) {
       this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxArrayTooLong,
-        global::DripSharp.Runtime.JavaCompat.Concat("Array too long : ", result.Size())));
+        global::DripSharp.Runtime.JavaCompat.Concat("Array too long : ", result.Count)));
     }
     return result;
   }
@@ -371,7 +371,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
       global::DripSharp.PdfCarton.Cos.COSNumber number
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(result!);
       if ((number is global::DripSharp.PdfCarton.Cos.COSFloat)) {
-        float real = number.FloatValue();
+        float real = number.FloatValue;
         if (((real > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxPositiveFloat)
           || (real < global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNegativeFloat))) {
           this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
@@ -379,7 +379,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
             real), "  at offset "), base.Source.Position)));
         }
       } else {
-        long numAsLong = number.LongValue();
+        long numAsLong = number.LongValue;
         if (((numAsLong > int.MaxValue) || (numAsLong < int.MinValue))) {
           this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Numeric is too long or too small: ",
@@ -390,7 +390,7 @@ public class PreflightParser : global::DripSharp.PdfCarton.PdfParser.PDFParser {
     if ((result is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
       global::DripSharp.PdfCarton.Cos.COSDictionary dic
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(result!);
-      if ((dic.Size() > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxDictEntries)) {
+      if ((dic.Count > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxDictEntries)) {
         this.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTooManyEntries,
           global::DripSharp.Runtime.JavaCompat.Concat("Too Many Entries In Dictionary at offset ",
           base.Source.Position)));

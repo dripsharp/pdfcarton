@@ -195,7 +195,7 @@ public sealed class PDIndexed
     }
   }
 
-  private int Hival => ((global::DripSharp.PdfCarton.Cos.COSNumber)(base.Array.GetObject(2)!)).IntValue();
+  private int Hival => ((global::DripSharp.PdfCarton.Cos.COSNumber)(base.Array.GetObject(2)!)).IntValue;
 
   private void ReadLookupData() {
     if ((this.lookupData == default!)) {

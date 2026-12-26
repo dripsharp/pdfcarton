@@ -10,34 +10,6 @@ namespace DripSharp.PdfCarton.PdModel.Graphics.Blend;
 
 public class BlendMode {
 
-  public sealed class __BlendChannelFunctionFunctionalAdapter
-  : global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction {
-    private readonly global::System.Func<float, float, float> implementation;
-
-    public __BlendChannelFunctionFunctionalAdapter(global::System.Func<float, float,
-      float> implementation) {
-      this.implementation = implementation;
-    }
-
-    public float BlendChannel(float src, float dest) {
-      return this.implementation(src, dest);
-    }
-  }
-
-  public sealed class __BlendFunctionFunctionalAdapter
-  : global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendFunction {
-    private readonly global::System.Action<float[], float[], float[]> implementation;
-
-    public __BlendFunctionFunctionalAdapter(global::System.Action<float[], float[],
-      float[]> implementation) {
-      this.implementation = implementation;
-    }
-
-    public void Blend(float[] src, float[] dest, float[] result) {
-      this.implementation(src, dest, result);
-    }
-  }
-
   private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fNormal;
 
   private static readonly global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendChannelFunction fMultiply;
@@ -199,7 +171,7 @@ public class BlendMode {
       if ((cosBlendMode is global::DripSharp.PdfCarton.Cos.COSArray)) {
         global::DripSharp.PdfCarton.Cos.COSArray cosBlendModeArray
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosBlendMode!);
-        for (int i = 0; (i < cosBlendModeArray.Size()); i++) {
+        for (int i = 0; (i < cosBlendModeArray.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSBase cosBase = cosBlendModeArray.GetObject(i);
           if ((cosBase is global::DripSharp.PdfCarton.Cos.COSName)) {
             result
@@ -327,23 +299,23 @@ public class BlendMode {
 
   static BlendMode() {
     fNormal
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter((src,
-      dest) => src);
+      = (src,
+      dest) => src;
     fMultiply
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter((src,
-      dest) => (src * dest));
+      = (src,
+      dest) => (src * dest);
     fScreen
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter((src,
-      dest) => ((src + dest) - (src * dest)));
+      = (src,
+      dest) => ((src + dest) - (src * dest));
     fOverlay
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter((src,
-      dest) => ((dest <= 0.5D) ? ((2 * dest) * src) : ((2 * ((src + dest) - (src * dest))) - 1)));
+      = (src,
+      dest) => ((dest <= 0.5D) ? ((2 * dest) * src) : ((2 * ((src + dest) - (src * dest))) - 1));
     fDarken
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter(global::System.Math.Min);
+      = global::System.Math.Min;
     fLighten
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter(global::System.Math.Max);
+      = global::System.Math.Max;
     fColorDodge
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter((src,
+      = (src,
       dest) => {
         if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(dest, (float)(0)) == 0)) {
           return 0.0F;
@@ -352,9 +324,9 @@ public class BlendMode {
           return 1.0F;
         }
         return ((float)dest / (float)((1 - src)));
-      });
+      };
     fColorBurn
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter((src,
+      = (src,
       dest) => {
         if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(dest, (float)(1)) == 0)) {
           return 1.0F;
@@ -363,12 +335,12 @@ public class BlendMode {
           return 0.0F;
         }
         return (1 - ((float)((1 - dest)) / (float)src));
-      });
+      };
     fHardLight
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter((src,
-      dest) => ((src <= 0.5D) ? ((2 * dest) * src) : ((2 * ((src + dest) - (src * dest))) - 1)));
+      = (src,
+      dest) => ((src <= 0.5D) ? ((2 * dest) * src) : ((2 * ((src + dest) - (src * dest))) - 1));
     fSoftLight
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter((src,
+      = (src,
       dest) => {
         if ((src <= 0.5D)) {
           return (dest - (((1 - (2 * src)) * dest) * (1 - dest)));
@@ -377,31 +349,31 @@ public class BlendMode {
           : (float)(global::System.Math.Sqrt((double)(dest))));
           return (dest + (((2 * src) - 1) * (d - dest)));
         }
-      });
+      };
     fDifference
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter((src,
-      dest) => global::System.Math.Abs((dest - src)));
+      = (src,
+      dest) => global::System.Math.Abs((dest - src));
     fExclusion
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendChannelFunctionFunctionalAdapter((src,
-      dest) => ((dest + src) - ((2 * dest) * src)));
+      = (src,
+      dest) => ((dest + src) - ((2 * dest) * src));
     fHue
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendFunctionFunctionalAdapter((src,
+      = (src,
       dest, result) => {
         float[] temp = new float[3];
         global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetSaturationRGB(dest, src,
         temp);
         global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetLuminosityRGB(dest, temp,
         result);
-      });
+      };
     fSaturation
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendFunctionFunctionalAdapter(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetSaturationRGB);
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetSaturationRGB;
     fColor
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendFunctionFunctionalAdapter((src,
+      = (src,
       dest, result)
       => global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetLuminosityRGB(dest, src,
-      result));
+      result);
     fLuminosity
-      = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.__BlendFunctionFunctionalAdapter(global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetLuminosityRGB);
+      = global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.GetLuminosityRGB;
     Normal
       = new global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode(global::DripSharp.PdfCarton.Cos.COSName.Normal,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.fNormal,
@@ -471,9 +443,5 @@ public class BlendMode {
   }
 }
 
-public interface BlendFunction {
-  public void Blend(float[] src, float[] dest, float[] result);
-}
-public interface BlendChannelFunction {
-  public float BlendChannel(float src, float dest);
-}
+public delegate void BlendFunction(float[] src, float[] dest, float[] result);
+public delegate float BlendChannelFunction(float src, float dest);

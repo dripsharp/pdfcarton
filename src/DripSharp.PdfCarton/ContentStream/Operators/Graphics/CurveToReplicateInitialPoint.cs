@@ -41,10 +41,10 @@ public class CurveToReplicateInitialPoint
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
       = this.GraphicsContext;
     global::DripSharp.PdfCarton.Drawing.Point2D currentPoint = context.CurrentPoint;
-    global::DripSharp.PdfCarton.Drawing.Point2D point2 = context.TransformedPoint(x2.FloatValue(),
-      y2.FloatValue());
-    global::DripSharp.PdfCarton.Drawing.Point2D point3 = context.TransformedPoint(x3.FloatValue(),
-      y3.FloatValue());
+    global::DripSharp.PdfCarton.Drawing.Point2D point2 = context.TransformedPoint(x2.FloatValue,
+      y2.FloatValue);
+    global::DripSharp.PdfCarton.Drawing.Point2D point3 = context.TransformedPoint(x3.FloatValue,
+      y3.FloatValue);
     if ((currentPoint == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.CurveToReplicateInitialPoint.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("curveTo (",

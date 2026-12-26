@@ -59,7 +59,7 @@ public class COSArrayListTest {
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Add(aCircle);
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Add(txtLink);
     global::DripSharp.Testing.JavaAssertions.Equal(4,
-      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Size(), null);
+      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Count, null);
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.tbcAnnotationsArray
       = new global::DripSharp.PdfCarton.Cos.COSBase[4];
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.tbcAnnotationsArray[0]
@@ -82,7 +82,7 @@ public class COSArrayListTest {
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> cosArrayList
       = new global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsList,
       global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray);
-    for (int i = 0; (i < cosArrayList.Size()); i++) {
+    for (int i = 0; (i < cosArrayList.Count); i++) {
       global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annot
         = cosArrayList.Get(i);
       global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Get(i),
@@ -111,7 +111,7 @@ public class COSArrayListTest {
       global::DripSharp.Runtime.JavaCompat.CollectionCount(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsList),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "List size shall be 5"));
     global::DripSharp.Testing.JavaAssertions.Equal(5,
-      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Size(),
+      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "COSArray size shall be 5"));
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation annot
       = global::DripSharp.Runtime.JavaCompat.ListGet(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsList,
@@ -136,10 +136,10 @@ public class COSArrayListTest {
       cosArrayList.Remove(positionToRemove),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Remove operation shall return the removed object"));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArrayList.Size(),
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArrayList.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "List size shall be 3"));
     global::DripSharp.Testing.JavaAssertions.Equal(3,
-      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Size(),
+      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "COSArray size shall be 3"));
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),
       cosArrayList.IndexOf(global::DripSharp.Runtime.JavaCompat.ListGet(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.tbcAnnotationsList,
@@ -162,10 +162,10 @@ public class COSArrayListTest {
     global::DripSharp.Testing.JavaAssertions.True(cosArrayList.Remove(toBeRemoved),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Remove operation shall return true"));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArrayList.Size(),
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArrayList.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "List size shall be 3"));
     global::DripSharp.Testing.JavaAssertions.Equal(3,
-      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Size(),
+      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "COSArray size shall be 3"));
     global::DripSharp.Testing.JavaAssertions.Equal(cosArrayList.Get(2),
       global::DripSharp.Runtime.JavaCompat.ListGet(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.tbcAnnotationsList,
@@ -205,10 +205,10 @@ public class COSArrayListTest {
     global::DripSharp.Testing.JavaAssertions.True(cosArrayList.RemoveAll(global::DripSharp.Runtime.JavaCompat.CastObjects(toBeRemovedInstances)),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Remove operation shall return true"));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArrayList.Size(),
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArrayList.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "List size shall be 3"));
     global::DripSharp.Testing.JavaAssertions.Equal(3,
-      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Size(),
+      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "COSArray size shall be 3"));
     global::DripSharp.Testing.JavaAssertions.False(cosArrayList.RemoveAll(global::DripSharp.Runtime.JavaCompat.CastObjects(toBeRemovedInstances)),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -226,18 +226,18 @@ public class COSArrayListTest {
     global::DripSharp.Testing.JavaAssertions.True(cosArrayList.Remove(toBeRemoved),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Remove operation shall return true"));
-    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArrayList.Size(),
+    global::DripSharp.Testing.JavaAssertions.Equal(3, cosArrayList.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "List size shall be 3"));
     global::DripSharp.Testing.JavaAssertions.Equal(3,
-      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Size(),
+      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "COSArray size shall be 3"));
     global::DripSharp.Testing.JavaAssertions.True(cosArrayList.Remove(toBeRemoved),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Remove operation shall return true"));
-    global::DripSharp.Testing.JavaAssertions.Equal(2, cosArrayList.Size(),
+    global::DripSharp.Testing.JavaAssertions.Equal(2, cosArrayList.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "List size shall be 2"));
     global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Size(),
+      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "COSArray size shall be 2"));
   }
 
@@ -254,10 +254,10 @@ public class COSArrayListTest {
     global::DripSharp.Testing.JavaAssertions.True(cosArrayList.RemoveAll(global::DripSharp.Runtime.JavaCompat.CastObjects(toBeRemovedInstances)),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "Remove operation shall return true"));
-    global::DripSharp.Testing.JavaAssertions.Equal(2, cosArrayList.Size(),
+    global::DripSharp.Testing.JavaAssertions.Equal(2, cosArrayList.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "List size shall be 2"));
     global::DripSharp.Testing.JavaAssertions.Equal(2,
-      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Size(),
+      global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.annotationsArray.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "COSArray size shall be 2"));
     global::DripSharp.Testing.JavaAssertions.False(cosArrayList.RemoveAll(global::DripSharp.Runtime.JavaCompat.CastObjects(toBeRemovedInstances)),
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
@@ -266,8 +266,8 @@ public class COSArrayListTest {
 
   internal virtual void RemoveFromFilteredListByIndex() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AnnotationFilter annotsFilter
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
-      => !((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)));
+      = (annotation)
+      => !((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink));
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> cosArrayList
       = (global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>)(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.pdPage.GetAnnotations(annotsFilter)!);
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.NotSupportedException>(()
@@ -276,8 +276,8 @@ public class COSArrayListTest {
 
   internal virtual void RemoveFromFilteredListByObject() {
     global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.AnnotationFilter annotsFilter
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
-      => !((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)));
+      = (annotation)
+      => !((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink));
     global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> cosArrayList
       = (global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>)(global::DripSharp.PdfCarton.PdModel.Common.COSArrayListTest.pdPage.GetAnnotations(annotsFilter)!);
     int positionToRemove = 1;
@@ -332,19 +332,19 @@ public class COSArrayListTest {
         global::DripSharp.PdfCarton.PdModel.PDPage page__336_20 = pdf__335_25.GetPage(0);
         global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
           = (global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>)(page__336_20.Annotations!);
-        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be 4 annotations retrieved"));
-        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.ToList().Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.ToList().Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The size of the internal COSArray shall be 4"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation toBeRemoved
           = annotations.Get(0);
         annotations.Remove(toBeRemoved);
-        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be 3 annotations left"));
-        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.ToList().Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.ToList().Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The size of the internal COSArray shall be 3"));
       } catch (global::System.Exception __dripsharpCaught_335_25_0) {
@@ -400,19 +400,19 @@ public class COSArrayListTest {
         global::DripSharp.PdfCarton.PdModel.PDPage page__378_20 = pdf__377_25.GetPage(0);
         global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
           = (global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>)(page__378_20.Annotations!);
-        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be 4 annotations retrieved"));
-        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.ToList().Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.ToList().Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The size of the internal COSArray shall be 4"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation toBeRemoved
           = annotations.Get(0);
         annotations.Remove(toBeRemoved);
-        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be 3 annotations left"));
-        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.ToList().Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.ToList().Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The size of the internal COSArray shall be 2"));
       } catch (global::System.Exception __dripsharpCaught_377_25_0) {
@@ -468,20 +468,20 @@ public class COSArrayListTest {
         global::DripSharp.PdfCarton.PdModel.PDPage page__421_20 = pdf__420_25.GetPage(0);
         global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
           = (global::DripSharp.PdfCarton.PdModel.Common.COSArrayList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>)(page__421_20.Annotations!);
-        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be 4 annotations retrieved"));
-        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.ToList().Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(4, annotations.ToList().Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The size of the internal COSArray shall be 4"));
         global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> toBeRetained
           = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>();
         global::DripSharp.Runtime.JavaCompat.Add(toBeRetained, annotations.Get(0));
         annotations.RetainAll(global::DripSharp.Runtime.JavaCompat.CastObjects(toBeRetained));
-        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "There shall be 3 annotations left"));
-        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.ToList().Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(3, annotations.ToList().Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "The size of the internal COSArray shall be 3"));
       } catch (global::System.Exception __dripsharpCaught_420_25_0) {

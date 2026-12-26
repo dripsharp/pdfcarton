@@ -59,9 +59,7 @@ public class PreflightPath {
     this.objectPath.Clear();
   }
 
-  public virtual int Size() {
-    return this.objectPath.Count;
-  }
+  public virtual int Count => this.objectPath.Count;
 
   public virtual bool IsEmpty => this.objectPath.IsEmpty;
 

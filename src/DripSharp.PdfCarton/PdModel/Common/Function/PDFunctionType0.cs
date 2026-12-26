@@ -59,7 +59,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
         if ((this.encode == default!)) {
           this.encode = new global::DripSharp.PdfCarton.Cos.COSArray();
           global::DripSharp.PdfCarton.Cos.COSArray sizeValues = this.Size;
-          int sizeValuesSize = sizeValues.Size();
+          int sizeValuesSize = sizeValues.Count;
           for (int i = 0; (i < sizeValuesSize); i++) {
             this.encode.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
             this.encode.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get(unchecked((sizeValues.GetInt(i)
@@ -94,7 +94,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetEncodeForParameter(int paramNum) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRange retval = default!;
     global::DripSharp.PdfCarton.Cos.COSArray encodeValues = this.EncodeValues;
-    if (((encodeValues != default!) && (encodeValues.Size() >= unchecked((unchecked((paramNum * 2))
+    if (((encodeValues != default!) && (encodeValues.Count >= unchecked((unchecked((paramNum * 2))
       + 1))))) {
       retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange(encodeValues, paramNum);
     }
@@ -104,7 +104,7 @@ public class PDFunctionType0 : global::DripSharp.PdfCarton.PdModel.Common.Functi
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetDecodeForParameter(int paramNum) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRange retval = default!;
     global::DripSharp.PdfCarton.Cos.COSArray decodeValues = this.DecodeValues;
-    if (((decodeValues != default!) && (decodeValues.Size() >= unchecked((unchecked((paramNum * 2))
+    if (((decodeValues != default!) && (decodeValues.Count >= unchecked((unchecked((paramNum * 2))
       + 1))))) {
       retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange(decodeValues, paramNum);
     }

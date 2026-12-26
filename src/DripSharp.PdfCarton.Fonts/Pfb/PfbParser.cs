@@ -170,9 +170,7 @@ public class PfbParser {
     return global::DripSharp.Runtime.JavaCompat.NewMemoryStream(this.pfbdata);
   }
 
-  public virtual int Size() {
-    return this.pfbdata.Length;
-  }
+  public virtual int Count => this.pfbdata.Length;
 
   public virtual byte[] Segment1 => global::DripSharp.Runtime.JavaCompat.CopyOfRange<byte>(this.pfbdata, 0,
       this.lengths[0]);

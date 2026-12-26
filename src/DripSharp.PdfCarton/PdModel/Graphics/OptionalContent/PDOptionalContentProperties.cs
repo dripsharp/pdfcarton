@@ -115,7 +115,7 @@ public class PDOptionalContentProperties
     if ((ocgs == default!)) {
       return new string[0];
     }
-    int size = ocgs.Size();
+    int size = ocgs.Count;
     string[] groups = new string[size];
     for (int i = 0; (i < size); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase obj = ocgs.Get(i);

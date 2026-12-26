@@ -19,13 +19,13 @@ public sealed class MemoryUsageSetting {
 
   private global::DripSharp.Runtime.JavaFile tempDir = null!;
 
-  public readonly global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction StreamCache;
+  public readonly global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction StreamCache;
 
   private MemoryUsageSetting(bool useMainMemory, bool useTempFile, long maxMainMemoryBytes,
     long maxStorageBytes) {
     this.StreamCache
-      = new global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.__StreamCacheCreateFunctionFunctionalAdapter(()
-      => new global::DripSharp.PdfCarton.IO.ScratchFile(this));
+      = ()
+      => new global::DripSharp.PdfCarton.IO.ScratchFile(this);
 
     bool locUseMainMemory = (!useTempFile || useMainMemory);
     long locMaxMainMemoryBytes = (useMainMemory ? maxMainMemoryBytes : unchecked(-1));
@@ -84,13 +84,9 @@ public sealed class MemoryUsageSetting {
     return this;
   }
 
-  public bool UseMainMemory() {
-    return this.__field_useMainMemory;
-  }
+  public bool UsesMainMemory => this.__field_useMainMemory;
 
-  public bool UseTempFile() {
-    return this.__field_useTempFile;
-  }
+  public bool UsesTempFile => this.__field_useTempFile;
 
   public bool IsMainMemoryRestricted => (this.maxMainMemoryBytes >= 0);
 

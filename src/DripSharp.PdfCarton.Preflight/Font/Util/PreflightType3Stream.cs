@@ -71,10 +71,10 @@ public class PreflightType3Stream
           = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(operands,
           5)!);
         this.box = new global::DripSharp.PdfCarton.Fonts.Util.BoundingBox();
-        this.box.LowerLeftX = llx.FloatValue();
-        this.box.LowerLeftY = lly.FloatValue();
-        this.box.UpperRightX = urx.FloatValue();
-        this.box.UpperRightY = ury.FloatValue();
+        this.box.LowerLeftX = llx.FloatValue;
+        this.box.LowerLeftY = lly.FloatValue;
+        this.box.UpperRightX = urx.FloatValue;
+        this.box.UpperRightY = ury.FloatValue;
         this.CheckType3FirstOperator(operands);
       }
     }
@@ -92,7 +92,7 @@ public class PreflightType3Stream
     global::DripSharp.PdfCarton.Cos.COSBase obj
       = global::DripSharp.Runtime.JavaCompat.ListGet(arguments, 0);
     if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-      this.width = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue();
+      this.width = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue;
     } else {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unexpected argument type. Expected : COSInteger or Number / Received : ",
         global::DripSharp.Runtime.JavaCompat.ClassName(((object)(obj)).GetType(),

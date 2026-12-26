@@ -69,15 +69,15 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
           }
           float x
             = ((global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
-            2)!)).FloatValue();
+            2)!)).FloatValue;
           float y
             = ((global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
-            3)!)).FloatValue();
+            3)!)).FloatValue;
           return new global::DripSharp.PdfCarton.PdModel.Common.PDRectangle(x, y,
             (((global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
-            4)!)).FloatValue() - x),
+            4)!)).FloatValue - x),
             (((global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
-            5)!)).FloatValue() - y));
+            5)!)).FloatValue - y));
         } else {
           return default!;
         }
@@ -118,7 +118,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
       global::DripSharp.PdfCarton.Cos.COSBase obj
         = global::DripSharp.Runtime.JavaCompat.ListGet(arguments, 0);
       if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-        return ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue();
+        return ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue;
       }
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Unexpected argument type: ",
         global::DripSharp.Runtime.JavaCompat.ClassName(((object)(obj)).GetType(),

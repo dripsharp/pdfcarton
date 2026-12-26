@@ -49,9 +49,9 @@ public class Splitter {
 
   private int currentPageNumber = default;
 
-  private global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction;
+  private global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction;
 
-  public virtual global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction StreamCacheCreateFunction {
+  public virtual global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction StreamCacheCreateFunction {
     get => this.streamCacheCreateFunction;
     set => this.streamCacheCreateFunction = value;
   }
@@ -238,7 +238,7 @@ public class Splitter {
           = (global::DripSharp.PdfCarton.Cos.COSArray)(actualSrcObj!);
         global::DripSharp.PdfCarton.Cos.COSArray dstArray
           = new global::DripSharp.PdfCarton.Cos.COSArray();
-        for (int i = 0; (i < srcArray.Size()); ++i) {
+        for (int i = 0; (i < srcArray.Count); ++i) {
           global::DripSharp.PdfCarton.Cos.COSBase srcElement = srcArray.GetObject(i);
           dstArray.Add(global::DripSharp.Runtime.JavaCompat.MapGet(this.structDictMap, srcElement));
         }
@@ -304,7 +304,7 @@ public class Splitter {
           dst.Add(rc);
         }
       }
-      return ((dst.Size() > 0) ? (global::DripSharp.PdfCarton.Cos.COSBase)(dst)
+      return ((dst.Count > 0) ? (global::DripSharp.PdfCarton.Cos.COSBase)(dst)
         : (global::DripSharp.PdfCarton.Cos.COSBase)(default!));
     }
 
@@ -370,7 +370,7 @@ public class Splitter {
             this.RemovePossibleOrphanAnnotation(srcObj, srcDict, currentPageDict, dstDict);
           }
         }
-        if ((dstDict.Size() == 1)) {
+        if ((dstDict.Count == 1)) {
           return default!;
         }
         if ((((dstPageDict! == default!)
@@ -414,7 +414,7 @@ public class Splitter {
       if ((kid is global::DripSharp.PdfCarton.Cos.COSArray)) {
         global::DripSharp.PdfCarton.Cos.COSArray ar
           = (global::DripSharp.PdfCarton.Cos.COSArray)(kid!);
-        for (int i = 0; (i < ar.Size()); ++i) {
+        for (int i = 0; (i < ar.Count); ++i) {
           if ((ar.GetObject(i) is global::DripSharp.PdfCarton.Cos.COSInteger)) {
             return true;
           }

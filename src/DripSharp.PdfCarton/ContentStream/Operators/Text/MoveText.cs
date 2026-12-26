@@ -46,7 +46,7 @@ public class MoveText : global::DripSharp.PdfCarton.ContentStream.Operators.Oper
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(base1!);
     global::DripSharp.PdfCarton.Util.Matrix matrix
       = new global::DripSharp.PdfCarton.Util.Matrix((float)(1), (float)(0), (float)(0), (float)(1),
-      x.FloatValue(), y.FloatValue());
+      x.FloatValue, y.FloatValue);
     textLineMatrix.Concatenate(matrix);
     context.TextMatrix = textLineMatrix.Clone();
   }

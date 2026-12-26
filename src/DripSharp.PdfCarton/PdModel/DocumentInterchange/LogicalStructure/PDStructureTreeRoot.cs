@@ -104,7 +104,7 @@ public class PDStructureTreeRoot
               = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
               global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject> list
               = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject>();
-              for (int i = 0; (i < array.Size()); ++i) {
+              for (int i = 0; (i < array.Count); ++i) {
                 global::DripSharp.PdfCarton.Cos.COSBase base2 = array.GetObject(i);
                 if ((base2 is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
                   global::DripSharp.Runtime.JavaCompat.Add(list,

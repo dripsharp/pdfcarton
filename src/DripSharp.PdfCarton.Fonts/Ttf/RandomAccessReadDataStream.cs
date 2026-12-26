@@ -20,7 +20,7 @@ internal class RandomAccessReadDataStream : global::DripSharp.PdfCarton.Fonts.Tt
   internal RandomAccessReadDataStream(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
     this.currentPosition = 0;
 
-    this.length = randomAccessRead.Length();
+    this.length = randomAccessRead.Length;
     if ((this.length > unchecked((int.MaxValue - 8)))) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Stream is too long, size: ",
         this.length));

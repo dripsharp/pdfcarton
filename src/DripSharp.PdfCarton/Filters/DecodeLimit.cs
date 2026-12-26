@@ -48,9 +48,9 @@ internal static class DecodeLimit
             return 0;
         var components = 4;
         if (image.GetDictionaryObject(COSName.Colorspace, COSName.Cs) is COSArray space &&
-            space.Size() > 1 && COSName.Devicen.Equals(space.GetObject(0)) &&
+            space.Count > 1 && COSName.Devicen.Equals(space.GetObject(0)) &&
             space.GetObject(1) is COSArray names)
-            components = Math.Min(MaxComponents, Math.Max(components, names.Size()));
+            components = Math.Min(MaxComponents, Math.Max(components, names.Count));
         // JPEG 2000 images need not state their depth.
         var bits = image.GetInt(COSName.BitsPerComponent, COSName.Bpc, 16);
         bits = Math.Min(16, Math.Max(1, bits));

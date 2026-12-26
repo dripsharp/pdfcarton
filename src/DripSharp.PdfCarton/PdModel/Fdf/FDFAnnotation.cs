@@ -344,7 +344,7 @@ public abstract class FDFAnnotation : global::DripSharp.PdfCarton.PdModel.Common
       global::DripSharp.PdfCarton.Cos.COSNumber page
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.Annot.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Page)!);
       if ((page != default!)) {
-        retval = page.IntValue();
+        retval = page.IntValue;
       }
       return retval!;
     }

@@ -86,7 +86,7 @@ public class Loader {
 
   public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(byte[] input,
     string password, global::System.IO.Stream keyStore, string alias,
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     global::DripSharp.PdfCarton.IO.RandomAccessRead source = default!;
     try {
       source = new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(input);
@@ -105,7 +105,7 @@ public class Loader {
   }
 
   public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::System.IO.FileInfo file,
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(file, "", (global::System.IO.Stream)default!, (string)default!, streamCacheCreateFunction);
   }
 
@@ -116,7 +116,7 @@ public class Loader {
 
   public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::System.IO.FileInfo file,
     string password,
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(file, password, (global::System.IO.Stream)default!, (string)default!, streamCacheCreateFunction);
   }
 
@@ -127,7 +127,7 @@ public class Loader {
 
   public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::System.IO.FileInfo file,
     string password, global::System.IO.Stream keyStore, string alias,
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     global::DripSharp.PdfCarton.IO.RandomAccessRead raFile = default!;
     try {
       raFile = new global::DripSharp.PdfCarton.IO.RandomAccessReadBufferedFile(file);
@@ -146,7 +146,7 @@ public class Loader {
   }
 
   public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(randomAccessRead, "",
       (global::System.IO.Stream)default!, (string)default!, streamCacheCreateFunction);
   }
@@ -166,14 +166,14 @@ public class Loader {
 
   public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     string password,
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     return global::DripSharp.PdfCarton.Loader.LoadPDF(randomAccessRead, password,
       (global::System.IO.Stream)default!, (string)default!, streamCacheCreateFunction);
   }
 
   public static global::DripSharp.PdfCarton.PdModel.PDDocument LoadPDF(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead,
     string password, global::System.IO.Stream keyStore, string alias,
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     global::DripSharp.PdfCarton.PdfParser.PDFParser parser
       = new global::DripSharp.PdfCarton.PdfParser.PDFParser(randomAccessRead, password, keyStore,
       alias, streamCacheCreateFunction);

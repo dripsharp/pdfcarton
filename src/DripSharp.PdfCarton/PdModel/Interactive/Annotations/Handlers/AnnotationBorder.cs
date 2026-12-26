@@ -21,13 +21,13 @@ internal class AnnotationBorder {
       = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.Handlers.AnnotationBorder();
     if ((borderStyle == default!)) {
       global::DripSharp.PdfCarton.Cos.COSArray border = annotation.Border;
-      if ((border.Size() >= 3)) {
+      if ((border.Count >= 3)) {
         global::DripSharp.PdfCarton.Cos.COSBase @base = border.GetObject(2);
         if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-          ab.width = ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue();
+          ab.width = ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue;
         }
       }
-      if ((border.Size() > 3)) {
+      if ((border.Count > 3)) {
         global::DripSharp.PdfCarton.Cos.COSBase base3 = border.GetObject(3);
         if ((base3 is global::DripSharp.PdfCarton.Cos.COSArray)) {
           ab.dashArray = ((global::DripSharp.PdfCarton.Cos.COSArray)(base3!)).ToFloatArray();

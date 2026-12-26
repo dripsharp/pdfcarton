@@ -129,10 +129,10 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
       if (!((arg is global::DripSharp.PdfCarton.Cos.COSArray))) {
         throw this.CreateInvalidArgumentsError();
       }
-      if ((((global::DripSharp.PdfCarton.Cos.COSArray)(arg!)).Size() > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxArrayElements)) {
+      if ((((global::DripSharp.PdfCarton.Cos.COSArray)(arg!)).Count > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxArrayElements)) {
         throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxArrayTooLong,
           global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Array has ",
-          ((global::DripSharp.PdfCarton.Cos.COSArray)(arg!)).Size()), " elements"));
+          ((global::DripSharp.PdfCarton.Cos.COSArray)(arg!)).Count), " elements"));
       }
     }
   }
@@ -149,14 +149,14 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
         throw this.CreateInvalidArgumentsError();
       }
       if (((arg is global::DripSharp.PdfCarton.Cos.COSInteger)
-        && ((((global::DripSharp.PdfCarton.Cos.COSInteger)(arg!)).LongValue() > int.MaxValue)
-        || (((global::DripSharp.PdfCarton.Cos.COSInteger)(arg!)).LongValue() < int.MinValue)))) {
+        && ((((global::DripSharp.PdfCarton.Cos.COSInteger)(arg!)).LongValue > int.MaxValue)
+        || (((global::DripSharp.PdfCarton.Cos.COSInteger)(arg!)).LongValue < int.MinValue)))) {
         throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
           "Invalid integer range in a Number operand");
       }
       if (((arg is global::DripSharp.PdfCarton.Cos.COSFloat)
-        && ((((global::DripSharp.PdfCarton.Cos.COSFloat)(arg!)).FloatValue() > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxPositiveFloat)
-        || (((global::DripSharp.PdfCarton.Cos.COSFloat)(arg!)).FloatValue() < global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNegativeFloat)))) {
+        && ((((global::DripSharp.PdfCarton.Cos.COSFloat)(arg!)).FloatValue > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxPositiveFloat)
+        || (((global::DripSharp.PdfCarton.Cos.COSFloat)(arg!)).FloatValue < global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNegativeFloat)))) {
         throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
           "Invalid float range in a Number operand");
       }
@@ -204,10 +204,10 @@ public class StubOperator : global::DripSharp.PdfCarton.ContentStream.Operators.
         "A String operand is too long");
     }
     if (((arg2 is global::DripSharp.PdfCarton.Cos.COSDictionary)
-      && (((global::DripSharp.PdfCarton.Cos.COSDictionary)(arg2!)).Size() > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxDictEntries))) {
+      && (((global::DripSharp.PdfCarton.Cos.COSDictionary)(arg2!)).Count > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxDictEntries))) {
       throw this.CreateLimitError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxTooManyEntries,
         global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Dictionary has ",
-        ((global::DripSharp.PdfCarton.Cos.COSDictionary)(arg2!)).Size()), " entries"));
+        ((global::DripSharp.PdfCarton.Cos.COSDictionary)(arg2!)).Count), " entries"));
     }
   }
 

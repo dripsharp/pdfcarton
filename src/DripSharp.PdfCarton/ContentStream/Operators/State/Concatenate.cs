@@ -43,8 +43,8 @@ public class Concatenate : global::DripSharp.PdfCarton.ContentStream.Operators.O
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
       5)!);
     global::DripSharp.PdfCarton.Util.Matrix matrix
-      = new global::DripSharp.PdfCarton.Util.Matrix(a.FloatValue(), b.FloatValue(), c.FloatValue(),
-      d.FloatValue(), e.FloatValue(), f.FloatValue());
+      = new global::DripSharp.PdfCarton.Util.Matrix(a.FloatValue, b.FloatValue, c.FloatValue,
+      d.FloatValue, e.FloatValue, f.FloatValue);
     this.Context.GraphicsState.CurrentTransformationMatrix.Concatenate(matrix);
   }
 

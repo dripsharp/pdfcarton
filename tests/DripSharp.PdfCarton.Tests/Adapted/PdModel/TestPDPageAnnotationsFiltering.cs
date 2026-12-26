@@ -36,17 +36,17 @@ public class TestPDPageAnnotationsFiltering {
 
   internal virtual void ValidateAllFiltered() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
-      = this.page.GetAnnotations(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
-      => false));
+      = this.page.GetAnnotations((annotation)
+      => false);
     global::DripSharp.Testing.JavaAssertions.Equal(0,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(annotations), null);
   }
 
   internal virtual void ValidateSelectedFew() {
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> annotations
-      = this.page.GetAnnotations(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
+      = this.page.GetAnnotations((annotation)
       => ((annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLink)
-      || (annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare))));
+      || (annotation is global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationSquare)));
     global::DripSharp.Testing.JavaAssertions.Equal(2,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(annotations), null);
     global::DripSharp.Testing.JavaAssertions.True((global::DripSharp.Runtime.JavaCompat.ListGet(annotations,

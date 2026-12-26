@@ -33,7 +33,7 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
     if ((wArray == default!)) {
       throw new global::System.IO.IOException("/W array is missing in Xref stream");
     }
-    if ((wArray.Size() != 3)) {
+    if ((wArray.Count != 3)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Wrong number of values for /W array in XRef: ",
         global::DripSharp.Runtime.JavaCompat.ArrayToString(this.w)));
     }
@@ -58,8 +58,8 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
       indexArray.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(stream.GetInt(global::DripSharp.PdfCarton.Cos.COSName.Size,
         0))));
     }
-    if (((indexArray.Size() == 0)
-      || (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(indexArray.Size(), 2) == 1))) {
+    if (((indexArray.Count == 0)
+      || (global::DripSharp.Runtime.JavaCompat.IntegralRemainder(indexArray.Count, 2) == 1))) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Wrong number of values for /Index array in XRef: ",
         global::DripSharp.Runtime.JavaCompat.ArrayToString(this.w)));
     }
@@ -130,7 +130,7 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
     internal long currentNumber = 0;
 
     internal ObjectNumbers(global::DripSharp.PdfCarton.Cos.COSArray indexArray) {
-      this.start = new long[global::DripSharp.Runtime.JavaCompat.IntegralDivide(indexArray.Size(),
+      this.start = new long[global::DripSharp.Runtime.JavaCompat.IntegralDivide(indexArray.Count,
         2)];
       this.end = new long[this.start.Length];
       int counter = 0;
@@ -141,7 +141,7 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
         if (!((@base is global::DripSharp.PdfCarton.Cos.COSInteger))) {
           throw new global::System.IO.IOException("Xref stream must have integer in /Index array");
         }
-        long startValue = ((global::DripSharp.PdfCarton.Cos.COSInteger)(@base!)).LongValue();
+        long startValue = ((global::DripSharp.PdfCarton.Cos.COSInteger)(@base!)).LongValue;
         if (!indexIter.HasNext) {
           break;
         }
@@ -149,7 +149,7 @@ public class PDFXrefStreamParser : global::DripSharp.PdfCarton.PdfParser.BasePar
         if (!((@base is global::DripSharp.PdfCarton.Cos.COSInteger))) {
           throw new global::System.IO.IOException("Xref stream must have integer in /Index array");
         }
-        long sizeValue = ((global::DripSharp.PdfCarton.Cos.COSInteger)(@base!)).LongValue();
+        long sizeValue = ((global::DripSharp.PdfCarton.Cos.COSInteger)(@base!)).LongValue;
         this.start[counter] = startValue;
         this.end[counter] = unchecked((startValue + sizeValue));
         counter++;

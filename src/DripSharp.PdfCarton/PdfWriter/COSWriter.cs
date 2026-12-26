@@ -139,7 +139,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
     global::DripSharp.PdfCarton.IO.RandomAccessRead inputData) {
     this.Output = new global::DripSharp.Runtime.JavaByteArrayOutputStream();
     this.StandardOutput = new global::DripSharp.PdfCarton.PdfWriter.COSStandardOutputStream(this.output,
-      inputData.Length());
+      inputData.Length);
     this.compressParameters
       = global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.NoCompression;
     this.incrementalInput = inputData;
@@ -523,7 +523,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
   }
 
   private void DoWriteSignature() {
-    long inLength = this.incrementalInput.Length();
+    long inLength = this.incrementalInput.Length;
     long beforeLength = this.signatureOffset;
     long afterOffset = unchecked((this.signatureOffset + this.signatureLength));
     long afterLength = unchecked((unchecked((this.StandardOutput.Pos - unchecked((inLength
@@ -568,7 +568,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       throw new global::System.InvalidOperationException("PDF not prepared for signing");
     }
     int incPartSigOffset = (int)(unchecked((this.signatureOffset
-      - this.incrementalInput.Length())));
+      - this.incrementalInput.Length)));
     int afterSigOffset = unchecked((incPartSigOffset + (int)(this.signatureLength)));
     int[] range = new int[] { 0, incPartSigOffset, afterSigOffset,
       unchecked((this.incrementPart.Length - afterSigOffset)) };
@@ -587,7 +587,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
         "adjust it with SignatureOptions.setPreferredSignatureSize"));
     }
     int incPartSigOffset = (int)(unchecked((this.signatureOffset
-      - this.incrementalInput.Length())));
+      - this.incrementalInput.Length)));
     global::DripSharp.Runtime.JavaCompat.ArrayCopy(signatureBytes, 0, this.incrementPart,
       unchecked((incPartSigOffset + 1)), signatureBytes.Length);
     global::DripSharp.PdfCarton.IO.IOUtils.Copy(new global::DripSharp.PdfCarton.IO.RandomAccessInputStream(this.incrementalInput),
@@ -815,16 +815,16 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
         || global::DripSharp.PdfCarton.Cos.COSName.DocTimeStamp.Equals(itemType))) {
         global::DripSharp.PdfCarton.Cos.COSArray byteRange
           = obj.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Byterange);
-        if (((byteRange != default!) && (byteRange.Size() == 4))) {
+        if (((byteRange != default!) && (byteRange.Count == 4))) {
           global::DripSharp.PdfCarton.Cos.COSBase base2 = byteRange.Get(2);
           if ((base2 is global::DripSharp.PdfCarton.Cos.COSInteger)) {
-            long br2 = ((global::DripSharp.PdfCarton.Cos.COSInteger)(base2!)).LongValue();
-            if ((br2 > this.incrementalInput.Length())) {
+            long br2 = ((global::DripSharp.PdfCarton.Cos.COSInteger)(base2!)).LongValue;
+            if ((br2 > this.incrementalInput.Length)) {
               if (global::DripSharp.PdfCarton.PdfWriter.COSWriter.LOG.IsEnabled(global::Microsoft.Extensions.Logging.LogLevel.Debug)) {
                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(global::DripSharp.PdfCarton.PdfWriter.COSWriter.LOG,
                   global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("reachedSignature at offset ",
                   this.StandardOutput.Pos), ", byteRange: "), byteRange),
-                  ", input length: "), this.incrementalInput.Length())));
+                  ", input length: "), this.incrementalInput.Length)));
               }
               this.reachedSignature = true;
             }
@@ -985,7 +985,7 @@ public class COSWriter : global::DripSharp.PdfCarton.Cos.ICOSVisitor {
       = trailer.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Id);
     if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
       idArray = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
-      if ((idArray.Size() == 2)) {
+      if ((idArray.Count == 2)) {
         missingID = false;
       }
     } else {

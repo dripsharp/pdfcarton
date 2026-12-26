@@ -41,9 +41,7 @@ public class SmallMap<K, V> : global::System.Collections.Generic.IDictionary<K, 
     return unchecked(-1);
   }
 
-  public virtual int Size() {
-    return ((this.mapArr == default!) ? 0 : (this.mapArr.Length >> unchecked((int)(1))));
-  }
+  public virtual int Count => ((this.mapArr == default!) ? 0 : (this.mapArr.Length >> unchecked((int)(1))));
 
   public virtual bool IsEmpty => ((this.mapArr == default!) || (this.mapArr.Length == 0));
 
@@ -241,7 +239,7 @@ public class SmallMap<K, V> : global::System.Collections.Generic.IDictionary<K, 
   global::System.Collections.Generic.ICollection<V> global::System.Collections.Generic.IDictionary<K,
     V>.Values => this.Values();
   int global::System.Collections.Generic.ICollection<global::System.Collections.Generic.KeyValuePair<K,
-    V>>.Count => this.Size();
+    V>>.Count => this.Count;
   bool global::System.Collections.Generic.ICollection<global::System.Collections.Generic.KeyValuePair<K,
     V>>.IsReadOnly => false;
   void global::System.Collections.Generic.IDictionary<K, V>.Add(K key, V value) => this.Put(key,

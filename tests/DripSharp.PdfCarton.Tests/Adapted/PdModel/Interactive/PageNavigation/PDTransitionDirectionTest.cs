@@ -10,19 +10,19 @@ public class PDTransitionDirectionTest {
       global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.None.COSBase,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(0,
-      ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.LeftToRight.COSBase!)).IntValue(),
+      ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.LeftToRight.COSBase!)).IntValue,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(90,
-      ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.BottomToTop.COSBase!)).IntValue(),
+      ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.BottomToTop.COSBase!)).IntValue,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(180,
-      ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.RightToLeft.COSBase!)).IntValue(),
+      ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.RightToLeft.COSBase!)).IntValue,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(270,
-      ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.TopToBottom.COSBase!)).IntValue(),
+      ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.TopToBottom.COSBase!)).IntValue,
       null);
     global::DripSharp.Testing.JavaAssertions.Equal(315,
-      ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.TopLeftToBottomRight.COSBase!)).IntValue(),
+      ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDTransitionDirection.TopLeftToBottomRight.COSBase!)).IntValue,
       null);
   }
 

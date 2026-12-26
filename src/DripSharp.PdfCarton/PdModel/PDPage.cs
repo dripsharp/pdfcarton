@@ -110,8 +110,8 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
         global::DripSharp.PdfCarton.Cos.COSArray array
           = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);
         global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDStream> streams
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDStream>(array.Size());
-        for (int i = 0; (i < array.Size()); i++) {
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDStream>(array.Count);
+        for (int i = 0; (i < array.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSStream stream
             = (global::DripSharp.PdfCarton.Cos.COSStream)(array.GetObject(i)!);
           global::DripSharp.Runtime.JavaCompat.Add(streams,
@@ -187,7 +187,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
           try {
             global::DripSharp.PdfCarton.IO.RandomAccessRead view = stream.CreateView();
             try {
-              limit.Add(stream, view.Length());
+              limit.Add(stream, view.Length);
             } catch (global::System.IO.IOException) {
               view.Dispose();
               throw;
@@ -218,10 +218,10 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
       global::DripSharp.PdfCarton.Cos.COSBase contents
         = this.page.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Contents);
       if ((contents is global::DripSharp.PdfCarton.Cos.COSStream)) {
-        return (((global::DripSharp.PdfCarton.Cos.COSStream)(contents!)).Size() > 0);
+        return (((global::DripSharp.PdfCarton.Cos.COSStream)(contents!)).Count > 0);
       } else {
         if ((contents is global::DripSharp.PdfCarton.Cos.COSArray)) {
-          return (((global::DripSharp.PdfCarton.Cos.COSArray)(contents!)).Size() > 0);
+          return (((global::DripSharp.PdfCarton.Cos.COSArray)(contents!)).Count > 0);
         }
       }
       return false;
@@ -376,7 +376,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
         = global::DripSharp.PdfCarton.PdModel.PDPageTree.GetInheritableAttribute(this.page,
         global::DripSharp.PdfCarton.Cos.COSName.Rotate);
       if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-        int rotationAngle = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).IntValue();
+        int rotationAngle = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).IntValue;
         if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(rotationAngle, 90) == 0)) {
           return global::DripSharp.Runtime.JavaCompat.IntegralRemainder(unchecked((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(rotationAngle,
             360) + 360)), 360);
@@ -404,8 +404,8 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
         beads = new global::DripSharp.PdfCarton.Cos.COSArray();
       }
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead> pdObjects
-        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead>(beads.Size());
-      for (int i = 0; (i < beads.Size()); i++) {
+        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead>(beads.Count);
+      for (int i = 0; (i < beads.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase @base = beads.GetObject(i);
         global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThreadBead bead = default!;
         if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
@@ -470,8 +470,8 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> Annotations {
-    get => this.GetAnnotations(new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
-        => true));
+    get => this.GetAnnotations((annotation)
+        => true);
     set => this.page.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Annots,
         new global::DripSharp.PdfCarton.Cos.COSArray(value));
   }
@@ -485,7 +485,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation> actuals
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation>();
-    for (int i = 0; (i < annots.Size()); i++) {
+    for (int i = 0; (i < annots.Count); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase item = annots.GetObject(i);
       if ((item == default!)) {
         continue;
@@ -493,7 +493,7 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
       try {
         global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation createdAnnotation
           = global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotation.CreateAnnotation(item);
-        if (annotationFilter.Accept(createdAnnotation)) {
+        if (annotationFilter(createdAnnotation)) {
           global::DripSharp.Runtime.JavaCompat.Add(actuals, createdAnnotation);
         }
       } catch (global::System.IO.IOException ex) {
@@ -526,8 +526,8 @@ global::DripSharp.PdfCarton.PdModel.Common.COSObjectable {
         return default!;
       }
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDViewportDictionary> viewports
-        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDViewportDictionary>(array.Size());
-      for (int i = 0; (i < array.Size()); ++i) {
+        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDViewportDictionary>(array.Count);
+      for (int i = 0; (i < array.Count); ++i) {
         global::DripSharp.PdfCarton.Cos.COSBase base2 = array.GetObject(i);
         if ((base2 is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
           global::DripSharp.Runtime.JavaCompat.Add(viewports,

@@ -36,7 +36,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
     global::DripSharp.PdfCarton.IO.RandomAccessReadView randomAccessReadView) : this(streamCache) {
     this.randomAccessReadView = randomAccessReadView;
     this.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Length,
-      (int)((int)(randomAccessReadView.Length())));
+      (int)((int)(randomAccessReadView.Length)));
   }
 
   private void CheckClosed() {
@@ -50,7 +50,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
     get {
       if ((this.streamCache == default!)) {
         this.streamCache
-          = global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache().Create();
+          = global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache()();
         this.closeStreamCache = true;
       }
       return this.streamCache;
@@ -97,7 +97,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
     if (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(filterList)) {
       if (((this.randomAccess == default!) && (this.randomAccessReadView != default!))) {
         return new global::DripSharp.PdfCarton.IO.RandomAccessReadView(this.randomAccessReadView,
-          (long)(0), this.randomAccessReadView.Length());
+          (long)(0), this.randomAccessReadView.Length);
       } else {
         return new global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer(this.CreateRawInputStream());
       }
@@ -148,7 +148,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
     public override void Dispose() {
       base.Dispose();
       this.__outer.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Length,
-        (int)((int)(this.__outer.randomAccess.Length())));
+        (int)((int)(this.__outer.randomAccess.Length)));
       this.__outer.isWriting = false;
     }
   }
@@ -184,7 +184,7 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
     public override void Dispose() {
       base.Dispose();
       this.__outer.SetInt(global::DripSharp.PdfCarton.Cos.COSName.Length,
-        (int)((int)(this.__outer.randomAccess.Length())));
+        (int)((int)(this.__outer.randomAccess.Length)));
       this.__outer.isWriting = false;
     }
   }
@@ -202,8 +202,8 @@ public class COSStream : global::DripSharp.PdfCarton.Cos.COSDictionary, global::
         global::DripSharp.PdfCarton.Cos.COSArray filterArray
           = (global::DripSharp.PdfCarton.Cos.COSArray)(filters!);
         filterList
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Filters.Filter>(filterArray.Size());
-        for (int i = 0; (i < filterArray.Size()); i++) {
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Filters.Filter>(filterArray.Count);
+        for (int i = 0; (i < filterArray.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSBase @base = filterArray.Get(i);
           if (!((@base is global::DripSharp.PdfCarton.Cos.COSName))) {
             throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Forbidden type in filter array: ",

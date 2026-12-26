@@ -33,7 +33,7 @@ public abstract class PDTerminalField
       global::DripSharp.PdfCarton.Cos.COSInteger ff
         = (global::DripSharp.PdfCarton.Cos.COSInteger)(this.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ff)!);
       if ((ff != default!)) {
-        retval = ff.IntValue();
+        retval = ff.IntValue;
       } else {
         if ((this.Parent != default!)) {
           retval = this.Parent.FieldFlags;
@@ -99,8 +99,8 @@ public abstract class PDTerminalField
         global::DripSharp.Runtime.JavaCompat.Add(widgets,
           new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationWidget(this.COSObject));
       } else {
-        if ((kids.Size() > 0)) {
-          for (int i = 0; (i < kids.Size()); i++) {
+        if ((kids.Count > 0)) {
+          for (int i = 0; (i < kids.Count); i++) {
             global::DripSharp.PdfCarton.Cos.COSBase kid = kids.GetObject(i);
             if ((kid is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
               global::DripSharp.Runtime.JavaCompat.Add(widgets,

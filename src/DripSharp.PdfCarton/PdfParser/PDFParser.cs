@@ -24,13 +24,13 @@ public class PDFParser : global::DripSharp.PdfCarton.PdfParser.COSParser {
   public PDFParser(global::DripSharp.PdfCarton.IO.RandomAccessRead source,
     string decryptionPassword, global::System.IO.Stream keyStore, string alias) : this(source,
     decryptionPassword, keyStore, alias,
-    (global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction)default!) {
+    (global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction)default!) {
 
   }
 
   public PDFParser(global::DripSharp.PdfCarton.IO.RandomAccessRead source,
     string decryptionPassword, global::System.IO.Stream keyStore, string alias,
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction)
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction)
   : base(source, decryptionPassword, keyStore, alias, streamCacheCreateFunction) {
 
   }

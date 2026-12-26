@@ -98,9 +98,11 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
     return remainingBytes;
   }
 
-  public virtual long Length() {
-    this.CheckClosed();
-    return this.size;
+  public virtual long Length {
+    get {
+      this.CheckClosed();
+      return this.size;
+    }
   }
 
   private void CheckClosed() {
@@ -126,7 +128,7 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   public virtual int Available() {
-    return (int)(global::System.Math.Min(unchecked((this.Length() - this.Position)),
+    return (int)(global::System.Math.Min(unchecked((this.Length - this.Position)),
       (long)(int.MaxValue)));
   }
 
@@ -147,7 +149,7 @@ public class RandomAccessReadMemoryMappedFile : global::DripSharp.PdfCarton.IO.R
   }
 
   public virtual void ReadFully(byte[] b, int offset, int length) {
-    if ((unchecked((this.Length() - this.Position)) < length)) {
+    if ((unchecked((this.Length - this.Position)) < length)) {
       throw new global::System.IO.EndOfStreamException("Premature end of buffer reached");
     }
     int bytesReadTotal = 0;

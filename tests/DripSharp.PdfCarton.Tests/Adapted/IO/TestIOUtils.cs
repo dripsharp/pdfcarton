@@ -186,13 +186,13 @@ public class TestIOUtils {
   }
 
   internal virtual void TestCreateMemoryOnlyStreamCache() {
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction function
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction function
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache();
     global::DripSharp.Testing.JavaAssertions.NotNull(function, null);
   }
 
   internal virtual void TestCreateTempFileOnlyStreamCache() {
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction function
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction function
       = global::DripSharp.PdfCarton.IO.IOUtils.CreateTempFileOnlyStreamCache();
     global::DripSharp.Testing.JavaAssertions.NotNull(function, null);
   }

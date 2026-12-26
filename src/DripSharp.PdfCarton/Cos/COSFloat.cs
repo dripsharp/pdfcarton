@@ -145,17 +145,11 @@ public class COSFloat : global::DripSharp.PdfCarton.Cos.COSNumber {
     return floatValue;
   }
 
-  public override float FloatValue() {
-    return this.value;
-  }
+  public override float FloatValue => this.value;
 
-  public override long LongValue() {
-    return unchecked((long)(global::DripSharp.Runtime.JavaCompat.NumberLongValue(this.value)));
-  }
+  public override long LongValue => unchecked((long)(global::DripSharp.Runtime.JavaCompat.NumberLongValue(this.value)));
 
-  public override int IntValue() {
-    return unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(this.value)));
-  }
+  public override int IntValue => unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(this.value)));
 
   public override bool Equals(object o) {
     return ((o is global::DripSharp.PdfCarton.Cos.COSFloat)

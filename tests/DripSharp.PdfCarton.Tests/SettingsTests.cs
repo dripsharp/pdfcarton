@@ -335,14 +335,14 @@ public sealed class SettingsTests : IDisposable
         using var stream = Compressed(new byte[100_000], filter);
 
         PdfCartonSettings.MaxDecodedStreamBytes = 100_000;
-        Assert.Equal(100_000, stream.CreateView().Length());
+        Assert.Equal(100_000, stream.CreateView().Length);
         PdfCartonSettings.MaxDecodedStreamBytes = 99_999;
         var error = Assert.ThrowsAny<IOException>(() => stream.CreateInputStream());
         Assert.Contains("PdfCartonSettings.MaxDecodedStreamBytes", error.Message);
         Assert.ThrowsAny<IOException>(() => stream.CreateView());
         Assert.ThrowsAny<IOException>(() => new PDStream(stream).ToByteArray());
         PdfCartonSettings.MaxDecodedStreamBytes = null;
-        Assert.Equal(100_000, stream.CreateView().Length());
+        Assert.Equal(100_000, stream.CreateView().Length);
     }
 
     [Fact]
@@ -354,7 +354,7 @@ public sealed class SettingsTests : IDisposable
 
         PdfCartonSettings.MaxDecodedStreamBytes = 1;
 
-        Assert.Equal(100_000, stream.CreateView().Length());
+        Assert.Equal(100_000, stream.CreateView().Length);
     }
 
     // A blank image compresses about 1000 times, and its size is limited already.

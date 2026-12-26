@@ -90,7 +90,7 @@ public class ActionManagerFactory {
       if ((nextDict is global::DripSharp.PdfCarton.Cos.COSArray)) {
         global::DripSharp.PdfCarton.Cos.COSArray array
           = (global::DripSharp.PdfCarton.Cos.COSArray)(nextDict!);
-        for (int i = 0; (i < array.Size()); ++i) {
+        for (int i = 0; (i < array.Count); ++i) {
           this.CallCreateAction(array.GetObject(i), ctx, result, alreadyCreated);
         }
       } else {

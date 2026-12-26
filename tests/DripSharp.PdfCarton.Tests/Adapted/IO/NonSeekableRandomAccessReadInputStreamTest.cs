@@ -321,19 +321,19 @@ public class NonSeekableRandomAccessReadInputStreamTest {
         = new global::DripSharp.PdfCarton.IO.NonSeekableRandomAccessReadInputStream(bais);
       global::System.Exception __dripsharpPrimary_257_31_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(unchecked((4096 * 2))), rar.Length(),
+        global::DripSharp.Testing.JavaAssertions.Equal((long)(unchecked((4096 * 2))), rar.Length,
           null);
         int len
           = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(new byte[unchecked((4096
           + 1))]);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(unchecked((4096 * 2))), rar.Length(),
+        global::DripSharp.Testing.JavaAssertions.Equal((long)(unchecked((4096 * 2))), rar.Length,
           null);
         global::DripSharp.Testing.JavaAssertions.Equal(unchecked((4096 + 1)), len, null);
         ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Rewind(2);
         global::DripSharp.Testing.JavaAssertions.Equal(1, rar.Read(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(2, rar.Read(), null);
         global::DripSharp.Testing.JavaAssertions.Equal(3, rar.Read(), null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(unchecked((4096 * 2))), rar.Length(),
+        global::DripSharp.Testing.JavaAssertions.Equal((long)(unchecked((4096 * 2))), rar.Length,
           null);
         byte[] buf = new byte[4096];
         len = ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(rar)).Read(buf);
@@ -388,7 +388,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
       => { rar.Available(); }, global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
       "available() on closed stream should throw IOException"));
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
-      => { rar.Length(); }, global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
+      => { _ = rar.Length; }, global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
       "length() on closed stream should throw IOException"));
     global::DripSharp.Testing.JavaAssertions.Throws<global::System.IO.IOException>(()
       => { _ = rar.IsEOF; }, global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
@@ -532,7 +532,7 @@ public class NonSeekableRandomAccessReadInputStreamTest {
       try {
         while ((rar.Read() != unchecked(-1))) {}
         global::DripSharp.Testing.JavaAssertions.True(rar.IsEOF, null);
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(100), rar.Length(), null);
+        global::DripSharp.Testing.JavaAssertions.Equal((long)(100), rar.Length, null);
       } catch (global::System.Exception __dripsharpCaught_449_53_0) {
         __dripsharpPrimary_449_53_0 = __dripsharpCaught_449_53_0;
         throw;

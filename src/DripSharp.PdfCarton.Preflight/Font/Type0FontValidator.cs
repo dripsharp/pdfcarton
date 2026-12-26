@@ -44,7 +44,7 @@ public class Type0FontValidator
     global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary = this.Font.COSObject;
     global::DripSharp.PdfCarton.Cos.COSArray array
       = fontDictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.DescendantFonts);
-    if (((array == default!) || (array.Size() != 1))) {
+    if (((array == default!) || (array.Count != 1))) {
       this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsCidkeyedInvalid,
         global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": CIDFont is missing from the DescendantFonts array or the size of array is greater than 1")));
@@ -219,7 +219,7 @@ public class Type0FontValidator
     global::DripSharp.PdfCarton.Cos.COSDictionary fontDictionary = this.Font.COSObject;
     global::DripSharp.PdfCarton.Cos.COSArray array
       = fontDictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.DescendantFonts);
-    if (((array != default!) && (array.Size() > 0))) {
+    if (((array != default!) && (array.Count > 0))) {
       global::DripSharp.PdfCarton.Cos.COSDictionary cidFont
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(array.GetObject(0)!);
       global::DripSharp.PdfCarton.Cos.COSDictionary cmsi

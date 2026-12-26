@@ -37,8 +37,8 @@ public sealed class MoveTo
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(base1!);
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
       = this.GraphicsContext;
-    global::DripSharp.PdfCarton.Drawing.Point2D pos = context.TransformedPoint(x.FloatValue(),
-      y.FloatValue());
+    global::DripSharp.PdfCarton.Drawing.Point2D pos = context.TransformedPoint(x.FloatValue,
+      y.FloatValue);
     context.MoveTo((float)(pos.X), (float)(pos.Y));
   }
 

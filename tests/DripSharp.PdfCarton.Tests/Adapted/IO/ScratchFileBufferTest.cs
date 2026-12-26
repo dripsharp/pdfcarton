@@ -49,7 +49,7 @@ public class ScratchFileBufferTest {
         global::DripSharp.PdfCarton.IO.RandomAccess scratchFileBuffer1 = scratchFile.CreateBuffer();
         scratchFileBuffer1.Write(bytes);
         global::DripSharp.Testing.JavaAssertions.Equal((long)(global::DripSharp.PdfCarton.IO.ScratchFileBufferTest.PAGE_SIZE),
-          scratchFileBuffer1.Length(), null);
+          scratchFileBuffer1.Length, null);
       } catch (global::System.Exception __dripsharpCaught_71_26_0) {
         __dripsharpPrimary_71_26_0 = __dripsharpCaught_71_26_0;
         throw;

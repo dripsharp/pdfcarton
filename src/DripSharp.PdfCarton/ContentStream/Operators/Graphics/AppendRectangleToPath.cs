@@ -36,10 +36,10 @@ public sealed class AppendRectangleToPath
     global::DripSharp.PdfCarton.Cos.COSNumber h
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(operands,
       3)!);
-    float x1 = x.FloatValue();
-    float y1 = y.FloatValue();
-    float x2 = (w.FloatValue() + x1);
-    float y2 = (h.FloatValue() + y1);
+    float x1 = x.FloatValue;
+    float y1 = y.FloatValue;
+    float x2 = (w.FloatValue + x1);
+    float y2 = (h.FloatValue + y1);
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
       = this.GraphicsContext;
     global::DripSharp.PdfCarton.Drawing.Point2D p0 = context.TransformedPoint(x1, y1);

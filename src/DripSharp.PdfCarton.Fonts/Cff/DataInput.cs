@@ -30,7 +30,7 @@ public interface DataInput {
 
   public byte[] ReadBytes(int length);
 
-  public int Length();
+  public int Length { get; }
 
   public int ReadOffset(int offSize);
 }

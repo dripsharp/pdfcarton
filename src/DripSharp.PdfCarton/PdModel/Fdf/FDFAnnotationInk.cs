@@ -60,7 +60,7 @@ public class FDFAnnotationInk : global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnot
         = base.Annot.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Inklist);
       if ((array != default!)) {
         global::System.Collections.Generic.IList<float[]> retval
-          = new global::System.Collections.Generic.List<float[]>(array.Size());
+          = new global::System.Collections.Generic.List<float[]>(array.Count);
         foreach (global::DripSharp.PdfCarton.Cos.COSBase entry in array) {
           global::DripSharp.Runtime.JavaCompat.Add(retval,
             ((global::DripSharp.PdfCarton.Cos.COSArray)(entry!)).ToFloatArray());

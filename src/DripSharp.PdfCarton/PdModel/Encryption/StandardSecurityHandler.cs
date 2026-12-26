@@ -199,7 +199,7 @@ public sealed class StandardSecurityHandler
 
   private byte[] GetDocumentIDBytes(global::DripSharp.PdfCarton.Cos.COSArray documentIDArray) {
     byte[] documentIDBytes;
-    if (((documentIDArray != default!) && (documentIDArray.Size() >= 1))) {
+    if (((documentIDArray != default!) && (documentIDArray.Count >= 1))) {
       global::DripSharp.PdfCarton.Cos.COSString id
         = (global::DripSharp.PdfCarton.Cos.COSString)(documentIDArray.GetObject(0)!);
       documentIDBytes = id.GetBytes();
@@ -382,7 +382,7 @@ public sealed class StandardSecurityHandler
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
     byte[] ownerPasswordBytes = global::DripSharp.Runtime.JavaCompat.StringGetBytes(ownerPassword,
       global::DripSharp.Runtime.JavaStandardCharsets.ISO88591);
-    if (((idArray == default!) || (idArray.Size() < 2))) {
+    if (((idArray == default!) || (idArray.Count < 2))) {
       global::DripSharp.Runtime.JavaMessageDigest md
         = global::DripSharp.PdfCarton.PdModel.Encryption.MessageDigests.GetMD5();
       global::System.Numerics.BigInteger time

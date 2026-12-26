@@ -214,10 +214,12 @@ public class NonSeekableRandomAccessReadInputStream
     return true;
   }
 
-  public virtual long Length() {
-    this.CheckClosed();
-    return unchecked((this.Size
-      + global::DripSharp.Runtime.JavaCompat.InputStreamAvailable(this.@is)));
+  public virtual long Length {
+    get {
+      this.CheckClosed();
+      return unchecked((this.Size
+        + global::DripSharp.Runtime.JavaCompat.InputStreamAvailable(this.@is)));
+    }
   }
 
   public virtual void Rewind(int bytes) {

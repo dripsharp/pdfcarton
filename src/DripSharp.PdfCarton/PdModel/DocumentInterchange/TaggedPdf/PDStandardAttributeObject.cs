@@ -39,8 +39,8 @@ public abstract class PDStandardAttributeObject
     if ((v is global::DripSharp.PdfCarton.Cos.COSArray)) {
       global::DripSharp.PdfCarton.Cos.COSArray array
         = (global::DripSharp.PdfCarton.Cos.COSArray)(v!);
-      string[] strings = new string[array.Size()];
-      for (int i = 0; (i < array.Size()); i++) {
+      string[] strings = new string[array.Count];
+      for (int i = 0; (i < array.Count); i++) {
         strings[i] = ((global::DripSharp.PdfCarton.Cos.COSName)(array.GetObject(i)!)).Value;
       }
       return strings;
@@ -72,8 +72,8 @@ public abstract class PDStandardAttributeObject
     if ((v is global::DripSharp.PdfCarton.Cos.COSArray)) {
       global::DripSharp.PdfCarton.Cos.COSArray array
         = (global::DripSharp.PdfCarton.Cos.COSArray)(v!);
-      string[] names = new string[array.Size()];
-      for (int i = 0; (i < array.Size()); i++) {
+      string[] names = new string[array.Count];
+      for (int i = 0; (i < array.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase item = array.GetObject(i);
         if ((item is global::DripSharp.PdfCarton.Cos.COSName)) {
           names[i] = ((global::DripSharp.PdfCarton.Cos.COSName)(item!)).Value;
@@ -108,7 +108,7 @@ public abstract class PDStandardAttributeObject
   protected internal virtual object GetNumberOrName(string name, string defaultValue) {
     global::DripSharp.PdfCarton.Cos.COSBase value = this.COSObject.GetDictionaryObject(name);
     if ((value is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSNumber)(value!)).FloatValue();
+      return ((global::DripSharp.PdfCarton.Cos.COSNumber)(value!)).FloatValue;
     }
     if ((value is global::DripSharp.PdfCarton.Cos.COSName)) {
       return ((global::DripSharp.PdfCarton.Cos.COSName)(value!)).Value;
@@ -140,17 +140,17 @@ public abstract class PDStandardAttributeObject
     if ((v is global::DripSharp.PdfCarton.Cos.COSArray)) {
       global::DripSharp.PdfCarton.Cos.COSArray array
         = (global::DripSharp.PdfCarton.Cos.COSArray)(v!);
-      float[] values = new float[array.Size()];
-      for (int i = 0; (i < array.Size()); i++) {
+      float[] values = new float[array.Count];
+      for (int i = 0; (i < array.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase item = array.GetObject(i);
         if ((item is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-          values[i] = ((global::DripSharp.PdfCarton.Cos.COSNumber)(item!)).FloatValue();
+          values[i] = ((global::DripSharp.PdfCarton.Cos.COSNumber)(item!)).FloatValue;
         }
       }
       return values;
     }
     if ((v is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-      return ((global::DripSharp.PdfCarton.Cos.COSNumber)(v!)).FloatValue();
+      return ((global::DripSharp.PdfCarton.Cos.COSNumber)(v!)).FloatValue;
     }
     if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(defaultValue,
       global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDStandardAttributeObject.Unspecified)
@@ -200,10 +200,10 @@ public abstract class PDStandardAttributeObject
     if ((array == default!)) {
       return default!;
     }
-    if ((array.Size() == 3)) {
+    if ((array.Count == 3)) {
       return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDGamma(array);
     } else {
-      if ((array.Size() == 4)) {
+      if ((array.Count == 4)) {
         return new global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDFourColours(array);
       }
     }

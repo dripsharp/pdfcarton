@@ -43,8 +43,8 @@ public class SetMatrix : global::DripSharp.PdfCarton.ContentStream.Operators.Ope
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(global::DripSharp.Runtime.JavaCompat.ListGet(arguments,
       5)!);
     global::DripSharp.PdfCarton.Util.Matrix matrix
-      = new global::DripSharp.PdfCarton.Util.Matrix(a.FloatValue(), b.FloatValue(), c.FloatValue(),
-      d.FloatValue(), e.FloatValue(), f.FloatValue());
+      = new global::DripSharp.PdfCarton.Util.Matrix(a.FloatValue, b.FloatValue, c.FloatValue,
+      d.FloatValue, e.FloatValue, f.FloatValue);
     global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     context.TextMatrix = matrix;
     context.TextLineMatrix = matrix.Clone();

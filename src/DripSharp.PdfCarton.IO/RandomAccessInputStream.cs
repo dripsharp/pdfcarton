@@ -26,7 +26,7 @@ public class RandomAccessInputStream : global::DripSharp.PdfCarton.IO.InputStrea
 
   internal override int Available() {
     return (int)(global::System.Math.Max((long)(0),
-      global::System.Math.Min(unchecked((this.input.Length() - this.position)),
+      global::System.Math.Min(unchecked((this.input.Length - this.position)),
       (long)(int.MaxValue))));
   }
 

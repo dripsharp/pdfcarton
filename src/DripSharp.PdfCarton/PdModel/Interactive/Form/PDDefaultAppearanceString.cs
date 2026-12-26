@@ -93,7 +93,7 @@ internal class PDDefaultAppearanceString {
     global::DripSharp.PdfCarton.Cos.COSName fontName
       = (global::DripSharp.PdfCarton.Cos.COSName)(base0!);
     global::DripSharp.PdfCarton.PdModel.Font.PDFont font = this.defaultResources.GetFont(fontName);
-    float fontSize = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base1!)).FloatValue();
+    float fontSize = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base1!)).FloatValue;
     if ((font == default!)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Could not find font: /",
         fontName.Value));

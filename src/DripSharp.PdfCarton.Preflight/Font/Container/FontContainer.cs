@@ -41,9 +41,7 @@ public abstract class FontContainer<T> : IFontContainer where T
   public virtual bool IsValid => (global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.ErrorBuffer)
       && this.IsEmbeddedFont);
 
-  public virtual bool ErrorsAleadyMerged() {
-    return this.errorsAlreadyMerged;
-  }
+  public virtual bool ErrorsAlreadyMerged => this.errorsAlreadyMerged;
 
   public virtual void SetErrorsAlreadyMerged(bool errorsAlreadyMerged) {
     this.errorsAlreadyMerged = errorsAlreadyMerged;
@@ -128,7 +126,7 @@ public interface IFontContainer {
   void Push(global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> errors);
   global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError> AllErrors { get; }
   bool IsValid { get; }
-  bool ErrorsAleadyMerged();
+  bool ErrorsAlreadyMerged { get; }
   void SetErrorsAlreadyMerged(bool errorsAlreadyMerged);
   bool IsEmbeddedFont { get; }
   void NotEmbedded();

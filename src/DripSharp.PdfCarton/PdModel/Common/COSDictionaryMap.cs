@@ -19,11 +19,9 @@ public class COSDictionaryMap<K, V> : global::System.Collections.Generic.IDictio
     this.map = dicMap;
   }
 
-  public virtual int Size() {
-    return this.map.Size();
-  }
+  public virtual int Count => this.map.Count;
 
-  public virtual bool IsEmpty => (this.Size() == 0);
+  public virtual bool IsEmpty => (this.Count == 0);
 
   public virtual bool ContainsKey(object key) {
     return global::DripSharp.Runtime.JavaCompat.MapContainsKey(this.actuals, key);
@@ -116,13 +114,13 @@ public class COSDictionaryMap<K, V> : global::System.Collections.Generic.IDictio
           actualObject = ((global::DripSharp.PdfCarton.Cos.COSString)(cosObj!)).String;
         } else {
           if ((cosObj is global::DripSharp.PdfCarton.Cos.COSInteger)) {
-            actualObject = ((global::DripSharp.PdfCarton.Cos.COSInteger)(cosObj!)).IntValue();
+            actualObject = ((global::DripSharp.PdfCarton.Cos.COSInteger)(cosObj!)).IntValue;
           } else {
             if ((cosObj is global::DripSharp.PdfCarton.Cos.COSName)) {
               actualObject = ((global::DripSharp.PdfCarton.Cos.COSName)(cosObj!)).Value;
             } else {
               if ((cosObj is global::DripSharp.PdfCarton.Cos.COSFloat)) {
-                actualObject = ((global::DripSharp.PdfCarton.Cos.COSFloat)(cosObj!)).FloatValue();
+                actualObject = ((global::DripSharp.PdfCarton.Cos.COSFloat)(cosObj!)).FloatValue;
               } else {
                 if ((cosObj is global::DripSharp.PdfCarton.Cos.COSBoolean)) {
                   actualObject = (((global::DripSharp.PdfCarton.Cos.COSBoolean)(cosObj!)).Value
@@ -150,7 +148,7 @@ public class COSDictionaryMap<K, V> : global::System.Collections.Generic.IDictio
   global::System.Collections.Generic.ICollection<V> global::System.Collections.Generic.IDictionary<K,
     V>.Values => this.Values();
   int global::System.Collections.Generic.ICollection<global::System.Collections.Generic.KeyValuePair<K,
-    V>>.Count => this.Size();
+    V>>.Count => this.Count;
   bool global::System.Collections.Generic.ICollection<global::System.Collections.Generic.KeyValuePair<K,
     V>>.IsReadOnly => false;
   void global::System.Collections.Generic.IDictionary<K, V>.Add(K key, V value) => this.Put(key,

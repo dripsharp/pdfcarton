@@ -87,7 +87,7 @@ public abstract class PDFunction : global::DripSharp.PdfCarton.PdModel.Common.CO
           this.numberOfOutputValues = 0;
         } else {
           this.numberOfOutputValues
-            = global::DripSharp.Runtime.JavaCompat.IntegralDivide(rangeValues.Size(), 2);
+            = global::DripSharp.Runtime.JavaCompat.IntegralDivide(rangeValues.Count, 2);
         }
       }
       return this.numberOfOutputValues;
@@ -103,7 +103,7 @@ public abstract class PDFunction : global::DripSharp.PdfCarton.PdModel.Common.CO
     get {
       if ((this.numberOfInputValues == unchecked(-1))) {
         global::DripSharp.PdfCarton.Cos.COSArray array = this.DomainValues;
-        this.numberOfInputValues = global::DripSharp.Runtime.JavaCompat.IntegralDivide(array.Size(),
+        this.numberOfInputValues = global::DripSharp.Runtime.JavaCompat.IntegralDivide(array.Count,
           2);
       }
       return this.numberOfInputValues;
@@ -146,7 +146,7 @@ public abstract class PDFunction : global::DripSharp.PdfCarton.PdModel.Common.CO
   protected internal virtual float[] ClipToRange(float[] inputValues) {
     global::DripSharp.PdfCarton.Cos.COSArray rangesArray = this.RangeValues;
     float[] result;
-    if (((rangesArray != default!) && (rangesArray.Size() > 0))) {
+    if (((rangesArray != default!) && (rangesArray.Count > 0))) {
       float[] rangeValues = rangesArray.ToFloatArray();
       int numberOfRanges = global::DripSharp.Runtime.JavaCompat.IntegralDivide(rangeValues.Length,
         2);

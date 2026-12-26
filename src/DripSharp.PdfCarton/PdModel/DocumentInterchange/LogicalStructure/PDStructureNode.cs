@@ -173,7 +173,7 @@ public abstract class PDStructureNode : global::DripSharp.PdfCarton.PdModel.Comm
         global::DripSharp.PdfCarton.Cos.COSArray array
           = (global::DripSharp.PdfCarton.Cos.COSArray)(k!);
         bool removed = array.RemoveObject(@object);
-        if ((array.Size() == 1)) {
+        if ((array.Count == 1)) {
           this.COSObject.SetItem(global::DripSharp.PdfCarton.Cos.COSName.K,
             array.GetObject(0));
         }
@@ -214,7 +214,7 @@ public abstract class PDStructureNode : global::DripSharp.PdfCarton.PdModel.Comm
       if ((kid is global::DripSharp.PdfCarton.Cos.COSInteger)) {
         global::DripSharp.PdfCarton.Cos.COSInteger mcid
           = (global::DripSharp.PdfCarton.Cos.COSInteger)(kid!);
-        return mcid.IntValue();
+        return mcid.IntValue;
       }
     }
     return default!;

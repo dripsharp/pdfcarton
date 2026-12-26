@@ -248,8 +248,8 @@ public class FDFDictionary : global::DripSharp.PdfCarton.PdModel.Common.COSObjec
         = this.fdf.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Fields);
       if ((fieldArray != default!)) {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField> fields
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(fieldArray.Size());
-        for (int i = 0; (i < fieldArray.Size()); i++) {
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFField>(fieldArray.Count);
+        for (int i = 0; (i < fieldArray.Count); i++) {
           global::DripSharp.Runtime.JavaCompat.Add(fields,
             new global::DripSharp.PdfCarton.PdModel.Fdf.FDFField((global::DripSharp.PdfCarton.Cos.COSDictionary)(fieldArray.GetObject(i)!)));
         }
@@ -276,8 +276,8 @@ public class FDFDictionary : global::DripSharp.PdfCarton.PdModel.Common.COSObjec
         = this.fdf.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Pages);
       if ((pageArray != default!)) {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFPage> pages
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFPage>(pageArray.Size());
-        for (int i = 0; (i < pageArray.Size()); i++) {
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFPage>(pageArray.Count);
+        for (int i = 0; (i < pageArray.Count); i++) {
           global::DripSharp.Runtime.JavaCompat.Add(pages,
             new global::DripSharp.PdfCarton.PdModel.Fdf.FDFPage((global::DripSharp.PdfCarton.Cos.COSDictionary)(pageArray.Get(i)!)));
         }
@@ -310,8 +310,8 @@ public class FDFDictionary : global::DripSharp.PdfCarton.PdModel.Common.COSObjec
         = this.fdf.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Annots);
       if ((annotArray != default!)) {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotation> annots
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotation>(annotArray.Size());
-        for (int i = 0; (i < annotArray.Size()); i++) {
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotation>(annotArray.Count);
+        for (int i = 0; (i < annotArray.Count); i++) {
           global::DripSharp.Runtime.JavaCompat.Add(annots,
             global::DripSharp.PdfCarton.PdModel.Fdf.FDFAnnotation.Create((global::DripSharp.PdfCarton.Cos.COSDictionary)(annotArray.GetObject(i)!)));
         }
@@ -343,8 +343,8 @@ public class FDFDictionary : global::DripSharp.PdfCarton.PdModel.Common.COSObjec
         = this.fdf.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.EmbeddedFdfs);
       if ((embeddedArray != default!)) {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification> embedded
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification>(embeddedArray.Size());
-        for (int i = 0; (i < embeddedArray.Size()); i++) {
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification>(embeddedArray.Count);
+        for (int i = 0; (i < embeddedArray.Count); i++) {
           global::DripSharp.Runtime.JavaCompat.Add(embedded,
             global::DripSharp.PdfCarton.PdModel.Common.FileSpecification.PDFileSpecification.CreateFS(embeddedArray.Get(i)));
         }

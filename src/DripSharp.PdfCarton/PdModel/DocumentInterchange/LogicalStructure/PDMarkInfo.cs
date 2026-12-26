@@ -26,9 +26,7 @@ public class PDMarkInfo : global::DripSharp.PdfCarton.PdModel.Common.COSObjectab
     set => this.dictionary.SetBoolean("Marked", value);
   }
 
-  public virtual bool UsesUserProperties() {
-    return this.dictionary.GetBoolean("UserProperties", false);
-  }
+  public virtual bool UsesUserProperties => this.dictionary.GetBoolean("UserProperties", false);
 
   public virtual void SetUserProperties(bool userProps) {
     this.dictionary.SetBoolean("UserProperties", userProps);

@@ -51,7 +51,7 @@ public abstract class Filter {
         && (obj is global::DripSharp.PdfCarton.Cos.COSArray))) {
         global::DripSharp.PdfCarton.Cos.COSArray array
           = (global::DripSharp.PdfCarton.Cos.COSArray)(obj!);
-        if ((index < array.Size())) {
+        if ((index < array.Count)) {
           global::DripSharp.PdfCarton.Cos.COSBase objAtIndex = array.GetObject(index);
           if ((objAtIndex is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
             return (global::DripSharp.PdfCarton.Cos.COSDictionary)(objAtIndex!);
@@ -162,7 +162,7 @@ public abstract class Filter {
         randomAccessWriteBuffer!.Seek((long)(0));
         input
           = new global::DripSharp.PdfCarton.IO.RandomAccessInputStream(randomAccessWriteBuffer!);
-        length = randomAccessWriteBuffer!.Length();
+        length = randomAccessWriteBuffer!.Length;
       }
       if (((length <= 0) || (length
         >= global::DripSharp.Runtime.JavaCompat.IntegralDivide(global::DripSharp.PdfCarton.IO.RandomAccessReadBuffer.DefaultChunkSize4kb,

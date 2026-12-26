@@ -36,8 +36,8 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
         = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
       if ((kids != default!)) {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode> pdObjects
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>(kids.Size());
-        for (int i = 0; (i < kids.Size()); i++) {
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode>(kids.Count);
+        for (int i = 0; (i < kids.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSBase @base = kids.GetObject(i);
           global::DripSharp.PdfCarton.PdModel.Common.PDNumberTreeNode childNode;
           if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
@@ -127,7 +127,7 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
       global::DripSharp.PdfCarton.Cos.COSArray numbersArray
         = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Nums);
       if ((numbersArray != default!)) {
-        int size = numbersArray.Size();
+        int size = numbersArray.Count;
         indices = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<int,
           global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>();
         if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(size, 2) != 0)) {
@@ -147,7 +147,7 @@ public class PDNumberTreeNode : global::DripSharp.PdfCarton.PdModel.Common.COSOb
             = (global::DripSharp.PdfCarton.Cos.COSInteger)(@base!);
           global::DripSharp.PdfCarton.Cos.COSBase cosValue = numbersArray.GetObject(unchecked((i
             + 1)));
-          global::DripSharp.Runtime.JavaCompat.MapPut(indices!, key.IntValue(), ((cosValue
+          global::DripSharp.Runtime.JavaCompat.MapPut(indices!, key.IntValue, ((cosValue
             == default!) ? (global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)(default!)
             : this.ConvertCOSToPD(cosValue)));
         }

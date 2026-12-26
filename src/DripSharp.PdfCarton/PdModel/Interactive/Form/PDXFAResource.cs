@@ -35,7 +35,7 @@ public sealed class PDXFAResource : global::DripSharp.PdfCarton.PdModel.Common.C
       try {
         global::DripSharp.PdfCarton.Filters.CombinedDecodeLimit limit
           = new global::DripSharp.PdfCarton.Filters.CombinedDecodeLimit();
-        for (int i = 1; (i < cosArray.Size()); i += 2) {
+        for (int i = 1; (i < cosArray.Count); i += 2) {
           global::DripSharp.PdfCarton.Cos.COSBase cosObj = cosArray.GetObject(i);
           if ((cosObj is global::DripSharp.PdfCarton.Cos.COSStream)) {
             global::DripSharp.PdfCarton.Cos.COSStream packet

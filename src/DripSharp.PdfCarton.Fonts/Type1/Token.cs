@@ -59,17 +59,11 @@ internal class Token {
 
   public virtual global::DripSharp.PdfCarton.Fonts.Type1.TokenKind Kind => this.kind;
 
-  public virtual int IntValue() {
-    return unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ParseFloat(this.text))));
-  }
+  public virtual int IntValue => unchecked((int)(global::DripSharp.Runtime.JavaCompat.NumberIntValue(global::DripSharp.Runtime.JavaCompat.ParseFloat(this.text))));
 
-  public virtual float FloatValue() {
-    return global::DripSharp.Runtime.JavaCompat.ParseFloat(this.text);
-  }
+  public virtual float FloatValue => global::DripSharp.Runtime.JavaCompat.ParseFloat(this.text);
 
-  public virtual bool BooleanValue() {
-    return global::DripSharp.Runtime.JavaCompat.Equals(this.text, "true");
-  }
+  public virtual bool BooleanValue => global::DripSharp.Runtime.JavaCompat.Equals(this.text, "true");
 
   public virtual byte[] Data => this.data;
 

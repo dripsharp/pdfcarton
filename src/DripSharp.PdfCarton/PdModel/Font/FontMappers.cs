@@ -21,12 +21,14 @@ public sealed class FontMappers {
     }
   }
 
-  public static global::DripSharp.PdfCarton.PdModel.Font.FontMapper Instance() {
-    if ((global::DripSharp.PdfCarton.PdModel.Font.FontMappers.__field_instance == default!)) {
-      global::DripSharp.PdfCarton.PdModel.Font.FontMappers.__field_instance
-        = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.DefaultFontMapper.INSTANCE;
+  public static global::DripSharp.PdfCarton.PdModel.Font.FontMapper Instance {
+    get {
+      if ((global::DripSharp.PdfCarton.PdModel.Font.FontMappers.__field_instance == default!)) {
+        global::DripSharp.PdfCarton.PdModel.Font.FontMappers.__field_instance
+          = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.DefaultFontMapper.INSTANCE;
+      }
+      return global::DripSharp.PdfCarton.PdModel.Font.FontMappers.__field_instance;
     }
-    return global::DripSharp.PdfCarton.PdModel.Font.FontMappers.__field_instance;
   }
 
   public static void Set(global::DripSharp.PdfCarton.PdModel.Font.FontMapper fontMapper) {

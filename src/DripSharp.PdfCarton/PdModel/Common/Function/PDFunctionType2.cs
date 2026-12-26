@@ -24,7 +24,7 @@ public class PDFunctionType2 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     } else {
       this.c0 = new global::DripSharp.PdfCarton.Cos.COSArray();
     }
-    if ((this.c0.Size() == 0)) {
+    if ((this.c0.Count == 0)) {
       this.c0.Add(new global::DripSharp.PdfCarton.Cos.COSFloat((float)(0)));
     }
     global::DripSharp.PdfCarton.Cos.COSArray cosArray1
@@ -34,7 +34,7 @@ public class PDFunctionType2 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     } else {
       this.c1 = new global::DripSharp.PdfCarton.Cos.COSArray();
     }
-    if ((this.c1.Size() == 0)) {
+    if ((this.c1.Count == 0)) {
       this.c1.Add(new global::DripSharp.PdfCarton.Cos.COSFloat((float)(1)));
     }
     this.exponent = this.COSObject.GetFloat(global::DripSharp.PdfCarton.Cos.COSName.N);
@@ -44,10 +44,10 @@ public class PDFunctionType2 : global::DripSharp.PdfCarton.PdModel.Common.Functi
 
   public override float[] Eval(float[] input) {
     float xToN = (float)(global::System.Math.Pow((double)(input[0]), (double)(this.exponent)));
-    float[] result = new float[global::System.Math.Min(this.c0.Size(), this.c1.Size())];
+    float[] result = new float[global::System.Math.Min(this.c0.Count, this.c1.Count)];
     for (int j = 0; (j < result.Length); j++) {
-      float c0j = ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.c0.Get(j)!)).FloatValue();
-      float c1j = ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.c1.Get(j)!)).FloatValue();
+      float c0j = ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.c0.Get(j)!)).FloatValue;
+      float c1j = ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.c1.Get(j)!)).FloatValue;
       result[j] = (c0j + (xToN * (c1j - c0j)));
     }
     return this.ClipToRange(result);

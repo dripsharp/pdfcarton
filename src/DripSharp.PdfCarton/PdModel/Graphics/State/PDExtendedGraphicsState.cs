@@ -170,14 +170,14 @@ public class PDExtendedGraphicsState : global::DripSharp.PdfCarton.PdModel.Commo
       global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern retval = default!;
       global::DripSharp.PdfCarton.Cos.COSArray dp
         = this.dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.D);
-      if (((dp != default!) && (dp.Size() == 2))) {
+      if (((dp != default!) && (dp.Count == 2))) {
         global::DripSharp.PdfCarton.Cos.COSBase dashArray = dp.GetObject(0);
         global::DripSharp.PdfCarton.Cos.COSBase phase = dp.GetObject(1);
         if (((dashArray is global::DripSharp.PdfCarton.Cos.COSArray)
           && (phase is global::DripSharp.PdfCarton.Cos.COSNumber))) {
           retval
             = new global::DripSharp.PdfCarton.PdModel.Graphics.PDLineDashPattern((global::DripSharp.PdfCarton.Cos.COSArray)(dashArray!),
-            ((global::DripSharp.PdfCarton.Cos.COSNumber)(phase!)).IntValue());
+            ((global::DripSharp.PdfCarton.Cos.COSNumber)(phase!)).IntValue);
         }
       }
       return retval!;
@@ -219,7 +219,7 @@ public class PDExtendedGraphicsState : global::DripSharp.PdfCarton.PdModel.Commo
       if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
         global::DripSharp.PdfCarton.Cos.COSNumber value
           = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-        retval = value.IntValue();
+        retval = value.IntValue;
       }
       return retval!;
     }
@@ -300,7 +300,7 @@ public class PDExtendedGraphicsState : global::DripSharp.PdfCarton.PdModel.Commo
     if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
       global::DripSharp.PdfCarton.Cos.COSNumber value
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-      retval = value.FloatValue();
+      retval = value.FloatValue;
     }
     return retval!;
   }
@@ -319,7 +319,7 @@ public class PDExtendedGraphicsState : global::DripSharp.PdfCarton.PdModel.Commo
       global::DripSharp.PdfCarton.Cos.COSBase @base
         = this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Tr);
       if (((@base is global::DripSharp.PdfCarton.Cos.COSArray)
-        && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Size() != 4))) {
+        && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Count != 4))) {
         return default!;
       }
       return @base;
@@ -332,7 +332,7 @@ public class PDExtendedGraphicsState : global::DripSharp.PdfCarton.PdModel.Commo
       global::DripSharp.PdfCarton.Cos.COSBase @base
         = this.dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Tr2);
       if (((@base is global::DripSharp.PdfCarton.Cos.COSArray)
-        && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Size() != 4))) {
+        && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Count != 4))) {
         return default!;
       }
       return @base;

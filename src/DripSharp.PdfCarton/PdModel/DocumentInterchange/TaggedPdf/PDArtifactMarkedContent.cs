@@ -40,7 +40,7 @@ public class PDArtifactMarkedContent
     global::DripSharp.PdfCarton.Cos.COSArray a
       = this.Properties.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Attached);
     if ((a != default!)) {
-      for (int i = 0; (i < a.Size()); i++) {
+      for (int i = 0; (i < a.Count); i++) {
         if (global::DripSharp.Runtime.JavaCompat.Equals(edge, a.GetName(i))) {
           return true;
         }

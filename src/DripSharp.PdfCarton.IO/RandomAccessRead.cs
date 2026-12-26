@@ -19,7 +19,7 @@ public interface RandomAccessRead : global::System.IDisposable {
 
   public void Seek(long position);
 
-  public long Length();
+  public long Length { get; }
 
   public bool IsClosed { get; }
 

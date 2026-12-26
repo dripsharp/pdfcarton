@@ -226,7 +226,7 @@ public abstract class PreflightStreamEngine
       if ((csHelper! == default!)) {
         csInlinedBase = this.ToLongName(csInlinedBase);
         if (((csInlinedBase is global::DripSharp.PdfCarton.Cos.COSArray)
-          && (((global::DripSharp.PdfCarton.Cos.COSArray)(csInlinedBase!)).Size() > 1))) {
+          && (((global::DripSharp.PdfCarton.Cos.COSArray)(csInlinedBase!)).Count > 1))) {
           global::DripSharp.PdfCarton.Cos.COSArray srcArray
             = (global::DripSharp.PdfCarton.Cos.COSArray)(csInlinedBase!);
           global::DripSharp.PdfCarton.Cos.COSBase csType = srcArray.Get(0);

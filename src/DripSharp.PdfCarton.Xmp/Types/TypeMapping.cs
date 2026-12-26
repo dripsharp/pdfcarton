@@ -194,7 +194,7 @@ public sealed class TypeMapping {
     string nsuri, string prefix, string propertyName, object value) {
     global::DripSharp.PdfCarton.Xmp.Types.PropertiesDescription pm = this.InitializePropMapping(clz);
     global::DripSharp.PdfCarton.Xmp.Types.PropertyType simpleType = pm.GetPropertyType(propertyName);
-    global::DripSharp.PdfCarton.Xmp.Types.Types type = simpleType.Type();
+    global::DripSharp.PdfCarton.Xmp.Types.Types type = simpleType.Type;
     return this.InstanciateSimpleProperty(nsuri, prefix, propertyName, value, type);
   }
 
@@ -472,13 +472,9 @@ public sealed class TypeMapping {
       this.__capture_1 = __capture_1;
     }
 
-    public global::System.Type AnnotationType() {
-      return default!;
-    }
+    public global::System.Type AnnotationType => default!;
 
-    public global::DripSharp.PdfCarton.Xmp.Types.Types Type() {
-      return this.__capture_0;
-    }
+    public global::DripSharp.PdfCarton.Xmp.Types.Types Type => this.__capture_0;
 
     public global::DripSharp.PdfCarton.Xmp.Types.Cardinality Card() {
       return this.__capture_1;

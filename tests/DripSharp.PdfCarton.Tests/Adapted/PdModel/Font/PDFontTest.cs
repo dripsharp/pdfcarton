@@ -266,13 +266,13 @@ public class PDFontTest {
       "testFullEmbeddingTTC skipped, no .ttc files available"));
     global::System.Collections.Generic.IList<string> names
       = new global::System.Collections.Generic.List<string>();
-    ttc!.ProcessAllFonts(new global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.__TrueTypeFontProcessorFunctionalAdapter((ttf)
+    ttc!.ProcessAllFonts((ttf)
       => {
         global::DripSharp.Runtime.JavaCompat.@out.WriteLine(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
         global::DripSharp.Runtime.JavaCompat.Concat("TrueType font in collection: ",
         ttf.Name)));
         global::DripSharp.Runtime.JavaCompat.Add(names, ttf.Name);
-      }));
+      });
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf
       = ttc!.GetFontByName(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       global::DripSharp.Runtime.JavaCompat.ListGet(names, 0)));

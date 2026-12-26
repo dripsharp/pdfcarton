@@ -192,14 +192,14 @@ public class PreflightContentStream
         }
         return;
       } else {
-        if ((!(fontContainer.IsValid) && !(fontContainer.ErrorsAleadyMerged()))) {
+        if ((!(fontContainer.IsValid) && !(fontContainer.ErrorsAlreadyMerged))) {
           base.Context.AddValidationErrors(fontContainer.AllErrors);
           fontContainer.SetErrorsAlreadyMerged(true);
           return;
         }
       }
     }
-    if ((!(fontContainer.IsValid) && fontContainer.ErrorsAleadyMerged())) {
+    if ((!(fontContainer.IsValid) && fontContainer.ErrorsAlreadyMerged)) {
       return;
     }
     global::System.IO.Stream @in = global::DripSharp.Runtime.JavaCompat.NewMemoryStream(@string);

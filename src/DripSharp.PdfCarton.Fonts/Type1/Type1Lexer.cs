@@ -176,7 +176,7 @@ internal class Type1Lexer {
                                     "-|"))) {
                                     if (((prevToken != default!) && (prevToken.Kind
                                       == global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER))) {
-                                      return this.ReadCharString(prevToken.IntValue());
+                                      return this.ReadCharString(prevToken.IntValue);
                                     } else {
                                       throw new global::System.IO.IOException("expected INTEGER before -| or RD");
                                     }

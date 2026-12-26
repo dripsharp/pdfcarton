@@ -65,7 +65,7 @@ public class TrueTypeCollection : global::System.IDisposable {
   public virtual void ProcessAllFonts(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.TrueTypeFontProcessor trueTypeFontProcessor) {
     for (int i = 0; (i < this.numFonts); i++) {
       global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont font = this.GetFontAtIndex(i);
-      trueTypeFontProcessor.Process(font);
+      trueTypeFontProcessor(font);
     }
   }
 
@@ -88,7 +88,7 @@ public class TrueTypeCollection : global::System.IDisposable {
                 = ttc.CreateFontParserAtIndexAndSeek(i);
               global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders headers
                 = parser.ParseTableHeaders(new global::DripSharp.PdfCarton.Fonts.Ttf.TTCDataStream(ttc.stream));
-              trueTypeFontProcessor.Process(headers);
+              trueTypeFontProcessor(headers);
             }
           } catch (global::System.Exception __dripsharpCaught_141_36_0) {
             __dripsharpPrimary_141_36_0 = __dripsharpCaught_141_36_0;
@@ -143,39 +143,9 @@ public class TrueTypeCollection : global::System.IDisposable {
     return default!;
   }
 
-  public interface TrueTypeFontProcessor {
-    public void Process(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf);
-  }
+  public delegate void TrueTypeFontProcessor(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf);
 
-  public sealed class __TrueTypeFontProcessorFunctionalAdapter
-  : global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.TrueTypeFontProcessor {
-    private readonly global::System.Action<global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont> implementation;
-
-    public __TrueTypeFontProcessorFunctionalAdapter(global::System.Action<global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont> implementation) {
-      this.implementation = implementation;
-    }
-
-    public void Process(global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttf) {
-      this.implementation(ttf);
-    }
-  }
-
-  public interface TrueTypeFontHeadersProcessor {
-    public void Process(global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders fontHeaders);
-  }
-
-  public sealed class __TrueTypeFontHeadersProcessorFunctionalAdapter
-  : global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.TrueTypeFontHeadersProcessor {
-    private readonly global::System.Action<global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders> implementation;
-
-    public __TrueTypeFontHeadersProcessorFunctionalAdapter(global::System.Action<global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders> implementation) {
-      this.implementation = implementation;
-    }
-
-    public void Process(global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders fontHeaders) {
-      this.implementation(fontHeaders);
-    }
-  }
+  public delegate void TrueTypeFontHeadersProcessor(global::DripSharp.PdfCarton.Fonts.Ttf.FontHeaders fontHeaders);
 
   public virtual void Dispose() {
     this.stream.Dispose();

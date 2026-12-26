@@ -87,10 +87,10 @@ public class PDSquareAppearanceHandler
         return bs.Width;
       }
       global::DripSharp.PdfCarton.Cos.COSArray borderCharacteristics = annotation.Border;
-      if ((borderCharacteristics.Size() >= 3)) {
+      if ((borderCharacteristics.Count >= 3)) {
         global::DripSharp.PdfCarton.Cos.COSBase @base = borderCharacteristics.GetObject(2);
         if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-          return ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue();
+          return ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue;
         }
       }
       return 1;

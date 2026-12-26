@@ -48,7 +48,7 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
               = ff3Stream.COSObject.CreateView();
             global::System.Exception __dripsharpPrimary_86_39_0 = null!;
             try {
-              if (((randomAccessRead.Length() > 0)
+              if (((randomAccessRead.Length > 0)
                 && (((global::DripSharp.PdfCarton.IO.RandomAccessRead)(randomAccessRead)).Peek()
                 == (int)'%'))) {
                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDCIDFontType0.LOG,
@@ -92,7 +92,7 @@ public class PDCIDFontType0 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
       this.__field_isDamaged = false;
     } else {
       global::DripSharp.PdfCarton.PdModel.Font.CIDFontMapping mapping
-        = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance().GetCIDFont(this.BaseFont,
+        = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance.GetCIDFont(this.BaseFont,
         this.FontDescriptor, this.CIDSystemInfo);
       global::DripSharp.PdfCarton.Fonts.FontBoxFont font;
       if (mapping.IsCIDFont) {

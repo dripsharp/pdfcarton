@@ -33,7 +33,7 @@ public class RandomAccessReadMemoryMappedFileTest {
         global::DripSharp.PdfCarton.Tests.Support.TestPath("io", "RandomAccessReadFile1.txt"))));
       global::System.Exception __dripsharpPrimary_56_31_0 = null!;
       try {
-        global::DripSharp.Testing.JavaAssertions.Equal((long)(130), randomAccessSource.Length(),
+        global::DripSharp.Testing.JavaAssertions.Equal((long)(130), randomAccessSource.Length,
           null);
       } catch (global::System.Exception __dripsharpCaught_56_31_0) {
         __dripsharpPrimary_56_31_0 = __dripsharpCaught_56_31_0;
@@ -73,7 +73,7 @@ public class RandomAccessReadMemoryMappedFileTest {
       global::DripSharp.PdfCarton.Tests.Support.TestPath("io",
       "seek should have thrown an IOException"));
     global::DripSharp.Testing.JavaAssertions.False(randomAccessSource.IsEOF, null);
-    randomAccessSource.Seek(randomAccessSource.Length());
+    randomAccessSource.Seek(randomAccessSource.Length);
     global::DripSharp.Testing.JavaAssertions.True(randomAccessSource.IsEOF, null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1), randomAccessSource.Read(), null);
     global::DripSharp.Testing.JavaAssertions.Equal(unchecked(-1),

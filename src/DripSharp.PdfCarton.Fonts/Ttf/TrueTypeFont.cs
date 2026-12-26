@@ -50,7 +50,7 @@ global::DripSharp.PdfCarton.Fonts.FontBoxFont {
     internal set => this.version = value;
   }
 
-  public virtual bool IsEnableGsub {
+  public virtual bool EnableGsub {
     get => this.enableGsub;
     set => this.enableGsub = value;
   }

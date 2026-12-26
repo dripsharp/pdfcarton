@@ -104,7 +104,7 @@ public class PDCIDFontType2 : global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont
   private global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont FindFontOrSubstitute() {
     global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont ttfFont;
     global::DripSharp.PdfCarton.PdModel.Font.CIDFontMapping mapping
-      = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance().GetCIDFont(this.BaseFont,
+      = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance.GetCIDFont(this.BaseFont,
       this.FontDescriptor, this.CIDSystemInfo);
     if (mapping.IsCIDFont) {
       ttfFont = mapping.Font;

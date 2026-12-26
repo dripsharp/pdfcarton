@@ -25,8 +25,8 @@ public class PDUserAttributeObject
     global::DripSharp.PdfCarton.Cos.COSArray p
       = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.P);
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserProperty> properties
-      = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserProperty>(p.Size());
-    for (int i = 0; (i < p.Size()); i++) {
+      = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserProperty>(p.Count);
+    for (int i = 0; (i < p.Count); i++) {
       global::DripSharp.Runtime.JavaCompat.Add(properties,
         new global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDUserProperty((global::DripSharp.PdfCarton.Cos.COSDictionary)(p.GetObject(i)!),
         this));

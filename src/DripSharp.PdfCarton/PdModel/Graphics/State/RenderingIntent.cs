@@ -44,9 +44,7 @@ public sealed class RenderingIntent {
     this.value = value;
   }
 
-  public string StringValue() {
-    return this.value;
-  }
+  public string StringValue => this.value;
 
   public static RenderingIntent[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<RenderingIntent>();

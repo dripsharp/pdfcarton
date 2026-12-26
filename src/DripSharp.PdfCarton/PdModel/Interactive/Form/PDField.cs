@@ -162,7 +162,7 @@ public abstract class PDField : global::DripSharp.PdfCarton.PdModel.Common.COSOb
     global::DripSharp.PdfCarton.Cos.COSArray kids
       = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
     if ((kids != default!)) {
-      for (int i = 0; ((retval! == default!) && (i < kids.Size())); i++) {
+      for (int i = 0; ((retval! == default!) && (i < kids.Count)); i++) {
         global::DripSharp.PdfCarton.Cos.COSDictionary kidDictionary
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(kids.GetObject(i)!);
         if (global::DripSharp.Runtime.JavaCompat.Equals(name[nameIndex],

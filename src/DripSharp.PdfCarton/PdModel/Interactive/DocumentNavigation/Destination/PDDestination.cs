@@ -15,7 +15,7 @@ public abstract class PDDestination
       = default!;
     if ((@base == default!)) {} else {
       if ((((@base is global::DripSharp.PdfCarton.Cos.COSArray)
-        && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Size() > 1))
+        && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Count > 1))
         && (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).GetObject(1) is global::DripSharp.PdfCarton.Cos.COSName))) {
         global::DripSharp.PdfCarton.Cos.COSArray array
           = (global::DripSharp.PdfCarton.Cos.COSArray)(@base!);

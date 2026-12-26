@@ -40,7 +40,7 @@ public class PDAcroFormFromAnnotsTest {
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__79_31.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
         global::DripSharp.PdfCarton.Cos.COSArray cosFields
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Initially there shall be 0 fields"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__84_24
@@ -95,7 +95,7 @@ public class PDAcroFormFromAnnotsTest {
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__117_31.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
         global::DripSharp.PdfCarton.Cos.COSArray cosFields
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Initially there shall be 0 fields"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__122_24
@@ -129,8 +129,8 @@ public class PDAcroFormFromAnnotsTest {
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
         global::DripSharp.PdfCarton.Cos.COSArray cosFields
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
-        numCosFormFields = cosFields.Size();
-        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Size(),
+        numCosFormFields = cosFields.Count;
+        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Initially there shall be 0 fields"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
@@ -162,7 +162,7 @@ public class PDAcroFormFromAnnotsTest {
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
         global::DripSharp.PdfCarton.Cos.COSArray cosFields
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Initially there shall be 0 fields"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm
@@ -223,7 +223,7 @@ public class PDAcroFormFromAnnotsTest {
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(catalog__219_31.COSObject.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.AcroForm)!);
         global::DripSharp.PdfCarton.Cos.COSArray cosFields
           = (global::DripSharp.PdfCarton.Cos.COSArray)(cosAcroForm.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Fields)!);
-        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Size(),
+        global::DripSharp.Testing.JavaAssertions.Equal(0, cosFields.Count,
           global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
           "Initially there shall be 0 fields"));
         global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm__224_24

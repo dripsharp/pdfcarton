@@ -80,12 +80,12 @@ public class PDFMergerUtility {
     global::DripSharp.Runtime.JavaCompat.AddAll(this.sources, sourcesList);
   }
 
-  public virtual void MergeDocuments(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+  public virtual void MergeDocuments(global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     this.MergeDocuments(streamCacheCreateFunction,
       global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters.DefaultCompression);
   }
 
-  public virtual void MergeDocuments(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction,
+  public virtual void MergeDocuments(global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction,
     global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters compressParameters) {
     if ((this.documentMergeMode
       == global::DripSharp.PdfCarton.MultiPdf.DocumentMergeMode.PdfboxLegacyMode)) {
@@ -98,9 +98,9 @@ public class PDFMergerUtility {
     }
   }
 
-  private void OptimizedMergeDocuments(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction,
+  private void OptimizedMergeDocuments(global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction,
     global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters compressParameters) {
-    global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction strmCacheFunc
+    global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction strmCacheFunc
       = ((streamCacheCreateFunction != default!) ? streamCacheCreateFunction
       : global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache()); {
       global::DripSharp.PdfCarton.PdModel.PDDocument destination
@@ -153,10 +153,10 @@ public class PDFMergerUtility {
     }
   }
 
-  private void LegacyMergeDocuments(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction,
+  private void LegacyMergeDocuments(global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction,
     global::DripSharp.PdfCarton.PdfWriter.Compress.CompressParameters compressParameters) {
     if (!global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.sources)) {
-      global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction strmCacheFunc
+      global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction strmCacheFunc
         = ((streamCacheCreateFunction != default!) ? streamCacheCreateFunction
         : global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache()); {
         global::DripSharp.PdfCarton.PdModel.PDDocument destination
@@ -332,21 +332,21 @@ public class PDFMergerUtility {
       global::DripSharp.PdfCarton.Cos.COSArray srcNums
         = srcLabels.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Nums);
       if ((srcNums != default!)) {
-        int startSize = destNums.Size();
-        for (int i__664_26 = 0; (i__664_26 < srcNums.Size()); i__664_26 += 2) {
+        int startSize = destNums.Count;
+        for (int i__664_26 = 0; (i__664_26 < srcNums.Count); i__664_26 += 2) {
           global::DripSharp.PdfCarton.Cos.COSBase @base = srcNums.GetObject(i__664_26);
           if (!((@base is global::DripSharp.PdfCarton.Cos.COSNumber))) {
             global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.MultiPdf.PDFMergerUtility.LOG,
               global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("page labels ignored, index ",
               i__664_26), " should be a number, but is "), @base)));
-            while ((destNums.Size() > startSize)) {
+            while ((destNums.Count > startSize)) {
               destNums.Remove(startSize);
             }
             break;
           }
           global::DripSharp.PdfCarton.Cos.COSNumber labelIndex
             = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-          long labelIndexValue = labelIndex.IntValue();
+          long labelIndexValue = labelIndex.IntValue;
           destNums.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Get(unchecked((labelIndexValue
             + destPageCount))));
           destNums.Add(cloner.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSBase>(srcNums.GetObject(unchecked((i__664_26
@@ -622,7 +622,7 @@ public class PDFMergerUtility {
     }
     destMark.IsMarked = true;
     destMark.IsSuspect = (srcMark.IsSuspect || destMark.IsSuspect);
-    destMark.IsSuspect = (srcMark.UsesUserProperties() || destMark.UsesUserProperties());
+    destMark.IsSuspect = (srcMark.UsesUserProperties || destMark.UsesUserProperties);
     destCatalog.MarkInfo = destMark;
   }
 
@@ -641,7 +641,7 @@ public class PDFMergerUtility {
         srcKArray.Add(clonedSrcKEntry);
       }
     }
-    if ((srcKArray.Size() == 0)) {
+    if ((srcKArray.Count == 0)) {
       return;
     }
     global::DripSharp.PdfCarton.Cos.COSArray dstKArray
@@ -654,7 +654,7 @@ public class PDFMergerUtility {
         dstKArray.Add(dstKEntry);
       }
     }
-    if (((dstKArray.Size() == 1)
+    if (((dstKArray.Count == 1)
       && (dstKArray.GetObject(0) is global::DripSharp.PdfCarton.Cos.COSDictionary))) {
       global::DripSharp.PdfCarton.Cos.COSDictionary topKDict
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(dstKArray.GetObject(0)!);
@@ -672,7 +672,7 @@ public class PDFMergerUtility {
         }
       }
     }
-    if ((dstKArray.Size() == 0)) {
+    if ((dstKArray.Count == 0)) {
       this.UpdateParentEntry(srcKArray, destStructTree.COSObject,
         (global::DripSharp.PdfCarton.Cos.COSName)default!);
       destStructTree.K = srcKArray;
@@ -693,7 +693,7 @@ public class PDFMergerUtility {
   }
 
   private bool HasOnlyDocumentsOrParts(global::DripSharp.PdfCarton.Cos.COSArray kLevelOneArray) {
-    for (int i = 0; (i < kLevelOneArray.Size()); ++i) {
+    for (int i = 0; (i < kLevelOneArray.Count); ++i) {
       global::DripSharp.PdfCarton.Cos.COSBase @base = kLevelOneArray.GetObject(i);
       if (!((@base is global::DripSharp.PdfCarton.Cos.COSDictionary))) {
         return false;
@@ -713,7 +713,7 @@ public class PDFMergerUtility {
   private void UpdateParentEntry(global::DripSharp.PdfCarton.Cos.COSArray kArray,
     global::DripSharp.PdfCarton.Cos.COSDictionary newParent,
     global::DripSharp.PdfCarton.Cos.COSName newStructureType) {
-    for (int i = 0; (i < kArray.Size()); i++) {
+    for (int i = 0; (i < kArray.Count); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase subEntry = kArray.GetObject(i);
       if ((subEntry is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
         global::DripSharp.PdfCarton.Cos.COSDictionary dictEntry
@@ -1076,7 +1076,7 @@ public class PDFMergerUtility {
     if (!this.updatedReferences.Add(parentTreeEntry)) {
       return;
     }
-    for (int i = 0; (i < parentTreeEntry.Size()); i++) {
+    for (int i = 0; (i < parentTreeEntry.Count); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase subEntry = parentTreeEntry.GetObject(i);
       if ((subEntry is global::DripSharp.PdfCarton.Cos.COSArray)) {
         this.UpdatePageReferences(cloner, (global::DripSharp.PdfCarton.Cos.COSArray)(subEntry!),
@@ -1111,7 +1111,7 @@ public class PDFMergerUtility {
   }
 
   private bool IsDynamicXfa(global::DripSharp.PdfCarton.PdModel.Interactive.Form.PDAcroForm acroForm) {
-    return ((acroForm != default!) && acroForm.XfaIsDynamic());
+    return ((acroForm != default!) && acroForm.IsXfaDynamic);
   }
 
   private void MergeInto(global::DripSharp.PdfCarton.Cos.COSDictionary src,

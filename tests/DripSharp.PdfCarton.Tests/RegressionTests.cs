@@ -261,7 +261,7 @@ public sealed class RegressionTests
         {
             Assert.Equal(level, node.GetInt(COSName.GetPDFName("Level")));
             var kids = node.GetCOSArray(COSName.Kids);
-            Assert.Equal(2, kids.Size());
+            Assert.Equal(2, kids.Count);
             Assert.Same(kids.GetObject(0), kids.GetObject(1));
             node = (COSDictionary)kids.GetObject(0);
         }

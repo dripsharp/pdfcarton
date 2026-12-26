@@ -162,7 +162,7 @@ public abstract class PDAnnotation : global::DripSharp.PdfCarton.PdModel.Common.
         = this.dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rect);
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rectangle = default!;
       if ((rectArray != default!)) {
-        if ((((((rectArray.Size() == 4)
+        if ((((((rectArray.Count == 4)
           && (rectArray.GetObject(0) is global::DripSharp.PdfCarton.Cos.COSNumber))
           && (rectArray.GetObject(1) is global::DripSharp.PdfCarton.Cos.COSNumber))
           && (rectArray.GetObject(2) is global::DripSharp.PdfCarton.Cos.COSNumber))
@@ -342,12 +342,12 @@ public abstract class PDAnnotation : global::DripSharp.PdfCarton.PdModel.Common.
       global::DripSharp.PdfCarton.Cos.COSArray border
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Border);
       if ((border != default!)) {
-        if ((border.Size() < 3)) {
+        if ((border.Count < 3)) {
           global::DripSharp.PdfCarton.Cos.COSArray newBorder
             = new global::DripSharp.PdfCarton.Cos.COSArray();
           newBorder.AddAll(border);
           border = newBorder;
-          while ((border.Size() < 3)) {
+          while ((border.Count < 3)) {
             border.Add(global::DripSharp.PdfCarton.Cos.COSInteger.Zero);
           }
         }
@@ -371,7 +371,7 @@ public abstract class PDAnnotation : global::DripSharp.PdfCarton.PdModel.Common.
     global::DripSharp.PdfCarton.Cos.COSArray cs = this.COSObject.GetCOSArray(itemName);
     if ((cs != default!)) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace = default!;
-      switch (cs.Size()) {
+      switch (cs.Count) {
         case var __case_819_18_0 when __case_819_18_0 == 1:
           colorSpace = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance;
           break;

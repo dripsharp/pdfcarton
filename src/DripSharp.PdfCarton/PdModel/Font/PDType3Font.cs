@@ -166,7 +166,7 @@ public class PDType3Font : global::DripSharp.PdfCarton.PdModel.Font.PDSimpleFont
   }
 
   private bool CheckFontMatrixValues(global::DripSharp.PdfCarton.Cos.COSArray matrix) {
-    return (((matrix != default!) && (matrix.Size() == 6))
+    return (((matrix != default!) && (matrix.Count == 6))
       && global::DripSharp.Runtime.JavaCompat.AllValues(global::DripSharp.Runtime.JavaCompat.Stream(matrix.ToCOSNumberFloatList()),
       (value0) => value0 is not null));
   }

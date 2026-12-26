@@ -124,7 +124,7 @@ internal static class Program
             "array-wrap-dereference-update",
             Join(
                 array.IsDirect,
-                array.Size(),
+                array.Count,
                 array.Get(0) is COSObject,
                 ReferenceEquals(array.GetObject(0), indirect),
                 array.IndexOfObject(indirect),

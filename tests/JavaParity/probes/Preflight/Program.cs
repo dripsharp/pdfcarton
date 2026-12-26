@@ -268,7 +268,7 @@ internal static class Program
             initialEmpty,
             pushedString,
             pushedNull,
-            path.Size(),
+            path.Count,
             path.GetClosestTypePosition(typeof(string)),
             path.GetClosestTypePosition(typeof(int)),
             path.GetPathElement<int>(1, typeof(int)),
@@ -284,7 +284,7 @@ internal static class Program
             "pop-and-clear",
             popped,
             path.IsEmpty,
-            path.Size());
+            path.Count);
     }
 
     private static void ObserveParsers(

@@ -267,9 +267,7 @@ public abstract class PDSimpleFont : global::DripSharp.PdfCarton.PdModel.Font.PD
     throw new global::System.NotSupportedException();
   }
 
-  public override bool WillBeSubset() {
-    return false;
-  }
+  public override bool WillBeSubset => false;
 
   public override bool HasExplicitWidth(int code) {
     if (base.Dict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Widths)) {

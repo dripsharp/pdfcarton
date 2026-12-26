@@ -591,8 +591,8 @@ internal sealed class FileSystemFontProvider
       string hash = (global::DripSharp.PdfCarton.PdModel.Font.FileSystemFontProvider.SKIP_CHECKSUMS
         ? global::DripSharp.PdfCarton.PdModel.Font.FileSystemFontProvider.CHECKSUM_PLACEHOLDER
         : global::DripSharp.PdfCarton.PdModel.Font.FileSystemFontProvider.ComputeHash(global::DripSharp.Runtime.JavaCompat.OpenInputStream(global::DripSharp.Runtime.JavaCompat.FileToPath(ttcFile))));
-      global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.ProcessAllFontHeaders(ttcFile, new global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.__TrueTypeFontHeadersProcessorFunctionalAdapter((fontHeaders)
-          => this.AddTrueTypeFontImpl(fontHeaders, ttcFile, hash)));
+      global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeCollection.ProcessAllFontHeaders(ttcFile, (fontHeaders)
+          => this.AddTrueTypeFontImpl(fontHeaders, ttcFile, hash));
     } catch (global::System.IO.IOException e) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.FileSystemFontProvider.LOG,
         (global::System.Exception)e,

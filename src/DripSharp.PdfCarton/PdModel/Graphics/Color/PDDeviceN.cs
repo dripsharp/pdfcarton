@@ -55,7 +55,7 @@ public class PDDeviceN : global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSp
       resources);
     this.tintTransform
       = global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction.Create(base.Array.GetObject(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceN.TINT_TRANSFORM));
-    if ((base.Array.Size() > global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceN.DEVICEN_ATTRIBUTES)) {
+    if ((base.Array.Count > global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceN.DEVICEN_ATTRIBUTES)) {
       this.attributes
         = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceNAttributes((global::DripSharp.PdfCarton.Cos.COSDictionary)(base.Array.GetObject(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceN.DEVICEN_ATTRIBUTES)!));
     }
@@ -315,7 +315,7 @@ public class PDDeviceN : global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDSp
       if ((value == default!)) {
         base.Array.Remove(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceN.DEVICEN_ATTRIBUTES);
       } else {
-        while ((base.Array.Size()
+        while ((base.Array.Count
           <= global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceN.DEVICEN_ATTRIBUTES)) {
           base.Array.Add(global::DripSharp.PdfCarton.Cos.COSNull.Null);
         }

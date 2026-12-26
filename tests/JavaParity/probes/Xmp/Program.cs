@@ -122,7 +122,7 @@ internal static class Program
                 factory.Namespace,
                 propertyNames.Count,
                 string.Join(",", propertyNames),
-                factory.GetPropertyType("title").Type().ToString(),
+                factory.GetPropertyType("title").Type.ToString(),
                 factory.GetPropertyType("title").Card().ToString(),
                 deterministicRegistryOrder));
 
@@ -162,7 +162,7 @@ internal static class Program
                 mapping.IsDefinedType("PdfCartonExtension"),
                 mapping.IsDefinedTypeNamespace(extensionNamespace),
                 mapping.GetDefinedDescriptionByNamespace(extensionNamespace, "field")
-                    .GetPropertyType("field").Type().ToString()));
+                    .GetPropertyType("field").Type.ToString()));
     }
 
     private static void ObserveSimpleAndStructuredValues()

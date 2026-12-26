@@ -487,14 +487,14 @@ internal sealed class SampledImageReader {
             float[] colorKeyRanges = default!;
             global::DripSharp.PdfCarton.Drawing.Bitmap colorKeyMask = default!;
             if ((colorKey != default!)) {
-              if ((colorKey.Size() >= unchecked((numComponents * 2)))) {
+              if ((colorKey.Count >= unchecked((numComponents * 2)))) {
                 colorKeyRanges = colorKey.ToFloatArray();
                 colorKeyMask = global::DripSharp.PdfCarton.Drawing.DrawingHelpers.CreateBitmap(width,
                   height, global::DripSharp.PdfCarton.Drawing.DrawingHelpers.TYPE_BYTE_GRAY);
               } else {
                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Graphics.Image.SampledImageReader.LOG,
                   global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("colorKey mask size is ",
-                  colorKey.Size()), ", should be "), unchecked((numComponents * 2))),
+                  colorKey.Count), ", should be "), unchecked((numComponents * 2))),
                   ", ignored")));
               }
             }
@@ -610,13 +610,13 @@ internal sealed class SampledImageReader {
     global::DripSharp.PdfCarton.Cos.COSArray cosDecode = pdImage.Decode;
     if ((cosDecode != default!)) {
       int numberOfComponents = pdImage.ColorSpace.NumberOfComponents;
-      if ((cosDecode.Size() >= unchecked((numberOfComponents * 2)))) {
+      if ((cosDecode.Count >= unchecked((numberOfComponents * 2)))) {
         bool error = false;
         float[] decode = new float[unchecked((numberOfComponents * 2))];
         for (int i = 0; (i < decode.Length); ++i) {
           global::DripSharp.PdfCarton.Cos.COSBase @base = cosDecode.Get(i);
           if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-            decode[i] = ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue();
+            decode[i] = ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue;
           } else {
             error = true;
             break;

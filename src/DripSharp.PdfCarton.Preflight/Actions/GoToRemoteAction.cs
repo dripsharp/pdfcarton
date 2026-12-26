@@ -42,7 +42,7 @@ public class GoToRemoteAction : global::DripSharp.PdfCarton.Preflight.Actions.Go
     if ((dest is global::DripSharp.PdfCarton.Cos.COSArray)) {
       global::DripSharp.PdfCarton.Cos.COSArray ar
         = (global::DripSharp.PdfCarton.Cos.COSArray)(dest!);
-      if ((ar.Size() < 2)) {
+      if ((ar.Count < 2)) {
         base.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxDictInvalid,
           "Destination array must have at least 2 elements"));
         return false;

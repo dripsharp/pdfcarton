@@ -36,7 +36,7 @@ public class ICCProfileWrapper {
     if ((outputIntents == default!)) {
       return default!;
     }
-    for (int i = 0; (i < outputIntents.Size()); ++i) {
+    for (int i = 0; (i < outputIntents.Count); ++i) {
       global::DripSharp.PdfCarton.Cos.COSDictionary outputIntentDict
         = (global::DripSharp.PdfCarton.Cos.COSDictionary)(outputIntents.GetObject(i)!);
       global::DripSharp.PdfCarton.Cos.COSBase destOutputProfile

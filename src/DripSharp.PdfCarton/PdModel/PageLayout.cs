@@ -54,9 +54,7 @@ public sealed class PageLayout {
     this.value = value;
   }
 
-  public string StringValue() {
-    return this.value;
-  }
+  public string StringValue => this.value;
 
   public static PageLayout[] Values()
     => global::DripSharp.Runtime.JavaCompat.EnumValues<PageLayout>();

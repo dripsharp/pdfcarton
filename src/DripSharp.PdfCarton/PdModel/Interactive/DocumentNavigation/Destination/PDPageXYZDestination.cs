@@ -50,7 +50,7 @@ public class PDPageXYZDestination
     get {
       global::DripSharp.PdfCarton.Cos.COSBase obj = base.Array.GetObject(4);
       if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-        return ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue();
+        return ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue;
       }
       return unchecked(-1);
     }

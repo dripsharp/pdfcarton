@@ -100,8 +100,8 @@ public class PDDocumentCatalog : global::DripSharp.PdfCarton.PdModel.Common.COSO
         this.root.SetItem(global::DripSharp.PdfCarton.Cos.COSName.Threads, array);
       }
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThread> pdObjects
-        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThread>(array.Size());
-      for (int i = 0; (i < array.Size()); i++) {
+        = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThread>(array.Count);
+      for (int i = 0; (i < array.Count); i++) {
         global::DripSharp.Runtime.JavaCompat.Add(pdObjects,
           new global::DripSharp.PdfCarton.PdModel.Interactive.PageNavigation.PDThread((global::DripSharp.PdfCarton.Cos.COSDictionary)(array.GetObject(i)!)));
       }
@@ -223,7 +223,7 @@ public class PDDocumentCatalog : global::DripSharp.PdfCarton.PdModel.Common.COSO
         = this.root.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.OutputIntents);
       if ((array != default!)) {
         retval
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDOutputIntent>(array.Size());
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDOutputIntent>(array.Count);
         foreach (global::DripSharp.PdfCarton.Cos.COSBase __foreachValue_cosBase in array) {
           global::DripSharp.PdfCarton.Cos.COSBase cosBase = __foreachValue_cosBase; {
             if ((cosBase is global::DripSharp.PdfCarton.Cos.COSObject)) {
@@ -276,7 +276,7 @@ public class PDDocumentCatalog : global::DripSharp.PdfCarton.PdModel.Common.COSO
         return global::DripSharp.PdfCarton.PdModel.PageMode.UseNone;
       }
     }
-    set => this.root.SetName(global::DripSharp.PdfCarton.Cos.COSName.PageMode, value.StringValue());
+    set => this.root.SetName(global::DripSharp.PdfCarton.Cos.COSName.PageMode, value.StringValue);
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.PageLayout PageLayout {
@@ -294,7 +294,7 @@ public class PDDocumentCatalog : global::DripSharp.PdfCarton.PdModel.Common.COSO
       }
       return global::DripSharp.PdfCarton.PdModel.PageLayout.SinglePage;
     }
-    set => this.root.SetName(global::DripSharp.PdfCarton.Cos.COSName.PageLayout, value.StringValue());
+    set => this.root.SetName(global::DripSharp.PdfCarton.Cos.COSName.PageLayout, value.StringValue);
   }
 
   public virtual global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDURIDictionary URI {

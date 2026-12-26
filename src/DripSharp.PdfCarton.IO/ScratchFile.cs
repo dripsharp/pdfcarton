@@ -51,9 +51,9 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
   }
 
   public ScratchFile(global::DripSharp.PdfCarton.IO.MemoryUsageSetting memUsageSetting) {
-    this.maxMainMemoryIsRestricted = (!(memUsageSetting.UseMainMemory())
+    this.maxMainMemoryIsRestricted = (!(memUsageSetting.UsesMainMemory)
       || memUsageSetting.IsMainMemoryRestricted);
-    this.useScratchFile = (this.maxMainMemoryIsRestricted && memUsageSetting.UseTempFile());
+    this.useScratchFile = (this.maxMainMemoryIsRestricted && memUsageSetting.UsesTempFile);
     this.scratchFileDirectory = (this.useScratchFile
       ? (global::DripSharp.Runtime.JavaFile)memUsageSetting.TempDir
       : (global::DripSharp.Runtime.JavaFile)(default!));
@@ -66,7 +66,7 @@ public class ScratchFile : global::DripSharp.PdfCarton.IO.RandomAccessStreamCach
       ? (int)(global::System.Math.Min((long)(int.MaxValue),
       global::DripSharp.Runtime.JavaCompat.IntegralDivide(memUsageSetting.MaxStorageBytes,
       global::DripSharp.PdfCarton.IO.ScratchFile.PAGE_SIZE))) : int.MaxValue);
-    this.inMemoryMaxPageCount = (memUsageSetting.UseMainMemory()
+    this.inMemoryMaxPageCount = (memUsageSetting.UsesMainMemory
       ? (memUsageSetting.IsMainMemoryRestricted
       ? (int)(global::System.Math.Min((long)(int.MaxValue),
       global::DripSharp.Runtime.JavaCompat.IntegralDivide(memUsageSetting.MaxMainMemoryBytes,

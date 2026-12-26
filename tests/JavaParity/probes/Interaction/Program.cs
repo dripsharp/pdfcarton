@@ -663,7 +663,7 @@ internal static class Program
             launch.O,
             launch.P,
             reset.Flags,
-            reset.Fields.Size(),
+            reset.Fields.Count,
             submit.Flags,
             hide.H);
 

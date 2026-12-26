@@ -345,7 +345,7 @@ public class StandardColorSpaceHelper
         nValue)));
       return false;
     }
-    int nNumberValue = ((global::DripSharp.PdfCarton.Cos.COSNumber)(nValue!)).IntValue();
+    int nNumberValue = ((global::DripSharp.PdfCarton.Cos.COSNumber)(nValue!)).IntValue;
     if ((((nNumberValue != 1) && (nNumberValue != 3)) && (nNumberValue != 4))) {
       this.Context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorGraphicOutputIntentInvalidEntry,
         global::DripSharp.Runtime.JavaCompat.Concat("/N entry of ICC profile must be 1, 3 or 4, but is ",

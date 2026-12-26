@@ -74,7 +74,7 @@ public class PageModeTest {
   internal virtual void StringValueOutputNotNull() {
     global::DripSharp.PdfCarton.PdModel.PageMode objectUnderTest
       = global::DripSharp.PdfCarton.PdModel.PageMode.UseOptionalContent;
-    string retval = objectUnderTest.StringValue();
+    string retval = objectUnderTest.StringValue;
     global::DripSharp.Testing.JavaAssertions.Equal("UseOC", retval, null);
   }
 

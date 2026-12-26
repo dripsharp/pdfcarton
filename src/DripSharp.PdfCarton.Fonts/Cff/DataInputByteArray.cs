@@ -72,9 +72,7 @@ public class DataInputByteArray : global::DripSharp.PdfCarton.Fonts.Cff.DataInpu
     return bytes;
   }
 
-  public virtual int Length() {
-    return this.inputBuffer.Length;
-  }
+  public virtual int Length => this.inputBuffer.Length;
 
   public virtual int ReadInt() {
     int b1 = this.ReadUnsignedByte();

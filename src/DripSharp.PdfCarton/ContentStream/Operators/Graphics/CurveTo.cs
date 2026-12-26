@@ -46,12 +46,12 @@ public class CurveTo
       5)!);
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
       = this.GraphicsContext;
-    global::DripSharp.PdfCarton.Drawing.Point2D point1 = context.TransformedPoint(x1.FloatValue(),
-      y1.FloatValue());
-    global::DripSharp.PdfCarton.Drawing.Point2D point2 = context.TransformedPoint(x2.FloatValue(),
-      y2.FloatValue());
-    global::DripSharp.PdfCarton.Drawing.Point2D point3 = context.TransformedPoint(x3.FloatValue(),
-      y3.FloatValue());
+    global::DripSharp.PdfCarton.Drawing.Point2D point1 = context.TransformedPoint(x1.FloatValue,
+      y1.FloatValue);
+    global::DripSharp.PdfCarton.Drawing.Point2D point2 = context.TransformedPoint(x2.FloatValue,
+      y2.FloatValue);
+    global::DripSharp.PdfCarton.Drawing.Point2D point3 = context.TransformedPoint(x3.FloatValue,
+      y3.FloatValue);
     if ((context.CurrentPoint == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.CurveTo.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("curveTo (",

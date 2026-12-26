@@ -26,7 +26,7 @@ public class SetTextRise : global::DripSharp.PdfCarton.ContentStream.Operators.O
     }
     global::DripSharp.PdfCarton.Cos.COSNumber rise
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-    this.Context.GraphicsState.TextState.Rise = rise.FloatValue();
+    this.Context.GraphicsState.TextState.Rise = rise.FloatValue;
   }
 
   public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextRise;

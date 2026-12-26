@@ -131,7 +131,7 @@ public class COSWriterCompressionPool {
       }
     }
     if (@base is global::DripSharp.PdfCarton.Cos.COSArray array) {
-      for (int i = 0; i < array.Size(); i++) {
+      for (int i = 0; i < array.Count; i++) {
         global::DripSharp.PdfCarton.Cos.COSBase element = array.Get(i);
         if ((this.FilterElement(element) && this.queued.Add(element))) {
           next.Add(element);

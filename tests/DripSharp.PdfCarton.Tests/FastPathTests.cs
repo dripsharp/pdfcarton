@@ -85,7 +85,7 @@ public sealed class FastPathTests
             text = random.Next(5) switch { 0 => "-" + text, 1 => "+" + text, _ => text };
 
             var expected = float.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);
-            Assert.Equal(expected, new COSFloat(text).FloatValue());
+            Assert.Equal(expected, new COSFloat(text).FloatValue);
         }
     }
 
@@ -208,7 +208,7 @@ public sealed class FastPathTests
             using var written = new MemoryStream();
             if (number is COSFloat real) real.WritePDF(written);
             else ((COSInteger)number).WritePDF(written);
-            return $"{number.GetType().Name} {BitConverter.SingleToInt32Bits(number.FloatValue())} {Encoding.ASCII.GetString(written.ToArray())}";
+            return $"{number.GetType().Name} {BitConverter.SingleToInt32Bits(number.FloatValue)} {Encoding.ASCII.GetString(written.ToArray())}";
         }
     }
 

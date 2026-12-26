@@ -85,7 +85,7 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.PdModel.Common.
         if ((colorSpace is global::DripSharp.PdfCarton.Cos.COSArray)) {
           global::DripSharp.PdfCarton.Cos.COSArray array
             = (global::DripSharp.PdfCarton.Cos.COSArray)(colorSpace!);
-          if ((array.Size() == 0)) {
+          if ((array.Count == 0)) {
             throw new global::System.IO.IOException("Colorspace array is empty");
           }
           global::DripSharp.PdfCarton.Cos.COSBase @base__165_21 = array.GetObject(0);
@@ -120,7 +120,7 @@ public abstract class PDColorSpace : global::DripSharp.PdfCarton.PdModel.Common.
                         return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDLab(array);
                       } else {
                         if ((name__170_21 == global::DripSharp.PdfCarton.Cos.COSName.Pattern)) {
-                          if ((array.Size() == 1)) {
+                          if ((array.Count == 1)) {
                             return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern(resources);
                           } else {
                             return new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDPattern(resources,

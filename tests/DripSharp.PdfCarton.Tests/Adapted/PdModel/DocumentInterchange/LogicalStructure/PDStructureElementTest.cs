@@ -31,7 +31,7 @@ public class PDStructureElementTest {
     global::DripSharp.Testing.JavaAssertions.Equal(117, attributeSet.Count, null);
     int cnt
       = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::System.Linq.Enumerable.Aggregate(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Stream(attributeSet),
-      (value0) => value0.Size()), 0, global::DripSharp.Runtime.JavaCompat.SumInt));
+      (value0) => value0.Count), 0, global::DripSharp.Runtime.JavaCompat.SumInt));
     global::DripSharp.Testing.JavaAssertions.Equal(111, cnt, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0, classSet.Count, null);
   }
@@ -58,7 +58,7 @@ public class PDStructureElementTest {
       }
     }
     foreach (global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.Revisions<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject> r in attributeSet) {
-      if ((r.Size() >= 2)) {
+      if ((r.Count >= 2)) {
         global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDTableAttributeObject obj0
           = (global::DripSharp.PdfCarton.PdModel.DocumentInterchange.TaggedPdf.PDTableAttributeObject)(r.GetObject(0)!);
         global::DripSharp.Testing.JavaAssertions.Equal("Table", obj0.Owner, null);
@@ -85,7 +85,7 @@ public class PDStructureElementTest {
     global::DripSharp.Testing.JavaAssertions.Equal(72, attributeSet.Count, null);
     int cnt
       = global::DripSharp.Runtime.JavaCompat.UnboxObject<int>(global::System.Linq.Enumerable.Aggregate(global::DripSharp.Runtime.JavaCompat.Map(global::DripSharp.Runtime.JavaCompat.Stream(attributeSet),
-      (value0) => value0.Size()), 0, global::DripSharp.Runtime.JavaCompat.SumInt));
+      (value0) => value0.Count), 0, global::DripSharp.Runtime.JavaCompat.SumInt));
     global::DripSharp.Testing.JavaAssertions.Equal(45, cnt, null);
     global::DripSharp.Testing.JavaAssertions.Equal(10, classSet.Count, null);
   }
@@ -117,7 +117,7 @@ public class PDStructureElementTest {
             = structureElement.ClassNames;
           if ((kdict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.C)
             && !(kdict.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.A)))) {
-            for (int i = 0; (i < classNames.Size()); ++i) {
+            for (int i = 0; (i < classNames.Count); ++i) {
               string className = classNames.GetObject(i);
               classSet.Add(className);
               global::DripSharp.Testing.JavaAssertions.True(global::DripSharp.Runtime.JavaCompat.MapContainsKey(classMap,

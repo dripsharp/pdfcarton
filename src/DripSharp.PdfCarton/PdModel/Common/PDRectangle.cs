@@ -96,22 +96,22 @@ public class PDRectangle : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
   public virtual global::DripSharp.PdfCarton.Cos.COSArray COSArray => this.rectArray;
 
   public virtual float LowerLeftX {
-    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(0)!)).FloatValue();
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(0)!)).FloatValue;
     set => this.rectArray.Set(0, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
   public virtual float LowerLeftY {
-    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(1)!)).FloatValue();
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(1)!)).FloatValue;
     set => this.rectArray.Set(1, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
   public virtual float UpperRightX {
-    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(2)!)).FloatValue();
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(2)!)).FloatValue;
     set => this.rectArray.Set(2, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 
   public virtual float UpperRightY {
-    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(3)!)).FloatValue();
+    get => ((global::DripSharp.PdfCarton.Cos.COSNumber)(this.rectArray.Get(3)!)).FloatValue;
     set => this.rectArray.Set(3, new global::DripSharp.PdfCarton.Cos.COSFloat(value));
   }
 

@@ -87,7 +87,7 @@ public class PDSignature : global::DripSharp.PdfCarton.PdModel.Common.COSObjecta
       if ((byteRange == default!)) {
         return new int[0];
       }
-      int[] ary = new int[byteRange.Size()];
+      int[] ary = new int[byteRange.Count];
       for (int i = 0; (i < ary.Length); ++i) {
         ary[i] = byteRange.GetInt(i);
       }

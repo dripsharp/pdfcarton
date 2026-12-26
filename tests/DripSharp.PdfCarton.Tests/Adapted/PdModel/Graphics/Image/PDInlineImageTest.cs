@@ -306,7 +306,7 @@ public class PDInlineImageTest {
     global::DripSharp.Testing.JavaAssertions.NotNull(inlineImage2.Decode,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "getDecode() should return array for valid /D value"));
-    global::DripSharp.Testing.JavaAssertions.Equal(2, inlineImage2.Decode.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, inlineImage2.Decode.Count, null);
     global::DripSharp.PdfCarton.Cos.COSDictionary dict3
       = new global::DripSharp.PdfCarton.Cos.COSDictionary();
     dict3.SetBoolean(global::DripSharp.PdfCarton.Cos.COSName.Im, true);

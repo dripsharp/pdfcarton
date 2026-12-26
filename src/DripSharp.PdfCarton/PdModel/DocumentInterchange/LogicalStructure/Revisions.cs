@@ -39,9 +39,7 @@ public class Revisions<T> {
     }
   }
 
-  public virtual int Size() {
-    return global::DripSharp.Runtime.JavaCompat.CollectionCount(this.objects);
-  }
+  public virtual int Count => global::DripSharp.Runtime.JavaCompat.CollectionCount(this.objects);
 
   public override string ToString() {
     global::DripSharp.Runtime.JavaStringJoiner sj

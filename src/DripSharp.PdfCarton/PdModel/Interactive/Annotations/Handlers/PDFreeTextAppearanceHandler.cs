@@ -375,14 +375,14 @@ public class PDFreeTextAppearanceHandler
           arguments.Add((global::DripSharp.PdfCarton.Cos.COSBase)(token!));
         }
       }
-      if ((fontArguments.Size() >= 2)) {
+      if ((fontArguments.Count >= 2)) {
         global::DripSharp.PdfCarton.Cos.COSBase @base = fontArguments.Get(0);
         if ((@base is global::DripSharp.PdfCarton.Cos.COSName)) {
           this.fontName = (global::DripSharp.PdfCarton.Cos.COSName)(@base!);
         }
         @base = fontArguments.Get(1);
         if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-          this.fontSize = ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue();
+          this.fontSize = ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue;
         }
       }
     } catch (global::System.IO.IOException ex) {

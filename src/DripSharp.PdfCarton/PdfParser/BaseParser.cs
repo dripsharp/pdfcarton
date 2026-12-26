@@ -180,14 +180,14 @@ public abstract class BaseParser {
         generationNumber), " at offset "), genOffset)));
       return global::DripSharp.PdfCarton.Cos.COSNull.Null;
     }
-    long objNumber = ((global::DripSharp.PdfCarton.Cos.COSInteger)(value!)).LongValue();
+    long objNumber = ((global::DripSharp.PdfCarton.Cos.COSInteger)(value!)).LongValue;
     if ((objNumber <= 0)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.BaseParser.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("invalid object number value =",
         objNumber), " at offset "), numOffset)));
       return global::DripSharp.PdfCarton.Cos.COSNull.Null;
     }
-    int genNumber = ((global::DripSharp.PdfCarton.Cos.COSInteger)(generationNumber!)).IntValue();
+    int genNumber = ((global::DripSharp.PdfCarton.Cos.COSInteger)(generationNumber!)).IntValue;
     if ((genNumber < 0)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdfParser.BaseParser.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("invalid generation number value =",
@@ -548,24 +548,24 @@ public abstract class BaseParser {
         pbo = this.ParseDirObject();
         if ((pbo is global::DripSharp.PdfCarton.Cos.COSObject)) {
           pbo = default!;
-          if (((po.Size() > 1) && (po.Get(unchecked((po.Size()
+          if (((po.Count > 1) && (po.Get(unchecked((po.Count
             - 1))) is global::DripSharp.PdfCarton.Cos.COSInteger))) {
             global::DripSharp.PdfCarton.Cos.COSInteger genNumber
-              = (global::DripSharp.PdfCarton.Cos.COSInteger)(po.Remove(unchecked((po.Size()
+              = (global::DripSharp.PdfCarton.Cos.COSInteger)(po.Remove(unchecked((po.Count
               - 1)))!);
-            if (((po.Size() > 0) && (po.Get(unchecked((po.Size()
+            if (((po.Count > 0) && (po.Get(unchecked((po.Count
               - 1))) is global::DripSharp.PdfCarton.Cos.COSInteger))) {
               global::DripSharp.PdfCarton.Cos.COSInteger number
-                = (global::DripSharp.PdfCarton.Cos.COSInteger)(po.Remove(unchecked((po.Size()
+                = (global::DripSharp.PdfCarton.Cos.COSInteger)(po.Remove(unchecked((po.Count
                 - 1)))!);
-              if (((number.LongValue() >= 0) && (genNumber.IntValue() >= 0))) {
+              if (((number.LongValue >= 0) && (genNumber.IntValue >= 0))) {
                 global::DripSharp.PdfCarton.Cos.COSObjectKey key
-                  = this.GetObjectKey(number.LongValue(), genNumber.IntValue());
+                  = this.GetObjectKey(number.LongValue, genNumber.IntValue);
                 pbo = this.GetObjectFromPool(key);
               } else {
                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdfParser.BaseParser.LOG,
                   global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Invalid value(s) for an object key ",
-                  number.LongValue()), " "), genNumber.IntValue())));
+                  number.LongValue), " "), genNumber.IntValue)));
               }
             }
           }

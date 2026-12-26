@@ -80,7 +80,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     }
     this.type1font = default!;
     global::DripSharp.PdfCarton.PdModel.Font.FontMapping<global::DripSharp.PdfCarton.Fonts.FontBoxFont> mapping
-      = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance().GetFontBoxFont(this.BaseFont,
+      = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance.GetFontBoxFont(this.BaseFont,
       this.FontDescriptor);
     this.genericFont = mapping.Font;
     if (mapping.IsFallback) {
@@ -189,7 +189,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       this.genericFont = this.type1font;
     } else {
       global::DripSharp.PdfCarton.PdModel.Font.FontMapping<global::DripSharp.PdfCarton.Fonts.FontBoxFont> mapping
-        = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance().GetFontBoxFont(this.BaseFont,
+        = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance.GetFontBoxFont(this.BaseFont,
         fd);
       this.genericFont = mapping.Font;
       if (mapping.IsFallback) {

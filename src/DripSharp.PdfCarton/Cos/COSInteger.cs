@@ -56,7 +56,7 @@ public sealed class COSInteger : global::DripSharp.PdfCarton.Cos.COSNumber {
 
   public override bool Equals(object o) {
     return ((o is global::DripSharp.PdfCarton.Cos.COSInteger)
-      && (((global::DripSharp.PdfCarton.Cos.COSInteger)(o!)).IntValue() == this.IntValue()));
+      && (((global::DripSharp.PdfCarton.Cos.COSInteger)(o!)).IntValue == this.IntValue));
   }
 
   public override int GetHashCode() {
@@ -68,17 +68,11 @@ public sealed class COSInteger : global::DripSharp.PdfCarton.Cos.COSNumber {
       this.value), "}");
   }
 
-  public override float FloatValue() {
-    return this.value;
-  }
+  public override float FloatValue => this.value;
 
-  public override int IntValue() {
-    return (int)(this.value);
-  }
+  public override int IntValue => (int)(this.value);
 
-  public override long LongValue() {
-    return this.value;
-  }
+  public override long LongValue => this.value;
 
   public bool IsValid => this.__field_isValid;
 

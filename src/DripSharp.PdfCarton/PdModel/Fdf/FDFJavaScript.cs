@@ -69,7 +69,7 @@ public class FDFJavaScript : global::DripSharp.PdfCarton.PdModel.Common.COSObjec
         global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript> map
         = new global::DripSharp.Runtime.JavaLinkedHashMap<string,
         global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionJavaScript>();
-      for (int i = 0; (unchecked((i + 1)) < array.Size()); i += 2) {
+      for (int i = 0; (unchecked((i + 1)) < array.Count); i += 2) {
         string name = array.GetName(i);
         if ((name != default!)) {
           global::DripSharp.PdfCarton.Cos.COSBase @base = array.GetObject(unchecked((i + 1)));

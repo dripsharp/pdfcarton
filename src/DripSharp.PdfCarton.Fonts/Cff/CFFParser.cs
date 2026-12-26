@@ -34,7 +34,7 @@ public class CFFParser {
   }
 
   public virtual global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Cff.CFFFont> Parse(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
-    byte[] bytes = new byte[(int)(randomAccessRead.Length())];
+    byte[] bytes = new byte[(int)(randomAccessRead.Length)];
     randomAccessRead.Seek((long)(0));
     int remainingBytes = bytes.Length;
     int amountRead;
@@ -184,7 +184,7 @@ public class CFFParser {
     int[] offsets = new int[unchecked((count + 1))];
     for (int i = 0; (i <= count); i++) {
       int offset = ((global::DripSharp.PdfCarton.Fonts.Cff.DataInput)(input)).ReadOffset(offSize);
-      if ((offset > input.Length())) {
+      if ((offset > input.Length)) {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("illegal offset value ",
           offset), " in CFF font"));
       }
@@ -401,7 +401,7 @@ public class CFFParser {
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry rosEntry
       = topDict.GetEntry("ROS");
     if ((rosEntry != default!)) {
-      if ((rosEntry.Size() < 3)) {
+      if ((rosEntry.Count < 3)) {
         throw new global::System.IO.IOException("ROS entry must have 3 elements");
       }
       global::DripSharp.PdfCarton.Fonts.Cff.CFFCIDFont cffCIDFont
@@ -643,7 +643,7 @@ public class CFFParser {
       global::DripSharp.Runtime.JavaCompat.Add(fontDictionaries, fontDictMap);
       global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry privateEntry
         = fontDict.GetEntry("Private");
-      if (((privateEntry == default!) || (privateEntry.Size() < 2))) {
+      if (((privateEntry == default!) || (privateEntry.Count < 2))) {
         global::DripSharp.Runtime.JavaCompat.Add(privateDictionaries,
           global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, object>());
         continue;
@@ -759,7 +759,7 @@ public class CFFParser {
     font.Encoding = encoding;
     global::DripSharp.PdfCarton.Fonts.Cff.CFFParser.DictData.Entry privateEntry
       = topDict.GetEntry("Private");
-    if (((privateEntry == default!) || (privateEntry.Size() < 2))) {
+    if (((privateEntry == default!) || (privateEntry.Count < 2))) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat("Private dictionary entry missing for font ",
         font.Name));
     }
@@ -1169,9 +1169,7 @@ public class CFFParser {
         return global::DripSharp.Runtime.JavaCompat.ListGet(this.operands, index);
       }
 
-      public virtual int Size() {
-        return global::DripSharp.Runtime.JavaCompat.CollectionCount(this.operands);
-      }
+      public virtual int Count => global::DripSharp.Runtime.JavaCompat.CollectionCount(this.operands);
 
       public virtual bool? GetBoolean(int index, bool? defaultValue) {
         global::System.IConvertible operand

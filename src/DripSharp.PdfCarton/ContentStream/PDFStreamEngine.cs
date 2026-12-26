@@ -371,7 +371,7 @@ public abstract class PDFStreamEngine {
     }
     foreach (global::DripSharp.PdfCarton.Cos.COSBase obj in array) {
       if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-        float tj = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue();
+        float tj = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue;
         float tx;
         float ty;
         if (isVertical) {

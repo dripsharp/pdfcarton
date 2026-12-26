@@ -30,7 +30,7 @@ public abstract class AbstractStructuredType
       typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
     if ((st != default!)) {
       this.@namespace = st.@Namespace();
-      this.preferedPrefix = st.PreferedPrefix();
+      this.preferedPrefix = st.PreferredPrefix;
     } else {
       throw new global::System.ArgumentException(" StructuredType annotation cannot be null");
     }
@@ -44,7 +44,7 @@ public abstract class AbstractStructuredType
       typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
     if ((st != default!)) {
       this.@namespace = st.@Namespace();
-      this.preferedPrefix = st.PreferedPrefix();
+      this.preferedPrefix = st.PreferredPrefix;
     } else {
       if ((namespaceURI == default!)) {
         throw new global::System.ArgumentException("Both StructuredType annotation and namespace parameter cannot be null");

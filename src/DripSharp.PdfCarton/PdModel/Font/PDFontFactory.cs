@@ -276,7 +276,7 @@ public sealed class PDFontFactory {
   private static global::DripSharp.PdfCarton.Cos.COSDictionary GetDescendantFont(global::DripSharp.PdfCarton.Cos.COSDictionary dictionary) {
     global::DripSharp.PdfCarton.Cos.COSArray descendantFonts
       = dictionary.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.DescendantFonts);
-    if (((descendantFonts != default!) && (descendantFonts.Size() > 0))) {
+    if (((descendantFonts != default!) && (descendantFonts.Count > 0))) {
       global::DripSharp.PdfCarton.Cos.COSBase descendantFontDictBase = descendantFonts.GetObject(0);
       if ((descendantFontDictBase is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
         return (global::DripSharp.PdfCarton.Cos.COSDictionary)(descendantFontDictBase!);

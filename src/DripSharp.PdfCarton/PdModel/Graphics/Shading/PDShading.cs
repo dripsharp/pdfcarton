@@ -203,7 +203,7 @@ public abstract class PDShading : global::DripSharp.PdfCarton.PdModel.Common.COS
         if ((functionObject is global::DripSharp.PdfCarton.Cos.COSArray)) {
           global::DripSharp.PdfCarton.Cos.COSArray functionCOSArray
             = (global::DripSharp.PdfCarton.Cos.COSArray)(functionObject!);
-          int numberOfFunctions = functionCOSArray.Size();
+          int numberOfFunctions = functionCOSArray.Count;
           this.functionArray
             = new global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction[numberOfFunctions];
           for (int i = 0; (i < numberOfFunctions); i++) {

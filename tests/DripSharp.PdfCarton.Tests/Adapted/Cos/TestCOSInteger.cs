@@ -49,21 +49,21 @@ public class TestCOSInteger : global::DripSharp.PdfCarton.Cos.TestCOSNumber {
   internal override void TestFloatValue() {
     for (int i = unchecked(-1000); (i < 3000); i += 200) {
       global::DripSharp.Testing.JavaAssertions.Equal((float)((float)i),
-        global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)).FloatValue(), null);
+        global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)).FloatValue, null);
     }
   }
 
   internal override void TestIntValue() {
     for (int i = unchecked(-1000); (i < 3000); i += 200) {
       global::DripSharp.Testing.JavaAssertions.Equal(i,
-        global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)).IntValue(), null);
+        global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)).IntValue, null);
     }
   }
 
   internal override void TestLongValue() {
     for (int i = unchecked(-1000); (i < 3000); i += 200) {
       global::DripSharp.Testing.JavaAssertions.Equal((long)((long)i),
-        global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)).LongValue(), null);
+        global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(i)).LongValue, null);
     }
   }
 

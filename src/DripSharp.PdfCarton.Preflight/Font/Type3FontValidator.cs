@@ -58,7 +58,7 @@ public class Type3FontValidator
     }
     global::DripSharp.PdfCarton.Cos.COSArray bbox
       = (global::DripSharp.PdfCarton.Cos.COSArray)(fontBBox!);
-    if ((bbox.Size() != 4)) {
+    if ((bbox.Count != 4)) {
       this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
         global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The FontBBox element is invalid")));
@@ -87,7 +87,7 @@ public class Type3FontValidator
     }
     global::DripSharp.PdfCarton.Cos.COSArray matrix
       = (global::DripSharp.PdfCarton.Cos.COSArray)(fontMatrix!);
-    if ((matrix.Size() != 6)) {
+    if ((matrix.Count != 6)) {
       this.fontContainer.Push(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorFontsDictionaryInvalid,
         global::DripSharp.Runtime.JavaCompat.Concat(this.Font.Name,
         ": The FontMatrix element is invalid")));
@@ -145,7 +145,7 @@ public class Type3FontValidator
       }
       global::DripSharp.PdfCarton.Cos.COSArray diffArray
         = (global::DripSharp.PdfCarton.Cos.COSArray)(diff!);
-      for (int i = 0; (i < diffArray.Size()); ++i) {
+      for (int i = 0; (i < diffArray.Count); ++i) {
         global::DripSharp.PdfCarton.Cos.COSBase item = diffArray.Get(i);
         if (!(((item is global::DripSharp.PdfCarton.Cos.COSInteger)
           || (item is global::DripSharp.PdfCarton.Cos.COSName)))) {

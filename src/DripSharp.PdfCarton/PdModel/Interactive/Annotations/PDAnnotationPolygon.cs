@@ -57,9 +57,9 @@ public class PDAnnotationPolygon
     global::DripSharp.PdfCarton.Cos.COSArray array
       = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Path);
     if ((array != default!)) {
-      float[][] pathArray = new float[array.Size()][];
+      float[][] pathArray = new float[array.Count][];
       float[] emptyArray = new float[0];
-      for (int i = 0; (i < array.Size()); ++i) {
+      for (int i = 0; (i < array.Count); ++i) {
         global::DripSharp.PdfCarton.Cos.COSBase base2 = array.GetObject(i);
         if ((base2 is global::DripSharp.PdfCarton.Cos.COSArray)) {
           pathArray[i] = ((global::DripSharp.PdfCarton.Cos.COSArray)(base2!)).ToFloatArray();

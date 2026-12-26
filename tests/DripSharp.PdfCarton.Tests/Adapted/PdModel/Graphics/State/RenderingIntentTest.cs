@@ -53,7 +53,7 @@ public class RenderingIntentTest {
   internal virtual void StringValueOutputNotNull() {
     global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent objectUnderTest
       = global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingIntent.AbsoluteColorimetric;
-    string retval = objectUnderTest.StringValue();
+    string retval = objectUnderTest.StringValue;
     global::DripSharp.Testing.JavaAssertions.Equal("AbsoluteColorimetric", retval, null);
   }
 

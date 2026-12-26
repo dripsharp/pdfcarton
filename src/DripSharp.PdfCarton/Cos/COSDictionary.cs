@@ -60,9 +60,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     return default!;
   }
 
-  public virtual int Size() {
-    return global::DripSharp.Runtime.JavaCompat.MapCount(this.Items);
-  }
+  public virtual int Count => global::DripSharp.Runtime.JavaCompat.MapCount(this.Items);
 
   public virtual void Clear() {
     this.Items.Clear();
@@ -467,7 +465,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     int retval = defaultValue;
     global::DripSharp.PdfCarton.Cos.COSBase obj = this.GetDictionaryObject(firstKey, secondKey);
     if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-      retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).IntValue();
+      retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).IntValue;
     }
     return retval;
   }
@@ -488,7 +486,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     long retval = defaultValue;
     global::DripSharp.PdfCarton.Cos.COSBase obj = this.GetDictionaryObject(key);
     if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-      retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).LongValue();
+      retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).LongValue;
     }
     return retval;
   }
@@ -510,7 +508,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     float retval = defaultValue;
     global::DripSharp.PdfCarton.Cos.COSBase obj = this.GetDictionaryObject(key);
     if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-      retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue();
+      retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).FloatValue;
     }
     return retval;
   }

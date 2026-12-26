@@ -32,8 +32,8 @@ public class PDRectlinearMeasureDictionary
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.X);
       if ((x != default!)) {
         global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[] retval
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[x.Size()];
-        for (int i = 0; (i < x.Size()); i++) {
+          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[x.Count];
+        for (int i = 0; (i < x.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSDictionary dic
             = (global::DripSharp.PdfCarton.Cos.COSDictionary)(x.Get(i)!);
           retval[i]
@@ -58,8 +58,8 @@ public class PDRectlinearMeasureDictionary
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Y);
       if ((y != default!)) {
         global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[] retval
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[y.Size()];
-        for (int i = 0; (i < y.Size()); i++) {
+          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[y.Count];
+        for (int i = 0; (i < y.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSDictionary dic
             = (global::DripSharp.PdfCarton.Cos.COSDictionary)(y.Get(i)!);
           retval[i]
@@ -84,8 +84,8 @@ public class PDRectlinearMeasureDictionary
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.D);
       if ((d != default!)) {
         global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[] retval
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[d.Size()];
-        for (int i = 0; (i < d.Size()); i++) {
+          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[d.Count];
+        for (int i = 0; (i < d.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSDictionary dic
             = (global::DripSharp.PdfCarton.Cos.COSDictionary)(d.Get(i)!);
           retval[i]
@@ -110,8 +110,8 @@ public class PDRectlinearMeasureDictionary
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.A);
       if ((a != default!)) {
         global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[] retval
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[a.Size()];
-        for (int i = 0; (i < a.Size()); i++) {
+          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[a.Count];
+        for (int i = 0; (i < a.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSDictionary dic
             = (global::DripSharp.PdfCarton.Cos.COSDictionary)(a.Get(i)!);
           retval[i]
@@ -136,8 +136,8 @@ public class PDRectlinearMeasureDictionary
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.T);
       if ((t != default!)) {
         global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[] retval
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[t.Size()];
-        for (int i = 0; (i < t.Size()); i++) {
+          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[t.Count];
+        for (int i = 0; (i < t.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSDictionary dic
             = (global::DripSharp.PdfCarton.Cos.COSDictionary)(t.Get(i)!);
           retval[i]
@@ -162,8 +162,8 @@ public class PDRectlinearMeasureDictionary
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.S);
       if ((s != default!)) {
         global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[] retval
-          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[s.Size()];
-        for (int i = 0; (i < s.Size()); i++) {
+          = new global::DripSharp.PdfCarton.PdModel.Interactive.Measurement.PDNumberFormatDictionary[s.Count];
+        for (int i = 0; (i < s.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSDictionary dic
             = (global::DripSharp.PdfCarton.Cos.COSDictionary)(s.Get(i)!);
           retval[i]

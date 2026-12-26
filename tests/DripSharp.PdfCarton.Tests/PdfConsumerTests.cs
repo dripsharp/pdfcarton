@@ -6688,7 +6688,7 @@ public sealed class JavaArrayHashAndLinkedMapConsumerTests
         foreach (var offset in loaded.Document.XrefTable.Values)
             if (offset < 0) compressed++;
         Assert.True(compressed >= pages, $"{compressed} objects in object streams");
-        Assert.Equal(pages, loaded.Pages.COSObject.GetCOSArray(COSName.Kids).Size());
+        Assert.Equal(pages, loaded.Pages.COSObject.GetCOSArray(COSName.Kids).Count);
         Assert.Equal(pages, loaded.NumberOfPages);
         for (int index = pages - 1; index >= 0; index--)
         {
@@ -7678,7 +7678,7 @@ public sealed class BitSetConsumerTests
             for (var index = 0; index < held.Count; index++)
             {
                 held[index].Seek(0);
-                Assert.Equal(4096L, held[index].Length());
+                Assert.Equal(4096L, held[index].Length);
                 Assert.Equal((index * 16) & 0xff, held[index].Read());
             }
         }
@@ -7708,7 +7708,7 @@ public sealed class BitSetConsumerTests
             MemoryUsageSetting.SetupMixed(1024 * 1024).StreamCache);
         var payloads = (COSArray)reloaded.DocumentCatalog.COSObject
             .GetDictionaryObject(COSName.GetPDFName("Payloads"));
-        Assert.Equal(StreamCount, payloads.Size());
+        Assert.Equal(StreamCount, payloads.Count);
         foreach (int index in new[] { 0, 1, StreamCount / 2, StreamCount - 1 })
         {
             var stream = (COSStream)payloads.GetObject(index);
@@ -7722,7 +7722,7 @@ public sealed class BitSetConsumerTests
     private const int StreamCount = 600;
 
     private static byte[] SaveManyStreams(
-        RandomAccessStreamCache.StreamCacheCreateFunction streamCache)
+        StreamCacheCreateFunction streamCache)
     {
         using var document = new PDDocument(streamCache);
         document.DocumentId = 20261019L;
@@ -7743,7 +7743,7 @@ public sealed class BitSetConsumerTests
     }
 
     private static byte[] Resave(
-        byte[] pdf, RandomAccessStreamCache.StreamCacheCreateFunction streamCache)
+        byte[] pdf, StreamCacheCreateFunction streamCache)
     {
         using var document = Loader.LoadPDF(pdf, "", null!, null!, streamCache);
         using var saved = new MemoryStream();
@@ -7795,7 +7795,7 @@ public sealed class NumberParsingConsumerTests
     [InlineData("+NaN", 0x7fc00000)]
     public void RealTokensFollowTheJavaFloatingLiteralGrammar(string text, int bits)
     {
-        float value = new COSFloat(text).FloatValue();
+        float value = new COSFloat(text).FloatValue;
         Assert.Equal(bits, float.IsNaN(value) ? 0x7fc00000 : BitConverter.SingleToInt32Bits(value));
     }
 
@@ -7833,11 +7833,11 @@ public sealed class NumberParsingConsumerTests
     public void ParsingARealTokenAllocatesOnlyTheCosFloat()
     {
         string[] texts = { "12.345", "-0.5", ".75", "1000.0625" };
-        Assert.Equal(12.345f, new COSFloat(texts[0]).FloatValue());
+        Assert.Equal(12.345f, new COSFloat(texts[0]).FloatValue);
         long before = GC.GetAllocatedBytesForCurrentThread();
         float total = 0;
         for (int index = 0; index < Tokens; index++)
-            total += new COSFloat(texts[index % texts.Length]).FloatValue();
+            total += new COSFloat(texts[index % texts.Length]).FloatValue;
         long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
         Assert.Equal(Tokens / 4 * (12.345f - 0.5f + 0.75f + 1000.0625f), total, 1f);
         // A COSFloat instance is a few dozen bytes; nothing else is needed.
@@ -7914,7 +7914,7 @@ public sealed class NumberParsingConsumerTests
         IList<object> tokens = new PDFStreamParser(content).Parse();
         long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
         Assert.Equal(7 * Tokens, tokens.Count);
-        Assert.Equal(second, Assert.IsType<COSFloat>(tokens[1]).FloatValue());
+        Assert.Equal(second, Assert.IsType<COSFloat>(tokens[1]).FloatValue);
         return allocated;
     }
 }

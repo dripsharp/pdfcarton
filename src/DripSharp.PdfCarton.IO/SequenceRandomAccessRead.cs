@@ -39,7 +39,7 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
       = global::DripSharp.Runtime.JavaCompat.ToListValues(global::DripSharp.Runtime.JavaCompat.StreamFilter(global::DripSharp.Runtime.JavaCompat.Stream(randomAccessReadList),
       (r) => {
         try {
-          return (r.Length() > 0);
+          return (r.Length > 0);
         } catch (global::System.IO.IOException e) {
           throw new global::System.ArgumentException("Problematic list", e);
         }
@@ -53,7 +53,7 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
       try {
         this.startPositions[i] = this.totalLength;
         this.totalLength += global::DripSharp.Runtime.JavaCompat.ListGet(this.readerList,
-          i).Length();
+          i).Length;
         this.endPositions[i] = unchecked((this.totalLength - 1));
       } catch (global::System.IO.IOException e) {
         throw new global::System.ArgumentException("Problematic list", e);
@@ -147,9 +147,11 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
       - this.startPositions[this.currentIndex])));
   }
 
-  public virtual long Length() {
-    this.CheckClosed();
-    return this.totalLength;
+  public virtual long Length {
+    get {
+      this.CheckClosed();
+      return this.totalLength;
+    }
   }
 
   public virtual bool IsClosed => this.__field_isClosed;
@@ -174,7 +176,7 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
   }
 
   public virtual int Available() {
-    return (int)(global::System.Math.Min(unchecked((this.Length() - this.Position)),
+    return (int)(global::System.Math.Min(unchecked((this.Length - this.Position)),
       (long)(int.MaxValue)));
   }
 
@@ -195,7 +197,7 @@ public class SequenceRandomAccessRead : global::DripSharp.PdfCarton.IO.RandomAcc
   }
 
   public virtual void ReadFully(byte[] b, int offset, int length) {
-    if ((unchecked((this.Length() - this.Position)) < length)) {
+    if ((unchecked((this.Length - this.Position)) < length)) {
       throw new global::System.IO.EndOfStreamException("Premature end of buffer reached");
     }
     int bytesReadTotal = 0;

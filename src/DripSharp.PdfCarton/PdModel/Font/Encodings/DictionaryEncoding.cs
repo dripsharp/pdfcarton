@@ -111,10 +111,10 @@ public class DictionaryEncoding : global::DripSharp.PdfCarton.PdModel.Font.Encod
       return;
     }
     int currentIndex = unchecked(-1);
-    for (int i = 0; (i < diffArray.Size()); i++) {
+    for (int i = 0; (i < diffArray.Count); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase next = diffArray.GetObject(i);
       if ((next is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-        currentIndex = ((global::DripSharp.PdfCarton.Cos.COSNumber)(next!)).IntValue();
+        currentIndex = ((global::DripSharp.PdfCarton.Cos.COSNumber)(next!)).IntValue;
       } else {
         if ((next is global::DripSharp.PdfCarton.Cos.COSName)) {
           global::DripSharp.PdfCarton.Cos.COSName name

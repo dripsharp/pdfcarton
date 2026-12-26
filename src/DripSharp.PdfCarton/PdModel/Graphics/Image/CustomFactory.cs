@@ -8,23 +8,5 @@
 #nullable disable
 namespace DripSharp.PdfCarton.PdModel.Graphics.Image;
 
-public interface CustomFactory {
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CreateFromByteArray(global::DripSharp.PdfCarton.PdModel.PDDocument document,
+public delegate global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CustomFactory(global::DripSharp.PdfCarton.PdModel.PDDocument document,
     byte[] byteArray);
-}
-
-public sealed class __CustomFactoryFunctionalAdapter
-: global::DripSharp.PdfCarton.PdModel.Graphics.Image.CustomFactory {
-  private readonly global::System.Func<global::DripSharp.PdfCarton.PdModel.PDDocument, byte[],
-    global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject> implementation;
-
-  public __CustomFactoryFunctionalAdapter(global::System.Func<global::DripSharp.PdfCarton.PdModel.PDDocument,
-    byte[], global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject> implementation) {
-    this.implementation = implementation;
-  }
-
-  public global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject CreateFromByteArray(global::DripSharp.PdfCarton.PdModel.PDDocument document,
-    byte[] byteArray) {
-    return this.implementation(document, byteArray);
-  }
-}

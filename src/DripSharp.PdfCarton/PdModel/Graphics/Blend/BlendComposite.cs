@@ -138,7 +138,7 @@ internal sealed class BlendComposite : global::DripSharp.PdfCarton.Drawing.IComp
                 dstValue__191_35 = (1 - dstValue__191_35);
               }
               float value__199_35
-                = this.__outer.blendMode.BlendChannelFunction.BlendChannel(srcValue__190_35,
+                = this.__outer.blendMode.BlendChannelFunction(srcValue__190_35,
                 dstValue__191_35);
               value__199_35 = (srcValue__190_35 + (dstAlpha * (value__199_35 - srcValue__190_35)));
               value__199_35 = (dstValue__191_35 + (srcAlphaRatio * (value__199_35
@@ -159,7 +159,7 @@ internal sealed class BlendComposite : global::DripSharp.PdfCarton.Drawing.IComp
             } else {
               dstConverted = dstColorSpace.ToRgb(dstComponents!);
             }
-            this.__outer.blendMode.BlendFunction.Blend(srcConverted, dstConverted, rgbResult);
+            this.__outer.blendMode.BlendFunction(srcConverted, dstConverted, rgbResult);
             for (int k__237_34 = 0; (k__237_34 < 3); k__237_34++) {
               float srcValue__239_35 = srcConverted[k__237_34];
               float dstValue__240_35 = dstConverted[k__237_34];

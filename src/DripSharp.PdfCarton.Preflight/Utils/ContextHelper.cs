@@ -57,7 +57,7 @@ public sealed class ContextHelper {
     object element, global::DripSharp.PdfCarton.Preflight.PreflightPath validationPath) {
     if (((element is global::DripSharp.PdfCarton.PdModel.PDResources)
       || (element is global::DripSharp.PdfCarton.PdModel.Graphics.Form.PDFormXObject))) {
-      for (int i = 0; (i < validationPath.Size()); ++i) {
+      for (int i = 0; (i < validationPath.Count); ++i) {
         object obj = validationPath.GetPathElement<object>(i, typeof(object));
         if ((obj is global::DripSharp.PdfCarton.PdModel.Common.COSObjectable)) {
           global::DripSharp.PdfCarton.PdModel.Common.COSObjectable cos

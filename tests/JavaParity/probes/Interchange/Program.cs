@@ -323,7 +323,7 @@ internal static class Program
         Observe(
             "structure-roundtrip",
             "foreign-catalog",
-            $"{markInfo.IsMarked}|{markInfo.UsesUserProperties()}|{rootKids.Count}|{root.ParentTreeNextKey}");
+            $"{markInfo.IsMarked}|{markInfo.UsesUserProperties}|{rootKids.Count}|{root.ParentTreeNextKey}");
         Observe(
             "structure-model",
             "logical-reading-data",
@@ -335,7 +335,7 @@ internal static class Program
         Observe(
             "structure-attributes",
             "revisions",
-            $"{section.RevisionNumber}|{attributes.Size()}|{attributes.GetRevisionNumber(0)}|{classes.Size()}|{classes.GetObject(0)}|{classes.GetRevisionNumber(0)}");
+            $"{section.RevisionNumber}|{attributes.Count}|{attributes.GetRevisionNumber(0)}|{classes.Count}|{classes.GetObject(0)}|{classes.GetRevisionNumber(0)}");
         Observe(
             "structure-attributes",
             "maps",
@@ -381,7 +381,7 @@ internal static class Program
     private static int ParentTreeSize(object value)
     {
         var parent = (PDParentTreeValue)value;
-        return ((COSArray)parent.COSObject).Size();
+        return ((COSArray)parent.COSObject).Count;
     }
 
     private static void ObserveOptionalContentModel(string exchange)
@@ -480,7 +480,7 @@ internal static class Program
         Observe(
             "fdf-model",
             "dictionary",
-            $"{dictionary.File.File}|{dictionary.Encoding}|{dictionary.ID.Size()}|{fields[0].FieldFlags}");
+            $"{dictionary.File.File}|{dictionary.Encoding}|{dictionary.ID.Count}|{fields[0].FieldFlags}");
 
         var annotation = new FDFAnnotationText();
         annotation.SetPage(2);
@@ -577,7 +577,7 @@ internal static class Program
         Observe(
             "fdf-roundtrip",
             "foreign-binary",
-            $"{dictionary.File.File}|{dictionary.Encoding}|{dictionary.ID.Size()}|{string.Join(",", fields.Select(field => field.PartialFieldName))}|{fields[0].Value}");
+            $"{dictionary.File.File}|{dictionary.Encoding}|{dictionary.ID.Count}|{string.Join(",", fields.Select(field => field.PartialFieldName))}|{fields[0].Value}");
     }
 
     private static void ObserveXfdfRoundTrip(string path)

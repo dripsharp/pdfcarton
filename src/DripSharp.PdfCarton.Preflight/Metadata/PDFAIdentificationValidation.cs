@@ -30,15 +30,15 @@ public class PDFAIdentificationValidation {
       = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema),
       typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
     if (!global::DripSharp.Runtime.JavaCompat.Equals(id.Prefix,
-      stPdfaIdent.PreferedPrefix())) {
-      if ((metadata.GetSchema(stPdfaIdent.PreferedPrefix(), stBasic.@Namespace()) == default!)) {
+      stPdfaIdent.PreferredPrefix)) {
+      if ((metadata.GetSchema(stPdfaIdent.PreferredPrefix, stBasic.@Namespace()) == default!)) {
         global::DripSharp.Runtime.JavaCompat.Add(ve, this.UnexpectedPrefixFoundError(id.Prefix,
-          stPdfaIdent.PreferedPrefix(),
+          stPdfaIdent.PreferredPrefix,
           global::DripSharp.Runtime.JavaCompat.ClassName(typeof(global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema),
           "DripSharp.PdfCarton.Preflight", "org.apache.pdfbox.preflight")));
       } else {
         id
-          = (global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema)(metadata.GetSchema(stPdfaIdent.PreferedPrefix(),
+          = (global::DripSharp.PdfCarton.Xmp.Schema.PDFAIdentificationSchema)(metadata.GetSchema(stPdfaIdent.PreferredPrefix,
           stPdfaIdent.@Namespace())!);
       }
     }

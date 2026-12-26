@@ -45,8 +45,8 @@ public abstract class PDNameTreeNode<T>
         = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
       if ((kids != default!)) {
         global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<T>> pdObjects
-          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<T>>(kids.Size());
-        for (int i = 0; (i < kids.Size()); i++) {
+          = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<T>>(kids.Count);
+        for (int i = 0; (i < kids.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSBase @base = kids.GetObject(i);
           global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<T> childNode;
           if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
@@ -162,10 +162,10 @@ public abstract class PDNameTreeNode<T>
       global::DripSharp.PdfCarton.Cos.COSArray namesArray
         = this.node.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Names);
       if ((namesArray != default!)) {
-        int size = namesArray.Size();
+        int size = namesArray.Count;
         global::System.Collections.Generic.IDictionary<string, T> names
           = new global::DripSharp.Runtime.JavaLinkedHashMap<string, T>(size);
-        if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(namesArray.Size(), 2) != 0)) {
+        if ((global::DripSharp.Runtime.JavaCompat.IntegralRemainder(namesArray.Count, 2) != 0)) {
           global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Common.PDNameTreeNode<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>.LOG,
             global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Names array has odd size: ",
             size)));

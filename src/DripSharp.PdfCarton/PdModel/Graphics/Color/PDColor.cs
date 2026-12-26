@@ -20,11 +20,11 @@ public sealed class PDColor {
 
   public PDColor(global::DripSharp.PdfCarton.Cos.COSArray array,
     global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace) {
-    if (((array.Size() > 0) && (array.Get(unchecked((array.Size()
+    if (((array.Count > 0) && (array.Get(unchecked((array.Count
       - 1))) is global::DripSharp.PdfCarton.Cos.COSName))) {
-      this.components = new float[unchecked((array.Size() - 1))];
+      this.components = new float[unchecked((array.Count - 1))];
       this.InitComponents(array);
-      global::DripSharp.PdfCarton.Cos.COSBase @base = array.Get(unchecked((array.Size() - 1)));
+      global::DripSharp.PdfCarton.Cos.COSBase @base = array.Get(unchecked((array.Count - 1)));
       if ((@base is global::DripSharp.PdfCarton.Cos.COSName)) {
         this.patternName = (global::DripSharp.PdfCarton.Cos.COSName)(@base!);
       } else {
@@ -34,7 +34,7 @@ public sealed class PDColor {
         this.patternName = global::DripSharp.PdfCarton.Cos.COSName.GetPDFName("Unknown");
       }
     } else {
-      this.components = new float[array.Size()];
+      this.components = new float[array.Count];
       this.InitComponents(array);
       this.patternName = default!;
     }
@@ -45,7 +45,7 @@ public sealed class PDColor {
     for (int i = 0; (i < this.components.Length); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase @base = array.Get(i);
       if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-        this.components[i] = ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue();
+        this.components[i] = ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue;
       } else {
         global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor.LOG,
           global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("color component ",

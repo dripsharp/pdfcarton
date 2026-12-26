@@ -72,7 +72,7 @@ public class PDFCloneUtility {
   }
 
   private static bool ContainsArray(global::DripSharp.PdfCarton.Cos.COSArray array) {
-    for (int i = 0; (i < array.Size()); i++) {
+    for (int i = 0; (i < array.Count); i++) {
       if ((array.Get(i) is global::DripSharp.PdfCarton.Cos.COSArray)) {
         return true;
       }
@@ -85,7 +85,7 @@ public class PDFCloneUtility {
       = new global::DripSharp.PdfCarton.Cos.COSArray();
     // First, because an array can contain itself further down.
     global::DripSharp.Runtime.JavaCompat.MapPut(this.clonedVersion, array, newArray);
-    for (int i = 0; (i < array.Size()); i++) {
+    for (int i = 0; (i < array.Count); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase value = array.Get(i);
       if (this.HasSelfReference(array, value)) {
         newArray.Add(newArray);
@@ -173,7 +173,7 @@ public class PDFCloneUtility {
         = (global::DripSharp.PdfCarton.Cos.COSArray)(sourceBase!);
       global::DripSharp.PdfCarton.Cos.COSArray targetBaseArray
         = (global::DripSharp.PdfCarton.Cos.COSArray)(targetBase!);
-      for (int i = 0; (i < array.Size()); i++) {
+      for (int i = 0; (i < array.Count); i++) {
         targetBaseArray.Add(this.CloneForNewDocument<global::DripSharp.PdfCarton.Cos.COSBase>(array.Get(i)));
       }
     } else {

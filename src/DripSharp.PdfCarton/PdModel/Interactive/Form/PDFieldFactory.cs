@@ -25,8 +25,8 @@ public sealed class PDFieldFactory {
     if (field.ContainsKey(global::DripSharp.PdfCarton.Cos.COSName.Kids)) {
       global::DripSharp.PdfCarton.Cos.COSArray kids
         = field.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Kids);
-      if (((kids != default!) && (kids.Size() > 0))) {
-        for (int i = 0; (i < kids.Size()); i++) {
+      if (((kids != default!) && (kids.Count > 0))) {
+        for (int i = 0; (i < kids.Count); i++) {
           global::DripSharp.PdfCarton.Cos.COSBase kid = kids.GetObject(i);
           if (((kid is global::DripSharp.PdfCarton.Cos.COSDictionary)
             && (((global::DripSharp.PdfCarton.Cos.COSDictionary)(kid!)).GetString(global::DripSharp.PdfCarton.Cos.COSName.T)

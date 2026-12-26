@@ -70,7 +70,7 @@ public class ExtGStateValidationProcess
       return;
     }
     if ((!((@base is global::DripSharp.PdfCarton.Cos.COSArray))
-      || (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Size() != 2))) {
+      || (((global::DripSharp.PdfCarton.Cos.COSArray)(@base!)).Count != 2))) {
       context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxCommon,
         "/Font entry in /ExtGState must be an array with 2 elements"));
       return;
@@ -91,8 +91,8 @@ public class ExtGStateValidationProcess
     }
     global::DripSharp.PdfCarton.Cos.COSNumber fontSize
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(ar.GetObject(1)!);
-    if (((fontSize.FloatValue() > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxPositiveFloat)
-      || (fontSize.FloatValue() < global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNegativeFloat))) {
+    if (((fontSize.FloatValue > global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxPositiveFloat)
+      || (fontSize.FloatValue < global::DripSharp.PdfCarton.Preflight.PreflightConstants.MaxNegativeFloat))) {
       context.AddValidationError(new global::DripSharp.PdfCarton.Preflight.ValidationResult.ValidationError(global::DripSharp.PdfCarton.Preflight.PreflightConstants.ErrorSyntaxNumericRange,
         "invalid float range in 2nd element in /Font entry in /ExtGState"));
     }
@@ -136,10 +136,10 @@ public class ExtGStateValidationProcess
       = egs.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Ca);
     if ((uCA != default!)) {
       float? fca = ((uCA is global::DripSharp.PdfCarton.Cos.COSFloat)
-        ? (float?)(((global::DripSharp.PdfCarton.Cos.COSFloat)(uCA!)).FloatValue())
+        ? (float?)(((global::DripSharp.PdfCarton.Cos.COSFloat)(uCA!)).FloatValue)
         : (float?)(default!));
       int? ica = ((uCA is global::DripSharp.PdfCarton.Cos.COSInteger)
-        ? (int?)(((global::DripSharp.PdfCarton.Cos.COSInteger)(uCA!)).IntValue())
+        ? (int?)(((global::DripSharp.PdfCarton.Cos.COSInteger)(uCA!)).IntValue)
         : (int?)(default!));
       if ((!(((fca != default!)
         && (global::DripSharp.Runtime.JavaCompat.CompareFloat((float)(global::DripSharp.Runtime.JavaCompat.Unbox(fca)),
@@ -157,10 +157,10 @@ public class ExtGStateValidationProcess
       = egs.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.CaNs);
     if ((lCA != default!)) {
       float? fca = ((lCA is global::DripSharp.PdfCarton.Cos.COSFloat)
-        ? (float?)(((global::DripSharp.PdfCarton.Cos.COSFloat)(lCA!)).FloatValue())
+        ? (float?)(((global::DripSharp.PdfCarton.Cos.COSFloat)(lCA!)).FloatValue)
         : (float?)(default!));
       int? ica = ((lCA is global::DripSharp.PdfCarton.Cos.COSInteger)
-        ? (int?)(((global::DripSharp.PdfCarton.Cos.COSInteger)(lCA!)).IntValue())
+        ? (int?)(((global::DripSharp.PdfCarton.Cos.COSInteger)(lCA!)).IntValue)
         : (int?)(default!));
       if ((!(((fca != default!)
         && (global::DripSharp.Runtime.JavaCompat.CompareFloat((float)(global::DripSharp.Runtime.JavaCompat.Unbox(fca)),

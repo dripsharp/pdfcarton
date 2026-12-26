@@ -62,9 +62,7 @@ public sealed class RenderingMode {
     this.value = value;
   }
 
-  public int IntValue() {
-    return this.value;
-  }
+  public int IntValue => this.value;
 
   public bool IsFill => ((((this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Fill)
       || (this == global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.FillStroke))

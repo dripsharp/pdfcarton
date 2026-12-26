@@ -28,7 +28,7 @@ public class SetTextRenderingMode
     }
     global::DripSharp.PdfCarton.Cos.COSNumber mode
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(base0!);
-    int val = mode.IntValue();
+    int val = mode.IntValue;
     if (((val < 0) || (val
       >= global::DripSharp.PdfCarton.PdModel.Graphics.State.RenderingMode.Values().Length))) {
       return;

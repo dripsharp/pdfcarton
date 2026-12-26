@@ -37,7 +37,7 @@ public class DoubleSameTypeSchemaTest {
       typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!;
     global::DripSharp.Testing.JavaAssertions.Equal(format,
       ((global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(this.metadata.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
-      stDub.PreferedPrefix()), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
+      stDub.PreferredPrefix), global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
       stDub.@Namespace()))!)).Format, null);
     global::DripSharp.Testing.JavaAssertions.Equal(coverage,
       ((global::DripSharp.PdfCarton.Xmp.Schema.DublinCoreSchema)(this.metadata.GetSchema(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",

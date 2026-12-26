@@ -121,8 +121,8 @@ public class PDStream : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
           global::DripSharp.PdfCarton.Cos.COSArray array
             = (global::DripSharp.PdfCarton.Cos.COSArray)(filters!);
           global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSName> names
-            = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSName>(array.Size());
-          for (int i = 0; (i < array.Size()); i++) {
+            = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSName>(array.Count);
+          for (int i = 0; (i < array.Count); i++) {
             if ((array.GetObject(i) is global::DripSharp.PdfCarton.Cos.COSName name)) {
               names.Add(name);
             }
@@ -157,8 +157,8 @@ public class PDStream : global::DripSharp.PdfCarton.PdModel.Common.COSObjectable
       global::DripSharp.PdfCarton.Cos.COSArray array
         = (global::DripSharp.PdfCarton.Cos.COSArray)(dp!);
       global::System.Collections.Generic.IList<object> actuals
-        = new global::System.Collections.Generic.List<object>(array.Size());
-      for (int i = 0; (i < array.Size()); i++) {
+        = new global::System.Collections.Generic.List<object>(array.Count);
+      for (int i = 0; (i < array.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase @base = array.GetObject(i);
         if ((@base is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
           global::DripSharp.Runtime.JavaCompat.Add(actuals,

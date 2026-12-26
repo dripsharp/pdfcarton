@@ -87,7 +87,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     this.__field_isDamaged = fontIsDamaged;
     if ((ttfFont! == default!)) {
       global::DripSharp.PdfCarton.PdModel.Font.FontMapping<global::DripSharp.PdfCarton.Fonts.Ttf.TrueTypeFont> mapping
-        = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance().GetTrueTypeFont(this.BaseFont,
+        = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance.GetTrueTypeFont(this.BaseFont,
         this.FontDescriptor);
       ttfFont = mapping.Font;
       if (mapping.IsFallback) {

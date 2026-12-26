@@ -128,35 +128,35 @@ public class PDSquareAnnotationTest {
           global::DripSharp.Runtime.JavaCompat.CollectionCount(tokens), null);
         global::DripSharp.Testing.JavaAssertions.Equal(1,
           ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-          0)!)).IntValue(), null);
+          0)!)).IntValue, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0,
           ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-          1)!)).IntValue(), null);
+          1)!)).IntValue, null);
         global::DripSharp.Testing.JavaAssertions.Equal(0,
           ((global::DripSharp.PdfCarton.Cos.COSInteger)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-          2)!)).IntValue(), null);
+          2)!)).IntValue, null);
         global::DripSharp.Testing.JavaAssertions.Equal("RG",
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
           3)!)).Name, null);
         global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.LowerLeftX
           + borderWidth)),
           (double)(((global::DripSharp.PdfCarton.Cos.COSFloat)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-          4)!)).FloatValue()), null,
+          4)!)).FloatValue), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
         global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.LowerLeftY
           + borderWidth)),
           (double)(((global::DripSharp.PdfCarton.Cos.COSFloat)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-          5)!)).FloatValue()), null,
+          5)!)).FloatValue), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
         global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.Width
           - unchecked((2 * borderWidth)))),
           (double)(((global::DripSharp.PdfCarton.Cos.COSFloat)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-          6)!)).FloatValue()), null,
+          6)!)).FloatValue), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
         global::DripSharp.Testing.JavaAssertions.Equal((double)((global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.rectangle.Height
           - unchecked((2 * borderWidth)))),
           (double)(((global::DripSharp.PdfCarton.Cos.COSFloat)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,
-          7)!)).FloatValue()), null,
+          7)!)).FloatValue), null,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDSquareAnnotationTest.DELTA);
         global::DripSharp.Testing.JavaAssertions.Equal("re",
           ((global::DripSharp.PdfCarton.ContentStream.Operators.Operator)(global::DripSharp.Runtime.JavaCompat.ListGet(tokens,

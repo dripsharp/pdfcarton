@@ -140,10 +140,10 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   public virtual int GetInt(int index, int defaultValue) {
     int retval = defaultValue;
-    if ((index < this.Size())) {
+    if ((index < this.Count)) {
       object obj = global::DripSharp.Runtime.JavaCompat.ListGet(this.objects, index);
       if ((obj is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-        retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).IntValue();
+        retval = ((global::DripSharp.PdfCarton.Cos.COSNumber)(obj!)).IntValue;
       }
     }
     return retval;
@@ -163,7 +163,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   public virtual string GetName(int index, string defaultValue) {
     string retval = defaultValue;
-    if ((index < this.Size())) {
+    if ((index < this.Count)) {
       object obj = global::DripSharp.Runtime.JavaCompat.ListGet(this.objects, index);
       if ((obj is global::DripSharp.PdfCarton.Cos.COSName)) {
         retval = ((global::DripSharp.PdfCarton.Cos.COSName)(obj!)).Value;
@@ -186,7 +186,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   public virtual string GetString(int index, string defaultValue) {
     string retval = defaultValue;
-    if ((index < this.Size())) {
+    if ((index < this.Count)) {
       object obj = global::DripSharp.Runtime.JavaCompat.ListGet(this.objects, index);
       if ((obj is global::DripSharp.PdfCarton.Cos.COSString)) {
         retval = ((global::DripSharp.PdfCarton.Cos.COSString)(obj!)).String;
@@ -195,9 +195,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
     return retval;
   }
 
-  public virtual int Size() {
-    return global::DripSharp.Runtime.JavaCompat.CollectionCount(this.objects);
-  }
+  public virtual int Count => global::DripSharp.Runtime.JavaCompat.CollectionCount(this.objects);
 
   public virtual global::DripSharp.PdfCarton.Cos.COSBase Remove(int i) {
     global::DripSharp.PdfCarton.Cos.COSBase removedEntry
@@ -217,7 +215,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   public virtual bool RemoveObject(global::DripSharp.PdfCarton.Cos.COSBase o) {
     bool removed = this.Remove(o);
     if (!removed) {
-      for (int i = 0; (i < this.Size()); i++) {
+      for (int i = 0; (i < this.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase entry = this.Get(i);
         if ((entry is global::DripSharp.PdfCarton.Cos.COSObject)) {
           global::DripSharp.PdfCarton.Cos.COSObject objEntry
@@ -241,7 +239,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   }
 
   public virtual int IndexOf(global::DripSharp.PdfCarton.Cos.COSBase @object) {
-    for (int i = 0; (i < this.Size()); i++) {
+    for (int i = 0; (i < this.Count); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase item = this.Get(i);
       if ((item == default!)) {
         if ((@object == default!)) {
@@ -257,7 +255,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   }
 
   public virtual int IndexOfObject(global::DripSharp.PdfCarton.Cos.COSBase @object) {
-    for (int i = 0; (i < this.Size()); i++) {
+    for (int i = 0; (i < this.Count); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase item = this.Get(i);
       if ((item == default!)) {
         if ((item == @object)) {
@@ -286,7 +284,7 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   }
 
   public virtual void GrowToSize(int size, global::DripSharp.PdfCarton.Cos.COSBase @object) {
-    while ((this.Size() < size)) {
+    while ((this.Count < size)) {
       this.Add(@object);
     }
     this.UpdateState.Update();
@@ -297,11 +295,11 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
   }
 
   public virtual float[] ToFloatArray() {
-    float[] retval = new float[this.Size()];
+    float[] retval = new float[this.Count];
     for (int i = 0; (i < retval.Length); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase @base = this.GetObject(i);
       retval[i] = ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)
-        ? ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue() : 0);
+        ? ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue : 0);
     }
     return retval;
   }
@@ -329,12 +327,12 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   public virtual global::System.Collections.Generic.IList<float?> ToCOSNumberFloatList() {
     global::System.Collections.Generic.IList<float?> numbers
-      = global::DripSharp.Runtime.JavaCompat.CastList<float?>(new global::System.Collections.Generic.List<float>(this.Size()));
-    for (int i = 0; (i < this.Size()); i++) {
+      = global::DripSharp.Runtime.JavaCompat.CastList<float?>(new global::System.Collections.Generic.List<float>(this.Count));
+    for (int i = 0; (i < this.Count); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase num = this.GetObject(i);
       if ((num is global::DripSharp.PdfCarton.Cos.COSNumber)) {
         global::DripSharp.Runtime.JavaCompat.Add(numbers,
-          ((global::DripSharp.PdfCarton.Cos.COSNumber)(num!)).FloatValue());
+          ((global::DripSharp.PdfCarton.Cos.COSNumber)(num!)).FloatValue);
       } else {
         global::DripSharp.Runtime.JavaCompat.Add(numbers, (object)default!);
       }
@@ -344,12 +342,12 @@ global::DripSharp.PdfCarton.Cos.COSUpdateInfo {
 
   public virtual global::System.Collections.Generic.IList<int?> ToCOSNumberIntegerList() {
     global::System.Collections.Generic.IList<int?> numbers
-      = global::DripSharp.Runtime.JavaCompat.CastList<int?>(new global::System.Collections.Generic.List<int>(this.Size()));
-    for (int i = 0; (i < this.Size()); i++) {
+      = global::DripSharp.Runtime.JavaCompat.CastList<int?>(new global::System.Collections.Generic.List<int>(this.Count));
+    for (int i = 0; (i < this.Count); i++) {
       global::DripSharp.PdfCarton.Cos.COSBase num = this.GetObject(i);
       if ((num is global::DripSharp.PdfCarton.Cos.COSNumber)) {
         global::DripSharp.Runtime.JavaCompat.Add(numbers,
-          ((global::DripSharp.PdfCarton.Cos.COSNumber)(num!)).IntValue());
+          ((global::DripSharp.PdfCarton.Cos.COSNumber)(num!)).IntValue);
       } else {
         global::DripSharp.Runtime.JavaCompat.Add(numbers, (object)default!);
       }

@@ -257,12 +257,12 @@ public class DomXmpParser {
           = global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text,
           global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple);
       } else {
-        if (((!(type.Type().IsSimple) || type.Card().IsArray) || (type.Type()
+        if (((!(type.Type.IsSimple) || type.Card().IsArray) || (type.Type
           == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt))) {
           if (this.strictParsing) {
             throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
               global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The type '",
-              global::DripSharp.Runtime.JavaCompat.EnumName(type.Type())), "' in '"),
+              global::DripSharp.Runtime.JavaCompat.EnumName(type.Type)), "' in '"),
               global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(attr)), ":"),
               attr.LocalName), "="), attr.Value),
               "' is a structured or array type, but attributes are simple types"));
@@ -279,7 +279,7 @@ public class DomXmpParser {
       try {
         global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty sp
           = tm.InstanciateSimpleProperty(@namespace, schema.Prefix, attr.LocalName, attr.Value,
-          type.Type());
+          type.Type);
         container.AddProperty(sp);
       } catch (global::System.ArgumentException e) {
         throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.Format,
@@ -339,19 +339,19 @@ public class DomXmpParser {
         this.ManageSimpleType(xmp, property, global::DripSharp.PdfCarton.Xmp.Types.Types.Text,
           container);
       } else {
-        if ((type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)) {
+        if ((type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)) {
           this.ManageLangAlt(xmp, property, container);
         } else {
           if (type.Card().IsArray) {
             this.ManageArray(xmp, property, type, container);
           } else {
-            if (type.Type().IsSimple) {
-              this.ManageSimpleType(xmp, property, type.Type(), container);
+            if (type.Type.IsSimple) {
+              this.ManageSimpleType(xmp, property, type.Type, container);
             } else {
-              if (type.Type().IsStructured) {
+              if (type.Type.IsStructured) {
                 this.ManageStructuredType(xmp, property, prefix, container);
               } else {
-                if ((type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.DefinedType)) {
+                if ((type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.DefinedType)) {
                   this.ManageDefinedType(xmp, property, prefix, container);
                 }
               }
@@ -500,7 +500,7 @@ public class DomXmpParser {
       global::System.Xml.XmlQualifiedName propertyQName
         = global::DripSharp.Runtime.JavaCompat.NewXmlQualifiedName(element.LocalName);
       global::DripSharp.PdfCarton.Xmp.Types.AbstractField ast = this.ParseLiElement(xmp,
-        propertyQName, element, type.Type());
+        propertyQName, element, type.Type);
       if ((ast != default!)) {
         array.AddProperty(ast);
       }
@@ -528,7 +528,7 @@ public class DomXmpParser {
         global::DripSharp.PdfCarton.Xmp.Types.PropertyType dtype = this.CheckPropertyDefinition(tm,
           global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetQName(property), (string)default!);
         global::DripSharp.PdfCarton.Xmp.Types.PropertyType ptype
-          = tm.GetStructuredPropMapping(dtype.Type()).GetPropertyType(name);
+          = tm.GetStructuredPropMapping(dtype.Type).GetPropertyType(name);
         this.CreateProperty(xmp, property, ptype, parentContainer);
       }
     } finally {
@@ -647,7 +647,7 @@ public class DomXmpParser {
         global::DripSharp.Runtime.JavaCompat.XmlQualifiedNamePrefix(firstChildQName)),
         ":"), firstChildQName.Name), "' not defined in "), firstChildQName.Namespace));
     }
-    global::DripSharp.PdfCarton.Xmp.Types.Types tt = ctype.Type();
+    global::DripSharp.PdfCarton.Xmp.Types.Types tt = ctype.Type;
     global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType ast = this.InstanciateStructured(tm,
       tt, parentQName.Name,
       global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(firstLiDescriptionElementChild));
@@ -689,22 +689,22 @@ public class DomXmpParser {
           = global::DripSharp.PdfCarton.Xmp.Xml.DomHelper.GetElementChildren(bagOrSeq);
         foreach (global::System.Xml.XmlElement element2 in lis) {
           global::DripSharp.PdfCarton.Xmp.Types.AbstractField ast2 = this.ParseLiElement(xmp,
-            parentQName, element2, type.Type());
+            parentQName, element2, type.Type);
           if ((ast2 != default!)) {
             array.AddProperty(ast2);
           }
         }
       } else {
-        if (type.Type().IsSimple) {
+        if (type.Type.IsSimple) {
           global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty sp
             = tm.InstanciateSimpleProperty(@namespace, prefix, name,
-            liDescriptionElementChild.InnerText, type.Type());
+            liDescriptionElementChild.InnerText, type.Type);
           this.LoadAttributes(sp, liDescriptionElementChild);
           ast.Container.AddProperty(sp);
         } else {
-          if (type.Type().IsStructured) {
+          if (type.Type.IsStructured) {
             global::DripSharp.PdfCarton.Xmp.Types.AbstractStructuredType inner
-              = this.InstanciateStructured(tm, type.Type(), name, (string)default!);
+              = this.InstanciateStructured(tm, type.Type, name, (string)default!);
             inner.SetNamespace(@namespace);
             inner.SetPrefix(prefix);
             ast.Container.AddProperty(inner);
@@ -979,7 +979,7 @@ public class DomXmpParser {
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Property '",
             attrQName.Name), "' not defined in "), attrQName.Namespace));
         }
-        global::DripSharp.PdfCarton.Xmp.Types.Types tt = ctype.Type();
+        global::DripSharp.PdfCarton.Xmp.Types.Types tt = ctype.Type;
         ast = this.InstanciateStructured(tm, tt, qName.Name,
           global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(attr));
         if (tt.IsStructured) {
@@ -1005,12 +1005,12 @@ public class DomXmpParser {
             = global::DripSharp.PdfCarton.Xmp.Types.TypeMapping.CreatePropertyType(global::DripSharp.PdfCarton.Xmp.Types.Types.Text,
             global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple);
         } else {
-          if (((!(type.Type().IsSimple) || type.Card().IsArray) || (type.Type()
+          if (((!(type.Type.IsSimple) || type.Card().IsArray) || (type.Type
             == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt))) {
             if (this.strictParsing) {
               throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidType,
                 global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("The type '",
-                global::DripSharp.Runtime.JavaCompat.EnumName(type.Type())),
+                global::DripSharp.Runtime.JavaCompat.EnumName(type.Type)),
                 "' in '"), global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(attr)),
                 ":"), attr.LocalName), "="), attr.Value),
                 "' is a structured or array type, but attributes are simple types"));
@@ -1026,7 +1026,7 @@ public class DomXmpParser {
         global::DripSharp.PdfCarton.Xmp.Types.AbstractSimpleProperty asp
           = tm.InstanciateSimpleProperty(global::DripSharp.Runtime.JavaCompat.XmlNodeNamespaceUri(attr),
           global::DripSharp.Runtime.JavaCompat.XmlNodePrefix(attr), attr.LocalName,
-          attr.Value, type.Type());
+          attr.Value, type.Type);
         ast.Container.AddProperty(asp);
       }
     }

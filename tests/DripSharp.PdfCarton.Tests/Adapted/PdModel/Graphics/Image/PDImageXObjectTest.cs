@@ -523,7 +523,7 @@ public class PDImageXObjectTest {
         try {
           byte[] byteArray = global::DripSharp.PdfCarton.IO.IOUtils.ToByteArray(@is);
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.CustomFactory customFactory
-            = new global::DripSharp.PdfCarton.PdModel.Graphics.Image.__CustomFactoryFunctionalAdapter(this.AlphaFlattenedJPEGFactory);
+            = this.AlphaFlattenedJPEGFactory;
           global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject image
             = global::DripSharp.PdfCarton.PdModel.Graphics.Image.PDImageXObject.CreateFromByteArray(doc,
             byteArray, global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", filename),

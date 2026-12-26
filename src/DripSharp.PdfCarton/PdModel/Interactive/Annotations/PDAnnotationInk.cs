@@ -29,8 +29,8 @@ public class PDAnnotationInk
       global::DripSharp.PdfCarton.Cos.COSArray array
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Inklist);
       if ((array != default!)) {
-        float[][] inkList = new float[array.Size()][];
-        for (int i = 0; (i < array.Size()); ++i) {
+        float[][] inkList = new float[array.Count][];
+        for (int i = 0; (i < array.Count); ++i) {
           global::DripSharp.PdfCarton.Cos.COSBase base2 = array.GetObject(i);
           if ((base2 is global::DripSharp.PdfCarton.Cos.COSArray)) {
             inkList[i] = ((global::DripSharp.PdfCarton.Cos.COSArray)(base2!)).ToFloatArray();

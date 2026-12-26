@@ -55,7 +55,7 @@ public class BookmarkValidationProcess
     global::DripSharp.PdfCarton.Cos.COSBase countBase
       = outline.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Count);
     return ((countBase is global::DripSharp.PdfCarton.Cos.COSInteger)
-      && (((global::DripSharp.PdfCarton.Cos.COSInteger)(countBase!)).IntValue() > 0));
+      && (((global::DripSharp.PdfCarton.Cos.COSInteger)(countBase!)).IntValue > 0));
   }
 
   protected internal virtual bool ExploreOutlineLevel(global::DripSharp.PdfCarton.Preflight.PreflightContext ctx,

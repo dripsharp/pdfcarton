@@ -85,8 +85,8 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<global::DripSharp.PdfCarton.Cos.COSBase,
       bool>();
     this.annotationFilter
-      = new global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.__AnnotationFilterFunctionalAdapter((annotation)
-      => true);
+      = (annotation)
+      => true;
 
     this.renderer = parameters.Renderer;
     this.subsamplingAllowed = parameters.IsSubsamplingAllowed;
@@ -373,7 +373,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
         global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace
           = form.Group.GetColorSpace(form.Resources);
         if (((colorSpace != default!) && (colorSpace.NumberOfComponents
-          == backdropColorArray.Size()))) {
+          == backdropColorArray.Count))) {
           backdropColor
             = new global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColor(backdropColorArray,
             colorSpace);
@@ -1653,7 +1653,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   private bool IsHiddenOCMD(global::DripSharp.PdfCarton.PdModel.Graphics.OptionalContent.PDOptionalContentMembershipDictionary ocmd) {
     global::DripSharp.PdfCarton.Cos.COSArray veArray
       = ocmd.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Ve);
-    if (((veArray != default!) && (veArray.Size() > 0))) {
+    if (((veArray != default!) && (veArray.Count > 0))) {
       return this.IsHiddenVisibilityExpression(veArray);
     }
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.DocumentInterchange.MarkedContent.PDPropertyList> oCGs
@@ -1685,7 +1685,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   private bool IsHiddenVisibilityExpression(global::DripSharp.PdfCarton.Cos.COSArray veArray) {
     global::System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
     global::DripSharp.PdfCarton.PageBudget.Check();
-    if ((veArray.Size() == 0)) {
+    if ((veArray.Count == 0)) {
       return false;
     }
     string op = veArray.GetName(0);
@@ -1705,7 +1705,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   }
 
   private bool IsHiddenAndVisibilityExpression(global::DripSharp.PdfCarton.Cos.COSArray veArray) {
-    for (int i = 1; (i < veArray.Size()); ++i) {
+    for (int i = 1; (i < veArray.Count); ++i) {
       global::DripSharp.PdfCarton.Cos.COSBase @base = veArray.GetObject(i);
       if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
         bool isHidden__2240_25
@@ -1728,7 +1728,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   }
 
   private bool IsHiddenOrVisibilityExpression(global::DripSharp.PdfCarton.Cos.COSArray veArray) {
-    for (int i = 1; (i < veArray.Size()); ++i) {
+    for (int i = 1; (i < veArray.Count); ++i) {
       global::DripSharp.PdfCarton.Cos.COSBase @base = veArray.GetObject(i);
       if ((@base is global::DripSharp.PdfCarton.Cos.COSArray)) {
         bool isHidden__2269_25
@@ -1751,7 +1751,7 @@ public class PageDrawer : global::DripSharp.PdfCarton.ContentStream.PDFGraphicsS
   }
 
   private bool IsHiddenNotVisibilityExpression(global::DripSharp.PdfCarton.Cos.COSArray veArray) {
-    if ((veArray.Size() != 2)) {
+    if ((veArray.Count != 2)) {
       return false;
     }
     global::DripSharp.PdfCarton.Cos.COSBase @base = veArray.GetObject(1);

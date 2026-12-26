@@ -97,7 +97,7 @@ public abstract class PDTriangleBasedShadingType
   public virtual global::DripSharp.PdfCarton.PdModel.Common.PDRange GetDecodeForParameter(int paramNum) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRange retval = default!;
     global::DripSharp.PdfCarton.Cos.COSArray decodeValues = this.DecodeValues;
-    if (((decodeValues != default!) && (decodeValues.Size() >= unchecked((unchecked((paramNum * 2))
+    if (((decodeValues != default!) && (decodeValues.Count >= unchecked((unchecked((paramNum * 2))
       + 1))))) {
       retval = new global::DripSharp.PdfCarton.PdModel.Common.PDRange(decodeValues, paramNum);
     }

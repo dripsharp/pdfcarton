@@ -50,7 +50,7 @@ internal sealed class Type1Parser {
       this.ReadProcVoid();
       this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "ifelse");
     }
-    int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue();
+    int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue;
     this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "dict");
     this.ReadMaybe(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "dup");
     this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "begin");
@@ -98,11 +98,11 @@ internal sealed class Type1Parser {
         break;
       case var __case_166_18_0 when global::System.Object.Equals(__case_166_18_0, "PaintType"):
         this.font.paintType = global::DripSharp.Runtime.JavaCompat.ListGet(value,
-          0).IntValue();
+          0).IntValue;
         break;
       case var __case_169_18_0 when global::System.Object.Equals(__case_169_18_0, "FontType"):
         this.font.fontType = global::DripSharp.Runtime.JavaCompat.ListGet(value,
-          0).IntValue();
+          0).IntValue;
         break;
       case var __case_172_18_0 when global::System.Object.Equals(__case_172_18_0, "FontMatrix"):
         this.font.fontMatrix = this.ArrayToNumbers(value);
@@ -112,11 +112,11 @@ internal sealed class Type1Parser {
         break;
       case var __case_178_18_0 when global::System.Object.Equals(__case_178_18_0, "UniqueID"):
         this.font.uniqueID = global::DripSharp.Runtime.JavaCompat.ListGet(value,
-          0).IntValue();
+          0).IntValue;
         break;
       case var __case_181_18_0 when global::System.Object.Equals(__case_181_18_0, "StrokeWidth"):
         this.font.strokeWidth = global::DripSharp.Runtime.JavaCompat.ListGet(value,
-          0).FloatValue();
+          0).FloatValue;
         break;
       case var __case_184_18_0 when global::System.Object.Equals(__case_184_18_0, "FID"):
         this.font.fontID = global::DripSharp.Runtime.JavaCompat.ListGet(value,
@@ -140,7 +140,7 @@ internal sealed class Type1Parser {
       this.ReadMaybe(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "readonly");
       this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "def");
     } else {
-      this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue();
+      _ = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue;
       this.ReadMaybe(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "array");
       while (!((this.lexer.PeekKind(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME)
         && ((global::DripSharp.Runtime.JavaCompat.Equals(this.lexer.PeekToken().Text,
@@ -159,7 +159,7 @@ internal sealed class Type1Parser {
         && global::DripSharp.Runtime.JavaCompat.Equals(this.lexer.PeekToken().Text,
         "dup"))) {
         this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "dup");
-        int code = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue();
+        int code = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue;
         string name__234_24
           = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.LITERAL).Text;
         this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "put");
@@ -181,10 +181,10 @@ internal sealed class Type1Parser {
       global::DripSharp.PdfCarton.Fonts.Type1.Token token
         = global::DripSharp.Runtime.JavaCompat.ListGet(value, i);
       if ((token.Kind == global::DripSharp.PdfCarton.Fonts.Type1.Token.REAL)) {
-        global::DripSharp.Runtime.JavaCompat.Add(numbers, token.FloatValue());
+        global::DripSharp.Runtime.JavaCompat.Add(numbers, token.FloatValue);
       } else {
         if ((token.Kind == global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER)) {
-          global::DripSharp.Runtime.JavaCompat.Add(numbers, token.IntValue());
+          global::DripSharp.Runtime.JavaCompat.Add(numbers, token.IntValue);
         } else {
           throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Expected INTEGER or REAL but got ",
             token), " at array position "), i));
@@ -224,21 +224,21 @@ internal sealed class Type1Parser {
           break;
         case var __case_297_22_0 when global::System.Object.Equals(__case_297_22_0, "ItalicAngle"):
           this.font.italicAngle
-            = global::DripSharp.Runtime.JavaCompat.ListGet(value, 0).FloatValue();
+            = global::DripSharp.Runtime.JavaCompat.ListGet(value, 0).FloatValue;
           break;
         case var __case_300_22_0 when global::System.Object.Equals(__case_300_22_0, "isFixedPitch"):
           this.font.__field_isFixedPitch
-            = global::DripSharp.Runtime.JavaCompat.ListGet(value, 0).BooleanValue();
+            = global::DripSharp.Runtime.JavaCompat.ListGet(value, 0).BooleanValue;
           break;
         case var __case_303_22_0 when global::System.Object.Equals(__case_303_22_0,
             "UnderlinePosition"):
           this.font.underlinePosition
-            = global::DripSharp.Runtime.JavaCompat.ListGet(value, 0).FloatValue();
+            = global::DripSharp.Runtime.JavaCompat.ListGet(value, 0).FloatValue;
           break;
         case var __case_306_22_0 when global::System.Object.Equals(__case_306_22_0,
             "UnderlineThickness"):
           this.font.underlineThickness
-            = global::DripSharp.Runtime.JavaCompat.ListGet(value, 0).FloatValue();
+            = global::DripSharp.Runtime.JavaCompat.ListGet(value, 0).FloatValue;
           break;
         default:
           break;
@@ -252,7 +252,7 @@ internal sealed class Type1Parser {
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token>> dict
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string,
       global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Fonts.Type1.Token>>();
-    int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue();
+    int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue;
     this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "dict");
     this.ReadMaybe(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "dup");
     if ((this.ReadMaybe(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "def") != default!)) {
@@ -427,7 +427,7 @@ internal sealed class Type1Parser {
       throw new global::System.IO.IOException("/Private token not found");
     }
     this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.LITERAL, "Private");
-    int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue();
+    int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue;
     this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "dict");
     this.ReadMaybe(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "dup");
     this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "begin");
@@ -446,7 +446,7 @@ internal sealed class Type1Parser {
           break;
         case var __case_603_22_0 when global::System.Object.Equals(__case_603_22_0, "lenIV"):
           lenIV = global::DripSharp.Runtime.JavaCompat.ListGet(this.ReadDictValue(),
-            0).IntValue();
+            0).IntValue;
           break;
         case var __case_606_22_0 when global::System.Object.Equals(__case_606_22_0, "ND"):
           this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.START_PROC);
@@ -508,15 +508,15 @@ internal sealed class Type1Parser {
         break;
       case var __case_676_18_0 when global::System.Object.Equals(__case_676_18_0, "BlueScale"):
         this.font.blueScale = global::DripSharp.Runtime.JavaCompat.ListGet(value,
-          0).FloatValue();
+          0).FloatValue;
         break;
       case var __case_679_18_0 when global::System.Object.Equals(__case_679_18_0, "BlueShift"):
         this.font.blueShift = global::DripSharp.Runtime.JavaCompat.ListGet(value,
-          0).IntValue();
+          0).IntValue;
         break;
       case var __case_682_18_0 when global::System.Object.Equals(__case_682_18_0, "BlueFuzz"):
         this.font.blueFuzz = global::DripSharp.Runtime.JavaCompat.ListGet(value,
-          0).IntValue();
+          0).IntValue;
         break;
       case var __case_685_18_0 when global::System.Object.Equals(__case_685_18_0, "StdHW"):
         this.font.stdHW = this.ArrayToNumbers(value);
@@ -532,11 +532,11 @@ internal sealed class Type1Parser {
         break;
       case var __case_697_18_0 when global::System.Object.Equals(__case_697_18_0, "ForceBold"):
         this.font.forceBold = global::DripSharp.Runtime.JavaCompat.ListGet(value,
-          0).BooleanValue();
+          0).BooleanValue;
         break;
       case var __case_700_18_0 when global::System.Object.Equals(__case_700_18_0, "LanguageGroup"):
         this.font.languageGroup
-          = global::DripSharp.Runtime.JavaCompat.ListGet(value, 0).IntValue();
+          = global::DripSharp.Runtime.JavaCompat.ListGet(value, 0).IntValue;
         break;
       default:
         break;
@@ -544,7 +544,7 @@ internal sealed class Type1Parser {
   }
 
   private void ReadSubrs(int lenIV) {
-    int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue();
+    int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue;
     for (int i__716_18 = 0; (i__716_18 < length); i__716_18++) {
       global::DripSharp.Runtime.JavaCompat.Add(this.font.subrs, default!);
     }
@@ -564,7 +564,7 @@ internal sealed class Type1Parser {
       this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER);
       global::DripSharp.PdfCarton.Fonts.Type1.Token charstring
         = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.CHARSTRING);
-      int j = index.IntValue();
+      int j = index.IntValue;
       if ((j < global::DripSharp.Runtime.JavaCompat.CollectionCount(this.font.subrs))) {
         global::DripSharp.Runtime.JavaCompat.ListSet(this.font.subrs, j,
           this.Decrypt(charstring.Data,
@@ -583,7 +583,7 @@ internal sealed class Type1Parser {
       this.ReadValue();
       this.ReadDef();
     } else {
-      int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue();
+      int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue;
       this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "array");
       for (int i = 0; (i < length); i++) {
         this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "dup");
@@ -596,7 +596,7 @@ internal sealed class Type1Parser {
   }
 
   private void ReadCharStrings(int lenIV) {
-    int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue();
+    int length = this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.INTEGER).IntValue;
     this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "dict");
     this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "dup");
     this.Read(global::DripSharp.PdfCarton.Fonts.Type1.Token.NAME, "begin");

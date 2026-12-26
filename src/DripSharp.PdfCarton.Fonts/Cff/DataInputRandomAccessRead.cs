@@ -23,9 +23,9 @@ public class DataInputRandomAccessRead : global::DripSharp.PdfCarton.Fonts.Cff.D
       if ((value < 0)) {
         throw new global::System.IO.IOException("position is negative");
       }
-      if ((value >= this.randomAccessRead.Length())) {
+      if ((value >= this.randomAccessRead.Length)) {
         throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("New position is out of range ",
-          value), " >= "), this.randomAccessRead.Length()));
+          value), " >= "), this.randomAccessRead.Length));
       }
       this.randomAccessRead.Seek((long)(value));
     }
@@ -53,9 +53,9 @@ public class DataInputRandomAccessRead : global::DripSharp.PdfCarton.Fonts.Cff.D
       return ((global::DripSharp.PdfCarton.IO.RandomAccessRead)(this.randomAccessRead)).Peek();
     }
     long currentPosition = this.randomAccessRead.Position;
-    if ((unchecked((currentPosition + offset)) >= this.randomAccessRead.Length())) {
+    if ((unchecked((currentPosition + offset)) >= this.randomAccessRead.Length)) {
       throw new global::System.IO.IOException(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Offset position is out of range ",
-        unchecked((currentPosition + offset))), " >= "), this.randomAccessRead.Length()));
+        unchecked((currentPosition + offset))), " >= "), this.randomAccessRead.Length));
     }
     this.randomAccessRead.Seek(unchecked((currentPosition + offset)));
     int peekValue = this.randomAccessRead.Read();
@@ -72,9 +72,7 @@ public class DataInputRandomAccessRead : global::DripSharp.PdfCarton.Fonts.Cff.D
     return bytes;
   }
 
-  public virtual int Length() {
-    return (int)(this.randomAccessRead.Length());
-  }
+  public virtual int Length => (int)(this.randomAccessRead.Length);
 
   public virtual int ReadInt() {
     int b1 = this.ReadUnsignedByte();

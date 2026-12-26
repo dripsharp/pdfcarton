@@ -51,12 +51,12 @@ public class COSDocument : global::DripSharp.PdfCarton.Cos.COSBase, global::Syst
 
   }
 
-  public COSDocument(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction)
+  public COSDocument(global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction)
   : this(streamCacheCreateFunction, (global::DripSharp.PdfCarton.Cos.ICOSParser)default!) {
 
   }
 
-  public COSDocument(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction,
+  public COSDocument(global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction,
     global::DripSharp.PdfCarton.Cos.ICOSParser parser) {
     this.version = 1.4F;
     this.objectPool
@@ -76,19 +76,19 @@ public class COSDocument : global::DripSharp.PdfCarton.Cos.COSBase, global::Syst
     this.parser = parser;
   }
 
-  private global::DripSharp.PdfCarton.IO.RandomAccessStreamCache GetStreamCache(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+  private global::DripSharp.PdfCarton.IO.RandomAccessStreamCache GetStreamCache(global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     if ((streamCacheCreateFunction == default!)) {
       return default!;
     }
     try {
-      return streamCacheCreateFunction.Create();
+      return streamCacheCreateFunction();
     } catch (global::System.IO.IOException exception1) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Cos.COSDocument.LOG,
         (global::System.Exception)exception1,
         global::DripSharp.Runtime.JavaCompat.StringValueOf("An error occurred when creating stream cache. Using memory only cache as fallback."));
     }
     try {
-      return global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache().Create();
+      return global::DripSharp.PdfCarton.IO.IOUtils.CreateMemoryOnlyStreamCache()();
     } catch (global::System.IO.IOException exception2) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.Cos.COSDocument.LOG,
         (global::System.Exception)exception2,

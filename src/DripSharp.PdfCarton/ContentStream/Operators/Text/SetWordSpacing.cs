@@ -27,7 +27,7 @@ public class SetWordSpacing
     }
     global::DripSharp.PdfCarton.Cos.COSNumber wordSpacing
       = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-    this.Context.GraphicsState.TextState.WordSpacing = wordSpacing.FloatValue();
+    this.Context.GraphicsState.TextState.WordSpacing = wordSpacing.FloatValue;
   }
 
   public override string Name => global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetWordSpacing;

@@ -39,39 +39,39 @@ internal class XMPSchemaTester {
   }
 
   public virtual void TestGetSetValue() {
-    if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Text) && (this.type.Card()
+    if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Text) && (this.type.Card()
       == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
       this.TestGetSetTextValue();
     } else {
-      if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Boolean)
+      if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Boolean)
         && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
         this.TestGetSetBooleanValue();
       } else {
-        if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Integer)
+        if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Integer)
           && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
           this.TestGetSetIntegerValue();
         } else {
-          if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Date)
+          if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Date)
             && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
             this.TestGetSetDateValue();
           } else {
-            if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Uri)
+            if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Uri)
               && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
               this.TestGetSetTextValue();
             } else {
-              if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Url)
+              if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Url)
                 && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
                 this.TestGetSetTextValue();
               } else {
-                if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.AgentName)
+                if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.AgentName)
                   && (this.type.Card()
                   == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
                   this.TestGetSetTextValue();
                 } else {
-                  if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)
+                  if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)
                     && (this.type.Card()
                     == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {} else {
-                    if (((this.type.Type()
+                    if (((this.type.Type
                       == global::DripSharp.PdfCarton.Xmp.Types.Types.ResourceRef)
                       && (this.type.Card()
                       == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {} else {
@@ -93,81 +93,81 @@ internal class XMPSchemaTester {
   }
 
   public virtual void TestGetSetProperty() {
-    if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Text) && (this.type.Card()
+    if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Text) && (this.type.Card()
       == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
       this.TestGetSetTextProperty();
     } else {
-      if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Uri) && (this.type.Card()
+      if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Uri) && (this.type.Card()
         == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
         this.TestGetSetURIProperty();
       } else {
-        if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Url)
+        if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Url)
           && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
           this.TestGetSetURLProperty();
         } else {
-          if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.AgentName)
+          if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.AgentName)
             && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
             this.TestGetSetAgentNameProperty();
           } else {
-            if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Boolean)
+            if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Boolean)
               && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
               this.TestGetSetBooleanProperty();
             } else {
-              if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Integer)
+              if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Integer)
                 && (this.type.Card() == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
                 this.TestGetSetIntegerProperty();
               } else {
-                if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Date)
+                if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Date)
                   && (this.type.Card()
                   == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
                   this.TestGetSetDateProperty();
                 } else {
-                  if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Text)
+                  if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Text)
                     && (this.type.Card()
                     == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Seq))) {
                     this.TestGetSetTextListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
                       "seq"));
                   } else {
-                    if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Version)
+                    if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Version)
                       && (this.type.Card()
                       == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Seq))) {
                       this.TestGetSetTextListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
                         "seq"));
                     } else {
-                      if (((this.type.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Text)
+                      if (((this.type.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Text)
                         && (this.type.Card()
                         == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Bag))) {
                         this.TestGetSetTextListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
                           "bag"));
                       } else {
-                        if (((this.type.Type()
+                        if (((this.type.Type
                           == global::DripSharp.PdfCarton.Xmp.Types.Types.ProperName)
                           && (this.type.Card()
                           == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Bag))) {
                           this.TestGetSetTextListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
                             "bag"));
                         } else {
-                          if (((this.type.Type()
+                          if (((this.type.Type
                             == global::DripSharp.PdfCarton.Xmp.Types.Types.XPath)
                             && (this.type.Card()
                             == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Bag))) {
                             this.TestGetSetTextListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
                               "bag"));
                           } else {
-                            if (((this.type.Type()
+                            if (((this.type.Type
                               == global::DripSharp.PdfCarton.Xmp.Types.Types.Date)
                               && (this.type.Card()
                               == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Seq))) {
                               this.TestGetSetDateListValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",
                                 "seq"));
                             } else {
-                              if (((this.type.Type()
+                              if (((this.type.Type
                                 == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)
                                 && (this.type.Card()
                                 == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Simple))) {
                                 this.TestGetSetLangAltValue();
                               } else {
-                                if (((this.type.Type()
+                                if (((this.type.Type
                                   == global::DripSharp.PdfCarton.Xmp.Types.Types.Thumbnail)
                                   && (this.type.Card()
                                   == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Alt))) {
@@ -200,11 +200,11 @@ internal class XMPSchemaTester {
         global::DripSharp.PdfCarton.Xmp.Types.PropertyType pt
           = global::DripSharp.Runtime.JavaCompat.FieldGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.PropertyType>(field,
           typeof(global::DripSharp.PdfCarton.Xmp.Types.PropertyType))!;
-        if ((pt.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)) {} else {
-          if (((pt.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Thumbnail) && (pt.Card()
+        if ((pt.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.LangAlt)) {} else {
+          if (((pt.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Thumbnail) && (pt.Card()
             == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Alt))) {} else {
-            if ((pt.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.ResourceRef)) {} else {
-              if (((pt.Type() == global::DripSharp.PdfCarton.Xmp.Types.Types.Version) && (pt.Card()
+            if ((pt.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.ResourceRef)) {} else {
+              if (((pt.Type == global::DripSharp.PdfCarton.Xmp.Types.Types.Version) && (pt.Card()
                 == global::DripSharp.PdfCarton.Xmp.Types.Cardinality.Seq))) {} else {
                 global::DripSharp.PdfCarton.Xmp.Types.PropertyType spt
                   = this.RetrievePropertyType(global::DripSharp.PdfCarton.Tests.Support.TestPath("xmpbox",

@@ -35,12 +35,12 @@ public class SetLineDashPattern
     }
     global::DripSharp.PdfCarton.Cos.COSArray dashArray
       = (global::DripSharp.PdfCarton.Cos.COSArray)(base0!);
-    int dashPhase = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base1!)).IntValue();
+    int dashPhase = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base1!)).IntValue;
     foreach (global::DripSharp.PdfCarton.Cos.COSBase @base in dashArray) {
       if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
         global::DripSharp.PdfCarton.Cos.COSNumber num
           = (global::DripSharp.PdfCarton.Cos.COSNumber)(@base!);
-        if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(num.FloatValue(), (float)(0))
+        if ((global::DripSharp.Runtime.JavaCompat.CompareFloat(num.FloatValue, (float)(0))
           != 0)) {
           break;
         }

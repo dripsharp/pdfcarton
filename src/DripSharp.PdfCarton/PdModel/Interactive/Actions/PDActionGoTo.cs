@@ -27,7 +27,7 @@ public class PDActionGoTo : global::DripSharp.PdfCarton.PdModel.Interactive.Acti
           = (global::DripSharp.PdfCarton.PdModel.Interactive.DocumentNavigation.Destination.PDPageDestination)(value!);
         global::DripSharp.PdfCarton.Cos.COSArray destArray
           = ((global::DripSharp.PdfCarton.Cos.COSArray)(pageDest.COSObject));
-        if ((destArray.Size() >= 1)) {
+        if ((destArray.Count >= 1)) {
           global::DripSharp.PdfCarton.Cos.COSBase page = destArray.GetObject(0);
           if (!((page is global::DripSharp.PdfCarton.Cos.COSDictionary))) {
             throw new global::System.ArgumentException("Destination of a GoTo action must be a page dictionary object");

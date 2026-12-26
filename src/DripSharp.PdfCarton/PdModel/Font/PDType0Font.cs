@@ -43,7 +43,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     if ((descendantFonts == default!)) {
       throw new global::System.IO.IOException("Missing descendant font array");
     }
-    if ((descendantFonts.Size() == 0)) {
+    if ((descendantFonts.Count == 0)) {
       throw new global::System.IO.IOException("Descendant font array is empty");
     }
     global::DripSharp.PdfCarton.Cos.COSBase descendantFontDictBase = descendantFonts.GetObject(0);
@@ -147,21 +147,21 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
   }
 
   public override void AddToSubset(int codePoint) {
-    if (!(this.WillBeSubset())) {
+    if (!(this.WillBeSubset)) {
       throw new global::System.InvalidOperationException("This font was created with subsetting disabled");
     }
     this.embedder.AddToSubset(codePoint);
   }
 
   public virtual void AddGlyphsToSubset(global::System.Collections.Generic.ISet<int> glyphIds) {
-    if (!(this.WillBeSubset())) {
+    if (!(this.WillBeSubset)) {
       throw new global::System.InvalidOperationException("This font was created with subsetting disabled");
     }
     this.embedder.AddGlyphIds(glyphIds);
   }
 
   public override void Subset() {
-    if (!(this.WillBeSubset())) {
+    if (!(this.WillBeSubset)) {
       throw new global::System.InvalidOperationException("This font was created with subsetting disabled");
     }
     this.embedder.Subset();
@@ -171,9 +171,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     }
   }
 
-  public override bool WillBeSubset() {
-    return ((this.embedder != default!) && this.embedder.NeedsSubset());
-  }
+  public override bool WillBeSubset => ((this.embedder != default!) && this.embedder.NeedsSubset);
 
   private void ReadEncoding() {
     global::DripSharp.PdfCarton.Cos.COSBase encoding

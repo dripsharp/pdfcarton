@@ -82,7 +82,7 @@ public class PDAppearanceCharacteristicsDictionary
     global::DripSharp.PdfCarton.Cos.COSArray cs = this.COSObject.GetCOSArray(itemName);
     if ((cs != default!)) {
       global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDColorSpace colorSpace;
-      switch (cs.Size()) {
+      switch (cs.Count) {
         case var __case_222_18_0 when __case_222_18_0 == 1:
           colorSpace = global::DripSharp.PdfCarton.PdModel.Graphics.Color.PDDeviceGray.Instance;
           break;

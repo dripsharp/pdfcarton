@@ -108,7 +108,7 @@ public sealed class PDInlineImage : global::DripSharp.PdfCarton.PdModel.Graphics
         this.resources);
     }
     if (((cs is global::DripSharp.PdfCarton.Cos.COSArray)
-      && (((global::DripSharp.PdfCarton.Cos.COSArray)(cs!)).Size() > 1))) {
+      && (((global::DripSharp.PdfCarton.Cos.COSArray)(cs!)).Count > 1))) {
       global::DripSharp.PdfCarton.Cos.COSArray srcArray
         = (global::DripSharp.PdfCarton.Cos.COSArray)(cs!);
       global::DripSharp.PdfCarton.Cos.COSBase csType = srcArray.Get(0);

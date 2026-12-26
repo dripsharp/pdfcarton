@@ -71,7 +71,7 @@ public class TestListBox {
       = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt)!);
     global::DripSharp.Testing.JavaAssertions.NotNull(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.Opt),
       null);
-    global::DripSharp.Testing.JavaAssertions.Equal(optItem.Size(),
+    global::DripSharp.Testing.JavaAssertions.Equal(optItem.Count,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(this.exportValues), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ListGet(this.exportValues,
       0), optItem.GetString(0), null);
@@ -88,14 +88,14 @@ public class TestListBox {
     global::DripSharp.PdfCarton.Cos.COSArray valueItems
       = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.V)!);
     global::DripSharp.Testing.JavaAssertions.NotNull(valueItems, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(valueItems.Size(),
+    global::DripSharp.Testing.JavaAssertions.Equal(valueItems.Count,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(this.exportValues), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.Runtime.JavaCompat.ListGet(this.exportValues,
       0), valueItems.GetString(0), null);
     global::DripSharp.PdfCarton.Cos.COSArray indexItems
       = (global::DripSharp.PdfCarton.Cos.COSArray)(this.choice.COSObject.GetItem(global::DripSharp.PdfCarton.Cos.COSName.I)!);
     global::DripSharp.Testing.JavaAssertions.NotNull(indexItems, null);
-    global::DripSharp.Testing.JavaAssertions.Equal(indexItems.Size(),
+    global::DripSharp.Testing.JavaAssertions.Equal(indexItems.Count,
       global::DripSharp.Runtime.JavaCompat.CollectionCount(this.exportValues), null);
     this.choice.SetValue(global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox", "export01"));
     indexItems

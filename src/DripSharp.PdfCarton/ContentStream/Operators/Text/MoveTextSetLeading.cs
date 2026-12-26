@@ -31,7 +31,7 @@ public class MoveTextSetLeading
     global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.Cos.COSBase> args
       = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.Cos.COSBase>();
     global::DripSharp.Runtime.JavaCompat.Add(args,
-      new global::DripSharp.PdfCarton.Cos.COSFloat(-(y.FloatValue())));
+      new global::DripSharp.PdfCarton.Cos.COSFloat(-(y.FloatValue)));
     global::DripSharp.PdfCarton.ContentStream.PDFStreamEngine context = this.Context;
     context.ProcessOperator(global::DripSharp.PdfCarton.ContentStream.Operators.OperatorName.SetTextLeading,
       args);

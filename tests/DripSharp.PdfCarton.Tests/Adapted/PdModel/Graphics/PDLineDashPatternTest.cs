@@ -15,8 +15,8 @@ public class PDLineDashPatternTest {
       = (global::DripSharp.PdfCarton.Cos.COSArray)(dash.COSObject!);
     global::DripSharp.PdfCarton.Cos.COSArray dashArray
       = (global::DripSharp.PdfCarton.Cos.COSArray)(dashBase.GetObject(0)!);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, dashBase.Size(), null);
-    global::DripSharp.Testing.JavaAssertions.Equal(2, dashArray.Size(), null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, dashBase.Count, null);
+    global::DripSharp.Testing.JavaAssertions.Equal(2, dashArray.Count, null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSFloat.One,
       dashArray.Get(0), null);
     global::DripSharp.Testing.JavaAssertions.Equal(new global::DripSharp.PdfCarton.Cos.COSFloat((float)(2)),

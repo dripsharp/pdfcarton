@@ -84,7 +84,7 @@ public abstract class PDVariableText
       global::DripSharp.PdfCarton.Cos.COSNumber number
         = (global::DripSharp.PdfCarton.Cos.COSNumber)(this.GetInheritableAttribute(global::DripSharp.PdfCarton.Cos.COSName.Q)!);
       if ((number != default!)) {
-        retval = number.IntValue();
+        retval = number.IntValue;
       }
       return retval;
     }

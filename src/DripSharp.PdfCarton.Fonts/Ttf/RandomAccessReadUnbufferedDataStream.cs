@@ -15,7 +15,7 @@ internal class RandomAccessReadUnbufferedDataStream
   private readonly global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead = null!;
 
   internal RandomAccessReadUnbufferedDataStream(global::DripSharp.PdfCarton.IO.RandomAccessRead randomAccessRead) {
-    this.length = randomAccessRead.Length();
+    this.length = randomAccessRead.Length;
     this.randomAccessRead = randomAccessRead;
   }
 

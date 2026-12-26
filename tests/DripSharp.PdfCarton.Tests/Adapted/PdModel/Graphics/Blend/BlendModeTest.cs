@@ -81,7 +81,7 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Normal,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(3.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.BlendChannelFunction.BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Normal.BlendChannelFunction(3.0F,
       5.0F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Normal,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Compatible.COSName, null);
@@ -97,7 +97,7 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Multiply,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(15.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.BlendChannelFunction.BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Multiply.BlendChannelFunction(3.0F,
       5.0F), null);
   }
 
@@ -111,7 +111,7 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Screen,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(-7.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.BlendChannelFunction.BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Screen.BlendChannelFunction(3.0F,
       5.0F), null);
   }
 
@@ -125,10 +125,10 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Overlay,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.BlendChannelFunction.BlendChannel(1.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.BlendChannelFunction(1.0F,
       0.0F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.3F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.BlendChannelFunction.BlendChannel(0.5F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Overlay.BlendChannelFunction(0.5F,
       0.3F), null);
   }
 
@@ -142,7 +142,7 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Darken,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(3.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.BlendChannelFunction.BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Darken.BlendChannelFunction(3.0F,
       5.0F), null);
   }
 
@@ -156,7 +156,7 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Lighten,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(5.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.BlendChannelFunction.BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Lighten.BlendChannelFunction(3.0F,
       5.0F), null);
   }
 
@@ -170,10 +170,10 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.ColorDodge,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.BlendChannelFunction.BlendChannel(1.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.BlendChannelFunction(1.0F,
       0.0F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(1.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.BlendChannelFunction.BlendChannel(0.3F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorDodge.BlendChannelFunction(0.3F,
       0.7F), null);
   }
 
@@ -187,10 +187,10 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.ColorBurn,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(1.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.BlendChannelFunction.BlendChannel(0.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.BlendChannelFunction(0.0F,
       1.0F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.BlendChannelFunction.BlendChannel(0.7F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.ColorBurn.BlendChannelFunction(0.7F,
       0.3F), null);
   }
 
@@ -204,13 +204,13 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.HardLight,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendChannelFunction.BlendChannel(0.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendChannelFunction(0.0F,
       0.5F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.2F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendChannelFunction.BlendChannel(0.2F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendChannelFunction(0.2F,
       0.5F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.52F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendChannelFunction.BlendChannel(0.6F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.HardLight.BlendChannelFunction(0.6F,
       0.4F), null);
   }
 
@@ -224,13 +224,13 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.SoftLight,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.25F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendChannelFunction.BlendChannel(0.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendChannelFunction(0.0F,
       0.5F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.35F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendChannelFunction.BlendChannel(0.2F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendChannelFunction(0.2F,
       0.5F), null);
     global::DripSharp.Testing.JavaAssertions.Equal(0.2F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendChannelFunction.BlendChannel(0.5F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.SoftLight.BlendChannelFunction(0.5F,
       0.2F), null);
   }
 
@@ -244,7 +244,7 @@ public class BlendModeTest {
     global::DripSharp.Testing.JavaAssertions.Equal(global::DripSharp.PdfCarton.Cos.COSName.Difference,
       global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.COSName, null);
     global::DripSharp.Testing.JavaAssertions.Equal(2.0F,
-      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.BlendChannelFunction.BlendChannel(3.0F,
+      global::DripSharp.PdfCarton.PdModel.Graphics.Blend.BlendMode.Difference.BlendChannelFunction(3.0F,
       5.0F), null);
   }
 

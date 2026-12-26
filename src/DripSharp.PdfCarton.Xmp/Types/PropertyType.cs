@@ -9,7 +9,7 @@
 namespace DripSharp.PdfCarton.Xmp.Types;
 
 public interface PropertyType {
-  public global::DripSharp.PdfCarton.Xmp.Types.Types Type();
+  public global::DripSharp.PdfCarton.Xmp.Types.Types Type { get; }
 
   public global::DripSharp.PdfCarton.Xmp.Types.Cardinality Card();
 }
@@ -25,9 +25,7 @@ internal sealed class PropertyTypeAttribute : global::System.Attribute, Property
     this.__card = card;
   }
 
-  public global::DripSharp.PdfCarton.Xmp.Types.Types Type() {
-    return global::DripSharp.PdfCarton.Xmp.Types.Types.ValueOf(this.__type);
-  }
+  public global::DripSharp.PdfCarton.Xmp.Types.Types Type => global::DripSharp.PdfCarton.Xmp.Types.Types.ValueOf(this.__type);
 
   public global::DripSharp.PdfCarton.Xmp.Types.Cardinality Card() {
     return global::DripSharp.PdfCarton.Xmp.Types.Cardinality.ValueOf(this.__card);

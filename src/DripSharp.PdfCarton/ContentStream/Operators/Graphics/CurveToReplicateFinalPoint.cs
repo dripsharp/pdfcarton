@@ -41,10 +41,10 @@ public sealed class CurveToReplicateFinalPoint
     global::DripSharp.PdfCarton.ContentStream.PDFGraphicsStreamEngine context
       = this.GraphicsContext;
     global::DripSharp.PdfCarton.Drawing.Point2D currentPoint = context.CurrentPoint;
-    global::DripSharp.PdfCarton.Drawing.Point2D point1 = context.TransformedPoint(x1.FloatValue(),
-      y1.FloatValue());
-    global::DripSharp.PdfCarton.Drawing.Point2D point3 = context.TransformedPoint(x3.FloatValue(),
-      y3.FloatValue());
+    global::DripSharp.PdfCarton.Drawing.Point2D point1 = context.TransformedPoint(x1.FloatValue,
+      y1.FloatValue);
+    global::DripSharp.PdfCarton.Drawing.Point2D point3 = context.TransformedPoint(x3.FloatValue,
+      y3.FloatValue);
     if ((currentPoint == default!)) {
       global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.ContentStream.Operators.Graphics.CurveToReplicateFinalPoint.LOG,
         global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("curveTo (",

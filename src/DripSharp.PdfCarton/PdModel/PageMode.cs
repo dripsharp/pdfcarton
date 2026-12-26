@@ -54,9 +54,7 @@ public sealed class PageMode {
     this.value = value;
   }
 
-  public string StringValue() {
-    return this.value;
-  }
+  public string StringValue => this.value;
 
   public static PageMode[] Values() => global::DripSharp.Runtime.JavaCompat.EnumValues<PageMode>();
   public static PageMode ValueOf(string name)

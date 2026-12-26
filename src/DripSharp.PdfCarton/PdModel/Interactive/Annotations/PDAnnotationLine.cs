@@ -66,7 +66,7 @@ public class PDAnnotationLine
     get {
       global::DripSharp.PdfCarton.Cos.COSArray array
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
-      if (((array != default!) && (array.Size() >= 2))) {
+      if (((array != default!) && (array.Count >= 2))) {
         return array.GetName(0,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone);
       }
@@ -77,7 +77,7 @@ public class PDAnnotationLine
         ? global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone : value);
       global::DripSharp.PdfCarton.Cos.COSArray array
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
-      if (((array == default!) || (array.Size() == 0))) {
+      if (((array == default!) || (array.Count == 0))) {
         array = new global::DripSharp.PdfCarton.Cos.COSArray();
         array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(actualStyle));
         array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone));
@@ -92,7 +92,7 @@ public class PDAnnotationLine
     get {
       global::DripSharp.PdfCarton.Cos.COSArray array
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
-      if (((array != default!) && (array.Size() >= 2))) {
+      if (((array != default!) && (array.Count >= 2))) {
         return array.GetName(1,
           global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone);
       }
@@ -103,7 +103,7 @@ public class PDAnnotationLine
         ? global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone : value);
       global::DripSharp.PdfCarton.Cos.COSArray array
         = this.COSObject.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Le);
-      if (((array == default!) || (array.Size() < 2))) {
+      if (((array == default!) || (array.Count < 2))) {
         array = new global::DripSharp.PdfCarton.Cos.COSArray();
         array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(global::DripSharp.PdfCarton.PdModel.Interactive.Annotations.PDAnnotationLine.LeNone));
         array.Add(global::DripSharp.PdfCarton.Cos.COSName.GetPDFName(actualStyle));

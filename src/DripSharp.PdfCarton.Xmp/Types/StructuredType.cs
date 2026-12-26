@@ -11,7 +11,7 @@ namespace DripSharp.PdfCarton.Xmp.Types;
 public interface StructuredType {
   public string @Namespace();
 
-  public string PreferedPrefix();
+  public string PreferredPrefix { get; }
 }
 
 [global::System.AttributeUsage(global::System.AttributeTargets.Class | global::System.AttributeTargets.Interface | global::System.AttributeTargets.Struct | global::System.AttributeTargets.Enum | global::System.AttributeTargets.Delegate,
@@ -29,7 +29,5 @@ internal sealed class StructuredTypeAttribute : global::System.Attribute, Struct
     return this.__namespace;
   }
 
-  public string PreferedPrefix() {
-    return this.__preferedPrefix;
-  }
+  public string PreferredPrefix => this.__preferedPrefix;
 }

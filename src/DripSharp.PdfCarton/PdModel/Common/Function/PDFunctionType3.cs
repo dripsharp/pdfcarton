@@ -39,8 +39,8 @@ public class PDFunctionType3 : global::DripSharp.PdfCarton.PdModel.Common.Functi
     if ((this.functionsArray == default!)) {
       global::DripSharp.PdfCarton.Cos.COSArray ar = this.Functions;
       this.functionsArray
-        = new global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction[ar.Size()];
-      for (int i__77_22 = 0; (i__77_22 < ar.Size()); ++i__77_22) {
+        = new global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction[ar.Count];
+      for (int i__77_22 = 0; (i__77_22 < ar.Count); ++i__77_22) {
         this.functionsArray[i__77_22]
           = global::DripSharp.PdfCarton.PdModel.Common.Function.PDFunction.Create(ar.GetObject(i__77_22));
       }

@@ -70,7 +70,7 @@ public class PDDocument : global::System.IDisposable {
 
   }
 
-  public PDDocument(global::DripSharp.PdfCarton.IO.RandomAccessStreamCache.StreamCacheCreateFunction streamCacheCreateFunction) {
+  public PDDocument(global::DripSharp.PdfCarton.IO.StreamCacheCreateFunction streamCacheCreateFunction) {
     this.document = new global::DripSharp.PdfCarton.Cos.COSDocument(streamCacheCreateFunction);
     this.document.DocumentState.SetParsing(false);
     this.pdfSource = default!;
@@ -326,7 +326,7 @@ public class PDDocument : global::System.IDisposable {
     global::DripSharp.PdfCarton.Cos.COSDictionary annotDict) {
     global::DripSharp.PdfCarton.PdModel.Common.PDRectangle existingRectangle
       = firstWidget.Rectangle;
-    if (((existingRectangle == default!) || (existingRectangle.COSArray.Size() != 4))) {
+    if (((existingRectangle == default!) || (existingRectangle.COSArray.Count != 4))) {
       global::DripSharp.PdfCarton.Cos.COSArray rectArray
         = annotDict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.Rect);
       global::DripSharp.PdfCarton.PdModel.Common.PDRectangle rect

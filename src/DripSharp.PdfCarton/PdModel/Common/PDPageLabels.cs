@@ -95,8 +95,8 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
     int numberOfPages = this.doc.NumberOfPages;
     global::System.Collections.Generic.IDictionary<string, int> labelMap
       = global::DripSharp.Runtime.JavaCompat.NewJavaDictionary<string, int>();
-    this.ComputeLabels(new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.__LabelHandlerFunctionalAdapter((pageIndex,
-      label) => global::DripSharp.Runtime.JavaCompat.MapPut(labelMap, label, pageIndex)),
+    this.ComputeLabels((pageIndex,
+      label) => global::DripSharp.Runtime.JavaCompat.MapPut(labelMap, label, pageIndex),
       numberOfPages);
     return labelMap;
   }
@@ -104,33 +104,18 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
   public virtual string[] GetLabelsByPageIndices() {
     int numberOfPages = this.doc.NumberOfPages;
     string[] map = new string[numberOfPages];
-    this.ComputeLabels(new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.__LabelHandlerFunctionalAdapter((pageIndex,
+    this.ComputeLabels((pageIndex,
       label) => {
         if ((pageIndex < numberOfPages)) {
           map[pageIndex] = label;
         }
-      }), numberOfPages);
+      }, numberOfPages);
     return map;
   }
 
   public virtual global::System.Collections.Generic.SortedSet<int> PageIndices => new global::System.Collections.Generic.SortedSet<int>(global::DripSharp.Runtime.JavaCompat.MapKeySet(this.labels));
 
-  internal interface LabelHandler {
-    public void NewLabel(int pageIndex, string label);
-  }
-
-  internal sealed class __LabelHandlerFunctionalAdapter
-  : global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelHandler {
-    private readonly global::System.Action<int, string> implementation;
-
-    internal __LabelHandlerFunctionalAdapter(global::System.Action<int, string> implementation) {
-      this.implementation = implementation;
-    }
-
-    public void NewLabel(int pageIndex, string label) {
-      this.implementation(pageIndex, label);
-    }
-  }
+  internal delegate void LabelHandler(int pageIndex, string label);
 
   private void ComputeLabels(global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelHandler handler,
     int numberOfPages) {
@@ -151,7 +136,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
         = new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator(lastEntry.Value,
         numPages);
       while (((pageIndex < numberOfPages) && gen__271_28.HasNext)) {
-        handler.NewLabel(pageIndex, gen__271_28.Next());
+        handler(pageIndex, gen__271_28.Next());
         pageIndex++;
       }
       lastEntry = entry;
@@ -160,7 +145,7 @@ public class PDPageLabels : global::DripSharp.PdfCarton.PdModel.Common.COSObject
       = new global::DripSharp.PdfCarton.PdModel.Common.PDPageLabels.LabelGenerator(lastEntry.Value,
       unchecked((numberOfPages - lastEntry.Key)));
     while (((pageIndex < numberOfPages) && gen__280_24.HasNext)) {
-      handler.NewLabel(pageIndex, gen__280_24.Next());
+      handler(pageIndex, gen__280_24.Next());
       pageIndex++;
     }
   }

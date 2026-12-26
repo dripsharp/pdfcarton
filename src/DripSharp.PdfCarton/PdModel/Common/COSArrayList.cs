@@ -28,7 +28,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
     global::DripSharp.PdfCarton.Cos.COSArray cosArray) {
     this.actual = actualList;
     this.array = cosArray;
-    if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.actual) != this.array.Size())) {
+    if ((global::DripSharp.Runtime.JavaCompat.CollectionCount(this.actual) != this.array.Count)) {
       this.isFiltered = true;
     }
   }
@@ -52,9 +52,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
     this.dictKey = dictionaryKey;
   }
 
-  public virtual int Size() {
-    return global::DripSharp.Runtime.JavaCompat.CollectionCount(this.actual);
-  }
+  public virtual int Count => global::DripSharp.Runtime.JavaCompat.CollectionCount(this.actual);
 
   public virtual bool IsEmpty => global::DripSharp.Runtime.JavaCompat.ListIsEmpty(this.actual);
 
@@ -197,7 +195,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
     global::DripSharp.Runtime.JavaCompat.ForEach(c, (item) => {
         global::DripSharp.PdfCarton.Cos.COSBase itemCOSBase
         = (global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(item)).COSObject;
-        for (int i = unchecked((this.array.Size() - 1)); (i >= 0); i--) {
+        for (int i = unchecked((this.array.Count - 1)); (i >= 0); i--) {
           if (global::DripSharp.Runtime.JavaCompat.Equals(itemCOSBase, this.array.GetObject(i))) {
             this.array.Remove(i);
           }
@@ -211,7 +209,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
     global::DripSharp.Runtime.JavaCompat.ForEach(c, (item) => {
         global::DripSharp.PdfCarton.Cos.COSBase itemCOSBase
         = (global::DripSharp.Runtime.JavaCompat.CastReference<global::DripSharp.PdfCarton.PdModel.Common.COSObjectable>(item)).COSObject;
-        for (int i = unchecked((this.array.Size() - 1)); (i >= 0); i--) {
+        for (int i = unchecked((this.array.Count - 1)); (i >= 0); i--) {
           if (!global::DripSharp.Runtime.JavaCompat.Equals(itemCOSBase, this.array.GetObject(i))) {
             this.array.Remove(i);
           }
@@ -318,7 +316,7 @@ public class COSArrayList<E> : global::System.Collections.Generic.IList<E> {
     return this.array;
   }
 
-  int global::System.Collections.Generic.ICollection<E>.Count => this.Size();
+  int global::System.Collections.Generic.ICollection<E>.Count => this.Count;
   bool global::System.Collections.Generic.ICollection<E>.IsReadOnly => false;
   E global::System.Collections.Generic.IList<E>.this[int index] { get => this.Get(index); set
       => this.Set(index, value); }

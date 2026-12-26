@@ -58,7 +58,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       = this.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.W);
     int rangeWidths = 0;
     if ((wArray != default!)) {
-      int size = wArray.Size();
+      int size = wArray.Count;
       int counter = 0;
       while ((counter < unchecked((size - 1)))) {
         global::DripSharp.PdfCarton.Cos.COSBase firstCodeBase = wArray.GetObject(counter++);
@@ -74,15 +74,15 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
         if ((next is global::DripSharp.PdfCarton.Cos.COSArray)) {
           global::DripSharp.PdfCarton.Cos.COSArray array
             = (global::DripSharp.PdfCarton.Cos.COSArray)(next!);
-          int startRange__102_25 = firstCode.IntValue();
-          int arraySize = array.Size();
+          int startRange__102_25 = firstCode.IntValue;
+          int arraySize = array.Count;
           for (int i__104_30 = 0; (i__104_30 < arraySize); i__104_30++) {
             global::DripSharp.PdfCarton.Cos.COSBase widthBase = array.GetObject(i__104_30);
             if ((widthBase is global::DripSharp.PdfCarton.Cos.COSNumber)) {
               global::DripSharp.PdfCarton.Cos.COSNumber width__109_39
                 = (global::DripSharp.PdfCarton.Cos.COSNumber)(widthBase!);
               global::DripSharp.Runtime.JavaCompat.MapPut(this.widths, unchecked((startRange__102_25
-                + i__104_30)), width__109_39.FloatValue());
+                + i__104_30)), width__109_39.FloatValue);
             } else {
               global::Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont.LOG,
                 global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Expected a number array member, got ",
@@ -108,9 +108,9 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
             = (global::DripSharp.PdfCarton.Cos.COSNumber)(secondCodeBase!);
           global::DripSharp.PdfCarton.Cos.COSNumber rangeWidth
             = (global::DripSharp.PdfCarton.Cos.COSNumber)(rangeWidthBase!);
-          int startRange__134_25 = firstCode.IntValue();
-          int endRange = global::System.Math.Min(maxCid, secondCode.IntValue());
-          float width__136_27 = rangeWidth.FloatValue();
+          int startRange__134_25 = firstCode.IntValue;
+          int endRange = global::System.Math.Min(maxCid, secondCode.IntValue);
+          float width__136_27 = rangeWidth.FloatValue;
           for (int i__137_30 = global::System.Math.Max(0, startRange__134_25); (i__137_30
             <= endRange); i__137_30++) {
             if ((++rangeWidths > maxRangeWidths)) {
@@ -133,22 +133,22 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
       global::DripSharp.PdfCarton.Cos.COSBase base1 = dw2Array.GetObject(1);
       if (((base0 is global::DripSharp.PdfCarton.Cos.COSNumber)
         && (base1 is global::DripSharp.PdfCarton.Cos.COSNumber))) {
-        this.dw2[0] = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base0!)).FloatValue();
-        this.dw2[1] = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base1!)).FloatValue();
+        this.dw2[0] = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base0!)).FloatValue;
+        this.dw2[1] = ((global::DripSharp.PdfCarton.Cos.COSNumber)(base1!)).FloatValue;
       }
     }
     global::DripSharp.PdfCarton.Cos.COSArray w2Array
       = this.Dict.GetCOSArray(global::DripSharp.PdfCarton.Cos.COSName.W2);
     if ((w2Array != default!)) {
-      for (int i = 0; (i < w2Array.Size()); i++) {
+      for (int i = 0; (i < w2Array.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSNumber c
           = (global::DripSharp.PdfCarton.Cos.COSNumber)(w2Array.GetObject(i)!);
         global::DripSharp.PdfCarton.Cos.COSBase next = w2Array.GetObject(++i);
         if ((next is global::DripSharp.PdfCarton.Cos.COSArray)) {
           global::DripSharp.PdfCarton.Cos.COSArray array
             = (global::DripSharp.PdfCarton.Cos.COSArray)(next!);
-          for (int j = 0; (j < array.Size()); j++) {
-            int cid = unchecked((c.IntValue()
+          for (int j = 0; (j < array.Count); j++) {
+            int cid = unchecked((c.IntValue
               + global::DripSharp.Runtime.JavaCompat.IntegralDivide(j, 3)));
             global::DripSharp.PdfCarton.Cos.COSNumber w1y__175_35
               = (global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(j)!);
@@ -157,14 +157,14 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
             global::DripSharp.PdfCarton.Cos.COSNumber v1y__177_35
               = (global::DripSharp.PdfCarton.Cos.COSNumber)(array.GetObject(++j)!);
             global::DripSharp.Runtime.JavaCompat.MapPut(this.verticalDisplacementY, cid,
-              w1y__175_35.FloatValue());
+              w1y__175_35.FloatValue);
             global::DripSharp.Runtime.JavaCompat.MapPut(this.positionVectors, cid,
-              new global::DripSharp.PdfCarton.Util.Vector(v1x__176_35.FloatValue(),
-              v1y__177_35.FloatValue()));
+              new global::DripSharp.PdfCarton.Util.Vector(v1x__176_35.FloatValue,
+              v1y__177_35.FloatValue));
           }
         } else {
-          int first = c.IntValue();
-          int last = ((global::DripSharp.PdfCarton.Cos.COSNumber)(next!)).IntValue();
+          int first = c.IntValue;
+          int last = ((global::DripSharp.PdfCarton.Cos.COSNumber)(next!)).IntValue;
           global::DripSharp.PdfCarton.Cos.COSNumber w1y__186_31
             = (global::DripSharp.PdfCarton.Cos.COSNumber)(w2Array.GetObject(++i)!);
           global::DripSharp.PdfCarton.Cos.COSNumber v1x__187_31
@@ -173,8 +173,8 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
             = (global::DripSharp.PdfCarton.Cos.COSNumber)(w2Array.GetObject(++i)!);
           global::DripSharp.Runtime.JavaCompat.Add(this.displacementRanges,
             new global::DripSharp.PdfCarton.PdModel.Font.PDCIDFont.VerticalDisplacementRange(first,
-            last, new global::DripSharp.PdfCarton.Util.Vector(v1x__187_31.FloatValue(),
-            v1y__188_31.FloatValue()), w1y__186_31.FloatValue()));
+            last, new global::DripSharp.PdfCarton.Util.Vector(v1x__187_31.FloatValue,
+            v1y__188_31.FloatValue), w1y__186_31.FloatValue));
         }
       }
     }
@@ -207,7 +207,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
         global::DripSharp.PdfCarton.Cos.COSBase @base
           = this.Dict.GetDictionaryObject(global::DripSharp.PdfCarton.Cos.COSName.Dw);
         if ((@base is global::DripSharp.PdfCarton.Cos.COSNumber)) {
-          this.defaultWidth = ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue();
+          this.defaultWidth = ((global::DripSharp.PdfCarton.Cos.COSNumber)(@base!)).FloatValue;
         } else {
           this.defaultWidth = 1000;
         }

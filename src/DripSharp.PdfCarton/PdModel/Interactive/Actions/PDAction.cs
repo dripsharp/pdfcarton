@@ -51,8 +51,8 @@ public abstract class PDAction : global::DripSharp.PdfCarton.PdModel.Common.PDDe
           global::DripSharp.PdfCarton.Cos.COSArray array
             = (global::DripSharp.PdfCarton.Cos.COSArray)(next!);
           global::System.Collections.Generic.IList<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction> actions
-            = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(array.Size());
-          for (int i = 0; (i < array.Size()); i++) {
+            = new global::System.Collections.Generic.List<global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDAction>(array.Count);
+          for (int i = 0; (i < array.Count); i++) {
             global::DripSharp.Runtime.JavaCompat.Add(actions,
               global::DripSharp.PdfCarton.PdModel.Interactive.Actions.PDActionFactory.CreateAction((global::DripSharp.PdfCarton.Cos.COSDictionary)(array.GetObject(i)!)));
           }

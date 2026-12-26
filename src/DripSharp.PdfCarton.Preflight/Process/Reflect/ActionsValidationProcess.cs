@@ -21,7 +21,7 @@ public class ActionsValidationProcess
       } else {
         global::DripSharp.PdfCarton.Cos.COSDictionary actionsDict
           = (global::DripSharp.PdfCarton.Cos.COSDictionary)(vPath.Peek()!);
-        bool aaEntryAuth = (unchecked((vPath.Size()
+        bool aaEntryAuth = (unchecked((vPath.Count
           - vPath.GetClosestTypePosition(typeof(global::DripSharp.PdfCarton.PdModel.PDPage))))
           == 2);
         global::DripSharp.PdfCarton.Preflight.PreflightConfiguration config = context.Config;

@@ -27,7 +27,7 @@ public class PDLabTest {
     global::DripSharp.Testing.JavaAssertions.Equal(100.0F, pdLab.ARange.Max, null, 0.0F);
     global::DripSharp.Testing.JavaAssertions.Equal(-100.0F, pdLab.BRange.Min, null, 0.0F);
     global::DripSharp.Testing.JavaAssertions.Equal(100.0F, pdLab.BRange.Max, null, 0.0F);
-    global::DripSharp.Testing.JavaAssertions.Equal(0, dict.Size(),
+    global::DripSharp.Testing.JavaAssertions.Equal(0, dict.Count,
       global::DripSharp.PdfCarton.Tests.Support.TestPath("pdfbox",
       "read operations should not change the size of /Lab objects"));
     dict.ToString();

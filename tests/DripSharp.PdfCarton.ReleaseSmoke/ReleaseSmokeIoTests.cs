@@ -17,7 +17,7 @@ public sealed class ReleaseSmokeIoTests
             File.WriteAllBytes(file, new byte[] { 0, 1, 127, 128, 255 });
 
             var input = new RandomAccessReadBufferedFile(new FileInfo(file));
-            Assert.Equal(5, input.Length());
+            Assert.Equal(5, input.Length);
             Assert.Equal(0, input.Read());
             input.Seek(3);
             Assert.Equal(128, input.Read());

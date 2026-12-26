@@ -65,7 +65,7 @@ public class PDStructureElement
           = (global::DripSharp.PdfCarton.Cos.COSArray)(a!);
         global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject ao__166_31
           = default!;
-        for (int i = 0; (i < array.Size()); ++i) {
+        for (int i = 0; (i < array.Count); ++i) {
           global::DripSharp.PdfCarton.Cos.COSBase item = array.GetObject(i);
           if ((item is global::DripSharp.PdfCarton.Cos.COSDictionary)) {
             ao__166_31
@@ -75,7 +75,7 @@ public class PDStructureElement
           } else {
             if ((item is global::DripSharp.PdfCarton.Cos.COSInteger)) {
               attributes.SetRevisionNumber(ao__166_31!,
-                ((global::DripSharp.PdfCarton.Cos.COSNumber)(item!)).IntValue());
+                ((global::DripSharp.PdfCarton.Cos.COSNumber)(item!)).IntValue);
             }
           }
         }
@@ -90,7 +90,7 @@ public class PDStructureElement
     }
     set {
       global::DripSharp.PdfCarton.Cos.COSName key = global::DripSharp.PdfCarton.Cos.COSName.A;
-      if (((value.Size() == 1) && (value.GetRevisionNumber(0) == 0))) {
+      if (((value.Count == 1) && (value.GetRevisionNumber(0) == 0))) {
         global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject attributeObject__203_31
           = value.GetObject(0);
         attributeObject__203_31.StructureElement = this;
@@ -98,7 +98,7 @@ public class PDStructureElement
         return;
       }
       global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
-      for (int i = 0; (i < value.Size()); i++) {
+      for (int i = 0; (i < value.Count); i++) {
         global::DripSharp.PdfCarton.PdModel.DocumentInterchange.LogicalStructure.PDAttributeObject attributeObject__211_31
           = value.GetObject(i);
         attributeObject__211_31.StructureElement = this;
@@ -139,7 +139,7 @@ public class PDStructureElement
       global::DripSharp.PdfCarton.Cos.COSArray array
         = (global::DripSharp.PdfCarton.Cos.COSArray)(a!);
       array.Remove(attributeObject.COSObject);
-      if (((array.Size() == 2) && (array.GetInt(1) == 0))) {
+      if (((array.Count == 2) && (array.GetInt(1) == 0))) {
         this.COSObject.SetItem(key, array.GetObject(0));
       }
     } else {
@@ -160,7 +160,7 @@ public class PDStructureElement
     if ((a is global::DripSharp.PdfCarton.Cos.COSArray)) {
       global::DripSharp.PdfCarton.Cos.COSArray array__297_22
         = (global::DripSharp.PdfCarton.Cos.COSArray)(a!);
-      for (int i = 0; (i < array__297_22.Size()); i++) {
+      for (int i = 0; (i < array__297_22.Count); i++) {
         global::DripSharp.PdfCarton.Cos.COSBase entry = array__297_22.GetObject(i);
         if (global::DripSharp.Runtime.JavaCompat.Equals(entry, attributeObject.COSObject)) {
           global::DripSharp.PdfCarton.Cos.COSBase next = array__297_22.Get(unchecked((i + 1)));
@@ -192,7 +192,7 @@ public class PDStructureElement
         global::DripSharp.PdfCarton.Cos.COSArray array
           = (global::DripSharp.PdfCarton.Cos.COSArray)(c!);
         string className = default!;
-        for (int i = 0; (i < array.Size()); ++i) {
+        for (int i = 0; (i < array.Count); ++i) {
           global::DripSharp.PdfCarton.Cos.COSBase item = array.GetObject(i);
           if ((item is global::DripSharp.PdfCarton.Cos.COSName)) {
             className = ((global::DripSharp.PdfCarton.Cos.COSName)(item!)).Value;
@@ -200,7 +200,7 @@ public class PDStructureElement
           } else {
             if ((item is global::DripSharp.PdfCarton.Cos.COSInteger)) {
               classNames.SetRevisionNumber(className!,
-                ((global::DripSharp.PdfCarton.Cos.COSNumber)(item!)).IntValue());
+                ((global::DripSharp.PdfCarton.Cos.COSNumber)(item!)).IntValue);
             }
           }
         }
@@ -212,13 +212,13 @@ public class PDStructureElement
         return;
       }
       global::DripSharp.PdfCarton.Cos.COSName key = global::DripSharp.PdfCarton.Cos.COSName.C;
-      if (((value.Size() == 1) && (value.GetRevisionNumber(0) == 0))) {
+      if (((value.Count == 1) && (value.GetRevisionNumber(0) == 0))) {
         string className__371_20 = value.GetObject(0);
         this.COSObject.SetName(key, className__371_20);
         return;
       }
       global::DripSharp.PdfCarton.Cos.COSArray array = new global::DripSharp.PdfCarton.Cos.COSArray();
-      for (int i = 0; (i < value.Size()); i++) {
+      for (int i = 0; (i < value.Count); i++) {
         string className__378_20 = value.GetObject(i);
         int revisionNumber = value.GetRevisionNumber(i);
         if ((revisionNumber < 0)) {
@@ -264,7 +264,7 @@ public class PDStructureElement
       global::DripSharp.PdfCarton.Cos.COSArray array
         = (global::DripSharp.PdfCarton.Cos.COSArray)(c!);
       array.Remove(name);
-      if (((array.Size() == 2) && (array.GetInt(1) == 0))) {
+      if (((array.Count == 2) && (array.GetInt(1) == 0))) {
         this.COSObject.SetItem(key, array.GetObject(0));
       }
     } else {

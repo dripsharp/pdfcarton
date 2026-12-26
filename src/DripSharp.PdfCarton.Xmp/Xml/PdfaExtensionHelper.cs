@@ -48,7 +48,7 @@ public sealed class PdfaExtensionHelper {
     string @namespace = attr.Value;
     string cprefix
       = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(clz,
-      typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!.PreferedPrefix();
+      typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!.PreferredPrefix;
     string cnamespace
       = global::DripSharp.Runtime.JavaCompat.ClassGetAnnotation<global::DripSharp.PdfCarton.Xmp.Types.StructuredType>(clz,
       typeof(global::DripSharp.PdfCarton.Xmp.Types.StructuredType))!.@Namespace();
@@ -82,10 +82,10 @@ public sealed class PdfaExtensionHelper {
       if (global::DripSharp.Runtime.JavaCompat.Equals(xmpSchema.Namespace,
         stPdfaExt.@Namespace())) {
         if (!global::DripSharp.Runtime.JavaCompat.Equals(xmpSchema.Prefix,
-          stPdfaExt.PreferedPrefix())) {
+          stPdfaExt.PreferredPrefix)) {
           throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.InvalidPrefix,
             global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat(global::DripSharp.Runtime.JavaCompat.Concat("Found invalid prefix for PDF/A extension, found '",
-            xmpSchema.Prefix), "', should be '"), stPdfaExt.PreferedPrefix()), "'"));
+            xmpSchema.Prefix), "', should be '"), stPdfaExt.PreferredPrefix), "'"));
         }
         global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema pes
           = (global::DripSharp.PdfCarton.Xmp.Schema.PDFAExtensionSchema)(xmpSchema!);
@@ -162,11 +162,11 @@ public sealed class PdfaExtensionHelper {
         global::DripSharp.Runtime.JavaCompat.Concat("Unknown property value type : ",
         ptype));
     }
-    if ((pt.Type() == default!)) {
+    if ((pt.Type == default!)) {
       throw new global::DripSharp.PdfCarton.Xmp.Xml.XmpParsingException(global::DripSharp.PdfCarton.Xmp.Xml.XmpErrorType.NoValueType,
         global::DripSharp.Runtime.JavaCompat.Concat("Type not defined : ", ptype));
     } else {
-      if (((pt.Type().IsSimple || pt.Type().IsStructured) || (pt.Type()
+      if (((pt.Type.IsSimple || pt.Type.IsStructured) || (pt.Type
         == global::DripSharp.PdfCarton.Xmp.Types.Types.DefinedType))) {
         xsf.PropertyDefinition.AddNewProperty(pname, pt);
       } else {

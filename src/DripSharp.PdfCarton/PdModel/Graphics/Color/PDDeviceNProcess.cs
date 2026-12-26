@@ -41,7 +41,7 @@ public class PDDeviceNProcess {
       return new global::System.Collections.Generic.List<string>(0);
     }
     global::System.Collections.Generic.IList<string> components
-      = new global::System.Collections.Generic.List<string>(cosComponents.Size());
+      = new global::System.Collections.Generic.List<string>(cosComponents.Count);
     foreach (global::DripSharp.PdfCarton.Cos.COSBase name in cosComponents) {
       global::DripSharp.Runtime.JavaCompat.Add(components,
         ((global::DripSharp.PdfCarton.Cos.COSName)(name!)).Value);

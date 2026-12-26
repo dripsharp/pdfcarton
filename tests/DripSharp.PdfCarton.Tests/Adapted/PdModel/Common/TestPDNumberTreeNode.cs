@@ -23,7 +23,7 @@ public class TestPDNumberTreeNode {
     }
 
     public PDTest(global::DripSharp.PdfCarton.Cos.COSInteger cosInt) {
-      this.value = cosInt.IntValue();
+      this.value = cosInt.IntValue;
     }
 
     public virtual global::DripSharp.PdfCarton.Cos.COSInteger COSObject => global::DripSharp.PdfCarton.Cos.COSInteger.Get((long)(this.value));

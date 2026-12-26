@@ -46,7 +46,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
               = ff3Stream.COSObject.CreateView();
             global::System.Exception __dripsharpPrimary_89_39_0 = null!;
             try {
-              if ((randomAccessRead.Length() == 0)) {
+              if ((randomAccessRead.Length == 0)) {
                 global::Microsoft.Extensions.Logging.LoggerExtensions.LogError(global::DripSharp.PdfCarton.PdModel.Font.PDType1CFont.LOG,
                   global::DripSharp.Runtime.JavaCompat.StringValueOf(global::DripSharp.Runtime.JavaCompat.Concat("Invalid data for embedded Type1C font ",
                   this.Name)));
@@ -91,7 +91,7 @@ global::DripSharp.PdfCarton.PdModel.Font.PDVectorFont {
     } else {
       string baseFont = this.BaseFont;
       global::DripSharp.PdfCarton.PdModel.Font.FontMapping<global::DripSharp.PdfCarton.Fonts.FontBoxFont> mapping
-        = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance().GetFontBoxFont(baseFont,
+        = global::DripSharp.PdfCarton.PdModel.Font.FontMappers.Instance.GetFontBoxFont(baseFont,
         fd);
       this.genericFont = mapping.Font;
       if (mapping.IsFallback) {
